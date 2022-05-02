@@ -1,101 +1,67 @@
-# Storefront Reference Architecture (SFRA)
+# SFRA Startup Kit
 
-This is a repository for the Storefront Reference Architecture reference application.
+## Project Structure
+-   /cartridges - Cartridges used in your project (Used by https://plugins.jenkins.io/osf-builder-suite-for-sfcc-deploy to deploy them)
+-   /metadata - Metadata used in your project (Used by https://plugins.jenkins.io/osf-builder-suite-for-sfcc-data-import to deploy it)
+-   /xsds - XSD files used to lint the metadata files (make sure to keep them updated based on the version that you want your metadata to be compatible with - https://documentation.b2c.commercecloud.salesforce.com/DOC1/topic/com.demandware.dochelp/DWAPI/xsd/Schemas.html)
 
-Storefront Reference Architecture has a base cartridge (`app_storefront_base`) provided by Commerce Cloud that is never directly customized or edited. Instead, customization cartridges are layered on top of the base cartridge. This change is intended to allow for easier adoption of new features and bug fixes.
-Storefront Reference Architecture supplies an [plugin_applepay](https://github.com/SalesforceCommerceCloud/plugin-applepay) plugin cartridge to demonstrate how to layer customizations for the reference application.
+## Requirements
+Node.js `^16` and NPM `^8`. To install and manage Node.js and NPM see https://volta.sh/. Once you install Volta the right Node.js and NPM versions should install automatically for you as soon as you enter the current project directory with your shell/CMD. This happens because Volta is a wrapper around Node.js and NPM that makes sure that the right versions are installed for you by using the Node.js and NPM version specified in the `package.json` file (the `"volta"` section at the bottom).
 
-Your feedback on the ease-of-use and limitations of this new architecture is invaluable during the developer preview. Particularly, feedback on any issues you encounter or workarounds you develop for efficiently customizing the base cartridge without editing it directly.
+If for some reason the right versions of Node.js and NPM are not setup automatically for you then please run `volta install node@16` and `volta install npm@8` to install the latest stable version of `Node.js 16.x` and `NPM 8.x`.
 
+## Getting Started
+- Clone this repository
+- Run `npm install` to install all of the required dependencies
+- Run `npm run lint:js` to run the JS linter
+- Run `npm run lint:isml` to run the ISML linter
+- Run `npm run lint:scss` to run the SCSS linter
+- Run `npm run dev` to start the development build, that will also watch for file changes
 
-# The latest version
+ℹ️ When code is deployed on CI instance run `npm ci` (instead of `npm install`) to install the dependencies and `npm run ci` to build them.
 
-The latest version of SFRA is 6.1.0
+ℹ️ When code is deployed on PROD instance run `npm ci` (instead of `npm install`) to install the dependencies and `npm run prod` to build them.
 
-# Getting Started
+⚠️ By default only `app_storefront_base` cartridge is compiled. If you want to add additional cartridges to the compilation process edit `package.json` file and add them into the `cartridges` array.
 
-1. Clone this repository.
+⚠️ By default we have setup some aliases for Javascript and CSS compilation. You can see them under `aliasJS` and `aliasCSS` inside package.json file. If you need to add additional aliases you can do it there, just follow the example of the aliases that are already present there. For more info see https://webpack.js.org/configuration/resolve/#resolvealias
 
-2. Run `npm install` to install all of the local dependencies (SFRA has been tested with v12.21.0 and is recommended)
+⚠️ Currently when compiling the SCSS files you will see lots of deprecation warnings. These errors are coming from SFRA and we can't fix them so we don't deviate from SFRA default code.
+However you can fix them locally in your project if you want. See https://sass-lang.com/documentation/breaking-changes/slash-div for more info and for an automated migration script.
 
-3. Run `npm run compile:js` from the command line that would compile all client-side JS files. Run `npm run compile:scss` and `npm run compile:fonts` that would do the same for css and fonts.
+For linter issues that can be fixed automatically, the following commands can be typed:
+- `npm run fix:scss`
+- `npm run fix:isml`
+- `npm run fix:js`
 
-4. Create `dw.json` file in the root of the project. Providing a [WebDAV access key from BM](https://documentation.b2c.commercecloud.salesforce.com/DOC1/index.jsp?topic=%2Fcom.demandware.dochelp%2Fcontent%2Fb2c_commerce%2Ftopics%2Fadmin%2Fb2c_access_keys_for_business_manager.html) in the `password` field is optional, as you will be prompted if it is not provided.
-```json
-{
-    "hostname": "your-sandbox-hostname.demandware.net",
-    "username": "AM username like me.myself@company.com",
-    "password": "your_webdav_access_key",
-    "code-version": "version_to_upload_to"
-}
-```
+## Copy fonts and flag icons
+Run `npm run copy:fonts` to copy the fonts and flag icons used by default SFRA into app_storefront_base. You usually have to do this only once, if you need it.
 
-5. Run `npm run uploadCartridge`. It will upload `app_storefront_base`, `modules` and `bm_app_storefront_base` cartridges to the sandbox you specified in `dw.json` file.
+## Generate metadata
+Run `npm run generate:metadata` and answers the questions you are prompted with to generate the metadata based on your custom requirements. You usually have to do this only once on your initial project setup. After that you can commit and start using yor custom metadata.
 
-6. Use https://github.com/SalesforceCommerceCloud/storefrontdata to zip and import site data on your sandbox.
+## Recommended tools
+Visual Studio Code is recommended to be used along with the following plugins:
 
-7. Add the `app_storefront_base` cartridge to your cartridge path in _Administration >  Sites >  Manage Sites > RefArch - Settings_ (Note: This should already be populated by the sample data in Step 6).
+1. [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - To help you easily format and prettify your code
+2. [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) - To lint JS
+3. [Stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint) - To lint CSS/SCSS/Less
+4. [ISML Linter](https://marketplace.visualstudio.com/items?itemName=fabiowquixada.vscode-isml-linter) - To lint ISML files
+5. [SonarLint](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode) - To help you detect and fix quality issues as you write code. Like a spell checker, SonarLint squiggles flaws so they can be fixed before committing code.
+6. [Document This](https://marketplace.visualstudio.com/items?itemName=oouo-diogo-perdigao.docthis) - To help you with writing JSDoc for your code
+    - CMD + Shift + P -> Format Document
+    - Select the text you want to Prettify and CMD + Shift + P -> Format Selection
+7. [Path Intellisense](https://marketplace.visualstudio.com/items?itemName=christian-kohler.path-intellisense) - To help you autocomplete paths and filenames
+8. [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) - To make your VSC explorer a bit nicer
+9. [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) - To help catch common spelling errors
 
-8. You should now be ready to navigate to and use your site.
-
-# NPM scripts
-Use the provided NPM scripts to compile and upload changes to your Sandbox.
-
-## Compiling your application
-
-* `npm run compile:scss` - Compiles all .scss files into CSS.
-* `npm run compile:js` - Compiles all .js files and aggregates them.
-* `npm run compile:fonts` - Copies all needed font files. Usually, this only has to be run once.
-
- If you are having an issue compiling scss files, try running 'npm rebuild node-sass' from within your local repo.
-
-## Linting your code
-
-`npm run lint` - Execute linting for all JavaScript and SCSS files in the project. You should run this command before committing your code.
-
-## Watching for changes and uploading
-
-`npm run watch` - Watches everything and recompiles (if necessary) and uploads to the sandbox. Requires a valid `dw.json` file at the root that is configured for the sandbox to upload.
-
-## Uploading
-
-`npm run uploadCartridge` - Will upload `app_storefront_base`, `modules` and `bm_app_storefront_base` to the server. Requires a valid `dw.json` file at the root that is configured for the sandbox to upload.
-
-`npm run upload <filepath>` - Will upload a given file to the server. Requires a valid `dw.json` file.
-
-# Testing
-## Running unit tests
-
-You can run `npm test` to execute all unit tests in the project. Run `npm run cover` to get coverage information. Coverage will be available in `coverage` folder under root directory.
-
-* UNIT test code coverage:
-1. Open a terminal and navigate to the root directory of the mfsg repository.
-2. Enter the command: `npm run cover`.
-3. Examine the report that is generated. For example: `Writing coverage reports at [/Users/yourusername/SCC/sfra/coverage]`
-3. Navigate to this directory on your local machine, open up the index.html file. This file contains a detailed report.
-
-## Running integration tests
-Integration tests are located in the `storefront-reference-architecture/test/integration` directory.
-
-To run integration tests you can use the following command:
-
-```
-npm run test:integration
-```
-
-**Note:** Please note that short form of this command will try to locate URL of your sandbox by reading `dw.json` file in the root directory of your project. If you don't have `dw.json` file, integration tests will fail.
-sample `dw.json` file (this file needs to be in the root of your project)
-{
-    "hostname": "devxx-sitegenesis-dw.demandware.net"
-}
-
-You can also supply URL of the sandbox on the command line:
-
-```
-npm run test:integration -- --baseUrl devxx-sitegenesis-dw.demandware.net
-```
-
-# [Contributing to SFRA](./CONTRIBUTING.md)
-
-# Page Designer Components for Storefront Reference Architecture
-See: [Page Designer Components](./page-designer-components.md)
+## Submitting a pull request
+1. Create a feature branch from the develop branch (`feature/TASK-NR`)
+2. Make sure all your commits have proper commit message (`[TASK-NR] Commit description`)
+3. When creating your pull request make sure it has:
+    - A proper title (use the following naming convention `[TASK-NR] Pull request title`)
+    - A brief description of what the pull request does
+    - (optional) Screen shots
+4. Your code should pass the automation process:
+    - Lint your code: `npm run lint:scss`, `npm run lint:isml` and `npm run lint:js` should run without errors
+    - Build your code: `npm run dev` should run without errors

@@ -1,0 +1,5 @@
+- "cartridges/**/*.js"
+- "!cartridges/app_brand/cartridge/controllers/Page.js"
+- "!cartridges/app_storefront_base/**"
+- "!cartridges/bm_app_storefront_base/**"
+- "!cartridges/modules/**"

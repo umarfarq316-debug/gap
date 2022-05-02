@@ -1,0 +1,11 @@
+module.exports.JS = [
+    'cartridges/**/*.js'
+];
+
+module.exports.SCSS = [
+    'cartridges/**/*.scss'
+];
+
+module.exports.ISML = [
+    'cartridges/**/*.isml'
+];
