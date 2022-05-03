@@ -1,0 +1,9 @@
+<isdecorate template="common/layout/page">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <isreplace/>
+            </div>
+        </div>
+    </div>
+</isdecorate>

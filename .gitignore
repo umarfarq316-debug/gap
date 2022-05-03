@@ -1,0 +1,19 @@
+# NodeJS
+/node_modules/
+
+# Yeoman
+/.yo-repository/
+
+# SFRA
+/cartridges/app_storefront_base/cartridge/static/*/css/
+/cartridges/app_storefront_base/cartridge/static/*/js/
+
+# MacOS
+.DS_Store
+
+# DW CLI
+/dw-cli.json
+/dw.json
+
+# Metadata
+/metadata/metadata/

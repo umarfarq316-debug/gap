@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+	<field formid="stateCode" label="label.input.state" type="string" mandatory="true" binding="stateCode" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options>
+			<option optionid=""   label="resource.select"           value=""   /> 
+			<option optionid="AC" label="state.br.acre"             value="AC" /> 
+			<option optionid="AL" label="state.br.alagoas"          value="AL" /> 
+			<option optionid="AP" label="state.br.amapa"            value="AP" /> 
+			<option optionid="AM" label="state.br.amazonas"         value="AM" /> 
+			<option optionid="BA" label="state.br.bahia"            value="BA" /> 
+			<option optionid="CE" label="state.br.ceara"            value="CE" /> 
+			<option optionid="DF" label="state.br.distritofederal"  value="DF" /> 
+			<option optionid="ES" label="state.br.espiritosanto"    value="ES" /> 
+			<option optionid="GO" label="state.br.goias"            value="GO" /> 
+			<option optionid="MA" label="state.br.maranhao"         value="MA" /> 
+			<option optionid="MT" label="state.br.matogrosso"       value="MT" /> 
+			<option optionid="MS" label="state.br.matogrossodosul"  value="MS" /> 
+			<option optionid="MG" label="state.br.minasgerais"      value="MG" /> 
+			<option optionid="PA" label="state.br.para"             value="PA" /> 
+			<option optionid="PB" label="state.br.paraiba"          value="PB" /> 
+			<option optionid="PR" label="state.br.parana"           value="PR" /> 
+			<option optionid="PE" label="state.br.pernambuco"       value="PE" /> 
+			<option optionid="PI" label="state.br.piaui"            value="PI" /> 
+			<option optionid="RJ" label="state.br.riodejaneiro"     value="RJ" /> 
+			<option optionid="RN" label="state.br.riograndedonorte" value="RN" /> 
+			<option optionid="RS" label="state.br.riograndedosul"   value="RS" /> 
+			<option optionid="RO" label="state.br.rondonia"         value="RO" /> 
+			<option optionid="RR" label="state.br.roraima"          value="RR" /> 
+			<option optionid="SC" label="state.br.santacatarina"    value="SC" /> 
+			<option optionid="SP" label="state.br.saopaulo"         value="SP" /> 
+			<option optionid="SE" label="state.br.sergipe"          value="SE" /> 
+			<option optionid="TO" label="state.br.tocantins"        value="TO" /> 
+		</options>
+	</field>
+</form>

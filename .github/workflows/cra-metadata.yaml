@@ -1,0 +1,46 @@
+name: "Code Review Assistant"
+
+on:
+    pull_request:
+        branches:
+            - "develop"
+        paths:
+            - "metadata/src/**.xml"
+
+jobs:
+    lint-metadata:
+        name: "Lint METADATA"
+        runs-on: "ubuntu-latest"
+        steps:
+            - name: "Checkout"
+              uses: "actions/checkout@v2"
+
+            - name: "Setup NodeJS"
+              uses: "actions/setup-node@v2"
+              with:
+                  node-version: "12.x"
+
+            - name: "Upgrade npm"
+              run: "npm install -g npm@7"
+
+            - name: "Cache node_modules"
+              uses: "actions/cache@v2"
+              id: "cache"
+              with:
+                  path: "node_modules"
+                  key: ${{ runner.os }}-cache-${{ hashFiles('**/package-lock.json') }}
+
+            - name: "Install dependencies"
+              run: "npm ci"
+              if: "steps.cache.outputs.cache-hit != 'true'"
+
+            - name: "Generate metadata"
+              run: "npm run generate:metadata -- --defaults"
+
+            - name: "SalesforceB2CMetadataLinter"
+              uses: "OSFDigital/CodeReviewAssistant-SalesforceB2CMetadataLinter@v1"
+              with:
+                  xsdsPath: "xsds"
+                  xmlsPath: "metadata/metadata"
+                  azureAccount: ${{ secrets.AZURE_ACCOUNT }}
+                  azureKey: ${{ secrets.AZURE_KEY }}

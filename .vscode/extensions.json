@@ -1,0 +1,14 @@
+{
+    "recommendations": [
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "stylelint.vscode-stylelint",
+        "fabiowquixada.vscode-isml-linter",
+        "SonarSource.sonarlint-vscode",
+        "oouo-diogo-perdigao.docthis",
+        "christian-kohler.path-intellisense",
+        "vscode-icons-team.vscode-icons",
+        "streetsidesoftware.code-spell-checker"
+    ],
+    "unwantedRecommendations": []
+}
