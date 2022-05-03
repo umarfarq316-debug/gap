@@ -1,0 +1,155 @@
+@import "../variables";
+
+// Helper classes
+
+// Contrain classes that can be used within the site main containers in order to limit the max with of the pages.
+.constrain {
+    max-width: 960px;
+}
+
+.constrain-less {
+    max-width: 780px;
+}
+
+.constrain-lesser {
+    max-width: 560px;
+}
+
+.constrain-between,
+.constrain-email {
+    max-width: 640px;
+}
+
+.constrain-medium {
+    max-width: 1040px;
+}
+
+.constrain-extra {
+    max-width: 1280px;
+}
+
+// Removes padding on all the sides
+.gap-no-pad {
+    padding: 0;
+}
+
+// Removes padding left and right on the element where it's used
+.gap-no-pad-x {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+// Removes margin on all the sides
+.gap-no-mrg {
+    margin: 0;
+}
+
+// Removes margin left and right on the element where it's used
+.gap-no-mrg-x {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+// Font family class helpers
+
+// Background color class helpers
+
+.gap-bg-color-black {
+    background-color: $black;
+}
+
+.gap-bg-color-white {
+    background-color: $white;
+}
+
+// text color utilities
+
+.gap-text-color-black {
+    color: $black !important;
+}
+
+.gap-text-color-white {
+    color: $white !important;
+}
+
+
+.gap-object-cover {
+    object-fit: cover;
+}
+
+.visually-hidden {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.visually-hidden-lg-down {
+    @include media-breakpoint-down(lg) {
+        border: 0;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        width: 1px;
+    }
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.gap-hide {
+    display: none;
+}
+
+.pull-right {
+    float: right;
+}
+
+.pull-left {
+    float: left;
+}
+
+.unselectable {
+    cursor: not-allowed;
+}
+
+.text-underline {
+    text-decoration: underline;
+}
+
+.text-no-decoration {
+    text-decoration: none !important;
+}
+
+
+.gap-flex-100 {
+    flex: 100%;
+}
+
+.gap-flex-50 {
+    flex: 50%;
+}
+
+
+$spaceamounts: (0, 5, 10, 15, 20, 25, 30, 35, 50, 100);
+$sides: (top, bottom, left, right);
+
+@each $space in $spaceamounts {
+    @each $side in $sides {
+        .gap-m-#{str-slice($side, 0, 1)}-#{$space} {
+            margin-#{$side}: #{$space}px !important;
+        }
+
+        .gap-p-#{str-slice($side, 0, 1)}-#{$space} {
+            padding-#{$side}: #{$space}px !important;
+        }
+    }
+}

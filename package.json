@@ -23,10 +23,12 @@
         "fix:isml": "isml-linter --autofix"
     },
     "cartridges": [
-        "app_storefront_base"
+        "app_storefront_base",
+        "app_gap_jp"
     ],
     "aliasJS": {
-        "base": "cartridges/app_storefront_base/cartridge/client/default/js"
+        "base": "cartridges/app_storefront_base/cartridge/client/default/js",
+        "gap": "cartridges/app_gap_jp/cartridge/client/default/js"
     },
     "aliasCSS": {
         "base": "cartridges/app_storefront_base/cartridge/client/default/scss",

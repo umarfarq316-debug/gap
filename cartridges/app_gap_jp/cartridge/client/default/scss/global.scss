@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+//@import "utilities/fonts";
+//@import "unit";
+@import "variables";
+
+@import "~base/bootstrap-custom-import";
+@import "bootstrapOverrides";
+@import "~base/utilities/responsiveUtils";
+
+@import "components/common";
+@import "utilities/utilityClasses";
+// @import "utilities/fonts";
+@import "utilities/typography";
+@import "font-awesome/scss/font-awesome";
+@import "~base/components/header";
+@import "~base/components/footer";
+@import "~base/components/hero";
+@import "~base/components/headers";
+@import "~base/components/notification";
+@import "~base/components/pricing";
+@import "~base/components/productTiles";
+@import "~base/components/tabs";
+@import "~base/components/spinner";
+@import "~base/components/tooltip";
+@import "~base/components/breadcrumb";
+@import "~base/components/spinner";
+@import "~base/miniCart";
+@import "~base/components/tooltip";
+@import "~base/components/headerSearch";
+
+:root {
+    --primary-color: #6f8d99;
+    --body-background-color: transparent;
+    --menu-background: #444;
+    --menu-text-color: #fff;
+    --interaction-color: #0070d2;
+    --third-color: #b20000;
+}

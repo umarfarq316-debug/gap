@@ -1,0 +1,83 @@
+@import "bootstrap/scss/functions";
+@import "~base/variables";
+
+$white: #fff !default;
+$black: #000 !default;
+$green: #1acd33 !default;
+// primary is replaced by css variable --skin-primary-color-1
+$primary: #f30000 !default;
+$red: #f30 !default;
+$success: $green !default;
+$danger: $red !default;
+$mint-green: #3ad457 !default;
+
+// Consolidated values
+$grey1: #e4e3e2 !default;
+$grey2: #727272 !default;
+$grey3: #c4c4c4 !default;
+$grey4: #a1a1a1 !default;
+$grey5: #f1f2f6 !default;
+$grey6: #b6b7bd !default;
+$grey7: #333 !default;
+$gray-transparent-1: rgba(0, 0, 0, 0.65) !default;
+$gray-transparent-2: rgba(0, 0, 0, 0.25) !default;
+
+$pale-gray: $grey1 !default;
+$brown-gray: $grey4 !default;
+$light-gray-blue: $grey6 !default;
+$darker-gray: $grey7 !default;
+$dark-gray: $grey7 !default;
+$horizontal-rule-gray: $grey3 !default;
+$hr-border-color: $grey3 !default;
+$menu-link: $black;
+$close-menu-bg: $grey2;
+
+$transparent: transparent;
+
+// Gap colors
+
+// BR Colors
+
+// Font variables
+$font: "Roboto", sans-serif;
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: 544px,
+    md: 769px,
+    lg: 992px,
+    xl: 1200px
+) !default;
+
+$container-max-widths: (
+    md: 720px,
+    lg: 940px,
+    xl: 1140px
+) !default;
+
+$container-max-widths: () !default;
+
+$border-radius: 0.25rem !default;
+$border-radius-lg: $border-radius !default;
+$border-radius-sm: $border-radius !default;
+
+$state-danger-text: #fff !default;
+$alert-success-text: #fff !default;
+
+// Font sizes
+$base16-14px: 0.875em !default;
+
+// Bootstrap overrides
+$body-bg: $grey1 !default;
+$card-cap-bg: $white !default;
+
+// Tabs
+$nav-tabs-border-width: 0 !default;
+$nav-tabs-border-radius: 0 !default;
+$nav-tabs-active-link-hover-bg: transparent !default;
+
+// breadcrumb
+$breadcrumb-bg: transparent !default;
+
+// table border
+$table-border-color: $grey3 !default;
