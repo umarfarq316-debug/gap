@@ -15,12 +15,12 @@
         "prod": "webpack --env production",
         "copy:fonts": "node bin/copy/fonts.js",
         "generate:metadata": "node bin/generate/metadata.js",
-        "lint:js": "osf-linter --linter=JS",
-		"lint:scss": "osf-linter --linter=SCSS",
-		"lint:isml": "osf-linter --linter=ISML",
-		"fix:js": "osf-fixer --fixer=JS",
-		"fix:scss": "osf-fixer --fixer=SCSS",
-		"fix:isml": "osf-fixer --fixer=ISML"
+        "lint:js": "eslint \"cartridges/**/*.js\"",
+        "lint:scss": "stylelint --allow-empty-input \"cartridges/**/*.scss\"",
+        "lint:isml": "isml-linter --build",
+        "fix:js": "eslint --fix \"cartridges/**/*.js\"",
+        "fix:scss": "stylelint --allow-empty-input --fix \"cartridges/**/*.scss\"",
+        "fix:isml": "isml-linter --autofix"
     },
     "cartridges": [
         "app_storefront_base"
@@ -42,7 +42,6 @@
         ]
     },
     "devDependencies": {
-	    "@osf-global/linter": "^4.3.2",
         "@babel/core": "^7.13.16",
         "@babel/plugin-proposal-object-rest-spread": "^7.13.8",
         "@babel/preset-env": "^7.13.15",

@@ -1,1 +1,4 @@
-module.exports = require("@osf-global/linter/config/.stylelintrc");
+module.exports = {
+    extends: "stylelint-config-sass-guidelines",
+    rules: { indentation: 4, "string-quotes": ["double", { avoidEscape: false }] },
+};
