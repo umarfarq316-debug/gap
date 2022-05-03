@@ -4,17 +4,27 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<iscomment>The page meta data will be replaced by rule based content if it's available</iscomment>
+<iscomment>
+    The page meta data will be replaced by rule based content if it's available
+</iscomment>
 <isif condition="${dw.system.System.getInstanceType() != dw.system.System.PRODUCTION_SYSTEM}">
-    <title>${pdict.CurrentPageMetaData.title} | ${Resource.msg('global.site.name', 'version', null)} | ${Resource.msg('global.version.number', 'version', null)}</title>
-<iselse/>
-  <title><isprint value="${pdict.CurrentPageMetaData.title}" encoding="htmlcontent" /></title>
+    <title>
+        ${pdict.CurrentPageMetaData.title} |
+        ${Resource.msg('global.site.name', 'version', null)} |
+        ${Resource.msg('global.version.number', 'version', null)}
+    </title>
+<iselse>
+    <title>
+        <isprint value="${pdict.CurrentPageMetaData.title}" encoding="htmlcontent" />
+    </title>
 </isif>
 
 <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.storename','common',null)}"/>
 <meta name="keywords" content="${pdict.CurrentPageMetaData.keywords ? pdict.CurrentPageMetaData.keywords : Resource.msg('global.storename','common',null)}"/>
 
-<iscomment>Additional Rule based page meta tags</iscomment>
+<iscomment>
+    Additional Rule based page meta tags
+</iscomment>
 <isloop items="${pdict.CurrentPageMetaData.pageMetaTags}" var="pageMetaTag">
     <isif condition="${pageMetaTag.name}">
         <meta name="<isprint value="${pageMetaTag.ID}">" content="<isprint value="${pageMetaTag.content}">">
@@ -38,7 +48,7 @@
     hook for Marketing Cloud connector & other integration which need to inject
     logic or markup into the page header
         IMPORTANT: Note that this hook will be called to cached as well as uncached pages
-        Refrain from calling processing intensive logic in here 
+        Refrain from calling processing intensive logic in here
         do not include shopper specific information.
 </iscomment>
 ${dw.system.HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
