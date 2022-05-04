@@ -54,4 +54,5 @@
         Refrain from calling processing intensive logic in here
         do not include shopper specific information.
 </iscomment>
-${System.HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
+<isset name="HookMgr" value="${require('dw/system/HookMgr')}" scope="page" />
+${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
