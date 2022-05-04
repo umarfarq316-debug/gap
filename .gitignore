@@ -4,9 +4,13 @@
 # Yeoman
 /.yo-repository/
 
+# VSCode
+/.vscode/*.d.ts
+
 # SFRA
-/cartridges/app_storefront_base/cartridge/static/*/css/
-/cartridges/app_storefront_base/cartridge/static/*/js/
+# SFRA
+/cartridges/**/cartridge/static/*/css/
+/cartridges/**/cartridge/static/*/js/
 
 # MacOS
 .DS_Store

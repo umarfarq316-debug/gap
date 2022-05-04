@@ -12,7 +12,6 @@ module.exports = {
         "no-git-conflict": {},
         "no-import-package": {},
         "no-inline-style": {},
-        "no-isscript": {},
         "no-space-only-lines": {},
         "no-tabs": {},
         "no-trailing-spaces": {},
@@ -23,9 +22,8 @@ module.exports = {
         "no-redundant-context": {},
         "leading-iscontent": {},
         "max-depth": {},
-        "no-embedded-isml": {},
         "no-hardcode": {
-            except: ["(", ")", "[", "]", '"', "'", "/", "+", "-", "*", ":", ",", "."],
+            except: ["(", ")", "[", "]", '"', "'", "/", "+", "-", "*", ":", ",", ".", "|"],
         },
         "no-require-in-loop": {},
         "one-element-per-line": {},
@@ -38,7 +36,7 @@ module.exports = {
         "empty-eof": {},
         "align-isset": {},
         "disallow-tags": {
-            values: ["isscript", "br", "style", "iframe"],
+            values: ["br", "style", "iframe"],
         },
         "enforce-security": {},
 
