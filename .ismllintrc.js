@@ -22,9 +22,8 @@ module.exports = {
         "no-redundant-context": {},
         "leading-iscontent": {},
         "max-depth": {},
-        "no-embedded-isml": {},
         "no-hardcode": {
-            except: ["(", ")", "[", "]", '"', "'", "/", "+", "-", "*", ":", ",", "."],
+            except: ["(", ")", "[", "]", '"', "'", "/", "+", "-", "*", ":", ",", ".", "|"],
         },
         "no-require-in-loop": {},
         "one-element-per-line": {},
