@@ -3,12 +3,12 @@
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<isset name="system" value="${require('dw/system/System')}"/>
+<isset name="System" value="${require('dw/system/System')}" scope="page" />
 
 <iscomment>
     The page meta data will be replaced by rule based content if it's available
 </iscomment>
-<isif condition="${system.getInstanceType() != system.PRODUCTION_SYSTEM}">
+<isif condition="${System.getInstanceType() != System.PRODUCTION_SYSTEM}">
     <title>
         ${pdict.CurrentPageMetaData.title} |
         ${Resource.msg('global.site.name', 'version', null)} |
@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="${style.src}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
 </isloop>
 
-<isset name="currentSite" value="${system.Site.current}" scope="page" />
+<isset name="currentSite" value="${System.Site.current}" scope="page" />
 
 <isif condition="${'GoogleVerificationTag' in currentSite.preferences.custom && currentSite.preferences.custom.GoogleVerificationTag!=''}">
     <meta name="google-site-verification" content="<isprint value="${currentSite.preferences.custom.GoogleVerificationTag}"/>" />
@@ -54,4 +54,4 @@
         Refrain from calling processing intensive logic in here
         do not include shopper specific information.
 </iscomment>
-${system.HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
+${System.HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
