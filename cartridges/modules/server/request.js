@@ -301,6 +301,18 @@ function getPageMetaData(pageMetaData) {
 }
 
 /**
+ * set brand flag in session object
+ */
+function setBrandFlag() {
+    var Site = require('dw/system/Site');
+    var themesJSON = JSON.parse(Site.current.preferences.custom.themesJSON);
+    var theme = themesJSON.filter(function(theme){
+        return theme.siteID == Site.current.ID;
+    });
+    session.custom.brand = theme[0].brand;
+}
+
+/**
  * @constructor
  * @classdesc Local instance of request object with customer object in it
  *
@@ -324,6 +336,10 @@ function Request(request, customer, session) {
     this.setLocale = function (localeID) {
         return request.setLocale(localeID);
     };
+    // Setting brand flag in session
+    if (request.httpParameterMap.changeSite.stringValue == 'yes') {
+        setBrandFlag();
+    }
 
     Object.defineProperty(this, 'session', {
         get: function () {

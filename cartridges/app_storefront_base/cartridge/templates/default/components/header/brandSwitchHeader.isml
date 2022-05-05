@@ -2,9 +2,9 @@
     <div class="brand-switch-header">
         <isset name="siteThemes" value="${JSON.parse(dw.system.Site.current.preferences.custom.themesJSON)}" scope="page" />
         <isloop items="${siteThemes}" var="siteTheme">
-            <isset name="urlAction" value="${new dw.web.URLAction('Home-Show', siteTheme.siteID, siteTheme.locale)}" scope="page" />
+            <isset name="switchURL" value="${require('*/cartridge/scripts/helpers/urlHelpers').createBrandSwitchURL(siteTheme)}" scope="page" />
             <span class="brand-switch-${siteTheme.siteID}">
-                <a href="${URLUtils.sessionRedirect(siteTheme.url, URLUtils.url(urlAction))}">
+                <a href="${URLUtils.sessionRedirect(siteTheme.url, switchURL)}">
                     <isprint value="${siteTheme.siteID}" />
                 </a>
             </span>
