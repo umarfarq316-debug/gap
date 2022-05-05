@@ -46,7 +46,8 @@ function appendQueryParams(target, queryParamsToAppend) {
  */
 function createBrandSwitchURL(siteTheme) {
     var URLUtils = require("dw/web/URLUtils");
-    var urlAction = new dw.web.URLAction('Home-Show', siteTheme.siteID, siteTheme.locale);
+    var URLAction = require('dw/web/URLAction');
+    var urlAction = new URLAction('Home-Show', siteTheme.siteID, siteTheme.locale);
     var theUrl = URLUtils.url(urlAction);
     theUrl.append("changeSite", 'yes');
     return theUrl;
