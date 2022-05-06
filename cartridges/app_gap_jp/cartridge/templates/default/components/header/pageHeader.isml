@@ -11,7 +11,9 @@
                 </div>
                 <div class="close-button">
                     <button type="button" class="close" aria-label="${Resource.msg('label.header.banner.close', 'common', null)}">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">
+                            &times;
+                        </span>
                     </button>
                 </div>
             </div>
@@ -34,7 +36,10 @@
                                 <isinclude url="${URLUtils.url('Page-Locale')}" />
                             </div>
                             <button class="navbar-toggler d-md-none" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
-                                &#9776; <span class="hidden-xs-down">Menu</span>
+                                &#9776;
+                                <span class="hidden-xs-down">
+                                    Menu
+                                </span>
                             </button>
                         </div>
                         <div class="pull-right">
