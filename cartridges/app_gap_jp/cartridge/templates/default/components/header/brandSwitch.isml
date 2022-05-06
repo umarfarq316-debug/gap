@@ -1,0 +1,14 @@
+<div class="brand-logo">
+    <div class="brand-switch-header">
+        <isset name="brandSwitch" value="${require('*/cartridge/scripts/helpers/brandSwitch').get()}" scope="page" />
+        <isif condition="${brandSwitch.isDisplay}">
+            <isloop items="${brandSwitch.siteThemes}" var="siteTheme">
+                <span class="brand-switch-${siteTheme.brandName}">
+                    <a href="${siteTheme.sessionRedirectUrl}">
+                        <isprint value="${siteTheme.brandName}" />
+                    </a>
+                </span>
+            </isloop>
+        </isif>
+    </div>
+</div>

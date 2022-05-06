@@ -38,23 +38,7 @@ function appendQueryParams(target, queryParamsToAppend) {
     return resource + '?' + targetQueryString.toString();
 }
 
-/**
- * Creates the brand switcher URL for header brand links
- *
- * @param {Object} siteTheme - theme object for the site
- * @return {string} - Redirect URL to switch to a brand site
- */
-function createBrandSwitchURL(siteTheme) {
-    var URLUtils = require("dw/web/URLUtils");
-    var URLAction = require('dw/web/URLAction');
-    var urlAction = new URLAction('Home-Show', siteTheme.siteID, siteTheme.locale);
-    var theUrl = URLUtils.url(urlAction);
-    theUrl.append("changeSite", 'yes');
-    return theUrl;
-}
-
 module.exports = {
     QueryString: QueryString,
-    appendQueryParams: appendQueryParams,
-    createBrandSwitchURL: createBrandSwitchURL
+    appendQueryParams: appendQueryParams
 };
