@@ -304,12 +304,27 @@ function getPageMetaData(pageMetaData) {
  * set brand flag in session object
  */
 function setBrandFlag(httpParameterMap) {
+    var Site = require("dw/system/Site");
+    var System = require("dw/system/System");
     var Resource = require('dw/web/Resource');
+    var brHostName = Site.current.preferences.custom.brHostName;
+    var gapBrandName = Resource.msg('global.brand.gap', 'common', null);
     var brBrandName = Resource.msg('global.brand.bananarepublic', 'common', null);
-    if (httpParameterMap.isParameterSubmitted('brandID') && httpParameterMap.brandID.stringValue == brBrandName) {
-        session.custom.brand = brBrandName;
+
+    if (System.getInstanceType() == System.PRODUCTION_SYSTEM || Site.current.preferences.custom.enableBrandSwitchByHostname) {
+        if (!empty(brHostName) && request.httpHost == brHostName) {
+            session.custom.brand = brBrandName;
+        } else {
+            session.custom.brand = gapBrandName;
+        }
     } else {
-        session.custom.brand = Resource.msg('global.brand.gap', 'common', null);
+        if (httpParameterMap.isParameterSubmitted('changeSite')) {
+            if (httpParameterMap.isParameterSubmitted('brand')) {
+                session.custom.brand = brBrandName;
+            } else {
+                session.custom.brand = gapBrandName;
+            }
+        }
     }
 }
 
@@ -405,8 +420,6 @@ function Request(request, customer, session) {
     });
 
     // Setting brand flag in session
-    if (this.httpParameterMap.changeSite.stringValue == 'yes') {
-        setBrandFlag(this.httpParameterMap);
-    }
+    setBrandFlag(this.httpParameterMap);
 }
 module.exports = Request;
