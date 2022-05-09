@@ -1,7 +1,5 @@
 <header>
     <isinclude template="/components/header/skipNav" />
-
-    <isinclude template="/components/header/brandSwitchHeader" />
     <div class="header-banner slide-up d-none">
         <div class="container">
             <div class="d-flex justify-content-between">
