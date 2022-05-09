@@ -312,13 +312,14 @@ function setSessionBrandFlag(httpParameterMap) {
     var brBrandName = Resource.msg('global.brand.bananarepublic', 'common', null);
     // Setting brand flag in session on brand switch url request
     if (httpParameterMap.isParameterSubmitted('brand') && 'brand' in session.custom) {
-        if (httpParameterMap.isParameterSubmitted('brand') && httpParameterMap.brand.stringValue == brBrandName) {
+        if (httpParameterMap.brand.stringValue == brBrandName) {
             session.custom.brand = brBrandName;
         } else {
             session.custom.brand = gapBrandName;
         }
     }
-    if (System.getInstanceType() == System.PRODUCTION_SYSTEM || Site.current.preferences.custom.enableBrandSwitchByHostname) {
+    // Add check System.getInstanceType for PROD instance before go-live
+    if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
         if (!empty(brHostName) && request.httpHost == brHostName) {
             session.custom.brand = brBrandName;
         } else {

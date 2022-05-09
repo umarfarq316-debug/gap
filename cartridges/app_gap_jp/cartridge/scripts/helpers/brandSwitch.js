@@ -21,8 +21,8 @@ function generateBrandSwitcherURLs() {
     var urlAction = new URLAction("Home-Show");
     var gapUrl = URLUtils.url(urlAction);
     var brUrl = URLUtils.url(urlAction);
-
-    if (!enableBrandSwitchByHostname || System.getInstanceType() != System.PRODUCTION_SYSTEM) {
+    // Add check System.getInstanceType for PROD instance before go-live
+    if (!enableBrandSwitchByHostname) {
         gapUrl.append("brand", gapBrandName);
         brUrl.append("brand", brBrandName);
     }
