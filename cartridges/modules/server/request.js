@@ -305,7 +305,6 @@ function getPageMetaData(pageMetaData) {
  */
 function setSessionBrandFlag(httpParameterMap) {
     var Site = require("dw/system/Site");
-    var System = require("dw/system/System");
     var Resource = require('dw/web/Resource');
     var brHostName = Site.current.preferences.custom.brHostName;
     var gapBrandName = Resource.msg('global.brand.gap', 'common', null);
