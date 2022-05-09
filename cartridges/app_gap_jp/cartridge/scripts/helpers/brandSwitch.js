@@ -6,45 +6,43 @@ var System = require("dw/system/System");
 var URLUtils = require("dw/web/URLUtils");
 var URLAction = require("dw/web/URLAction");
 
-
 /**
  * Creates an brand switcher model for the header
  * @returns {Object}
  */
-function get() {
+function generateBrandSwitcherURLs() {
     var enableBrandSwitchByHostname = Site.current.preferences.custom.enableBrandSwitchByHostname;
     var gapHostName = Site.current.preferences.custom.gapHostName;
     var brHostName = Site.current.preferences.custom.brHostName;
     var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
-    var siteThemes = [];
+    var gapBrandName = Resource.msg("global.brand.gap", "common", null);
+    var brands = [];
 
     var urlAction = new URLAction("Home-Show");
-    var theUrl = URLUtils.url(urlAction);
-
-    if (System.getInstanceType() != System.PRODUCTION_SYSTEM) {
-        theUrl.append("changeSite", "yes");
-    }
-
-    siteThemes.push({
-        "sessionRedirectUrl": URLUtils.sessionRedirect(gapHostName, theUrl).toString(),
-        "brandName": Resource.msg("global.brand.gap", "common", null)
-    });
+    var gapUrl = URLUtils.url(urlAction);
+    var brUrl = URLUtils.url(urlAction);
 
     if (!enableBrandSwitchByHostname || System.getInstanceType() != System.PRODUCTION_SYSTEM) {
-        theUrl.append("brand", brBrandName);
+        gapUrl.append("brand", gapBrandName);
+        brUrl.append("brand", brBrandName);
     }
 
-    siteThemes.push({
-        "sessionRedirectUrl": URLUtils.sessionRedirect(brHostName, theUrl).toString(),
-        "brandName": brBrandName
+    brands.push({
+        "sessionRedirectUrl": URLUtils.sessionRedirect(gapHostName, gapUrl).toString(),
+        "name": gapBrandName
+    });
+
+    brands.push({
+        "sessionRedirectUrl": URLUtils.sessionRedirect(brHostName, brUrl).toString(),
+        "name": brBrandName
     });
 
     return {
-        siteThemes: siteThemes,
-        isDisplay: gapHostName && brHostName
+        brands: brands,
+        isDisplayed: gapHostName && brHostName
     };
 }
 
 module.exports = {
-    get: get,
+    generateBrandSwitcherURLs: generateBrandSwitcherURLs
 };

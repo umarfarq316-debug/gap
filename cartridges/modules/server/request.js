@@ -303,28 +303,32 @@ function getPageMetaData(pageMetaData) {
 /**
  * set brand flag in session object
  */
-function setBrandFlag(httpParameterMap) {
+function setSessionBrandFlag(httpParameterMap) {
     var Site = require("dw/system/Site");
     var System = require("dw/system/System");
     var Resource = require('dw/web/Resource');
     var brHostName = Site.current.preferences.custom.brHostName;
     var gapBrandName = Resource.msg('global.brand.gap', 'common', null);
     var brBrandName = Resource.msg('global.brand.bananarepublic', 'common', null);
-
-    if (System.getInstanceType() == System.PRODUCTION_SYSTEM || Site.current.preferences.custom.enableBrandSwitchByHostname) {
-        if (!empty(brHostName) && request.httpHost == brHostName) {
-            session.custom.brand = brBrandName;
+    // Setting brand flag in session on brand switch url request
+    if (httpParameterMap.isParameterSubmitted('brand') && 'brand' in session.custom) {
+        if (System.getInstanceType() == System.PRODUCTION_SYSTEM || Site.current.preferences.custom.enableBrandSwitchByHostname) {
+            if (!empty(brHostName) && request.httpHost == brHostName) {
+                session.custom.brand = brBrandName;
+            } else {
+                session.custom.brand = gapBrandName;
+            }
         } else {
-            session.custom.brand = gapBrandName;
-        }
-    } else {
-        if (httpParameterMap.isParameterSubmitted('changeSite')) {
-            if (httpParameterMap.isParameterSubmitted('brand')) {
+            if (httpParameterMap.isParameterSubmitted('brand') && httpParameterMap.brand.stringValue == brBrandName) {
                 session.custom.brand = brBrandName;
             } else {
                 session.custom.brand = gapBrandName;
             }
         }
+    }
+    // Setting brand flag in session for first time
+    if (empty(session.custom.brand)) {
+        session.custom.brand = gapBrandName;
     }
 }
 
@@ -420,6 +424,6 @@ function Request(request, customer, session) {
     });
 
     // Setting brand flag in session
-    setBrandFlag(this.httpParameterMap);
+    setSessionBrandFlag(this.httpParameterMap);
 }
 module.exports = Request;
