@@ -2,7 +2,6 @@
 
 var Site = require("dw/system/Site");
 var Resource = require("dw/web/Resource");
-var System = require("dw/system/System");
 var URLUtils = require("dw/web/URLUtils");
 var URLAction = require("dw/web/URLAction");
 
