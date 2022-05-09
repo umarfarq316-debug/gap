@@ -301,6 +301,37 @@ function getPageMetaData(pageMetaData) {
 }
 
 /**
+ * set brand flag in session object
+ */
+function setSessionBrandFlag(httpParameterMap) {
+    var Site = require("dw/system/Site");
+    var Resource = require('dw/web/Resource');
+    var brHostName = Site.current.preferences.custom.brHostName;
+    var gapBrandName = Resource.msg('global.brand.gap', 'common', null);
+    var brBrandName = Resource.msg('global.brand.bananarepublic', 'common', null);
+    // Setting brand flag in session on brand switch url request
+    if (httpParameterMap.isParameterSubmitted('brand') && 'brand' in session.custom) {
+        if (httpParameterMap.brand.stringValue == brBrandName) {
+            session.custom.brand = brBrandName;
+        } else {
+            session.custom.brand = gapBrandName;
+        }
+    }
+    // Add check System.getInstanceType for PROD instance before go-live
+    if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
+        if (!empty(brHostName) && request.httpHost == brHostName) {
+            session.custom.brand = brBrandName;
+        } else {
+            session.custom.brand = gapBrandName;
+        }
+    }
+    // Setting brand flag in session for first time
+    if (empty(session.custom.brand)) {
+        session.custom.brand = gapBrandName;
+    }
+}
+
+/**
  * @constructor
  * @classdesc Local instance of request object with customer object in it
  *
@@ -390,5 +421,8 @@ function Request(request, customer, session) {
             return getPageMetaData(request.pageMetaData);
         }
     });
+
+    // Setting brand flag in session
+    setSessionBrandFlag(this.httpParameterMap);
 }
 module.exports = Request;

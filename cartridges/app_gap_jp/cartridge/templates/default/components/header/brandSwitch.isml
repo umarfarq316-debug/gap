@@ -1,0 +1,14 @@
+<div class="brand-logo">
+    <div class="brand-switch-header">
+        <isset name="brandSwitch" value="${require('*/cartridge/scripts/helpers/brandSwitch').generateBrandSwitcherURLs()}" scope="page" />
+        <isif condition="${brandSwitch.isDisplayed}">
+            <isloop items="${brandSwitch.brands}" var="brand">
+                <span class="brand-switch-${brand.name}">
+                    <a href="${brand.sessionRedirectUrl}">
+                        <isprint value="${brand.name}" />
+                    </a>
+                </span>
+            </isloop>
+        </isif>
+    </div>
+</div>
