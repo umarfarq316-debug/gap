@@ -38,7 +38,7 @@
                             <button class="navbar-toggler d-md-none" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
                                 <isprint value="${'&#9776;'}" encoding="off" />
                                 <span class="hidden-xs-down">
-                                    Menu
+                                    <isprint value="${'Menu'}" />
                                 </span>
                             </button>
                         </div>
