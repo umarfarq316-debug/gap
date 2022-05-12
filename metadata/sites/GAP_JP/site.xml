@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site xmlns="http://www.demandware.com/xml/impex/site/2007-04-30" site-id="GAP_JP">
+    <name>GapJP</name>
+    <description>Multi brand site for GAP and BR</description>
+    <currency>JPY</currency>
+    <taxation>gross</taxation>
+    <brand>GAP</brand>
+    <custom-cartridges>app_gap_jp:app_storefront_base</custom-cartridges>
+    <storefront-status>protected</storefront-status>
+    <storefront-password>$s0$b0401$RRlHFMICPUzQsk9lSpMqMQ==$WnDQjtIa6Gi6Fs1Bw6Udc8i7AmPaCJ6G6LKsbGKEJko=</storefront-password>
+</site>
+

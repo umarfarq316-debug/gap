@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences xmlns="http://www.demandware.com/xml/impex/preferences/2007-03-31">
+    <standard-preferences>
+        <all-instances>
+            <preference preference-id="AccountNumberRetentionDays">30</preference>
+            <preference preference-id="AddProductToBasketBehavior">IncrementQuantities</preference>
+            <preference preference-id="CouponGeneratorIncludeDashes">true</preference>
+            <preference preference-id="CouponGeneratorIncludeVowels">true</preference>
+            <preference preference-id="EnableSiteOrderNumbers">false</preference>
+            <preference preference-id="IntegrationOrderCenterIncludeSite">true</preference>
+            <preference preference-id="SiteCatalog">storefront-catalog-jp</preference>
+            <preference preference-id="SiteCurrencies">JPY</preference>
+            <preference preference-id="SiteCustomerList">GapJP</preference>
+            <preference preference-id="SiteDefaultLocale">ja_JP</preference>
+            <preference preference-id="SiteInventoryList">inventory_jp</preference>
+            <preference preference-id="SiteLibrary">GAP_JP</preference>
+            <preference preference-id="SiteLocales">ja_JP:default</preference>
+            <preference preference-id="SitePriceBooks">jp-sales-yen:jp_standard_yen</preference>
+            <preference preference-id="SiteTimezone">Japan</preference>
+            <preference preference-id="StorefrontOrderAccess">customer_or_session_match</preference>
+            <preference preference-id="StorefrontOrderFiltering">true</preference>
+            <preference preference-id="StorefrontURLsEnabled">true</preference>
+        </all-instances>
+    </standard-preferences>
+    <custom-preferences>
+        <all-instances/>
+        <development>
+            <preference preference-id="enableBrandSwitchByHostname">false</preference>
+        </development>
+        <staging/>
+        <production/>
+    </custom-preferences>
+</preferences>
+
