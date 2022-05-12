@@ -21,31 +21,11 @@
             <preference preference-id="StorefrontOrderFiltering">true</preference>
             <preference preference-id="StorefrontURLsEnabled">true</preference>
         </all-instances>
-        <development>
-            <preference preference-id="ExternallyPublishProductIndex">false</preference>
-            <preference preference-id="MergedVariationGroupsDisplayMode">false</preference>
-            <preference preference-id="RobotsTxtContent"/>
-            <preference preference-id="RobotsTxtMode">Cartridge</preference>
-        </development>
-        <staging>
-            <preference preference-id="ExternallyPublishProductIndex">false</preference>
-            <preference preference-id="MergedVariationGroupsDisplayMode">false</preference>
-            <preference preference-id="RobotsTxtContent"/>
-            <preference preference-id="RobotsTxtMode">Cartridge</preference>
-        </staging>
-        <production>
-            <preference preference-id="ExternallyPublishProductIndex">false</preference>
-            <preference preference-id="MergedVariationGroupsDisplayMode">false</preference>
-            <preference preference-id="RobotsTxtContent"/>
-            <preference preference-id="RobotsTxtMode">Cartridge</preference>
-        </production>
     </standard-preferences>
     <custom-preferences>
         <all-instances/>
         <development>
-            <preference preference-id="brHostName">demo-ap01-gap.demandware.net</preference>
             <preference preference-id="enableBrandSwitchByHostname">false</preference>
-            <preference preference-id="gapHostName">demo-ap01-gap.demandware.net</preference>
         </development>
         <staging/>
         <production/>
