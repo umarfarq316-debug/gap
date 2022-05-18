@@ -1,5 +1,8 @@
 "use strict";
 
+var URLUtils = require("dw/web/URLUtils");
+var Resource = require("dw/web/Resource");
+
 /**
  * Get Current Brand ID from session
  * @returns {String}
@@ -8,12 +11,16 @@ function getActiveBrandId() {
     return session.custom.brand ? session.custom.brand.toLowerCase() : null;
 }
 
+function isGAPBrand() {
+    return session.custom.brand == Resource.msg("global.brand.gap", "common", null);
+}
+
 function getBrandStyleSheet() {
-    return require("dw/web/URLUtils").staticURL("css/" + getActiveBrandId() + ".css");
+    return URLUtils.staticURL("css/" + getActiveBrandId() + ".css");
 }
 
 function getBrandScript() {
-    return require("dw/web/URLUtils").staticURL("js/" + getActiveBrandId() + ".js");
+    return URLUtils.staticURL("js/" + getActiveBrandId() + ".js");
 }
 
 function getBrandPath(path) {
@@ -29,5 +36,6 @@ module.exports = {
     getActiveBrandId: getActiveBrandId,
     getBrandStyleSheet: getBrandStyleSheet,
     getBrandScript: getBrandScript,
-    getBrandPath: getBrandPath
+    getBrandPath: getBrandPath,
+    isGAPBrand: isGAPBrand
 };
