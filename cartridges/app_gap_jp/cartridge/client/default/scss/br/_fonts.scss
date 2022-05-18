@@ -1,0 +1,56 @@
+// Helvetica font family
+
+@font-face {
+    font-family: "Lynstone";
+    src: 
+        url("../../fonts/lynstone/lynstone-regular_copy-webfont.ttf") format("ttf"),
+        url("../../fonts/lynstone/lynstone-regular_copy-webfont.woff") format("woff"),
+        url("../../fonts/lynstone/lynstone-regular_copy-webfont.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lynstone";
+    src: 
+        url("../../fonts/lynstone/lynstone-semibold_copy-webfont.ttf") format("ttf"),
+        url("../../fonts/lynstone/lynstone-semibold_copy-webfont.woff") format("woff"),
+        url("../../fonts/lynstone/lynstone-semibold_copy-webfont.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lynstone";
+    src: 
+        url("../../fonts/lynstone/lynstone-bold_copy-webfont.ttf") format("ttf"),
+        url("../../fonts/lynstone/lynstone-bold_copy-webfont.woff") format("woff"),
+        url("../../fonts/lynstone/lynstone-bold_copy-webfont.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Banana";
+    src: 
+        url("../../fonts/banana/Banana-Regular.ttf") format("ttf"),
+        url("../../fonts/banana/Banana-Regular.woff") format("woff"),
+        url("../../fonts/banana/Banana-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Banana";
+    src: 
+        url("../../fonts/banana/Banana-Italic.ttf") format("ttf"),
+        url("../../fonts/banana/Banana-Italic.woff") format("woff"),
+        url("../../fonts/banana/Banana-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}

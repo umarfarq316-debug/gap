@@ -1,0 +1,66 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<iscomment>
+    Mandatory information for the modal
+    m_id: string with the ID to be used by the modal
+    m_title_a11y: string with the title that will be used to describe the modal content - will be hidden (a11y purposes) or displayed
+</iscomment>
+<isset name="m_id"                    value="${pdict.m_id || ''}"                    scope="page"/>
+<isset name="m_title_a11y"            value="${pdict.m_title_a11y || ''}"            scope="page" />
+<iscomment>
+    Mandatory to have at least one
+    m_plain_content: populate with plain content
+    m_content_asset_id: adds the id to the content asset that could be used
+    m_template_content: adds the path to the template that could be used
+</iscomment>
+<isset name="m_plain_content"         value="${pdict.m_plain_content}"               scope="page"/>
+<isset name="m_template_content"      value="${pdict.m_template_content}"            scope="page"/>
+<isset name="m_template_footer"       value="${pdict.m_template_footer}"             scope="page"/>
+<isset name="m_content_asset_id"      value="${pdict.m_content_asset_id}"            scope="page"/>
+<iscomment>
+    Optional information for the modal
+    m_data_attrs: string with the data attributes to be used by the modal
+    m_classlist: string with the classes to be used by the modal
+    m_closebutton_classlist: string with the classes to be used by the modal close button
+    m_title_show: boolean if the title will be visible or hidden
+</iscomment>
+<isset name="m_data_attrs"            value="${pdict.m_data_attrs || ''}"            scope="page"/>
+<isset name="m_classlist"             value="${pdict.m_classlist || ''}"             scope="page"/>
+<isset name="m_header_classlist"      value="${pdict.m_header_classlist || ''}"      scope="page"/>
+<isset name="m_closebutton_classlist" value="${pdict.m_closebutton_classlist || ''}" scope="page"/>
+<isset name="m_title_show"            value="${pdict.m_title_show || false}"         scope="page" />
+<isset name="m_is_minimodal"          value="${pdict.m_is_minimodal || false}"       scope="page" />
+
+<div class="modal fade pr-0" id="${m_id}" ${m_data_attrs} tabindex="-1" role="dialog" aria-labelledby="${m_id + '-label'}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered ${m_classlist} ${m_is_minimodal ? 'mini-modal' : ''}" role="document">
+        <div class="modal-content">
+            <div class="gap-modal-header d-flex align-items-center justify-content-between ${m_header_classlist}">
+                <p class="modal-title ${m_title_show ? '' : 'sr-only'}" id="${m_id + '-label'}">
+                    <button type="button" class="close-icon" data-dismiss="modal" aria-label="${Resource.msg("button.close", "search", null)}">
+                        <isinlinesvg svg_src="icon-chevron-left" svg_width="20" />
+                    </button>
+
+                    ${m_title_a11y}
+                </p>
+                <button type="button" class="close ${m_closebutton_classlist}" data-dismiss="modal" aria-label="${Resource.msg("button.close", "search", null)}">
+                    <isinlinesvg svg_src="icon-clear" svg_width="18" />
+                </button>
+            </div>
+            <div class="modal-body gap-modal-body">
+                <isif condition="${m_plain_content != null}">
+                    <isprint value="${m_plain_content}" encoding="off"/>
+                </isif>
+                <isif condition="${m_content_asset_id != null}">
+                    <iscontentasset aid="${m_content_asset_id}"/>
+                </isif>
+                <isif condition="${m_template_content != null}">
+                    <isinclude template="${m_template_content}"/>
+                </isif>
+            </div>
+            <div class="modal-footer">
+                <isif condition="${m_template_footer}">
+                    <isinclude template="${m_template_footer}"/>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

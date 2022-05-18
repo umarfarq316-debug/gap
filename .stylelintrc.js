@@ -9,6 +9,7 @@ module.exports = {
         'selector-no-qualifying-type': null,
         'property-no-vendor-prefix': null,
         'value-no-vendor-prefix': null,
-        'selector-max-compound-selectors': 5
+        'selector-max-compound-selectors': 5,
+        'max-nesting-depth': 5
     },
 };

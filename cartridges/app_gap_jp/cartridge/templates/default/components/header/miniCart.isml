@@ -1,0 +1,10 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="minicart-total hide-link-med">
+    <a class="minicart-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-label="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-haspopup="true">
+        <isinlinesvg svg_src="icon-cart" svg_width="24" />
+        <span class="minicart-quantity">
+            <isprint value="${pdict.quantityTotal}" formatter="##" />
+        </span>
+    </a>
+</div>
+<div class="popover popover-bottom"></div>

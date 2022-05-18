@@ -1,0 +1,116 @@
+<ismodule template="/components/content/contentAsset"
+    name="contentasset"
+    attribute="aid"
+/>
+
+<iscomment>
+    Renders the button
+
+    params:
+        b_label: Button text
+        b_type: Button type
+        b_value: Button value
+        b_name: Button name
+        b_addclass: Classlist of the button to be rendered
+        b_attributes: Any other attributes to be rendered (ex: disabled)
+</iscomment>
+<ismodule template="/components/button/button"
+    name="button"
+    attribute="b_label"
+    attribute="b_type"
+    attribute="b_value"
+    attribute="b_name"
+    attribute="b_addclass"
+    attribute="b_attributes"
+/>
+
+<iscomment>
+    Module for inlining SVGs
+
+    params:
+    svg_src: Icon source name
+    svg_width: Icon width
+</iscomment>
+<ismodule template="util/inlinesvg"
+    name="inlinesvg"
+    attribute="svg_src"
+    attribute="svg_width"
+/>
+
+<iscomment>
+    Renders the alert
+
+    params:
+    al_text: Alert text
+    al_type: Alert type (ex: ['success', 'error'])
+    al_close: Option to add close button (ex: ['true', 'false'])
+    al_classlist: container classes
+    al_data_attrs: container data attributes
+    al_data_attr_action: action data attribute for close button
+    al_hideAlert: boolean used to hide/show alert
+    al_custom_icon: custom icon that will overwrite the falback ones
+</iscomment>
+<ismodule template="/components/alert/alert"
+    name="alert"
+    attribute="al_text"
+    attribute="al_type"
+    attribute="al_close"
+    attribute="al_classlist"
+    attribute="al_data_attrs"
+    attribute="al_data_attr_action"
+    attribute="al_hideAlert"
+    attribute="al_custom_icon"
+/>
+
+<iscomment>
+    Renders the modal
+
+    params:
+    m_id: modal ID
+    m_title_a11y: modal title
+    m_plain_content: populate with plain content
+    m_content_asset_id: populate with asset content, based on assed id
+    m_template_content: populate with template content, based on template path
+    m_data_attrs: modal data attributes
+    m_classlist: modal classes
+    m_closebutton_classlist: modal close button classes
+    m_title_show: boolean if the title will be visible or hidden
+</iscomment>
+<ismodule template="/components/modal/modal"
+    name="modal"
+    attribute="m_id"
+    attribute="m_title_a11y"
+    attribute="m_plain_content"
+    attribute="m_content_asset_id"
+    attribute="m_template_content"
+    attribute="m_template_footer"
+    attribute="m_data_attrs"
+    attribute="m_classlist"
+    attribute="m_header_classlist"
+    attribute="m_closebutton_classlist"
+    attribute="m_title_show"
+    attribute="m_is_minimodal"
+/>
+
+<iscomment>
+    Renders the picture tag
+
+    params:
+    p_desktop_src: img SRC on desktop
+    p_mobile_src: img SRC on mobile
+    p_focal_point_x: focal points object
+    p_class: additional class for the picture wrapper
+    p_img_class: additional class for the img element
+</iscomment>
+<ismodule template="util/picture"
+    name="picture"
+    attribute="p_desktop_src"
+    attribute="p_mobile_src"
+    attribute="p_focal_point_x"
+    attribute="p_focal_point_y"
+    attribute="p_class"
+    attribute="p_img_class"
+    attribute="p_alt"
+    attribute="p_title"
+    attribute="p_data_attrs"
+/>

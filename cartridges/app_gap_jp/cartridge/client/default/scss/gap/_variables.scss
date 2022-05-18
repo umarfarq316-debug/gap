@@ -1,0 +1,51 @@
+// font-awesome font file locations in relation to target location of the css file.
+$fa-font-path: "../fonts" !default;
+
+// flag icons location in relation to target location of the css file.
+$flag-icon-css-path: "../fonts/flags/" !default;
+
+// Font variables
+$font-primary: "Helvetica", sans-serif;
+$font-secondary: $font-primary;
+$font: $font-primary;
+
+// Colors
+$white: #fff;
+$black: #000;
+$red: #c23934;
+$dark-red: #d00000;
+$azure: #0080ff;
+$pink: #ffc0cb;
+$nero: #2b2b2b;
+$bright-gray: #e6e9ef;
+$dark-gray: #222;
+$davy: #555;
+$cyan: #002554;
+$smoke-white: #f2f2f2;
+
+//Bootstrap variable
+$container-max-widths: (
+    sm: 100%,
+    md: 100%,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1440px
+) !default;
+$grid-gutter-widths: (
+    xs: 32px,
+    md: 48px
+);
+$font-size-root: 10px !default;
+$grid-gutter-width: map-get($grid-gutter-widths, xs);
+$body-color: $nero;
+$nav-link-color: $nero;
+$nav-link-hover-color: $nero;
+
+//Skin Variables
+$header-banner-bg: $nero;
+$header-promo-bg: $cyan;
+$header-search-bg: $smoke-white;
+$menu-link-color: $nero;
+$close-menu-bg: $black;
+$cart-qty-bg: $dark-red;
+

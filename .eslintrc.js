@@ -15,7 +15,7 @@ module.exports = {
         "func-style": "off",
         "global-require": "off",
         "keyword-spacing": ["error", { before: true, after: true }],
-        "linebreak-style": ["error", "unix"],
+        "linebreak-style": 0,
         "no-bitwise": "off",
         "no-plusplus": "off",
         "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
@@ -29,4 +29,8 @@ module.exports = {
         "space-before-function-paren": ["error", { anonymous: "always", named: "never", asyncArrow: "always" }],
         "space-in-parens": ["error", "never"],
     },
+    "globals": {
+        "$": true,
+        "session": true
+    }
 };

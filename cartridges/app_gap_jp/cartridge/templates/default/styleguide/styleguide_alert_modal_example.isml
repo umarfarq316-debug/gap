@@ -1,0 +1,20 @@
+<div class="modal-inner-content text-center">
+    <div class="alert-content d-flex">
+        <isinlinesvg svg_src="icon-alert" svg_width="30" />
+        <p>
+            <isprint value="${'This is an alert modal. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'}" encoding="on" />
+        </p>
+    </div>
+</div>
+<div class="modal-footer d-flex flex-md-row flex-sm-column justify-content-center">
+    <isbutton
+        b_type="button"
+        b_label="Example"
+        b_addclass="simple-link"
+    />
+    <isbutton
+        b_type="button"
+        b_label="Example"
+        b_addclass=""
+    />
+</div>

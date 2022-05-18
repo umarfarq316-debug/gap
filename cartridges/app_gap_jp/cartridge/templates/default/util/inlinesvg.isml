@@ -1,0 +1,17 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+
+<iscomment>
+    Renders an SVG
+    params:
+    svg_src: SVG src name
+    svg_width: string with the SVG width (20px it's default)
+    svg_data_attrs: string with the data attributes to be used on the svg wrapper
+</iscomment>
+
+<isset name="svg_src" value="${pdict.svg_src || ''}" scope="page" />
+<isset name="svg_width" value="${!empty(pdict.svg_width) ? pdict.svg_width + 'px' : '20px'}" scope="page" />
+<isset name="svg_data_attrs" value="${pdict.svg_data_attrs || ''}" scope="page"/>
+
+<span class="icon svg-wrapper svg-${svg_src}" style="width:${svg_width};" ${svg_data_attrs}>
+    <isprint value="${require('~/cartridge/scripts/svgicons').getIcon(svg_src)}" encoding="off" />
+</span>

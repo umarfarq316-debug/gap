@@ -1,0 +1,35 @@
+
+h1,
+h2,
+h3,
+.like-a-h1,
+.like-a-h2,
+.like-a-h3,
+.like-a-h4 {
+    font-family: $font-primary;
+    font-weight: 700;
+    color: $black;
+}
+
+h1,
+.like-a-h1 {
+    font-size: rem-calc(36);
+    letter-spacing: -0.72px;
+}
+
+h2,
+.like-a-h2 {
+    font-size: rem-calc(25);
+    letter-spacing: -0.64px;
+}
+
+h3,
+.like-a-h3 {
+    font-size: rem-calc(20);
+    letter-spacing: -0.21px;
+}
+
+h4,
+.like-a-h4 {
+    font-size: rem-calc(18);
+}

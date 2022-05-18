@@ -4,6 +4,7 @@ var Site = require("dw/system/Site");
 var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var URLAction = require("dw/web/URLAction");
+var BrandHelper = require("*/cartridge/scripts/helpers/brand");
 
 /**
  * Creates an brand switcher model for the header
@@ -28,12 +29,14 @@ function generateBrandSwitcherURLs() {
 
     brands.push({
         "sessionRedirectUrl": URLUtils.sessionRedirect(gapHostName, gapUrl).toString(),
-        "name": gapBrandName
+        "name": gapBrandName,
+        "active": BrandHelper.getActiveBrandId() == gapBrandName ? true : false
     });
 
     brands.push({
         "sessionRedirectUrl": URLUtils.sessionRedirect(brHostName, brUrl).toString(),
-        "name": brBrandName
+        "name": brBrandName,
+        "active": BrandHelper.getActiveBrandId() == brBrandName ? true : false
     });
 
     return {

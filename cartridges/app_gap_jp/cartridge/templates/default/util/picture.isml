@@ -1,0 +1,33 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+
+<iscomment>
+Renders the picture
+
+params:
+    p_class: additional class
+    p_img_class: img tag class
+    p_desktop_src: desktop image SRC
+    p_tablet_src: tablet image SRC
+    p_mobile_src: mobile image SRC
+    p_focal_point_x: Image Focal point X access value
+    p_focal_point_y: Image Focal point Y access value
+    p_alt: ALT attribute
+    p_title: TITLE attribute
+</iscomment>
+
+<isset name="p_data_attrs" value="${pdict.p_data_attrs || ''}" scope="page"/>
+
+<picture class="picture ${!empty(pdict.p_class) && pdict.p_class ? pdict.p_class : ''}">
+    <source srcset="${pdict.p_desktop_src || ''}" media="(min-width: 1280px)"/>
+    <source srcset="${pdict.p_tablet_src || ''}" media="(min-width: 767px)"/>
+    <source srcset="${pdict.p_mobile_src || ''}" media="(min-width: 320px)"/>
+    <img
+        data-gtm="${!empty(pdict.p_gtm) && pdict.p_gtm ? pdict.p_gtm : ''}"
+        class="picture-img ${!empty(pdict.p_img_class) && pdict.p_img_class ? pdict.p_img_class : ''}"
+        src="${pdict.p_desktop_src || ''}"
+        alt="${pdict.p_alt}"
+        title="${!empty(pdict.p_title) ? pdict.p_title : pdict.p_alt}"
+        style="${pdict.p_focal_point_x ? '--focal-point-x:' + pdict.p_focal_point_x + ';' : ''}${pdict.p_focal_point_y ? '--focal-point-y:' + pdict.p_focal_point_y + ';' : ''}"
+        loading="lazy"
+        ${p_data_attrs} />
+</picture>

@@ -1,68 +1,80 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <header>
     <isinclude template="/components/header/skipNav" />
 
-    <isinclude template="/components/header/brandSwitch" />
-    <div class="header-banner slide-up d-none">
+    <div class="header-banner">
         <div class="container">
-            <div class="d-flex justify-content-between">
-                <div></div>
-                <div class="content">
-                    <isslot id="header-banner-m" description="Slot above the site header" context="global" />
+            <div class="row">
+                <div class="col-6 col-lg-auto col-xl-4 order-lg-0">
+                    <isinclude template="/components/header/brandSwitch" />
                 </div>
-                <div class="close-button">
-                    <button type="button" class="close" aria-label="${Resource.msg('label.header.banner.close', 'common', null)}">
-                        <span aria-hidden="true">
-                            &times;
-                        </span>
-                    </button>
+                <div class="col-6 col-lg-auto col-xl-4 order-lg-2 d-flex align-items-center justify-content-end">
+                    <div class="header-banner-links d-flex">
+                        <ul class="d-none d-lg-flex align-items-center">
+                            <li>
+                                <a href="">
+                                    <isprint value="${'ストア検索'}" encoding="on" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href="">
+                                    <isprint value="${'ニュース'}" encoding="on" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href="">
+                                    <isprint value="${'Help/FAQ'}" encoding="on" />
+                                </a>
+                            </li>
+                        </ul>
+                        <isinclude url="${URLUtils.url('Account-Header')}" />
+                    </div>
+                </div>
+                <div class="header-banner-promo col-12 col-lg-auto col-xl-4 order-lg-1 d-flex align-items-center justify-content-center">
+                    <isslot id="header-banner-m" description="Slot above the site header" context="global" />
                 </div>
             </div>
         </div>
     </div>
-    <nav role="navigation">
-        <div class="header container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="navbar-header brand">
+    <div class="navbar-header">
+        <div class="container">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-3 mobile-menu d-lg-none">
+                    <button class="navbar-toggler" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                        <isprint value="${'&#9776;'}" encoding="off" />
+                        <span class="hidden-xs-down">
+                            <isprint value="${'Menu'}" />
+                        </span>
+                    </button>
+                </div>
+                <div class="col-6 col-lg-auto text-center">
+                    <div class="header-logo">
                         <a class="logo-home" href="${URLUtils.url('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
-                            <img class="hidden-md-down" src="${URLUtils.staticURL('/images/logo.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
-                            <img class="d-lg-none" src="${URLUtils.staticURL('/images/logo-small.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
+                            <img src="${URLUtils.staticURL('/images/logo/' + brandHelper.getActiveBrandId() + '.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
                         </a>
                     </div>
-                    <div class="navbar-header">
-                        <div class="pull-left">
-                            <div class="hidden-md-down">
-                                <isinclude url="${URLUtils.url('Account-Header')}" />
-                                <isinclude url="${URLUtils.url('Page-Locale')}" />
-                            </div>
-                            <button class="navbar-toggler d-md-none" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
-                                <isprint value="${'&#9776;'}" encoding="off" />
-                                <span class="hidden-xs-down">
-                                    <isprint value="${'Menu'}" />
-                                </span>
-                            </button>
+                </div>
+                <div class="col-6 main-menu navbar-toggleable-lg menu-toggleable-left multilevel-dropdown d-none d-lg-block" id="sg-navbar-collapse">
+                    <nav class="header-nav">
+                        <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}"/>
+                    </nav>
+                </div>
+                <div class="col-3 col-lg-4 d-flex justify-content-between">
+                    <div class="search d-none d-lg-block">
+                        <isinclude template="components/header/search" />
+                    </div>
+                    <div class="header-links">
+                        <div class="wishlist">
+                            <a class="wishlist-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msg('wishlist','common',null)}" aria-label="${Resource.msg('wishlist','common',null)}" aria-haspopup="true">
+                                <isinlinesvg svg_src="icon-heart" svg_width="21" />
+                            </a>
                         </div>
-                        <div class="pull-right">
-                            <div class="search hidden-xs-down">
-                                <isinclude template="components/header/search" />
-                            </div>
-                            <div class="minicart" data-action-url="${URLUtils.url('Cart-MiniCartShow')}">
-                                <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
-                            </div>
+                        <div class="minicart" data-action-url="${URLUtils.url('Cart-MiniCartShow')}">
+                            <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="main-menu navbar-toggleable-sm menu-toggleable-left multilevel-dropdown d-none d-md-block" id="sg-navbar-collapse">
-            <div class="container">
-                <div class="row">
-                    <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}"/>
-                </div>
-            </div>
-        </div>
-        <div class="search-mobile d-sm-none">
-            <isinclude template="components/header/search" />
-        </div>
-    </nav>
+    </div>
 </header>

@@ -1,0 +1,36 @@
+// Helvetica font family
+
+@font-face {
+    font-family: "Helvetica";
+    src: 
+        url("../../fonts/helvetica/HelveticaNeue.ttf") format("ttf"),
+        url("../../fonts/helvetica/HelveticaNeue.woff") format("woff"),
+        url("../../fonts/helvetica/HelveticaNeue.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Helvetica";
+    src: 
+        url("../../fonts/helvetica/HelveticaNeue-Medium.ttf") format("ttf"),
+        url("../../fonts/helvetica/HelveticaNeue-Medium.woff") format("woff"),
+        url("../../fonts/helvetica/HelveticaNeue-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Helvetica";
+    src: 
+        url("../../fonts/helvetica/HelveticaNeue-Bold.ttf") format("ttf"),
+        url("../../fonts/helvetica/HelveticaNeue-Bold.woff") format("woff"),
+        url("../../fonts/helvetica/HelveticaNeue-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@import "font-awesome/scss/font-awesome";

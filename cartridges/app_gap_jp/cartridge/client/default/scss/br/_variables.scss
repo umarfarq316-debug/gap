@@ -1,0 +1,23 @@
+// font-awesome font file locations in relation to target location of the css file.
+$fa-font-path: "../fonts" !default;
+
+// flag icons location in relation to target location of the css file.
+$flag-icon-css-path: "../fonts/flags/" !default;
+
+// Font variables
+$font-primary: "Lynstone", sans-serif;
+$font-secondary: "Banana";
+$font: $font-primary;
+
+//Bootstrap variable
+$font-size-base: 1.4rem !default;
+$grid-gutter-width: 1.6rem !default;
+
+// Colors
+$ivory: #231f20;
+$transparent: "transparent";
+
+//Skin Variables
+$header-banner-bg: $ivory;
+$header-promo-bg: $transparent;
+$header-search-bg: $transparent;

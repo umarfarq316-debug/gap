@@ -1,0 +1,25 @@
+$global-font-size: 16;
+
+@function rem($size, $base) {
+    @return $size / $base * 1rem;
+}
+
+@function rem-calc($values, $base: null) {
+    $rem-values: ();
+    $count: length($values);
+
+    // If no base is defined, defer to the global font size
+    @if $base == null {
+        $base: $global-font-size;
+    }
+
+    @if $count == 1 {
+        @return rem($values, 16);
+    }
+
+    @for $i from 1 through $count {
+        $rem-values: append($rem-values, rem(nth($values, $i), $base));
+    }
+
+    @return $rem-values;
+}

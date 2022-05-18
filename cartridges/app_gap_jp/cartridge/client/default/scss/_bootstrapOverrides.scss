@@ -1,1 +1,8 @@
-@import "~base/bootstrapOverrides";
+@each $breakpoint, $gutter in $grid-gutter-widths {
+    @include media-breakpoint-up($breakpoint) {
+        .container,
+        .container .row {
+            --#{$prefix}gutter-x: #{$gutter};
+        }
+    }
+}

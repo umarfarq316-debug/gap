@@ -1,0 +1,46 @@
+<isinclude template="/components/modules" sf-toolkit="off"/>
+
+<iscomment>
+    Mandatory information for alert
+    al_text: set alert text
+
+    Optional information for alert
+    al_type: set alert type
+    al_close: show alert close button when it's set to 'true'
+    al_classlist: container classes
+    al_data_attrs: container data attributes
+    al_data_attr_action: action data attribute for close button
+    al_hideAlert: boolean used to hide/show alert
+    al_custom_icon: custom icon that will overwrite the falback ones
+</iscomment>
+
+<isset name="al_type"              value="${pdict.al_type || 'default'}"          scope="page" />
+<isset name="al_hideAlert"         value="${pdict.al_hideAlert || false}"         scope="page" />
+<isset name="al_close"             value="${pdict.al_close || false}"             scope="page" />
+<isset name="al_classlist"         value="${pdict.al_classlist || ''}"            scope="page" />
+<isset name="al_data_attrs"        value="${pdict.al_data_attrs || ''}"           scope="page" />
+<isset name="al_text"              value="${pdict.al_text || ''}"                 scope="page" />
+<isset name="al_text_encoding_off" value="${pdict.al_text_encoding_off || false}" scope="page" />
+<isset name="al_custom_icon"       value="${pdict.al_custom_icon || ''}"          scope="page" />
+
+<isif condition="${!al_hideAlert}">
+    <div class="alert gap-alert gap-alert-${al_type} ${al_close === 'true' ? 'alert-dismissible' : '' } fade show ${al_classlist}" ${al_data_attrs} role="alert">
+        <isif condition="${al_type === 'warning'}">
+            <isinlinesvg svg_src="${al_custom_icon ? al_custom_icon : 'icon-popover-warning'}" svg_width="18" />
+        <iselseif condition="${al_type === 'error'}">
+            <isinlinesvg svg_src="${al_custom_icon ? al_custom_icon : 'icon-popover-error'}" svg_width="18" />
+        </isif>
+        <span class="gap-alert-message">
+            <isif condition="${al_text_encoding_off}">
+                <isprint value="${al_text}" encoding="off" />
+            <iselse>
+                ${al_text}
+            </isif>
+        </span>
+        <isif condition="${al_close === 'true'}">
+            <button type="button" class="close gap-alert-close" data-dismiss="alert" aria-label="${Resource.msg("button.close", "search", null)}" data-action="${pdict.al_data_attr_action}">
+                <isinlinesvg svg_src="icon-close" svg_width="12" />
+            </button>
+        </isif>
+    </div>
+</isif>

@@ -1,0 +1,1129 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/styleGuide.css');
+    </isscript>
+
+    <div class="styleguide">
+        <div class="row no-mrg-x cnt-pad-x py-4 mb-3 bg-color-silver">
+            <div class="col-12 text-center">
+                <h1 class="styleguide-title">
+                    <img class="logo" src="${URLUtils.staticURL('/images/logo/gap.svg')}" alt="${Resource.msg('global.storename', 'common', null)}" />
+                    <span class="align-middle ml-2">Styleguide</span>
+                </h1>
+            </div>
+        </div>
+        <div class="container-fluid constrain-extra cnt-pad-x">
+            <div class="row no-mrg-x cnt-pad-x styleguide-go-to p-0">
+                <div class="col-12 p-0">
+                    <b>Go-To Sections: </b>
+                        <kbd><a class="px-2 mx-1" href="${'#section-typography'}">Typography</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-fonts'}">Fonts</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-color-palette'}">Color palette</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-buttons'}">Buttons</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-icons'}">Icons</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-bg-icons'}">BG icons</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-links'}">Links</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-forms'}">Forms</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-modals'}">Modals</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-grid'}">Grid</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-tooltip'}">Tooltip</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-collapse'}">Collapse</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-picture'}">Picture</a></kbd>
+                        <kbd><a class="px-2 mx-1" href="${'#section-banner'}">Banner</a></kbd>
+                    <hr/>
+                </div>
+            </div>
+            <div class="row no-mrg-x cnt-pad-x p-0">
+                <div class="col-12">
+                    <h2 id="section-typography" class="styleguide-headline text-color-red bg-color-silver">Typography</h2>
+                    <h4><b>Note!</b> <br/>The headlines are inheriting the styles already added for the <kbd>H1, H2, etc.</kbd> tags, so no need to add specific classes, just add the tag. <br/>Usage example: <kbd><isprint value=${'<h1>Headline</h1>'} /></kbd>.</h4>
+                    <hr/>
+                </div>
+                <div class="col-12">
+                    <section>
+                        <h1>H1 - Headline example for h1</h1>
+                        <h2>H2 - Headline example for h2</h2>
+                        <h3>H3 - Headline example for h3</h3>
+                        <h4>H4 - Headline example for h4</h4>
+                        <h5>H5 - Headline example for h5</h5>
+                        <h6>H6 - Headline example for h6</h6>
+                        <hr/>
+                        <p class="like-a-h1"><kbd>p tag element</kbd> Looking as a H1 by using the <kbd>.like-a-h1</kbd> class</p>
+                        <p class="like-a-h2"><kbd>p tag element</kbd> Looking as a H2 by using the <kbd>.like-a-h2</kbd> class</p>
+                        <p class="like-a-h3"><kbd>p tag element</kbd> Looking as a H3 by using the <kbd>.like-a-h3</kbd> class</p>
+                        <p class="like-a-h4"><kbd>p tag element</kbd> Looking as a H4 by using the <kbd>.like-a-h4</kbd> class</p>
+                        <p class="like-a-h5"><kbd>p tag element</kbd> Looking as a H5 by using the <kbd>.like-a-h5</kbd> class</p>
+                        <p class="like-a-h6"><kbd>p tag element</kbd> Looking as a H6 by using the <kbd>.like-a-h6</kbd> class</p>
+                    </section>
+                    <hr/>
+                </div>
+
+                <div class="col-12 mb-5">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas porta lacinia aliquet. Vestibulum ut enim et lacus venenatis pellentesque. Donec sollicitudin ligula eget ipsum rhoncus, nec interdum justo hendrerit. In a nunc congue, iaculis augue nec, iaculis metus. Quisque eu justo quis nisl tristique ultrices.</p>
+                    <p>Nunc dictum nisl nibh, vitae cursus nisl rhoncus ut. Curabitur suscipit nibh nec odio porta, tincidunt egestas mauris mollis. Donec mollis, ante eu tempor feugiat, massa elit convallis diam, gravida cursus risus ipsum sit amet turpis. Nullam blandit elit ex, eu pellentesque nisi ultricies vitae. </p>
+                    <p>Aliquam vehicula dapibus lacus, sit amet vulputate nunc ultricies nec. Donec molestie elementum malesuada. Maecenas ut magna nec erat facilisis venenatis. Mauris in felis pharetra, molestie erat eget, euismod ipsum. Ut ligula magna, mollis sed leo eu, dictum pellentesque eros. Ut et nibh vitae tortor ultrices commodo. Vestibulum non lorem a tortor tincidunt gravida vel in mi. Fusce eleifend enim neque, quis blandit velit vestibulum eu. Mauris ultrices vulputate consequat. In nec purus sem. Quisque eget quam at tortor porttitor semper.</p>
+                </div>
+
+
+                <div class="col-12">
+                    <h2 id="section-fonts" class="styleguide-headline text-color-red bg-color-silver">Font family and variants</h2>
+                    <h4><b>Note!</b> <br/>If needed, there are helper classes that can be used either in code either inside BM for content assets/slots. <br/> The classes that can be used are: <kbd>font-helvetica-regular</kbd>, <kbd>font-helvetica-medium</kbd> <kbd>font-helvetica-bold</kbd> . <br/> Below you can see how each one looks when the specific class is applied.</h4>
+                    <hr/>
+                </div>
+                <div class="col-12 mb-5">
+                    <p class="font-helvetica-regular"><kbd>Helvetica Regular:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
+                    <p class="font-helvetica-medium"><kbd>Helvetica Medium:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
+                    <p class="font-helvetica-bold"><kbd>Helvetica Bold:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
+
+                    <hr/>
+                </div>
+
+                <div class="col-12">
+                    <h2 id="section-color-palette" class="styleguide-headline text-color-red bg-color-silver">Gap color palette</h2>
+                    <h4>
+                        <b>Note!</b>
+                        <br/>
+                        These colors can be used as background-color or text color when needed. <br />Just inspect the DOM for each color-block below and get the color class which can be applied on DOM elements.
+                        <br/>
+                        Usage for adding specific background color for an element: <kbd>bg-color-red</kbd>
+                        <br/>
+                        Usage for adding specific color to a text: <kbd>text-color-red</kbd>
+                    </h4>
+                    <hr/>
+                </div>
+
+                <div class="col-12">
+                    <div class="row no-mrg-x">
+                        <div class="col-2 bg-color-dark-red p-5 m-3"></div>
+                        <div class="col-2 bg-color-red p-5 m-3"></div>
+                        <div class="col-2 bg-color-pink p-5 m-3"></div>
+                        <div class="col-2 bg-color-dark-gray p-5 m-3"></div>
+                        <div class="col-2 bg-color-gray  p-5 m-3"></div>
+                        <div class="col-2 bg-color-light-gray p-5 m-3"></div>
+                        <div class="col-2 bg-color-purple p-5 m-3"></div>
+                        <div class="col-2 bg-color-azure p-5 m-3"></div>
+                        <div class="col-2 bg-color-orange p-5 m-3"></div>
+                        <div class="col-2 bg-color-turquoise p-5 m-3"></div>
+                        <div class="col-2 bg-color-green p-5 m-3"></div>
+                        <div class="col-2 bg-color-light-pink p-5 m-3"></div>
+                        <div class="col-2 bg-color-black p-5 m-3"></div>
+                        <div class="col-2 bg-color-white p-5 m-3"></div>
+                    </div>
+                    <hr/>
+                </div>
+
+                <iscomment> Starting the buttons section </iscomment>
+                <div class="col-12">
+                    <h2 id="section-buttons" class="styleguide-headline text-color-red bg-color-silver">Buttons</h2>
+                    <h4><b>Note!</b> <br/>The buttons can be added by using the ISML module already created. <br/> Usage example: <kbd><isprint value=${'<isbutton b_type="button" b_label="Normal" />'} /></kbd>. <br />The button has a series of parameters based on which you can control the button styles/attributes. <br/>You can check the ISML module file for the entire list of attributes that can be used, here are a couple as examples <kbd>b_name</kbd>, <kbd>b_type</kbd>, <kbd>b_addclass</kbd>, <kbd>b_attributes</kbd>, etc.</h4>
+                    <hr/>
+                </div>
+                <iscomment> Normal default button </iscomment>
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container">
+                    <isbutton
+                        b_type="button"
+                        b_label="Load More"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container">
+                    <isbutton
+                        b_type="button"
+                        b_label="Fourth rounded uppercase"
+                        b_addclass="btn-rounded"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Add to wishlist"
+                        b_addclass="secondary-btn svgbg-icon-heart-white"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Secondary + disabled"
+                        b_addclass="btn-secondary add-to-cart"
+                        b_attributes="disabled"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Add to cart"
+                        b_addclass="btn-secondary add-to-cart svgbg-icon-cart-white"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container">
+                    <isbutton
+                        b_type="button"
+                        b_label="Fourth rounded"
+                        b_addclass="btn-rounded no-uppercase"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Normal disabled"
+                        b_addclass="w-100"
+                        b_attributes="disabled"
+                    />
+                </div>
+
+                 <div class="col-12 col-sm-6 col-md-3 styleguide-button-container">
+                    <isbutton
+                        b_type="button"
+                        b_label="Fourth rounded disabled"
+                        b_addclass="btn-rounded no-uppercase"
+                        b_attributes="disabled"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Third Rounded Button"
+                        b_addclass="tertiary-btn rounded-corners"
+                    />
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Inverted Rounded Button"
+                        b_addclass="btn-rounded no-uppercase inverted-btn"
+                    />
+                </div>
+
+                <div class="col-12 styleguide-button-container mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Meet the Chocolate Rabbit Family"
+                        b_addclass="btn-banner-right bg-color-azure text-left"
+                    />
+                </div>
+
+
+                <iscomment> Starting icons section</iscomment>
+                <div class="col-12">
+                    <h2 id="section-icons" class="styleguide-headline text-color-red bg-color-silver">Icons</h2>
+                    <h4><b>Note!</b> <br/>The icons can be used in the codebase by making use of the specific ISML module. <br />Usage: <kbd>
+                        <isprint value=${'<isinlinesvg svg_src="[icon-ID]" svg_width="[width-number]">'} />
+                    </kbd></h4>
+                    <hr/>
+                </div>
+
+                <div class="col-12 mb-5 text-center">
+                    <div class="row" style="background-color: #efefef;">
+                        <div class="col-12">
+                            <h3 class="text-left">SVG Icons</h3>
+                            <hr/>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook" svg_width="50" />
+                            <br/><kbd>icon-facebook</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook-1" svg_width="50" />
+                            <br/><kbd>icon-facebook-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook-2" svg_width="50" />
+                            <br/><kbd>icon-facebook-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook-3" svg_width="50" />
+                            <br/><kbd>icon-facebook-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook-4" svg_width="50" />
+                            <br/><kbd>icon-facebook-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook-5" svg_width="50" />
+                            <br/><kbd>icon-facebook-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-facebook-6" svg_width="50" />
+                            <br/><kbd>icon-facebook-6</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram" svg_width="50" />
+                            <br/><kbd>icon-instagram</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-1" svg_width="50" />
+                            <br/><kbd>icon-instagram-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-2" svg_width="50" />
+                            <br/><kbd>icon-instagram-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-3" svg_width="50" />
+                            <br/><kbd>icon-instagram-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-4" svg_width="50" />
+                            <br/><kbd>icon-instagram-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-5" svg_width="50" />
+                            <br/><kbd>icon-instagram-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-6" svg_width="50" />
+                            <br/><kbd>icon-instagram-6</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-7" svg_width="50" />
+                            <br/><kbd>icon-instagram-7</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-instagram-8" svg_width="50" />
+                            <br/><kbd>icon-instagram-8</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-itunes-1" svg_width="50" />
+                            <br/><kbd>icon-itunes-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-itunes-2" svg_width="50" />
+                            <br/><kbd>icon-itunes-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-itunes-3" svg_width="50" />
+                            <br/><kbd>icon-itunes-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-itunes-4" svg_width="50" />
+                            <br/><kbd>icon-itunes-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-itunes-5" svg_width="50" />
+                            <br/><kbd>icon-itunes-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-itunes-6" svg_width="50" />
+                            <br/><kbd>icon-itunes-6</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-social" svg_width="50" />
+                            <br/><kbd>icon-social</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-social-1" svg_width="50" />
+                            <br/><kbd>icon-social-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-social-2" svg_width="50" />
+                            <br/><kbd>icon-social-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-social-3" svg_width="50" />
+                            <br/><kbd>icon-social-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-social-4" svg_width="50" />
+                            <br/><kbd>icon-social-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-social-5" svg_width="50" />
+                            <br/><kbd>icon-social-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-spotify" svg_width="50" />
+                            <br/><kbd>icon-spotify</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-spotify-1" svg_width="50" />
+                            <br/><kbd>icon-spotify-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-spotify-2" svg_width="50" />
+                            <br/><kbd>icon-spotify-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-spotify-3" svg_width="50" />
+                            <br/><kbd>icon-spotify-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-spotify-4" svg_width="50" />
+                            <br/><kbd>icon-spotify-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-spotify-5" svg_width="50" />
+                            <br/><kbd>icon-spotify-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter" svg_width="50" />
+                            <br/><kbd>icon-twitter</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter-1" svg_width="50" />
+                            <br/><kbd>icon-twitter-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter-2" svg_width="50" />
+                            <br/><kbd>icon-twitter-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter-3" svg_width="50" />
+                            <br/><kbd>icon-twitter-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter-4" svg_width="50" />
+                            <br/><kbd>icon-twitter-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter-5" svg_width="50" />
+                            <br/><kbd>icon-twitter-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-twitter-6" svg_width="50" />
+                            <br/><kbd>icon-twitter-6</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube" svg_width="50" />
+                            <br/><kbd>icon-youtube</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube-1" svg_width="50" />
+                            <br/><kbd>icon-youtube-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube-2" svg_width="50" />
+                            <br/><kbd>icon-youtube-2</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube-3" svg_width="50" />
+                            <br/><kbd>icon-youtube-3</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube-4" svg_width="50" />
+                            <br/><kbd>icon-youtube-4</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube-5" svg_width="50" />
+                            <br/><kbd>icon-youtube-5</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-youtube-6" svg_width="50" />
+                            <br/><kbd>icon-youtube-6</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-info-1" svg_width="50" />
+                            <br/><kbd>icon-info-1</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-alert" svg_width="50" />
+                            <br/><kbd>icon-alert</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-down-left" svg_width="50" />
+                            <br/><kbd>icon-down-left</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-down-right" svg_width="50" />
+                            <br/><kbd>icon-down-right</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-down" svg_width="50" />
+                            <br/><kbd>icon-down</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-up" svg_width="50" />
+                            <br/><kbd>icon-up</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-left" svg_width="50" />
+                            <br/><kbd>icon-left</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-right" svg_width="50" />
+                            <br/><kbd>icon-right</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-up-left" svg_width="50" />
+                            <br/><kbd>icon-up-left</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-up-right" svg_width="50" />
+                            <br/><kbd>icon-up-right</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-mail" svg_width="50" />
+                            <br/><kbd>icon-mail</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-checkmark" svg_width="50" />
+                            <br/><kbd>icon-checkmark</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-checkmark-box" svg_width="50" />
+                            <br/><kbd>icon-checkmark-box</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-checkmark-circle" svg_width="50" />
+                            <br/><kbd>icon-checkmark-circle</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-camera" svg_width="50" />
+                            <br/><kbd>icon-camera</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-camera-off" svg_width="50" />
+                            <br/><kbd>icon-camera-off</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-calendar" svg_width="50" />
+                            <br/><kbd>icon-calendar</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-travel" svg_width="50" />
+                            <br/><kbd>icon-travel</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-note" svg_width="50" />
+                            <br/><kbd>icon-note</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-book" svg_width="50" />
+                            <br/><kbd>icon-book</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-cube" svg_width="50" />
+                            <br/><kbd>icon-cube</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-ribbon" svg_width="50" />
+                            <br/><kbd>icon-ribbon</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-minus" svg_width="50" />
+                            <br/><kbd>icon-minus</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-globe" svg_width="50" />
+                            <br/><kbd>icon-globe</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-heart" svg_width="50" />
+                            <br/><kbd>icon-heart</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-ribbon" svg_width="50" />
+                            <br/><kbd>icon-ribbon</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-menu" svg_width="50" />
+                            <br/><kbd>icon-menu</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-search" svg_width="50" />
+                            <br/><kbd>icon-search</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-cart" svg_width="50" />
+                            <br/><kbd>icon-cart</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-cart-full" svg_width="50" />
+                            <br/><kbd>icon-cart-full</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-arrow-up" svg_width="50" />
+                            <br/><kbd>icon-arrow-up</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-arrow-down" svg_width="50" />
+                            <br/><kbd>icon-arrow-down</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-arrow-right" svg_width="30" />
+                            <br/><kbd>icon-arrow-right</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-arrow-left" svg_width="30" />
+                            <br/><kbd>icon-arrow-left</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-pause" svg_width="20" />
+                            <br/><kbd>icon-pause</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-plus" svg_width="50" />
+                            <br/><kbd>icon-plus</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-close" svg_width="50" />
+                            <br/><kbd>icon-close</kbd>
+                        </div>
+                    <hr/>
+                    </div>
+                </div>
+
+                <iscomment> BG Icons </iscomment>
+                <div class="col-12">
+                    <h2 id="section-bg-icons" class="styleguide-headline text-color-red bg-color-silver">BG Icons</h2>
+                    <h4><b>Note!</b> <br/>These can be used in BM inside content assets/slots by just apply a certain class. <br/>Usage: <kbd>
+                        <isprint value=${'<span class="d-inline-block svgbg-[icon-ID]"></span>'} />
+                    </kbd></h4>
+                    <h4>Please use the svg code from svgicons.js if you need one of them to be used as background
+                        <br> Run the svg through SVG Encoder : https://codepen.io/yoksel/full/MWKeKK and use the background in the _bgSVGs.scss, but make sure you see the correct icon in the preview.
+                    </h4>
+                    <hr/>
+                </div>
+
+                <div class="col-12 mb-5 text-center">
+                    <div class="row" style="background-color: #efefef;">
+                        <div class="col-6 col-lg-3 mb-4 align-self-end">
+                            <span class="d-inline-block svgbg-icon-insta-blue"></span>
+                            <br/><kbd>svgbg-icon-insta-blue</kbd>
+                        </div>
+                        <div class="col-6 col-lg-3 mb-4 align-self-end">
+                            <span class="d-inline-block svgbg-icon-fb"></span>
+                            <br/><kbd>svgbg-icon-fb</kbd>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <iscomment> Starting links elements module </iscomment>
+                <div class="col-12">
+                    <h2 id="section-links" class="styleguide-headline text-color-red bg-color-silver">Links/Anchors</h2>
+                    <h4><b>Note!</b>
+                    <br/>
+                    Usage (below can be seen how each one looks):
+                    <br/>
+                    <ul class="list-unstyled">
+                        <li>Default link underlined <kbd><isprint value=${'<a href>Link</a>'} /></kbd></li>
+                        <li>Default link <kbd><isprint value=${'<a href  class="no-underline">Link</a>'} /></kbd></li>
+                        <li>Reset to browser style link <kbd><isprint value=${'<a href class="no-effect">Link</a>'} /></kbd></li>
+                        <li>Pink style version link <kbd><isprint value=${'<a href class="pink-effect">Link</a>'} /></kbd></li>
+                        <li>Red style version link <kbd><isprint value=${'<a href class="red-effect">Link</a>'} /></kbd></li>
+                        <li>Button as a link <kbd><isprint value=${'<button class="link">Button as a link</button>'} /></kbd></li>
+                    </ul>
+                    </h4>
+                    <hr/>
+                </div>
+
+                <div class="col-12 mb-5">
+                    <p><kbd>Default link underlined:</kbd> And here we have <a href="${'#'}">this entire link</a> inside a phrase.</p>
+                    <p><kbd>Default link:</kbd> And here we have <a href="${'#'}" class="no-underline">this entire link</a> inside a phrase.</p>
+                    <p><kbd>Browser reseted link:</kbd> No special effect on <a href="${'#'}" class="no-effect">this entire link</a>, just the browser default styles.</p>
+                    <p><kbd>Pink style version:</kbd> Pink style version of <a href="${'#'}" class="pink-effect">this entire link</a> for specific usage.</p>
+                    <p><kbd>Red style version:</kbd> Red style version of <a href="${'#'}" class="red-effect">this entire link</a> for specific usage.</p>
+                    <p><kbd>Button as a link:</kbd> Button that resembles a link and looks <button class="link">like this</button>.</p>
+
+                    <hr/>
+                </div>
+
+                <iscomment> Starting form elements module </iscomment>
+                <div class="col-12">
+                    <h2 id="section-forms" class="styleguide-headline text-color-red bg-color-silver">Forms</h2>
+                    <h4><b>Note!</b> <br/>
+                    The form elements if they follow the default SFRA structure should inherit all the styles below auttomatically.
+                    <br/>
+                    If there are cases when the styles are not applied check the HTML structure of the form elements.
+                    </h4>
+                    <hr/>
+                </div>
+
+                <iscomment> Input </iscomment>
+                <div class="col-12">
+                    <h3>Inputs</h3>
+                    <hr/>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group required">
+                        <label class="form-control-label" for="guide-input-1">
+                            Guiding input - required
+                        </label>
+                        <input type="text" id="guide-input-1" required="" aria-required="true" class="form-control required" aria-describedby="form-input-1-error" name="input-1-name" placeholder="Guiding input placeholder" value="" />
+                        <div class="invalid-feedback" id="form-input-1-error"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-group">
+                        <label class="form-control-label" for="guide-input-2">
+                            Guiding input - NOT required
+                        </label>
+                        <input type="text" id="guide-input-2" aria-required="false" class="form-control" placeholder="Guiding input placeholder" aria-describedby="form-input-2-error" name="input-2-name" value="" />
+                        <div class="invalid-feedback" id="form-input-2-error"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-group is-invalid required">
+                        <label class="form-control-label" for="guide-input-3">
+                            Guiding input - with error
+                        </label>
+                        <input type="text" id="guide-input-3" required="" aria-required="true" class="form-control required is-invalid" placeholder="Guiding input placeholder" aria-describedby="form-input-3-error" name="input-3-name" value="" />
+                        <div class="invalid-feedback" id="form-input-3-error">
+                            This field is required.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-group is-invalid required">
+                        <label class="form-control-label" for="guide-input-4">
+                            Guiding input - with long text error
+                        </label>
+                        <input type="text" id="guide-input-4" required="" aria-required="true" class="form-control required is-invalid" placeholder="Guiding input placeholder" aria-describedby="form-input-4-error" name="input-4-name" value="" />
+                        <div class="invalid-feedback" id="form-input-4-error">
+                            This field is required and has an error message that spans on multiple lines. In order to not cause visual issues because of big error messages, the limit is 2 rows and after that there will be ellipsis.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group">
+                        <label class="form-control-label" for="guide-input-2">
+                            Guiding input - disabled
+                        </label>
+                        <input disabled type="text" id="guide-input-2" aria-required="false" class="form-control" aria-describedby="form-input-2-error" name="input-2-name" value="" />
+                        <div class="invalid-feedback" id="form-input-2-error"></div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6"></div>
+
+                <iscomment> Selects </iscomment>
+                <div class="col-12">
+                    <h3>Selects</h3>
+                    <hr/>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group">
+                        <label class="form-control-label" for="country">
+                            Country
+                        </label>
+                        <select class="form-control" id="country" name="dwfrm_address_country" autocomplete="country">
+                            <option id="US" value="US">United States</option>
+                            <option id="CA" value="CA">Canada</option>
+                            <option id="GB" value="GB">Great Britain</option>
+                            <option id="CH" value="CH">Switzerland</option>
+                            <option id="IE" value="IE">Ireland</option>
+                            <option id="ZA" value="ZA">South Africa</option>
+                            <option id="DE" value="DE">Germany</option>
+                            <option id="AU" value="AU">Austria</option>
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group is-invalid required">
+                        <label class="form-control-label" for="country2">
+                            Country invalid
+                        </label>
+                        <select class="form-control is-invalid" id="country2" name="dwfrm_address_country2" required="" aria-required="true" autocomplete="country">
+                            <option id="US" value="US">United States</option>
+                            <option id="CA" value="CA">Canada</option>
+                            <option id="GB" value="GB">Great Britain</option>
+                            <option id="CH" value="CH">Switzerland</option>
+                            <option id="IE" value="IE">Ireland</option>
+                            <option id="ZA" value="ZA">South Africa</option>
+                            <option id="DE" value="DE">Germany</option>
+                            <option id="AU" value="AU">Austria</option>
+                        </select>
+                        <div class="invalid-feedback">Please select an item in the list.</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group">
+                        <label class="form-control-label" for="country3">
+                            Country disabled
+                        </label>
+                        <select disabled class="form-control" id="country3" name="dwfrm_address_country3" autocomplete="country">
+                            <option id="US" value="US">United States</option>
+                            <option id="CA" value="CA">Canada</option>
+                            <option id="GB" value="GB">Great Britain</option>
+                            <option id="CH" value="CH">Switzerland</option>
+                            <option id="IE" value="IE">Ireland</option>
+                            <option id="ZA" value="ZA">South Africa</option>
+                            <option id="DE" value="DE">Germany</option>
+                            <option id="AU" value="AU">Austria</option>
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+
+                <iscomment> Checkboxes </iscomment>
+                <div class="col-12">
+                    <h3>Checkboxes</h3>
+                    <hr/>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-checkbox guide-checkbox-1">
+                        <input type="checkbox" class="custom-control-input" id="guide-checkbox-1" name="loginRememberMe" value="true" />
+                        <label class="custom-control-label" for="guide-checkbox-1">
+                            Guiding checkbox input
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-checkbox guide-checkbox-2">
+                        <input type="checkbox" class="custom-control-input" id="guide-checkbox-2" name="loginRememberMe" value="true" />
+                        <label class="custom-control-label" for="guide-checkbox-2">
+                            Guiding checkbox input, that has a longer text, which goes on multiple lines and it also contains a link that looks like <a href>this one</a>, got it?
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-checkbox guide-checkbox-3">
+                        <input disabled type="checkbox" class="custom-control-input" id="guide-checkbox-3" name="loginRememberMe" value="true" />
+                        <label class="custom-control-label" for="guide-checkbox-3">
+                            Disabled guiding checkbox input
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-checkbox guide-checkbox-4 required">
+                        <input type="checkbox" class="custom-control-input required is-invalid" id="guide-checkbox-4" name="loginRememberMe" value="true" aria-required="true" />
+                        <label class="custom-control-label" for="guide-checkbox-4">
+                            Required guiding checkbox input, that has a longer text, which goes on multiple lines and it also contains a link that looks like <a href>this one</a>, got it?
+                        </label>
+                    </div>
+                </div>
+
+                <iscomment> Radios </iscomment>
+                <div class="col-12">
+                    <h3>Radios</h3>
+                    <hr/>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-radio guide-radio-1">
+                        <input type="radio" class="custom-control-input" id="guide-radio-1" name="guide-radio-single" value="true" />
+                        <label class="custom-control-label" for="guide-radio-1">
+                            Single guiding radio input
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-radio guide-radio-6">
+                        <input type="radio" class="custom-control-input" id="guide-radio-6" name="guide-radio-single-long" value="true" />
+                        <label class="custom-control-label" for="guide-radio-6">
+                            Guiding radio input, that has a longer text, which goes on multiple lines and it also contains a link that looks like <a href>this one</a>, got it?
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-radio guide-radio-7">
+                        <input disabled type="radio" class="custom-control-input" id="guide-radio-7" name="guide-radio-single-disabled" value="true" />
+                        <label class="custom-control-label" for="guide-radio-7">
+                            Disabled single guiding radio input
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group custom-control custom-radio guide-radio-5 required">
+                        <input type="radio" class="custom-control-input is-invalid" id="guide-radio-5" name="guide-radio-single-invalid" value="true" aria-required="true" />
+                        <label class="custom-control-label" for="guide-radio-5">
+                            Invalid guiding radio input, that has a longer text, which goes on multiple lines and it also contains a link that looks like <a href>this one</a>, got it?
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <div class="form-group custom-control custom-radio guide-radio-group">
+                        <input type="radio" class="custom-control-input" id="guide-radio-2" name="guide-radio-multiple" value="true" />
+                        <label class="custom-control-label" for="guide-radio-2">
+                            Multiple guiding radio input 1
+                        </label>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="form-group custom-control custom-radio guide-radio-group">
+                        <input type="radio" class="custom-control-input" id="guide-radio-3" name="guide-radio-multiple" value="true" />
+                        <label class="custom-control-label" for="guide-radio-3">
+                            Multiple guiding radio input 2
+                        </label>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="form-group custom-control custom-radio guide-radio-group">
+                        <input type="radio" class="custom-control-input" id="guide-radio-4" name="guide-radio-multiple" value="true" />
+                        <label class="custom-control-label" for="guide-radio-4">
+                            Multiple guiding radio input 3
+                        </label>
+                    </div>
+                </div>
+
+                <iscomment> Textarea </iscomment>
+                <div class="col-12">
+                    <h3>Textarea</h3>
+                    <hr/>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="form-group textarea">
+                        <label class="form-control-label" for="guide-textarea">
+                            Add your comment below
+                        </label>
+                        <textarea class="form-control textarea-input" id="guide-textarea" name="guide-textarea" rows="3" cols="50" maxlength="250"></textarea>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6"></div>
+
+                <iscomment> Starting modal module </iscomment>
+                <div class="col-12">
+                    <h2 id="section-modals" class="styleguide-headline text-color-red bg-color-silver">Modals</h2>
+                    <h4><b>Note!</b> <br/></h4>
+                    <h4>In order to style/config modals, the usage of module attributes can help: <kbd>m_title_a11y</kbd>, <kbd>m_template_content</kbd>, <kbd>m_is_minimodal</kbd>, etc.
+                    <br/>
+                    All of them can be found in the specific ISML module file <kbd>modal.isml</kbd>.</h4>
+                    <hr/>
+                </div>
+                <div class="col-12 col-lg-4 mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Modal"
+                        b_attributes=${'data-toggle=modal data-target=#modal-test'}
+                        b_addclass="w-100"
+                    />
+                    <ismodal
+                        m_id="modal-test"
+                        m_title_a11y="Standard Modal"
+                        m_title_show="true"
+                        m_classlist="standard-modal full-size-small"
+                        m_template_content="styleguide/styleguide_modal_example"
+                    />
+                </div>
+
+                <div class="col-12 col-lg-4 mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Alert Modal"
+                        b_attributes=${'data-toggle=modal data-target=#modal-test-alert'}
+                        b_addclass="w-100"
+                    />
+                    <ismodal
+                        m_id="modal-test-alert"
+                        m_title_a11y="Alert Modal"
+                        m_classlist="alert-modal simple-modal-header"
+                        m_template_content="styleguide/styleguide_alert_modal_example"
+                    />
+                </div>
+            </div>
+            <div class="row no-mrg-x cnt-pad-x pt-4 p-0 bg-color-wildsandgray">
+                <iscomment> Grid</iscomment>
+                <div class="col-12">
+                    <h2 id="section-grid" class="styleguide-headline text-color-red bg-color-silver">Grid</h2>
+                    <h4>
+                        <b>Note!</b>
+                        <br/>
+                        There are all sorts of variants to play around with creating a grid. All the information about the multiple combinations can be found on the Bootstrap site, at the Grid page <a href="https://getbootstrap.com/docs/4.5/layout/grid/"><kbd>here</kbd></a>.
+                        <br />
+                        Please check below some examples for contraining the containers to specific max width, full width, with or without header title and back arrow
+                    </h4>
+                    <hr/>
+                </div>
+                <div class="container-fluid cnt-pad-x constrain-extra bg-color-papaya text-center py-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Container constained to a <kbd>max-width</kbd> of <kbd>1140px</kbd>.
+                            <br/>
+                            For this size you can use of the <kbd>constrain-extra</kbd> class applied to the section.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid w-100">&nbsp;</div>
+                <div class="container-fluid cnt-pad-x constrain bg-color-papaya text-center py-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Container constained to a <kbd>max-width</kbd> of <kbd>940px</kbd>.
+                            <br/>
+                            For this size you can use of the <kbd>constrain</kbd> class applied to the section.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid w-100">&nbsp;</div>
+                <div class="container-fluid cnt-pad-x constrain-medium bg-color-papaya text-center py-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Container constained to a <kbd>max-width</kbd> of <kbd>720px</kbd>.
+                            <br/>
+                            For this size you can use of the <kbd>constrain-medium</kbd> class applied to the section.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid w-100">&nbsp;</div>
+                <div class="container-fluid cnt-pad-x constrain-less bg-color-papaya text-center py-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Container constained to a <kbd>max-width</kbd> of <kbd>320px</kbd>.
+                            <br/>
+                            For this size you can use of the <kbd>constrain-less</kbd> class applied to the section.</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row no-mrg-x cnt-pad-x pt-4 p-0">
+                <iscomment> Grid</iscomment>
+                <div class="col-12">
+                    <h2 id="section-tooltip" class="styleguide-headline text-color-red bg-color-silver">Tooltip</h2>
+                    <h4>
+                        <b>Note!</b>
+                        <br/>
+                        The tooltip can be positioned in different places around the taget elements.
+                        <br/>
+                        There is the posibility to include an image as can be seen below.
+                        <br/>
+                        All the information about the tooltips and different attributes can be checked on the bootstrap documentation <a href="https://getbootstrap.com/docs/4.5/components/tooltips/"><kbd>here</kbd></a>.
+                        <br />
+                        Please check below a couple of examples for the tooltips.
+                    </h4>
+                    <hr/>
+                </div>
+                <div class="col-12 col-lg-4 mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Tooltip top"
+                        b_data_attrs="tabindex='0' data-toggle='tooltip' data-placement='top' title='Tooltip displayed on top of the element'"
+                        b_addclass="link info-link svgbg-icon-info"
+                    />
+                </div>
+                <div class="col-12 col-lg-4 mb-5">
+                    <isset name="title" value="${"title='Tooltip that contains image also <br/> <img src=" + URLUtils.staticURL('/images/apple.png') + " />'"}" scope="page" />
+                    <isbutton
+                        b_type="button"
+                        b_label="Tooltip with image"
+                        b_data_attrs="${"tabindex='0' data-html='true' data-placement='right' data-toggle='tooltip' " + title}"
+                        b_addclass="link info-link svgbg-icon-info"
+                    />
+                </div>
+
+                <div class="col-12 col-lg-4 mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Tooltip left"
+                        b_data_attrs="tabindex='0' data-toggle='tooltip' data-placement='left' title='Tooltip displayed on the left of the element'"
+                        b_addclass="link info-link svgbg-icon-info"
+                    />
+                </div>
+
+                <div class="col-12 col-lg-4 mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Tooltip bottom"
+                        b_data_attrs="tabindex='0' data-toggle='tooltip' data-placement='bottom' title='Tooltip displayed on the right of the element'"
+                        b_addclass="link info-link svgbg-icon-info"
+                    />
+                </div>
+
+                <div class="col-12 col-lg-4 mb-5">
+                    <isbutton
+                        b_type="button"
+                        b_label="Tooltip right"
+                        b_data_attrs="tabindex='0' data-toggle='tooltip' data-placement='right' title='Tooltip displayed on the right of the element'"
+                        b_addclass="link info-link-right svgbg-icon-info"
+                    />
+                </div>
+            </div>
+
+            <div class="row no-mrg-x cnt-pad-x pt-4 p-0 w-100">
+                <iscomment> Grid</iscomment>
+                <div class="col-12">
+                    <h2 id="section-collapse" class="styleguide-headline text-color-red bg-color-silver">Collapse</h2>
+                    <h4>
+                        <b>Note!</b>
+                        All the information about the collapse and different attributes can be checked on the bootstrap documentation <a href="https://getbootstrap.com/docs/4.0/components/collapse/"><kbd>here</kbd></a>.
+                        <br />
+                        Please check below a couple of examples for the collapse.
+                    </h4>
+                    <hr/>
+                </div>
+                <div class="col-12 col-lg-4 mb-5">
+                    <a
+                        data-toggle="collapse"
+                        href="#multiCollapseExample1"
+                        role="button"
+                        aria-expanded="false"
+                        aria-controls="multiCollapseExample1"
+                    >
+                        <isinlinesvg svg_src="icon-add-outline" svg_width="40" />
+                        <isinlinesvg svg_src="icon-minus" svg_width="40" />
+                    </a>
+                    <div class="collapse multi-collapse" id="multiCollapseExample1">
+                        <div class="card card-body">
+                            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row no-mrg-x cnt-pad-x pt-4 p-0">
+                <iscomment> Picture/Image</iscomment>
+                <div class="col-12">
+                    <h2 id="section-picture" class="styleguide-headline text-color-red bg-color-silver">Picture/Image</h2>
+                    <h4>
+                        <b>Note!</b>
+                        <br/>
+                        In order to style/config images using the <kbd>ispicture</kbd> ISML module, the usage of module attributes can help: <kbd>p_desktop_src</kbd>, <kbd>p_mobile_src</kbd>, <kbd>p_alt</kbd>, <kbd>p_img_class</kbd>, etc.
+                        <br />
+                        All of them can be found in the specific ISML module file <kbd>picture.isml</kbd>.
+                    </h4>
+                    <hr/>
+                </div>
+
+                <div class="col-12">
+                    <figure class="figure">
+                        <ispicture
+                            p_class="text-picture"
+                            p_img_class="${'img-fluid'}"
+                            p_desktop_src="https://placeimg.com/1920/400/tech"
+                            p_mobile_src="https://placeimg.com/1023/600/tech"
+                            p_alt="Placeholder image for testing purposes"
+                        />
+                    </figure>
+                </div>
+            </div>
+
+            <div class="row no-mrg-x cnt-pad-x pt-4 p-0">
+                <iscomment> Banner </iscomment>
+                <div class="col-12">
+                    <h2 id="section-banner" class="styleguide-headline text-color-red bg-color-silver">Banner</h2>
+                    <h4>
+                        <b>Note!</b>
+                        <br/>
+                        The banner can be used as a ISML structure for more complex components as <kbd>carousel</kbd>, or a standalone element.
+                        <br />
+                        It can be placed inside content asset body, with the consideration that <kbd>ispicture</kbd> inside of it will be as a HTML markup and not ISML module.
+                    </h4>
+                    <hr/>
+                </div>
+
+                <div class="col-12">
+                    <isinclude template="styleguide/styleguide_banner_example" />
+                </div>
+            </div>
+
+            <div class="row no-mrg-x cnt-pad-x pt-4 p-0">
+                <div class="col-12 mb-5"></div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

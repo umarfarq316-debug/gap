@@ -1,0 +1,51 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/mixins/breakpoints";
+
+kbd {
+    color: #fff;
+    font-size: rem-calc(12);
+    font-weight: 700;
+    background-color: #91afd7;
+}
+
+.styleguide {
+    background-color: #fff;
+}
+
+.styleguide-title {
+    color: #fff;
+}
+
+.styleguide-headline {
+    border-radius: 10px;
+    transform: skewX(-5deg);
+    padding: 5px 0 10px 20px;
+    scroll-margin-top: 150px;
+}
+
+.styleguide-button-container,
+.styleguide-input-container {
+    margin-bottom: 20px;
+}
+
+.styleguide-go-to {
+    position: sticky;
+    top: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+
+    a {
+        text-decoration: none;
+        color: #fff;
+
+        &:hover {
+            color: #ccc;
+        }
+    }
+}
+
+.custom-scrollbar {
+    max-height: 200px;
+    overflow-y: auto;
+}

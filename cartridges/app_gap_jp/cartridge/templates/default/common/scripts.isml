@@ -1,0 +1,9 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<script defer type="text/javascript" src="${brandHelper.getBrandScript()}"></script>
+<isloop items="${ require('*/cartridge/scripts/assets.js').scripts }" var="script">
+    <isset name="integrity" value="" scope="page" />
+    <isif condition="${script.integrity != null}">
+        <isset name="integrity" value="integrity='${script.integrity}' crossorigin='anonymous'" scope="page" />
+    </isif>
+    <script defer type="text/javascript" src="${script.src}" ${integrity}></script>
+</isloop>

@@ -34,11 +34,12 @@
     </isif>
 </isloop>
 
-<link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('/images/favicons/favicon.ico')}" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
-<link rel="stylesheet" href="${URLUtils.staticURL('/css/global.css')}" />
+<link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('/images/favicons/favicon.ico')}" />
+<link rel="stylesheet" href="${brandHelper.getBrandStyleSheet()}" />
 <isloop items="${ require('*/cartridge/scripts/assets.js').styles }" var="style">
-    <link rel="stylesheet" href="${style.src}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
+    <link rel="stylesheet" href="${brandHelper.getBrandPath(style.src)}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
 </isloop>
 
 <isset name="currentSite" value="${System.Site.current}" scope="page" />

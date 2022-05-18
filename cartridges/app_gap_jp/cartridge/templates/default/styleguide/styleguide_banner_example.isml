@@ -1,0 +1,27 @@
+<figure class="banner-full-width">
+    <ispicture
+        p_class="text-picture"
+        p_img_class="${'img-fluid w-100 object-cover banner-image'}"
+        p_desktop_src="https://via.placeholder.com/1440x280"
+        p_mobile_src="https://via.placeholder.com/414x140"
+        p_alt="${'Image Alt'}"
+    />
+
+    <div class="banner-overlay">
+        <figcaption class="container constrain-extra banner-container">
+            <h2 class="like-a-h1 banner-title">
+                <isprint value="${'Gap'}" encoding="on" />
+            </h2>
+
+            <h3 class="like-a-h3 m-b-15 banner-subtitle">
+                <isprint value="${'Test Banner text here'}" encoding="on" />
+            </h3>
+
+            <div class="d-flex w-100">
+                <a class="btn btn-primary text-decoration-none d-inline-flex" href="${'#'}">
+                    <isprint value="${'See more'}" encoding="on" />
+                </a>
+            </div>
+        </figcaption>
+    </div>
+</figure>

@@ -1,0 +1,30 @@
+<iscomment>
+    Button module:
+    Possible types: ['button', 'submit'];
+    NOTE: No need to add gap-btn class, that's already listed by default
+
+    Params:
+    b_label: Button text
+    b_type: Button type
+    b_value: Button value
+    b_name: Button name
+    b_id: Button id
+    b_addclass: Classlist of the button to be rendered
+    b_attributes: Any other attributes to be rendered (ex: disabled)
+</iscomment>
+<isinclude template="/components/modules" />
+
+<isset name="b_data_attrs" value="${pdict.b_data_attrs || ''}" scope="page"/>
+
+<button
+    data-gtm="${!empty(pdict.b_gtm) && pdict.b_gtm ? pdict.b_gtm : ''}"
+    type="${!empty(pdict.b_type) && pdict.b_type ? pdict.b_type : 'button'}"
+    name="${!empty(pdict.b_name) && pdict.b_name ? pdict.b_name : 'button'}"
+    id="${!empty(pdict.b_id) && pdict.b_id ? pdict.b_id : ''}"
+    value="${!empty(pdict.b_value) && pdict.b_value ? pdict.b_value : !empty(pdict.b_type) && pdict.b_type ? pdict.b_type : 'button'}"
+    class="gap-btn ${!empty(pdict.b_addclass) && pdict.b_addclass ? pdict.b_addclass : ''}"
+    ${b_data_attrs}
+    <isprint value="${!empty(pdict.b_attributes) ? pdict.b_attributes : ''}" encoding="off" />
+>
+    <isprint value="${pdict.b_label}" encoding="off" />
+</button>

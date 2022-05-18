@@ -23,7 +23,6 @@
         "fix:isml": "isml-linter --autofix"
     },
     "cartridges": [
-        "app_storefront_base",
         "app_gap_jp"
     ],
     "aliasJS": {
@@ -32,6 +31,7 @@
     },
     "aliasCSS": {
         "base": "cartridges/app_storefront_base/cartridge/client/default/scss",
+        "gap": "cartridges/app_gap_jp/cartridge/client/default/scss",
         "flag-icon": "node_modules/flag-icons/sass/flag-icons.scss"
     },
     "browserslist": [
@@ -47,6 +47,7 @@
         "@babel/core": "^7.13.16",
         "@babel/plugin-proposal-object-rest-spread": "^7.13.8",
         "@babel/preset-env": "^7.13.15",
+        "@osf.digital/linter": "^1.0.0",
         "autoprefixer": "^10.2.5",
         "babel-loader": "^8.2.2",
         "chalk": "^2.4.2",
@@ -74,10 +75,11 @@
         "yargs": "^16.2.0"
     },
     "dependencies": {
-        "bootstrap": "^4.4.1",
+        "@popperjs/core": "^2.11.5",
+        "bootstrap": "^5.2.0-beta1",
+        "font-awesome": "^4.7.0",
         "cleave.js": "^1.5.10",
         "flag-icons": "^6.1.1",
-        "font-awesome": "^4.7.0",
         "jquery": "^3.5.0",
         "lodash": "^4.17.21",
         "popper.js": "^1.16.1"

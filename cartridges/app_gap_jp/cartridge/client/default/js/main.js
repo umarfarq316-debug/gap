@@ -4,7 +4,7 @@ var processInclude = require("base/util");
 $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/menu"));
     processInclude(require("base/components/cookie"));
-    processInclude(require("base/components/consentTracking"));
+    processInclude(require("./components/consentTracking"));
     processInclude(require("base/components/footer"));
     processInclude(require("base/components/miniCart"));
     processInclude(require("base/components/collapsibleItem"));
@@ -14,5 +14,5 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/toolTip"));
 });
 
-require("base/thirdParty/bootstrap");
+require("./thirdParty/bootstrap");
 require("base/components/spinner");
