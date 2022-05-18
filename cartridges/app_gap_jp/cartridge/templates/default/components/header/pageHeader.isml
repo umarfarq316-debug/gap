@@ -11,27 +11,19 @@
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-2 d-flex align-items-center justify-content-end">
                     <div class="header-banner-links d-flex">
                         <ul class="d-none d-lg-flex align-items-center">
-                            <li>
-                                <a href="">
-                                    <isprint value="${'ストア検索'}" encoding="on" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href="">
-                                    <isprint value="${'ニュース'}" encoding="on" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href="">
-                                    <isprint value="${'Help/FAQ'}" encoding="on" />
-                                </a>
-                            </li>
+                            <isif condition="${brandHelper.isGAPBrand()}">
+                                <isinclude template="/components/header/bannerLinks" />
+                            </isif>
                         </ul>
                         <isinclude url="${URLUtils.url('Account-Header')}" />
                     </div>
                 </div>
                 <div class="header-banner-promo col-12 col-lg-auto col-xl-4 order-lg-1 d-flex align-items-center justify-content-center">
-                    <isslot id="header-banner-m" description="Slot above the site header" context="global" />
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <isslot id="header-banner-m-gap" description="Slot above the site header" context="global" />
+                    <iselse>
+                        <isslot id="header-banner-m-br" description="Slot above the site header" context="global" />
+                    </isif>
                 </div>
             </div>
         </div>

@@ -1,0 +1,15 @@
+<li>
+    <a href="${URLUtils.url('Stores-Find')}" title="${Resource.msg('link.header.banner.storelocator', 'common', null)}">
+        ${Resource.msg('link.header.banner.storelocator', 'common', null)}
+    </a>
+</li>
+<li>
+    <a href="${URLUtils.url('Page-Show', 'cid', 'about-us')}" title="${Resource.msg('link.header.banner.news', 'common', null)}">
+        ${Resource.msg('link.header.banner.news', 'common', null)}
+    </a>
+</li>
+<li>
+    <a href="${URLUtils.url('Page-Show', 'cid', 'terms')}" title="${Resource.msg('link.header.banner.help.faq', 'common', null)}">
+        ${Resource.msg('link.header.banner.help.faq', 'common', null)}
+    </a>
+</li>
