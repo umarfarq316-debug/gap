@@ -1,4 +1,4 @@
-<div class="site-search">
+<div class="site-search d-none d-lg-block">
     <form role="search"
         action="${URLUtils.url('Search-Show')}"
         method="get"
@@ -25,4 +25,9 @@
         <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
         <input type="hidden" value="${pdict.locale}" name="lang">
     </form>
+</div>
+<div class="search-link d-lg-none">
+    <a class="search-link" href="" title="${Resource.msg('search','common',null)}" aria-label="${Resource.msg('search','common',null)}">
+        <isinlinesvg svg_src="icon-search" svg_width="24" />
+    </a>
 </div>

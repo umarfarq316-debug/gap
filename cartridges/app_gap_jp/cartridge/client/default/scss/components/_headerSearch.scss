@@ -4,23 +4,19 @@
 
     input {
         background: transparent;
-        font-size: 1.2rem;
-        line-height: 1.6rem;
-        padding: 0 4rem 0 4.8rem;
+        color: $search-input-color;
         border: 0;
-        height: 4rem;
+
+        &::placeholder {
+            color: inherit;
+        }
 
         &:focus {
             background-color: transparent;
             border-color: none;
             box-shadow: none;
+            color: inherit;
         }
-    }
-
-    .icon {
-        position: absolute;
-        top: 0.8rem;
-        left: 0.8rem;
     }
 }
 

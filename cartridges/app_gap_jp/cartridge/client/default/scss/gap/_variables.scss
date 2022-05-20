@@ -1,9 +1,3 @@
-// font-awesome font file locations in relation to target location of the css file.
-$fa-font-path: "../fonts" !default;
-
-// flag icons location in relation to target location of the css file.
-$flag-icon-css-path: "../fonts/flags/" !default;
-
 // Font variables
 $font-primary: "Helvetica", sans-serif;
 $font-secondary: $font-primary;
@@ -12,16 +6,15 @@ $font: $font-primary;
 // Colors
 $white: #fff;
 $black: #000;
-$red: #c23934;
 $dark-red: #d00000;
-$azure: #0080ff;
-$pink: #ffc0cb;
 $nero: #2b2b2b;
 $bright-gray: #e6e9ef;
 $dark-gray: #222;
 $davy: #555;
 $cyan: #002554;
 $smoke-white: #f2f2f2;
+$nickel: #959595;
+$transparent: "transparent";
 
 //Bootstrap variable
 $container-max-widths: (
@@ -36,6 +29,9 @@ $grid-gutter-widths: (
     md: 48px
 );
 $font-size-root: 10px !default;
+$font-size-base: 1.4rem;
+$font-size-sm: $font-size-base;
+$font-size-lg: $font-size-base;
 $grid-gutter-width: map-get($grid-gutter-widths, xs);
 $body-color: $nero;
 $nav-link-color: $nero;
@@ -43,9 +39,12 @@ $nav-link-hover-color: $nero;
 
 //Skin Variables
 $header-banner-bg: $nero;
+$header-banner-mobile-bg: $nero;
 $header-promo-bg: $cyan;
+$header-promo-color: $white;
 $header-search-bg: $smoke-white;
 $menu-link-color: $nero;
 $close-menu-bg: $black;
 $cart-qty-bg: $dark-red;
+$search-input-color: $nickel;
 

@@ -13,7 +13,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/countrySelector"));
     processInclude(require("base/components/toolTip"));
 
-    processInclude(require("./gap/header"));
+    processInclude(require("./components/header"));
 });
 
 require("./thirdParty/bootstrap");

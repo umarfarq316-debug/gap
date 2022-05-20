@@ -5,9 +5,7 @@
 @import "bootstrapOverrides";
 @import "gap/fonts";
 
-@import "gap/utilities/utilityClasses";
-@import "utilities/headings";
-@import "utilities/bgSVGs";
+@import "utilities/utilityClasses";
 
 @import "components/common";
 @import "components/header";
@@ -22,3 +20,6 @@
 @import "~base/miniCart";
 @import "~base/components/tooltip";
 @import "components/headerSearch";
+
+//Brand Specific
+@import "gap/components/header";

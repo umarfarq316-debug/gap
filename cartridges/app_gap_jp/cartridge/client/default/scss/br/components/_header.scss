@@ -1,0 +1,200 @@
+header {
+    color: $menu-link-color;
+
+    a {
+        color: inherit;
+    }
+
+    .navbar-header {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 7.2rem;
+        z-index: 1;
+
+        @include media-breakpoint-up(lg) {
+            top: 4rem;
+        }
+
+        .header-logo {
+            img.light {
+                display: block;
+            }
+
+            img.dark {
+                display: none;
+            }
+        }
+    }
+
+    &.fixed {
+        color: $ivory;
+
+        .navbar-header {
+            background: $white;
+            margin-top: 0;
+            position: fixed;
+            top: 0;
+
+            .header-logo {
+                img.light {
+                    display: none;
+                }
+    
+                img.dark {
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+.navbar-header {
+    font-size: 1.4rem;
+    padding: 2.4rem 0 0;
+    @include media-breakpoint-down(lg) {
+        height: 5.7rem;
+        padding: 1.6rem 0;
+    }
+
+    .row {
+        justify-content: space-between;
+    }
+
+    [class*="col-"] {
+        display: flex;
+        align-items: center;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+        }
+    }
+
+    .header-links-left {
+        order: 1;
+        justify-content: space-between;
+
+        @include media-breakpoint-down(lg) {
+            width: 25%;
+            max-width: 11.6rem;
+        }
+
+        @include media-breakpoint-up(lg) {
+            visibility: hidden;
+            width: 33%;
+        }
+    }       
+
+    .header-logo {
+        order: 2;
+
+        @include media-breakpoint-down(lg) {
+            margin: auto;
+        }
+
+        .site-logo {
+            img {
+                height: 1rem;
+                @include media-breakpoint-up(lg) {
+                    height: 2rem;
+                }
+            }
+        }
+    }
+
+    .header-links-right {
+        order: 3;
+        justify-content: space-between;
+        
+        @include media-breakpoint-down(lg) {
+            width: 25%;
+            max-width: 11.6rem;
+        }
+
+        @include media-breakpoint-up(lg) {
+            justify-content: end;
+            width: 33%;
+        }
+    }
+
+    .main-menu {
+        order: 4;
+        width: 100%;
+        @include media-breakpoint-up(lg) {
+            margin-top: 1.6rem;
+        }
+
+        .navbar-nav {
+            justify-content: center;
+
+            .nav-link {
+                padding: 1.2rem 3.2rem;
+                font-size: 1.6rem;
+            }
+        }
+    }
+
+    .search {
+        display: inline-block;
+        @include media-breakpoint-up(lg) {
+            width: 19.6rem;
+        }
+
+        .site-search {
+            input {
+                border-bottom: 0.1rem solid;
+                border-radius: 0;
+                font-size: 1.4rem;
+                line-height: 2.4rem;
+                padding: 0 2.4rem 0 0;
+                height: 3.3rem;
+            }
+
+            .icon {
+                position: absolute;
+                top: 0.4rem;
+                right: 0;
+            }
+        }
+    }
+
+    .header-links {
+        display: flex;
+        align-items: center;
+        padding-left: 0;
+
+        @include media-breakpoint-up(lg) {
+            width: 6.4rem;
+            margin: 0 2.4rem;
+            justify-content: space-between;
+        }
+
+        @include media-breakpoint-up(xl) {
+            width: 8rem;
+            margin: 0 2.4rem 0 4rem;
+        }
+    }
+
+    .minicart {
+        display: inline-block;
+
+        .minicart-link {
+            position: relative;
+
+            .minicart-quantity {
+                background-color: $cart-qty-bg;
+                border-radius: 50%;
+                position: absolute;
+                top: -0.2rem;
+                right: -0.2rem;
+                color: $white;
+                font-size: 0.8rem;
+                font-weight: bold;
+                line-height: 1.2rem;
+                height: 1.3rem;
+                width: 1.3rem;
+                text-align: center;
+            }
+        }
+    }
+}

@@ -2,7 +2,7 @@ $breakpoint-name: "lg";
 $breakpoint-name: "lg" !default;
 $breakpoint-index: index(map-keys($grid-breakpoints), $breakpoint-name);
 $prev-breakpoint: nth(map-keys($grid-breakpoints), $breakpoint-index - 1);
-$next-breakpoint: nth(map-keys($grid-breakpoints), $breakpoint-index + 1);
+$next-breakpoint: nth(map-keys($grid-breakpoints), $breakpoint-index);
 
 $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
@@ -79,8 +79,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 .nav-item .nav-link:hover,
 .nav-item .nav-link:focus,
 .nav-item.show .nav-link {
-    background-color: $white;
-    color: $menu-link-color;
+    color: inherit;
 }
 
 .main-menu.menu-toggleable-left {

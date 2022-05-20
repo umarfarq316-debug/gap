@@ -1,23 +1,49 @@
-// font-awesome font file locations in relation to target location of the css file.
-$fa-font-path: "../fonts" !default;
-
-// flag icons location in relation to target location of the css file.
-$flag-icon-css-path: "../fonts/flags/" !default;
-
 // Font variables
 $font-primary: "Lynstone", sans-serif;
 $font-secondary: "Banana";
 $font: $font-primary;
 
-//Bootstrap variable
-$font-size-base: 1.4rem !default;
-$grid-gutter-width: 1.6rem !default;
-
 // Colors
+$white: #fff;
+$black: #000;
+$dark-red: #d00000;
+$bright-gray: #e6e9ef;
+$dark-gray: #222;
+$nero: #2b2b2b;
 $ivory: #231f20;
+$onyx: #393536;
+$davy: #555;
+$star-white: #e7e0c5;
 $transparent: "transparent";
 
+//Bootstrap variable
+$container-max-widths: (
+    sm: 100%,
+    md: 100%,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1440px
+) !default;
+$grid-gutter-widths: (
+    xs: 32px,
+    md: 48px
+);
+$font-size-root: 10px !default;
+$font-size-base: 1.4rem;
+$font-size-sm: $font-size-base;
+$font-size-lg: $font-size-base;
+$grid-gutter-width: map-get($grid-gutter-widths, xs);
+$body-color: $onyx;
+$nav-link-color: $white;
+$nav-link-hover-color: $white;
+
 //Skin Variables
-$header-banner-bg: $ivory;
-$header-promo-bg: $transparent;
+$header-banner-bg: $nero;
+$header-banner-mobile-bg: $ivory;
+$header-promo-bg: $star-white;
+$header-promo-color: $ivory;
 $header-search-bg: $transparent;
+$menu-link-color: $white;
+$close-menu-bg: $black;
+$cart-qty-bg: $dark-red;
+$search-input-color: inherit;

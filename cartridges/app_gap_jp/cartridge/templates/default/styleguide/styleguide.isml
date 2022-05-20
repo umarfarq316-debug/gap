@@ -70,13 +70,13 @@
 
                 <div class="col-12">
                     <h2 id="section-fonts" class="styleguide-headline text-color-red bg-color-silver">Font family and variants</h2>
-                    <h4><b>Note!</b> <br/>If needed, there are helper classes that can be used either in code either inside BM for content assets/slots. <br/> The classes that can be used are: <kbd>font-helvetica-regular</kbd>, <kbd>font-helvetica-medium</kbd> <kbd>font-helvetica-bold</kbd> . <br/> Below you can see how each one looks when the specific class is applied.</h4>
+                    <h4><b>Note!</b> <br/>If needed, there are helper classes that can be used either in code either inside BM for content assets/slots. <br/> The classes that can be used are: <kbd>font-primary-regular</kbd>, <kbd>font-primary-medium</kbd> <kbd>font-primary-bold</kbd> . <br/> Below you can see how each one looks when the specific class is applied.</h4>
                     <hr/>
                 </div>
                 <div class="col-12 mb-5">
-                    <p class="font-helvetica-regular"><kbd>Helvetica Regular:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
-                    <p class="font-helvetica-medium"><kbd>Helvetica Medium:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
-                    <p class="font-helvetica-bold"><kbd>Helvetica Bold:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
+                    <p class="font-primary-regular"><kbd>Helvetica Regular:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
+                    <p class="font-primary-medium"><kbd>Helvetica Medium:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
+                    <p class="font-primary-bold"><kbd>Helvetica Bold:</kbd> Aplicar no corpo molhado do bebé e massajar suavemente. Enxaguar abundantemente de forma a retirar.</p>
 
                     <hr/>
                 </div>
