@@ -26,6 +26,8 @@
         <all-instances/>
         <development>
             <preference preference-id="enableBrandSwitchByHostname">false</preference>
+            <preference preference-id="enableWishlistForBR">true</preference>
+            <preference preference-id="enableWishlistForGAP">true</preference>
         </development>
         <staging/>
         <production/>

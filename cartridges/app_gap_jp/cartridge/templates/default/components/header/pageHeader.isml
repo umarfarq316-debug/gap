@@ -48,11 +48,13 @@
                         <isinclude template="components/header/search" />
                     </div>
                     <div class="header-links">
-                        <div class="wishlist d-none d-lg-block">
-                            <a class="wishlist-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msg('wishlist','common',null)}" aria-label="${Resource.msg('wishlist','common',null)}" aria-haspopup="true">
-                                <isinlinesvg svg_src="icon-heart" svg_width="24" />
-                            </a>
-                        </div>
+                        <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
+                            <div class="wishlist d-none d-lg-block">
+                                <a class="wishlist-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msg('wishlist','common',null)}" aria-label="${Resource.msg('wishlist','common',null)}" aria-haspopup="true">
+                                    <isinlinesvg svg_src="icon-heart" svg_width="24" />
+                                </a>
+                            </div>
+                        </isif>
                         <div class="minicart" data-action-url="${URLUtils.url('Cart-MiniCartShow')}">
                             <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
                         </div>

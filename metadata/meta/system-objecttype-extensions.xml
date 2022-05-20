@@ -4901,6 +4901,20 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+             <attribute-definition attribute-id="enableWishlistForBR">
+                <display-name xml:lang="x-default">Enable Wishlist For Banana Republic Site</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableWishlistForGAP">
+                <display-name xml:lang="x-default">Enable Wishlist For GAP Site</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -4916,6 +4930,8 @@
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
                 <attribute attribute-id="gapHostName"/>
                 <attribute attribute-id="brHostName"/>
+                <attribute attribute-id="enableWishlistForGAP"/>
+                <attribute attribute-id="enableWishlistForBR"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
