@@ -1,4 +1,5 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
 <header>
     <isinclude template="/components/header/skipNav" />
 
@@ -33,9 +34,11 @@
                     <button class="mobile-menu-link navbar-toggler" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
                         <isinlinesvg svg_src="icon-menu" svg_width="24" />
                     </button>
-                    <a class="wishlist-link" href="${URLUtils.url('Home-Show')}">
-                        <isinlinesvg svg_src="icon-heart" svg_width="24" />
-                    </a>
+                    <isif condition="${IsWishlistEnabled}">
+                        <a class="wishlist-link" href="${URLUtils.url('Home-Show')}">
+                            <isinlinesvg svg_src="icon-heart" svg_width="24" />
+                        </a>
+                    </isif>
                 </div>
                 <div class="col-auto header-logo">
                     <a class="site-logo" href="${URLUtils.url('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
@@ -48,7 +51,7 @@
                         <isinclude template="components/header/search" />
                     </div>
                     <div class="header-links">
-                        <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
+                        <isif condition="${IsWishlistEnabled}">
                             <div class="wishlist d-none d-lg-block">
                                 <a class="wishlist-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msg('wishlist','common',null)}" aria-label="${Resource.msg('wishlist','common',null)}" aria-haspopup="true">
                                     <isinlinesvg svg_src="icon-heart" svg_width="24" />
