@@ -1,0 +1,6 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isif condition="${pdict.regions.headerbanner}">
+    <isprint value="${pdict.regions.headerbanner.render()}" encoding="off"/>
+</isif>
+
+<isinclude template="components/header/pageHeader" />

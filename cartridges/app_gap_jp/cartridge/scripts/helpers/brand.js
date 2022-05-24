@@ -32,10 +32,19 @@ function getBrandPath(path) {
     return path;
 }
 
+function getPageId(pageId) {
+    var brandID = getActiveBrandId();
+    if (!brandID) {
+        return pageId;
+    }
+    return pageId + "-" + brandID;
+}
+
 module.exports = {
     getActiveBrandId: getActiveBrandId,
     getBrandStyleSheet: getBrandStyleSheet,
     getBrandScript: getBrandScript,
     getBrandPath: getBrandPath,
-    isGAPBrand: isGAPBrand
+    isGAPBrand: isGAPBrand,
+    getPageId: getPageId
 };

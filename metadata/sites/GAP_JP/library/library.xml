@@ -24,4 +24,57 @@
         </custom-attributes>
     </content>
 
+    <content content-id="homepage-gap">
+        <display-name xml:lang="x-default">Home Page GAP</display-name>
+        <type>page.storePage</type>
+        <config>{
+        "visibility" : [ ]
+        }</config>
+        <visibility-mode xml:lang="x-default">visible</visibility-mode>
+        <data xml:lang="x-default">{ }</data>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes>
+            <page-title xml:lang="x-default">Home Page GAP</page-title>
+        </page-attributes>
+        <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
+    <content content-id="homepage-br">
+        <display-name xml:lang="x-default">Home Page Banana Republic</display-name>
+        <type>page.storePage</type>
+        <config>{
+        "visibility" : [ ]
+        }</config>
+        <visibility-mode xml:lang="x-default">visible</visibility-mode>
+        <data xml:lang="x-default">{ }</data>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes>
+            <page-title xml:lang="x-default">Home Page Banana Republic</page-title>
+        </page-attributes>
+        <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
+    <content content-id="womens">
+        <display-name xml:lang="x-default">Womens</display-name>
+        <description xml:lang="x-default">Sample page desiner page for womens category</description>
+        <type>page.categoryLandingPage</type>
+        <config>{
+        "visibility" : [ ]
+        }</config>
+        <visibility-mode xml:lang="x-default">visible</visibility-mode>
+        <data xml:lang="x-default">{
+        "category" : null
+        }</data>
+        <aspect-type>plp</aspect-type>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <content-object-assignments>
+            <content-object-assignment object-id="womens" lookup-mode="category-implicit" object-type="category"/>
+        </content-object-assignments>
+        <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
 </library>
