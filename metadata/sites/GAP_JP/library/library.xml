@@ -76,5 +76,55 @@
         </content-object-assignments>
         <sitemap-included-flag>false</sitemap-included-flag>
     </content>
+    
+    <content content-id="announcement-overlay-content-gap">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-overlay-container&quot;&gt;For any purchase of 500 or more, delivery of such purchase will be free to an address within our delivery area (for more information see shipping &amp;amp; handling in customer service). Eligible customers must select this option during checkout in order to receive free standard delivery. Offer cannot be combined with any other free or reduced cost delivery offer and applies to shipping charges for initial delivery only. Not valid for cash or cash equivalent. No adjustments on previous purchases. Gap retains the right to update or withdraw this offer at any time. &lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="announcement-overlay-content-br">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-overlay-container&quot;&gt;For any purchase of 500 or more, delivery of such purchase will be free to an address within our delivery area (for more information see shipping &amp;amp; handling in customer service). Eligible customers must select this option during checkout in order to receive free standard delivery. Offer cannot be combined with any other free or reduced cost delivery offer and applies to shipping charges for initial delivery only. Not valid for cash or cash equivalent. No adjustments on previous purchases. Gap retains the right to update or withdraw this offer at any time. &lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="free-shipping-banner-gap">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="bannerOverlayContentAssetId">freeshipping-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;strong&gt;最短でご注文の翌日到着・新登場 らくらく返品受付サイト&#13;	&lt;span class=&quot;overlay-dialog-trigger&quot; style=&quot;text-decoration: underline;&quot;&gt;詳細&lt;/span&gt;&#13;&lt;/strong&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="freeshipping-overlay-content-gap">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-overlay-container&quot;&gt;For any purchase of 500 or more, delivery of such purchase will be free to an address within our delivery area (for more information see shipping &amp;amp; handling in customer service). Eligible customers must select this option during checkout in order to receive free standard delivery. Offer cannot be combined with any other free or reduced cost delivery offer and applies to shipping charges for initial delivery only. Not valid for cash or cash equivalent. No adjustments on previous purchases. Gap retains the right to update or withdraw this offer at any time. &lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="free-shipping-banner-br">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="bannerOverlayContentAssetId">freeshipping-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;strong&gt;最短でご注文の翌日到着・新登場 らくらく返品受付サイト&#13;	&lt;span class=&quot;overlay-dialog-trigger&quot; style=&quot;text-decoration: underline;&quot;&gt;詳細&lt;/span&gt;&#13;&lt;/strong&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="freeshipping-overlay-content-br">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-overlay-container&quot;&gt;For any purchase of 500 or more, delivery of such purchase will be free to an address within our delivery area (for more information see shipping &amp;amp; handling in customer service). Eligible customers must select this option during checkout in order to receive free standard delivery. Offer cannot be combined with any other free or reduced cost delivery offer and applies to shipping charges for initial delivery only. Not valid for cash or cash equivalent. No adjustments on previous purchases. Gap retains the right to update or withdraw this offer at any time. &lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
 
 </library>

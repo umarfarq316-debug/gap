@@ -1,0 +1,13 @@
+<isif condition="${slotcontent != null}">
+    <isloop items="${slotcontent.content}" var="contentAsset">
+        <isset name="contentCustomAttributes" value="${contentAsset.custom}" scope="page" />
+        <isset name="bannerOverlayContentAssetId"
+            value="${'bannerOverlayContentAssetId' in contentCustomAttributes && !empty(contentCustomAttributes.bannerOverlayContentAssetId) ? contentCustomAttributes.bannerOverlayContentAssetId  : null}"
+            scope="page" />
+        <div class="header-promotion global-overlay-content" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif> >
+            <isif condition="${'body' in contentCustomAttributes && contentCustomAttributes.body != null}">
+                <isprint value="${contentCustomAttributes.body}" encoding="off" />
+            </isif>
+        </div>
+    </isloop>
+</isif>

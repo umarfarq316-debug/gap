@@ -11,7 +11,22 @@ function getAssetID(cid) {
     return cid + "-" + suffix;
 }
 
+/**
+* Returns a potentially suffixed content asset
+*
+* @return {Content Asset}
+*/
+function getAsset(cid) {
+    var assetID = getAssetID(cid);
+    var content = require("dw/content/ContentMgr").getContent(assetID);
+    if (content && content.online) {
+        return content;
+    }
+    return null;
+}
+
 
 module.exports = {
-    getAssetID: getAssetID
+    getAssetID: getAssetID,
+    getAsset: getAsset
 };

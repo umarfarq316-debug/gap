@@ -3,7 +3,7 @@ header {
     height: rem-calc(134);
 
     @include media-breakpoint-up(lg) {
-        height: 1rem-calc(12);
+        height: rem-calc(112);
     }
 
     a {

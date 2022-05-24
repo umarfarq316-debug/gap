@@ -77,7 +77,7 @@ header {
         max-width: rem-calc(100);
 
         @include media-breakpoint-up(sm) {
-            max-width: 1rem-calc(16);
+            max-width: rem-calc(116);
         }
 
         @include media-breakpoint-up(lg) {
@@ -112,7 +112,7 @@ header {
         max-width: rem-calc(100);
         
         @include media-breakpoint-up(sm) {
-            max-width: 1rem-calc(16);
+            max-width: rem-calc(116);
         }
 
         @include media-breakpoint-up(lg) {

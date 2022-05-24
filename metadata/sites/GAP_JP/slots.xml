@@ -10,21 +10,22 @@
         </content>
     </slot-configuration>
     <slot-configuration slot-id="header-banner-m-gap" context="global" configuration-id="New Slot Configuration - 2022-05-18 21:32:10" assigned-to-site="true">
-        <template>slots/html/htmlSlotContainer.isml</template>
+        <template>slots/content/headerBannersWithOverlay.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
-            <html>
-                <body xml:lang="x-default">&lt;div class="header-promotion"&gt;&lt;strong&gt;FREE 2-Day SHIPPING&lt;/strong&gt; FOR ORDERS OVER $300&lt;/div&gt;</body>
-            </html>
+            <content-assets>
+                <content-asset content-id="free-shipping-banner-gap"/>
+            </content-assets>
         </content>
     </slot-configuration>
-    <slot-configuration slot-id="header-banner-m-br" context="global" configuration-id="New Slot Configuration - 2022-05-18 21:34:18" assigned-to-site="true">
-        <template>slots/html/htmlSlotContainer.isml</template>
+
+    <slot-configuration slot-id="header-banner-m-br" context="global" configuration-id="New Slot Configuration - 2022-05-18 21:32:10" assigned-to-site="true">
+        <template>slots/content/headerBannersWithOverlay.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
-            <html>
-                <body xml:lang="x-default">&lt;div class="header-promotion"&gt;&lt;strong&gt;FREE 2-Day SHIPPING&lt;/strong&gt; FOR ORDERS OVER $300&lt;/div&gt;</body>
-            </html>
+            <content-assets>
+                <content-asset content-id="free-shipping-banner-br"/>
+            </content-assets>
         </content>
     </slot-configuration>
 </slot-configurations>

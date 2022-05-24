@@ -4,22 +4,9 @@ $font-secondary: "Banana";
 $font: $font-primary;
 
 //Bootstrap variable
-$container-max-widths: (
-    sm: 100%,
-    md: 100%,
-    lg: 960px,
-    xl: 1140px,
-    xxl: 1440px
-) !default;
-$grid-gutter-widths: (
-    xs: 32px,
-    md: 48px
-);
-$font-size-root: 10px !default;
 $font-size-base: 1.4rem;
 $font-size-sm: $font-size-base;
 $font-size-lg: $font-size-base;
-$grid-gutter-width: map-get($grid-gutter-widths, xs);
 $body-color: $onyx;
 $nav-link-color: $white;
 $nav-link-hover-color: $white;
@@ -28,8 +15,6 @@ $btn-link-hover-color: $ivory;
 $btn-border-radius: rem-calc(4);
 $btn-border-radius-sm: rem-calc(4);
 $btn-border-radius-lg: rem-calc(4);
-$input-btn-focus-box-shadow: none;
-$btn-focus-box-shadow: none;
 
 //Skin Variables
 $header-banner-bg: $nero;
@@ -41,3 +26,7 @@ $menu-link-color: $white;
 $close-menu-bg: $black;
 $cart-qty-bg: $dark-red;
 $search-input-color: inherit;
+$modal-color: $tundora;
+$modal-highlight-color: $ivory;
+$modal-header-bg: $cultured;
+$modal-footer-bg: $cultured;

@@ -1,0 +1,44 @@
+.modal {
+    color: $modal-color;
+
+    .modal-header {
+        background-color: $modal-header-bg;
+        padding: rem-calc(8) rem-calc(16);
+
+        .close {
+            background-color: $transparent;
+            border: 0;
+            margin-left: auto;
+            padding: 0;
+        }
+    }
+
+    .modal-footer {
+        background-color: $modal-header-bg;
+        padding: rem-calc(8) rem-calc(16);
+
+        .button-wrapper {
+            margin: 0;
+
+            button {
+                margin: 0 rem-calc(8);
+            }
+        }
+    }
+
+    .modal-body {
+        padding: rem-calc(16);
+
+        a,
+        b,
+        strong,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: $modal-highlight-color;
+        }
+    }
+}

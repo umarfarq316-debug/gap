@@ -8,9 +8,11 @@
 @import "gap/fonts";
 
 @import "utilities/utilityClasses";
+@import "utilities/bgSVGs";
+@import "components/modal";
 @import "components/common";
 @import "components/header";
-@import "~base/components/footer";
+@import "components/footer";
 @import "~base/components/hero";
 @import "~base/components/notification";
 @import "~base/components/pricing";

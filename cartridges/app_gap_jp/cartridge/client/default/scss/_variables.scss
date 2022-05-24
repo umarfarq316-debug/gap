@@ -1,5 +1,5 @@
 // Colors
-$transparent: "transparent";
+$transparent: transparent;
 $white: #fff;
 $black: #000;
 $cultured: #f5f6f8;
@@ -31,3 +31,23 @@ $cyprus: #122344;
 $manatee: #8991a2;
 $tropaz: #335176;
 $zhohltyi: #e6c100;
+
+//Bootstrap
+$container-max-widths: (
+    sm: 100%,
+    md: 100%,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1440px
+) !default;
+$grid-gutter-widths: (
+    xs: 32px,
+    md: 48px
+);
+$grid-gutter-width: map-get($grid-gutter-widths, xs);
+$font-size-root: 10px !default;
+$modal-content-border-radius: 0;
+$modal-backdrop-bg: $black;
+$modal-backdrop-opacity: 0.6;
+$input-btn-focus-box-shadow: none;
+$btn-focus-box-shadow: none;
