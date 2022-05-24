@@ -3,19 +3,6 @@ $font-primary: "Lynstone", sans-serif;
 $font-secondary: "Banana";
 $font: $font-primary;
 
-// Colors
-$white: #fff;
-$black: #000;
-$dark-red: #d00000;
-$bright-gray: #e6e9ef;
-$dark-gray: #222;
-$nero: #2b2b2b;
-$ivory: #231f20;
-$onyx: #393536;
-$davy: #555;
-$star-white: #e7e0c5;
-$transparent: "transparent";
-
 //Bootstrap variable
 $container-max-widths: (
     sm: 100%,
@@ -36,6 +23,13 @@ $grid-gutter-width: map-get($grid-gutter-widths, xs);
 $body-color: $onyx;
 $nav-link-color: $white;
 $nav-link-hover-color: $white;
+$btn-link-color: $ivory;
+$btn-link-hover-color: $ivory;
+$btn-border-radius: rem-calc(4);
+$btn-border-radius-sm: rem-calc(4);
+$btn-border-radius-lg: rem-calc(4);
+$input-btn-focus-box-shadow: none;
+$btn-focus-box-shadow: none;
 
 //Skin Variables
 $header-banner-bg: $nero;

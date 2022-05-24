@@ -42,8 +42,8 @@ input[placeholder] {
 }
 
 .error-message {
-    margin-top: 3.125rem;
-    margin-bottom: 3.125rem;
+    margin-top: rem-calc(31);
+    margin-bottom: rem-calc(31);
 }
 
 .error.continue-shopping {

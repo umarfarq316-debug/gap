@@ -39,7 +39,7 @@
     background-color: $white;
     top: 0;
     right: 0;
-    width: 21.875rem;
+    width: rem-calc(218);
     z-index: 3;
 
     @include media-breakpoint-only(xs) {
@@ -131,7 +131,7 @@
         color: $white;
         display: table-caption;
         height: 0.75em;
-        font-size: 1.5rem;
+        font-size: rem-calc(15);
         left: 0.57em;
         line-height: 0.8em;
         position: absolute;

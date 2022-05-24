@@ -39,7 +39,7 @@
 <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('/images/favicons/favicon.ico')}" />
 <link rel="stylesheet" href="${brandHelper.getBrandStyleSheet()}" />
 <isloop items="${ require('*/cartridge/scripts/assets.js').styles }" var="style">
-    <link rel="stylesheet" href="${brandHelper.getBrandPath(style.src)}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
+    <link rel="stylesheet" href="${style.src}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
 </isloop>
 
 <isset name="currentSite" value="${System.Site.current}" scope="page" />

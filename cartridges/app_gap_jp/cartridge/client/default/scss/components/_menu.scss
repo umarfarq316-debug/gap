@@ -56,9 +56,9 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         }
 
         .navbar-nav .nav-link {
-            padding: 0.8rem;
+            padding: rem-calc(8);
             white-space: nowrap;
-            line-height: 2.4rem;
+            line-height: rem-calc(24);
         }
     }
 }
@@ -115,7 +115,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
     li > .close-menu {
         margin-right: 0;
-        margin-top: -0.6rem;
+        margin-top: -rem-calc(6);
         margin-left: 0;
     }
 
@@ -137,7 +137,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             }
 
             .dropdown-toggle {
-                padding-left: 1rem;
+                padding-left: rem-calc(10);
 
                 &::after {
                     @include caret-right();
@@ -145,7 +145,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             }
 
             .nav-item .nav-link {
-                padding-left: 1rem;
+                padding-left: rem-calc(10);
             }
 
             .show > .dropdown-menu {

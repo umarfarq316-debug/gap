@@ -6,34 +6,34 @@ header {
     .header-banner {
         background-color: $header-banner-bg;
         color: $white;
-        font-size: 1.2rem;
-        line-height: 1.6rem;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
     
         .brand-switcher {
             display: flex;
 
             .brand-switch {
-                height: 4rem;
-                width: 6rem;
+                height: rem-calc(40);
+                width: rem-calc(60);
                 display: flex;
                 align-items: center;
                 justify-content: center;
 
                 @include media-breakpoint-up(md) {
-                    width: 7.3rem;
+                    width: rem-calc(73);
                 }
 
                 &.active {
                     background-color: $white;
-                    box-shadow: inset 0 -0.1rem 0 $bright-gray;
+                    box-shadow: inset 0 -rem-calc(1) 0 $bright-gray;
                 }
 
                 img {
-                    max-height: 1.6rem;
+                    max-height: rem-calc(16);
                     vertical-align: top;
 
                     @include media-breakpoint-up(md) {
-                        max-height: 2rem;
+                        max-height: rem-calc(20);
                     }
                 }
             }
@@ -50,12 +50,12 @@ header {
             ul {
                 list-style: none;
                 display: inline-block;
-                margin: 0 2.8rem 0 0;
+                margin: 0 rem-calc(28) 0 0;
                 padding: 0;
 
                 li {
                     display: inline-block;
-                    padding: 0 1.2rem;
+                    padding: 0 rem-calc(12);
 
                     &:first-child {
                         padding-left: 0;
@@ -64,11 +64,11 @@ header {
             }
 
             .user {
-                border: 0.1rem solid $davy;
+                border: rem-calc(1) solid $davy;
                 display: inline-block;
-                line-height: 2.4rem;
+                line-height: rem-calc(24);
                 text-align: center;
-                width: 12rem;
+                width: rem-calc(120);
 
                 a {
                     text-decoration: none;
@@ -80,7 +80,7 @@ header {
             @include media-breakpoint-down(lg) {
                 background-color: $header-promo-bg;
                 color: $header-promo-color;
-                height: 3.2rem;
+                height: rem-calc(32);
             }
         }
     }

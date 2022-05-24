@@ -1,0 +1,143 @@
+h1,
+.h1 {
+    font-size: rem-calc(40);
+    line-height: rem-calc(56);
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(90);
+        line-height: rem-calc(10)-calc(8);
+    }
+}
+
+h2,
+.h2 {
+    font-size: rem-calc(33);
+    line-height: rem-calc(48);
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(64);
+        line-height: rem-calc(80);
+    }
+}
+
+h3,
+.h3 {
+    font-size: rem-calc(28);
+    line-height: rem-calc(40);
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(45);
+        line-height: rem-calc(56);
+    }
+}
+
+h4,
+.h4 {
+    font-size: rem-calc(23);
+    line-height: rem-calc(32);
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(32);
+        line-height: rem-calc(40);
+    }
+}
+
+h5,
+.h5 {
+    font-size: rem-calc(19);
+    line-height: rem-calc(32);
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(23);
+        line-height: rem-calc(32);
+    }
+}
+
+.bold {
+    font-size: 700;
+}
+
+.font-secondary {
+    font-family: $font-secondary;
+}
+
+%body19 {
+    font-size: rem-calc(19);
+    line-height: rem-calc(32);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%block19 {
+    font-size: rem-calc(19);
+    line-height: rem-calc(32);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%body16 {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%block16 {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%body14 {
+    font-size: rem-calc(14);
+    line-height: rem-calc(24);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%block14 {
+    font-size: rem-calc(14);
+    line-height: rem-calc(24);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%micro12 {
+    font-size: rem-calc(12);
+    line-height: rem-calc(16);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%micro9 {
+    font-size: rem-calc(9);
+    line-height: rem-calc(12);
+    font-weight: 600;
+    @include media-breakpoint-up(lg) {
+        font-weight: 400;
+    }
+}
+
+%button-text {
+    font-size: rem-calc(14);
+    line-height: rem-calc(24);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+%link-text {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    text-transform: uppercase;
+    font-weight: 700;
+}

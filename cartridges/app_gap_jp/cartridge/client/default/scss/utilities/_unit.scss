@@ -1,4 +1,4 @@
-$global-font-size: 16;
+$global-font-size: 10;
 
 @function rem($size, $base) {
     @return $size / $base * 1rem;
@@ -14,7 +14,7 @@ $global-font-size: 16;
     }
 
     @if $count == 1 {
-        @return rem($values, 16);
+        @return rem($values, $global-font-size);
     }
 
     @for $i from 1 through $count {
