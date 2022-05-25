@@ -33,7 +33,7 @@ input[type="button"],
 
     &.btn-outline-primary {
         @include button-variant(
-            $transparent,
+            $white,
             $nero,
             $nero,
             $cultured,

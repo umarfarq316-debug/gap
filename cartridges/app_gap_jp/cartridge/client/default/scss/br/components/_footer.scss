@@ -1,0 +1,46 @@
+footer {
+    .footer-newsletter {
+        @extend %body16;
+        padding: rem-calc(24) 0;
+
+        .btn {
+            background-color: $ivory;
+            color: $white;
+        }
+    }
+
+    .footer-menus {
+        background-color: $athens-gray;
+
+        ul {
+            display: flex;
+
+            @include media-breakpoint-down(lg) {
+                flex-direction: column;
+            }
+
+            li {
+                padding: rem-calc(24) 0;
+                @include media-breakpoint-up(lg) {
+                    width: 33.33%;
+                }
+
+                h6 {
+                    padding: rem-calc(8) 0;
+                }
+            }
+        }
+    }
+
+    .collapse {
+        display: block;
+
+        ul {
+            flex-direction: column;
+
+            li {
+                padding: rem-calc(8) 0;
+            }
+        }
+    }
+}

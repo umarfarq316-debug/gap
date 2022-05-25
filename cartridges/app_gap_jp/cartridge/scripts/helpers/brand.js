@@ -15,6 +15,10 @@ function isGAPBrand() {
     return session.custom.brand == Resource.msg("global.brand.gap", "common", null);
 }
 
+function getResourceMsg(key, bundleName) {
+    return Resource.msg(key + getActiveBrandId(), bundleName, null);
+}
+
 function getBrandStyleSheet() {
     return URLUtils.staticURL("css/" + getActiveBrandId() + ".css");
 }
@@ -62,6 +66,7 @@ function setBrandInPageDesigner(context) {
 
 module.exports = {
     getActiveBrandId: getActiveBrandId,
+    getResourceMsg: getResourceMsg,
     getBrandStyleSheet: getBrandStyleSheet,
     getBrandScript: getBrandScript,
     getBrandPath: getBrandPath,

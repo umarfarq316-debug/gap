@@ -14,6 +14,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/toolTip"));
 
     processInclude(require("./components/header"));
+    processInclude(require("./components/footer"));
 });
 
 require("./thirdParty/bootstrap");

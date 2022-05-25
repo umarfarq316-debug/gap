@@ -1,0 +1,158 @@
+footer {
+    border-color: $lavender-gray;
+}
+
+.footer-category-links {
+    padding: rem-calc(16) 0 rem-calc(24);
+
+    .list-header {
+        @extend %body14;
+        color: $tundora;
+        padding: rem-calc(12) 0;
+
+        @include media-breakpoint-down(lg) {
+            padding-bottom: rem-calc(16);
+        }
+    }
+
+    ul {
+        margin: 0;
+        padding: 0 rem-calc(20);
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        @include media-breakpoint-down(lg) {
+            margin: 0 rem-calc(-16);
+        }
+
+        li {
+            list-style: none;
+            width: 50%;
+            margin: 0;
+            padding: 0 rem-calc(12);
+
+            @include media-breakpoint-up(lg) {
+                width: 25%;
+            }
+
+            @include media-breakpoint-up(lg) {
+                &:nth-child(n+5) {
+                    a {
+                        box-shadow: inset 0 rem-calc(1) 0 $bright-gray, inset 0 rem-calc(-1) 0 $bright-gray;
+                    }
+                }
+            }
+
+            a {
+                box-shadow: inset 0 rem-calc(1) 0 $bright-gray;
+                display: block;
+                padding: rem-calc(12) 0;
+            }
+
+            &:nth-child(n+7) {
+                a {
+                    box-shadow: inset 0 rem-calc(1) 0 $bright-gray, inset 0 rem-calc(-1) 0 $bright-gray;
+                }
+            }
+        }
+    }
+}
+
+.footer-newsletter {
+    background-color: $cyan;
+    color: $white;
+    padding: rem-calc(24) 0;
+
+    .newsletter-form {
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem-calc(18);
+            display: flex;
+        }
+
+        .newsletter-signup-promotion {
+            @include media-breakpoint-down(lg) {
+                padding-bottom: rem-calc(16);
+            }
+        }
+    }
+
+    input.form-control {
+        background: $transparent;
+        color: $white;
+        padding: rem-calc(14) rem-calc(16);
+
+        &::placeholder {
+            color: $white;
+        }
+    }
+
+    button {
+        border-color: $white;
+        padding: rem-calc(13) rem-calc(14);
+    }
+
+    .email-description {
+        padding-top: rem-calc(16);
+    }
+}
+
+.footer-menus {
+    .customer-service-links {
+        justify-content: center;
+        margin: 0;
+
+        li {
+            box-shadow: inset rem-calc(-1) 0 0 $lavender-gray, inset 0 rem-calc(-1) 0 $lavender-gray;
+            list-style: none;
+            padding: rem-calc(16) rem-calc(24);
+            margin: 0;
+            width: 33.33%;
+
+            @include media-breakpoint-down(lg) {
+                width: 100%;
+                box-shadow: inset 0 rem-calc(-1) 0 $lavender-gray;
+            }
+
+            &:nth-child(3n) {
+                box-shadow: inset 0 rem-calc(-1) 0 $lavender-gray;
+            }
+
+            strong {
+                @extend %body16;
+            }
+        }
+    }
+}
+
+.footer-social {
+    padding: rem-calc(32) 0;
+
+    .social-elements {
+        display: flex;
+        justify-content: space-between;
+    }
+}
+
+.social-links {
+    text-align: center;
+
+    ul {
+        display: flex;
+        margin: 0;
+
+        li {
+            margin: rem-calc(8);
+
+            .svg-icon {
+                background-color: $cyan;
+                border-radius: 50%;
+                color: $white;
+                height: rem-calc(40);
+                line-height: rem-calc(40);
+                text-align: center;
+                width: rem-calc(40);
+            }
+        }
+    }
+}

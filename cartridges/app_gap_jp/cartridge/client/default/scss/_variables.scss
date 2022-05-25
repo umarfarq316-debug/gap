@@ -46,9 +46,26 @@ $grid-gutter-widths: (
     md: 48px
 );
 $grid-gutter-width: map-get($grid-gutter-widths, xs);
+$spacer: 8px;
+$spacers: (
+    0: 0,
+    1: $spacer,
+    2: $spacer * 2,
+    3: $spacer * 3,
+    4: $spacer * 4,
+    5: $spacer * 5,
+    6: $spacer * 6,
+    7: $spacer * 7,
+    8: $spacer * 8,
+    9: $spacer * 9,
+    10: $spacer * 10,
+    11: $spacer * 11,
+    12: $spacer * 12,
+) !default;
 $font-size-root: 10px !default;
 $modal-content-border-radius: 0;
 $modal-backdrop-bg: $black;
 $modal-backdrop-opacity: 0.6;
+$modal-dialog-margin: rem-calc(16);
 $input-btn-focus-box-shadow: none;
 $btn-focus-box-shadow: none;

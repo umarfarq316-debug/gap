@@ -156,7 +156,7 @@ var icons = {
     "icon-arrow-up":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.98 7.69'><path d='m12.99 6.7-6-6-6 6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>",
     "icon-arrow-right":
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.69 13.98'><path d='m.99 12.99 6-6-6-6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>",
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 12H20' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/><path d='M14 6L20 12L14 18' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/></svg>",
     "icon-arrow-left":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.69 13.98'><path d='m6.7 12.99-6-6 6-6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>",
     "icon-arrow-down":
