@@ -1,16 +1,15 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <footer id="footercontent">
-    <div class="container">
-        <div class="footer-container row">
+    <div class="container px-0">
+        <div class="footer-container row ${IsGAPBrand ? 'gap-footer': 'br-footer'}">
             <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
         </div>
-        <hr class="hidden-xs-down" />
         <isif condition="${IsGAPBrand}">
             <div class="row">
                 <isslot id="footer-social-gap" description="Download App and Social Links - Footer" context="global" />
             </div>
         </isif>
-        <isinclude template="/components/header/brandSwitch" />
+        <isinclude template="/components/footer/brandSwitchFooter" />
 
         <div class="row">
             <div class="col-lg-4 col-sm-5 push-sm-7 push-lg-8 social">

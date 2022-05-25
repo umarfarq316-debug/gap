@@ -45,6 +45,26 @@ function generateBrandSwitcherURLs() {
     };
 }
 
+/**
+ * @description gets the logo (Static URL) of the given brand and the active status
+ * @param {Object} brand 
+ * @param {Boolean} isGapBrand 
+ * @returns URL
+ */
+function getBrandFooterLogo(brand, isGapBrand) {
+    var isActive = brand.active;
+    var brandName = brand.name;
+    var logoPath = "";
+    if (isGapBrand) {
+        logoPath = "images/brand/" + (isActive ? brandName + ".png" : brandName + "-dark.svg");
+    } else {
+        logoPath = "images/" + (isActive ? "logo/" + brandName + "-light.svg" : "brand/" + brandName + "-light.png");
+    }
+
+    return URLUtils.staticURL(logoPath);
+}
+
 module.exports = {
-    generateBrandSwitcherURLs: generateBrandSwitcherURLs
+    generateBrandSwitcherURLs: generateBrandSwitcherURLs,
+    getBrandFooterLogo: getBrandFooterLogo
 };

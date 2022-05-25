@@ -1,5 +1,5 @@
 footer {
-    background-color: $gray-200;
+    background-color: $white;
     padding-top: 1.25em; /* 20/16 */
     padding-bottom: 1.25em;
 
@@ -37,15 +37,14 @@ footer {
         float: left;
 
         @include media-breakpoint-down(xs) {
-            width: 80%;
+            display: flex;
         }
 
         li {
             float: left;
             margin: 0.313em;
-
+            
             @include media-breakpoint-down(xs) {
-                width: 20%;
                 text-align: center;
             }
         }
@@ -63,14 +62,14 @@ footer {
 
         @include media-breakpoint-down(xs) {
             border-bottom: 1px solid $dark-gray;
-
+            
             .content {
                 display: none;
             }
-
+            
             h2 {
                 @include clearfix;
-
+                
                 &::after {
                     font-family: "FontAwesome";
                     float: right;
@@ -114,6 +113,76 @@ footer {
             }
         }
     }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .footer-container {
+        text-align: center;
+        background: $athens-gray;
+
+        &.gap-footer {
+            background: $white;
+        }
+
+        .content-asset {
+            padding: 0;
+        }
+    }
+
+    .brand-switcher.br {
+        background-color: $black;
+    }
+
+    .brand-switcher {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: rem-calc(32) rem-calc(8);
+        margin: 0 rem-calc(162);
+        box-shadow: inset 0 1px 0 $lavender-gray, inset 0 -1px 0 $lavender-gray;
+
+        @include media-breakpoint-only(xs) {
+            margin: 0;
+        }
+
+        .brand-switch {
+            a {
+                color: transparent;
+            }
+            
+            &:first-child {
+                img {
+                    height: 4.4rem;
+    
+                    @include media-breakpoint-only(xs) {
+                        height: 3.1rem;
+                    }
+                }
+            }
+
+            &:nth-child(2) {
+                position: relative;
+                left: 6rem;
+
+                img {
+                    height: 1.8rem;
+    
+                    @include media-breakpoint-only(xs) {
+                        height: 1.1rem;
+                    }
+                }
+            }
+        }
+
+        .brand-switch {
+            a {
+                color: transparent;
+            }            
+        }
+    }
+
 }
 
 .footer-item {
