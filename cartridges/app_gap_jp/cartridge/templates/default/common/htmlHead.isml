@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="${style.src}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
 </isloop>
 
-<isset name="currentSite" value="${System.Site.current}" scope="page" />
+<isset name="currentSite" value="${require('dw/system/Site').current}" scope="page" />
 
 <isif condition="${'GoogleVerificationTag' in currentSite.preferences.custom && currentSite.preferences.custom.GoogleVerificationTag!=''}">
     <meta name="google-site-verification" content="<isprint value="${currentSite.preferences.custom.GoogleVerificationTag}"/>" />

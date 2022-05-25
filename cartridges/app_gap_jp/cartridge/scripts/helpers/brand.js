@@ -40,11 +40,32 @@ function getPageId(pageId) {
     return pageId + "-" + brandID;
 }
 
+function setBrandInPageDesigner(context) {
+    var renderParams = context.renderParameters;
+    var renderParamsObj = renderParams ? JSON.parse(renderParams) : null;
+    var qString = renderParamsObj ? renderParamsObj.queryString : null;
+    var brand = null;
+    if (qString && qString.indexOf("&") == -1 && qString.indexOf("brand=") > -1) {
+        brand = qString.split("brand=")[1];
+    } else if (qString) {
+        var elements = qString.split("&");
+        elements.forEach(element => {
+            if (element.indexOf("brand=") > -1) {
+                brand = element.split("brand=")[1];
+            }
+        });
+    }
+    if (brand) {
+        session.custom.brand = brand;
+    }
+}
+
 module.exports = {
     getActiveBrandId: getActiveBrandId,
     getBrandStyleSheet: getBrandStyleSheet,
     getBrandScript: getBrandScript,
     getBrandPath: getBrandPath,
     isGAPBrand: isGAPBrand,
-    getPageId: getPageId
+    getPageId: getPageId,
+    setBrandInPageDesigner: setBrandInPageDesigner
 };
