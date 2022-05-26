@@ -19,6 +19,26 @@ $btn-link-hover-color: $nero;
 $btn-border-radius: 0;
 $btn-border-radius-sm: 0;
 $btn-border-radius-lg: 0;
+$input-color: $davy;
+$input-placeholder-color: $davy;
+$input-border-color: $lavender-gray;
+$input-focus-border-color: $lavender-gray;
+$input-disabled-bg: $cultured;
+$input-disabled-color: $nickel;
+$input-disabled-border-color: $lavender-gray;
+$input-border-radius: 0;
+$input-border-radius-sm: 0;
+$input-border-radius-lg: 0;
+$input-padding-x: rem-calc(16);
+$input-padding-y: rem-calc(7);
+$input-padding-x-sm: rem-calc(16);
+$input-padding-y-sm: rem-calc(11);
+$input-padding-x-lg: rem-calc(16);
+$input-padding-y-lg: rem-calc(7);
+$input-padding-x-xl: rem-calc(16);
+$input-padding-y-xl: rem-calc(11);
+$danger: $dark-red;
+$success: $green;
 
 //Skin Variables
 $header-banner-bg: $nero;
