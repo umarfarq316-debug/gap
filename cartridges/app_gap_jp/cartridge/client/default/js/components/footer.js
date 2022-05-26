@@ -58,4 +58,8 @@ module.exports = function () {
             }
         });
     });
+
+    $(".svg-icon-toggle").on("click", function () {
+        $(this).closest("li").toggleClass("show");
+    });
 };

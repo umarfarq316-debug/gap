@@ -3,8 +3,10 @@
     <isif condition="${IsGAPBrand}">
         <div class="footer-category-links">
             <div class="container">
-                <div class="col-12 col-lg-8 m-auto">
-                    <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('footer-navigation')}"/>
+                <div class="row">
+                    <div class="col-12 footer-box px-0 px-lg-3">
+                        <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('footer-navigation')}"/>
+                    </div>
                 </div>
             </div>
         </div>
@@ -14,37 +16,44 @@
     </div>
     <div class="footer-menus">
         <div class="container">
-            <div class="col-12 col-lg-10 m-auto px-22">
-                <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
+            <div class="row">
+                <div class="col-12 px-0 px-lg-3 footer-box">
+                    <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
+                </div>
             </div>
         </div>
     </div>
-
     <isif condition="${IsGAPBrand}">
         <div class="footer-social">
             <div class="container">
-                <div class="col-12 col-lg-8 m-auto px-3 d-flex justify-content-between">
-                    <isif condition="${IsGAPBrand}">
-                        <isslot id="footer-social-gap" description="Download App and Social Links - Footer" context="global" />
-                    </isif>
+                <div class="row">
+                    <div class="col-12 footer-box">
+                        <isif condition="${IsGAPBrand}">
+                            <isslot id="footer-social-gap" description="Download App and Social Links - Footer" context="global" />
+                        </isif>
+                    </div>
                 </div>
             </div>
         </div>
     </isif>
 
     <div class="footer-bottom">
-        <div class="container">
-            <div class="col-12 col-lg-10 m-auto px-22">
-                <isinclude template="/components/footer/brandSwitchFooter" />
-                <div class="text-center">
-                    <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('company-information')}" />
+        <isinclude template="/components/footer/brandSwitchFooter" />
+        <div class="footer-company-info">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-10 m-auto footer-box">
+                        <div class="text-center">
+                            <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('company-information')}" />
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <button class="back-to-top d-none" title="${Resource.msg('button.back_to_top', 'common', null)}" aria-label="${Resource.msg('button.back_to_top', 'common', null)}">
-        <span class="fa-stack fa-lg" aria-hidden="true">
-            <isprint value="${Resource.msg('button.back_to_top', 'common', null)}" encoding="on" />
-        </span>
-    </button>
 </footer>
+<button class="back-to-top d-none" title="${Resource.msg('button.back_to_top', 'common', null)}" aria-label="${Resource.msg('button.back_to_top', 'common', null)}">
+    <span class="fa-stack fa-lg" aria-hidden="true">
+        <isprint value="${Resource.msg('button.back_to_top', 'common', null)}" encoding="on" />
+    </span>
+</button>

@@ -12,65 +12,62 @@ footer {
         }
     }
 
+    .footer-box {
+        @include media-breakpoint-up(md) {
+            padding: 0 rem-calc(42);
+        }
+    }
+
+    .footer-newsletter {
+        padding: rem-calc(16) 0;
+
+        .newsletter-signup-promotion {
+            font-family: $font-secondary;
+        }
+
+        .input-group {
+            padding: rem-calc(16) 0;
+        }
+    }
+
     .footer-bottom {
         background-color: $footer-bottom-bg;
         color: $footer-bottom-color;
     }
 
-    .brand-switcher {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: rem-calc(32) rem-calc(8);
-        box-shadow: inset 0 1px 0 $lavender-gray, inset 0 -1px 0 $lavender-gray;
+    .footer-brand-switch {
+        .brand-switcher {
+            display: flex;
+            justify-content: space-around;
+            padding: rem-calc(24) rem-calc(30);
+            align-items: center;
+            max-width: 40rem;
+            margin: auto;
 
-        @include media-breakpoint-only(xs) {
-            margin: 0;
-        }
+            img {
+                max-height: rem-calc(32);
 
-        .brand-switch {
-            a {
-                color: transparent;
-            }
-
-            &:first-child {
-                img {
-                    height: 4.4rem;
-
-                    @include media-breakpoint-only(xs) {
-                        height: 3.1rem;
-                    }
+                &.br {
+                    max-height: rem-calc(12);
                 }
-            }
-
-            &:nth-child(2) {
-                position: relative;
-                left: 6rem;
-
-                img {
-                    height: 1.8rem;
-
-                    @include media-breakpoint-only(xs) {
-                        height: 1.1rem;
-                    }
-                }
-            }
-        }
-
-        .brand-switch {
-            a {
-                color: transparent;
             }
         }
     }
 
-    .company-info {
-        padding: rem-calc(32) 0;
+    .footer-company-info {
+        padding: rem-calc(12) 0;
 
         li {
             border-right: rem-calc(1) solid $lavender-gray;
             display: inline-block;
+            margin: rem-calc(4) 0;
             padding: 0 rem-calc(16);
+
+            @include media-breakpoint-up(lg) {
+                &:nth-child(3n) {
+                    border-right: 0;
+                }
+            }
 
             &:last-child {
                 border-right: 0;
