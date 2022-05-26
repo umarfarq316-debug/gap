@@ -3,3 +3,13 @@
 .storepage {
     width: 100%;
 }
+
+.homepage-gap {
+    footer {
+        border: 0;
+
+        .footer-category-links {
+            display: none;
+        }
+    }
+}
