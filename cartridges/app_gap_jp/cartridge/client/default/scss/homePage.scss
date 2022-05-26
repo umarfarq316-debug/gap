@@ -3,6 +3,14 @@
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
 
+footer {
+    border: 0;
+
+    .footer-category-links {
+        display: none;
+    }
+}
+
 .page {
     .hero {
         background-position-y: 0;
