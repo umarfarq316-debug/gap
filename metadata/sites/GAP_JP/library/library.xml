@@ -6343,39 +6343,11 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
     </content>
 
     <content content-id="footer-navigation-gap">
+        <display-name xml:lang="x-default">    </display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="footer-navigation-section d-flex flex-column"&gt;&#13;
-    &lt;span class="list-header text-center"&gt; ショップカテゴリ &lt;/span&gt;&#13;
-    &lt;ul class="level-1"&gt;&#13;
-        &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; ウィメンズ &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; メンズ &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; ガールズ &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; ボーイズ &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; 幼児の女の子 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; 幼児の男の子 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-         &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; 女の赤ちゃん&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-         &lt;li class="category-link"&gt;&#13;
-            &lt;a href=""&gt; 男の子 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-    &lt;/ul&gt;&#13;
-&lt;/div&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;footer-navigation-section d-flex flex-column&quot;&gt;&#13;    &lt;span class=&quot;list-header text-center&quot;&gt; ショップカテゴリ &lt;/span&gt;&#13;    &lt;ul class=&quot;level-1&quot;&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'womens')$&quot;&gt; ウィメンズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'mens')$&quot;&gt; メンズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'girls')$&quot;&gt; ガールズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'boys')$&quot;&gt; ボーイズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'toddler-girl')$&quot;&gt; 幼児の女の子 &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'toddler-boy')$&quot;&gt; 幼児の男の子 &lt;/a&gt;&#13;        &lt;/li&gt;&#13;         &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'baby-girl')$&quot;&gt; 女の赤ちゃん&lt;/a&gt;&#13;        &lt;/li&gt;&#13;         &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=href=&quot;$url('Search-Show', 'cgid', 'boy')$&quot;&gt; 男の子 &lt;/a&gt;&#13;        &lt;/li&gt;&#13;    &lt;/ul&gt;&#13;&lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
 
