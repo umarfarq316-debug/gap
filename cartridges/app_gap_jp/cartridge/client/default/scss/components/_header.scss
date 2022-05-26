@@ -40,8 +40,6 @@ header {
         }
 
         .header-banner-links {
-            margin-left: auto;
-
             a {
                 color: $white;
                 text-decoration: underline;
@@ -77,6 +75,8 @@ header {
         }
 
         .header-banner-promo {
+            margin: auto;
+
             @include media-breakpoint-down(lg) {
                 background-color: $header-promo-bg;
                 color: $header-promo-color;

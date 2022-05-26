@@ -11,6 +11,10 @@
     @extend %svg-icon;
 }
 
+.svg-icon-close {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 6L6 18' stroke='%23404040' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3Cpath d='M6 6L18 18' stroke='%23404040' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
 .svg-icon-facebook {
     background-image: url("data:image/svg+xml,%3Csvg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12.877 0C19.5044 0 24.877 5.37258 24.877 12C24.877 17.9895 20.4888 22.954 14.752 23.8542V15.4688H17.548L18.0801 12H14.752V9.75C14.752 8.80102 15.217 7.875 16.7076 7.875H18.2207V4.92188C18.2207 4.92188 18.0616 4.89472 17.7999 4.8589C17.3888 4.80263 16.7247 4.72498 16.0268 4.69757C15.8636 4.69116 15.6986 4.6875 15.5345 4.6875C12.7935 4.6875 11.002 6.34875 11.002 9.35625V12H7.95508V15.4688H11.002V23.8542C5.26516 22.954 0.876953 17.9895 0.876953 12C0.876953 5.37258 6.24953 0 12.877 0Z' fill='white'/%3E%3C/svg%3E");
 }
