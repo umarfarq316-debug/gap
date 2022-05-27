@@ -103,6 +103,12 @@ footer {
         }
     }
 
+    .email-description {
+        a {
+            color: $white;
+        }
+    }
+
     input.form-control {
         background: $transparent;
         color: $white;

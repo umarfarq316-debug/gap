@@ -14,7 +14,8 @@
                     <div class="col-12 col-lg-4">
                         <form class="newsletter">
                             <div class="input-group">
-                                <input type="text" class="form-control" name="hpEmailSignUp" placeholder="${Resource.msg('placeholdertext.form.emailsignup', 'homePage', null)}" aria-label="${Resource.msg('placeholdertext.form.emailsignup', 'homePage', null)}">
+                                <isset name="emailSignUpPlaceHolder" value="${brandHelper.getResourceMsg('placeholdertext.form.emailsignup.','homePage')}" scope="page" />
+                                <input type="text" class="form-control" name="hpEmailSignUp" placeholder="${emailSignUpPlaceHolder}" aria-label="${emailSignUpPlaceHolder}">
                                 <isset name="CSRFProtection" value="${require('dw/web/CSRFProtection')}" scope="page" />
                                 <input type="hidden" name="${CSRFProtection.getTokenName()}" value="${CSRFProtection.generateToken()}" />
                                 <button type="submit" class="btn btn-outline-primary subscribe-email" data-href="${URLUtils.url('EmailSubscribe-Subscribe')}">
@@ -22,7 +23,7 @@
                                 </button>
                             </div>
                             <div class="email-description">
-                                <isprint value="${Resource.msg('description.form.emailsignup', 'homePage', null)}" encoding="on" />
+                                <isprint value="${brandHelper.getResourceMsg('description.form.emailsignup.','homePage')}" encoding="off" />
                             </div>
                         </form>
                     </div>
