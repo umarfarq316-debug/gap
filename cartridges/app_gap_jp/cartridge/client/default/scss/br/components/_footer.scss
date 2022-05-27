@@ -1,122 +1,116 @@
 footer {
+    @include media-breakpoint-down(lg) {
+        margin-top: rem-calc(16);
+    }
+}
+
+.footer-newsletter {
+    box-shadow: inset 0 rem-calc(1) 0 $bright-gray;
+
+    .message {
+        margin-right: auto;
+    }
+
+    button {
+        background-color: $ivory;
+        border-color: $ivory;
+        color: $white;
+    }
+}
+
+.footer-menu {
     @extend %body16;
-    color: $onyx;
-    border-color: $bright-gray;
+    background-color: $athens-gray;
+    font-weight: 400;
+    padding: rem-calc(16);
 
-    .footer-brand-switch .footer-box {
-        box-shadow: inset 0 rem-calc(-1) 0 $grayish-blue;
+    @include media-breakpoint-up(lg) {
+        padding: rem-calc(32);
     }
 
-    .footer-newsletter {
-        padding: rem-calc(16) 0;
-        font-weight: 400;
+    li {
+        display: flex;
+        flex-direction: column;
 
-        .newsletter-signup-promotion,
-        input {
-            color: $ivory;
+        @include media-breakpoint-down(lg) {
+            box-shadow: inset 0 rem-calc(1) 0 $lavender-gray;
         }
 
-        input {
-            @extend %micro12;
+        h6 {
+            @extend %body16;
+            font-weight: 600;
+            position: relative;
+            padding: rem-calc(16) 0;
+            margin: 0;
 
-            &::placeholder {
-                color: $ivory;
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(8);
             }
-        }
 
-        .btn {
-            background-color: $ivory;
-            color: $white;
-        }
-    }
-
-    .footer-menus {
-        background-color: $athens-gray;
-        padding-bottom: rem-calc(16);
-    }
-
-    .collapse {
-        font-weight: 400;
-
-        @include media-breakpoint-up(lg) {
-            display: block !important;
-        }
-
-        ul {
-            flex-direction: column;
-
-            li {
-                padding: rem-calc(12) 0;
+            i {
+                position: absolute;
+                right: 0;
+                top: calc(50% - rem-calc(12));
 
                 @include media-breakpoint-up(lg) {
-                    padding: rem-calc(8) 0;
+                    display: none;
                 }
             }
+        }
+
+        .collapse {
+            @include media-breakpoint-up(lg) {
+                display: block !important;
+            }
+
+            li {
+                width: 100%;
+                padding: rem-calc(12);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem-calc(8);
+                }
+            }
+        }
+
+        &.show {
+            .collapse {
+                display: block !important;
+            }
+        }
+
+        li {
+            box-shadow: none;
         }
     }
 
     .social-links {
-        display: flex;
-        margin: 0 rem-calc(-4) rem-calc(16);
+        padding: rem-calc(16) 0;
 
         li {
-            padding: 0 rem-calc(4);
+            margin-right: rem-calc(16);
+            width: auto;
 
-            .svg-icon {
-                height: rem-calc(40);
-                line-height: rem-calc(40);
-                width: rem-calc(40);
-                border-radius: 50%;
+            &:last-child {
+                margin-right: 0;
+            }
+
+            a {
                 background-color: $ivory;
-                padding: 0 rem-calc(8);
-                text-align: center;
+                border-radius: 50%;
+                display: inline-block;
+                padding: rem-calc(8);
             }
         }
     }
+}
 
-    ul.customer-service-links {
-        display: flex;
-        padding: 0 rem-calc(16);
+.footer-company-info {
+    border-top: rem-calc(1) solid $grayish-blue;
 
-        @include media-breakpoint-down(lg) {
-            flex-direction: column;
-        }
-
-        > li {
-            box-shadow: inset 0 rem-calc(-1) 0 $lavender-gray;
-
-            @include media-breakpoint-up(lg) {
-                box-shadow: none;
-                width: 33.33%;
-            }
-
-            h6 {
-                @extend %body16;
-                margin: 0;
-                padding: rem-calc(16) 0;
-                position: relative;
-                font-weight: 600;
-
-                .svg-icon-toggle {
-                    position: absolute;
-                    right: rem-calc(16);
-                    top: rem-calc(16);
-
-                    @include media-breakpoint-up(lg) {
-                        display: none;
-                    }
-                }
-            }
-
-            &.show {
-                .svg-icon-toggle {
-                    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 12H19' stroke='%23393536' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E");
-                }
-
-                .collapse {
-                    display: block;
-                }
-            }
+    ul {
+        li {
+            border-right: rem-calc(1) solid $charcol;
         }
     }
 }

@@ -5090,28 +5090,13 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
     &lt;ul&gt;&#13;
-        &lt;li&gt;©2022 The Gap, Inc &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'privacy-policy-br')$" target="_blank"&gt;プライバシーポリシー &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'sustainability-br')$" target="_blank"&gt;持続可能性 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'careers-br')$" target="_blank"&gt;ギャップでのキャリア &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'press-release-br')$" target="_blank"&gt;プレスリリース&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
+        &lt;li&gt;© 2022 Banana Republic, LLC &lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;プライバシーポリシー &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;利用規約 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;特定商取引法 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;サステナビリティ &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;採用情報 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;企業情報 &lt;/a&gt;&lt;/li&gt;  &#13;
     &lt;/ul&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
@@ -5124,28 +5109,14 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
     &lt;ul&gt;&#13;
-        &lt;li&gt;©2022 The Gap, Inc &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'privacy-policy-gap')$" target="_blank" &gt;プライバシーポリシー &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'sustainability-gap')$" target="_blank"&gt;持続可能性 &lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'careers-gap')$" target="_blank"&gt;ギャップでのキャリア&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li&gt;&#13;
-            &lt;a href="$url('Page-Show', 'cid', 'press-release-gap')$" target="_blank"&gt;プレスリリース&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
+        &lt;li&gt;©2022 The Gap, Inc &lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;プライバシーポリシー &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;利用規約 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;特定商取引法 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;持続可能性 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;企業情報 &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li&gt;&lt;a href=""&gt;ギャップでのキャリア &lt;/a&gt;&lt;/li&gt;  &#13;
+        &lt;li&gt;&lt;a href=""&gt;プレスリリース&lt;/a&gt;&lt;/li&gt; &#13;
     &lt;/ul&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
@@ -5285,44 +5256,80 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;ul class="customer-service-links"&gt;&#13;
-    &lt;li class="membership-program"&gt;&#13;
-        &lt;h6 class="heading desktop"&gt; myREPUBLIC 会員プログラム &lt;i class="svg-icon svg-icon-toggle"&gt;&lt;/i&gt;&lt;/h6&gt;&#13;
-        &lt;div class="collapse" id="membership"&gt;&#13;
-            &lt;ul&gt;&#13;
-            &lt;li title="Membership benefits"&gt;会員特典&lt;/li&gt;&#13;
-            &lt;li title="Register Now"&gt;今すぐ登録&lt;/li&gt;&#13;
-            &lt;li title="My page"&gt;マイページ&lt;/li&gt;&#13;
-            &lt;/ul&gt;&#13;
-        &lt;/div&gt;&#13;
-    &lt;/li&gt;&#13;
-    &lt;li class="help-links"&gt;&#13;
-        &lt;h6 class="heading desktop" &gt; ヘルプ &lt;i class="svg-icon svg-icon-toggle"&gt;&lt;/i&gt;&lt;/h6&gt;&#13;
-        &lt;div class="collapse" id="links"&gt;&#13;
-            &lt;ul&gt;&#13;
-            &lt;li title="Customer service"&gt;カスタマーサービス&lt;/li&gt;&#13;
-            &lt;li title="Shipping and delivery"&gt;配送とお届け&lt;/li&gt;&#13;
-            &lt;li title="Returns and exchanges"&gt;返品と交換&lt;/li&gt;&#13;
-            &lt;li title="About size for Japan"&gt;日本向けサイズについて&lt;/li&gt;&#13;
-            &lt;li title="Size chart"&gt;サイズ表&lt;/li&gt;&#13;
-            &lt;li title="Site map"&gt;サイトマップ&lt;/li&gt;&#13;
-            &lt;/ul&gt;&#13;
-        &lt;/div&gt;&#13;
-    &lt;/li&gt;&#13;
-    &lt;li class="brand-information"&gt;&#13;
-        &lt;h6 class="heading desktop" &gt; ブランドインフォメーション &lt;i class="svg-icon svg-icon-toggle"&gt;&lt;/i&gt;&lt;/h6&gt;&#13;
-        &lt;div class="collapse" id="brand"&gt;&#13;
-            &lt;ul&gt;&#13;
-            &lt;li title="Store locator"&gt;店舗検索&lt;/li&gt;&#13;
-            &lt;li title="Banana Republic news"&gt;バナナ・リパブリック ニュース&lt;/li&gt;&#13;
-            &lt;li title="About the brand"&gt;ブランドについて&lt;/li&gt;&#13;
-            &lt;/ul&gt; &#13;
-        &lt;/div&gt;&#13;
-        &lt;ul class="social-links"&gt;&#13;
-            &lt;li&gt;&lt;a href="https://www.facebook.com/BRJapan" target="_blank"&gt;&lt;i class="svg-icon svg-icon-facebook"&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;&#13;
-            &lt;li&gt;&lt;a aria-label="Twitter" href="https://twitter.com/BRJapan" target="_blank"&gt;&lt;i class="svg-icon svg-icon-twitter"&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;&#13;
-            &lt;li&gt;&lt;a aria-label="Instagram" href="https://www.instagram.com/accounts/login/?next=/bananarepublic_jp/" target="_blank"&gt;&lt;i class="svg-icon svg-icon-instagram"&gt;&lt;/i&gt;&lt;/a&gt;&lt;/li&gt;&#13;
-        &lt;/ul&gt;       &#13;
-    &lt;/li&gt;    &#13;
+	&lt;li class="membership-program"&gt;&#13;
+		&lt;h6 class="heading desktop"&gt;myREPUBLIC 会員プログラム &lt;i class="svg-icon svg-icon-toggle"&gt;&lt;/i&gt;&#13;
+&#13;
+		&lt;/h6&gt;&#13;
+		&lt;div class="collapse" id="membership"&gt;&#13;
+			&lt;ul&gt;&#13;
+				&lt;li title="Membership benefits"&gt;&lt;a href=""&gt;会員特典&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="Register Now"&gt;&lt;a href=""&gt;今すぐ登録&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="My page"&gt;&lt;a href=""&gt;マイページ&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+			&lt;/ul&gt;&#13;
+		&lt;/div&gt;&#13;
+	&lt;/li&gt;&#13;
+	&lt;li class="help-links"&gt;&#13;
+		&lt;h6 class="heading desktop"&gt;ヘルプ &lt;i class="svg-icon svg-icon-toggle"&gt;&lt;/i&gt;&#13;
+&#13;
+		&lt;/h6&gt;&#13;
+		&lt;div class="collapse" id="links"&gt;&#13;
+			&lt;ul&gt;&#13;
+				&lt;li title="Customer service"&gt;&lt;a href=""&gt;カスタマーサービス&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="Shipping and delivery"&gt;&lt;a href=""&gt;配送とお届け&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="Returns and exchanges"&gt;&lt;a href=""&gt;返品と交換&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="About size for Japan"&gt;&lt;a href=""&gt;日本向けサイズについて&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="Size chart"&gt;&lt;a href=""&gt;サイズ表&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="Site map"&gt;&lt;a href=""&gt;サイトマップ&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+			&lt;/ul&gt;&#13;
+		&lt;/div&gt;&#13;
+	&lt;/li&gt;&#13;
+	&lt;li class="brand-information"&gt;&#13;
+		&lt;h6 class="heading desktop"&gt;ブランドインフォメーション &lt;i class="svg-icon svg-icon-toggle"&gt;&lt;/i&gt;&#13;
+&#13;
+		&lt;/h6&gt;&#13;
+		&lt;div class="collapse" id="brand"&gt;&#13;
+			&lt;ul&gt;&#13;
+				&lt;li title="Store locator"&gt;&lt;a href=""&gt;店舗検索&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="Banana Republic news"&gt;&lt;a href=""&gt;バナナ・リパブリック ニュース&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+				&lt;li title="About the brand"&gt;&lt;a href=""&gt;ブランドについて&lt;/a&gt;&#13;
+&#13;
+				&lt;/li&gt;&#13;
+			&lt;/ul&gt;&#13;
+		&lt;/div&gt;&#13;
+		&lt;ul class="social-links"&gt;&#13;
+			&lt;li&gt;&lt;a href="https://www.facebook.com/BRJapan" target="_blank"&gt;&lt;i class="svg-icon svg-icon-facebook"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+&#13;
+			&lt;/li&gt;&#13;
+			&lt;li&gt;&lt;a aria-label="Twitter" href="https://twitter.com/BRJapan" target="_blank"&gt;&lt;i class="svg-icon svg-icon-twitter"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+&#13;
+			&lt;/li&gt;&#13;
+			&lt;li&gt;&lt;a aria-label="Instagram" href="https://www.instagram.com/accounts/login/?next=/bananarepublic_jp/" target="_blank"&gt;&lt;i class="svg-icon svg-icon-instagram"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+&#13;
+			&lt;/li&gt;&#13;
+		&lt;/ul&gt;&#13;
+	&lt;/li&gt;&#13;
 &lt;/ul&gt;</custom-attribute>
         </custom-attributes>
     </content>
@@ -5333,47 +5340,46 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;ul class="customer-service-links"&gt;&#13;
-    &lt;li class="store-locator" data-href="$url('Stores-Find')$"&gt;&#13;
+    &lt;li class="store-locator"&gt;&#13;
         &lt;div class="left"&gt;&#13;
-            &lt;span class="title"&gt; &lt;strong&gt; ストア検索&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;
-            &lt;span class="description"&gt;お近くのストアを見つける&lt;/span&gt;&#13;
+            &lt;span&gt; &lt;strong&gt; ストア検索&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;
+            &lt;span&gt;お近くのストアを見つける&lt;/span&gt;&#13;
         &lt;/div&gt;&#13;
         &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
     &lt;/li&gt;&#13;
-    &lt;li class="returns" data-href="$url('Page-Show', 'cid', 'returns')$"&gt;&#13;
+    &lt;li class="returns"&gt;&#13;
         &lt;div class="left"&gt;&#13;
-            &lt;span class="title"&gt; &lt;strong&gt; オンラインでのご注文や返品など&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;
+            &lt;span&gt; &lt;strong&gt; オンラインでのご注文や返品など&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;
             &lt;a href=""&gt;返品規定について&lt;/a&gt;&#13;
         &lt;/div&gt;&#13;
         &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
     &lt;/li&gt;&#13;
-    &lt;li class="free-shipping" data-href="$url('Page-Show', 'cid', 'home-free-shipping-orders-over-150')$"&gt;&#13;
+    &lt;li class="free-shipping"&gt;&#13;
         &lt;div class="left"&gt;&#13;
-            &lt;span class="title"&gt; &lt;strong&gt; 無料配送* &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
-            &lt;span class="description"&gt; 5,000円以上のご注文に適用されます。&lt;/span&gt;&#13;
-            &lt;span&gt;&lt;a href="$url('Page-Show', 'cid', 'returns')$"&gt;返品規定&lt;/span&gt;&lt;/a&gt;&#13;
-        &lt;/div&gt;&#13;
+            &lt;span&gt; &lt;strong&gt; 無料配送* &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
+            &lt;span&gt; 5,000円以上のご注文に適用されます。&lt;/span&gt;&lt;span&gt;&lt;a href=""&gt;返品規定&lt;/a&gt;&lt;/span&gt;&#13;
+&lt;/div&gt;&#13;
         &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
     &lt;/li&gt;&#13;
-    &lt;li class="customer-service customer-container" data-href="$url('Page-Show', 'cid', 'cs-landing')$"&gt;&#13;
-        &lt;div class="left"&gt;&lt;span class="title"&gt; &lt;strong&gt; カスタマーサービス &lt;/strong&gt; &lt;/span&gt;&lt;/div&gt;&#13;
+    &lt;li class="customer-service customer-container"&gt;&#13;
+        &lt;div class="left"&gt;&lt;span&gt; &lt;strong&gt; カスタマーサービス &lt;/strong&gt; &lt;/span&gt;&lt;/div&gt;&#13;
         &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
     &lt;/li&gt;&#13;
-    &lt;li class="live-chat chat-container" &gt;&#13;
-        &lt;div class="live-chat-left"&gt;&#13;
-            &lt;img alt="" height="20" src="images/footer/icon-message.svg?$staticlink$" title="" width="20" /&gt;&#13;
+    &lt;li class="live-chat chat-container"&gt;&#13;
+        &lt;div class="left"&gt;&#13;
+            &lt;i class="svg-icon svg-icon-message"&gt;&lt;/i&gt;&#13;
         &lt;/div&gt;&#13;
         &lt;div class="live-chat-right"&gt;&#13;
-            &lt;span class="title"&gt; &lt;strong&gt; ライブチャット &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
-            &lt;a href="#"&gt; 専門スタッフと話す &lt;/a&gt;&lt;/div&gt;&#13;
+            &lt;span&gt; &lt;strong&gt; ライブチャット &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
+            &lt;a href=""&gt; 専門スタッフと話す &lt;/a&gt;&lt;/div&gt;&#13;
     &lt;/li&gt;&#13;
     &lt;li class="customer-care-number customer-main"&gt;&#13;
-        &lt;div class="customer-care-left"&gt;&#13;
-            &lt;img alt="" height="20" src="images/footer/icon-phone.svg?$staticlink$" title="" width="20" /&gt;&#13;
+        &lt;div class="left"&gt;&#13;
+            &lt;i class="svg-icon svg-icon-phone"&gt;&lt;/i&gt;&#13;
         &lt;/div&gt;&#13;
-        &lt;div class="customer-care-right"&gt;&#13;
-            &lt;span class="title"&gt;&lt;a href="tel:+0120-02-1969"&gt;&lt;strong&gt; 0120-02-1969 &lt;/strong&gt;&lt;/a&gt; &lt;/span&gt;&lt;br /&gt;&#13;
-            &lt;span class="description"&gt; 受付時間 9:00 ~ 19:00（月〜土） &lt;/span&gt;&lt;/div&gt;&#13;
+        &lt;div class="live-chat-right"&gt;&#13;
+            &lt;span&gt; &lt;strong&gt; 0120-02-1969 &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
+            &lt;span&gt; 受付時間 9:00 ~ 19:00（月〜土） &lt;/span&gt;&lt;/div&gt;&#13;
     &lt;/li&gt;&#13;
 &lt;/ul&gt;</custom-attribute>
         </custom-attributes>
@@ -6318,11 +6324,37 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
     </content>
 
     <content content-id="footer-navigation-gap">
-        <display-name xml:lang="x-default">    </display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
+        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;footer-navigation-section d-flex flex-column&quot;&gt;&#13;    &lt;span class=&quot;list-header text-center&quot;&gt; ショップカテゴリ &lt;/span&gt;&#13;    &lt;ul class=&quot;level-1&quot;&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'womens')$&quot;&gt; ウィメンズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'mens')$&quot;&gt; メンズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'girls')$&quot;&gt; ガールズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'boys')$&quot;&gt; ボーイズ &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'toddler-girl')$&quot;&gt; 幼児の女の子 &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'toddler-boy')$&quot;&gt; 幼児の男の子 &lt;/a&gt;&#13;        &lt;/li&gt;&#13;         &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=&quot;$url('Search-Show', 'cgid', 'baby-girl')$&quot;&gt; 女の赤ちゃん&lt;/a&gt;&#13;        &lt;/li&gt;&#13;         &lt;li class=&quot;category-link&quot;&gt;&#13;            &lt;a href=href=&quot;$url('Search-Show', 'cgid', 'boy')$&quot;&gt; 男の子 &lt;/a&gt;&#13;        &lt;/li&gt;&#13;    &lt;/ul&gt;&#13;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="text-center title"&gt; ショップカテゴリ &lt;/div&gt;&#13;
+&lt;ul&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href="#"&gt; ウィメンズ &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; メンズ &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; ガールズ &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; ボーイズ &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; 幼児の女の子 &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; 幼児の男の子 &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; 女の赤ちゃん &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li&gt;&#13;
+        &lt;a href=""&gt; 男の子 &lt;i class="svg-icon svg-icon-chevron-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+    &lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
         </custom-attributes>
     </content>
 
@@ -11400,8 +11432,9 @@ Consideriamo molto seriamente i diritti relativi alla privacy degli utenti di qu
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="row"&gt;&#13;
-	&lt;div class="col-lg-8 col-12 download"&gt;&#13;
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="container"&gt;&#13;
+&lt;div class="row"&gt;&#13;
+	&lt;div class="col-lg-6 col-12 download"&gt;&#13;
 		&lt;img alt="" src="gap/footer/gap-app.png?$staticlink$" title="" /&gt;&#13;
 		&lt;div class="info"&gt;&#13;
 			&lt;strong&gt;`便利な公式アプリを今すぐダウンロード&lt;/strong&gt;&#13;
@@ -11415,23 +11448,22 @@ Consideriamo molto seriamente i diritti relativi alla privacy degli utenti di qu
 &#13;
 		&lt;/div&gt;&#13;
 	&lt;/div&gt;&#13;
-	&lt;div class="col-lg-4 col-12 social-links "&gt;&#13;
+	&lt;div class="col-lg-6 col-12 social-links "&gt;&#13;
 		&lt;div&gt;&#13;
 			&lt;strong&gt;今すぐフォローしてお得な情報をゲット&lt;/strong&gt;&#13;
 			&lt;ul&gt;&#13;
 				&lt;li&gt;&lt;a href="https://www.facebook.com/GapJapan" target="blank"&gt;&lt;i class="svg-icon svg-icon-facebook"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
 				&lt;/li&gt;&#13;
-				&lt;li&gt;&lt;a href="https://twitter.com/Gap_JP" target="blank"&gt;&lt;i class="svg-icon svg-icon-twitter"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+				&lt;li&gt;&lt;a href="https://twitter.com/BRJapan" target="blank"&gt;&lt;i class="svg-icon svg-icon-twitter"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
 				&lt;/li&gt;&#13;
 				&lt;li&gt;&lt;a href="https://www.instagram.com/accounts/login/?next=/gap_jp/" target="blank"&gt;&lt;i class="svg-icon svg-icon-instagram"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
 				&lt;/li&gt;&#13;
 				&lt;li&gt;&lt;a href="https://www.youtube.com/user/GapJapanKK" target="blank"&gt;&lt;i class="svg-icon svg-icon-youtube"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
 				&lt;/li&gt;&#13;
-                &lt;li&gt;&lt;a href="https://line.me/R/ti/p/@gapinc." target="blank"&gt;&lt;i class="svg-icon svg-icon-line"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
-				&lt;/li&gt;&#13;
 			&lt;/ul&gt;&#13;
 		&lt;/div&gt;&#13;
 	&lt;/div&gt;&#13;
+&lt;/div&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
@@ -13369,87 +13401,6 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         <folder-links>
             <classification-link folder-id="size-charts"/>
         </folder-links>
-    </content>
-    <content content-id="privacy-policy-br">
-        <display-name xml:lang="x-default">BR Privacy Policy</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Banana Republic Privacy Policy</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="privacy-policy-gap">
-        <display-name xml:lang="x-default">GAP Privacy Policy</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Privacy Policy</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="commercial-act-info">
-        <display-name xml:lang="x-default">GAP Commercial Act Info</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Commercial Act Info</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="sustainability-br">
-        <display-name xml:lang="x-default">BR Sustainability</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Ssustainability</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="sustainability-gap">
-        <display-name xml:lang="x-default">GAP Sustainability</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Sustainability</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="careers-br">
-        <display-name xml:lang="x-default">BR Careers</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Banana Republic Careers</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="careers-gap">
-        <display-name xml:lang="x-default">GAP Careers</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Careers</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="press-release-br">
-        <display-name xml:lang="x-default">BR Press release</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">BR Press Release</custom-attribute>
-        </custom-attributes>
-    </content>
-    <content content-id="press-release-gap">
-        <display-name xml:lang="x-default">GAP Press Release</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Press Release</custom-attribute>
-        </custom-attributes>
     </content>
 
 </library>

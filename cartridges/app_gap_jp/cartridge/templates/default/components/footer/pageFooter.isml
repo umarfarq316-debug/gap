@@ -2,58 +2,40 @@
 <footer id="footercontent">
     <isif condition="${IsGAPBrand}">
         <div class="footer-category-links">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 footer-box px-0 px-lg-3">
-                        <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('footer-navigation')}"/>
-                    </div>
-                </div>
+            <div class="footer-wrapper">
+                <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('footer-navigation')}"/>
             </div>
         </div>
     </isif>
+
     <div class="footer-newsletter">
-        <isinclude template="/components/footer/newsLetterSignUp" />
-    </div>
-    <div class="footer-menus">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 px-0 px-lg-3 footer-box">
-                    <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
-                </div>
-            </div>
+        <div class="footer-wrapper">
+            <isinclude template="/components/footer/newsLetterSignUp" />
         </div>
     </div>
+
+    <div class="footer-menu">
+        <div class="footer-wrapper">
+            <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
+        </div>
+    </div>
+
     <isif condition="${IsGAPBrand}">
-        <div class="footer-social">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 footer-box">
-                        <isif condition="${IsGAPBrand}">
-                            <isslot id="footer-social-gap" description="Download App and Social Links - Footer" context="global" />
-                        </isif>
-                    </div>
-                </div>
+        <div class="footer-social-section">
+            <div class="footer-wrapper">
+                <isslot id="footer-social-gap" description="Download App and Social Links - Footer" context="global" />
             </div>
         </div>
     </isif>
 
     <div class="footer-bottom">
-        <isinclude template="/components/footer/brandSwitchFooter" />
-        <div class="footer-company-info">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 col-lg-10 m-auto footer-box">
-                        <div class="text-center">
-                            <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('company-information')}" />
-                        </div>
-                    </div>
-                </div>
+        <div class="footer-brand-switcher">
+            <div class="footer-wrapper">
+                <isinclude template="/components/footer/brandSwitchFooter" />
             </div>
+        </div>
+        <div class="footer-company-info footer-wrapper">
+            <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('company-information')}" />
         </div>
     </div>
 </footer>
-<button class="back-to-top d-none" title="${Resource.msg('button.back_to_top', 'common', null)}" aria-label="${Resource.msg('button.back_to_top', 'common', null)}">
-    <span class="fa-stack fa-lg" aria-hidden="true">
-        <isprint value="${Resource.msg('button.back_to_top', 'common', null)}" encoding="on" />
-    </span>
-</button>

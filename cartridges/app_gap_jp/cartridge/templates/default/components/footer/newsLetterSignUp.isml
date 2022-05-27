@@ -1,34 +1,23 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
-<div class="home-email-signup">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 footer-box">
-                <div class="row">
-                    <div class="col-12 col-lg-8 d-flex align-items-center">
-                        <div class="newsletter-signup-promotion">
-                            <h3>
-                                <isprint value="${brandHelper.getResourceMsg('newsletter.heading.text.','homePage')}" encoding="off" />
-                            </h3>
-                        </div>
-                    </div>
-                    <div class="col-12 col-lg-4">
-                        <form class="newsletter">
-                            <div class="input-group">
-                                <isset name="emailSignUpPlaceHolder" value="${brandHelper.getResourceMsg('placeholdertext.form.emailsignup.','homePage')}" scope="page" />
-                                <input type="text" class="form-control" name="hpEmailSignUp" placeholder="${emailSignUpPlaceHolder}" aria-label="${emailSignUpPlaceHolder}">
-                                <isset name="CSRFProtection" value="${require('dw/web/CSRFProtection')}" scope="page" />
-                                <input type="hidden" name="${CSRFProtection.getTokenName()}" value="${CSRFProtection.generateToken()}" />
-                                <button type="submit" class="btn btn-outline-primary subscribe-email" data-href="${URLUtils.url('EmailSubscribe-Subscribe')}">
-                                    <isinlinesvg svg_src="icon-arrow-right" svg_width="24" />
-                                </button>
-                            </div>
-                            <div class="email-description">
-                                <isprint value="${brandHelper.getResourceMsg('description.form.emailsignup.','homePage')}" encoding="off" />
-                            </div>
-                        </form>
-                    </div>
-                </div>
+<div class="newsletter-wrapper">
+    <div class="message">
+        <h3>
+            <isprint value="${brandHelper.getResourceMsg('newsletter.heading.text.','homePage')}" encoding="off" />
+        </h3>
+    </div>
+    <div class="form-container">
+        <form class="newsletter-form">
+            <div class="input-group">
+                <input type="text" class="form-control required" name="hpEmailSignUp" placeholder="${Resource.msg('placeholdertext.form.emailsignup', 'homePage', null)}" aria-label="${Resource.msg('placeholdertext.form.emailsignup', 'homePage', null)}">
+                <isset name="CSRFProtection" value="${require('dw/web/CSRFProtection')}" scope="page" />
+                <input type="hidden" name="${CSRFProtection.getTokenName()}" value="${CSRFProtection.generateToken()}" />
+                <button type="submit" class="btn btn-outline-primary subscribe-email" data-href="${URLUtils.url('EmailSubscribe-Subscribe')}">
+                    <isinlinesvg svg_src="icon-arrow-right" svg_width="24" />
+                </button>
             </div>
-        </div>
+            <div class="email-description">
+                <isprint value="${Resource.msg('description.form.emailsignup', 'homePage', null)}" encoding="on" />
+            </div>
+        </form>
     </div>
 </div>

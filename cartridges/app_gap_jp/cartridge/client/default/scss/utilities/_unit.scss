@@ -1,7 +1,7 @@
 $global-font-size: 10;
 
 @function rem($size, $base) {
-    @return $size / $base * 1rem;
+    @return calc($size / $base) * 1rem;
 }
 
 @function rem-calc($values, $base: null) {

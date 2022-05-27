@@ -2,47 +2,6 @@ input[placeholder] {
     text-overflow: ellipsis;
 }
 
-.hide-order-discount {
-    display: none;
-}
-
-.hide-shipping-discount {
-    display: none;
-}
-
-.order-discount {
-    color: $success;
-}
-
-.shipping-discount {
-    color: $success;
-}
-
-.error-messaging {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1;
-}
-
-.error-hero {
-    background-image: url("../images/storelocator.jpg");
-    margin-bottom: 0.625em;
-}
-
-.error-message {
-    margin-top: rem-calc(31);
-    margin-bottom: rem-calc(31);
-}
-
-.error.continue-shopping {
-    margin-bottom: 6.25em;
-}
-
-.error-unassigned-category {
-    color: $red;
-}
-
 .skip {
     position: absolute;
     left: 0;
@@ -53,18 +12,13 @@ input[placeholder] {
     transition: all 0.2s ease-in-out;
 }
 
-a.skip:active,
-a.skip:focus,
-a.skip:hover {
-    left: 0;
-    top: 0;
-    width: auto;
-    height: auto;
-    z-index: 10000000;
-    background: $white;
-    transition: all 0.2s ease-in-out;
-}
+ul {
+    margin: 0;
+    padding: 0;
 
-.svg-wrapper {
-    display: inline-block;
+    li {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
 }

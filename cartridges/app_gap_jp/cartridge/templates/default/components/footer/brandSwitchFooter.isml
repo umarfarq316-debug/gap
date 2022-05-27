@@ -1,21 +1,13 @@
 <isset name="brandSwitch" value="${require('*/cartridge/scripts/helpers/brandSwitch')}" scope="page" />
 <isset name="isGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 
-<div class="footer-brand-switch">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-lg-10 m-auto footer-box">
-                <div class="brand-switcher">
-                    <isloop items="${brandSwitch.generateBrandSwitcherURLs().brands}" var="brand">
-                        <div class="brand-switch ${brand.active ? 'active' : ''}">
-                            <a href="${brand.sessionRedirectUrl}">
-                                <img src="${brandSwitch.getBrandFooterLogo(brand, isGAPBrand)}" class="${brand.name}" alt="${brand.name}" />
-                            </a>
-                        </div>
-                    </isloop>
-                </div>
-            </div>
+<div class="brand-switcher">
+    <isloop items="${brandSwitch.generateBrandSwitcherURLs().brands}" var="brand">
+        <div class="brand-switch ${brand.active ? 'active' : ''}">
+            <a href="${brand.sessionRedirectUrl}">
+                <img src="${brandSwitch.getBrandFooterLogo(brand, isGAPBrand)}" class="${brand.name}" alt="${brand.name}" />
+            </a>
         </div>
-    </div>
+    </isloop>
 </div>
 
