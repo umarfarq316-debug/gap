@@ -72,6 +72,10 @@ footer {
             &:last-child {
                 border-right: 0;
             }
+
+            a {
+                text-decoration: none;
+            }
         }
     }
 }

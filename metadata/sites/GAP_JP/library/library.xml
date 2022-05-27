@@ -5089,16 +5089,30 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
-         &lt;ul&gt;&#13;
-&lt;li&gt;©2022 The Gap, Inc &lt;/li&gt; &#13;
-          &lt;li&gt;プライバシーポリシー &lt;/li&gt; &#13;
-&lt;li&gt;利用規約 &lt;/li&gt; &#13;
-&lt;li&gt;特定商取引法 &lt;/li&gt; &#13;
-&lt;li&gt;持続可能性 &lt;/li&gt; &#13;
-&lt;li&gt;ギャップでのキャリア &lt;/li&gt; &#13;
-&lt;li&gt;企業情報&lt;/li&gt;  &#13;
-&lt;li&gt;プレスリリース&lt;/li&gt; &#13;
-&lt;/ul&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;©2022 The Gap, Inc &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'privacy-policy-br')$" target="_blank"&gt;プライバシーポリシー &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法 &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'sustainability-br')$" target="_blank"&gt;持続可能性 &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'careers-br')$" target="_blank"&gt;ギャップでのキャリア &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a class="text-white" href="$url('Page-Show', 'cid', 'press-release-br')$" target="_blank"&gt;プレスリリース&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
@@ -5109,16 +5123,30 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
-         &lt;ul&gt;&#13;
-&lt;li&gt;©2022 The Gap, Inc &lt;/li&gt; &#13;
-          &lt;li&gt;プライバシーポリシー &lt;/li&gt; &#13;
-&lt;li&gt;利用規約 &lt;/li&gt; &#13;
-&lt;li&gt;特定商取引法 &lt;/li&gt; &#13;
-&lt;li&gt;持続可能性 &lt;/li&gt; &#13;
-&lt;li&gt;ギャップでのキャリア &lt;/li&gt; &#13;
-&lt;li&gt;企業情報&lt;/li&gt;  &#13;
-&lt;li&gt;プレスリリース&lt;/li&gt; &#13;
-&lt;/ul&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;©2022 The Gap, Inc &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'privacy-policy-gap')$" target="_blank" &gt;プライバシーポリシー &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'sustainability-gap')$" target="_blank"&gt;持続可能性 &lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'careers-gap')$" target="_blank"&gt;ギャップでのキャリア&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+        &lt;li&gt;&#13;
+            &lt;a href="$url('Page-Show', 'cid', 'press-release-gap')$" target="_blank"&gt;プレスリリース&lt;/a&gt;&#13;
+        &lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
@@ -13298,6 +13326,87 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         <folder-links>
             <classification-link folder-id="size-charts"/>
         </folder-links>
+    </content>
+    <content content-id="privacy-policy-br">
+        <display-name xml:lang="x-default">BR Privacy Policy</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Banana Republic Privacy Policy</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="privacy-policy-gap">
+        <display-name xml:lang="x-default">GAP Privacy Policy</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Privacy Policy</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="commercial-act-info">
+        <display-name xml:lang="x-default">GAP Commercial Act Info</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Commercial Act Info</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="sustainability-br">
+        <display-name xml:lang="x-default">BR Sustainability</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Ssustainability</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="sustainability-gap">
+        <display-name xml:lang="x-default">GAP Sustainability</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Sustainability</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="careers-br">
+        <display-name xml:lang="x-default">BR Careers</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Banana Republic Careers</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="careers-gap">
+        <display-name xml:lang="x-default">GAP Careers</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Careers</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="press-release-br">
+        <display-name xml:lang="x-default">BR Press release</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">BR Press Release</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="press-release-gap">
+        <display-name xml:lang="x-default">GAP Press Release</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">GAP Press Release</custom-attribute>
+        </custom-attributes>
     </content>
 
 </library>
