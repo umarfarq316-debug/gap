@@ -5332,7 +5332,50 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;ul class=&quot;customer-service-links&quot;&gt;&#13;    &lt;li class=&quot;store-locator&quot;&gt;&#13;        &lt;div class=&quot;left&quot;&gt;&#13;            &lt;span class=&quot;title&quot;&gt; &lt;strong&gt; ストア検索&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;            &lt;span class=&quot;description&quot;&gt;お近くのストアを見つける&lt;/span&gt;&#13;        &lt;/div&gt;&#13;        &lt;i class=&quot;svg-icon svg-icon-arrow-right&quot;&gt;&lt;/i&gt;&#13;    &lt;/li&gt;&#13;    &lt;li class=&quot;returns&quot;&gt;&#13;        &lt;div class=&quot;left&quot;&gt;&#13;            &lt;span class=&quot;title&quot;&gt; &lt;strong&gt; オンラインでのご注文や返品など&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;            &lt;a href=&quot;&quot;&gt;返品規定について&lt;/a&gt;&#13;        &lt;/div&gt;&#13;        &lt;i class=&quot;svg-icon svg-icon-arrow-right&quot;&gt;&lt;/i&gt;&#13;    &lt;/li&gt;&#13;    &lt;li class=&quot;free-shipping&quot;&gt;&#13;        &lt;div class=&quot;left&quot;&gt;&#13;            &lt;span class=&quot;title&quot;&gt; &lt;strong&gt; 無料配送* &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;            &lt;span class=&quot;description&quot;&gt; 5,000円以上のご注文に適用されます。&lt;/span&gt;&lt;span&gt;&lt;a href=&quot;&quot;&gt;返品規定&lt;/span&gt;&lt;/a&gt;&#13;        &lt;/div&gt;&#13;        &lt;i class=&quot;svg-icon svg-icon-arrow-right&quot;&gt;&lt;/i&gt;&#13;    &lt;/li&gt;&#13;    &lt;li class=&quot;customer-service customer-container&quot;&gt;&#13;        &lt;div class=&quot;left&quot;&gt;&lt;span class=&quot;title&quot;&gt; &lt;strong&gt; カスタマーサービス &lt;/strong&gt; &lt;/span&gt;&lt;/div&gt;&#13;        &lt;i class=&quot;svg-icon svg-icon-arrow-right&quot;&gt;&lt;/i&gt;&#13;    &lt;/li&gt;&#13;    &lt;li class=&quot;live-chat chat-container&quot;&gt;&#13;        &lt;div class=&quot;live-chat-left&quot;&gt;&#13;            &lt;img alt=&quot;&quot; height=&quot;20&quot; src=&quot;images/footer/icon-message.svg?$staticlink$&quot; title=&quot;&quot; width=&quot;20&quot; /&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;live-chat-right&quot;&gt;&#13;            &lt;span class=&quot;title&quot;&gt; &lt;strong&gt; ライブチャット &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;            &lt;a href=&quot;&quot;&gt; 専門スタッフと話す &lt;/a&gt;&lt;/div&gt;&#13;    &lt;/li&gt;&#13;    &lt;li class=&quot;customer-care-number customer-main&quot;&gt;&#13;        &lt;div class=&quot;customer-care-left&quot;&gt;&#13;            &lt;img alt=&quot;&quot; height=&quot;20&quot; src=&quot;images/footer/icon-phone.svg?$staticlink$&quot; title=&quot;&quot; width=&quot;20&quot; /&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;customer-care-right&quot;&gt;&#13;            &lt;span class=&quot;title&quot;&gt; &lt;strong&gt; 0120-02-1969 &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;            &lt;span class=&quot;description&quot;&gt; 受付時間 9:00 ~ 19:00（月〜土） &lt;/span&gt;&lt;/div&gt;&#13;    &lt;/li&gt;&#13;&lt;/ul&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;ul class="customer-service-links"&gt;&#13;
+    &lt;li class="store-locator" data-href="$url('Stores-Find')$"&gt;&#13;
+        &lt;div class="left"&gt;&#13;
+            &lt;span class="title"&gt; &lt;strong&gt; ストア検索&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;
+            &lt;span class="description"&gt;お近くのストアを見つける&lt;/span&gt;&#13;
+        &lt;/div&gt;&#13;
+        &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li class="returns" data-href="$url('Page-Show', 'cid', 'returns')$"&gt;&#13;
+        &lt;div class="left"&gt;&#13;
+            &lt;span class="title"&gt; &lt;strong&gt; オンラインでのご注文や返品など&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&#13;
+            &lt;a href=""&gt;返品規定について&lt;/a&gt;&#13;
+        &lt;/div&gt;&#13;
+        &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li class="free-shipping" data-href="$url('Page-Show', 'cid', 'home-free-shipping-orders-over-150')$"&gt;&#13;
+        &lt;div class="left"&gt;&#13;
+            &lt;span class="title"&gt; &lt;strong&gt; 無料配送* &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
+            &lt;span class="description"&gt; 5,000円以上のご注文に適用されます。&lt;/span&gt;&#13;
+            &lt;span&gt;&lt;a href="$url('Page-Show', 'cid', 'returns')$"&gt;返品規定&lt;/span&gt;&lt;/a&gt;&#13;
+        &lt;/div&gt;&#13;
+        &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li class="customer-service customer-container" data-href="$url('Page-Show', 'cid', 'cs-landing')$"&gt;&#13;
+        &lt;div class="left"&gt;&lt;span class="title"&gt; &lt;strong&gt; カスタマーサービス &lt;/strong&gt; &lt;/span&gt;&lt;/div&gt;&#13;
+        &lt;i class="svg-icon svg-icon-arrow-right"&gt;&lt;/i&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li class="live-chat chat-container" &gt;&#13;
+        &lt;div class="live-chat-left"&gt;&#13;
+            &lt;img alt="" height="20" src="images/footer/icon-message.svg?$staticlink$" title="" width="20" /&gt;&#13;
+        &lt;/div&gt;&#13;
+        &lt;div class="live-chat-right"&gt;&#13;
+            &lt;span class="title"&gt; &lt;strong&gt; ライブチャット &lt;/strong&gt; &lt;/span&gt;&lt;br /&gt;&#13;
+            &lt;a href="#"&gt; 専門スタッフと話す &lt;/a&gt;&lt;/div&gt;&#13;
+    &lt;/li&gt;&#13;
+    &lt;li class="customer-care-number customer-main"&gt;&#13;
+        &lt;div class="customer-care-left"&gt;&#13;
+            &lt;img alt="" height="20" src="images/footer/icon-phone.svg?$staticlink$" title="" width="20" /&gt;&#13;
+        &lt;/div&gt;&#13;
+        &lt;div class="customer-care-right"&gt;&#13;
+            &lt;span class="title"&gt;&lt;a href="tel:+0120-02-1969"&gt;&lt;strong&gt; 0120-02-1969 &lt;/strong&gt;&lt;/a&gt; &lt;/span&gt;&lt;br /&gt;&#13;
+            &lt;span class="description"&gt; 受付時間 9:00 ~ 19:00（月〜土） &lt;/span&gt;&lt;/div&gt;&#13;
+    &lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
         </custom-attributes>
     </content>
 
