@@ -162,6 +162,14 @@ footer {
         }
     }
 
+    .company-info {
+        @include media-breakpoint-up(lg) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
     .footer-company-info {
         padding: rem-calc(16);
         text-align: center;
@@ -177,6 +185,7 @@ footer {
 
             li {
                 margin: rem-calc(4) 0;
+                letter-spacing: -0.5px;
 
                 &.separator {
                     padding: 0 rem-calc(14);
