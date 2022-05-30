@@ -24,6 +24,16 @@ function displayMessage(data, button) {
         $newsletterForm.removeClass("success-state");
         $newsletterForm.addClass("error-state");
     }
+
+    setTimeout(function () {
+        $feedbackDiv.html("");
+        if ($newsletterForm.hasClass("success-state")) {
+            $newsletterForm.removeClass("success-state");
+        } else if ($newsletterForm.hasClass("error-state")) {
+            $newsletterForm.removeClass("error-state");
+        }
+        button.removeAttr("disabled");
+    }, 2000);
 }
 
 module.exports = function () {
