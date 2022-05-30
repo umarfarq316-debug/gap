@@ -1,4 +1,5 @@
 "use strict";
+/* global request */
 
 var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
@@ -43,6 +44,23 @@ function getPageId(pageId) {
     }
     return pageId + "-" + brandID;
 }
+/**
+ * sets brand name with the help of host attribute from the request object
+ */
+function setBrandWithRequestHost() {
+    var Site = require("dw/system/Site");
+    var gapBrandName = Resource.msg("global.brand.gap", "common", null);
+    var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
+    var brHostName = Site.current.preferences.custom.brHostName;
+    // Add check System.getInstanceType for PROD instance before go-live
+    if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
+        if (brHostName && request.httpHost == brHostName) {
+            session.custom.brand = brBrandName;
+        } else {
+            session.custom.brand = gapBrandName;
+        }
+    }
+}
 
 function setBrandInPageDesigner(context) {
     var renderParams = context.renderParameters;
@@ -59,9 +77,13 @@ function setBrandInPageDesigner(context) {
             }
         });
     }
+
     if (brand) {
         session.custom.brand = brand;
+    } else if (!session.custom.brand) {
+        session.custom.brand = Resource.msg("global.brand.gap", "common", null);
     }
+    setBrandWithRequestHost();
 }
 
 module.exports = {
@@ -72,5 +94,6 @@ module.exports = {
     getBrandPath: getBrandPath,
     isGAPBrand: isGAPBrand,
     getPageId: getPageId,
-    setBrandInPageDesigner: setBrandInPageDesigner
+    setBrandInPageDesigner: setBrandInPageDesigner,
+    setBrandWithRequestHost: setBrandWithRequestHost
 };

@@ -14,6 +14,7 @@ var PageRenderHelper = require("*/cartridge/experience/utilities/PageRenderHelpe
  * @returns {string} The markup to be displayed
  */
 module.exports.render = function (context, modelIn) {
+    var Resource = require("dw/web/Resource");
     var model = modelIn || new HashMap();
 
     var page = context.page;
@@ -27,8 +28,13 @@ module.exports.render = function (context, modelIn) {
         var ProductSearchModel = require("dw/catalog/ProductSearchModel");
         var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
         var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
+        var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var URLUtils = require("dw/web/URLUtils");
 
+        if (!session.custom.brand) {
+            session.custom.brand = Resource.msg("global.brand.gap", "common", null);
+        }
+        brandHelper.setBrandWithRequestHost();
         var apiProductSearch = new ProductSearchModel();
         var params = { cgid: categoryId };
         apiProductSearch = searchHelper.setupSearch(apiProductSearch, params);
