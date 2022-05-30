@@ -17,7 +17,7 @@ function isGAPBrand() {
 }
 
 function getResourceMsg(key, bundleName) {
-    return Resource.msg(key + getActiveBrandId(), bundleName, null);
+    return Resource.msg(key + "." + getActiveBrandId(), bundleName, null);
 }
 
 function getBrandStyleSheet() {
