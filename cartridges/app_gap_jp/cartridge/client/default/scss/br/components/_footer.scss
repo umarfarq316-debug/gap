@@ -16,6 +16,24 @@ footer {
         border-color: $ivory;
         color: $white;
     }
+
+    .newsletter-form {
+        &.error-state,
+        &.success-state {
+            .input-group {
+                &::after {
+                    font-family: $font-secondary;
+                    font-size: rem-calc(30);
+                }
+            }
+        }
+
+        &.error-state {
+            .signup-feedback {
+                color: $pink-red;
+            }
+        }
+    }
 }
 
 .footer-menu {

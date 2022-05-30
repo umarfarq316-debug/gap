@@ -63,6 +63,54 @@ footer {
                 }
             }
         }
+
+        .newsletter-form {
+            &.error-state,
+            &.success-state {
+                .form-control {
+                    border-bottom: 1px solid $pink-red;
+                }
+    
+                .input-group {
+                    position: relative;
+                    padding-bottom: 5px;
+
+                    &::after {
+                        content: "\00d7";
+                        display: block;
+                        position: absolute;
+                        width: 30px;
+                        height: 30px;
+                        right: 60px;
+                        top: 0;
+                        bottom: 0;
+                        margin: auto;
+                        font-size: rem-calc(30);
+                        color: $pink-red;
+                    }
+                }
+            }
+    
+            .signup-feedback {
+                padding: 0 0 15px 10px;
+            }
+    
+            &.success-state {
+                .form-control {
+                    border-bottom: 1px solid $green;
+                }
+    
+                .input-group {
+                    &::after {
+                        content: "\2713";
+                        width: 35px;
+                        height: 35px;
+                        line-height: 35px;
+                        color: $green;
+                    }
+                }
+            }
+        }
     }
 
     .footer-menu {

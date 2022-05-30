@@ -9,25 +9,21 @@ var scrollAnimate = require("base/components/scrollAnimate");
  */
 function displayMessage(data, button) {
     $.spinner().stop();
-    var status;
+
+    var $newsletterForm = $(".newsletter-form");
+    var $feedbackDiv = $newsletterForm.find("div.signup-feedback");
+
+    $feedbackDiv.append(data.msg);
+    $newsletterForm.addClass("error-state");
+
     if (data.success) {
-        status = "alert-success";
-    } else {
-        status = "alert-danger";
-    }
-
-    if ($(".email-signup-message").length === 0) {
-        $("body").append(
-            "<div class=\"email-signup-message\"></div>"
-        );
-    }
-    $(".email-signup-message")
-        .append("<div class=\"email-signup-alert text-center " + status + "\">" + data.msg + "</div>");
-
-    setTimeout(function () {
-        $(".email-signup-message").remove();
+        $newsletterForm.addClass("success-state");
+        $newsletterForm.removeClass("error-state");
         button.removeAttr("disabled");
-    }, 3000);
+    } else {
+        $newsletterForm.removeClass("success-state");
+        $newsletterForm.addClass("error-state");
+    }
 }
 
 module.exports = function () {
@@ -35,7 +31,7 @@ module.exports = function () {
         scrollAnimate();
     });
 
-    $(".subscribe-email").on("click", function (e) {
+    $(".subscribe-email-button").on("click", function (e) {
         e.preventDefault();
         var url = $(this).data("href");
         var button = $(this);

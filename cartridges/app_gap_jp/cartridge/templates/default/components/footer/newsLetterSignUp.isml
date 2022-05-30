@@ -11,10 +11,11 @@
                 <input type="text" class="form-control required" name="hpEmailSignUp" placeholder="${Resource.msg('placeholdertext.form.emailsignup', 'homePage', null)}" aria-label="${Resource.msg('placeholdertext.form.emailsignup', 'homePage', null)}">
                 <isset name="CSRFProtection" value="${require('dw/web/CSRFProtection')}" scope="page" />
                 <input type="hidden" name="${CSRFProtection.getTokenName()}" value="${CSRFProtection.generateToken()}" />
-                <button type="submit" class="btn btn-outline-primary subscribe-email" data-href="${URLUtils.url('EmailSubscribe-Subscribe')}">
+                <button type="submit" class="btn btn-outline-primary subscribe-email-button" data-href="${URLUtils.url('EmailSubscribe-Subscribe')}">
                     <isinlinesvg svg_src="icon-arrow-right" svg_width="24" />
                 </button>
             </div>
+            <div class="signup-feedback"></div>
             <div class="email-description">
                 <isprint value="${Resource.msg('description.form.emailsignup', 'homePage', null)}" encoding="on" />
             </div>
