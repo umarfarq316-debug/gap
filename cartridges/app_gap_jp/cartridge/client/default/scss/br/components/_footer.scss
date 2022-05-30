@@ -33,6 +33,12 @@ footer {
                 color: $pink-red;
             }
         }
+
+        .email-description {
+            a {
+                text-decoration: underline;
+            }
+        }
     }
 }
 

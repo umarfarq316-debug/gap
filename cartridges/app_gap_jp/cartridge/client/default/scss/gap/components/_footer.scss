@@ -72,6 +72,12 @@ footer {
         .signup-feedback {
             color: $white;
         }
+
+        .email-description {
+            a {
+                text-decoration: underline;
+            }
+        }
     }
 }
 

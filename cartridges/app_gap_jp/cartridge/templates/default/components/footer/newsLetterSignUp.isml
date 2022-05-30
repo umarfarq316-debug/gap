@@ -18,7 +18,8 @@
             </div>
             <div class="signup-feedback"></div>
             <div class="email-description">
-                <isprint value="${brandHelper.getResourceMsg('description.form.emailsignup','homePage')}" encoding="off" />
+                <isset name="privacyPolicyAssetID" value="${require('*/cartridge/scripts/helpers/content').getAssetID('privacy-policy')}" scope="page" />
+                <isprint value="${brandHelper.getResourceMsgf('description.form.emailsignup','homePage', URLUtils.url('Page-Show', 'cid', privacyPolicyAssetID))}" encoding="off" />
             </div>
         </form>
     </div>

@@ -20,6 +20,10 @@ function getResourceMsg(key, bundleName) {
     return Resource.msg(key + "." + getActiveBrandId(), bundleName, null);
 }
 
+function getResourceMsgf(key, bundleName, param1, param2, param3) {
+    return Resource.msgf(key + "." + getActiveBrandId(), bundleName, null, param1, param2, param3);
+}
+
 function getBrandStyleSheet() {
     return URLUtils.staticURL("css/" + getActiveBrandId() + ".css");
 }
@@ -89,6 +93,7 @@ function setBrandInPageDesigner(context) {
 module.exports = {
     getActiveBrandId: getActiveBrandId,
     getResourceMsg: getResourceMsg,
+    getResourceMsgf: getResourceMsgf,
     getBrandStyleSheet: getBrandStyleSheet,
     getBrandScript: getBrandScript,
     getBrandPath: getBrandPath,
