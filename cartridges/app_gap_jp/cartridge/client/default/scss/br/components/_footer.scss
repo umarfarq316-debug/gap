@@ -92,6 +92,10 @@ footer {
         }
 
         &.show {
+            .svg-icon-toggle {
+                background-image: url($icon-minus);
+            }
+
             .collapse {
                 display: block !important;
             }

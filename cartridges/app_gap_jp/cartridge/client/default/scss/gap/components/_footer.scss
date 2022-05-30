@@ -58,6 +58,14 @@ footer {
     button {
         background-color: $white;
         border-color: $white;
+        color: $prussian-blue;
+
+        &:hover,
+        &:active {
+            background-color: $white;
+            border-color: $white;
+            color: $prussian-blue;
+        }
     }
 
     .newsletter-form {
@@ -118,14 +126,6 @@ footer {
                     }
                 }
             }
-
-            a {
-                text-decoration: underline;
-
-                &:hover {
-                    text-decoration: none;
-                }
-            }
         }
     }
 }
@@ -169,6 +169,10 @@ footer {
                     padding-right: 0;
                 }
             }
+        }
+
+        .info {
+            padding-left: rem-calc(16);
         }
 
         .download-link {
