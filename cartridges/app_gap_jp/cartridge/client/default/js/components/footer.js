@@ -77,13 +77,4 @@ module.exports = function () {
         $(this).closest("li").toggleClass("show");
     });
 
-    $(".customer-service-links").on("click", "li, a", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var $href = $(this).attr("href");
-        var $link = $href ? $href : $(this).data("href");
-        if ($link) {
-            window.location.href = $link;
-        }
-    });
 };
