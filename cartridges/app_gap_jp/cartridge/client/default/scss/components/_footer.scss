@@ -1,7 +1,6 @@
 footer {
     @extend %micro12;
     margin-top: rem-calc(88);
-    font-weight: 400;
 
     .footer-wrapper {
         margin: auto;
@@ -177,15 +176,14 @@ footer {
             flex-wrap: wrap;
 
             li {
-                padding: 0 rem-calc(16);
                 margin: rem-calc(4) 0;
 
-                &:first-child {
-                    padding-left: 0;
+                &.separator {
+                    padding: 0 rem-calc(14);
                 }
 
-                &:last-child {
-                    border: 0;
+                &.break {
+                    flex-basis: 100%;
                 }
             }
 

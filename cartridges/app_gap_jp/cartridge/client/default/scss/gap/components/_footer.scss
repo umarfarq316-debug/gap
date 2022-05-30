@@ -1,5 +1,6 @@
 footer {
     color: $tundora;
+    font-weight: 400;
 }
 
 .footer-category-links {
@@ -114,6 +115,10 @@ footer {
                 }
             }
 
+            strong {
+                font-weight: 500;
+            }
+
             &.live-chat,
             &.customer-care-number {
                 justify-content: start;
@@ -224,8 +229,8 @@ footer {
     border-top: rem-calc(1) solid $lavender-gray;
 
     ul {
-        li {
-            border-right: rem-calc(1) solid $lavender-gray;
+        li.separator {
+            color: $lavender-gray;
         }
     }
 }
