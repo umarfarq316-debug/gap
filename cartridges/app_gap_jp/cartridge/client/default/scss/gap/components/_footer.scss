@@ -172,7 +172,14 @@ footer {
         }
 
         .info {
-            padding-left: rem-calc(16);
+            padding-top: rem-calc(16);
+            width: 100%;
+
+            @include media-breakpoint-up(lg) {
+                padding-top: 0;
+                padding-left: rem-calc(16);
+                width: auto;
+            }
         }
 
         .download-link {
