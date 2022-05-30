@@ -186,3 +186,19 @@ footer {
         }
     }
 }
+
+.back-to-top {
+    background-color: $back-to-top-bg;
+    border: 0;
+    border-radius: 50%;
+    bottom: rem-calc(16);
+    color: $back-to-top-color;
+    display: none;
+    padding: rem-calc(8);
+    position: fixed;
+    right: rem-calc(16);
+
+    &.show {
+        display: block;
+    }
+}

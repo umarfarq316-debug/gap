@@ -114,7 +114,7 @@ var icons = {
     "icon-right":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.7 12.99'><defs><style>.d{fill:none;stroke:#000;stroke-linejoin:round;stroke-width:1.4px;}</style></defs><g id='a'/><g id='b'><g id='c'><path class='d' d='M0,6.49H16'/><path class='d' d='M10,.49l6,6-6,6'/></g></g></svg>",
     "icon-up":
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.41 17'><defs><style>.d{fill:none;stroke:#000;stroke-linejoin:round;stroke-width:2px;}</style></defs><g id='a'/><g id='b'><g id='c'><path class='d' d='M6.71,17V1'/><path class='d' d='M.71,7L6.71,1l6,6'/></g></g></svg>",
+        "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'><path d='M12 20V4' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M6 10L12 4L18 10' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/></svg>",
     "icon-up-left":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.71 13.71'><defs><style>.d{fill:none;stroke:#000;stroke-linejoin:round;stroke-width:2px;}</style></defs><g id='a'/><g id='b'><g id='c'><path class='d' d='M13,13L1,1'/><path class='d' d='M10,1H1V10'/></g></g></svg>",
     "icon-up-right":

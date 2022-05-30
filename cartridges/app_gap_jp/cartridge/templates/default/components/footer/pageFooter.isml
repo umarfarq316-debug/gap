@@ -39,3 +39,6 @@
         </div>
     </div>
 </footer>
+<button class="back-to-top" title="${Resource.msg('button.back_to_top', 'common', null)}" aria-label="${Resource.msg('button.back_to_top', 'common', null)}">
+    <isinlinesvg svg_src="icon-up" svg_width="24" />
+</button>

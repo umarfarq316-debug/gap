@@ -41,6 +41,14 @@ module.exports = function () {
         scrollAnimate();
     });
 
+    $(window).on("scroll", function () {
+        if ($(window).scrollTop() > 0) {
+            $(".back-to-top").addClass("show");
+        } else {
+            $(".back-to-top").removeClass("show");
+        }
+    });
+
     $(".subscribe-email-button").on("click", function (e) {
         e.preventDefault();
         var url = $(this).data("href");
