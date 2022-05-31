@@ -6,13 +6,16 @@
         <img src="${URLUtils.staticURL('/images/logo/' + pdict.brandId + '.svg')}" alt="${storeName}" />
     </a>
 </li>
-<li class="dropdown-item d-lg-none member-item font-primary-regular bg-color-cyan">
-    <a href="${URLUtils.url('Home-Show')}" class="member-link no-underline text-color-white">
-        <span class="member-title font-primary-medium">${Resource.msg('global.membership.title', 'common', null)}</span>
-        <span class="member-subtitle">${Resource.msg('global.membership.subtitle', 'common', null)}</span>
-        <isinlinesvg svg_src="icon-right" svg_width="15">
-    </a>
-</li>
+<isif condition="${brandHelper.isGAPBrand()}">
+    <li class="dropdown-item d-lg-none member-item font-primary-regular bg-color-cyan">
+        <a href="${URLUtils.url('Account-GapMembership')}" class="member-link no-underline text-color-white">
+            <span class="member-title font-primary-medium">${Resource.msg('global.membership.title', 'common', null)}</span>
+            <span class="member-subtitle">${Resource.msg('global.membership.subtitle', 'common', null)}</span>
+            <isinlinesvg svg_src="icon-right" svg_width="15"/>
+        </a>
+    </li>
+</isif>
+
 <div class="d-lg-none bg-color-light-gray static-links">
     <iscontentasset aid="${pdict.mobileMenuContentID}"/>
 </div>
