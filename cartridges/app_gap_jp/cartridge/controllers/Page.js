@@ -5,6 +5,8 @@
  */
 
 var server = require("server");
+var cache = require("*/cartridge/scripts/middleware/cache");
+
 server.extend(module.superModule);
 
 /**
@@ -79,5 +81,49 @@ server.replace("SetLocale", function (req, res, next) {
     }
     next();
 });
+
+
+/**
+ * Page-IncludeHeaderMenu : This is a local include that includes the navigation in the header
+ * @name Base/Page-IncludeHeaderMenu
+ * @function
+ * @memberof Page
+ * @param {middleware} - server.middleware.include
+ * @param {middleware} - cache.applyDefaultCache
+ * @param {category} - non-sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.replace(
+    "IncludeHeaderMenu",
+    server.middleware.include,
+    cache.applyDefaultCache,
+    function (req, res, next) {
+        var catalogMgr = require("dw/catalog/CatalogMgr");
+        var Resource = require("dw/web/Resource");
+        var collections = require("*/cartridge/scripts/util/collections");
+        var Categories = require("*/cartridge/models/categories");
+        var siteCategories = catalogMgr.getSiteCatalog().getRoot().getOnlineSubCategories();
+        var siteRootCategory = null;
+        var defaultCategory = null; //gap is default category
+        collections.forEach(siteCategories, function (cat) {
+            if (cat.getID() == Resource.msg("global.brand.gap", "common", null)) {//get the gap categroy in case barnd is not available on session custom attribute
+                defaultCategory = cat;
+            } else if (session.custom.brand && cat.getID() == session.custom.brand) {
+                siteRootCategory = cat;
+            }
+        });
+
+        if (!siteRootCategory) {
+            siteRootCategory = defaultCategory;
+        }
+
+        var topLevelCategories = siteRootCategory.hasOnlineSubCategories() ?
+            siteRootCategory.getOnlineSubCategories() : null;
+
+        res.render("/components/header/menu", new Categories(topLevelCategories));
+        next();
+    }
+);
 
 module.exports = server.exports();

@@ -443,6 +443,18 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="disableClickOnCategory">
+                <display-name xml:lang="x-default">Disable click event on this category in menu</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isSaleCategory">
+                <display-name xml:lang="x-default">Is it a sale category</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="showInMenu">
                 <display-name xml:lang="x-default">Show in Menu Navigation</display-name>
                 <description xml:lang="x-default">Used to indicate that a category (such as Mens -&gt; Footwear -&gt; Boots) will display in the roll-over navigation. A sub-category only shows if also the parent category is marked as showInMenu. Up to three category levels are shown in roll-over navigation.</description>
@@ -515,6 +527,8 @@
                 <attribute attribute-id="headerMenuOrientation"/>
                 <attribute attribute-id="headerMenuBanner"/>
                 <attribute attribute-id="alternativeUrl"/>
+                <attribute attribute-id="isSaleCategory"/>
+                <attribute attribute-id="disableClickOnCategory"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

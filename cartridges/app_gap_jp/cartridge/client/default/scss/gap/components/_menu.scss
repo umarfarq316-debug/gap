@@ -1,0 +1,26 @@
+.multilevel-dropdown {
+    .logo-item {
+        box-shadow: none;
+        padding: 10px 16px 5px;
+    }
+}
+
+.main-menu-container {
+    background-color: $white;
+
+    .header-nav {
+        .main-nav-link {
+            @include media-breakpoint-up(lg) {
+                padding: 10px 0 2px;
+
+                .nav-link {
+                    padding-bottom: 8px;
+                }
+
+                .dropdown-menu {
+                    top: 52px;
+                }
+            }
+        }
+    }
+}

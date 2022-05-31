@@ -553,6 +553,10 @@
                             <br/><kbd>icon-arrow-right</kbd>
                         </div>
                         <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-right-simple" svg_width="20" />
+                            <br/><kbd>icon-right-simple</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
                             <isinlinesvg svg_src="icon-arrow-left" svg_width="30" />
                             <br/><kbd>icon-arrow-left</kbd>
                         </div>

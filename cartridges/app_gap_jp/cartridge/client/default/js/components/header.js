@@ -1,11 +1,19 @@
 "use strict";
 
+function collapseSubcateg() {
+    $(".dropdown-collapse").on("click", function (e) {
+        e.preventDefault();
+
+        $(this).parent().toggleClass("collapsed");
+    });
+}
+
 var modal = require("./modal");
 
 module.exports = function () {
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
-        if (position > $(".header-banner").height()) {
+        if (position > $(".header-banner").height() && (!$(".main-menu").hasClass("in"))) {
             $("header").addClass("fixed");
         } else {
             $("header").removeClass("fixed");
@@ -26,4 +34,26 @@ module.exports = function () {
             }
         }
     });
+
+    $(document).on("click", ".js-mobile-menu-link", function () {
+        if ($(document).find("header").hasClass("fixed")) {
+            $("header").removeClass("fixed");
+        }
+
+        $("body").addClass("no-scroll");
+    });
+
+    $(document).on("click", ".close-button button", function () {
+        $("body").removeClass("no-scroll");
+    });
+
+    $(document).on("click", ".js-button-close", function () {
+        $(".close-button button").trigger("click");
+    });
+
+    $(document).on("click", ".js-mobile-back-btn", function () {
+        $(".back button").trigger("click");
+    });
+
+    collapseSubcateg();
 };

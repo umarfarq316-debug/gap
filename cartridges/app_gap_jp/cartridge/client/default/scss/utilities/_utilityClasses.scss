@@ -7,7 +7,7 @@
 
 .font-primary-medium {
     font-family: $font-primary;
-    font-weight: 600;
+    font-weight: 500;
     font-style: normal;
 }
 
@@ -42,6 +42,36 @@
     font-style: italic;
 }
 
+.bg-color-white {
+    background-color: $white;
+}
+
+.text-color-white {
+    color: $white;
+}
+
+.bg-color-cyan {
+    background-color: $cyan;
+}
+
+.text-color-cyan {
+    color: $cyan;
+}
+
+.bg-color-light-gray {
+    background-color: $light-gray;
+}
+
+.text-color-light-gray {
+    color: $light-gray;
+}
+
 .px-22 {
     padding: 0 rem-calc(22);
+}
+
+.no-scroll {
+    @include media-breakpoint-down(lg) {
+        overflow: hidden;
+    }
 }

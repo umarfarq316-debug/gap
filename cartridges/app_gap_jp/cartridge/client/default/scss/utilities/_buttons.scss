@@ -1,0 +1,63 @@
+.primary-btn {
+    border: 0;
+    color: $white;
+    background-color: $red;
+    padding: 10px 12px 8px;
+    line-height: normal;
+    font-family: $font-primary;
+    font-weight: bold;
+    font-size: rem-calc(13);
+    text-transform: uppercase;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+// Links
+
+a:not(.no-effect) {
+    text-decoration: underline;
+}
+
+a,
+a:hover,
+a:focus,
+button {
+    font-weight: inherit;
+
+    &.no-effect {
+        color: revert;
+        text-decoration: revert;
+    }
+
+    &.no-underline {
+        text-decoration: none;
+    }
+
+    &.no-hover {
+        color: inherit;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+button.link {
+    background-color: transparent;
+    border: 0;
+    border-radius: unset;
+    color: inherit;
+    display: inline-block;
+    font-weight: normal;
+    letter-spacing: normal;
+    line-height: normal;
+    padding: unset;
+    text-transform: unset;
+}
+
+.input-group .btn {
+    z-index: 0;
+}

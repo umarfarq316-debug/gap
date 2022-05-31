@@ -48,4 +48,21 @@ input[type="button"],
     &:active:focus {
         box-shadow: none;
     }
+
+    &.link {
+        background-color: transparent;
+        border: 0;
+        border-radius: unset;
+        color: inherit;
+        display: inline-block;
+        font-weight: normal;
+        letter-spacing: normal;
+        line-height: normal;
+        padding: unset;
+        text-transform: unset;
+    }
+}
+
+.input-group .btn {
+    z-index: 0;
 }

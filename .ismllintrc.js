@@ -25,7 +25,6 @@ module.exports = {
         },
         "no-redundant-context": {},
         "leading-iscontent": {},
-        "max-depth": {},
         "no-hardcode": {
             except: ["(", ")", "[", "]", '"', "'", "/", "+", "-", "*", ":", ",", ".", "|"],
         },

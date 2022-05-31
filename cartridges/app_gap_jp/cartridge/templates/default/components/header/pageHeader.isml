@@ -28,10 +28,10 @@
         </div>
     </div>
     <div class="navbar-header">
-        <div class="container">
+        <div class="container main-menu-container">
             <div class="row">
                 <div class="col-auto header-links-left">
-                    <button class="mobile-menu-link navbar-toggler" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="js-mobile-menu-link mobile-menu-link navbar-toggler" type="button" aria-controls="sg-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
                         <isinlinesvg svg_src="icon-menu" svg_width="24" />
                     </button>
                     <isif condition="${IsWishlistEnabled}">
@@ -41,10 +41,11 @@
                     </isif>
                 </div>
                 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
+                <isset name="storeName" value="${brandHelper.getResourceMsg('global.storename', 'common')}" scope="page"/>
                 <div class="col-auto header-logo">
-                    <a class="site-logo" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg('global.home', 'common', null)) }">
-                        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" class="dark" alt="${Resource.msg('global.storename', 'common', null)}" />
-                        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '-light.svg')}" class="light" alt="${Resource.msg('global.storename', 'common', null)}" />
+                    <a class="site-logo" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
+                        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" class="dark" alt="${storeName}" />
+                        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '-light.svg')}" class="light" alt="${storeName}" />
                     </a>
                 </div>
                 <div class="col-auto header-links-right">
@@ -66,9 +67,12 @@
                 </div>
                 <div class="col-auto main-menu navbar-toggleable-lg menu-toggleable-left multilevel-dropdown d-none d-lg-block" id="sg-navbar-collapse">
                     <nav class="header-nav">
-                        <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}"/>
+                        <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu', 'brand', (session.custom.brand || Resource.msg('global.brand.gap', 'common', null)))}"/>
                     </nav>
                 </div>
+                <button role="button" class="js-button-close link position-fixed btn-close-placeholder">
+                    <isinlinesvg svg_src="icon-close" svg_width="20"/>
+                </button>
             </div>
         </div>
     </div>

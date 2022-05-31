@@ -1,0 +1,18 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="storeName" value="${brandHelper.getResourceMsg('global.storename', 'common')}" scope="page"/>
+<li class="dropdown-item d-lg-none logo-item" role="menuitem">
+    <a class="logo-home" href="${URLUtils.url('Home-Show', 'brand', pdict.brandId)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
+        <img src="${URLUtils.staticURL('/images/logo/' + pdict.brandId + '.svg')}" alt="${storeName}" />
+    </a>
+</li>
+<li class="dropdown-item d-lg-none member-item font-primary-regular bg-color-cyan">
+    <a href="${URLUtils.url('Home-Show')}" class="member-link no-underline text-color-white">
+        <span class="member-title font-primary-medium">${Resource.msg('global.membership.title', 'common', null)}</span>
+        <span class="member-subtitle">${Resource.msg('global.membership.subtitle', 'common', null)}</span>
+        <isinlinesvg svg_src="icon-right" svg_width="15">
+    </a>
+</li>
+<div class="d-lg-none bg-color-light-gray static-links">
+    <iscontentasset aid="${pdict.mobileMenuContentID}"/>
+</div>

@@ -1,16 +1,11 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
 <nav class="navbar navbar-expand-lg bg-inverse col-12">
-    <div class="close-menu clearfix d-lg-none">
+    <div class="close-menu clearfix d-none">
         <div class="back pull-left">
-            <button role="button" aria-label="${Resource.msg('label.header.menu.back', 'common', null)}">
-                <span class="caret-left"></span>
-                ${Resource.msg('link.header.menu.back', 'common', null)}
-            </button>
+            <button class="link d-flex no-underline" role="button" aria-label="${Resource.msg('label.header.menu.back', 'common', null)}"/>
         </div>
         <div class="close-button pull-right">
-            <button role="button" aria-label="${Resource.msg('label.header.menu.close', 'common', null)}">
-                ${Resource.msg('link.header.menu.close', 'common', null)}
-                <span aria-hidden="true">&times;</span>
-            </button>
+            <button class="link" role="button" aria-label="${Resource.msg('label.header.menu.close', 'common', null)}"></button>
         </div>
     </div>
     <div class="menu-group" role="navigation">
@@ -18,14 +13,34 @@
             <isif condition="${pdict.categories}">
                 <isloop items="${pdict.categories}" var="category">
                     <isif condition="${category.subCategories}">
-                        <li class="nav-item dropdown" role="presentation">
-                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">${category.name}</a>
+                        <li class="nav-item dropdown main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                            <isif condition="${!category.disableClickOnCategory}">
+                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                                    <span>
+                                        <isprint value="${category.name}" />
+                                    </span>
+                                    <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
+                                </a>
+                            <iselse>
+                                <span class="nav-link">
+                                    <isprint value="${category.name}" />
+                                </span>
+                            </isif>
+
                             <isset name="menuItem" value="${category}" scope="page" />
                             <isinclude template="components/header/menuItem" />
                         </li>
                     <iselse>
-                        <li class="nav-item" role="presentation">
-                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link" role="link" tabindex="0">${category.name}</a>
+                        <li class="nav-item main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                            <isif condition="${!category.disableClickOnCategory}">
+                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link" role="link" tabindex="0">
+                                    <isprint value="${category.name}" />
+                                </a>
+                            <iselse>
+                                <span class="nav-link">
+                                    <isprint value="${category.name}" />
+                                </span>
+                            </isif>
                         </li>
                     </isif>
                 </isloop>

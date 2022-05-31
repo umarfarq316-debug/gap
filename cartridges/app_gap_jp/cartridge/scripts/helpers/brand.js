@@ -41,6 +41,19 @@ function getBrandPath(path) {
     return path;
 }
 
+function getContentId(contentID) {
+    var brandID = getActiveBrandId();
+    if (!brandID) {
+        return contentID;
+    }
+    var cid = contentID;
+    var content = require("dw/content/ContentMgr").getContent(contentID + "-" + brandID);
+    if (content && content.online) {
+        cid = contentID + "-" + brandID;
+    }
+    return cid;
+}
+
 function getPageId(pageId) {
     var brandID = getActiveBrandId();
     if (!brandID) {
@@ -98,6 +111,7 @@ module.exports = {
     getBrandScript: getBrandScript,
     getBrandPath: getBrandPath,
     isGAPBrand: isGAPBrand,
+    getContentId: getContentId,
     getPageId: getPageId,
     setBrandInPageDesigner: setBrandInPageDesigner,
     setBrandWithRequestHost: setBrandWithRequestHost

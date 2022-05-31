@@ -7,7 +7,7 @@
     <a href="${pdict.categoryLink}">
         <div class="row">
             <div class="col-12">
-                <figure class="mainbanner-figure image-component">
+                <figure class="mainbanner-figure image-component mt-4">
                     <picture>
                         <source srcset="${pdict.image.src.tablet}" media="(min-width: 768px)"/>
                         <source srcset="${pdict.image.src.desktop}" media="(min-width: 1024px)"/>

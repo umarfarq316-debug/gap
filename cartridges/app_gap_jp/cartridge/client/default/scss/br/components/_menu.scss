@@ -1,0 +1,119 @@
+.main-menu {
+    .logo-item {
+        padding: 20px 0 15px 16px;
+
+        img {
+            width: 166px;
+        }
+    }
+
+    .member-item {
+        display: none;
+    }
+
+    .main-nav-link {
+        padding-left: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+        }
+
+        .nav-link {
+            font-family: $font-secondary;
+            text-transform: uppercase;
+        }
+    }
+
+    .dropdown-collapse {
+        @include media-breakpoint-up(lg) {
+            font-weight: bold;
+        }
+    }
+
+    .dropdown.main-nav-link {
+        @include media-breakpoint-up(lg) {
+            &:hover {
+                border-bottom: 2px solid $dark-gray;
+            }
+        }
+    }
+}
+
+.main-menu-container {
+    .dropdown-menu.show {
+        @include media-breakpoint-up(lg) {
+            top: 117px;
+        }
+    }
+
+    .dropdown-item {
+        &.collapsed {
+            @include media-breakpoint-up(lg) {
+                padding: 0 0 0 15px;
+            }
+        }
+    }
+
+    .dropdown-link {
+        margin-left: 10px;
+    }
+
+    .dropdown-menu-last {
+        @include media-breakpoint-up(lg) {
+            padding-left: 0;
+
+            .dropdown-link {
+                margin-left: 0;
+            }
+
+            .dropdown-item {
+                padding-left: 10px;
+            }
+        }
+    }
+
+    .back-button-placeholder {
+        font-size: rem-calc(16);
+    }
+}
+
+.main-nav-link.show {
+    @include media-breakpoint-down(lg) {
+        .top-category {
+            ~ .dropdown-item {
+                padding-left: 5px;
+                font-weight: normal;
+            }
+        }
+    }
+}
+
+.no-scroll {
+    .navbar-header {
+        z-index: auto;
+    }
+}
+
+.menu-toggleable-left.in {
+    .dropdown-menu {
+        top: 61px;
+        padding-top: 0;
+
+        .close-menu {
+            background-color: $light-gray;
+        }
+    }
+}
+
+.static-links {
+    .dropdown-link,
+    .nav-link {
+        font-size: rem-calc(14);
+        margin-left: 0;
+    }
+
+    .dropdown-item,
+    .nav-item {
+        box-shadow: none;
+    }
+}
