@@ -4,16 +4,18 @@ footer {
     @include media-breakpoint-down(lg) {
         margin-top: rem-calc(16);
     }
+
+    .footer-newsletter {
+        .newsletter-wrapper {
+            @include media-breakpoint-down(lg) {
+                align-items: start;
+            }
+        }
+    }
 }
 
 .footer-newsletter {
     box-shadow: inset 0 rem-calc(1) 0 $bright-gray;
-
-    .newsletter-wrapper {
-        @include media-breakpoint-down(lg) {
-            align-items: start;
-        }
-    }
 
     .message {
         margin-right: auto;
