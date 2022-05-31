@@ -447,12 +447,11 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         }
 
         .dropdown-item.collapsed {
-            margin: 32px 0 0;
+            margin: 0 0 32px;
         }
 
         .dropdown-item {
             width: 25%;
-            margin: 32px 0 0;
         }
 
         .dropdown-link {
@@ -466,7 +465,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             flex-direction: column;
             flex-wrap: wrap;
             align-content: center;
-            padding-bottom: 20px;
+            padding-top: 20px;
         }
 
         .main-nav-link {
