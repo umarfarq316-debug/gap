@@ -8115,12 +8115,17 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
     &lt;a href="$url('Page-Show', 'cid', 'news-blog')$" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
-&lt;li class="nav-item d-lg-none dropdown" role="menuitem"&gt;&#13;
-    &lt;span class="nav-link dropdown-toggle" role="button" data-toggle="dropdown"&gt;&#13;
-        &lt;i class="fa fa-sign-in" aria-hidden="true"&gt;&lt;/i&gt;&#13;
-        &lt;span class="user-message"&gt;マイアカウント&lt;/span&gt;&#13;
+&lt;li class="nav-item d-lg-none dropdown-item dropdown collapsed" role="menuitem"&gt;&#13;
+    &lt;span class="dropdown-link dropdown-collapse" role="button"&gt; &#13;
+        マイアカウント&#13;
+        &lt;span class="svg-icon-arrow-up"&gt;&#13;
+            &lt;img alt="" src="images/icons/Shape-up.svg?$staticlink$" title="" /&gt;&#13;
+        &lt;/span&gt;&#13;
+        &lt;span class="svg-icon-arrow-down"&gt;&#13;
+            &lt;img alt="" src="images/icons/Shape-down.svg?$staticlink$" title="" /&gt;&#13;
+        &lt;/span&gt;&#13;
     &lt;/span&gt;&#13;
-    &lt;ul class="dropdown-menu" role="menu" aria-hidden="true"&gt;&#13;
+    &lt;ul aria-hidden="true" class="dropdown-menu-last" role="menu"&gt;&#13;
         &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
             &lt;a href="$httpsURL('Account-Show')$" class="dropdown-link" role="button"&gt;会員登録 / ログイン&lt;/a&gt;&#13;
         &lt;/li&gt;&#13;
@@ -8159,48 +8164,33 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'staff-styling')$" class="dropdown-link" role="button"&gt;スタッフスタイリング&lt;/a&gt;&#13;
-&lt;/li&gt;&#13;
-&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'news-blog')$" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
-&lt;/li&gt;&#13;
-&lt;li class="nav-item d-lg-none dropdown" role="menuitem"&gt;&#13;
-    &lt;span class="nav-link dropdown-toggle" role="button" data-toggle="dropdown"&gt;&#13;
-        &lt;i class="fa fa-sign-in" aria-hidden="true"&gt;&lt;/i&gt;&#13;
-        &lt;span class="user-message"&gt;マイアカウント&lt;/span&gt;&#13;
-    &lt;/span&gt;&#13;
-    &lt;ul class="dropdown-menu" role="menu" aria-hidden="true"&gt;&#13;
-        &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="${URLUtils.https('Account-Show')$" class="dropdown-link" role="button"&gt;会員登録 / ログイン&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Wishlist-Show')$" class="dropdown-link" role="button"&gt;お気に入り&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-        &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Order-History')$" class="dropdown-link" role="button"&gt;注文履歴&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-		&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Browsing-History')$" class="dropdown-link" role="button"&gt;閲覧履歴&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-		&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Account-Personalization')$" class="dropdown-link" role="button"&gt;個人設定&lt;/a&gt;&#13;
-        &lt;/li&gt;&#13;
-    &lt;/ul&gt;&#13;
-&lt;/li&gt;&#13;
-&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'customer-support')$" class="dropdown-link" role="button"&gt;顧客サポート&lt;/a&gt;&#13;
-&lt;/li&gt;&#13;
-&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'shopping-guide')$" class="dropdown-link" role="button"&gt;ショッピングガイド&lt;/a&gt;&#13;
-&lt;/li&gt;&#13;
-&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'return-policy')$" class="dropdown-link" role="button"&gt;返品規則&lt;/a&gt;&#13;
-&lt;/li&gt;&#13;
-&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$httpsURL('Login-Logout')$" class="dropdown-link" role="button"&gt;ログアウト&lt;/a&gt;&#13;
-&lt;/li&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;ul&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'gap-membership')$" role="button"&gt;Gap メンバーシップ&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'staff-styling')$" role="button"&gt;スタッフスタイリング&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'news-blog')$" role="button"&gt;ニュース / ブログ&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="d-lg-none dropdown-item dropdown collapsed" role="menuitem"&gt;&#13;
+         &lt;span class="dropdown-link dropdown-collapse" role="button"&gt; &#13;
+        マイアカウント&#13;
+        &lt;span class="svg-icon-arrow-up"&gt;&#13;
+            &lt;img alt="" src="images/icons/Shape-up.svg?$staticlink$" title="" /&gt;&#13;
+        &lt;/span&gt;&#13;
+        &lt;span class="svg-icon-arrow-down"&gt;&#13;
+            &lt;img alt="" src="images/icons/Shape-down.svg?$staticlink$" title="" /&gt;&#13;
+        &lt;/span&gt;&#13;
+        &lt;/span&gt;&#13;
+	&lt;ul aria-hidden="true" class="dropdown-menu-last" role="menu"&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="${URLUtils.https('Account-Show')$" role="button"&gt;会員登録 / ログイン&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Wishlist-Show')$" role="button"&gt;お気に入り&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Order-History')$" role="button"&gt;注文履歴&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Browsing-History')$" role="button"&gt;閲覧履歴&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Account-Personalization')$" role="button"&gt;個人設定&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;/ul&gt;&#13;
+	&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'customer-support')$" role="button"&gt;顧客サポート&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'shopping-guide')$" role="button"&gt;ショッピングガイド&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'return-policy')$" role="button"&gt;返品規則&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Login-Logout')$" role="button"&gt;ログアウト&lt;/a&gt;&lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
         </custom-attributes>
     </content>
 

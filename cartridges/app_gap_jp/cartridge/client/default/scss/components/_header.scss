@@ -3,6 +3,16 @@
 header {
     position: relative;
 
+    @include media-breakpoint-down(lg) {
+        .menu-group {
+            .static-links {
+                .nav-link {
+                    justify-content: flex-start;
+                }
+            }
+        }
+    }
+
     .header-banner {
         background-color: $header-banner-bg;
         color: $white;

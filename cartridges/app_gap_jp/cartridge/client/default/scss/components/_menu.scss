@@ -310,6 +310,19 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     }
 }
 
+.main-nav-link,
+.dropdown-item {
+    &.sale-category {
+        > .dropdown-link {
+            color: $dark-red;
+        }
+
+        > .nav-link {
+            color: $dark-red;
+        }
+    }
+}
+
 @include media-breakpoint-down(lg) {
     .header-nav {
         width: 100%;
@@ -397,6 +410,16 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                 ~ .dropdown-item {
                     font-weight: bold;
                 }
+            }
+        }
+    }
+
+    .static-links {
+        .dropdown-item {
+            .svg-icon-arrow-down,
+            .svg-icon-arrow-up {
+                position: absolute;
+                right: 12px;
             }
         }
     }
