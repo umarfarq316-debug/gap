@@ -15,7 +15,6 @@ $davy: #555;
 $cyan: #002554;
 $smoke-white: #f2f2f2;
 $nickel: #959595;
-$transparent: "transparent";
 
 //Bootstrap variable
 $font-family-sans-serif: $font-primary;
@@ -34,7 +33,6 @@ $btn-border-radius: 0;
 $btn-border-radius-sm: 0;
 $btn-border-radius-lg: 0;
 $input-color: $davy;
-$input-placeholder-color: $davy;
 $input-border-color: $lavender-gray;
 $input-focus-border-color: $lavender-gray;
 $input-disabled-bg: $cultured;
@@ -48,11 +46,9 @@ $input-padding-y: rem-calc(7);
 $input-padding-x-sm: rem-calc(16);
 $input-padding-y-sm: rem-calc(11);
 $input-padding-x-lg: rem-calc(16);
-$input-padding-y-lg: rem-calc(7);
+$input-padding-y-lg: rem-calc(11);
 $input-padding-x-xl: rem-calc(16);
 $input-padding-y-xl: rem-calc(11);
-$danger: $dark-red;
-$success: $green;
 
 //Skin Variables
 $header-banner-bg: $nero;

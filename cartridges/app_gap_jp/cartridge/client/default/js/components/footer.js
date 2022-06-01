@@ -1,40 +1,7 @@
 "use strict";
 
+var forms = require("./forms");
 var scrollAnimate = require("base/components/scrollAnimate");
-
-/**
- * appends params to a url
- * @param {string} data - data returned from the server's ajax call
- * @param {Object} button - button that was clicked for email sign-up
- */
-function displayMessage(data, button) {
-    $.spinner().stop();
-
-    var $newsletterForm = $(".newsletter-form");
-    var $feedbackDiv = $newsletterForm.find("div.signup-feedback");
-
-    $feedbackDiv.append(data.msg);
-    $newsletterForm.addClass("error-state");
-
-    if (data.success) {
-        $newsletterForm.addClass("success-state");
-        $newsletterForm.removeClass("error-state");
-        button.removeAttr("disabled");
-    } else {
-        $newsletterForm.removeClass("success-state");
-        $newsletterForm.addClass("error-state");
-    }
-
-    setTimeout(function () {
-        $feedbackDiv.html("");
-        if ($newsletterForm.hasClass("success-state")) {
-            $newsletterForm.removeClass("success-state");
-        } else if ($newsletterForm.hasClass("error-state")) {
-            $newsletterForm.removeClass("error-state");
-        }
-        button.removeAttr("disabled");
-    }, 2000);
-}
 
 module.exports = function () {
     $(".back-to-top").click(function () {
@@ -49,13 +16,14 @@ module.exports = function () {
         }
     });
 
-    $(".subscribe-email-button").on("click", function (e) {
+    $("form.newsletter-form").submit(function (e) {
         e.preventDefault();
-        var url = $(this).data("href");
-        var button = $(this);
-        var emailId = $("input[name=hpEmailSignUp]").val();
+        var form = $(this);
+        var url =  form.attr("action");
+        var button = $(".subscribe-email-button");
+        var emailId = $("#newsletter-signup-email").val();
         $.spinner().start();
-        $(this).attr("disabled", true);
+        button.attr("disabled", true);
         $.ajax({
             url: url,
             type: "post",
@@ -65,10 +33,10 @@ module.exports = function () {
                 emailId: emailId
             },
             success: function (data) {
-                displayMessage(data, button);
+                forms.displayMessage(form, true, data.msg, button);
             },
             error: function (err) {
-                displayMessage(err, button);
+                forms.displayMessage(form, false, err.msg, button);
             }
         });
     });
@@ -76,5 +44,4 @@ module.exports = function () {
     $(".svg-icon-toggle").on("click", function () {
         $(this).closest("li").toggleClass("show");
     });
-
 };

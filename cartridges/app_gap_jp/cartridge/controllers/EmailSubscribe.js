@@ -35,6 +35,7 @@ server.replace("Subscribe", server.middleware.https, csrfProtection.validateAjax
     var email = req.form.emailId;
     var isValidEmailId;
     if (email) {
+        // remove server side validation as it is already done on client side js.
         isValidEmailId = validateEmail(email);
 
         if (isValidEmailId) {
@@ -42,22 +43,47 @@ server.replace("Subscribe", server.middleware.https, csrfProtection.validateAjax
             //hooksHelper("app.mailingList.subscribe", "subscribe", [email], function () {});
             res.json({
                 success: true,
-                msg: Resource.msg("subscribe.email.success", "homePage", null)
+                msg: Resource.msg("subscribe.email.success", "forms", null)
             });
         } else {
             res.json({
                 error: true,
-                msg: Resource.msg("subscribe.email.invalid", "homePage", null)
+                msg: Resource.msg("subscribe.email.invalid", "forms", null)
             });
         }
     } else {
         res.json({
             error: true,
-            msg: Resource.msg("subscribe.email.invalid", "homePage", null)
+            msg: Resource.msg("subscribe.email.invalid", "forms", null)
         });
     }
 
     next();
 });
+
+/**
+ * EmailSubscribe-IncludeNewsletterForm : This is a local include that includes the newsletter in the footer
+ * @name Base/EmailSubscribe-IncludeNewsletterForm
+ * @function
+ * @memberof EmailSubscribe
+ * @param {middleware} - server.middleware.include
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "IncludeNewsletterForm",
+    server.middleware.include,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        var URLUtils = require("dw/web/URLUtils");
+        var newsletterForm = server.forms.getForm("newsletter");
+        newsletterForm.clear();
+        res.render("/components/footer/newsLetterSignUp", {
+            newsletterForm: newsletterForm,
+            newslettterSignUpUrl: URLUtils.url("EmailSubscribe-Subscribe")
+        });
+        next();
+    }
+);
 
 module.exports = server.exports();

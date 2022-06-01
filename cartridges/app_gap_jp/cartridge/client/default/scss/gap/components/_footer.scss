@@ -54,6 +54,14 @@ footer {
 .footer-newsletter {
     input {
         background-color: $transparent;
+
+        &:focus {
+            background-color: $transparent;
+        }
+    }
+
+    label {
+        background-color: $newsletter-color-bg;
     }
 
     button {
@@ -70,8 +78,10 @@ footer {
     }
 
     .newsletter-form {
-        .signup-feedback {
+        .signup-feedback,
+        .invalid-feedback {
             color: $white;
+            padding-left: rem-calc(16);
         }
 
         .email-description {

@@ -1,0 +1,74 @@
+input,
+.form-control {
+    @extend %body16;
+
+    @include media-breakpoint-up(sm) {
+        padding: $input-padding-y-sm $input-padding-x-sm;
+    }
+
+    @include media-breakpoint-up(lg) {
+        padding: $input-padding-y-lg $input-padding-x-lg;
+    }
+
+    @include media-breakpoint-up(xl) {
+        padding: $input-padding-y-xl $input-padding-x-xl;
+    }
+
+    &.is-invalid {
+        border-color: $input-border-color;
+        border-bottom-color: $danger;
+    }
+
+    &.is-valid {
+        border-color: $input-border-color;
+        border-bottom-color: $success;
+    }
+
+    &[type="radio"],
+    &[type="checkbox"] {
+        border-color: $gray80;
+        height: rem-calc(16);
+        width: rem-calc(16);
+
+        &:hover {
+            border-color: $gray64;
+        }
+
+        &:disabled,
+        &.disabled {
+            accent-color: $gray64;
+            background-color: $gainsboro;
+        }
+    }
+}
+
+.form-group {
+    position: relative;
+    flex: auto;
+
+    label {
+        @extend %micro12;
+        background-color: $white;
+        position: absolute;
+        top: calc(50% - rem-calc(8));
+        left: rem-calc(16);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    input {
+        &:focus,
+        &:not(:placeholder-shown) {
+            + label {
+                top: rem-calc(-8);
+            }
+        }
+    }
+}
+
+.invalid-feedback {
+    @extend %body14;
+    color: $danger;
+    padding: 0 rem-calc(16);
+}

@@ -1,3 +1,4 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="newsletter-wrapper">
     <div class="message">
@@ -6,20 +7,32 @@
         </h3>
     </div>
     <div class="form-container">
-        <form class="newsletter-form">
+        <form class="newsletter-form" action="${pdict.newslettterSignUpUrl}" method="POST" name="${pdict.newsletterForm.htmlName}">
             <div class="input-group">
-                <isset name="emailSignUpPlaceHolder" value="${brandHelper.getResourceMsg('placeholdertext.form.emailsignup','homePage')}" scope="page" />
-                <input type="text" class="form-control required" name="hpEmailSignUp" placeholder="${emailSignUpPlaceHolder}" aria-label="${emailSignUpPlaceHolder}">
-                <isset name="CSRFProtection" value="${require('dw/web/CSRFProtection')}" scope="page" />
-                <input type="hidden" name="${CSRFProtection.getTokenName()}" value="${CSRFProtection.generateToken()}" />
-                <button type="submit" class="btn btn-outline-primary subscribe-email-button" data-href="${URLUtils.url('EmailSubscribe-Subscribe')}">
+                <isset name="emailSignUpPlaceHolder" value="${brandHelper.getResourceMsg('placeholdertext.form.emailsignup','forms')}" scope="page" />
+                <div class="form-group <isif condition="${!!pdict.newsletterForm.emailSignUp.mandatory === true}"> required </isif>" >
+                    <input
+                        type="text"
+                        class="form-control is-custom-feedback"
+                        id="newsletter-signup-email"
+                        placeholder="${emailSignUpPlaceHolder}" aria-label="${emailSignUpPlaceHolder}"
+                        data-missing-error="${Resource.msg("subscribe.email.invalid", "forms", null)}"
+                        data-pattern-mismatch="${Resource.msg("subscribe.email.invalid", "forms", null)}"
+                        aria-describedby="form-email-error"
+                        <isprint value=${pdict.newsletterForm.emailSignUp.attributes} encoding="off" /> />
+                    <label for="newsletter-signup-email">
+                        <isprint value="${emailSignUpPlaceHolder}" encoding="on" />
+                    </label>
+                </div>
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+                <button type="submit" class="btn btn-outline-primary subscribe-email-button">
                     <isinlinesvg svg_src="icon-arrow-right" svg_width="24" />
                 </button>
             </div>
-            <div class="signup-feedback"></div>
+            <div class="custom-feedback mt-1"></div>
             <div class="email-description">
                 <isset name="privacyPolicyAssetID" value="${require('*/cartridge/scripts/helpers/content').getAssetID('privacy-policy')}" scope="page" />
-                <isprint value="${brandHelper.getResourceMsgf('description.form.emailsignup','homePage', URLUtils.url('Page-Show', 'cid', privacyPolicyAssetID))}" encoding="off" />
+                <isprint value="${brandHelper.getResourceMsgf('description.form.emailsignup','forms', URLUtils.url('Page-Show', 'cid', privacyPolicyAssetID))}" encoding="off" />
             </div>
         </form>
     </div>

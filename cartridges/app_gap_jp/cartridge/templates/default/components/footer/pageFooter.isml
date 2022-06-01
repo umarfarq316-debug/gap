@@ -10,7 +10,7 @@
 
     <div class="footer-newsletter">
         <div class="footer-wrapper">
-            <isinclude template="/components/footer/newsLetterSignUp" />
+            <isinclude url="${URLUtils.url('EmailSubscribe-IncludeNewsletterForm')}" />
         </div>
     </div>
 

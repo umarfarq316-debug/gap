@@ -4,29 +4,12 @@ input,
 
     &[type="radio"],
     &[type="checkbox"] {
-        height: rem-calc(16);
-        width: rem-calc(16);
         accent-color: $tropaz;
-
-        &:hover {
-            border-color: $gray64;
-        }
 
         &:checked {
             &:hover {
                 accent-color: $zhohltyi;
             }
         }
-
-        &:disabled,
-        &.disabled {
-            accent-color: $gray64;
-            background-color: $gainsboro;
-        }
     }
-}
-
-.invalid-feedback {
-    @extend %body14;
-    color: $danger;
 }
