@@ -1,9 +1,10 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="storeName" value="${brandHelper.getResourceMsg('global.storename', 'common')}" scope="page"/>
+<isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
 <li class="dropdown-item d-lg-none logo-item" role="menuitem">
-    <a class="logo-home" href="${URLUtils.url('Home-Show', 'brand', pdict.brandId)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
-        <img src="${URLUtils.staticURL('/images/logo/' + pdict.brandId + '.svg')}" alt="${storeName}" />
+    <a class="logo-home" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
+        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" alt="${storeName}" />
     </a>
 </li>
 <isif condition="${brandHelper.isGAPBrand()}">

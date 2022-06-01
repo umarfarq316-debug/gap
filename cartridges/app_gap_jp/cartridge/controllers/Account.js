@@ -22,7 +22,6 @@ server.prepend("Header", function (req, res, next) {
     if (req.querystring.mobile) {
         var viewData = res.getViewData();
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
-        viewData.brandId = brandHelper.getActiveBrandId();
         viewData.mobileMenuContentID = req.currentCustomer.profile ? brandHelper.getContentId("hamburger-menu-registered") : brandHelper.getContentId("hamburger-menu-unregistered");
         res.setViewData(viewData);
     }
