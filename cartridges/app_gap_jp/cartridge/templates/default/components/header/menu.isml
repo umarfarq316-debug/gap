@@ -22,7 +22,7 @@
                                     <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
                                 </a>
                             <iselse>
-                                <span class="nav-link">
+                                <span class="nav-link non-clickable-category">
                                     <isprint value="${category.name}" />
                                 </span>
                             </isif>
@@ -37,7 +37,7 @@
                                     <isprint value="${category.name}" />
                                 </a>
                             <iselse>
-                                <span class="nav-link">
+                                <span class="nav-link non-clickable-category">
                                     <isprint value="${category.name}" />
                                 </span>
                             </isif>

@@ -15,7 +15,7 @@
                         <isinlinesvg svg_src="icon-arrow-up" svg_width="15"/>
                     </a>
                 <iselse>
-                    <span>
+                    <span class="non-clickable-category">
                         <isprint value="${category.name}" encoding="on" />
                     </span>
                 </isif>
@@ -29,7 +29,7 @@
                         <isprint value="${category.name}" encoding="on" />
                     </a>
                 <iselse>
-                    <span>
+                    <span class="non-clickable-category">
                         <isprint value="${category.name}" encoding="on" />
                     </span>
                 </isif>

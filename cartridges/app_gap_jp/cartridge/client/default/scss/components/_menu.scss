@@ -265,7 +265,8 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         }
 
         .nav-link,
-        .dropdown-link {
+        .dropdown-link,
+        .non-clickable-category {
             text-decoration: none;
             padding: 13px 0;
             position: relative;
@@ -277,6 +278,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                     display: none;
                 }
             }
+        }
+
+        .non-clickable-category {
+            display: inline-block;
         }
     }
 }
