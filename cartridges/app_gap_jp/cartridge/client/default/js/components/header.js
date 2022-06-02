@@ -11,13 +11,15 @@ function collapseSubcateg() {
 var modal = require("./modal");
 
 module.exports = function () {
+    var lastScrollTop = 0;
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
-        if (position > $(".header-banner").height() && (!$(".main-menu").hasClass("in"))) {
+        if (position < lastScrollTop && position > $(".header-banner").height() && (!$(".main-menu").hasClass("in"))) {
             $("header").addClass("fixed");
         } else {
             $("header").removeClass("fixed");
         }
+        lastScrollTop = position;
     });
 
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
