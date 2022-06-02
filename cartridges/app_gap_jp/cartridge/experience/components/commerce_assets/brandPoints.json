@@ -1,0 +1,40 @@
+{
+    "name": "Brand Points",
+    "description": "this asset is used to display brand points",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "brandPointImage",
+    "name": "Brand Point Image Tile",
+    "description": "This is Brand Point Image Tile component",
+    "attribute_definitions": [
+        {
+        "id": "imageDesktop",
+        "name": "Desktop Image",
+        "type": "image",
+        "required": true
+        },
+        {
+        "id": "imageMobile",
+        "name": "Mobile Image",
+        "type": "image",
+        "required": false
+        },
+        {
+        "id": "alt",
+        "name": "Image Alt Text",
+        "description": "The image alt text shown by the component.",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "brandPointImageLink",
+        "name": "Brand Point Image redirect url ",
+        "type": "url",
+        "required": false
+        }
+    ]
+    }
+],
+"region_definitions": []
+}
