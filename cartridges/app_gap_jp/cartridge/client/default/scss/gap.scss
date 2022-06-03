@@ -1,17 +1,19 @@
 @charset "UTF-8";
 
 @import "utilities/unit";
+@import "utilities/bgSVGs";
 @import "variables";
 @import "gap/variables";
 @import "bootstrap-custom-import";
 @import "bootstrapOverrides";
+@import "slick";
 @import "gap/fonts";
 
 @import "utilities/buttons";
 @import "utilities/utilityClasses";
 @import "utilities/unit";
 
-@import "utilities/bgSVGs";
+
 @import "components/modal";
 @import "components/common";
 @import "components/input";

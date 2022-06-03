@@ -13,6 +13,11 @@ input[placeholder] {
     text-overflow: ellipsis;
 }
 
+img,
+svg {
+    max-width: 100%;
+}
+
 .skip {
     position: absolute;
     left: 0;

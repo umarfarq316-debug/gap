@@ -1,0 +1,57 @@
+{
+    "name": "News Content Tile",
+    "description": "This is a News content tile",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+        "id": "NewsContentTile",
+        "attribute_definitions": [
+                {
+                "id": "title",
+                "name": "News content title",
+                "description": "The title of the description",
+                "type": "string",
+                "required": false
+                },
+                {
+                "id": "imageDesktop",
+                "name": "Desktop Image",
+                "type": "image",
+                "required": true
+                },
+                {
+                "id": "imageMobile",
+                "name": "Mobile Image",
+                "type": "image",
+                "required": false
+                },
+                {
+                "id": "alt",
+                "name": "Image Alt Text",
+                "description": "The image alt text shown by the component.",
+                "type": "string",
+                "required": false
+                },
+                {
+                "id": "description",
+                "name": "News Content Description",
+                "type": "markup",
+                "required": false
+                },
+                {
+                "id": "CTAlink",
+                "name": "button redirect url",
+                "type": "url",
+                "required": false
+                },
+                {
+                "id": "CTAtext",
+                "name": "CTA button text",
+                "type": "string",
+                "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

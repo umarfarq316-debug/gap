@@ -8267,22 +8267,17 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
         <page-attributes>
             <page-title xml:lang="x-default">Home Page GAP</page-title>
         </page-attributes>
-        <sitemap-included-flag>false</sitemap-included-flag>
-    </content>
-
-    <content content-id="homepage-br">
-        <display-name xml:lang="x-default">Home Page Banana Republic</display-name>
-        <type>page.storePage</type>
-        <config>{
-  "visibility" : [ ]
-}</config>
-        <visibility-mode xml:lang="x-default">visible</visibility-mode>
-        <data xml:lang="x-default">{ }</data>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes>
-            <page-title xml:lang="x-default">Home Page Banana Republic</page-title>
-        </page-attributes>
+        <content-links>
+            <content-link content-id="c5a1e9cb90348631986804c25b" type="page.storePage.main">
+                <position>0.0</position>
+            </content-link>
+            <content-link content-id="9f06c93609556e04a3203d2938" type="page.storePage.main">
+                <position>1.0</position>
+            </content-link>
+            <content-link content-id="885755d6e1450a46857f232d19" type="page.storePage.main">
+                <position>2.0</position>
+            </content-link>
+        </content-links>
         <sitemap-included-flag>false</sitemap-included-flag>
     </content>
 
@@ -8386,8 +8381,8 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
         <sitemap-included-flag>false</sitemap-included-flag>
     </content>
 
-    <content content-id="homepage-gap">
-        <display-name xml:lang="x-default">Home Page GAP</display-name>
+    <content content-id="homepage-br">
+        <display-name xml:lang="x-default">Home Page Banana Republic</display-name>
         <type>page.storePage</type>
         <config>{
   "visibility" : [ ]
@@ -8397,8 +8392,16 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes>
-            <page-title xml:lang="x-default">Home Page GAP</page-title>
+            <page-title xml:lang="x-default">Home Page Banana Republic</page-title>
         </page-attributes>
+        <content-links>
+            <content-link content-id="582eb113cb91e55577ed168d3e" type="page.storePage.main">
+                <position>1.0</position>
+            </content-link>
+            <content-link content-id="adbe386769017a5f2126e53ed9" type="page.storePage.main">
+                <position>0.0</position>
+            </content-link>
+        </content-links>
         <sitemap-included-flag>false</sitemap-included-flag>
     </content>
 

@@ -1,0 +1,68 @@
+{
+    "name": "Simple Content Tile",
+    "description": "This is a simple content tile",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+        "id": "simpleContentTile",
+        "attribute_definitions": [
+                {
+                "id": "imageDesktop",
+                "name": "Desktop Image",
+                "type": "image",
+                "required": true
+                },
+                {
+                "id": "imageMobile",
+                "name": "Mobile Image",
+                "type": "image",
+                "required": false
+                },
+                {
+                "id": "imglink",
+                "name": "Image Redirect Url",
+                "type": "url",
+                "required": false
+                },
+                {
+                "id": "alt",
+                "name": "Image Alt Text",
+                "description": "The image alt text shown by the component.",
+                "type": "string",
+                "required": false
+                },
+                {
+                "id": "overlayText",
+                "name": "Image overlay text",
+                "type": "markup",
+                "required": false
+                },
+                {
+                "id": "CTAlink1",
+                "name": "CTA button 1 redirect url",
+                "type": "url",
+                "required": false
+                },
+                {
+                "id": "CTAtext1",
+                "name": "CTA button 1 text",
+                "type": "string",
+                "required": false
+                },
+                {
+                "id": "CTAlink2",
+                "name": "CTA button 2 redirect url",
+                "type": "url",
+                "required": false
+                },
+                {
+                "id": "CTAtext2",
+                "name": "CTA button 2 text",
+                "type": "string",
+                "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

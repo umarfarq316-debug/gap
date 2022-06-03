@@ -1,0 +1,31 @@
+<div id="${pdict.id}" class="news-content-tile">
+    <div class="tile-img">
+        <isif condition="${pdict.imageDesktop} ">
+            <picture class="d-block position-relative">
+                <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
+                <img
+                    class="image-fluid bnr-image"
+                    src="${pdict.imageMobile.src.mobile}"
+                    alt="${pdict.alt}"
+                />
+            </picture>
+        </isif>
+    </div>
+    <div class="title">
+        <isif condition="${pdict.title}">
+            <h5>
+                <isprint value="${pdict.title}" encoding="on" />
+            </h5>
+        </isif>
+    </div>
+    <div class="description">
+        <isif condition="${pdict.description}">
+            <isprint value="${pdict.description}" encoding="off" />
+            <isif condition="${pdict.CTAlink}">
+                <a href="${pdict.CTAlink}" class="link">
+                    <isprint value="${pdict.CTAtext}" encoding="on" />
+                </a>
+            </isif>
+        </isif>
+    </div>
+</div>

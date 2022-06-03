@@ -1,0 +1,37 @@
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/carousel.js");
+</isscript>
+
+<div class="content-carousel">
+    <div class="carousel-title">
+        <isif condition="${pdict.title}">
+            <h4>
+                <isprint value="${pdict.title}" encoding="on" />
+            </h4>
+        </isif>
+
+        <isif condition="${pdict.CTAButton}">
+            <a href="${pdict.CTAlink}" class="btn btn-outline-primary view-more d-none d-lg-block">
+                <isprint value="${pdict.CTAButton}" encoding="on" />
+            </a>
+        </isif>
+    </div>
+
+    <div id="${pdict.id}"
+        class="carousel slick-carousel"
+        data-slick="${JSON.stringify(pdict.carouselConfig)}"
+    >
+
+        <isprint value="${pdict.regions.slides.render()}" encoding="off"/>
+
+        <isif condition="${pdict.CTAButton}">
+            <a href="${pdict.CTAlink}" class="btn btn-outline-primary view-more d-lg-none">
+                <isprint value="${pdict.CTAButton}" encoding="on" />
+            </a>
+        </isif>
+
+        <div class="dot-controls"></div>
+        <div class="arrow-controls"></div>
+    </div>
+</div>

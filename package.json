@@ -77,12 +77,13 @@
     "dependencies": {
         "@popperjs/core": "^2.11.5",
         "bootstrap": "^5.2.0-beta1",
-        "font-awesome": "^4.7.0",
         "cleave.js": "^1.5.10",
         "flag-icons": "^6.1.1",
+        "font-awesome": "^4.7.0",
         "jquery": "^3.5.0",
         "lodash": "^4.17.21",
-        "popper.js": "^1.16.1"
+        "popper.js": "^1.16.1",
+        "slick-carousel": "^1.8.1"
     },
     "volta": {
         "node": "12.21.0",

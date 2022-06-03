@@ -1,6 +1,6 @@
 require("bootstrap/js/src/alert.js");
 require("bootstrap/js/src/button.js");
-require("bootstrap/js/src/carousel.js");
+//require("bootstrap/js/src/carousel.js");
 require("bootstrap/js/src/collapse.js");
 require("bootstrap/js/src/dropdown.js");
 require("bootstrap/js/src/modal.js");

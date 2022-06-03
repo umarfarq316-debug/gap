@@ -1,5 +1,3 @@
-button,
-input[type="button"],
 .btn {
     @extend %button-text;
     @include button-variant(

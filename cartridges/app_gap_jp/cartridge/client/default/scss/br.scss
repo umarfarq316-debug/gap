@@ -1,14 +1,17 @@
 @charset "UTF-8";
 
 @import "utilities/unit";
+@import "utilities/bgSVGs";
 @import "variables";
 @import "br/variables";
 @import "bootstrap-custom-import";
 @import "bootstrapOverrides";
+@import "slick";
 @import "br/fonts";
 
+@import "slick-carousel/slick/slick";
+
 @import "utilities/utilityClasses";
-@import "utilities/bgSVGs";
 @import "components/modal";
 @import "components/common";
 @import "components/input";
