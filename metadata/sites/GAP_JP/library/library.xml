@@ -1809,6 +1809,51 @@ For more information please browse our &lt;a title="About Us Content" href="$url
         </custom-attributes>
     </content>
 
+    <content content-id="staff-styling">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default"></custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="news-blog">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default"></custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="customer-support">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default"></custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="shopping-guide">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default"></custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="return-policy">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default"></custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="announcement-overlay-content-gap">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
@@ -8130,16 +8175,16 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
             &lt;a href="$httpsURL('Account-Show')$" class="dropdown-link" role="button"&gt;会員登録 / ログイン&lt;/a&gt;&#13;
         &lt;/li&gt;&#13;
         &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Wishlist-Show')$" class="dropdown-link" role="button"&gt;お気に入り&lt;/a&gt;&#13;
+            &lt;a href="$httpsURL('Account-Show')$" class="dropdown-link" role="button"&gt;お気に入り&lt;/a&gt;&#13;
         &lt;/li&gt;&#13;
         &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
             &lt;a href="$httpsURL('Order-History')$" class="dropdown-link" role="button"&gt;注文履歴&lt;/a&gt;&#13;
         &lt;/li&gt;&#13;
 		&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Browsing-History')$" class="dropdown-link" role="button"&gt;閲覧履歴&lt;/a&gt;&#13;
+            &lt;a href="$httpsURL('Account-Show')$" class="dropdown-link" role="button"&gt;閲覧履歴&lt;/a&gt;&#13;
         &lt;/li&gt;&#13;
 		&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-            &lt;a href="$httpsURL('Account-Personalization')$" class="dropdown-link" role="button"&gt;個人設定&lt;/a&gt;&#13;
+            &lt;a href="$httpsURL('Account-Show')$" class="dropdown-link" role="button"&gt;個人設定&lt;/a&gt;&#13;
         &lt;/li&gt;&#13;
     &lt;/ul&gt;&#13;
 &lt;/li&gt;&#13;
@@ -8179,11 +8224,11 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
         &lt;/span&gt;&#13;
         &lt;/span&gt;&#13;
 	&lt;ul aria-hidden="true" class="dropdown-menu-last" role="menu"&gt;&#13;
-		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="${URLUtils.https('Account-Show')$" role="button"&gt;会員登録 / ログイン&lt;/a&gt;&lt;/li&gt;&#13;
-		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Wishlist-Show')$" role="button"&gt;お気に入り&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Account-Show')$" role="button"&gt;会員登録 / ログイン&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Account-Show')$" role="button"&gt;お気に入り&lt;/a&gt;&lt;/li&gt;&#13;
 		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Order-History')$" role="button"&gt;注文履歴&lt;/a&gt;&lt;/li&gt;&#13;
-		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Browsing-History')$" role="button"&gt;閲覧履歴&lt;/a&gt;&lt;/li&gt;&#13;
-		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Account-Personalization')$" role="button"&gt;個人設定&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Account-Show')$" role="button"&gt;閲覧履歴&lt;/a&gt;&lt;/li&gt;&#13;
+		&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Account-Show')$" role="button"&gt;個人設定&lt;/a&gt;&lt;/li&gt;&#13;
 	&lt;/ul&gt;&#13;
 	&lt;/li&gt;&#13;
 	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'customer-support')$" role="button"&gt;顧客サポート&lt;/a&gt;&lt;/li&gt;&#13;
