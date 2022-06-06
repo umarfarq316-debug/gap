@@ -1,5 +1,5 @@
-<div id="${pdict.id}" class=" simpleContentTile ">
-    <div class="simpleContentTile-img">
+<div id="${pdict.id}" class="simple-content-tile ">
+    <div class="tile-img">
         <isif condition="${pdict.imageDesktop && pdict.imglink} ">
             <a href="${pdict.imglink}">
                 <picture class="d-block position-relative">
@@ -13,19 +13,19 @@
             </a>
         </isif>
     </div>
-    <div class="simpleContentTile-overlayText">
+    <div class="overlayText">
         <isif condition="${pdict.overlayText}">
             <isprint value="${pdict.overlayText}" encoding="off" />
         </isif>
     </div>
-    <div class="simpleContentTile-btn">
+    <div class="button-group">
         <isif condition="${pdict.CTAlink1}">
-            <a href="${pdict.CTAlink1}" class="btn btn-secondary">
+            <a href="${pdict.CTAlink1}" class="btn btn-outline-primary">
                 <isprint value="${pdict.CTAtext1}" encoding="on" />
             </a>
         </isif>
         <isif condition="${pdict.CTAlink2}">
-            <a href="${pdict.CTAlink2}" class="btn btn-secondary">
+            <a href="${pdict.CTAlink2}" class="btn btn-outline-primary">
                 <isprint value="${pdict.CTAtext2}" encoding="on" />
             </a>
         </isif>

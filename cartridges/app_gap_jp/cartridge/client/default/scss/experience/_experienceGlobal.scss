@@ -74,3 +74,32 @@
         }
     }
 }
+
+.simple-carousel {
+    .carousel-item {
+        padding: 0;
+    }
+
+    .simple-content-tile {
+        position: relative;
+
+        .button-group {
+            display: flex;
+            position: absolute;
+            bottom: rem-calc(36);
+            justify-content: space-around;
+            width: 100%;
+
+            .btn {
+                background-color: $transparent;
+                border-color: $white;
+                color: $white;
+                min-width: 42%;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem-calc(14) rem-calc(16);
+                }
+            }
+        }
+    }
+}
