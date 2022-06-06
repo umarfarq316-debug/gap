@@ -6,7 +6,7 @@
     >
         <isinlinesvg svg_src="icon-search" svg_width="24" />
         <input class="form-control search-field"
-            type="text"
+            type="search"
             name="q"
             value=""
             placeholder="${Resource.msg('label.header.searchwatermark', 'common', null)}"
@@ -27,7 +27,40 @@
     </form>
 </div>
 <div class="search-link d-lg-none">
-    <a class="search-link" href="" title="${Resource.msg('search','common',null)}" aria-label="${Resource.msg('search','common',null)}">
+    <a class="search-link" data-bs-toggle="modal" data-bs-target="#productSearch" aria-label="${Resource.msg('search','common',null)}">
         <isinlinesvg svg_src="icon-search" svg_width="24" />
     </a>
+    <div class="modal" id="productSearch">
+        <div class="modal-dialog m-0">
+            <div class="modal-content">
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <form class="d-flex" role="search" action="${URLUtils.url('Search-Show')}" method="get" name="simpleSearch">
+                        <isinlinesvg svg_src="icon-search" svg_width="24" />
+                        <input class="form-control search-field" type="search" name="q" value=""
+                            placeholder="${Resource.msg('label.header.searchwatermark', 'common', null)}"
+                            role="combobox" aria-describedby="search-assistive-text" aria-haspopup="listbox"
+                            aria-owns="search-results" aria-expanded="false" aria-autocomplete="list"
+                            aria-activedescendant="" aria-controls="search-results"
+                            aria-label="${Resource.msg('simplesearch.searchtext', 'common', null)}"
+                            autocomplete="off" />
+                        <button type="reset" name="reset-button" class="fa fa-times reset-button d-none"
+                            aria-label="${Resource.msg('label.header.search.clear', 'common', null)}"
+                            >
+                        </button>
+                        <button type="submit" name="search-button" class="fa fa-search d-none"
+                            aria-label="${Resource.msg('label.header.search.go', 'common', null)}"
+                            >
+                        </button>
+                        <div class="suggestions-wrapper"
+                            data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"
+                            >
+                        </div>
+                        <input type="hidden" value="${pdict.locale}" name="lang">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

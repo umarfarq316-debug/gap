@@ -33,7 +33,8 @@
 }
 
 .suggestions {
-    display: block;
+    display: flex;
+    flex-direction: row;
     position: absolute;
     border: 1px solid $grey3;
     background-color: $white;
@@ -43,7 +44,9 @@
     z-index: 3;
 
     @include media-breakpoint-only(xs) {
+        top: rem-calc(147);
         display: flex;
+        flex-direction: column-reverse;
         position: fixed;
         width: 100%;
     }

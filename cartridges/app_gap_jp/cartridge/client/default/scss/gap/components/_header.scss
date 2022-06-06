@@ -112,16 +112,38 @@ header {
 
         .site-search {
             input {
-                font-size: rem-calc(14);
+                color: $nickel;
+                text-overflow: ellipsis;
+                font-size: rem-calc(12);
                 line-height: rem-calc(24);
                 padding: 0 rem-calc(4) 0 rem-calc(48);
                 height: rem-calc(40);
             }
 
             .icon {
+                color: $tundora;
                 position: absolute;
                 top: rem-calc(8);
                 left: rem-calc(8);
+                cursor: pointer;
+            }
+
+            .reset-button {
+                display: none !important;
+            }
+        }
+        
+        .suggestions-wrapper {
+            .suggestions {
+                width: 800px;
+
+                @include media-breakpoint-down(lg) {
+                    width: 100%;
+                }
+                
+                .search-results {
+                    margin-left: rem-calc(15);
+                }
             }
         }
     }
@@ -135,6 +157,66 @@ header {
         @include media-breakpoint-up(lg) {
             width: rem-calc(80);
             margin: 0 rem-calc(24) 0 rem-calc(40);
+        }
+    }
+
+    .search-link {
+        .svg-icon-search {
+            @include media-breakpoint-down(lg) {
+                margin-top: rem-calc(3);
+            }
+        }
+
+        .modal .modal-dialog {
+            @include media-breakpoint-down(lg) {
+                top: rem-calc(75);
+            }
+
+            .btn-close {
+                @include media-breakpoint-down(lg) {
+                    margin-left: rem-calc(10);
+                }
+            }
+        }
+
+        .modal form {
+            @include media-breakpoint-down(lg) {
+                align-items: center;
+            }
+
+            .form-control {
+                @include media-breakpoint-down(lg) {
+                    font-size: rem-calc(12);
+                    background-color: $smoke-white;
+                    border: 0;
+                }
+            }
+
+            input {
+                @include media-breakpoint-down(lg) {
+                    padding-left: rem-calc(45);
+                }
+                
+                &::placeholder {
+                    @include media-breakpoint-down(lg) {
+                        padding-left: 0;
+                    }
+                }
+
+                &::-webkit-search-cancel-button {
+                    @include media-breakpoint-down(lg) {
+                        display: none;
+                    }
+                }
+            }
+                            
+            .svg-icon-search {
+                @include media-breakpoint-down(lg) {
+                    position: absolute;
+                    top: rem-calc(20);
+                    left: rem-calc(25);
+                }
+            }
         }
     }
 

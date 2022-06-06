@@ -165,18 +165,68 @@ header {
 
         .site-search {
             input {
+                color: $warm-gray;
                 border-bottom: rem-calc(1) solid;
                 border-radius: 0;
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
                 padding: 0 rem-calc(24) 0 0;
                 height: rem-calc(33);
+
+                &::-webkit-search-cancel-button {
+                    display: none;
+                }
             }
 
             .icon {
                 position: absolute;
                 top: rem-calc(4);
                 right: 0;
+                cursor: pointer;
+            }
+            
+            .reset-button {
+                display: none !important;
+            }
+        }
+
+        .suggestions-wrapper .suggestions {
+            width: 800px;
+
+            @include media-breakpoint-down(lg) {
+                width: 100%;
+            }
+            
+            .search-results {
+                margin-left: rem-calc(15);
+            }
+        }
+    }
+    
+    .search-link {
+        .modal .modal-dialog {
+            @include media-breakpoint-down(lg) {
+                top: rem-calc(75);
+            }
+        }
+
+        .modal form {
+            @include media-breakpoint-down(lg) {
+                align-items: center;
+            }
+            
+            input[placeholder] {
+                @include media-breakpoint-down(lg) {
+                    padding-left: rem-calc(50);
+                }
+            }
+            
+            .svg-icon-search {
+                @include media-breakpoint-down(lg) {
+                    position: absolute;
+                    top: rem-calc(25);
+                    left: rem-calc(25);
+                }
             }
         }
     }
