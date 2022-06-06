@@ -15,5 +15,5 @@ module.exports.render = function (context, modelIn) {
     var model = modelIn || new HashMap();
     model = carouselBuilder.init(model, context);
 
-    return new Template("experience/components/commerce_layouts/contentCarousel").render(model).text;
+    return new Template("experience/components/commerce_layouts/newsContentCarousel").render(model).text;
 };
