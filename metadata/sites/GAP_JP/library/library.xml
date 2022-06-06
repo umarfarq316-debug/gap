@@ -1845,6 +1845,15 @@ For more information please browse our &lt;a title="About Us Content" href="$url
         </custom-attributes>
     </content>
 
+    <content content-id="gap-membership">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default"></custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="return-policy">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>

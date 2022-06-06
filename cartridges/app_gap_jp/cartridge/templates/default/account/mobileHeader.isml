@@ -9,7 +9,7 @@
 </li>
 <isif condition="${brandHelper.isGAPBrand()}">
     <li class="dropdown-item d-lg-none member-item font-primary-regular bg-color-cyan">
-        <a href="${URLUtils.url('Account-GapMembership')}" class="member-link no-underline text-color-white">
+        <a href="${URLUtils.url('Account-Show')}" class="member-link no-underline text-color-white">
             <span class="member-title font-primary-medium">${Resource.msg('global.membership.title', 'common', null)}</span>
             <span class="member-subtitle">${Resource.msg('global.membership.subtitle', 'common', null)}</span>
             <isinlinesvg svg_src="icon-right" svg_width="15"/>
