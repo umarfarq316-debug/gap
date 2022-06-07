@@ -1,11 +1,17 @@
 "use strict";
+var breakpointUtil = require("../util/breakpoints");
 
 function collapseSubcateg() {
-    $(".dropdown-collapse").on("click", function (e) {
-        e.preventDefault();
+    var breakpointSize  = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
 
-        $(this).parent().toggleClass("collapsed");
-    });
+    if (windowWidth < breakpointSize) {
+        $(".dropdown-collapse").on("click", function (e) {
+            e.preventDefault();
+
+            $(this).parent().toggleClass("collapsed");
+        });
+    }
 }
 
 var modal = require("./modal");
