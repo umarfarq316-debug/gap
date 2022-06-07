@@ -8263,7 +8263,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
 &lt;li class="nav-item d-lg-none" role="menuitem"&gt;&#13;
     &lt;a href="$httpsURL('Login-Show')$" class="nav-link"&gt;&#13;
         &lt;i class="fa fa-sign-in" aria-hidden="true"&gt;&lt;/i&gt;&#13;
-        &lt;span class="user-message"&gt;マイアカウント&lt;/span&gt;&#13;
+        &lt;span class="user-message"&gt;会員登録 / ログイン&lt;/span&gt;&#13;
     &lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
@@ -8293,7 +8293,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
 &lt;li class="nav-item d-lg-none" role="menuitem"&gt;&#13;
     &lt;a href="$httpsURL('Login-Show')$" class="nav-link"&gt;&#13;
         &lt;i class="fa fa-sign-in" aria-hidden="true"&gt;&lt;/i&gt;&#13;
-        &lt;span class="user-message"&gt;マイアカウント&lt;/span&gt;&#13;
+        &lt;span class="user-message"&gt;会員登録 / ログイン&lt;/span&gt;&#13;
     &lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
