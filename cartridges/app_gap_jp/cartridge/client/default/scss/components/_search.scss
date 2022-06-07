@@ -1,0 +1,37 @@
+.search-result-section {
+    margin-top: 2rem;
+}
+
+.matching-result-count {
+    margin-top: 2rem;
+}
+
+.search-did-you-mean {
+    margin-top: 2rem;
+}
+
+.result-heading {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .search-result-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .count-section {
+        order: 2;
+    }
+}
+
+.search-box {
+    margin-left: 2rem;
+    height: 4rem;
+}
+
+.search-svg-icon {
+    position: absolute;
+    top: 1rem;
+    left: 0.8rem;
+}

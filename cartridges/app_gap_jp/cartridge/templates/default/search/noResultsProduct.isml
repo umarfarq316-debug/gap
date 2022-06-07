@@ -1,0 +1,6 @@
+<isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+    <isslot id="noresult-recommendations-gap" description="Slot above the site header" context="global" />
+<iselse>
+    <isslot id="noresult-recommendations-br" description="Slot above the site header" context="global" />
+</isif>
+

@@ -28,4 +28,28 @@
             </content-assets>
         </content>
     </slot-configuration>
+
+    <slot-configuration slot-id="noresult-recommendations-gap" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:25:05" assigned-to-site="true">
+        <template>slots/product/noResults.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <products>
+                <product product-id="25493624"/>
+                <product product-id="25565115"/>
+                <product product-id="25592590"/>
+            </products>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="noresult-recommendations-br" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:26:51" assigned-to-site="true">
+        <template>slots/product/noResults.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <products>
+                <product product-id="25493624"/>
+                <product product-id="25565115"/>
+                <product product-id="25592590"/>
+            </products>
+        </content>
+    </slot-configuration>
 </slot-configurations>
