@@ -14,12 +14,25 @@ input,
         padding: $input-padding-y-xl $input-padding-x-xl;
     }
 
-    &.is-invalid {
+    &.is-invalid,
+    &.is-invalid:focus {
         border-color: $input-border-color;
         border-bottom-color: $danger;
+        box-shadow: none;
     }
 
-    &.is-valid {
+    &.is-valid,
+    &.is-valid:focus {
+        border-color: $input-border-color;
+        border-bottom-color: $success;
+    }
+
+    &:not(:invalid),
+    &:not(:invalid):focus {
+        background-image: url($icon-tick);
+        background-repeat: no-repeat;
+        background-position: right $input-height-inner-quarter center;
+        background-size: $input-height-inner-half $input-height-inner-half;
         border-color: $input-border-color;
         border-bottom-color: $success;
     }
