@@ -1,4 +1,4 @@
-<div class="user d-none d-lg-flex">
+<div class="user d-lg-flex">
     <isif condition="${pdict.name === null}">
         <a href="${URLUtils.https('Login-Show')}" role="button" aria-label="${Resource.msg('label.header.loginbutton', 'account', null)}" title="${Resource.msg('link.header.login', 'account', null)}">
             <span class="user-message">${Resource.msg('link.header.login', 'account', null)}</span>
