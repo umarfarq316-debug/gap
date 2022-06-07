@@ -21,6 +21,16 @@
                     top: 52px;
                 }
             }
+
+            .nav-link {
+                color: $tundora;
+            }
+        }
+
+        .dropdown-menu-last {
+            .dropdown-link {
+                color: $davy;
+            }
         }
     }
 }

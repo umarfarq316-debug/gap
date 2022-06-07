@@ -273,7 +273,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         .dropdown-link,
         .non-clickable-category {
             text-decoration: none;
-            padding: 13px 0;
+            padding: 12px 0;
             position: relative;
 
             @include media-breakpoint-up(lg) {
