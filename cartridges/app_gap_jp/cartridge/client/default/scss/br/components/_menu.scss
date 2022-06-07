@@ -46,11 +46,16 @@
         }
     }
 
-    .dropdown-item {
+    .dropdown-item,
+    .nav-item {
         &.collapsed {
             @include media-breakpoint-up(lg) {
                 padding: 0 0 0 15px;
             }
+        }
+
+        .non-clickable-category {
+            margin-left: 10px;
         }
     }
 

@@ -207,7 +207,6 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             height: 448px;
             left: 0;
             right: 0;
-            padding: 0 10px;
             top: 60px;
 
             &:not(.dropdown-menu-last) {
@@ -217,6 +216,12 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
         @include media-breakpoint-up($next-breakpoint) {
             box-shadow: 0 3px 5px rgba(43, 36, 25, 0.4);
+        }
+
+        &.dropdown-menu-last {
+            .dropdown-item:not(:last-of-type) {
+                box-shadow: none;
+            }
         }
     }
 
@@ -282,6 +287,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
         .non-clickable-category {
             display: inline-block;
+
+            @include media-breakpoint-up(lg) {
+                margin-left: 15px;
+            }
         }
     }
 }
@@ -466,6 +475,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
             .dropdown-item {
                 margin-top: 0;
+
+                &:hover {
+                    text-decoration: underline;
+                }
             }
         }
 
@@ -476,7 +489,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         }
 
         .dropdown-collapse {
-            margin-left: 25px;
+            margin-left: 15px;
             color: $menu-gray;
         }
 
