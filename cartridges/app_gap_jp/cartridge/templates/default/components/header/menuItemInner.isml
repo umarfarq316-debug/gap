@@ -1,6 +1,6 @@
 <ul class="dropdown-menu dropdown-menu-last" role="menu" aria-hidden="true" aria-label="${category.id}">
     <isloop items="${menuItem.subCategories}" var="category">
-        <li class="dropdown-item" role="presentation">
+        <li class="dropdown-item ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
             <a href="${category.url}" id="${category.id}" role="menuitem" class="dropdown-link" tabindex="0">${category.name}</a>
         </li>
     </isloop>

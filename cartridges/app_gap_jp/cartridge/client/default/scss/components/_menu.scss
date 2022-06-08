@@ -118,6 +118,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             .dropdown {
                 display: block;
                 position: static;
+
+                .non-clickable-category {
+                    pointer-events: auto;
+                }
             }
 
             .svg-icon-right-simple {
@@ -263,6 +267,16 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             box-shadow: none;
         }
 
+        @include media-breakpoint-up(lg) {
+            .non-clickable-category:active {
+                pointer-events: none;
+            }
+
+            .non-clickable-category {
+                cursor: default;
+            }
+        }
+
         &:hover,
         &:focus {
             color: inherit;
@@ -270,8 +284,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         }
 
         .nav-link,
-        .dropdown-link,
-        .non-clickable-category {
+        .dropdown-link {
             text-decoration: none;
             padding: 12px 0;
             position: relative;
@@ -282,14 +295,6 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                 &::after {
                     display: none;
                 }
-            }
-        }
-
-        .non-clickable-category {
-            display: inline-block;
-
-            @include media-breakpoint-up(lg) {
-                margin-left: 15px;
             }
         }
     }

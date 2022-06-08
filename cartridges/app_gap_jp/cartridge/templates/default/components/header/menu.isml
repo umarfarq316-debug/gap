@@ -14,33 +14,20 @@
                 <isloop items="${pdict.categories}" var="category">
                     <isif condition="${category.subCategories}">
                         <li class="nav-item dropdown main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
-                            <isif condition="${!category.disableClickOnCategory}">
-                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">
-                                    <span>
-                                        <isprint value="${category.name}" />
-                                    </span>
-                                    <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
-                                </a>
-                            <iselse>
-                                <span class="nav-link non-clickable-category">
+                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                                <span>
                                     <isprint value="${category.name}" />
                                 </span>
-                            </isif>
-
+                                <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
+                            </a>
                             <isset name="menuItem" value="${category}" scope="page" />
                             <isinclude template="components/header/menuItem" />
                         </li>
                     <iselse>
                         <li class="nav-item main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
-                            <isif condition="${!category.disableClickOnCategory}">
-                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link" role="link" tabindex="0">
-                                    <isprint value="${category.name}" />
-                                </a>
-                            <iselse>
-                                <span class="nav-link non-clickable-category">
-                                    <isprint value="${category.name}" />
-                                </span>
-                            </isif>
+                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" role="link" tabindex="0">
+                                <isprint value="${category.name}" />
+                            </a>
                         </li>
                     </isif>
                 </isloop>
