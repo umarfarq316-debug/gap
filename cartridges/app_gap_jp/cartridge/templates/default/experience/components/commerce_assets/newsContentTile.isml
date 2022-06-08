@@ -1,14 +1,16 @@
 <div id="${pdict.id}" class="news-content-tile">
     <div class="tile-img">
         <isif condition="${pdict.imageDesktop} ">
-            <picture class="d-block position-relative">
-                <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
-                <img
-                    class="image-fluid bnr-image"
-                    src="${pdict.imageMobile.src.mobile}"
-                    alt="${pdict.alt}"
-                />
-            </picture>
+            <a href="${pdict.CTAlink}">
+                <picture class="d-block position-relative">
+                    <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
+                    <img
+                        class="image-fluid bnr-image"
+                        src="${pdict.imageMobile.src.mobile}"
+                        alt="${pdict.alt}"
+                    />
+                </picture>
+            </a>
         </isif>
     </div>
     <div class="title">
