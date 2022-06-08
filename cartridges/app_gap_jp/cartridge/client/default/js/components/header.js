@@ -63,5 +63,9 @@ module.exports = function () {
         $(".back button").trigger("click");
     });
 
+    $(document).on("click", ".homepage-br .svg-icon-search", function () {
+        $(".modal-backdrop").addClass("search-area");
+    });
+
     collapseSubcateg();
 };

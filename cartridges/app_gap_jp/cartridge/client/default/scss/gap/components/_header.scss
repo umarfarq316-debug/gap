@@ -118,6 +118,7 @@ header {
                 line-height: rem-calc(24);
                 padding: 0 rem-calc(4) 0 rem-calc(48);
                 height: rem-calc(40);
+                background-image: none;
             }
 
             .icon {
@@ -184,11 +185,15 @@ header {
                 align-items: center;
             }
 
-            .form-control {
+            .modal-search {
                 @include media-breakpoint-down(lg) {
                     font-size: rem-calc(12);
+                    width: 100%;
+                    height: 4rem;
                     background-color: $smoke-white;
                     border: 0;
+                    background-image: none;
+                    outline: 0;
                 }
             }
 
