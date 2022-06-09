@@ -19,6 +19,7 @@
                         data-missing-error="${Resource.msg("subscribe.email.invalid", "forms", null)}"
                         data-pattern-mismatch="${Resource.msg("subscribe.email.invalid", "forms", null)}"
                         aria-describedby="form-email-error"
+                        autocomplete="off"
                         <isprint value=${pdict.newsletterForm.emailSignUp.attributes} encoding="off" /> />
                     <label for="newsletter-signup-email">
                         <isprint value="${emailSignUpPlaceHolder}" encoding="on" />
