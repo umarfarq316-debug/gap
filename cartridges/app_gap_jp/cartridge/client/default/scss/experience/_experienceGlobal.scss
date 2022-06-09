@@ -18,39 +18,6 @@
         }
     }
 
-    .news-content-tile {
-        h5 {
-            font-weight: 400;
-        }
-
-        .tile-img {
-            padding: rem-calc(8) 0;
-
-            @include media-breakpoint-up(lg) {
-                padding: rem-calc(16) 0;
-            }
-        }
-
-        .description {
-            min-height: rem-calc(70);
-            line-height: 2.4rem;
-
-            p {
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                margin-bottom: rem-calc(8);
-            }
-
-            .link {
-                font-weight: 500;
-                color: $prussian-blue;
-            }
-        }
-    }
-
     .slick-carousel {
         .slick-list {
             .slick-slide {
@@ -93,28 +60,61 @@
     .carousel-item {
         padding: 0;
     }
+}
 
-    .simple-content-tile {
-        position: relative;
+//Tiles
+.news-content-tile {
+    h5 {
+        font-weight: 400;
+    }
 
-        .button-group {
-            display: flex;
-            padding: 0 1.6rem;
-            position: absolute;
-            bottom: rem-calc(36);
-            justify-content: space-around;
-            width: 100%;
+    .tile-img {
+        padding: rem-calc(8) 0;
 
-            .btn {
-                background-color: $transparent;
-                border-color: $white;
-                color: $white;
-                min-width: 42%;
-                margin: 0 0.8rem;
+        @include media-breakpoint-up(lg) {
+            padding: rem-calc(16) 0;
+        }
+    }
 
-                @include media-breakpoint-up(lg) {
-                    padding: rem-calc(14) rem-calc(16);
-                }
+    .description {
+        min-height: rem-calc(70);
+        line-height: 2.4rem;
+
+        p {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: rem-calc(8);
+        }
+
+        .link {
+            font-weight: 500;
+            color: $prussian-blue;
+        }
+    }
+}
+
+.simple-content-tile {
+    position: relative;
+
+    .button-group {
+        display: flex;
+        padding: 0 1.6rem;
+        position: absolute;
+        bottom: rem-calc(36);
+        justify-content: space-around;
+        width: 100%;
+
+        .btn {
+            background-color: $transparent;
+            border-color: $white;
+            color: $white;
+            min-width: 42%;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(14) rem-calc(16);
             }
         }
     }
