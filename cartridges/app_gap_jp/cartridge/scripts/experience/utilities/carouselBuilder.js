@@ -98,7 +98,7 @@ function init(model, context) {
             {
                 breakpoint: 992,
                 settings: {
-                    slidesToShow: context.content.mdCarouselSlidesToDisplay + 0.25,
+                    slidesToShow: context.content.mdCarouselSlidesToDisplay + 0.1,
                     dots: context.content.mdCarouselIndicators,
                     arrows: context.content.mdCarouselControls
                 }

@@ -1,8 +1,13 @@
 //Content Carousal
 .content-carousel {
+    padding: 1.6rem 0;
+
     .carousel-title {
         position: relative;
-        font-weight: 400;
+
+        h4 {
+            font-weight: 400;
+        }
 
         .view-more {
             padding: rem-calc(7) rem-calc(16);
@@ -28,6 +33,7 @@
 
         .description {
             min-height: rem-calc(70);
+            line-height: 2.4rem;
 
             p {
                 display: -webkit-box;
@@ -47,11 +53,17 @@
 
     .slick-carousel {
         .slick-list {
-            margin: 0 rem-calc(-12);
-
             .slick-slide {
                 padding: 0 rem-calc(12);
                 box-sizing: border-box;
+
+                &:first-child {
+                    padding-left: 0;
+                }
+
+                &:last-child {
+                    padding-right: 0;
+                }
             }
         }
 
@@ -76,6 +88,8 @@
 }
 
 .simple-carousel {
+    padding: 1.6rem 0;
+
     .carousel-item {
         padding: 0;
     }
@@ -85,6 +99,7 @@
 
         .button-group {
             display: flex;
+            padding: 0 1.6rem;
             position: absolute;
             bottom: rem-calc(36);
             justify-content: space-around;
