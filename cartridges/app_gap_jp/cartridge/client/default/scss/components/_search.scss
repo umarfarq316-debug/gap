@@ -3,16 +3,29 @@
 }
 
 .matching-result-count {
-    margin-top: 2rem;
+    margin-top: 3.2rem;
     margin-bottom: 3.2rem;
+    font-size: 16px;
+    color: $search-count-color;
+    line-height: 22px;
 }
 
 .search-did-you-mean {
     margin-bottom: 1.6rem;
+    font-size: 12px;
+    color: $menu-gray;
+    line-height: 16px;
 }
 
 .suggested-words {
     margin-bottom: 1.6rem;
+    font-size: 16px;
+    line-height: 22px;
+
+    a {
+        color: $search-count-color;
+        text-decoration: none;
+    }
 }
 
 .result-heading {
@@ -32,6 +45,10 @@
     .matching-result-count {
         text-align: center;
     }
+
+    .br-heading {
+        margin-top: 4rem !important;
+    }
 }
 
 .search-box {
@@ -43,4 +60,8 @@
     position: absolute;
     top: 1rem;
     left: 0.8rem;
+}
+
+.br-heading {
+    margin-top: 14rem;
 }

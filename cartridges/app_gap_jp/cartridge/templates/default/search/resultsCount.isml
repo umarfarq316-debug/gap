@@ -3,7 +3,7 @@
 <isobject object="${pdict.apiProductSearch}" view="none">
     <div class="row search-result-section">
         <isif condition="${!IsGAPBrand}">
-            <div class="count-section col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="count-section col-xs-12 col-sm-12 col-md-12 col-lg-12 br-heading">
                 <h3 class="result-heading">
                     <span class="search-result-header">
                         ${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}
