@@ -441,11 +441,18 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
     .static-links {
         .dropdown-item {
+            box-shadow: none;
+
             .svg-icon-arrow-down,
             .svg-icon-arrow-up {
                 position: absolute;
-                right: 12px;
+                right: rem-calc(12);
             }
+        }
+
+        .nav-item,
+        .dropdown-item.dropdown {
+            box-shadow: 0 -1px 1px $bright-gray;
         }
     }
 }

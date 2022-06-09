@@ -23,13 +23,21 @@
             }
 
             .nav-link {
-                color: $nero;
+                color: $tundora;
+
+                @include media-breakpoint-up(lg) {
+                    color: $nero;
+                }
             }
         }
 
         .dropdown-menu-last {
             .dropdown-link {
-                color: $tundora;
+                color: $davy;
+
+                @include media-breakpoint-up(lg) {
+                    color: $tundora;
+                }
             }
         }
     }
