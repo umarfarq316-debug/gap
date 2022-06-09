@@ -1,6 +1,16 @@
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isobject object="${pdict.apiProductSearch}" view="none">
     <div class="row search-result-section">
+        <isif condition="${!IsGAPBrand}">
+            <div class="count-section col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <h3 class="result-heading">
+                    <span class="search-result-header">
+                        ${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}
+                    </span>
+                </h3>
+            </div>
+        </isif>
         <div class="count-section col-xs-12 col-sm-12 col-md-3 col-lg-3">
             <div class="site-search d-none d-lg-block">
                 <form role="search" class="search-box"
@@ -42,7 +52,7 @@
                         <p class="search-did-you-mean">
                             <span>${Resource.msg('label.didyoumean', 'search', null)}</span>
                         </p>
-                        <p>
+                        <p class="suggested-words">
                             <a class="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
                         </p>
                     </isif>
@@ -55,11 +65,13 @@
                     ${Resource.msgf('label.results', 'search', null, pdict.productSearch.count)}
                 </span>
             <iselse>
-                <h3 class="result-heading">
-                    <span class="search-result-header">
-                        ${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}
-                    </span>
-                </h3>
+                <isif condition="${IsGAPBrand}">
+                    <h3 class="result-heading">
+                        <span class="search-result-header">
+                            ${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}
+                        </span>
+                    </h3>
+                </isif>
             </isif>
         </div>
     </div>

@@ -4,10 +4,15 @@
 
 .matching-result-count {
     margin-top: 2rem;
+    margin-bottom: 3.2rem;
 }
 
 .search-did-you-mean {
-    margin-top: 2rem;
+    margin-bottom: 1.6rem;
+}
+
+.suggested-words {
+    margin-bottom: 1.6rem;
 }
 
 .result-heading {
@@ -22,6 +27,10 @@
 
     .count-section {
         order: 2;
+    }
+
+    .matching-result-count {
+        text-align: center;
     }
 }
 
