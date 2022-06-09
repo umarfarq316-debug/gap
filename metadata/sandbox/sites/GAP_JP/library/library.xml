@@ -113,6 +113,36 @@
         <page-attributes/>
     </content>
 
+    <content content-id="86237d5d800d7a8af684554dad">
+        <type>component.commerce_layouts.mobileGrid1r1c</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{ }</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="891add090c8b72b610e81f9a81">
+        <type>component.commerce_assets.simpleContentTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "CTAlink2" : null,
+  "imglink" : null,
+  "CTAtext2" : null,
+  "imageMobile" : null,
+  "CTAtext1" : null,
+  "alt" : null,
+  "imageDesktop" : null,
+  "overlayText" : null,
+  "CTAlink1" : null
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
     <content content-id="1e84093400022a1211f5653256">
         <display-name xml:lang="x-default">Image And Text Component</display-name>
         <type>component.commerce_assets.imageAndText</type>
@@ -288,6 +318,28 @@
         <data xml:lang="x-default">{
   "product" : "701642854784M",
   "priceDisplay" : false
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="b4ded42429dcf9193188c090b2">
+        <type>component.commerce_assets.photoTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "image" : {
+    "path" : "2022-05-31_12h58_51.png",
+    "focal_point" : {
+      "x" : 0.5,
+      "y" : 0.5
+    },
+    "meta_data" : {
+      "height" : 613,
+      "width" : 963
+    }
+  }
 }</data>
         <online-flag>true</online-flag>
         <page-attributes/>
@@ -1716,6 +1768,35 @@
         <page-attributes/>
         <content-object-assignments>
             <content-object-assignment object-id="womens" lookup-mode="category-implicit" object-type="category"/>
+        </content-object-assignments>
+        <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
+    <content content-id="mens-br">
+        <display-name xml:lang="x-default">Mens-BR</display-name>
+        <description xml:lang="x-default">Sample page desiner page for mens category BR</description>
+        <type>page.categoryLandingPage</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <visibility-mode xml:lang="x-default">visible</visibility-mode>
+        <data xml:lang="x-default">{
+  "category" : null
+}</data>
+        <aspect-type>plp</aspect-type>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <content-links>
+            <content-link content-id="86237d5d800d7a8af684554dad" type="page.categoryLandingPage.main">
+                <position>0.0</position>
+            </content-link>
+            <content-link content-id="b4ded42429dcf9193188c090b2" type="page.categoryLandingPage.main">
+                <position>1.0</position>
+            </content-link>
+        </content-links>
+        <content-object-assignments>
+            <content-object-assignment object-id="mens-br" lookup-mode="category-implicit" object-type="category"/>
         </content-object-assignments>
         <sitemap-included-flag>false</sitemap-included-flag>
     </content>
