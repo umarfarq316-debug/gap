@@ -1,0 +1,71 @@
+<isinclude template="/components/modules" />
+<isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+<div class="promotion-slot-container d-flex flex-column align-items-center">
+    <isif condition="${slotcontent != null}">
+        <isset name="slotContext" value="${require('*/cartridge/scripts/helpers/promotionBanner')(slotcontent)}" scope="page" />
+        <isset name="uiConfig" value="${slotContext.getBannerUIConfig()}" scope="page" />
+        <isif condition="${slotContext.isCountDownClockEnabled()}">
+            <input type="hidden" name="start-time" value="${slotContext.getCountDownStartAndEndTime().startDateTime}" />
+            <input type="hidden" name="end-time" value="${slotContext.getCountDownStartAndEndTime().endDateTime}" />
+            <input type="hidden" name="day-timestring" value="${slotContext.getResource("countdown.timestring.withdays")}" />
+            <input type="hidden" name="timestring" value="${slotContext.getResource("countdown.timestring")}" />
+            <div class="count-down-timer w-100 text-center d-none" style="background: ${uiConfig.timerBackgroundColor}; color: ${uiConfig.timerTextColor}">
+                <span class="timer-callout-msg">
+                    <isprint value="${slotContext.getCountDownClockCalloutMsg()}" encoding="off" />
+                </span>
+                <span class="timer-content" ></span>
+            </div>
+        </isif>
+        <isset name="background" value="${uiConfig.bannerBackground}" scope="page" />
+        <isif condition="${!empty(slotContext.getBannerImage())}">
+            <isset name="background" value="${"url("+ slotContext.getBannerImage().getUrl() + ")"}" scope="page" />
+        </isif>
+        <div class="promo-content text-center w-100 ${empty(slotContext.getBannerImage()) ? "py-2" : ""}" style="background: ${background}; color: ${uiConfig.bannerTextColor}">
+            <isif condition="${!empty(slotContext.getBannerTitle())}">
+                <${uiConfig.bannerTitleTag}>
+                    <isif condition="${!empty(slotContext.getBannerTitleLink())}">
+                        <a href="${slotContext.getBannerTitleLink()}">
+                            <isprint value="${slotContext.getBannerTitle()}" encoding="off" />
+                        </a>
+                    <iselse>
+                        <isprint value="${slotContext.getBannerTitle()}" encoding="off" />
+                    </isif>
+                </${uiConfig.bannerTitleTag}>
+            </isif>
+            <isif condition="${!empty(slotContext.getBannerTextContent())}">
+                <p style="font-size:${uiConfig.bannerTextSize}">
+                    <isif condition="${!empty(slotContext.getBannerTextLink())}">
+                        <a href="${slotContext.getBannerTextLink()}">
+                            <isprint value="${slotContext.getBannerTextContent()}" encoding="off" />
+                        </a>
+                    <iselse>
+                        <isprint value="${slotContext.getBannerTextContent()}" encoding="off" />
+                    </isif>
+                </p>
+            </isif>
+            <isloop items="${slotContext.getHtmlContents()}" var="content">
+                <isprint value="${content.markup}" encoding="off"/>
+            </isloop>
+            <isset name="ctaTitle" value="${slotContext.getBannerCTATitle()}" scope="page" />
+            <isif condition="${!empty(ctaTitle)}">
+                <div class="promo-buttons">
+                    <a href="#ctaCollapse" class="btn btn-primary collapsed" data-bs-toggle="collapse">
+                        ${ctaTitle}
+                        <isif condition="${slotContext.getBannerCTALinks().length}">
+                            <i class="svg-icon svg-icon-toggle"></i>
+                        </isif>
+                    </a>
+                    <div class="row">
+                        <div class="collapse multi-collapse links" id="ctaCollapse">
+                            <isloop items="${slotContext.getBannerCTALinks()}" var="cta" status="loopstatus">
+                                <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                    <isprint value="${cta.name}" encoding="off" />
+                                </a>
+                            </isloop>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </isif>
+</div>

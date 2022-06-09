@@ -17,13 +17,21 @@ function collapseSubcateg() {
 var modal = require("./modal");
 
 module.exports = function () {
+    require("./promoCountDown").initialize();
+  
     var lastScrollTop = 0;
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
-        if (position < lastScrollTop && position > $(".header-banner").height() && (!$(".main-menu").hasClass("in"))) {
+        $("header").css("height", $("header").height());
+        var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
+        if ($("header.br").length) {
+            stickyPosition = $("header").height();
+        }
+        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
             $("header").addClass("fixed");
         } else {
             $("header").removeClass("fixed");
+            $("header").css("height", "auto");
         }
         lastScrollTop = position;
     });

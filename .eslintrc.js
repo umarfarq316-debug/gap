@@ -31,6 +31,7 @@ module.exports = {
     },
     "globals": {
         "$": true,
-        "session": true
+        "session": true,
+        "empty": true
     }
 };

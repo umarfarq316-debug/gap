@@ -5,6 +5,7 @@
 /.yo-repository/
 
 # VSCode
+/.vscode/
 /.vscode/*.d.ts
 
 # SFRA

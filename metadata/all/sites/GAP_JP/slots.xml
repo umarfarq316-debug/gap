@@ -28,7 +28,7 @@
             </content-assets>
         </content>
     </slot-configuration>
-
+  
     <slot-configuration slot-id="noresult-recommendations-gap" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:25:05" assigned-to-site="true">
         <template>slots/product/noResults.isml</template>
         <enabled-flag>true</enabled-flag>
@@ -52,4 +52,63 @@
             </products>
         </content>
     </slot-configuration>
+  
+    <slot-configuration slot-id="home-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 10:45:34" assigned-to-site="false">
+        <template>slots/content/promotionBanner.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="secondary-promo-test"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 11:12:39" assigned-to-site="false">
+        <template>slots/content/promotionBanner.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="secondary-promo-test"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="New Slot Configuration - 2022-05-23 12:46:23" assigned-to-site="false">
+        <template>slots/content/promotionBanner.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="secondary-promo-test"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="New Slot Configuration - 2022-05-20 16:58:43" assigned-to-site="false">
+        <template>slots/content/promotionBanner.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="secondary-promo-test"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="home-promotional-main-banner-gap" context="global" configuration-id="New Slot Configuration - 2022-06-03 20:05:22" assigned-to-site="true">
+        <template>slots/content/promotionBanner.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="homepage-main-promo-test"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="New Slot Configuration - 2022-05-23 12:46:23" campaign-id="TEST CAMPAIGN 2"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="New Slot Configuration - 2022-05-20 16:58:43" campaign-id="TEST CAMPAIGN 2"/>
+
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 10:45:34" campaign-id="TEST CAMPAIGN 2"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 11:12:39" campaign-id="TEST CAMPAIGN 2"/>
+
 </slot-configurations>

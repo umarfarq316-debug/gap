@@ -694,6 +694,230 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <!-- Ticker Banner -->
+            <attribute-definition attribute-id="promotionID">
+                <display-name xml:lang="x-default">Promotion ID</display-name>
+                <description xml:lang="x-default">Promotion ID of the Banner. &#13;
+(Note: The Countdown timer will display based on the campaign's schedule associated with this promotion)</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownTimerEnabled">
+                <display-name xml:lang="x-default">Enable/Disable Countdown Timer</display-name>
+                <description xml:lang="x-default">Show/Hide the Countdown clock for the ticker/secondary promotion banner on the storefront.</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownEventType">
+                <display-name xml:lang="x-default">Count Down Event Type</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Until Campaign Starts</display>
+                        <value>1</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Until Campaign Ends</display>
+                        <value>2</value>
+                    </value-definition>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Campaign Starts - Campaign Ends</display>
+                        <value>3</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownTimerCalloutMsg">
+                <display-name xml:lang="x-default">Callout Message for Countdown Timer</display-name>
+                <description xml:lang="x-default">Message to be prefixed with timer. If no message configured, default message (終了まで ) will be rendered in Storefront&#13;
+eg.,  終了まで  2 Days 08:15:32</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownBackgroundColor">
+                <display-name xml:lang="x-default">Countdown Background Color</display-name>
+                <description xml:lang="x-default">Countdown timer background color.&#13;
+(Note: Only CSS color values accepted)</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownTextColor">
+                <display-name xml:lang="x-default">Countdown Text Color</display-name>
+                <description xml:lang="x-default">Text color of the Countdown timer&#13;
+(Note: Only CSS color values accepted)</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <!-- Main Promotion --><attribute-definition attribute-id="bannerTextContent">
+                <display-name xml:lang="x-default">Banner Text</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerImage">
+                <display-name xml:lang="x-default">Banner Image</display-name>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerTextFontSize">
+                <display-name xml:lang="x-default">Banner Text size</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">14px</display>
+                        <value>0.875rem</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">16px</display>
+                        <value>1rem</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">18px</display>
+                        <value>1.125rem</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">20px</display>
+                        <value>1.25rem</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">22px</display>
+                        <value>1.375rem</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerTextLink">
+                <display-name xml:lang="x-default">Banner Text Link</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerTitle">
+                <display-name xml:lang="x-default">Banner Title</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerTitleLink">
+                <display-name xml:lang="x-default">Banner Title Link</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerTitleTag">
+                <display-name xml:lang="x-default">Banner Title HTML tag</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">h1</display>
+                        <value>h1</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">h2</display>
+                        <value>h2</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">h3</display>
+                        <value>h3</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">h4</display>
+                        <value>h4</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">h5</display>
+                        <value>h5</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">h6</display>
+                        <value>h6</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerCallToActionTitle">
+                <display-name xml:lang="x-default">Banner CTA Title</display-name>
+                <description xml:lang="x-default">Promotional banner CTA title/header</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerCallToActionLinks">
+                <display-name xml:lang="x-default">Banner CTA Links</display-name>
+                <description xml:lang="x-default">This is a standard JSON object could contain text and links.&#13;
+(Note: eg.,  {"links": [{"name": name, "link": link},..]})</description>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerBackgroundColor">
+                <display-name xml:lang="x-default">Banner Background Color</display-name>
+                <description xml:lang="x-default">Background color of the Promotion banner content.&#13;
+(Note: Only CSS color values accepted)</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerTextColor">
+                <display-name xml:lang="x-default">Banner Text Color</display-name>
+                <description xml:lang="x-default">Text color of the promotion banner content.&#13;
+(Note: Only CSS color values accepted)</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Standard">
@@ -727,6 +951,29 @@
                 <display-name xml:lang="x-default">Content</display-name>
                 <attribute attribute-id="body"/>
                 <attribute attribute-id="Year"/>
+            </attribute-group>
+            <attribute-group group-id="Promotion Banner">
+                <display-name xml:lang="x-default">Promotion Banner</display-name>
+                <attribute attribute-id="bannerTitle"/>
+                <attribute attribute-id="bannerTitleTag"/>
+                <attribute attribute-id="bannerTitleLink"/>
+                <attribute attribute-id="bannerTextContent"/>
+                <attribute attribute-id="bannerTextFontSize"/>
+                <attribute attribute-id="bannerTextLink"/>
+                <attribute attribute-id="bannerCallToActionTitle"/>
+                <attribute attribute-id="bannerCallToActionLinks"/>
+                <attribute attribute-id="bannerTextColor"/>
+                <attribute attribute-id="bannerBackgroundColor"/>
+                <attribute attribute-id="bannerImage"/>
+            </attribute-group>
+            <attribute-group group-id="Countdown Timer">
+                <display-name xml:lang="x-default">Countdown Timer</display-name>
+                <attribute attribute-id="promotionID"/>
+                <attribute attribute-id="countDownTimerEnabled"/>
+                <attribute attribute-id="countDownEventType"/>
+                <attribute attribute-id="countDownTimerCalloutMsg"/>
+                <attribute attribute-id="countDownTextColor"/>
+                <attribute attribute-id="countDownBackgroundColor"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

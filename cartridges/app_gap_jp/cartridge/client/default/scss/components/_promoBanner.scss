@@ -1,0 +1,85 @@
+.promotion-slot-container {
+    position: relative;
+
+    a {
+        text-decoration: none;
+    }
+
+    .count-down-timer {
+        @extend %micro12;
+        padding: rem-calc(8) 0;
+
+        .timer-content {
+            font-size: rem-calc(16);
+            font-weight: 700;
+        }
+    }
+
+    .promo-content {
+        @extend %micro12;
+
+        h6 {
+            margin: 0;
+            font-size: inherit;
+            font-weight: 700;
+        }
+    }
+
+    .promo-buttons {
+        @include media-breakpoint-up(lg) {
+            position: absolute;
+            top: calc(50% - rem-calc(20));
+            right: rem-calc(48);
+        }
+
+        .row {
+            position: relative;
+        }
+
+        .btn {
+            background-color: $white;
+            color: $nero;
+            display: flex;
+            padding: rem-calc(7) rem-calc(16);
+            text-decoration: none;
+            justify-content: center;
+
+            @include media-breakpoint-up(lg) {
+                width: 100%;
+            }
+
+            .svg-icon-toggle {
+                background-image: url($icon-minus);
+                margin: rem-calc(4);
+                height: rem-calc(16);
+                width: rem-calc(16);
+            }
+
+            &.collapsed {
+                background-color: $transparent;
+
+                .svg-icon-toggle {
+                    background-image: url($icon-plus);
+                }
+            }
+        }
+
+        .links {
+            flex-direction: column;
+            position: absolute;
+
+            &.show {
+                display: flex;
+            }
+
+            a {
+                border-color: $nero;
+                border-radius: 0;
+                border-top: 0;
+                display: block;
+                padding: rem-calc(8) rem-calc(16);
+                z-index: 2;
+            }
+        }
+    }
+}

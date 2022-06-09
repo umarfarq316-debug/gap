@@ -1,6 +1,8 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 <isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
-<header>
+<isset name="isHome" value="${!empty(pdict.isHome) && pdict.isHome}" scope="page" />
+<header class="${brandHelper.getActiveBrandId()}">
     <isinclude template="/components/header/skipNav" />
 
     <div class="header-banner">
@@ -11,14 +13,14 @@
                 </div>
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-2 header-banner-links d-flex align-items-center justify-content-end">
                     <ul class="d-none d-lg-flex align-items-center">
-                        <isif condition="${brandHelper.isGAPBrand()}">
+                        <isif condition="${isGAPBrand}">
                             <isinclude template="/components/header/bannerLinks" />
                         </isif>
                     </ul>
                     <isinclude url="${URLUtils.url('Account-Header')}" />
                 </div>
                 <div class="header-banner-promo col-12 col-lg-auto col-xl-4 order-lg-1 d-flex align-items-center justify-content-center">
-                    <isif condition="${brandHelper.isGAPBrand()}">
+                    <isif condition="${isGAPBrand}">
                         <isslot id="header-banner-m-gap" description="Slot above the site header" context="global" />
                     <iselse>
                         <isslot id="header-banner-m-br" description="Slot above the site header" context="global" />
@@ -27,6 +29,20 @@
             </div>
         </div>
     </div>
+
+    <iscomment> Ticker banner position 2 </iscomment>
+    <div class="ticker-banner-main">
+        <isif condition="${isGAPBrand && isHome}">
+            <isslot id="home-promo-banner-position-2-gap" context="global" description="GAP Home - Ticker banner position 2" />
+        <iselseif condition="${isGAPBrand && !isHome}">
+            <isslot id="pages-promo-banner-position-2-gap" context="global" description="GAP Storefront - Ticker banner position 2" />
+        <iselseif condition="${isHome}">
+            <isslot id="home-promo-banner-position-2-br" context="global" description="BR Home - Ticker banner position 2" />
+        <iselse>
+            <isslot id="pages-promo-banner-position-2-br" context="global" description="BR Storefront - Ticker banner position 2" />
+        </isif>
+    </div>
+
     <div class="navbar-header">
         <div class="container main-menu-container">
             <div class="row">
@@ -77,3 +93,29 @@
         </div>
     </div>
 </header>
+
+<div class="top-banner-section">
+    <iscomment> GAP main promotion banner </iscomment>
+    <isif condition="${isGAPBrand && isHome}">
+        <isslot id="home-promotional-main-banner-gap" context="global" description="GAP Home - Main Promotion Banner" />
+    </isif>
+
+    <iscomment> Ticker banner position 1 </iscomment>
+    <div class="ticker-banner-main">
+        <isif condition="${isGAPBrand && isHome}">
+            <isslot id="home-promo-banner-position-1-gap" context="global" description="GAP Home - Ticker banner position 1" />
+        <iselseif condition="${isGAPBrand && !isHome}">
+            <isslot id="pages-promo-banner-position-1-gap" context="global" description="GAP Storefront - Ticker banner position 1" />
+        <iselseif condition="${isHome}">
+            <isslot id="home-promo-banner-position-1-br" context="global" description="BR Home - Ticker banner position 1" />
+        <iselse>
+            <isslot id="pages-promo-banner-position-1-br" context="global" description="BR Storefront - Ticker banner position 1" />
+        </isif>
+    </div>
+
+    <iscomment> GAP main promotion banner </iscomment>
+    <iscomment> TODO: This slot will be moved to the right place when main hero banner is in place </iscomment>
+    <isif condition="${!isGAPBrand && isHome}">
+        <isslot id="home-promotional-main-banner-br" context="global" description="BR Home - Main Promotion Banner" />
+    </isif>
+</div>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<promotions xmlns="http://www.demandware.com/xml/impex/promotion/2008-01-31">
+    <campaign campaign-id="TEST CAMPAIGN">
+        <enabled-flag>true</enabled-flag>
+        <campaign-scope>
+            <applicable-online/>
+        </campaign-scope>
+        <start-date>2022-06-15T00:00:00.000Z</start-date>
+        <end-date>2022-06-30T00:00:00.000Z</end-date>
+    </campaign>
+    <campaign campaign-id="TEST CAMPAIGN 2">
+        <enabled-flag>true</enabled-flag>
+        <campaign-scope>
+            <applicable-online/>
+        </campaign-scope>
+        <start-date>2022-05-30T00:00:00.000Z</start-date>
+        <end-date>2022-06-30T00:00:00.000Z</end-date>
+    </campaign>
+
+    <promotion promotion-id="TEST-PROMO">
+        <enabled-flag>true</enabled-flag>
+        <archived-flag>false</archived-flag>
+        <searchable-flag>false</searchable-flag>
+        <refinable-flag>false</refinable-flag>
+        <prevent-requalifying-flag>false</prevent-requalifying-flag>
+        <prorate-across-eligible-items-flag>false</prorate-across-eligible-items-flag>
+        <exclusivity>no</exclusivity>
+        <name xml:lang="x-default">TEST PROMO 1</name>
+        <callout-msg xml:lang="x-default">Yay! 10% off on all products</callout-msg>
+        <product-promotion-rule>
+            <discounted-products>
+                <included-products>
+                    <condition-group>
+                        <category-condition catalog-id="storefront-catalog-jp" operator="is equal">
+                            <category-id>newarrivals</category-id>
+                            <category-id>womens</category-id>
+                            <category-id>mens</category-id>
+                            <category-id>gift-certificates</category-id>
+                            <category-id>top-seller</category-id>
+                        </category-condition>
+                    </condition-group>
+                </included-products>
+            </discounted-products>
+            <simple-discount>
+                <percentage>10.0</percentage>
+            </simple-discount>
+        </product-promotion-rule>
+    </promotion>
+
+    <promotion-campaign-assignment promotion-id="TEST-PROMO" campaign-id="TEST CAMPAIGN">
+        <qualifiers match-mode="any">
+            <customer-groups/>
+            <source-codes/>
+            <coupons/>
+        </qualifiers>
+    </promotion-campaign-assignment>
+
+</promotions>

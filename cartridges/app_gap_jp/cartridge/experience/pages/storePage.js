@@ -24,6 +24,11 @@ module.exports.render = function (context, modelIn) {
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
 
+    if (context.renderParameters) {
+        var action = JSON.parse(context.renderParameters)["action"];
+        model.isHome = action == "Home-Show" || action == "Default-Start";
+    }
+
     if (PageRenderHelper.isInEditMode()) {
         var HookManager = require("dw/system/HookMgr");
         HookManager.callHook("app.experience.editmode", "editmode");

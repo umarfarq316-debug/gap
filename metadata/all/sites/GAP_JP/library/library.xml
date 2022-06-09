@@ -11964,5 +11964,75 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             <classification-link folder-id="size-charts"/>
         </folder-links>
     </content>
+    <content content-id="secondary-promo-test">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
+            <custom-attribute attribute-id="bannerLinkUrl">https://dev05-ap01-gap.demandware.net/s/GAP_JP/</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body</custom-attribute>
+            <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
+            <custom-attribute attribute-id="countDownEventType">1</custom-attribute>
+            <custom-attribute attribute-id="countDownTimerEnabled">true</custom-attribute>
+            <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="homepage-main-promo-test">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerBackgroundColor">#F2F4CB</custom-attribute>
+            <custom-attribute attribute-id="bannerCallToActionLinks">{&#13;
+	"links": [&#13;
+		{&#13;
+			"name": "\u30a6\u30a3\u30e1\u30f3\u30ba",&#13;
+			"link": {&#13;
+				"type": "Category",&#13;
+				"id": "womens"&#13;
+			}&#13;
+		},&#13;
+		{&#13;
+			"name": "\u30e1\u30f3\u30ba",&#13;
+			"link": {&#13;
+				"type": "Product",&#13;
+				"id": "86736845"&#13;
+			}&#13;
+		},&#13;
+		{&#13;
+			"name": "\u30ac\u30fc\u30eb\u30ba",&#13;
+			"link": {&#13;
+				"type": "Page",&#13;
+				"id": "terms"&#13;
+			}&#13;
+		},&#13;
+		{&#13;
+			"name": "\u30dc\u30fc\u30a4\u30ba",&#13;
+			"link": {&#13;
+				"type": "Page",&#13;
+				"id": "about-us"&#13;
+			}&#13;
+		},&#13;
+		{&#13;
+			"name": "\u5e7c\u5150",&#13;
+			"link": {&#13;
+				"type": "External",&#13;
+				"id": "https://www.facebook.com/GapJapan"&#13;
+			}&#13;
+		}&#13;
+	]&#13;
+}</custom-attribute>
+            <custom-attribute attribute-id="bannerCallToActionTitle">カテゴリをチェック</custom-attribute>
+            <custom-attribute attribute-id="bannerTextColor">#000000</custom-attribute>
+            <custom-attribute attribute-id="bannerTextContent">Height flexible in relation to the uploaded image. 2 blocks.</custom-attribute>
+            <custom-attribute attribute-id="bannerTextLink">https://dev05-ap01-gap.demandware.net/s/GAP_JP/mens-clothing-suits</custom-attribute>
+            <custom-attribute attribute-id="bannerTitle">HP Promo main with CC</custom-attribute>
+            <custom-attribute attribute-id="bannerTitleLink">https://dev05-ap01-gap.demandware.net/s/GAP_JP/home?brand=gap</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content body</custom-attribute>
+            <custom-attribute attribute-id="countDownTimerEnabled">false</custom-attribute>
+            <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
+        </custom-attributes>
+    </content>
 
 </library>

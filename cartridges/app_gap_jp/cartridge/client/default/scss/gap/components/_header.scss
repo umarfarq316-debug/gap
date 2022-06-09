@@ -1,9 +1,9 @@
 header {
     color: $menu-link-color;
-    height: rem-calc(134);
+    min-height: rem-calc(134);
 
     @include media-breakpoint-up(lg) {
-        height: rem-calc(112);
+        min-height: rem-calc(112);
     }
 
     a {
@@ -60,7 +60,7 @@ header {
         @include media-breakpoint-up(lg) {
             display: none;
         }
-    }       
+    }
 
     .header-logo {
         order: 2;
@@ -133,7 +133,7 @@ header {
                 display: none !important;
             }
         }
-        
+
         .suggestions-wrapper {
             .suggestions {
                 width: 800px;
@@ -141,7 +141,7 @@ header {
                 @include media-breakpoint-down(lg) {
                     width: 100%;
                 }
-                
+
                 .search-results {
                     margin-left: rem-calc(15);
                 }
@@ -201,7 +201,7 @@ header {
                 @include media-breakpoint-down(lg) {
                     padding-left: rem-calc(45);
                 }
-                
+
                 &::placeholder {
                     @include media-breakpoint-down(lg) {
                         padding-left: 0;
@@ -214,7 +214,7 @@ header {
                     }
                 }
             }
-                            
+
             .svg-icon-search {
                 @include media-breakpoint-down(lg) {
                     position: absolute;

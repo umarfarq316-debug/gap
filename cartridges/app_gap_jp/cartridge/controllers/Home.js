@@ -43,7 +43,7 @@ server.replace("Show", consentTracking.consent, cache.applyDefaultCache, functio
     } else if (page && page.isVisible()) {
         res.page(pageID);
     } else {
-        res.render("home/homePage");
+        res.render("home/homePage", { isHome: true });
     }
     next();
 }, pageMetaData.computedPageMetaData);
