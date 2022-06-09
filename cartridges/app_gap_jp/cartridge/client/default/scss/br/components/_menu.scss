@@ -21,6 +21,7 @@
         .nav-link {
             font-family: $font-secondary;
             text-transform: uppercase;
+            line-height: rem-calc(22);
         }
     }
 
@@ -113,6 +114,7 @@
     .nav-link {
         font-size: rem-calc(14);
         margin-left: 0;
+        color: $onyx;
     }
 
     .dropdown-item,

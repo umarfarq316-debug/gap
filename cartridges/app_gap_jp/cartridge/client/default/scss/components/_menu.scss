@@ -457,6 +457,14 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     }
 }
 
+.static-links {
+    .dropdown-link,
+    .nav-link {
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+    }
+}
+
 .svg-icon-right-simple {
     @include media-breakpoint-up(lg) {
         display: none;

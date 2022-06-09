@@ -10,6 +10,9 @@
 
     .header-nav {
         .main-nav-link {
+            line-height: 22px;
+            font-weight: 500;
+
             @include media-breakpoint-up(lg) {
                 padding: 10px 0 2px;
 

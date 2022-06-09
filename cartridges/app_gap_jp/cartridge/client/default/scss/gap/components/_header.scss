@@ -102,7 +102,7 @@ header {
             order: 4;
             display: block;
             padding: 0;
-            width: calc(100% - 50px);
+            width: calc(100% - rem-calc(48));
         }
     }
 

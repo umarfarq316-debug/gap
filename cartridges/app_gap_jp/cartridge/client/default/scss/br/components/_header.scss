@@ -137,7 +137,7 @@ header {
         @include media-breakpoint-down(lg) {
             display: block;
             padding: 0;
-            width: calc(100% - 50px);
+            width: calc(100% - rem-calc(48));
         }
 
         .navbar-nav {
@@ -156,6 +156,7 @@ header {
         .static-links {
             .nav-link {
                 padding-left: 0;
+                font-size: rem-calc(14);
             }
         }
     }
