@@ -41,6 +41,13 @@ header {
                     display: block;
                 }
             }
+
+            .site-search {
+                input {
+                    color: $warm-gray;
+                    border-bottom: rem-calc(1) solid $lavender-gray;
+                }
+            }
         }
     }
 }
@@ -161,8 +168,8 @@ header {
 
         .site-search {
             input {
-                color: $warm-gray;
-                border-bottom: rem-calc(1) solid;
+                color: $white;
+                border-bottom: rem-calc(1) solid $white;
                 border-radius: 0;
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
