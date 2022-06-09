@@ -3,6 +3,12 @@
         box-shadow: none;
         padding: 10px 16px 5px;
     }
+
+    .dropdown-menu:not(.dropdown-menu-last) {
+        .dropdown-link {
+            color: $menu-gray;
+        }
+    }
 }
 
 .main-menu-container {

@@ -25,17 +25,17 @@
         }
     }
 
-    .dropdown-collapse {
-        @include media-breakpoint-up(lg) {
-            font-weight: bold;
-        }
-    }
-
     .dropdown.main-nav-link {
         @include media-breakpoint-up(lg) {
             &:hover {
                 border-bottom: 2px solid $dark-gray;
             }
+        }
+    }
+
+    .dropdown-menu:not(.dropdown-menu-last) {
+        .dropdown-link {
+            font-weight: 400;
         }
     }
 }
