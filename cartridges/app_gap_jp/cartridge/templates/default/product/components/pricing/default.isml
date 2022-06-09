@@ -1,0 +1,31 @@
+<span>
+    <isset name="finalOrigPrice" value="${price}" scope="page" />
+    <isset name="temporaryDiscount" value="${finalOrigPrice.promotionPriceAvailable}" scope="page" />
+    <isif condition="${temporaryDiscount}">
+        <span class="text-color-red">
+            ${Resource.msg('label.just.price', 'pricing', null)}
+        </span>
+    </isif>
+    <isset name="price" value="${finalOrigPrice.sales}" scope="page" />
+    <span class="sales ${finalOrigPrice.list !== null ? 'text-color-red' : ''}">
+        <span class="value" content="${price.decimalPrice}">
+            <isinclude template="/product/components/pricing/formatted" />
+        </span>
+    </span>
+    <isif condition="${finalOrigPrice.list !== null}">
+        <isif condition="${temporaryDiscount}">
+            <isset name="price" value="${finalOrigPrice.list}" scope="page" />
+            <del>
+                <span class="strike-through list">
+                    <span class="value" content="${price.decimalPrice}">
+                        <isinclude template="/product/components/pricing/formatted" />
+                    </span>
+                </span>
+            </del>
+        <iselse>
+            <span>
+                ${Resource.msg('label.sale.price', 'pricing', null)}
+            </span>
+        </isif>
+    </isif>
+</span>
