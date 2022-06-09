@@ -172,8 +172,13 @@ var icons = {
     "icon-cart":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M14.3043 7.2746H2C1.44772 7.2746 1 7.72231 1 8.2746V20.2746C1 20.8269 1.44772 21.2746 2 21.2746H14.3043C14.8566 21.2746 15.3043 20.8269 15.3043 20.2746V8.2746C15.3043 7.72231 14.8566 7.2746 14.3043 7.2746Z' fill='none' stroke='currentColor' stroke-width='2'/><path d='M12.5 10.5V6.5C12.5 4.29086 10.5524 2.5 8.14999 2.5C5.74755 2.5 3.79999 4.29086 3.79999 6.5V9.5V10.5' stroke='currentColor' stroke-width='2'/></svg>",
     "icon-right-simple":
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.69 13.98'><path d='m.99 12.99 6-6-6-6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>"
-    
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.69 13.98'><path d='m.99 12.99 6-6-6-6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>",
+    "icon-star":
+        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='currentColor'/></svg>",
+    "icon-star-o":
+        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='#c5c7d0'/></svg>",
+    "icon-star-half-o":
+        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='grad'><stop offset='50%' stop-color='currentColor'/><stop offset='50%' stop-color='#c5c7d0'/></linearGradient></defs><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='url(#grad)'/></svg>"
 };
 
 module.exports.getIcon = function getIcon(src) {

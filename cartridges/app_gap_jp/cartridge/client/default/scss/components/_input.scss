@@ -14,6 +14,16 @@ input,
         padding: $input-padding-y-xl $input-padding-x-xl;
     }
 
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+ 
+    &:-webkit-autofill:focus,
+ 
+    &:-webkit-autofill:active {
+        background-color: $transparent;
+    }
+
+
     &.is-invalid,
     &.is-invalid:focus {
         border-color: $input-border-color;

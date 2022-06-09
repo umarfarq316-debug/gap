@@ -1,0 +1,12 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isloop items="${[1, 2, 3, 4, 5]}" var="star">
+    <isset name="classname" value="icon-star-o" scope="page" />
+    <isif condition="${product.rating >= star}">
+        <isset name="classname" value="icon-star" scope="page" />
+    <iselseif condition="${(product.rating % 1 > 0) && (Math.ceil(product.rating) >= star)}">
+        <isset name="classname" value="icon-star-half-o" scope="page" />
+    <iselse>
+        <isset name="classname" value="icon-star-o" scope="page" />
+    </isif>
+    <isinlinesvg svg_src="${classname}" svg_width="14"/>
+</isloop>
