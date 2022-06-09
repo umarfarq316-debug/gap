@@ -19,42 +19,31 @@
     }
 
     .tile-body {
-        padding: 0.625em 0 1.875em;
-
         .color-swatches {
-            min-height: 2.25em;
-
             .product-tile-color-label {
                 cursor: pointer;
-                font-size: 1em;
-
-                @include media-breakpoint-down(md) {
-                    font-size: 0.9375em;
-                }
-
-                @include media-breakpoint-down(sm) {
-                    font-size: 0.8125em;
-                }
             }
         }
 
         .price {
-            font-size: 1.125em;
-            margin-bottom: 0;
+            font-size: rem-calc(14);
+            line-height: 2rem;
+            color: inherit;
 
-            @include media-breakpoint-down(md) {
-                font-size: 1.0625em;
+            @include media-breakpoint-up(lg) {
+                font-size: rem-calc(19);
+                line-height: 2.4rem;
             }
 
-            @include media-breakpoint-down(sm) {
-                font-size: 1em;
+            .sales {
+                font-weight: 500;
             }
 
             .tiered {
-                font-size: 0.875em;
+                font-size: 1.2em;
 
                 .value {
-                    font-weight: bold;
+                    font-weight: 500;
                 }
             }
         }
@@ -64,24 +53,23 @@
         }
 
         .pdp-link {
-            line-height: 1.2;
+            padding: 0.4rem 0;
+            line-height: 2rem;
 
             a {
-                font-size: 1em;
                 text-decoration: none;
+                font-size: rem-calc(12);
 
-                @include media-breakpoint-down(md) {
-                    font-size: 0.9375em;
-                }
-
-                @include media-breakpoint-down(sm) {
-                    font-size: 0.8125em;
+                @include media-breakpoint-up(lg) {
+                    font-size: rem-calc(14);
                 }
             }
         }
 
         .ratings {
             display: flex;
+            padding-bottom: 0.7rem;
+            padding-top: 0.7rem;
 
             i {
                 height: rem-calc(14);
