@@ -3,6 +3,10 @@
 .slick-carousel {
     position: relative;
 
+    .slick-track {
+        display: flex;
+    }
+
     img {
         margin: auto;
     }
