@@ -1,4 +1,5 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
 <div class="site-search d-none d-lg-block">
     <form role="search"
         action="${URLUtils.url('Search-Show')}"
@@ -25,6 +26,7 @@
         <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
         <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
         <input type="hidden" value="${pdict.locale}" name="lang">
+        <input type="hidden" value="${activeBrandID}" name="brand">
     </form>
 </div>
 <div class="search-link d-lg-none">
@@ -58,6 +60,7 @@
                             >
                         </div>
                         <input type="hidden" value="${pdict.locale}" name="lang">
+                        <input type="hidden" value="${activeBrandID}" name="brand">
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </form>
                 </div>

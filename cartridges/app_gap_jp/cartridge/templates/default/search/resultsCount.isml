@@ -1,8 +1,8 @@
-<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isobject object="${pdict.apiProductSearch}" view="none">
     <div class="row search-result-section">
-        <isif condition="${!IsGAPBrand}">
+        <isif condition="${!brandHelper.isGAPBrand()}">
             <div class="count-section col-xs-12 col-sm-12 col-md-12 col-lg-12 br-heading">
                 <h3 class="result-heading">
                     <span class="search-result-header">
@@ -39,6 +39,7 @@
                     <button type="reset" name="reset-button" class="fa fa-times reset-button d-none" aria-label="${Resource.msg('label.header.search.clear', 'common', null)}"></button>
                     <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
                     <input type="hidden" value="${pdict.locale}" name="lang">
+                    <input type="hidden" value="${brandHelper.getActiveBrandId()}" name="brand">
                 </form>
             </div>
             <p class="matching-result-count">
