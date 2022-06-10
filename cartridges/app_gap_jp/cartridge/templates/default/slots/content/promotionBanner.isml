@@ -57,7 +57,7 @@
                     </a>
                     <div class="row">
                         <div class="collapse multi-collapse links" id="ctaCollapse">
-                            <isloop items="${slotContext.getBannerCTALinks()}" var="cta" status="loopstatus">
+                            <isloop items="${slotContext.getBannerCTALinks()}" var="cta" status="loopstatus" begin="0" end="9">
                                 <a class="card" href="${urlHelper.buildUrl(cta.link)}">
                                     <isprint value="${cta.name}" encoding="off" />
                                 </a>
