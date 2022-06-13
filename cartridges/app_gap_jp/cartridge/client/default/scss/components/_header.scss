@@ -99,6 +99,14 @@ header {
                 color: $header-promo-color;
                 height: rem-calc(32);
             }
+
+            .header-promotion {
+                .overlay-dialog-trigger {
+                    &:hover {
+                        color: $white;
+                    }
+                }
+            }
         }
     }
 }

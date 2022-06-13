@@ -4968,7 +4968,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">freeshipping-overlay-content</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;strong&gt;最短でご注文の翌日到着・新登場 らくらく返品受付サイト&#13;	&lt;span class="overlay-dialog-trigger" style="text-decoration: underline;"&gt;詳細&lt;/span&gt;&#13;&lt;/strong&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;strong&gt;最短でご注文の翌日到着・新登場 らくらく返品受付サイト&#13;	&lt;a href=&quot;&quot; class=&quot;overlay-dialog-trigger&quot;&gt;詳細&lt;/a&gt;&#13;&lt;/strong&gt;</custom-attribute>
         </custom-attributes>
     </content>
 
@@ -4978,7 +4978,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">freeshipping-overlay-content</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;strong&gt;最短でご注文の翌日到着・新登場 らくらく返品受付サイト&#13;	&lt;span class="overlay-dialog-trigger" style="text-decoration: underline;"&gt;詳細&lt;/span&gt;&#13;&lt;/strong&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;strong&gt;最短でご注文の翌日到着・新登場 らくらく返品受付サイト&#13;	&lt;a href=&quot;&quot; class=&quot;overlay-dialog-trigger&quot;&gt;詳細&lt;/a&gt;&#13;&lt;/strong&gt;</custom-attribute>
         </custom-attributes>
     </content>
 
