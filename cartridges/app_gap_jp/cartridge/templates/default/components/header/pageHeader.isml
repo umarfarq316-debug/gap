@@ -92,6 +92,9 @@
             </div>
         </div>
     </div>
+
+    <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu', 'mobileHeader', true, 'brand', (session.custom.brand || Resource.msg('global.brand.gap', 'common', null)))}"/>
+
 </header>
 
 <div class="top-banner-section">

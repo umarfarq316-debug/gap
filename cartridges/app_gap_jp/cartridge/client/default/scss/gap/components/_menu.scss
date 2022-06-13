@@ -51,3 +51,35 @@
         }
     }
 }
+
+.scrollable-menu {
+    display: flex;
+    padding: rem-calc(10 15);
+
+    .nav-item {
+        padding: 0 rem-calc(10);
+        line-height: rem-calc(20);
+        position: relative;
+
+        &:first-of-type {
+            padding-left: 0;
+        }
+        
+        &::after {
+            content: "";
+            display: block;
+            width: 1px;
+            height: rem-calc(15);
+            background-color: $bright-gray;
+            position: absolute;
+            right: 0;
+            top: 2px;
+        }
+
+        &:last-of-type {
+            &::after {
+                display: none;
+            }
+        }
+    }
+}

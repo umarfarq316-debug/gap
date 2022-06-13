@@ -106,6 +106,7 @@ server.replace(
         var siteCategories = catalogMgr.getSiteCatalog().getRoot().getOnlineSubCategories();
         var siteRootCategory = null;
         var defaultCategory = null; //gap is default category
+        var viewData = res.getViewData();
         collections.forEach(siteCategories, function (cat) {
             if (cat.getID() == Resource.msg("global.brand.gap", "common", null)) {//get the gap categroy in case barnd is not available on session custom attribute
                 defaultCategory = cat;
@@ -120,6 +121,8 @@ server.replace(
 
         var topLevelCategories = siteRootCategory.hasOnlineSubCategories() ?
             siteRootCategory.getOnlineSubCategories() : null;
+        viewData.mobileHeader = req.querystring.mobileHeader;
+        res.setViewData(viewData);
 
         res.render("/components/header/menu", new Categories(topLevelCategories));
         next();
