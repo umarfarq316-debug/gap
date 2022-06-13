@@ -174,11 +174,11 @@ var icons = {
     "icon-right-simple":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.69 13.98'><path d='m.99 12.99 6-6-6-6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>",
     "icon-star":
-        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='currentColor'/></svg>",
+        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><path class='star' d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='currentColor'/></svg>",
     "icon-star-o":
         "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='#c5c7d0'/></svg>",
     "icon-star-half-o":
-        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='grad'><stop offset='50%' stop-color='currentColor'/><stop offset='50%' stop-color='#c5c7d0'/></linearGradient></defs><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='url(#grad)'/></svg>"
+        "<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='grad'><stop offset='50%' class='star' stop-color='currentColor'/><stop offset='50%' stop-color='#c5c7d0'/></linearGradient></defs><path d='M7 0L8.5716 4.83688H13.6574L9.5429 7.82624L11.1145 12.6631L7 9.67376L2.8855 12.6631L4.4571 7.82624L0.342604 4.83688H5.4284L7 0Z' fill='url(#grad)'/></svg>"
 };
 
 module.exports.getIcon = function getIcon(src) {

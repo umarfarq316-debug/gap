@@ -31,12 +31,17 @@
             color: inherit;
 
             @include media-breakpoint-up(lg) {
-                font-size: rem-calc(19);
+                font-size: rem-calc(12);
                 line-height: 2.4rem;
             }
 
             .sales {
+                font-size: rem-calc(19);
                 font-weight: 500;
+            }
+
+            .strike-through {
+                line-height: 1.6rem;
             }
 
             .tiered {
@@ -57,8 +62,10 @@
             line-height: 2rem;
 
             a {
+                @extend %ellipsis;
                 text-decoration: none;
                 font-size: rem-calc(12);
+                -webkit-line-clamp: 2;
 
                 @include media-breakpoint-up(lg) {
                     font-size: rem-calc(14);
@@ -71,9 +78,12 @@
             padding-bottom: 0.7rem;
             padding-top: 0.7rem;
 
-            i {
-                height: rem-calc(14);
-                width: rem-calc(14);
+            svg {
+                cursor: pointer;
+
+                .star {
+                    fill: $ratting-star-color;
+                }
             }
         }
     }
@@ -111,11 +121,31 @@
     .swatches {
         a {
             text-decoration: none;
+            display: inline-block;
+            border: 0.1rem solid $transparent;
+            border-radius: 50%;
+            height: 2.4rem;
+            width: 2.4rem;
+            padding: 0.2rem;
+            margin-right: 0.4rem;
+
+            &.active {
+                border-color: $black;
+            }
+        }
+
+        .more {
+            a {
+                color: $prussian-blue;
+            }
         }
     }
 
     .swatch-circle {
         // $white will be replaced by color image background via Javascript
-        @include swatch(1.8em, $white);
+        @include swatch(1.8rem, $white);
+        border: 0;
+        margin: auto;
+        vertical-align: top;
     }
 }
