@@ -393,7 +393,22 @@
         <page-attributes/>
     </folder>
 
-
+    <folder folder-id="promotion-drawer">
+        <display-name xml:lang="x-default">Promotion Drawer</display-name>
+        <description xml:lang="x-default">Holds all the asset for promotion Drawer</description>
+        <online-flag>true</online-flag>
+        <parent>root</parent>
+        <page-attributes/>
+        <attribute-groups>
+            <attribute-group group-id="promotionDrawerAttributes">
+                <display-name xml:lang="x-default">Promotion Drawer Attributes</display-name>
+                <attribute attribute-id="promotionLidHeading" system="false"/>
+                <attribute attribute-id="promotionLidSubheading" system="false"/>
+                <attribute attribute-id="promotionTiles" system="false"/>
+                <attribute attribute-id="overlayButtonText" system="false"/>
+            </attribute-group>
+        </attribute-groups>
+    </folder>
 
     <content content-id="2-day-shipping-popup">
         <display-name xml:lang="x-default">2 Day Shipping Information</display-name>
@@ -9497,6 +9512,182 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <classification-link folder-id="privacy-security">
                 <position>1.0</position>
             </classification-link>
+        </folder-links>
+    </content>
+    
+    <content content-id="promotion-drawer-br">
+        <display-name xml:lang="x-default">promotion Drawer for BR</display-name>
+        <description xml:lang="x-default">This is for the configuration of the promotion drawer for the brand BR</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="promotionLid">promotion-lid</custom-attribute>
+            <custom-attribute attribute-id="promotionLidHeading">Collective deals [up to 30% off the list price]</custom-attribute>
+            <custom-attribute attribute-id="promotionLidSubheading">Member only special coupon ✩ 10% off</custom-attribute>
+            <custom-attribute attribute-id="promotionTiles">
+                <value>promotion-tile-1</value>
+                <value>promotion-tile-2</value>
+                <value>promotion-tile-3</value>
+            </custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-drawer-gap">
+        <display-name xml:lang="x-default">Promotion Drawer for GAP</display-name>
+        <description xml:lang="x-default">configuration of the promotion drawer for the brand GAP</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="promotionLid">promotion-lid</custom-attribute>
+            <custom-attribute attribute-id="promotionLidHeading">Collective deals [up to 30% off the list price]</custom-attribute>
+            <custom-attribute attribute-id="promotionLidSubheading">Member only special coupon ✩ 10% off</custom-attribute>
+            <custom-attribute attribute-id="promotionTiles">
+                <value>promotion-tile-1</value>
+                <value>promotion-tile-2</value>
+                <value>promotion-tile-3</value>
+            </custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-overlay-content-br">
+        <display-name xml:lang="x-default">promotion tiles overlay content for br</display-name>
+        <description xml:lang="x-default">this is to display promotion overlay content for the brand br</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;/*&amp;nbsp;表示価格より30%OFF&amp;nbsp;*/&lt;br /&gt;&#13;
+&lt;br /&gt;&#13;
+/* この特典は、2022年3月26日 (日本時間0時00分) から 2022年4月3日 (日本時間23時59分) までの期間中、日本国内への配送のものが対象になります。セール商品、一部商品は対象外です。今回ご購入された商品のみに適用され、配送料やお直し代金、前回ご購入された商品等には適用されません。また、他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。上記キャンペーンの期間／内容は、予告なく変更・終了する場合があります。予めご了承ください。 */&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-overlay-content-gap">
+        <display-name xml:lang="x-default">promotion tiles overlay content for gap</display-name>
+        <description xml:lang="x-default">this is to display promotion overlay content for the brand gap</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;/*&amp;nbsp;表示価格より30%OFF&amp;nbsp;*/&lt;br /&gt;&#13;
+&lt;br /&gt;&#13;
+/* この特典は、2022年3月26日 (日本時間0時00分) から 2022年4月3日 (日本時間23時59分) までの期間中、日本国内への配送のものが対象になります。セール商品、一部商品は対象外です。今回ご購入された商品のみに適用され、配送料やお直し代金、前回ご購入された商品等には適用されません。また、他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。上記キャンペーンの期間／内容は、予告なく変更・終了する場合があります。予めご了承ください。 */&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-tile-1-br">
+        <display-name xml:lang="x-default">promotion tile1 for br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">cta buton 1</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">brownSCT.png</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">button 1</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-tile-1-gap">
+        <display-name xml:lang="x-default">promotion tile 1 for gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p style="text-align:center"&gt;&lt;img alt="" height="161" src="testMobile.jpg?$staticlink$" title="" width="280" /&gt;&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">cta Button 1</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">testMobile.jpg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">overlay button 1</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-tile-2-br">
+        <display-name xml:lang="x-default">promotion tile 2 for br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">cta button</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">brownSCT.png</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">button 2</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-tile-2-gap">
+        <display-name xml:lang="x-default">promotion tile 2 for gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">cta button 2</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">promotionBg.jpg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">overlay button 2</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-tile-3-br">
+        <display-name xml:lang="x-default">promotion tile 3 for br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">cta button</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">brownSCT.png</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">button 3</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
+        </folder-links>
+    </content>
+
+    <content content-id="promotion-tile-3-gap">
+        <display-name xml:lang="x-default">promotion tile 3 for gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">cta button</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">testMobile.jpg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">overlay button 3</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="promotion-drawer"/>
         </folder-links>
     </content>
 

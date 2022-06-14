@@ -103,6 +103,26 @@
         </content>
     </slot-configuration>
 
+    <slot-configuration slot-id="footer-promo-drawer-gap" context="global" configuration-id="New Slot Configuration - 2022-05-31 14:40:10" assigned-to-site="true">
+        <template>slots/content/promoAssetDrawer.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="promotion-drawer-gap"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="footer-promo-drawer-br" context="global" configuration-id="New Slot Configuration - 2022-05-31 18:59:24" assigned-to-site="true">
+        <template>slots/content/promoAssetDrawer.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="promotion-drawer-br"/>
+            </content-assets>
+        </content>
+    </slot-configuration>
+
     <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="New Slot Configuration - 2022-05-23 12:46:23" campaign-id="TEST CAMPAIGN 2"/>
 
     <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="New Slot Configuration - 2022-05-20 16:58:43" campaign-id="TEST CAMPAIGN 2"/>

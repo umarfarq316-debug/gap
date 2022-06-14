@@ -1,6 +1,118 @@
 footer {
     color: $tundora;
     font-weight: 400;
+
+    .footer-bottom {
+        .promo-drawer-slot {
+            z-index: 9999;
+
+            .drawer-collapse {
+                width: inherit;
+                background-color: $white;
+            }
+        }
+
+        .promotion-lid {
+            padding: rem-calc(6) rem-calc(12);
+            text-decoration: none;
+            width: rem-calc(375);
+            height: rem-calc(48);
+            color: $white;
+            cursor: pointer;
+            background-color: $nero;
+            border-radius: rem-calc(4) rem-calc(4) 0 0;
+
+            @include media-breakpoint-down(lg) {
+                left: 0;
+            }
+
+            .down-arrow {
+                display: none;
+                background: url($icon-arrow-up) no-repeat;
+                position: absolute;
+                top: rem-calc(-35);
+                right: rem-calc(15);
+                transform: rotate(180deg);
+            }
+
+            .up-arrow {
+                display: block;
+                background: url($icon-arrow-up) no-repeat;
+                position: absolute;
+                top: rem-calc(-20);
+                right: rem-calc(5);
+                transform: rotate(360deg);
+            }
+
+            &[aria-expanded="true"] {
+                .down-arrow {
+                    display: block;
+                }
+
+                .up-arrow {
+                    display: none;
+                }
+            }
+
+            .promotion-heading {
+                font-size: rem-calc(14);
+            }
+
+            .promotion-subheading {
+                font-size: rem-calc(9);
+            }
+
+            p {
+                margin: 0;
+            }
+
+        }
+        
+        .promotion-tiles-drawer {
+            display: flex;
+            justify-content: center;
+
+            @include media-breakpoint-down(lg) {
+                display: -webkit-box;
+                overflow-x: scroll;
+                justify-content: space-between;
+            }
+
+            .global-overlay-content {
+                margin: rem-calc(24) rem-calc(12);
+                @include media-breakpoint-down(lg) {
+                    margin: rem-calc(5);
+                }
+            }
+
+            .promo-btn {
+                padding: 0 rem-calc(16);
+                height: rem-calc(48);
+                align-items: center;
+                justify-content: space-between;
+                display: flex;
+                background: linear-gradient(269.98deg, $tusk 0.01%, $skeptic 99.98%);
+            }
+
+            .code-btn {
+                background-color: $white;
+                text-decoration: none;
+                color: $nero;
+                font-size: rem-calc(12);
+                border: rem-calc(1) solid $silver-chalice;
+                padding: rem-calc(8) rem-calc(5);
+                height: rem-calc(32);
+            }
+
+            .promo-overlay {
+                height: rem-calc(32);
+                color: $nero;
+                padding: rem-calc(5);
+                margin-bottom: 0;
+                background: transparent;
+            }
+        }
+    }
 }
 
 .footer-category-links {

@@ -25,7 +25,6 @@ function getAsset(cid) {
     return null;
 }
 
-
 module.exports = {
     getAssetID: getAssetID,
     getAsset: getAsset

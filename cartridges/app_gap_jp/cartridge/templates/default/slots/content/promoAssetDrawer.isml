@@ -1,0 +1,64 @@
+<isset name="contentHelper" value="${require("*/cartridge/scripts/helpers/content")}" scope="page" />
+<isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+
+<isif condition="${slotcontent != null}">
+    <isloop items="${slotcontent.content}" var="contentAsset">
+        <isset name="contentCustomAttributes" value="${contentAsset.custom}" scope="page" />
+        <isset name="promotionLidHeading"
+            value="${'promotionLidHeading' in contentCustomAttributes && !empty(contentCustomAttributes.promotionLidHeading) ? contentCustomAttributes.promotionLidHeading  : null}"
+            scope="page" />
+        <isset name="promotionLidSubheading"
+            value="${'promotionLidSubheading' in contentCustomAttributes && !empty(contentCustomAttributes.promotionLidSubheading) ? contentCustomAttributes.promotionLidSubheading  : null}"
+            scope="page" />
+        <div class="w-100 d-flex flex-column align-items-center position-relative bottom-0">
+            <a class="promotion-lid" data-bs-toggle="collapse" href="#promoDrawerContent" role="button" aria-expanded="false" aria-controls="promoDrawerContent">
+                <p class="promotion-heading">
+                    <isprint value="${promotionLidHeading}" encoding="off" />
+                </p>
+                <p class="promotion-subheading">
+                    <isprint value="${promotionLidSubheading}" encoding="off" />
+                </p>
+                <div class="position-relative">
+                    <div class="svg-icon svg-bg-icon-arrow-up up-arrow"></div>
+                </div>
+                <div class="position-relative">
+                    <div class="svg-icon svg-bg-icon-arrow-up down-arrow"></div>
+                </div>
+            </a>
+            <isset name="promotionTiles"
+                value="${'promotionTiles' in contentCustomAttributes && !empty(contentCustomAttributes.promotionTiles) ? contentCustomAttributes.promotionTiles  : null}"
+                scope="page" />
+            <div class="drawer-collapse collapse" id="promoDrawerContent">
+                <isif condition="${promotionTiles}">
+                    <div class="promotion-tiles-drawer">
+                        <isloop items="${promotionTiles}" var="promotionTileId">
+                            <isset name="promoTileIdBrand" value="${contentHelper.getAssetID(promotionTileId)}" scope="page" />
+                            <isset name="promoTileAsset" value="${contentMgr.getContent(promoTileIdBrand)}" scope="page" />
+                            <isset name="promoTileAssetCustomAttributes" value="${promoTileAsset.custom}" scope="page" />
+                            <isset name="bannerOverlayContentAssetId"
+                                value="${'bannerOverlayContentAssetId' in promoTileAssetCustomAttributes && !empty(promoTileAssetCustomAttributes.bannerOverlayContentAssetId) ? promoTileAssetCustomAttributes.bannerOverlayContentAssetId  : null}"
+                                scope="page" />
+                            <div class="${promotionTileId} global-overlay-content" >
+                                <isif condition="${promoTileAssetCustomAttributes.imagesrc.absURL}">
+                                    <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
+                                </isif>
+                                <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
+                                    <isif condition="${promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
+                                        <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
+                                            <isprint value="${promoTileAssetCustomAttributes.ctaText1}" encoding="on" />
+                                        </a>
+                                    </isif>
+                                    <isif condition="${promoTileAssetCustomAttributes.overlayButtonText}">
+                                        <p class="promo-overlay btn btn-primary">
+                                            <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
+                                        </p>
+                                    </isif>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </isloop>
+</isif>
