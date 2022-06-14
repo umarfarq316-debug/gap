@@ -235,13 +235,21 @@ footer {
 
             li {
                 a {
+                    display: block;
+                    width: rem-calc(40);
+                    height: rem-calc(40);
+                    padding: rem-calc(8);
+                    margin: rem-calc(8);
                     background-color: $prussian-blue;
                     border-radius: 50%;
-                    display: block;
-                    margin: rem-calc(8);
-                    padding: rem-calc(8);
                 }
             }
+        }
+
+        .social-links-heading {
+            font-size: rem-calc(14);
+            color: $nero;
+            line-height: rem-calc(20);
         }
     }
 }
