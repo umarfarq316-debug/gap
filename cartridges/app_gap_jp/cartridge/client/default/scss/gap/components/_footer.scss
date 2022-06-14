@@ -148,6 +148,16 @@ footer {
                     }
                 }
             }
+
+            .link-title {
+                font-size: rem-calc(16);
+                line-height: rem-calc(24);
+            }
+
+            .link-subtitle {
+                font-size: rem-calc(14);
+                line-height: rem-calc(24);
+            }
         }
     }
 }
