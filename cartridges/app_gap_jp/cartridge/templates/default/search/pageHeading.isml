@@ -1,0 +1,65 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isobject object="${pdict.apiProductSearch}" view="none">
+    <div class="row search-result-section">
+        <isif condition="${!brandHelper.isGAPBrand()}">
+            <div class="br-section">
+                <div class="heading-section col-xs-12 col-sm-12 col-md-12 col-lg-12 br-heading">
+                    <h3 class="result-heading">
+                        <span class="search-result-header">
+                            <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
+                        </span>
+                    </h3>
+                </div>
+                <div class="search-box-section col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                    <isinclude template="search/components/inlineSearchBox" />
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9"></div>
+            </div>
+        </isif>
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                <isinclude template="search/components/inlineSearchBox" />
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9">
+                <isif condition="${pdict.productSearch.isCategorySearch}">
+                    <span>
+                        <isprint value="${Resource.msgf('label.results', 'search', null, pdict.productSearch.count)}" />
+                    </span>
+                <iselse>
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <h3 class="result-heading">
+                            <span class="search-result-header">
+                                <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
+                            </span>
+                        </h3>
+                    </isif>
+                </isif>
+            </div>
+        </isif>
+        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+            <p class="matching-result-count">
+                <span class="search-matching-results">
+                    <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                </span>
+            </p>
+            <isif condition="${pdict.productSearch.isSearchSuggestionsAvailable && pdict.productSearch.productIds.length === 0}">
+                <isloop items="${pdict.productSearch.suggestionPhrases}" alias="phrase" status="loopState">
+                    <isif condition="${loopState.first}">
+                        <p class="search-did-you-mean">
+                            <span>
+                                <isprint value="${Resource.msg('label.didyoumean', 'search', null)}" />
+                            </span>
+                        </p>
+                        <p class="suggested-words">
+                            <a class="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                        </p>
+                    </isif>
+                </isloop>
+            </isif>
+        </div>
+    </div>
+    <isif condition="${!pdict.productSearch.productIds.length}">
+        <isinclude template="search/noResultsProduct" />
+    </isif>
+</isobject>

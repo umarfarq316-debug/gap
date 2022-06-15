@@ -10,7 +10,7 @@
         <input class="form-control search-field"
             type="search"
             name="q"
-            value=""
+            value="${"productSearch" in pdict && "searchKeywords" in pdict.productSearch && pdict.productSearch.searchKeywords != null ? pdict.productSearch.searchKeywords : ""}"
             placeholder="${brandHelper.getResourceMsg('label.header.searchwatermark','search')}"
             role="combobox"
             aria-describedby="search-assistive-text"

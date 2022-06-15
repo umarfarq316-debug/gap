@@ -1,0 +1,32 @@
+<div class="site-search">
+    <form role="search" class="search-box"
+        action="${URLUtils.url('Search-Show')}"
+        method="get"
+        name="simpleSearch"
+        >
+        <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
+            <isinlinesvg svg_src="icon-search" svg_width="24" />
+        </span>
+        <input class="form-control search-field is-custom-feedback"
+            type="search"
+            name="q"
+            value="${"productSearch" in pdict && "searchKeywords" in pdict.productSearch && pdict.productSearch.searchKeywords != null ? pdict.productSearch.searchKeywords : ""}"
+            placeholder="${Resource.msg('label.inline.search.placeholder', 'search', null)}"
+            data-missing-error="${Resource.msg("placeholdertext.form.inline.search.missing", "search", null)}"
+            role="combobox"
+            aria-describedby="search-assistive-text"
+            aria-haspopup="listbox"
+            aria-owns="search-results"
+            aria-expanded="false"
+            aria-autocomplete="list"
+            aria-activedescendant=""
+            aria-controls="search-results"
+            aria-label="${Resource.msg('simplesearch.searchtext', 'common', null)}"
+            autocomplete="off"
+            required />
+        <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
+        <input type="hidden" value="${pdict.locale}" name="lang">
+        <input type="hidden" value="${brandHelper.getActiveBrandId()}" name="brand">
+        <div class="custom-feedback"></div>
+    </form>
+</div>
