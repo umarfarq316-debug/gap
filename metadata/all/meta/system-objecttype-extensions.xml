@@ -1053,6 +1053,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Content</display-name>
                 <attribute attribute-id="body"/>
                 <attribute attribute-id="Year"/>
+                <attribute attribute-id="ctaText1"/>
+                <attribute attribute-id="ctaLink1"/>
+                <attribute attribute-id="ctaText2"/>
+                <attribute attribute-id="ctaLink2"/>
+                <attribute attribute-id="ctaText3"/>
+                <attribute attribute-id="ctaLink3"/>
+                <attribute attribute-id="imagesrc"/>
             </attribute-group>
             <attribute-group group-id="Promotion Banner">
                 <display-name xml:lang="x-default">Promotion Banner</display-name>
