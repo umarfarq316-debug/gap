@@ -50,6 +50,14 @@ header {
             }
         }
     }
+
+    .main-menu-container {
+        .dropdown-menu.show {
+            @include media-breakpoint-up(lg) {
+                top: rem-calc(99);
+            }
+        }
+    }
 }
 
 .navbar-header {
@@ -144,7 +152,7 @@ header {
             justify-content: center;
 
             .nav-link {
-                padding: rem-calc(21) rem-calc(32);
+                padding: rem-calc(12) rem-calc(32);
                 font-size: rem-calc(16);
 
                 @include media-breakpoint-down(lg) {
@@ -163,6 +171,7 @@ header {
 
     .search {
         display: inline-block;
+
         @include media-breakpoint-up(lg) {
             width: rem-calc(196);
         }
