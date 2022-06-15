@@ -9590,16 +9590,16 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
     </content>
 
     <content content-id="promotion-tile-1-br">
-        <display-name xml:lang="x-default">promotion tile1 for br</display-name>
+        <display-name xml:lang="x-default">promotion tile 1 for br</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
-            <custom-attribute attribute-id="ctaText1">cta buton 1</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">brownSCT.png</custom-attribute>
-            <custom-attribute attribute-id="overlayButtonText">button 1</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/footer/promo-br-tile1.svg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
@@ -9613,11 +9613,10 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p style="text-align:center"&gt;&lt;img alt="" height="161" src="testMobile.jpg?$staticlink$" title="" width="280" /&gt;&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
-            <custom-attribute attribute-id="ctaText1">cta Button 1</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">testMobile.jpg</custom-attribute>
-            <custom-attribute attribute-id="overlayButtonText">overlay button 1</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/footer/promo-tile1.svg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
@@ -9631,9 +9630,10 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
-            <custom-attribute attribute-id="ctaText1">cta button</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">brownSCT.png</custom-attribute>
-            <custom-attribute attribute-id="overlayButtonText">button 2</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
+            <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/footer/promo-br-tile2.svg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
@@ -9647,10 +9647,10 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
-            <custom-attribute attribute-id="ctaText1">cta button 2</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">promotionBg.jpg</custom-attribute>
-            <custom-attribute attribute-id="overlayButtonText">overlay button 2</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/footer/promo-tile2.svg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
@@ -9664,10 +9664,10 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
-            <custom-attribute attribute-id="ctaText1">cta button</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">brownSCT.png</custom-attribute>
-            <custom-attribute attribute-id="overlayButtonText">button 3</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/footer/promo-br-tile3.svg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
@@ -9681,10 +9681,10 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
+            <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
-            <custom-attribute attribute-id="ctaText1">cta button</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">testMobile.jpg</custom-attribute>
-            <custom-attribute attribute-id="overlayButtonText">overlay button 3</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/footer/promo-tile3.svg</custom-attribute>
+            <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
