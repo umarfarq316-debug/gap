@@ -3176,37 +3176,37 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <value-definitions>
                     <value-definition>
                         <display xml:lang="x-default">16</display>
-                        <display xml:lang="jp-JP">16</display>
+                        <display xml:lang="ja-JP">16</display>
                         <value>16</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">48</display>
-                        <display xml:lang="jp-JP">48</display>
+                        <display xml:lang="ja-JP">48</display>
                         <value>48</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">75</display>
-                        <display xml:lang="jp-JP">75</display>
+                        <display xml:lang="ja-JP">75</display>
                         <value>75</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">136</display>
-                        <display xml:lang="xjp-JP>136</display>
+                        <display xml:lang="ja-JP">136</display>
                         <value>136</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">165</display>
-                        <display xml:lang="xjp-JP>165</display>
+                        <display xml:lang="ja-JP">165</display>
                         <value>165</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">166</display>
-                        <display xml:lang="xjp-JP>166</display>
+                        <display xml:lang="ja-JP">166</display>
                         <value>166</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">2180</display>
-                        <display xml:lang="x-jp-JP2180</display>
+                        <display xml:lang="ja-JP">2180</display>
                         <value>2180</value>
                     </value-definition>
                 </value-definitions>
@@ -3225,32 +3225,32 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <value-definitions>
                     <value-definition>
                         <display xml:lang="x-default">Baumwolle, 77 %</display>
-                        <display xml:lang="jp-JP">Baumwolle, 77 %</display>
+                        <display xml:lang="ja-JP">Baumwolle, 77 %</display>
                         <value>Baumwolle, 77 %</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Polyester, 14 %</display>
-                        <display xml:lang="jp-JP">Polyester, 14 %</display>
+                        <display xml:lang="ja-JP">Polyester, 14 %</display>
                         <value>Polyester, 14 %</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">9 % Recyceltes Polyester.</display>
-                        <display xml:lang="jp-JP">9 % Recyceltes Polyester.</display>
+                        <display xml:lang="ja-JP">9 % Recyceltes Polyester.</display>
                         <value>9 % Recyceltes Polyester.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Cotton,77</display>
-                        <display xml:lang="jp-JP">Cotton,77</display>
+                        <display xml:lang="ja-JP">Cotton,77</display>
                         <value>Cotton,77</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Polyester,14</display>
-                        <display xml:lang="jp-JP">Polyester,14</display>
+                        <display xml:lang="ja-JP">Polyester,14</display>
                         <value>Polyester,14</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Recycled Polyester,9</display>
-                        <display xml:lang="jp-JP">Recycled Polyester,9</display>
+                        <display xml:lang="ja-JP">Recycled Polyester,9</display>
                         <value>Recycled Polyester,9</value>
                     </value-definition>
                 </value-definitions>
@@ -3269,22 +3269,22 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <value-definitions>
                     <value-definition>
                         <display xml:lang="x-default">80% Polyester, 20% Recycled Polyester.</display>
-                        <display xml:lang="jp-JP">80% Polyester, 20% Recycled Polyester.</display>
+                        <display xml:lang="ja-JP">80% Polyester, 20% Recycled Polyester.</display>
                         <value>80% Polyester, 20% Recycled Polyester.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">100% Recycled Polyester.</display>
-                        <display xml:lang="jp-JP">100% Recycled Polyester.</display>
+                        <display xml:lang="ja-JP">100% Recycled Polyester.</display>
                         <value>100% Recycled Polyester.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">100% Organic Cotton.</display>
-                        <display xml:lang="jp-JP">100% Organic Cotton.</display>
+                        <display xml:lang="ja-JP">100% Organic Cotton.</display>
                         <value>100% Organic Cotton.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">89 % Modalfaser, 11 % Elastan.</display>
-                        <display xml:lang="jp-JP">89 % Modalfaser, 11 % Elastan.</display>
+                        <display xml:lang="ja-JP">89 % Modalfaser, 11 % Elastan.</display>
                         <value>89 % Modalfaser, 11 % Elastan.</value>
                     </value-definition>
                 </value-definitions>
@@ -3315,27 +3315,27 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <value-definitions>
                     <value-definition>
                         <display xml:lang="x-default">Die Maße beziehen sich auf Normalgröße 8, andere Größen variieren.</display>
-                        <display xml:lang="jp-JP">Die Maße beziehen sich auf Normalgröße 8, andere Größen variieren.</display>
+                        <display xml:lang="ja-JP">Die Maße beziehen sich auf Normalgröße 8, andere Größen variieren.</display>
                         <value>Die Maße beziehen sich auf Normalgröße 8, andere Größen variieren.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Größen: Verdeckte, verstellbare Taille.</display>
-                        <display xml:lang="jp-JP">Größen: Verdeckte, verstellbare Taille.</display>
+                        <display xml:lang="ja-JP">Größen: Verdeckte, verstellbare Taille.</display>
                         <value>Größen: Verdeckte, verstellbare Taille.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Beininnenlänge: 24.5"/62,2 cm.</display>
-                        <display xml:lang="jp-JP">Beininnenlänge: 24.5"/62,2 cm.</display>
+                        <display xml:lang="ja-JP">Beininnenlänge: 24.5"/62,2 cm.</display>
                         <value>Beininnenlänge: 24.5"/62,2 cm.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Measurements relate to regular size 8, other sizes will vary.</display>
-                        <display xml:lang="jp-JP">Measurements relate to regular size 8, other sizes will vary.</display>
+                        <display xml:lang="ja-JP">Measurements relate to regular size 8, other sizes will vary.</display>
                         <value>Measurements relate to regular size 8, other sizes will vary.</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Sizing: Concealed, adjustable waist.</display>
-                        <display xml:lang="jp-JP">Sizing: Concealed, adjustable waist.</display>
+                        <display xml:lang="ja-JP">Sizing: Concealed, adjustable waist.</display>
                         <value>Sizing: Concealed, adjustable waist.</value>
                     </value-definition>
                 </value-definitions>
@@ -3366,22 +3366,22 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <value-definitions>
                     <value-definition>
                         <display xml:lang="x-default">fa100df6bbaad1d1229c93bf0baad2c8</display>
-                        <display xml:lang="jp-JP">fa100df6bbaad1d1229c93bf0baad2c8</display>
+                        <display xml:lang="ja-JP">fa100df6bbaad1d1229c93bf0baad2c8</display>
                         <value>fa100df6bbaad1d1229c93bf0baad2c8</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">7519f89ef2e268e4750bc4197c36faaa</display>
-                        <display xml:lang="jp-JP">7519f89ef2e268e4750bc4197c36faaa</display>
+                        <display xml:lang="ja-JP">7519f89ef2e268e4750bc4197c36faaa</display>
                         <value>7519f89ef2e268e4750bc4197c36faaa</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">c173eeaa9007ff583f575787510b3188</display>
-                        <display xml:lang="jp-JP">c173eeaa9007ff583f575787510b3188</display>
+                        <display xml:lang="ja-JP">c173eeaa9007ff583f575787510b3188</display>
                         <value>c173eeaa9007ff583f575787510b3188</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">abba0a99ae5f47110d5be250123bc9c2</display>
-                        <display xml:lang="jp-JP">abba0a99ae5f47110d5be250123bc9c2</display>
+                        <display xml:lang="ja-JP">abba0a99ae5f47110d5be250123bc9c2</display>
                         <value>abba0a99ae5f47110d5be250123bc9c2</value>
                     </value-definition>
                 </value-definitions>
@@ -4323,17 +4323,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <value-definitions>
                     <value-definition>
                         <display xml:lang="x-default">Dry, Tight Skin</display>
-                        <display xml:lang="jp-JP">Dry, Tight Skin</display>
+                        <display xml:lang="ja-JP">Dry, Tight Skin</display>
                         <value>dryTight</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Comprehensive Protection</display>
-                        <display xml:lang="jp-JP">Comprehensive Protection</display>
+                        <display xml:lang="ja-JP">Comprehensive Protection</display>
                         <value>comprehensive</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">Lifting &amp; Loss of Firmness</display>
-                        <display xml:lang="jp-JP">Lifting &amp; Loss of Firmness</display>
+                        <display xml:lang="ja-JP">Lifting &amp; Loss of Firmness</display>
                         <value>liftingLossFirm</value>
                     </value-definition>
                 </value-definitions>
