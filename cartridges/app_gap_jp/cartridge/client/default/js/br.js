@@ -6,10 +6,10 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/cookie"));
     processInclude(require("./components/consentTracking"));
     processInclude(require("./components/clientSideValidation"));
+    processInclude(require("./components/search"));
     processInclude(require("base/components/footer"));
     processInclude(require("base/components/miniCart"));
     processInclude(require("base/components/collapsibleItem"));
-    processInclude(require("base/components/search"));
     processInclude(require("base/components/countrySelector"));
     processInclude(require("base/components/toolTip"));
 

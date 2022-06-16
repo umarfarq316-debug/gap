@@ -28,15 +28,15 @@
             </content-assets>
         </content>
     </slot-configuration>
-  
-    <slot-configuration slot-id="noresult-recommendations-gap" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:25:05" assigned-to-site="true">
+
+    <slot-configuration slot-id="noresult-recommendations-gap" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:24:27" assigned-to-site="true">
         <template>slots/product/noResults.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
             <products>
-                <product product-id="25493624"/>
-                <product product-id="25565115"/>
-                <product product-id="25592590"/>
+                <product product-id="000102168"/>
+                <product product-id="000390037"/>
+                <product product-id="000869631"/>
             </products>
         </content>
     </slot-configuration>
@@ -46,13 +46,13 @@
         <enabled-flag>true</enabled-flag>
         <content>
             <products>
-                <product product-id="25493624"/>
-                <product product-id="25565115"/>
-                <product product-id="25592590"/>
+                <product product-id="000466714RF15-18917"/>
+                <product product-id="000309533RS14-15201"/>
+                <product product-id="000310070H114-17810"/>
             </products>
         </content>
     </slot-configuration>
-  
+
     <slot-configuration slot-id="home-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 10:45:34" assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>

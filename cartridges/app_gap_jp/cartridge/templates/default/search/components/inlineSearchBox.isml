@@ -7,7 +7,7 @@
         <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
             <isinlinesvg svg_src="icon-search" svg_width="24" />
         </span>
-        <input class="form-control search-field is-custom-feedback"
+        <input class="form-control search-field is-custom-feedback inline-search-field"
             type="search"
             name="q"
             value="${"productSearch" in pdict && "searchKeywords" in pdict.productSearch && pdict.productSearch.searchKeywords != null ? pdict.productSearch.searchKeywords : ""}"
