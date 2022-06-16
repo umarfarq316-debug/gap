@@ -10,26 +10,26 @@
         <isset name="promotionLidSubheading"
             value="${'promotionLidSubheading' in contentCustomAttributes && !empty(contentCustomAttributes.promotionLidSubheading) ? contentCustomAttributes.promotionLidSubheading  : null}"
             scope="page" />
-        <div class="w-100 d-flex flex-column align-items-center position-relative bottom-0">
-            <a class="promotion-lid" data-bs-toggle="collapse" href="#promoDrawerContent" role="button" aria-expanded="false" aria-controls="promoDrawerContent">
-                <p class="promotion-heading">
-                    <isprint value="${promotionLidHeading}" encoding="off" />
-                </p>
-                <p class="promotion-subheading">
-                    <isprint value="${promotionLidSubheading}" encoding="off" />
-                </p>
-                <div class="position-relative">
-                    <div class="svg-icon svg-bg-icon-arrow-up up-arrow"></div>
-                </div>
-                <div class="position-relative">
-                    <div class="svg-icon svg-bg-icon-arrow-up down-arrow"></div>
-                </div>
-            </a>
-            <isset name="promotionTiles"
-                value="${'promotionTiles' in contentCustomAttributes && !empty(contentCustomAttributes.promotionTiles) ? contentCustomAttributes.promotionTiles  : null}"
-                scope="page" />
-            <div class="drawer-collapse collapse" id="promoDrawerContent">
-                <isif condition="${promotionTiles}">
+        <isset name="promotionTiles"
+            value="${'promotionTiles' in contentCustomAttributes && !empty(contentCustomAttributes.promotionTiles) ? contentCustomAttributes.promotionTiles  : null}"
+            scope="page" />
+        <isif condition="${promotionTiles}">
+            <div class="w-100 d-flex flex-column align-items-center position-relative bottom-0">
+                <a class="promotion-lid" data-bs-toggle="collapse" href="#promoDrawerContent" role="button" aria-expanded="false" aria-controls="promoDrawerContent">
+                    <p class="promotion-heading">
+                        <isprint value="${promotionLidHeading}" encoding="off" />
+                    </p>
+                    <p class="promotion-subheading">
+                        <isprint value="${promotionLidSubheading}" encoding="off" />
+                    </p>
+                    <div class="position-relative">
+                        <div class="svg-icon svg-bg-icon-arrow-up up-arrow"></div>
+                    </div>
+                    <div class="position-relative">
+                        <div class="svg-icon svg-bg-icon-arrow-up down-arrow"></div>
+                    </div>
+                </a>
+                <div class="drawer-collapse collapse" id="promoDrawerContent">
                     <div class="promotion-tiles-drawer">
                         <isloop items="${promotionTiles}" var="promotionTileId">
                             <isset name="promoTileIdBrand" value="${contentHelper.getAssetID(promotionTileId)}" scope="page" />
@@ -48,6 +48,11 @@
                                             <isprint value="${promoTileAssetCustomAttributes.ctaText1}" encoding="on" />
                                         </a>
                                     </isif>
+                                    <isif condition="${promoTileAssetCustomAttributes.ctaLink2 && promoTileAssetCustomAttributes.ctaText2}">
+                                        <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink2}">
+                                            <isprint value="${promoTileAssetCustomAttributes.ctaText2}" encoding="on" />
+                                        </a>
+                                    </isif>
                                     <isif condition="${promoTileAssetCustomAttributes.overlayButtonText}">
                                         <p class="promo-overlay btn btn-primary">
                                             <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
@@ -57,8 +62,8 @@
                             </div>
                         </isloop>
                     </div>
-                </isif>
+                </div>
             </div>
-        </div>
+        </isif>
     </isloop>
 </isif>
