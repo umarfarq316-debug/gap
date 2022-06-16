@@ -1013,7 +1013,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="promotionTiles">
                 <display-name xml:lang="x-default">Promotion tiles ID for promotion drawer</display-name>
-                <description xml:lang="x-default">Enter the asset id of promotion tiles to be configured in the promotion drawer</description>
+                <description xml:lang="x-default">Enter the asset id of promotion tiles to be configured in the promotion drawer(max 5 will be considered)</description>
                 <type>set-of-string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
