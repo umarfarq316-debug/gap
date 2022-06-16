@@ -3154,7 +3154,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncColorMarketingFlag">
                 <display-name xml:lang="x-default">gap Inc Color Marketing Flag</display-name>
-                <type>boolean</type>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
