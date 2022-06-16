@@ -2607,6 +2607,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="asSeenOnSNS">
+                <display-name xml:lang="x-default">As seen on SNS</display-name>
+                <description xml:lang="x-default">This indiciates if the product is as seen on SNS.</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="availableForInStorePickup">
                 <display-name xml:lang="x-default">Available for In Store Pickup</display-name>
                 <description xml:lang="x-default">Signals if there are inventory lists for brick-and-mortar stores associated with this product.</description>
@@ -2991,6 +3002,78 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="fabriccontents">
+                <display-name xml:lang="x-default">Fabric Contents</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fabriccopy">
+                <display-name xml:lang="x-default">Fabric Copy</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fabricTags">
+                <display-name xml:lang="x-default">Fabric Tags</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fit">
+                <display-name xml:lang="x-default">Fit</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fitandsizingcopy">
+                <display-name xml:lang="x-default">Fit and sizing copy</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fitTags">
+                <display-name xml:lang="x-default">Fit Tags</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gameGenre">
                 <display-name xml:lang="x-default">Genre</display-name>
                 <type>enum-of-string</type>
@@ -3056,6 +3139,235 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncBaseColor">
+                <display-name xml:lang="x-default">Inc Base Color</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncColorMarketingFlag">
+                <display-name xml:lang="x-default">gap Inc Color Marketing Flag</display-name>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncDepartmentTags">
+                <display-name xml:lang="x-default">Inc Department Tags</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">16</display>
+                        <value>16</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">48</display>
+                        <value>48</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">75</display>
+                        <value>75</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">136</display>
+                        <value>136</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">165</display>
+                        <value>165</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">166</display>
+                        <value>166</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">2180</display>
+                        <value>2180</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncFabric">
+                <display-name xml:lang="x-default">gap Inc Fabric</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Baumwolle, 77 %</display>
+                        <value>Baumwolle, 77 %</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Polyester, 14 %</display>
+                        <value>Polyester, 14 %</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">9 % Recyceltes Polyester.</display>
+                        <value>9 % Recyceltes Polyester.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cotton,77</display>
+                        <value>Cotton,77</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Polyester,14</display>
+                        <value>Polyester,14</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Recycled Polyester,9</display>
+                        <value>Recycled Polyester,9</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncFabricBullets">
+                <display-name xml:lang="x-default">gap Inc Fabric Bullets</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">80% Polyester, 20% Recycled Polyester.</display>
+                        <value>80% Polyester, 20% Recycled Polyester.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">100% Recycled Polyester.</display>
+                        <value>100% Recycled Polyester.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">100% Organic Cotton.</display>
+                        <value>100% Organic Cotton.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">89 % Modalfaser, 11 % Elastan.</display>
+                        <value>89 % Modalfaser, 11 % Elastan.</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncFabricCopy">
+                <display-name xml:lang="x-default">gap Inc Fabric Copy</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncFitBullets">
+                <display-name xml:lang="x-default">gap Inc Fit Bullets</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Die Maße beziehen sich auf Normalgröße 8, andere Größen variieren.</display>
+                        <value>Die Maße beziehen sich auf Normalgröße 8, andere Größen variieren.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Größen: Verdeckte, verstellbare Taille.</display>
+                        <value>Größen: Verdeckte, verstellbare Taille.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Beininnenlänge: 24.5"/62,2 cm.</display>
+                        <value>Beininnenlänge: 24.5"/62,2 cm.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Measurements relate to regular size 8, other sizes will vary.</display>
+                        <value>Measurements relate to regular size 8, other sizes will vary.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sizing: Concealed, adjustable waist.</display>
+                        <value>Sizing: Concealed, adjustable waist.</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncLegacyStyleColor">
+                <display-name xml:lang="x-default">gap Inc Legacy Style Color</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncSizeFacetIds">
+                <display-name xml:lang="x-default">Inc Size Facet Ids</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">fa100df6bbaad1d1229c93bf0baad2c8</display>
+                        <value>fa100df6bbaad1d1229c93bf0baad2c8</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">7519f89ef2e268e4750bc4197c36faaa</display>
+                        <value>7519f89ef2e268e4750bc4197c36faaa</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">c173eeaa9007ff583f575787510b3188</display>
+                        <value>c173eeaa9007ff583f575787510b3188</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">abba0a99ae5f47110d5be250123bc9c2</display>
+                        <value>abba0a99ae5f47110d5be250123bc9c2</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncSizeFacetValues">
+                <display-name xml:lang="x-default">gap Inc Size Facet Values</display-name>
+                <description xml:lang="x-default">gap Inc Size Facet Values</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="gpsFeatures">
                 <display-name xml:lang="x-default">GPS Features</display-name>
@@ -3234,8 +3546,30 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="isOnlineExclusive">
+                <display-name xml:lang="x-default">Online Exclusive</display-name>
+                <description xml:lang="x-default">This indiciates if the product is a Online Exclusive.</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="isSale">
                 <display-name xml:lang="x-default">On sale?</display-name>
+                <description xml:lang="x-default">This is the help text. It is used for sorting rules.</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isUnisex">
+                <display-name xml:lang="x-default">Unisex?</display-name>
                 <description xml:lang="x-default">This is the help text. It is used for sorting rules.</description>
                 <type>boolean</type>
                 <site-specific-flag>false</site-specific-flag>
@@ -3292,6 +3626,32 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <description xml:lang="x-default">This attribute is used for mens and womens pants lengths.</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lengthTags">
+                <display-name xml:lang="x-default">Length Tags</display-name>
+                <description xml:lang="x-default">This attribute is used for mens and womens pants lengths tags</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lengthValue">
+                <display-name xml:lang="x-default">Length Value</display-name>
+                <description xml:lang="x-default">This attribute is used for mens and womens pants lengths values</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3460,6 +3820,42 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Music Storage</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="neck">
+                <display-name xml:lang="x-default">Neck</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="necklineTags">
+                <display-name xml:lang="x-default">Neckline Tags</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="neckValue">
+                <display-name xml:lang="x-default">Neck Value</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>true</visible-flag>
@@ -3757,6 +4153,136 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="size1">
+                <display-name xml:lang="x-default">size1</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size1 for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="size1Value">
+                <display-name xml:lang="x-default">size1Value</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size1Value for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="size2">
+                <display-name xml:lang="x-default">size2</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size2 for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="size2Value">
+                <display-name xml:lang="x-default">size2Value</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size2Value for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sizeChartDesc">
+                <display-name xml:lang="x-default">sizeChartDesc</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeChartDesc for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sizeChartID">
+                <display-name xml:lang="x-default">sizeChartID</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeChartID for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sizeChartNumID">
+                <display-name xml:lang="x-default">sizeChartNumID</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeChartNumID for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="SizeCode">
+                <display-name xml:lang="x-default">SizeCode</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeCode for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="SizeDescription">
+                <display-name xml:lang="x-default">SizeDescription</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeDescription for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sizeValue">
+                <display-name xml:lang="x-default">sizeValue</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeValue for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="skinConcern">
                 <display-name xml:lang="x-default">Skin Concern</display-name>
                 <type>enum-of-string</type>
@@ -3783,6 +4309,32 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="sleeve">
+                <display-name xml:lang="x-default">sleeve</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sleeve for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sleeveValue">
+                <display-name xml:lang="x-default">sleeveValue</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sleeveValue for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="styleNumber">
                 <display-name xml:lang="x-default">Style Number</display-name>
                 <type>string</type>
@@ -3795,6 +4347,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
                 <unit xml:lang="x-default">10</unit>
+            </attribute-definition>
+            <attribute-definition attribute-id="sustainabilityTags">
+                <display-name xml:lang="x-default">sustainabilityTags</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sustainabilityTags for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="tabDescription">
                 <display-name xml:lang="x-default">Description</display-name>
@@ -3932,6 +4497,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="washTags">
+                <display-name xml:lang="x-default">washTags</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory washTags for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="width">
                 <display-name xml:lang="x-default">Width</display-name>
                 <description xml:lang="x-default">This attribute is used for shoe widths for mens, womens and kids.</description>
@@ -3953,6 +4531,55 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="pageDescription" system="true"/>
                 <attribute attribute-id="pageKeywords" system="true"/>
                 <attribute attribute-id="pageURL" system="true"/>
+            </attribute-group>
+            <attribute-group group-id="GAPCustomAttributes">
+                <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
+                <attribute attribute-id="asSeenOnSNS"/>
+                <attribute attribute-id="fabriccontents"/>
+                <attribute attribute-id="fabriccopy"/>
+                <attribute attribute-id="fabricTags"/>
+                <attribute attribute-id="fit"/>
+                <attribute attribute-id="fitandsizingcopy"/>
+                <attribute attribute-id="fitTags"/>
+                <attribute attribute-id="gameGenre"/>
+                <attribute attribute-id="gapIncBaseColor"/>
+                <attribute attribute-id="gapIncColorMarketingFlag"/>
+                <attribute attribute-id="gapIncDepartmentTags"/>
+                <attribute attribute-id="gapIncFabric"/>
+                <attribute attribute-id="gapIncFabricBullets"/>
+                <attribute attribute-id="gapIncFabricCopy"/>
+                <attribute attribute-id="gapIncFitBullets"/>
+                <attribute attribute-id="gapIncLegacyStyleColor"/>
+                <attribute attribute-id="gapIncSizeFacetIds"/>
+                <attribute attribute-id="gapIncSizeFacetValues"/>
+                <attribute attribute-id="gpsFeatures"/>
+                <attribute attribute-id="isOnlineExclusive"/>
+                <attribute attribute-id="isSale"/>
+                <attribute attribute-id="isUnisex"/>
+                <attribute attribute-id="lengthTags"/>
+                <attribute attribute-id="lengthValue"/>
+                <attribute attribute-id="lensAperture"/>
+                <attribute attribute-id="neck"/>
+                <attribute attribute-id="necklineTags"/>
+                <attribute attribute-id="neckValue"/>
+                <attribute attribute-id="opticalZoom"/>
+                <attribute attribute-id="size1"/>
+                <attribute attribute-id="size1Value"/>
+                <attribute attribute-id="size2"/>
+                <attribute attribute-id="size2Value"/>
+                <attribute attribute-id="sizeChartDesc"/>
+                <attribute attribute-id="sizeChartID"/>
+                <attribute attribute-id="sizeChartNumID"/>
+                <attribute attribute-id="SizeCode"/>
+                <attribute attribute-id="SizeDescription"/>
+                <attribute attribute-id="sizeValue"/>
+                <attribute attribute-id="skinConcern"/>
+                <attribute attribute-id="sleeve"/>
+                <attribute attribute-id="sleeveValue"/>
+                <attribute attribute-id="styleNumber"/>
+                <attribute attribute-id="sustainabilityTags"/>
+                <attribute attribute-id="tabDescription"/>
+                <attribute attribute-id="washTags"/>
             </attribute-group>
             <attribute-group group-id="SiteMap">
                 <display-name xml:lang="x-default">Sitemap Attributes</display-name>
