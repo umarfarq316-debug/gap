@@ -82,6 +82,14 @@
     padding: 0 rem-calc(22);
 }
 
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
 .no-scroll {
     @include media-breakpoint-down(lg) {
         overflow: hidden;

@@ -1,0 +1,67 @@
+{
+    "name": "Static Text",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "staticTextConfig",
+    "name": "Static Text Configuration",
+    "attribute_definitions": [
+        {
+        "id": "title",
+        "name": "Title Text",
+        "type": "markup",
+        "required": false
+        },
+        {
+        "id": "bodyText",
+        "name": "Body Text",
+        "type": "markup",
+        "required": false
+        },
+        {
+        "id": "textColor",
+        "name": "Text Color",
+        "description": "Enter the hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "backgroundColor",
+        "name": "Background Color",
+        "description": "Enter the hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "bodyTextSize",
+        "name": "Text Size For Body Text",
+        "type": "enum",
+        "values": [10,12,14,16,18,20],
+        "required": false
+        },
+        {
+        "id": "titleAlign",
+        "name": "Title Alignment",
+        "type": "enum",
+        "values": ["left","right","center"],
+        "required": false
+        },
+        {
+        "id": "titleTextSize",
+        "name": "Text Size For title Text",
+        "type": "enum",
+        "values": [10,12,14,16,18,20],
+        "required": false
+        },
+        {
+        "id": "textAlignment",
+        "name": "Text Alignment",
+        "type": "enum",
+        "values": ["left","right","center"],
+        "required": false
+        }
+    ]
+    }
+],
+"region_definitions": []
+}

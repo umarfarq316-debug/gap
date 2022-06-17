@@ -1,0 +1,12 @@
+<div id="${pdict.id}" class="static-text-component" style="background-color:${pdict.backgroundColor};">
+    <isif condition="${pdict.title}">
+        <div class="statc-text-title text-${pdict.titleAlign}" style="color:${pdict.textColor}; font-size:${pdict.titleTextSize}px;">
+            <isprint value="${pdict.title}" encoding="off" />
+        </div>
+    </isif>
+    <isif condition="${pdict.bodyText}">
+        <div class="static-body-text text-${pdict.textAlignment}" style="color:${pdict.textColor}; font-size:${pdict.bodyTextSize}px;">
+            <isprint value="${pdict.bodyText}" encoding="off" />
+        </div>
+    </isif>
+</div>
