@@ -1,0 +1,125 @@
+{
+    "name": "Wayfinder Block 3 (Two Images)",
+    "description": "Wayfinder Block version 3 ",
+    "group": "wayfinder",
+    "attribute_definition_groups": [{
+            "id": "primaryContent",
+            "name": "Primary Image Content",
+            "description": "This is a simple Image Tile (2/3 width of the screen)",
+            "attribute_definitions": [{
+                    "id": "primaryImage",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "primaryCtaText",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaFontColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaFontColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaLinkUrl",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "secondaryContent",
+            "name": "Secondary Image Content",
+            "description": "This is a simple Image Tile (1/3 width of the screen)",
+            "attribute_definitions": [{
+                    "id": "secondaryImage",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "secondaryCtaText",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "secondaryCtaFontColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "secondaryCtaFontColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "secondaryCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "secondaryCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "secondaryCtaLinkUrls",
+                    "name": "Link URL's",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "backGround",
+            "name": "BackGround Styling",
+            "attribute_definitions": [{
+                    "id": "backGroundColor",
+                    "name": "Background Color",
+                    "type": "string",
+                    "default_value": "none",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -56,6 +56,7 @@ $grid-gutter-width: map-get($grid-gutter-widths, xs);
 $spacer: 8px;
 $spacers: (
     0: 0,
+    "0-5": $spacer * 0.5,
     1: $spacer,
     2: $spacer * 2,
     3: $spacer * 3,
@@ -83,6 +84,7 @@ $btn-hover-border-tint-amount: 0;
 $input-placeholder-color: $transparent;
 $danger: $dark-red;
 $success: $green;
+$border-color: $bright-gray;
 
 $form-feedback-icon-valid-color: $success;
 $form-feedback-icon-valid: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 7L9 18L4 13' stroke='#{$form-feedback-icon-valid-color}' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");

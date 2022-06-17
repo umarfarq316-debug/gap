@@ -1,0 +1,31 @@
+<div class="photo-tile-container  way-finder-block-6">
+    <div class="container">
+        <div class="row m-0 px-3">
+            <isloop items="${pdict.items}" var="item" >
+                <div class="col-6 col-lg-3 pb-0 pt-3 py-lg-3 px-0">
+                    <figure class="photo-tile-figure m-0">
+                        <picture>
+                            <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
+                            <source srcset="${item.image.src.tablet}" media="(min-width: 768px)"/>
+                            <source srcset="${item.image.src.desktop}" media="(min-width: 1024px)"/>
+                            <img
+                                class="photo-tile-image image-fluid"
+                                src="${item.image.src.mobile}"
+                                style="--focal-point-x:${item.image.focalPointX}; --focal-point-y:${item.image.focalPointY}"
+                                <isif condition="${item.image.alt}">alt="${item.image.alt}" title="${item.image.alt}"</isif>
+                            />
+                        </picture>
+                    </figure>
+                    <div class="pt-0-5 pt-lg-2 text-center">
+                        <h5>
+                            <a class="fw-normal" href="${item.linkUrl}">
+                                <isprint value="${item.imageTitle}" encoding="off" />
+                            </a>
+                        </h5>
+                    </div>
+                </div>
+            </isloop>
+        </div>
+    </div>
+</div>
+

@@ -7,11 +7,7 @@
     </isscript>
 
     <div class="storepage" id="${pdict.page.ID}">
-        <div class="container">
-            <div class="row">
-                <isprint value="${pdict.regions.main.setClassName("col-12").render()}" encoding="off" />
-            </div>
-        </div>
+        <isprint value="${pdict.regions.main.setClassName("col-12").render()}" encoding="off" />
         <div class="brand-points">
             <isprint value="${pdict.regions.brandPoints.setClassName("col-12").render()}" encoding="off" />
         </div>

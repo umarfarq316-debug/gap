@@ -1,0 +1,40 @@
+<div class="photo-tile-container way-finder-block-1 border-top border-bottom pb-3 py-lg-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 px-0 px-lg-3 text-center">
+                <figure class="photo-tile-figure m-0">
+                    <picture>
+                        <source srcset="${pdict.image.src.mobile}" media="(min-width: 300px)"/>
+                        <source srcset="${pdict.image.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.image.src.desktop}" media="(min-width: 1024px)"/>
+                        <img
+                            class="photo-tile-image image-fluid"
+                            src="${pdict.image.src.mobile}"
+                            style="--focal-point-x:${pdict.image.focalPointX}; --focal-point-y:${pdict.image.focalPointY}"
+                            <isif condition="${pdict.image.alt}">alt="${pdict.image.alt}" title="${pdict.image.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+            </div>
+        </div>
+        <isif condition="${pdict.text}">
+            <div class="buttons text-center pt-3">
+                <div class="btn-list">
+                    <a class="btn btn-primary d-block d-lg-inline-block"
+                        onmouseover="
+                            this.style.backgroundColor='${pdict.hoverBackGroundColor}';
+                            this.style.color='${pdict.hoverFontColor}'"
+                        onmouseout="
+                            this.style.backgroundColor='${pdict.backGroundColor}'
+                            this.style.color='${pdict.fontColor}'"
+                        style="color:${pdict.fontColor}; background:${pdict.backGroundColor};"
+                        href="${pdict.linkUrl}"
+                        >
+                        <isprint value="${pdict.text}" encoding="off" />
+                    </a>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>
+

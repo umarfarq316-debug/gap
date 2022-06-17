@@ -1,0 +1,163 @@
+{
+    "name": "Wayfinder Block 4 (Three Images)",
+    "description": "Wayfinder Block version 3 ",
+    "group": "wayfinder",
+    "attribute_definition_groups": [{
+            "id": "firstImageGroup",
+            "name": "Image 1",
+            "attribute_definitions": [{
+                    "id": "firstImage",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "firstCtaContent",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "firstCtaFontColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "firstCtaFontColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "firstCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "firstCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "firstCtaLinkUrls",
+                    "name": "Link URL's",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "secondImageGroup",
+            "name": "Image 2",
+            "attribute_definitions": [{
+                    "id": "secondImage",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "secondCtaContent",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "secondCtaFontColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "secondCtaFontColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "secondCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "secondCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "secondCtaLinkUrls",
+                    "name": "Link URL's",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "thirdImageGroup",
+            "name": "Image 3",
+            "attribute_definitions": [{
+                    "id": "thirdImage",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "thirdCtaContent",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "thirdCtaFontColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "thirdCtaFontColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "thirdCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "thirdCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "thirdCtaLinkUrls",
+                    "name": "Link URL's",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

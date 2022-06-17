@@ -1,0 +1,140 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="photo-tile-container way-finder-block-4 border-top border-bottom">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-4 p-4 border-end">
+                <figure class="photo-tile-figure">
+                    <picture>
+                        <source srcset="${pdict.firstImage.src.mobile}" media="(min-width: 300px)"/>
+                        <source srcset="${pdict.firstImage.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.firstImage.src.desktop}" media="(min-width: 1024px)"/>
+                        <img
+                            class="photo-tile-image image-fluid"
+                            src="${pdict.firstImage.src.mobile}"
+                            style="--focal-point-x:${pdict.firstImage.focalPointX}; --focal-point-y:${pdict.firstImage.focalPointY}"
+                            <isif condition="${pdict.firstImage.alt}">alt="${pdict.firstImage.alt}" title="${pdict.firstImage.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+                <div class="content pt-3">
+                    <div class="btn-list">
+                        <a class="btn btn-primary d-block d-lg-inline-block fw-normal collapsed"
+                            style="color: ${pdict.firstCtaFontColor};background: ${pdict.firstCtaBgColor};"
+                            onmouseover="
+                                this.style.backgroundColor='${pdict.firstCtaBgColorOnHover}';
+                                this.style.color='${pdict.firstCtaFontColorOnHover}';"
+                            onmouseout="
+                                this.style.backgroundColor='${pdict.firstCtaBgColor}';
+                                this.style.color='${pdict.firstCtaFontColor}';"
+                            data-bs-toggle="collapse" href="#wayfinder4Cta1" role="button" aria-expanded="false" aria-controls="wayfinder4Cta1"
+                            >
+                            <isprint value="${pdict.firstTextContent}" encoding="on" />
+                            <isif condition="${!empty(pdict.firstLinkUrls)}">
+                                <isinlinesvg svg_src="icon-toggle" svg_width="10"/>
+                            </isif>
+                        </a>
+                        <div class="collapse links" id="wayfinder4Cta1">
+                            <isif condition="${!empty(pdict.firstLinkUrls)}">
+                                <isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+                                <isloop items="${pdict.firstLinkUrls}" var="cta" status="loopstatus">
+                                    <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                        <isprint value="${cta.name}" encoding="off" />
+                                    </a>
+                                </isloop>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4 p-4 border-end">
+                <figure class="photo-tile-figure">
+                    <picture>
+                        <source srcset="${pdict.secondImage.src.mobile}" media="(min-width: 300px)"/>
+                        <source srcset="${pdict.secondImage.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.secondImage.src.desktop}" media="(min-width: 1024px)"/>
+                        <img
+                            class="photo-tile-image image-fluid"
+                            src="${pdict.secondImage.src.mobile}"
+                            style="--focal-point-x:${pdict.secondImage.focalPointX}; --focal-point-y:${pdict.secondImage.focalPointY}"
+                            <isif condition="${pdict.secondImage.alt}">alt="${pdict.secondImage.alt}" title="${pdict.secondImage.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+                <div class="content pt-3">
+                    <div class="btn-list">
+                        <a class="btn btn-primary d-block d-lg-inline-block fw-normal collapsed"
+                            style="color: ${pdict.secondCtaFontColor};background: ${pdict.secondCtaBgColor};"
+                            onmouseover="
+                                this.style.backgroundColor='${pdict.secondCtaBgColorOnHover}';
+                                this.style.color='${pdict.secondCtaFontColorOnHover}';"
+                            onmouseout="
+                                this.style.backgroundColor='${pdict.secondCtaBgColor}';
+                                this.style.color='${pdict.secondCtaFontColor}';"
+                            data-bs-toggle="collapse" href="#wayfinder4Cta2" role="button" aria-expanded="false" aria-controls="wayfinder4Cta2"
+                            >
+                            <isprint value="${pdict.secondTextContent}" encoding="on" />
+                            <isif condition="${!empty(pdict.secondLinkUrls)}">
+                                <isinlinesvg svg_src="icon-toggle" svg_width="10"/>
+                            </isif>
+                        </a>
+                        <div class="collapse links" id="wayfinder4Cta2">
+                            <isif condition="${!empty(pdict.secondLinkUrls)}">
+                                <isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+                                <isloop items="${pdict.secondLinkUrls}" var="cta" status="loopstatus">
+                                    <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                        <isprint value="${cta.name}" encoding="off" />
+                                    </a>
+                                </isloop>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4 p-4">
+                <figure class="photo-tile-figure">
+                    <picture>
+                        <source srcset="${pdict.thirdImage.src.mobile}" media="(min-width: 300px)"/>
+                        <source srcset="${pdict.thirdImage.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.thirdImage.src.desktop}" media="(min-width: 1024px)"/>
+                        <img
+                            class="photo-tile-image image-fluid"
+                            src="${pdict.thirdImage.src.mobile}"
+                            style="--focal-point-x:${pdict.thirdImage.focalPointX}; --focal-point-y:${pdict.thirdImage.focalPointY}"
+                            <isif condition="${pdict.thirdImage.alt}">alt="${pdict.thirdImage.alt}" title="${pdict.thirdImage.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+                <div class="content pt-3">
+                    <div class="btn-list">
+                        <a class="btn btn-primary d-block d-lg-inline-block fw-normal collapsed"
+                            style="color: ${pdict.thirdCtaFontColor};background: ${pdict.thirdCtaBgColor};"
+                            onmouseover="
+                                this.style.backgroundColor='${pdict.thirdCtaBgColorOnHover}';
+                                this.style.color='${pdict.thirdCtaFontColorOnHover}';"
+                            onmouseout="
+                                this.style.backgroundColor='${pdict.thirdCtaBgColor}';
+                                this.style.color='${pdict.thirdCtaFontColor}';"
+                            data-bs-toggle="collapse" href="#wayfinder4Cta3" role="button" aria-expanded="false" aria-controls="wayfinder4Cta3"
+                            >
+                            <isprint value="${pdict.thirdTextContent}" encoding="on" />
+                            <isif condition="${!empty(pdict.thirdLinkUrls)}">
+                                <isinlinesvg svg_src="icon-toggle" svg_width="10"/>
+                            </isif>
+                        </a>
+                        <div class="collapse links" id="wayfinder4Cta3">
+                            <isif condition="${!empty(pdict.thirdLinkUrls)}">
+                                <isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+                                <isloop items="${pdict.thirdLinkUrls}" var="cta" status="loopstatus">
+                                    <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                        <isprint value="${cta.name}" encoding="off" />
+                                    </a>
+                                </isloop>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -38,3 +38,42 @@ ul {
         padding: 0;
     }
 }
+
+.btn-list {
+    display: inline-block;
+    position: relative;
+
+    .btn {
+        .svg-icon-toggle {
+            background-image: url($icon-minus-white);
+            margin: 0 0 0 rem-calc(8);
+            height: rem-calc(10);
+            width: rem-calc(10);
+        }
+
+        &.collapsed {
+            .svg-icon-toggle {
+                background-image: url($icon-plus-white);
+            }
+        }
+    }
+
+    .links {
+        flex-direction: column;
+        position: absolute;
+        width: 100%;
+
+        &.show {
+            display: flex;
+        }
+
+        a {
+            border-radius: 0;
+            border-top: 0;
+            display: block;
+            padding: rem-calc(8) rem-calc(16);
+            text-decoration: none;
+            z-index: 2;
+        }
+    }
+}

@@ -1,0 +1,104 @@
+.container {
+    position: relative;
+
+    .contents {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+
+        &.bottom-left {
+            align-items: flex-end;
+        }
+
+        &.top-right {
+            align-items: flex-start;
+            justify-content: end;
+        }
+
+        &.bottom-right {
+            align-items: flex-end;
+            justify-content: end;
+        }
+
+        &.bottom-center {
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        &.top-center {
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        &.center {
+            align-items: center;
+            justify-content: center;
+        }
+
+        &.right {
+            align-items: center;
+            justify-content: end;
+        }
+
+        &.left {
+            align-items: center;
+        }
+    }
+}
+
+.way-finder-block-1,
+.way-finder-block-2,
+.way-finder-block-3,
+.way-finder-block-4,
+.way-finder-block-5,
+.way-finder-block-6 {
+    .btn {
+        @include media-breakpoint-up(lg) {
+            padding: 0.7rem 1.6rem;
+        }
+
+        .svg-icon {
+            margin-left: 0.8rem;
+
+            .d {
+                stroke: currentColor;
+            }
+        }
+    }
+}
+
+.way-finder-block-2 {
+    .right {
+        .text-content {
+            max-width: 45rem;
+            @include media-breakpoint-up(lg) {
+                margin-right: 16rem !important;
+            }
+        }
+    }
+}
+
+.way-finder-block-6 {
+    figure {
+        overflow: hidden;
+
+        img {
+            transition: transform 0.5s;
+
+            &:hover {
+                transform: scale(1.25);
+            }
+        }
+    }
+
+    a {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

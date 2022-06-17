@@ -1,0 +1,153 @@
+{
+    "name": "Wayfinder Block 5 (Two Images with animated block)",
+    "description": "Wayfinder Block version 5 ",
+    "group": "wayfinder",
+    "attribute_definition_groups": [{
+            "id": "leftBlock",
+            "name": "Left Image Block",
+            "description": "This is a simple Image Tile (1/2 width of the screen)",
+            "attribute_definitions": [{
+                    "id": "primaryImage",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "primaryCtaTitle",
+                    "name": "Title",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaTitleColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaContent",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaContentColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "primaryContentColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "primaryCtaLinkUrl",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "rightBlock",
+            "name": "Right Image Block",
+            "description": "This is a animated image block with autoplay",
+            "attribute_definitions": [{
+                    "id": "sliderImage1",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "sliderImage2",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "sliderImage3",
+                    "name": "Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaTitle",
+                    "name": "Title",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaTitleColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaContent",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaContentColor",
+                    "name": "Text Color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "sliderContentColorOnHover",
+                    "name": "Text Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaBgColor",
+                    "name": "Text Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaBgColorOnHover",
+                    "name": "Text Background Color (Mouseover)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "sliderCtaLinkUrls",
+                    "name": "Link URL's",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

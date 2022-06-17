@@ -1,0 +1,103 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="photo-tile-container way-finder-block-5" style="background:${pdict.backGroundColor}">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-6 p-4 p-lg-0">
+                <figure class="photo-tile-figure m-0">
+                    <picture>
+                        <source srcset="${pdict.primaryImage.src.mobile}" media="(min-width: 300px)" />
+                        <source srcset="${pdict.primaryImage.src.tablet}" media="(min-width: 768px)" />
+                        <source srcset="${pdict.primaryImage.src.desktop}" media="(min-width: 1024px)" />
+                        <img class="photo-tile-image image-fluid" src="${pdict.primaryImage.src.mobile}"
+                            style="--focal-point-x:${pdict.primaryImage.focalPointX}; --focal-point-y:${pdict.primaryImage.focalPointY}"
+                            <isif condition="${pdict.primaryImage.alt}">alt="${pdict.primaryImage.alt}"
+                            title="${pdict.primaryImage.alt}"</isif>
+                            />
+                    </picture>
+                </figure>
+                <div class="primary-content p-lg-6 pt-1">
+                    <h3 class="pb-3" style="color:${pdict.primaryCtaTitleColor};">
+                        <isprint value="${pdict.primaryImageTitle}" encoding="off" />
+                    </h3>
+                    <a class="btn btn-primary d-block d-lg-inline-block"
+                        onmouseover="
+                            this.style.backgroundColor='${pdict.primaryCtaHoverBgColor}';
+                            this.style.color='${pdict.primaryContentHoverColor}'"
+                        onmouseout="
+                            this.style.backgroundColor='${pdict.primaryCtaBgColor}'
+                            this.style.color='${pdict.primaryCtaContentColor}'"
+                        style="color:${pdict.primaryCtaContentColor}; background:${pdict.primaryCtaBgColor};"
+                        href="${pdict.primaryLinkUrl}"
+                        >
+                        <isprint value="${pdict.primaryCalloutText}" encoding="off" />
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 p-4 p-lg-0 d-flex flex-column d-lg-block">
+                <div class="slider-content  p-lg-6 pt-1 order-2">
+                    <h3 class="pb-3" style="color:${pdict.sliderCtaTitleColor}">
+                        <isprint value="${pdict.sliderImageTitle}" encoding="off" />
+                    </h3>
+                    <div class="btn-list">
+                        <a class="btn btn-primary d-block d-lg-inline-block fw-normal collapsed"
+                            style="color: ${pdict.sliderCtaContentColor};background: ${pdict.sliderCtaBgColor};"
+                            onmouseover="
+                                this.style.backgroundColor='${pdict.sliderCtaHoverBgColor}';
+                                this.style.color='${pdict.sliderContentHoverColor}';"
+                            onmouseout="
+                                this.style.backgroundColor='${pdict.sliderCtaBgColor}';
+                                this.style.color='${pdict.sliderCtaContentColor}';"
+                            data-bs-toggle="collapse" href="#wayfinder5Slider" role="button" aria-expanded="false" aria-controls="wayfinder5Slider"
+                            >
+                            <isprint value="${pdict.sliderCalloutText}" encoding="on" />
+                            <isif condition="${!empty(pdict.sliderLinkUrls)}">
+                                <isinlinesvg svg_src="icon-toggle" svg_width="10"/>
+                            </isif>
+                        </a>
+                        <div class="collapse links" id="wayfinder5Slider">
+                            <isif condition="${!empty(pdict.sliderLinkUrls)}">
+                                <isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+                                <isloop items="${pdict.sliderLinkUrls}" var="cta" status="loopstatus">
+                                    <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                        <isprint value="${cta.name}" encoding="off" />
+                                    </a>
+                                </isloop>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+                <div class="wayfinder-slide order-1 position-relative">
+                    <div id="wayfinder-carousel" class="wayfinder-carousel">
+                        <div class="carousel-item active" >
+                            <img class="photo-tile-image image-fluid" src="${pdict.sliderImage1.src.mobile}"
+                                style="--focal-point-x:${pdict.sliderImage1.focalPointX}; --focal-point-y:${pdict.sliderImage1.focalPointY}"
+                                <isif condition="${pdict.sliderImage1.alt}">alt="${pdict.sliderImage1.alt}"
+                                title="${pdict.sliderImage1.alt}"</isif>
+                            />
+                        </div>
+                        <div class="carousel-item">
+                            <img class="photo-tile-image image-fluid" src="${pdict.sliderImage2.src.mobile}"
+                                style="--focal-point-x:${pdict.sliderImage2.focalPointX}; --focal-point-y:${pdict.sliderImage2.focalPointY}"
+                                <isif condition="${pdict.sliderImage2.alt}">alt="${pdict.sliderImage2.alt}"
+                                title="${pdict.sliderImage2.alt}"</isif>
+                            />
+                        </div>
+                        <div class="carousel-item">
+                            <img class="photo-tile-image image-fluid" src="${pdict.sliderImage3.src.mobile}"
+                                style="--focal-point-x:${pdict.sliderImage3.focalPointX}; --focal-point-y:${pdict.sliderImage3.focalPointY}"
+                                <isif condition="${pdict.sliderImage3.alt}">alt="${pdict.sliderImage3.alt}"
+                                title="${pdict.sliderImage3.alt}"</isif>
+                            />
+                        </div>
+                    </div>
+                    <div class="slick-play-controls">
+                        <a href="javascript:;" class="slick-play-control" data-mode="play">
+                            <isinlinesvg svg_src="icon-pause" svg_width="12"/>
+                            <isinlinesvg svg_src="icon-play" svg_width="16"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,285 @@
+{
+    "name": "Wayfinder Block 2 (Single image Full Width)",
+    "description": "Wayfinder Block version 2 ",
+    "group": "wayfinder",
+    "attribute_definition_groups": [{
+            "id": "images",
+            "name": "Images",
+            "attribute_definitions": [
+                {
+                    "id": "imageDesktop",
+                    "name": "Desktop Image (Full Width)",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageMobile",
+                    "name": "Mobile Image",
+                    "description": "Select a image to be displayed",
+                    "type": "image",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "heading",
+            "name": "Heading",
+            "attribute_definitions": [
+                {
+                    "id": "ctaHeader",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaHeaderStyle",
+                    "name": "HTML header type (Desktop",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "h6"
+                    ],
+                    "default_value": "h1",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaHeaderStyle",
+                    "name": "HTML header type (Mobile)",
+                    "type": "enum",
+                    "values": [
+                        "h1",
+                        "h2",
+                        "h3",
+                        "h4",
+                        "h5",
+                        "h6"
+                    ],
+                    "default_value": "h1",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaHeaderFontColor",
+                    "name": "Text color (Mobile)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaHeaderFontColor",
+                    "name": "Text color (Mobile)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "content",
+            "name": "Call To Action Text Content",
+            "attribute_definitions": [
+                {
+                    "id": "ctaText",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaTextFontColor",
+                    "name": "Text color (Desktop)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaTextFontColor",
+                    "name": "Text color (Mobile)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaTextFontSize",
+                    "name": "Text Size (Desktop)",
+                    "type": "enum",
+                    "values": [
+                        "12",
+                        "14",
+                        "16",
+                        "18",
+                        "20",
+                        "22"
+
+                    ],
+                    "default_value": "12",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaTextFontSize",
+                    "name": "Text Size (Mobile)",
+                    "type": "enum",
+                    "values": [
+                        "12",
+                        "14",
+                        "16",
+                        "18",
+                        "20",
+                        "22"
+
+                    ],
+                    "default_value": "12",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "button",
+            "name":"Call To Action Button",
+            "attribute_definitions": [
+                {
+                    "id": "ctaButtonText",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaButtonLink",
+                    "name": "Redirect Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaButtonFontColor",
+                    "name": "Text Color (Desktop)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaButtonHoverColor",
+                    "name": "Mouseover Text Color (Desktop)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaButtonFontColor",
+                    "name": "Text Color (Mobile)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaButtonHoverColor",
+                    "name": "Mouseover Text Color (Mobile)",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "desktopCtaButtonFontSize",
+                    "name": "Text Size (Desktop)",
+                    "type": "enum",
+                    "values": [
+                        "12",
+                        "14",
+                        "16",
+                        "18",
+                        "20",
+                        "22"
+                    ],
+                    "default_value": "12",
+                    "required": false
+                },
+                {
+                    "id": "mobileCtaButtonFontSize",
+                    "name": "Text Size (Mobile)",
+                    "type": "enum",
+                    "values": [
+                        "12",
+                        "14",
+                        "16",
+                        "18",
+                        "20",
+                        "22"
+                    ],
+                    "default_value": "12",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id":"backGround",
+            "name": "BackGround Styling",
+            "attribute_definitions": [
+                {
+                    "id": "backGroundColor",
+                    "name": "Content Background Color",
+                    "type": "string",
+                    "default_value": "none",
+                    "required": false
+                },
+                {
+                    "id": "backGroundTransparency",
+                    "name": "Content Background Transparency Level",
+                    "type": "enum",
+                    "values": [
+                        "1",
+                        "0.9",
+                        "0.8",
+                        "0.7",
+                        "0.6",
+                        "0.5",
+                        "0.4",
+                        "0.3",
+                        "0.2",
+                        "0.1"
+                    ],
+                    "default_value": "1",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id":"alignment",
+            "name": "Content Alignment",
+            "attribute_definitions": [
+                {
+                    "id": "alignContent",
+                    "name": "Align Content (Desktop)",
+                    "type": "enum",
+                    "values": [
+                        "right",
+                        "top-right",
+                        "botom-right",
+                        "left",
+                        "top-left",
+                        "bottom-left",
+                        "center",
+                        "top-center",
+                        "bottom-center"
+                    ],
+                    "default_value": "right",
+                    "required": false
+                },
+                {
+                    "id": "alignContentMobile",
+                    "name": "Align Content (Mobile)",
+                    "type": "enum",
+                    "values": [
+                        "top",
+                        "center",
+                        "bottom"
+                    ],
+                    "default_value": "center",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

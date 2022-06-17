@@ -1,0 +1,99 @@
+<div class="photo-tile-container way-finder-block-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 image-main p-0">
+                <img class="image-fluid d-none d-lg-block"
+                    src="${pdict.imageLarge.src.desktop}"
+                    width="100%"
+                    style="--focal-point-x:${pdict.imageLarge.focalPointX};
+                        --focal-point-y:${pdict.imageLarge.focalPointY};"
+                    <isif condition="${pdict.imageLarge.alt}">alt="${pdict.imageLarge.alt}" title="${pdict.imageLarge.alt}"</isif>
+                />
+                <img class="image-fluid d-none d-sm-block d-lg-none"
+                    src="${pdict.imageLarge.src.tablet}"
+                    width="100%"
+                    style="--focal-point-x:${pdict.imageLarge.focalPointX};
+                        --focal-point-y:${pdict.imageLarge.focalPointY}"
+                    <isif condition="${pdict.imageLarge.alt}">alt="${pdict.imageLarge.alt}" title="${pdict.imageLarge.alt}"</isif>
+                />
+                <isset name="mobileImage" value="${pdict.imageMedium ? pdict.imageMedium : pdict.imageLarge}" scope="page" />
+                <img class="image-fluid d-md-none d-sm-none d-block"
+                    src="${mobileImage.src.desktop}"
+                    width="100%"
+                    style="--focal-point-x:${mobileImage.focalPointX};
+                        --focal-point-y:${mobileImage.focalPointY}"
+                    <isif condition="${mobileImage.alt}">alt="${mobileImage.alt}" title="${mobileImage.alt}"</isif>
+                />
+                <div class="contents d-none d-lg-block d-sm-block ${pdict.alignmentDesktop}"
+                    style="background:${pdict.backGroundColor};
+                        opacity:${pdict.transparencyLevel}"
+                    >
+                    <div class="mobile text-content m-2 m-lg-4 text-center">
+                        <div class="content-primary" style="color: ${pdict.headingFontColorDesktop}">
+                            <${pdict.headingStyleDesktop}>
+                                <isprint value="${pdict.heading}" encoding="off" />
+                            </${pdict.headingStyleDesktop}>
+                        </div>
+                        <div class="content-secondary pt-1"
+                            style="color: ${pdict.ctaTextFontColorDesktop};
+                                font-size:${pdict.ctaTextFontSizeDesktop}px;"
+                            >
+                            <isprint value="${pdict.textContent}" encoding="off" />
+                        </div>
+                        <div class="content-button pt-2">
+                            <a class="btn btn-outline-primary"
+                                style="font-size:${pdict.buttonFontSizeDesktop}px;
+                                    border:1px solid ${pdict.buttonFontColorDesktop};
+                                    color: ${pdict.buttonFontColorDesktop}"
+                                onmouseover="
+                                    this.style.color='${pdict.buttonHoverColorDesktop}';
+                                    this.style.border='1px solid ${pdict.buttonHoverColorDesktop}';"
+                                onmouseout="
+                                    this.style.color='${pdict.buttonFontColorDesktop}';
+                                    this.style.border='1px solid ${pdict.buttonFontColorDesktop}'"
+                                href="${pdict.buttonLink}"
+                                >
+                                <isprint value="${pdict.buttonText}" encoding="off" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contents d-lg-none d-sm-none ${pdict.alignmentMobile}"
+                    style="background:${pdict.backGroundColor};
+                        opacity:${pdict.transparencyLevel}"
+                    >
+                    <div class="desktop text-content m-2 m-lg-4 text-center">
+                        <div class="content-primary" style="color: ${pdict.headingFontColorMobile}">
+                            <${pdict.headingStyleMobile}>
+                                <isprint value="${pdict.heading}" encoding="off" />
+                            </${pdict.headingStyleMobile}>
+                        </div>
+                        <div class="content-secondary pt-1"
+                            style="color: ${pdict.ctaTextFontColorMobile};
+                                font-size:${pdict.ctaTextFontSizeMobile}px;"
+                            >
+                            <isprint value="${pdict.textContent}" encoding="off" />
+                        </div>
+                        <div class="content-button pt-2">
+                            <a class="btn btn-outline-primary"
+                                style="font-size:${pdict.buttonFontSizeMobile}px;
+                                    border:1px solid ${pdict.buttonFontColorMobile};
+                                    color: ${pdict.buttonFontColorMobile}"
+                                onmouseover="
+                                    this.style.color='${pdict.buttonHoverColorMobile}';
+                                    this.style.border='1px solid ${pdict.buttonHoverColorMobile}';"
+                                onmouseout="
+                                    this.style.color='${pdict.buttonFontColorMobile}';
+                                    this.style.border='1px solid ${pdict.buttonFontColorMobile}';"
+                                href="${pdict.buttonLink}"
+                                >
+                                <isprint value="${pdict.buttonText}" encoding="off" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

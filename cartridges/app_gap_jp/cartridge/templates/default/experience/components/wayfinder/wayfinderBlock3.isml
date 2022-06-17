@@ -1,0 +1,81 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="photo-tile-container  way-finder-block-3 border-top border-bottom" style="background:${pdict.backGroundColor}">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8 p-4 border-end">
+                <figure class="photo-tile-figure m-0">
+                    <picture>
+                        <source srcset="${pdict.primaryImage.src.mobile}" media="(min-width: 300px)"/>
+                        <source srcset="${pdict.primaryImage.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.primaryImage.src.desktop}" media="(min-width: 1024px)"/>
+                        <img
+                            class="photo-tile-image image-fluid"
+                            src="${pdict.primaryImage.src.mobile}"
+                            style="--focal-point-x:${pdict.primaryImage.focalPointX}; --focal-point-y:${pdict.primaryImage.focalPointY}"
+                            <isif condition="${pdict.primaryImage.alt}">alt="${pdict.primaryImage.alt}" title="${pdict.primaryImage.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+                <div class="buttons pt-3 text-center text-lg-end">
+                    <a class="btn d-block d-lg-inline-block"
+                        style="color: ${pdict.primaryTextColor};background: ${pdict.primaryBgColor};"
+                        onmouseover="
+                            this.style.backgroundColor='${pdict.primaryBgHoverColor}';
+                            this.style.color='${pdict.primaryTextHoverColor}'"
+                        onmouseout="
+                            this.style.backgroundColor='${pdict.primaryBgColor}';
+                            this.style.color='${pdict.primaryTextColor}';"
+                        href="${pdict.primaryLinkUrl}"
+                        >
+                        <isprint value="${pdict.primaryText}" encoding="on" />
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4 p-4">
+                <figure class="photo-tile-figure m-0">
+                    <picture>
+                        <source srcset="${pdict.secondaryImage.src.mobile}" media="(min-width: 300px)"/>
+                        <source srcset="${pdict.secondaryImage.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.secondaryImage.src.desktop}" media="(min-width: 1024px)"/>
+                        <img
+                            class="photo-tile-image image-fluid"
+                            src="${pdict.secondaryImage.src.mobile}"
+                            style="--focal-point-x:${pdict.secondaryImage.focalPointX}; --focal-point-y:${pdict.secondaryImage.focalPointY}"
+                            <isif condition="${pdict.secondaryImage.alt}">alt="${pdict.secondaryImage.alt}" title="${pdict.secondaryImage.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+                <div class="buttons pt-3">
+                    <div class="btn-list">
+                        <a class="btn d-block d-lg-inline-block collapsed"
+                            style="color: ${pdict.secondaryTextColor};background: ${pdict.secondaryBgColor};"
+                            onmouseover="
+                                this.style.backgroundColor='${pdict.secondaryBgHoverColor}';
+                                this.style.color='${pdict.secondaryTextHoverColor}';"
+                            onmouseout="
+                                this.style.backgroundColor='${pdict.secondaryBgColor}';
+                                this.style.color='${pdict.secondaryTextColor}';"
+                            data-bs-toggle="collapse" href="#wf3" role="button" aria-expanded="false" aria-controls="wf3"
+                            >
+                            <isprint value="${pdict.secondaryText}" encoding="on" />
+                            <isif condition="${!empty(pdict.secondaryLinkUrls)}">
+                                <isinlinesvg svg_src="icon-toggle" svg_width="10"/>
+                            </isif>
+                        </a>
+                        <div class="collapse links" id="wf3">
+                            <isif condition="${!empty(pdict.secondaryLinkUrls)}">
+                                <isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+                                <isloop items="${pdict.secondaryLinkUrls}" var="cta" status="loopstatus">
+                                    <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                        <isprint value="${cta.name}" encoding="off" />
+                                    </a>
+                                </isloop>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

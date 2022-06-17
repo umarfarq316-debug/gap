@@ -1,0 +1,67 @@
+{
+    "name": "Wayfinder Block 1 (Single image centered)",
+    "description": "Wayfinder Block version 1",
+    "group": "wayfinder",
+    "attribute_definition_groups": [
+		{
+            "id": "images",
+            "name": "Images",
+            "attribute_definitions": [
+				{
+					"id": "image",
+					"name": "Primary Image",
+					"description": "Select a image to be displayed",
+					"type": "image",
+					"required": true
+				}
+			]
+        },
+        {
+            "id": "cta",
+            "name": "Call To Action",
+            "attribute_definitions": [
+				{
+                    "id": "text",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+				{
+                    "id": "link",
+                    "name": "Link URL",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "backGroundColor",
+                    "name": "Content Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "backGroundColorOnHover",
+                    "name": "Mouseover Background Color",
+                    "type": "string",
+                    "default_value": "#000000",
+                    "required": false
+                },
+                {
+                    "id": "fontColor",
+                    "name": "Text color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                },
+                {
+                    "id": "fontColorOnHover",
+                    "name": "Mouseover Text color",
+                    "type": "string",
+                    "default_value": "#ffffff",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

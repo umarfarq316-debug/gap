@@ -75,3 +75,15 @@
         display: none !important;
     }
 }
+
+.slick-play-controls {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 1.6rem;
+
+    svg {
+        .d {
+            fill: $black;
+        }
+    }
+}
