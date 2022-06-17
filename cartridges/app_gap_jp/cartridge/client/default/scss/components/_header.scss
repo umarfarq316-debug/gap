@@ -100,12 +100,15 @@ header {
                 height: rem-calc(32);
             }
 
-            .header-promotion {
-                .overlay-dialog-trigger {
-                    &:hover {
-                        color: $white;
-                    }
-                }
+        }
+
+        .header-promotion .overlay-dialog-trigger {
+            color: $white;
+            text-decoration: none;
+            font-weight: bold;
+            
+            span {
+                text-decoration: underline;
             }
         }
     }
