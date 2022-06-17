@@ -1,0 +1,11 @@
+.reset {
+    line-height: rem-calc(20);
+
+    @include media-breakpoint-up(lg) {
+        line-height: rem-calc(24);
+    }
+
+    span {
+        color: $ivory;
+    }
+}
