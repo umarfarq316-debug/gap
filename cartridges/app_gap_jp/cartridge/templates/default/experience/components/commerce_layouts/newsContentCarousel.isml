@@ -4,34 +4,38 @@
 </isscript>
 
 <div class="content-carousel">
-    <div class="carousel-title">
-        <isif condition="${pdict.title}">
-            <h4>
-                <isprint value="${pdict.title}" encoding="on" />
-            </h4>
-        </isif>
+    <div class="container px-2 px-lg-6">
+        <div class="carousel-title">
+            <isif condition="${pdict.title}">
+                <h4>
+                    <isprint value="${pdict.title}" encoding="on" />
+                </h4>
+            </isif>
 
-        <isif condition="${pdict.CTAButton}">
-            <a href="${pdict.CTAlink}" class="btn btn-outline-primary view-more d-none d-lg-block">
-                <isprint value="${pdict.CTAButton}" encoding="on" />
-            </a>
-        </isif>
+            <isif condition="${pdict.CTAButton}">
+                <a href="${pdict.CTAlink}" class="btn btn-outline-primary view-more d-none d-lg-block">
+                    <isprint value="${pdict.CTAButton}" encoding="on" />
+                </a>
+            </isif>
+        </div>
     </div>
 
-    <div id="${pdict.id}"
-        class="carousel slick-carousel"
-        data-slick="${JSON.stringify(pdict.carouselConfig)}"
-    >
+    <div class="container-full pt-1 pt-lg-2">
+        <div id="${pdict.id}"
+            class="carousel slick-carousel"
+            data-slick="${JSON.stringify(pdict.carouselConfig)}"
+        >
 
-        <isprint value="${pdict.regions.slides.render()}" encoding="off"/>
+            <isprint value="${pdict.regions.slides.render()}" encoding="off"/>
 
-        <isif condition="${pdict.CTAButton}">
-            <a href="${pdict.CTAlink}" class="btn btn-outline-primary view-more d-lg-none">
-                <isprint value="${pdict.CTAButton}" encoding="on" />
-            </a>
-        </isif>
+            <isif condition="${pdict.CTAButton}">
+                <a href="${pdict.CTAlink}" class="btn btn-outline-primary view-more d-lg-none">
+                    <isprint value="${pdict.CTAButton}" encoding="on" />
+                </a>
+            </isif>
 
-        <div class="dot-controls"></div>
-        <div class="arrow-controls"></div>
+            <div class="dot-controls"></div>
+            <div class="arrow-controls"></div>
+        </div>
     </div>
 </div>

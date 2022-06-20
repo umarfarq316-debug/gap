@@ -50,9 +50,15 @@ $container-max-widths: (
 ) !default;
 $grid-gutter-widths: (
     xs: 32px,
-    md: 48px
+    md: 48px,
+    lg: 48px,
+    xl: 48px,
+    xxl: 48px
 );
 $grid-gutter-width: map-get($grid-gutter-widths, xs);
+$container-empty-space-lg: calc(map-get($grid-gutter-widths, lg) / 2 + ((100vw - (100vw - 100%)) - map-get($container-max-widths, lg)) / 2);
+$container-empty-space-xl: calc(map-get($grid-gutter-widths, xl) / 2 + ((100vw - (100vw - 100%)) - map-get($container-max-widths, xl)) / 2);
+$container-empty-space-xxl: calc(map-get($grid-gutter-widths, xxl) / 2 + ((100vw - (100vw - 100%)) - map-get($container-max-widths, xxl)) / 2);
 $spacer: 8px;
 $spacers: (
     0: 0,

@@ -20,6 +20,20 @@
 
     .slick-carousel {
         .slick-list {
+            padding-left: calc($grid-gutter-width / 2);
+
+            @include media-breakpoint-up(lg) {
+                padding-left: calc($container-empty-space-lg + 2.4rem);
+            }
+
+            @include media-breakpoint-up(xl) {
+                padding-left: calc($container-empty-space-xl + 2.4rem);
+            }
+
+            @include media-breakpoint-up(xxl) {
+                padding-left: calc($container-empty-space-xxl + 2.4rem);
+            }
+
             .slick-slide {
                 padding: 0 rem-calc(12);
                 box-sizing: border-box;
@@ -66,14 +80,6 @@
 .news-content-tile {
     h5 {
         font-weight: 400;
-    }
-
-    .tile-img {
-        padding: rem-calc(8) 0;
-
-        @include media-breakpoint-up(lg) {
-            padding: rem-calc(16) 0;
-        }
     }
 
     .description {
