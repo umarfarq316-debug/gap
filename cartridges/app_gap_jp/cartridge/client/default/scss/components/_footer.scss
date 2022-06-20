@@ -172,6 +172,14 @@ footer {
     }
 }
 
+.modal-backdrop {
+    z-index: 1010;
+
+    &.promo-backdrop {
+        z-index: 99;
+    }
+}
+
 .modal .modal-dialog {
     .details-heading {
         color: $cyprus;
@@ -199,6 +207,11 @@ footer {
     padding: rem-calc(8);
     position: fixed;
     right: rem-calc(16);
+    z-index: 1999;
+
+    @include media-breakpoint-down(lg) {
+        bottom: 5rem;
+    }
 
     &.show {
         display: block;
