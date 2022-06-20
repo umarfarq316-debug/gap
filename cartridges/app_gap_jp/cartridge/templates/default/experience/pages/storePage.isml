@@ -10,9 +10,7 @@
         <div class="hero-banner">
             <isprint value="${pdict.regions.heroBanner.setClassName("col-12").render()}" encoding="off" />
         </div>
-        <div class="row">
-            <isprint value="${pdict.regions.main.setClassName("main-content").render()}" encoding="off" />
-        </div>
+        <isprint value="${pdict.regions.main.setClassName("main-content").render()}" encoding="off" />
         <div class="brand-points">
             <isprint value="${pdict.regions.brandPoints.setClassName("col-12").render()}" encoding="off" />
         </div>
