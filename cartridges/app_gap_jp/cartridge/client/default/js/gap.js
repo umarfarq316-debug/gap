@@ -17,6 +17,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/header"));
     processInclude(require("./components/footer"));
     processInclude(require("./components/slick"));
+    processInclude(require("./components/heroBanner"));
     processInclude(require("./footer/promoDrawer"));
 });
 

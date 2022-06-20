@@ -1,0 +1,48 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div id="${pdict.id}" class="brandPoints">
+    <div class="hero-banner-img">
+        <isif condition="${pdict.imageDesktop} ">
+            <a href="${pdict.CTALink1}">
+                <picture class="d-block w-100 position-relative">
+                    <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
+                    <img
+                        class="image-fluid w-100 bnr-image"
+                        src="${pdict.imageMobile.src.mobile}"
+                        alt="${pdict.alt}"
+                    />
+                </picture>
+            </a>
+        </isif>
+        <div class="banner-title-description">
+            <isif condition="${pdict.overlayTextTitle}">
+                <div class="banner-text-title" style="color: ${pdict.textColor}; text-align: ${pdict.textAlignment};">
+                    <isprint value="${pdict.overlayTextTitle}" encoding="off" />
+                </div>
+            </isif>
+            <isif condition="${pdict.overlayTextDescription}">
+                <p class="banner-text-description" style="font-size : ${pdict.textDescriptionSize}px;">
+                    <isprint value="${pdict.overlayTextDescription}" encoding="off" />
+                </p>
+            </isif>
+
+            <div class="banner-button-section">
+                <isif condition="${pdict.CTALink1 && pdict.CTAText1}">
+                    <a href="${pdict.CTALink1}" class="btn btn-sm banner-button" style="color : ${pdict.CTATextColor}; background-color: ${pdict.CTABackgroundColor}; font-size : ${pdict.CTATextSize}px;">
+                        <isprint value="${pdict.CTAText1}" encoding="on" />
+                        <span class="svg-icon icon svg-wrapper svg-icon-plus plus-icon-svg">
+                            <isinlinesvg svg_src="icon-plus" svg_width="14" />
+                        </span>
+                    </a>
+                </isif>
+                <isif condition="${pdict.CTALink2 && pdict.CTAText2}">
+                    <a href="${pdict.CTALink2}" class="btn btn-sm banner-button" style="color : ${pdict.CTATextColor}; background-color: ${pdict.CTABackgroundColor}; font-size : ${pdict.CTATextSize}px;">
+                        <isprint value="${pdict.CTAText2}" encoding="on" />
+                        <span class="svg-icon icon svg-wrapper svg-icon-plus plus-icon-svg">
+                            <isinlinesvg svg_src="icon-plus" svg_width="14" />
+                        </span>
+                    </a>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

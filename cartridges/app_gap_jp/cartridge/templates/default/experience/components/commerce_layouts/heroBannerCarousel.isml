@@ -1,0 +1,33 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addCss("/css/experience/components/commerceLayouts/carousel.css");
+    assets.addJs("/js/carousel.js");
+</isscript>
+
+<div class="simple-carousel">
+    <isif condition="${pdict.isAutoplay}">
+        <input type="hidden" name="is-auto-play" class="is-auto-play" value="${pdict.isAutoplay}" />
+        <div class="autoplay-button autoplay-play ${pdict.isAutoplay ? 'd-none' : ''}">
+            <span class="svg-icon icon svg-wrapper">
+                <isinlinesvg svg_src="icon-play-o" svg_width="40" />
+            </span>
+        </div>
+        <div class="autoplay-button autoplay-pause ${!pdict.isAutoplay ? 'd-none' : ''}">
+            <span class="svg-icon icon svg-wrapper">
+                <isinlinesvg svg_src="icon-pause-o" svg_width="40" />
+            </span>
+        </div>
+    </isif>
+
+    <div id="${pdict.id}"
+        class="carousel slick-carousel"
+        data-slick="${JSON.stringify(pdict.carouselConfig)}"
+    >
+
+        <isprint value="${pdict.regions.slides.render()}" encoding="off"/>
+
+        <div class="dot-controls"></div>
+        <div class="arrow-controls"></div>
+    </div>
+</div>

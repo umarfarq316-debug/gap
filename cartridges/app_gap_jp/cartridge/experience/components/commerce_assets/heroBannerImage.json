@@ -1,0 +1,112 @@
+{
+    "name": "Hero Banner Image",
+    "description": "this asset is used to display brand points",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "heroBannerConfigurations",
+    "name": "Hero Banner Image Configs",
+    "description": "Hero Banner Image",
+    "attribute_definitions": [
+        {
+        "id": "imageDesktop",
+        "name": "Desktop Image",
+        "type": "image",
+        "required": true
+        },
+        {
+        "id": "imageMobile",
+        "name": "Mobile Image",
+        "type": "image",
+        "required": false
+        },
+        {
+        "id": "alt",
+        "name": "Image Alt Text",
+        "description": "The image alt text shown by the component.",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "overlayTextTitle",
+        "name": "Banner Overlay Title",
+        "type": "markup",
+        "required": false
+        },
+        {
+        "id": "overlayTextDescription",
+        "name": "Banner Overlay Description",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "textColor",
+        "name": "Text Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "textAlignment",
+        "name": "Text Alignment",
+        "type": "enum",
+        "values": ["left","right","center"],
+        "required": false
+        },
+        {
+        "id": "textDescriptionSize",
+        "name": "Description Text Size",
+        "type": "enum",
+        "values": [10,12,14,16,18,20],
+        "required": false
+        },
+        {
+        "id": "CTALink1",
+        "name": "CTA button 1 redirect url",
+        "type": "url",
+        "required": false
+        },
+        {
+        "id": "CTAText1",
+        "name": "CTA button 1 text",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTALink2",
+        "name": "CTA button 2 redirect url",
+        "type": "url",
+        "required": false
+        },
+        {
+        "id": "CTAText2",
+        "name": "CTA button 2 text",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTATextSize",
+        "name": "Text Size For CTA Button Text",
+        "type": "enum",
+        "values": [10,12,14,16,18,20],
+        "required": false
+        },
+        {
+        "id": "CTATextColor",
+        "name": "Button Text Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTABackgroundColor",
+        "name": "Button Background Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        }
+    ]
+    }
+],
+"region_definitions": []
+}
