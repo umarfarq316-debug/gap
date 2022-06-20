@@ -13,26 +13,28 @@ module.exports = {
 
         var $feedbackDiv = form.find(".custom-feedback");
 
-        $feedbackDiv.append(message);
-        form.addClass("error-state");
-
-        if (responseSuccess) {
-            form.addClass("success-state");
-            form.removeClass("error-state");
-            button.removeAttr("disabled");
-        } else {
-            form.removeClass("success-state");
+        if ($feedbackDiv.length != 0 && $feedbackDiv[0].getInnerHTML().length == 0) {
+            $feedbackDiv.append(message);
             form.addClass("error-state");
-        }
 
-        setTimeout(function () {
-            $feedbackDiv.html("");
-            if (form.hasClass("success-state")) {
-                form.removeClass("success-state");
-            } else if (form.hasClass("error-state")) {
+            if (responseSuccess) {
+                form.addClass("success-state");
                 form.removeClass("error-state");
+                button.removeAttr("disabled");
+            } else {
+                form.removeClass("success-state");
+                form.addClass("error-state");
             }
-            button.removeAttr("disabled");
-        }, 2000);
+
+            setTimeout(function () {
+                $feedbackDiv.html("");
+                if (form.hasClass("success-state")) {
+                    form.removeClass("success-state");
+                } else if (form.hasClass("error-state")) {
+                    form.removeClass("error-state");
+                }
+                button.removeAttr("disabled");
+            }, 2000);
+        }
     }
 };
