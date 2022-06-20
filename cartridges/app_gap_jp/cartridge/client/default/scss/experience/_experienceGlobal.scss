@@ -21,6 +21,7 @@
     .slick-carousel {
         .slick-list {
             padding-left: calc($grid-gutter-width / 2);
+            padding-right: calc($grid-gutter-width / 2);
 
             @include media-breakpoint-up(lg) {
                 padding-left: calc($container-empty-space-lg + 2.4rem);
@@ -117,7 +118,9 @@
             background-color: $transparent;
             border-color: $white;
             color: $white;
+            margin: 0 1rem;
             min-width: 42%;
+            word-break: break-all;
 
             @include media-breakpoint-up(lg) {
                 padding: rem-calc(14) rem-calc(16);

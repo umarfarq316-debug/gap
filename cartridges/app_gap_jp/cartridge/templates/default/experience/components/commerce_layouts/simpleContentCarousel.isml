@@ -5,15 +5,16 @@
 </isscript>
 
 <div class="simple-carousel">
+    <div class="container">
+        <div id="${pdict.id}"
+            class="carousel slick-carousel"
+            data-slick="${JSON.stringify(pdict.carouselConfig)}"
+        >
 
-    <div id="${pdict.id}"
-        class="carousel slick-carousel"
-        data-slick="${JSON.stringify(pdict.carouselConfig)}"
-    >
+            <isprint value="${pdict.regions.slides.render()}" encoding="off"/>
 
-        <isprint value="${pdict.regions.slides.render()}" encoding="off"/>
-
-        <div class="dot-controls"></div>
-        <div class="arrow-controls"></div>
+            <div class="dot-controls"></div>
+            <div class="arrow-controls"></div>
+        </div>
     </div>
 </div>
