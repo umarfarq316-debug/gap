@@ -465,9 +465,11 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     }
 }
 
-.svg-icon-right-simple {
-    @include media-breakpoint-up(lg) {
-        display: none;
+header {
+    .svg-icon-right-simple {
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
     }
 }
 

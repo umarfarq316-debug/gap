@@ -1,0 +1,21 @@
+{
+    "name": "Breadcrumbs",
+    "description": "Display Breadcrumbs",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "breadrumbConfig",
+    "name": "Breadcrumbs Config",
+    "attribute_definitions": [
+        {
+        "id": "categoryId",
+        "name": "Category ID",
+        "description": "Enter the category id of the current category",
+        "type": "string",
+        "required": true
+        }
+    ]
+    }
+],
+"region_definitions": []
+}

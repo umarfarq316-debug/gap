@@ -1,0 +1,33 @@
+.breadcrumbs {
+    margin: rem-calc(16 0);
+
+    @include media-breakpoint-up(lg) {
+        margin: rem-calc(16 0 16 24);
+    }
+
+    .breadcrumbs-item {
+        text-decoration: none;
+        padding: rem-calc(0 0 0 10);
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        color: $davy;
+
+        &.base-link {
+            padding-right: rem-calc(10);
+            padding-left: 0;
+        }
+    }
+
+    .breadcrumbs-title {
+        font-size: rem-calc(28);
+        line-height: rem-calc(40);
+        color: $nero;
+        margin: rem-calc(6 0);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem-calc(45);
+            line-height: rem-calc(56);
+            margin: rem-calc(16 0);
+        }
+    }
+}

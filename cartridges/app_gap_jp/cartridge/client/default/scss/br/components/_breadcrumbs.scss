@@ -1,0 +1,17 @@
+.breadcrumbs {
+    .breadcrumbs-item {
+        color: $scorpion;
+    }
+
+    .breadcrumbs-title {
+        color: $ivory;
+
+        @include media-breakpoint-down(lg) {
+            font-size: rem-calc(23);
+            line-height: rem-calc(32);
+            margin: rem-calc(24 0);
+            text-align: center;
+            width: 100%;
+        }
+    }
+}

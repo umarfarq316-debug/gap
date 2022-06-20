@@ -1,0 +1,31 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
+<isset name="customPreferenceId" value="${"enableBreadcrumbs" + pdict.brandId}" scope="page" />
+<isif condition="${Site.getCurrent().getCustomPreferenceValue(customPreferenceId)}">
+    <div id="${pdict.id}" class="breadcrumbs">
+        <isset name="listLength" value="${pdict.breadcrumbList.length}" scope="page" />
+        <isloop items="${pdict.breadcrumbList}" var="breadcrumb" status="loopStatus" >
+            <isset name="breadcrumbName" value="${breadcrumb.split("||")[0]}" scope="page" />
+            <isset name="breadcrumbLink" value="${breadcrumb.split("||")[1]}" scope="page" />
+            <isif condition="${breadcrumbLink && !loopStatus.index == listLength-1}">
+                <a href="${breadcrumbLink}" class="d-inline-block base-link breadcrumbs-item">
+                    <isprint value="${breadcrumbName}" encoding="on" />
+                </a>
+            <iselse>
+                <span class="d-inline-block breadcrumbs-item">
+                    <isprint value="${breadcrumbName}" encoding="on" />
+                </span>
+            </isif>
+            <isif condition="${!loopStatus.index == listLength - 1 }">
+                <div class="separator d-inline-block">
+                    <isinlinesvg svg_src="icon-right-simple" svg_width="5">
+                </div>
+            </isif>
+            <isif condition="${loopStatus.index == listLength-1}">
+                <span class="d-block breadcrumbs-title">
+                    <isprint value="${breadcrumbName}" encoding="on" />
+                </span>
+            </isif>
+        </isloop>
+    </div>
+</isif>
