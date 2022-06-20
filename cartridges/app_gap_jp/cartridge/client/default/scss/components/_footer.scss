@@ -172,6 +172,23 @@ footer {
     }
 }
 
+.modal .modal-dialog {
+    .details-heading {
+        color: $cyprus;
+        font-size: rem-calc(16);
+        font-weight: 700;
+        line-height: rem-calc(24);
+        margin-bottom: rem-calc(16);
+    }
+    
+    .details-content {
+        color: $tundora;
+        font-weight: 400;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+    }
+}
+
 .back-to-top {
     background-color: $back-to-top-bg;
     border: 0;

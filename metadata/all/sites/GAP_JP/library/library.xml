@@ -9564,9 +9564,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;/*&amp;nbsp;表示価格より30%OFF&amp;nbsp;*/&lt;br /&gt;&#13;
-&lt;br /&gt;&#13;
-/* この特典は、2022年3月26日 (日本時間0時00分) から 2022年4月3日 (日本時間23時59分) までの期間中、日本国内への配送のものが対象になります。セール商品、一部商品は対象外です。今回ご購入された商品のみに適用され、配送料やお直し代金、前回ご購入された商品等には適用されません。また、他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。上記キャンペーンの期間／内容は、予告なく変更・終了する場合があります。予めご了承ください。 */&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;details-heading&quot;&gt;/*&amp;nbsp;表示価格より30%OFF&amp;nbsp;*/&lt;/p&gt;&#13;&lt;p class=&quot;details-content&quot;&gt;/* この特典は、2022年3月26日 (日本時間0時00分) から 2022年4月3日 (日本時間23時59分) までの期間中、日本国内への配送のものが対象になります。セール商品、一部商品は対象外です。今回ご購入された商品のみに適用され、配送料やお直し代金、前回ご購入された商品等には適用されません。また、他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。上記キャンペーンの期間／内容は、予告なく変更・終了する場合があります。予めご了承ください。 */&lt;/p&gt;</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>
@@ -9580,9 +9578,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;/*&amp;nbsp;表示価格より30%OFF&amp;nbsp;*/&lt;br /&gt;&#13;
-&lt;br /&gt;&#13;
-/* この特典は、2022年3月26日 (日本時間0時00分) から 2022年4月3日 (日本時間23時59分) までの期間中、日本国内への配送のものが対象になります。セール商品、一部商品は対象外です。今回ご購入された商品のみに適用され、配送料やお直し代金、前回ご購入された商品等には適用されません。また、他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。上記キャンペーンの期間／内容は、予告なく変更・終了する場合があります。予めご了承ください。 */&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;details-heading&quot;&gt;/*&amp;nbsp;表示価格より30%OFF&amp;nbsp;*/&lt;/p&gt;&#13;&lt;p class=&quot;details-content&quot;&gt;/* この特典は、2022年3月26日 (日本時間0時00分) から 2022年4月3日 (日本時間23時59分) までの期間中、日本国内への配送のものが対象になります。セール商品、一部商品は対象外です。今回ご購入された商品のみに適用され、配送料やお直し代金、前回ご購入された商品等には適用されません。また、他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。上記キャンペーンの期間／内容は、予告なく変更・終了する場合があります。予めご了承ください。 */&lt;/p&gt;</custom-attribute>
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="promotion-drawer"/>

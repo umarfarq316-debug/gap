@@ -31,10 +31,13 @@ footer {
 
             .promotion-heading {
                 font-size: rem-calc(14);
+                font-weight: 500;
+                line-height: rem-calc(24);
             }
 
             .promotion-subheading {
                 font-size: rem-calc(9);
+                line-height: rem-calc(12);
             }
 
             p {
@@ -101,14 +104,18 @@ footer {
                 text-decoration: none;
                 color: $nero;
                 font-size: rem-calc(12);
-                padding: rem-calc(9) rem-calc(5);
+                line-height: rem-calc(16);
+                padding: rem-calc(8);
                 height: rem-calc(32);
             }
 
             .promo-overlay {
                 height: rem-calc(32);
                 color: $nero;
-                padding: rem-calc(5);
+                font-size: rem-calc(12);
+                font-weight: 400;
+                line-height: rem-calc(16);
+                padding: rem-calc(8);
                 margin-bottom: 0;
                 background: transparent;
             }
