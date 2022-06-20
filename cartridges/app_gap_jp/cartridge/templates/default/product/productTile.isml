@@ -18,6 +18,12 @@
         <isif condition="${pdict.display.ratings !== false}">
             <isinclude template="product/productTileFooter" />
         </isif>
+
+        <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
+            <a href="#" class="wishlist-link">
+                <isinlinesvg svg_src="icon-heart" svg_width="16"/>
+            </a>
+        </isif>
     </div>
     <!-- END_dwmarker -->
 </div>

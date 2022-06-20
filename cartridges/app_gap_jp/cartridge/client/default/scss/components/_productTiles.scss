@@ -5,6 +5,7 @@
 .product-tile {
     border: 0;
     margin-bottom: 0;
+    position: relative;
 
     @include media-breakpoint-down(md) {
         min-height: 23.4375em;
@@ -147,5 +148,16 @@
         border: 0;
         margin: auto;
         vertical-align: top;
+    }
+
+    .wishlist-link {
+        position: absolute;
+        top: 0.4rem;
+        right: 0.4rem;
+
+        @include media-breakpoint-up(lg) {
+            top: 0.8rem;
+            right: 0.8rem;
+        }
     }
 }
