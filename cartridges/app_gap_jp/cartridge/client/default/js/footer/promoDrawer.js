@@ -33,57 +33,59 @@ function showOrHideScroll(expand) {
 }
 
 module.exports = function () {
-    if (!drawerPosition || drawerPosition == "up") {
-        expandOrCollapseDrawer(true);
+    if ($(".promotion-lid").length) {
+        if (!drawerPosition || drawerPosition == "up") {
+            expandOrCollapseDrawer(true);
 
-        if (!drawerPosition) {
-            window.addEventListener("load", function () {
-                setTimeout(function () {
-                    expandOrCollapseDrawer(false);
-                    window.localStorage.setItem("drawerPosition", "down");
-                    showOrHideScroll($("#consent-tracking").length);
-                }, 5000);
-            });
-        }
-    }
-
-    $("body #consent-tracking").on("hidden.bs.modal", function () {
-        afterModelClose();
-    });
-
-    $("body").on("click", ".promo-backdrop", function () {
-        expandOrCollapseDrawer(false);
-    });
-
-    $("body").on("click", ".promotion-lid", function () {
-        var expanded = $(this).attr("aria-expanded") == "true";
-        var drawerState = expanded ? "up" : "down";
-        updateOverlay(expanded);
-        window.localStorage.setItem("drawerPosition", drawerState);
-    });
-
-    $(document).on("click", ".promo-overlay", function (event) {
-        event.preventDefault();
-        $.spinner().start();
-        if ($("body").find("#promotion-overlay").length !== 0) {
-            $("#promotion-overlay").modal("show");
-            $.spinner().stop();
-        } else {
-            var contentUrl = $(this).parent().data("url");
-            if (typeof (contentUrl) != "undefined") {
-                modal.open({
-                    id: "promotion-overlay",
-                    url: contentUrl
+            if (!drawerPosition) {
+                window.addEventListener("load", function () {
+                    setTimeout(function () {
+                        expandOrCollapseDrawer(false);
+                        window.localStorage.setItem("drawerPosition", "down");
+                        showOrHideScroll($("#consent-tracking").length);
+                    }, 5000);
                 });
-                $.spinner().stop();
             }
         }
-        
-        $("#promotion-overlay").on("shown.bs.modal", function () {
-            $("#promotion-overlay .modal-dialog").addClass("modal-dialog-centered");
-            $(".promo-backdrop").addClass("d-none");
-        }).on("hidden.bs.modal", function () {
+
+        $("body #consent-tracking").on("hidden.bs.modal", function () {
             afterModelClose();
         });
-    });
+
+        $("body").on("click", ".promo-backdrop", function () {
+            expandOrCollapseDrawer(false);
+        });
+
+        $("body").on("click", ".promotion-lid", function () {
+            var expanded = $(this).attr("aria-expanded") == "true";
+            var drawerState = expanded ? "up" : "down";
+            updateOverlay(expanded);
+            window.localStorage.setItem("drawerPosition", drawerState);
+        });
+
+        $(document).on("click", ".promo-overlay", function (event) {
+            event.preventDefault();
+            $.spinner().start();
+            if ($("body").find("#promotion-overlay").length !== 0) {
+                $("#promotion-overlay").modal("show");
+                $.spinner().stop();
+            } else {
+                var contentUrl = $(this).parent().data("url");
+                if (typeof (contentUrl) != "undefined") {
+                    modal.open({
+                        id: "promotion-overlay",
+                        url: contentUrl
+                    });
+                    $.spinner().stop();
+                }
+            }
+            
+            $("#promotion-overlay").on("shown.bs.modal", function () {
+                $("#promotion-overlay .modal-dialog").addClass("modal-dialog-centered");
+                $(".promo-backdrop").addClass("d-none");
+            }).on("hidden.bs.modal", function () {
+                afterModelClose();
+            });
+        });
+    }
 };

@@ -984,6 +984,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="imageLink">
+                <display-name xml:lang="x-default">Image Redirect Url</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="overlayButtonText">
                 <display-name xml:lang="x-default">Overlay Button Text</display-name>
                 <type>string</type>
@@ -1060,6 +1069,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="ctaText3"/>
                 <attribute attribute-id="ctaLink3"/>
                 <attribute attribute-id="imagesrc"/>
+                <attribute attribute-id="imageLink"/>
             </attribute-group>
             <attribute-group group-id="Promotion Banner">
                 <display-name xml:lang="x-default">Promotion Banner</display-name>

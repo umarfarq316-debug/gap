@@ -9594,6 +9594,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
             <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imageLink">#</custom-attribute>
             <custom-attribute attribute-id="imagesrc">images/footer/promo-br-tile1.svg</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
@@ -9611,6 +9612,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
             <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imageLink">https://www.gap.co.jp/</custom-attribute>
             <custom-attribute attribute-id="imagesrc">images/footer/promo-tile1.svg</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
@@ -9628,6 +9630,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
             <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imageLink">#</custom-attribute>
             <custom-attribute attribute-id="imagesrc">images/footer/promo-br-tile2.svg</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
@@ -9645,6 +9648,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
             <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imageLink">#</custom-attribute>
             <custom-attribute attribute-id="imagesrc">images/footer/promo-tile2.svg</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
@@ -9662,6 +9666,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
             <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imageLink">#</custom-attribute>
             <custom-attribute attribute-id="imagesrc">images/footer/promo-br-tile3.svg</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
@@ -9679,6 +9684,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="bannerOverlayContentAssetId">promotion-overlay-content</custom-attribute>
             <custom-attribute attribute-id="ctaText1">USE “CODE40”</custom-attribute>
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
+            <custom-attribute attribute-id="imageLink">#</custom-attribute>
             <custom-attribute attribute-id="imagesrc">images/footer/promo-tile3.svg</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>

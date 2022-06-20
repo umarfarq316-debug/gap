@@ -40,7 +40,11 @@
                                 scope="page" />
                             <div class="${promotionTileId} global-overlay-content" >
                                 <isif condition="${promoTileAssetCustomAttributes.imagesrc.absURL}">
-                                    <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
+                                    <div class="promo-tile-image">
+                                        <a href="${promoTileAssetCustomAttributes.imageLink}">
+                                            <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
+                                        </a>
+                                    </div>
                                 </isif>
                                 <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
                                     <isif condition="${promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
