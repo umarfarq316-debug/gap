@@ -16,6 +16,7 @@ module.exports.render = function (context) {
 
     model.title = content.title || null;
     model.bodyText = content.bodyText || null;
+    model.titleColor = content.titleColor || null;
     model.textColor = content.textColor || null;
     model.backgroundColor = content.backgroundColor || null;
     model.bodyTextSize = content.bodyTextSize || null;

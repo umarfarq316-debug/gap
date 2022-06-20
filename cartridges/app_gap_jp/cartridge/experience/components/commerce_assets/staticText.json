@@ -19,6 +19,13 @@
         "required": false
         },
         {
+        "id": "titleColor",
+        "name": "Title Color",
+        "description": "Enter the hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
         "id": "textColor",
         "name": "Text Color",
         "description": "Enter the hex value of the color",
