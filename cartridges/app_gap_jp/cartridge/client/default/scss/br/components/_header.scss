@@ -1,3 +1,27 @@
+.homepage-br {
+    header {
+        color: $white;
+
+        .navbar-header {
+            .header-logo {
+                img.light {
+                    display: block;
+                }
+
+                img.dark {
+                    display: none;
+                }
+            }
+
+            .site-search {
+                input {
+                    color: $white;
+                }
+            }
+        }
+    }
+}
+
 header {
     color: $menu-link-color;
 
@@ -14,17 +38,17 @@ header {
 
         .header-logo {
             img.light {
-                display: block;
+                display: none;
             }
 
             img.dark {
-                display: none;
+                display: block;
             }
         }
     }
 
     &.fixed {
-        color: $ivory;
+        color: $menu-link-color;
 
         .navbar-header {
             background: $white;
@@ -36,7 +60,7 @@ header {
                 img.light {
                     display: none;
                 }
-    
+
                 img.dark {
                     display: block;
                 }
@@ -97,7 +121,7 @@ header {
             width: 33%;
             max-width: none;
         }
-    }       
+    }
 
     .header-logo {
         order: 2;
@@ -122,7 +146,7 @@ header {
         justify-content: space-between;
         width: 28%;
         max-width: rem-calc(100);
-        
+
         @include media-breakpoint-up(sm) {
             max-width: rem-calc(116);
         }
@@ -178,8 +202,8 @@ header {
 
         .site-search {
             input {
-                color: $white;
-                border-bottom: rem-calc(1) solid $white;
+                color: $search-input-color;
+                border-bottom: rem-calc(1) solid $lavender-gray;
                 border-radius: 0;
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
@@ -198,7 +222,7 @@ header {
                 right: 0;
                 cursor: pointer;
             }
-            
+
             .reset-button {
                 display: none !important;
             }
@@ -210,13 +234,13 @@ header {
             @include media-breakpoint-down(lg) {
                 width: 100%;
             }
-            
+
             .search-results {
                 margin-left: rem-calc(15);
             }
         }
     }
-    
+
     .search-link {
         .modal .modal-dialog {
             @include media-breakpoint-down(lg) {
@@ -240,7 +264,7 @@ header {
                     outline: 0;
                 }
             }
-            
+
             input {
                 @include media-breakpoint-down(lg) {
                     padding-left: rem-calc(45);                    
@@ -259,8 +283,8 @@ header {
                         display: none;
                     }
                 }
-            }            
-            
+            }
+
             .svg-icon-search {
                 @include media-breakpoint-down(lg) {
                     position: absolute;
