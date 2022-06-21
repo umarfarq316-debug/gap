@@ -16,13 +16,13 @@ footer {
         }
 
         .promotion-lid {
-            padding: rem-calc(6) rem-calc(12);
+            padding: rem-calc(4) rem-calc(16) rem-calc(8) rem-calc(16);
             text-decoration: none;
             width: rem-calc(375);
             height: rem-calc(48);
             color: $white;
             cursor: pointer;
-            background-color: $nero;
+            background-color: $ivory;
             border-radius: rem-calc(4) rem-calc(4) 0 0;
 
             @include media-breakpoint-down(lg) {
