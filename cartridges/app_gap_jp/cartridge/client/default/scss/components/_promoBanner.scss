@@ -43,6 +43,7 @@
             padding: rem-calc(7) rem-calc(16);
             text-decoration: none;
             justify-content: center;
+            border-radius: 0;
 
             @include media-breakpoint-up(lg) {
                 background-color: $transparent;
