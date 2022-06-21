@@ -7,7 +7,7 @@
         <isloop items="${pdict.breadcrumbList}" var="breadcrumb" status="loopStatus" >
             <isset name="breadcrumbName" value="${breadcrumb.split("||")[0]}" scope="page" />
             <isset name="breadcrumbLink" value="${breadcrumb.split("||")[1]}" scope="page" />
-            <isif condition="${breadcrumbLink && !loopStatus.index != listLength-1}">
+            <isif condition="${breadcrumbLink && loopStatus.index != listLength-1}">
                 <a href="${breadcrumbLink}" class="d-inline-block base-link breadcrumbs-item">
                     <isprint value="${breadcrumbName}" encoding="on" />
                 </a>
