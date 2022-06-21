@@ -17,7 +17,7 @@ module.exports = {
         var urlHelper = require("./url");
         var selectedRefinements = this.getSelectedRefinements(productSearch.refinements);
         var currentCategoryID = urlHelper.getQueryVal(resetUrl, "cgid");
-        var isVisible = selectedRefinements.length > 0;
+        var isVisible = true; // Default to true. the reset link should be visible, if there are no hits and there is no refinement available.
 
         //checks if there is only one refinement selected and it is based on category, if it is current PLP category, then the reset link is not visible
         //if there is more than one refinement selected, then the reset link is visible
