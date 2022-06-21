@@ -13,7 +13,8 @@
                 </picture>
             </a>
         </isif>
-        <div class="banner-title-description">
+        <div class="banner-title-description overlay-<isif condition="${pdict.overlayAlignment}">${pdict.overlayAlignment}</isif>"
+        >
             <isif condition="${pdict.overlayTextTitle}">
                 <div class="banner-text-title" style="color: ${pdict.textColor}; text-align: ${pdict.textAlignment};">
                     <isprint value="${pdict.overlayTextTitle}" encoding="off" />

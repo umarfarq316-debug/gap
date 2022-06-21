@@ -46,10 +46,21 @@
     .banner-title-description {
         position: absolute;
         top: 50%;
-        left: 25%;
         transform: translate(-50%, -50%);
         width: rem-calc(432);
         text-align: left;
+    }
+
+    .overlay-left {
+        left: 25%;
+    }
+
+    .overlay-right {
+        right: 0%;
+    }
+
+    .overlay-center {
+        left: 50%;
     }
 
     .banner-text-description {

@@ -25,6 +25,7 @@ module.exports.render = function (context) {
     model.CTAText2 = content.CTAText2 || null;
     model.overlayTextDescription = content.overlayTextDescription || null;
     model.overlayTextTitle = content.overlayTextTitle || null;
+    model.overlayAlignment = content.overlayAlignment || null;
     model.textDescriptionSize = content.textDescriptionSize || null;
     model.textAlignment = content.textAlignment || null;
     model.textColor = content.textColor || null;

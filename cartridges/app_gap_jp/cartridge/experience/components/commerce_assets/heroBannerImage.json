@@ -40,6 +40,13 @@
         "required": false
         },
         {
+        "id": "overlayAlignment",
+        "name": "Overlay Alignment",
+        "type": "enum",
+        "values": ["left","right","center"],
+        "required": false
+        },
+        {
         "id": "textColor",
         "name": "Text Color",
         "description": "Enter Hex value of the color",
