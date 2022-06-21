@@ -9523,8 +9523,8 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="promotionLid">promotion-lid</custom-attribute>
-            <custom-attribute attribute-id="promotionLidHeading">Collective deals [up to 30% off the list price]</custom-attribute>
-            <custom-attribute attribute-id="promotionLidSubheading">Member only special coupon ✩ 10% off</custom-attribute>
+            <custom-attribute attribute-id="promotionLidHeading">複数購入特典 【表示価格より最大30% OFF】</custom-attribute>
+            <custom-attribute attribute-id="promotionLidSubheading">会員限定クーポン ☆ 10% OFF</custom-attribute>
             <custom-attribute attribute-id="promotionTiles">
                 <value>promotion-tile-1</value>
                 <value>promotion-tile-2</value>
@@ -9544,8 +9544,8 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="promotionLid">promotion-lid</custom-attribute>
-            <custom-attribute attribute-id="promotionLidHeading">Collective deals [up to 30% off the list price]</custom-attribute>
-            <custom-attribute attribute-id="promotionLidSubheading">Member only special coupon ✩ 10% off</custom-attribute>
+            <custom-attribute attribute-id="promotionLidHeading">スペシャルオファー</custom-attribute>
+            <custom-attribute attribute-id="promotionLidSubheading">3つの利用可能なオファー</custom-attribute>
             <custom-attribute attribute-id="promotionTiles">
                 <value>promotion-tile-1</value>
                 <value>promotion-tile-2</value>
