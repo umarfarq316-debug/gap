@@ -27,5 +27,55 @@ module.exports = {
         }
 
         return url;
+    },
+
+    /**
+     * @method parseQuery
+     * @description Parse the query string of a url
+     * @param {String | URL} url
+     * @returns {Object}
+     */
+    parseQuery: function (url) {
+        var URL = require("dw/web/URL");
+        var query = {};
+        var urlString = url instanceof URL ? url.toString() : url;
+        var queryString = urlString.split("?")[1];
+        var pairs = (queryString[0] === "?" ? queryString.substr(1) : queryString).split("&");
+
+        for (var pair of pairs) {
+            var qVar = pair.split("=");
+            query[decodeURIComponent(qVar[0])] = decodeURIComponent(qVar[1] || "");
+        }
+
+        return query;
+    },
+
+    /**
+     * @method getQueryParams
+     * @description Build a query string (URIdecoded) from an object
+     * @param {String | URL} url
+     * @returns {string}
+     */
+    getQueryParams: function (url) {
+        var query = this.parseQuery(url);
+        var params = [];
+
+        for (var key in query) {
+            params.push(key + "=" + query[key]);
+        }
+
+        return params.join("&");
+    },
+
+    /**
+     * @method getQueryVal
+     * @description returns the value of a query param from the url
+     * @param {URL | String} url
+     * @param {String} key
+     * @returns {String}
+     */
+    getQueryVal:  function (url, key) {
+        var query = this.parseQuery(url);
+        return query[key];
     }
 };

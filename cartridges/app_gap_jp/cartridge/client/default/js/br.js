@@ -10,7 +10,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/footer"));
     processInclude(require("base/components/miniCart"));
     processInclude(require("base/components/collapsibleItem"));
-    processInclude(require("base/search/search"));
+    processInclude(require("./search/search"));
     processInclude(require("base/components/countrySelector"));
     processInclude(require("base/components/toolTip"));
 

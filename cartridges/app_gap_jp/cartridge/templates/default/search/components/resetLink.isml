@@ -1,0 +1,13 @@
+<!--- Refinements reset link --->
+<isset name="resetLinkCalss" value="${!empty(pdict.isResetLinkVisible) && pdict.isResetLinkVisible ? "" : "d-none"}" scope="page" />
+<div class="clear-filters">
+    <isif condition="${pdict.productSearch.productIds.length > 0 }">
+        <div class="secondary-bar col-12 offset-sm-4 offset-md-0 col-sm-4 col-md-12 ${resetLinkCalss}">
+            <button class="reset border-0 bg-transparent" data-reset="${URLUtils.url("Search-ShowResetLink")}" data-href="${pdict.productSearch.resetLink}">
+                <span class="text-decoration-underline text-uppercase text-color-cyan">
+                    <isprint value="${Resource.msg('link.clear.filters', 'search', null)}" encoding="off" />
+                </span>
+            </button>
+        </div>
+    </isif>
+</div>

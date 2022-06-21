@@ -11,20 +11,11 @@
     </div>
 </div>
 
+<!--- Refinements reset link --->
+<isinclude template="search/components/resetLink" />
+
 <div>
     <div class="refinements">
-        <!--- Refinements reset link --->
-        <div class="clear-filters">
-            <isif condition="${pdict.productSearch.productIds.length > 0 && pdict.productSearch.selectedFilters.length > 0}">
-                <div class="secondary-bar col-12 offset-sm-4 offset-md-0 col-sm-4 col-md-12">
-                    <button class="reset border-0 bg-transparent" data-href="${pdict.productSearch.resetLink}">
-                        <span class="text-decoration-underline text-uppercase text-color-cyan">
-                            <isprint value="${Resource.msg('link.clear.filters', 'search', null)}" encoding="off" />
-                        </span>
-                    </button>
-                </div>
-            </isif>
-        </div>
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
             <div class="card collapsible-sm refinement refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}">
                 <div class="card-header col-sm-12">
