@@ -1,0 +1,6 @@
+<iscomment> BR main promotion banner </iscomment>
+<isif condition="${!pdict.isGAPBrand}">
+    <div class="br-main-promo-banner">
+        <isslot id="home-promotional-main-banner-br" context="global" description="BR Home - Main Promotion Banner" />
+    </div>
+</isif>
