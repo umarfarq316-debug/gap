@@ -24,11 +24,11 @@
                         --focal-point-y:${mobileImage.focalPointY}"
                     <isif condition="${mobileImage.alt}">alt="${mobileImage.alt}" title="${mobileImage.alt}"</isif>
                 />
-                <div class="contents d-none d-lg-block d-sm-block ${pdict.alignmentDesktop}"
+                <div class="contents d-none d-lg-flex d-sm-flex ${pdict.alignmentDesktop}"
                     style="background:${pdict.backGroundColor};
                         opacity:${pdict.transparencyLevel}"
                     >
-                    <div class="mobile text-content m-2 m-lg-4 text-center">
+                    <div class="text-content m-2 m-lg-4 text-center">
                         <div class="content-primary" style="color: ${pdict.headingFontColorDesktop}">
                             <${pdict.headingStyleDesktop}>
                                 <isprint value="${pdict.heading}" encoding="off" />
@@ -62,7 +62,7 @@
                     style="background:${pdict.backGroundColor};
                         opacity:${pdict.transparencyLevel}"
                     >
-                    <div class="desktop text-content m-2 m-lg-4 text-center">
+                    <div class="text-content m-2 m-lg-4 text-center">
                         <div class="content-primary" style="color: ${pdict.headingFontColorMobile}">
                             <${pdict.headingStyleMobile}>
                                 <isprint value="${pdict.heading}" encoding="off" />

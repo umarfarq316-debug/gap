@@ -5,7 +5,7 @@ h1,
     margin: 0;
     @include media-breakpoint-up(lg) {
         font-size: rem-calc(90);
-        line-height: rem-calc(10)-calc(8);
+        line-height: rem-calc(108);
     }
 }
 
