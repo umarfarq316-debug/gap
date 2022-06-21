@@ -348,6 +348,12 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     }
 }
 
+.main-nav-link {
+    &.sale-category span:first-child {
+        color: $dark-red;
+    }
+}
+
 @include media-breakpoint-down(lg) {
     .header-nav {
         width: 100%;
