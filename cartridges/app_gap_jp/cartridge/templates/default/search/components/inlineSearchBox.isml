@@ -24,6 +24,9 @@
             aria-label="${Resource.msg('simplesearch.searchtext', 'common', null)}"
             autocomplete="off"
             required />
+        <button type="reset" name="reset-button" class="icon-svg-close">
+            <isinlinesvg svg_src="icon-close" svg_width="8" />
+        </button>
         <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
         <input type="hidden" value="${pdict.locale}" name="lang">
         <input type="hidden" value="${brandHelper.getActiveBrandId()}" name="brand">
