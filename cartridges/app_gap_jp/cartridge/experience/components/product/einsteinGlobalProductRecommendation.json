@@ -1,0 +1,62 @@
+{
+    "name": "Einstein Gobal Recommendation Carousel",
+    "description": "Einstein Gobal Recommendation Carousel",
+    "group": "products",
+    "attribute_definition_groups": [{
+            "id": "header",
+            "name": "Header",
+            "description": "Heading to be displayed above the carousel elements",
+            "attribute_definitions": [{
+                "id": "title",
+                "name": "Title",
+                "type": "string",
+                "required": true
+            }]
+        },
+        {
+            "id": "recommendation",
+            "name": "Recommendation config",
+            "description": "Recommendation configurations",
+            "attribute_definitions": [{
+                "id": "recommendationType",
+                "name": "Recommendation Type",
+                "type": "enum",
+                "values": [
+                    "Recently Viewed",
+                    "Product In All Category"
+                ],
+                "default_value": "Recently Viewed",
+                "required": true
+            }]
+        },
+        {
+            "id": "cta",
+            "name": "Call To Action",
+            "attribute_definitions": [{
+                    "id": "ctaText",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaLink",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaAppearance",
+                    "name": "Appearance",
+                    "type": "enum",
+                    "values": [
+                        "Button",
+                        "Link"
+                    ],
+                    "default_value": "Button",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

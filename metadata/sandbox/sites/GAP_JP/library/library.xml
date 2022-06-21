@@ -1613,7 +1613,7 @@
         </content-links>
     </content>
 
-    <content content-id="homepage-gap">
+<content content-id="homepage-gap">
         <display-name xml:lang="x-default">Home Page GAP</display-name>
         <type>page.storePage</type>
         <config>{
@@ -1627,26 +1627,142 @@
             <page-title xml:lang="x-default">Home Page GAP</page-title>
         </page-attributes>
         <content-links>
-            <content-link content-id="c5a1e9cb90348631986804c25b" type="page.storePage.main">
+            <content-link content-id="8642c9d6fcbb68c71a272e0ca7" type="page.storePage.main">
                 <position>0.0</position>
             </content-link>
-            <content-link content-id="9f06c93609556e04a3203d2938" type="page.storePage.main">
+            <content-link content-id="38595cf30943d07c9357a39a98" type="page.storePage.main">
                 <position>1.0</position>
             </content-link>
-            <content-link content-id="885755d6e1450a46857f232d19" type="page.storePage.main">
+            <content-link content-id="d478a75f6c3cf03f2cca9a30ff" type="page.storePage.main">
                 <position>2.0</position>
             </content-link>
-            <content-link content-id="18b2a7eeeed189d63ffa80de23" type="page.storePage.main">
+            <content-link content-id="fb5c94f054e9e85eaa23c01997" type="page.storePage.main">
                 <position>3.0</position>
             </content-link>
-            <content-link content-id="e5bb876b18373a3a6b71bd968c" type="page.storePage.main">
+            <content-link content-id="18b2a7eeeed189d63ffa80de23" type="page.storePage.main">
                 <position>4.0</position>
             </content-link>
-            <content-link content-id="9f18a39075efc3a0d7b1af3f8e" type="page.storePage.main">
+            <content-link content-id="e5bb876b18373a3a6b71bd968c" type="page.storePage.main">
                 <position>5.0</position>
+            </content-link>
+            <content-link content-id="9f18a39075efc3a0d7b1af3f8e" type="page.storePage.main">
+                <position>6.0</position>
             </content-link>
         </content-links>
         <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
+    <content content-id="38595cf30943d07c9357a39a98">
+        <type>component.product.einsteinGlobalProductRecommendation</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "ctaText" : "Sale",
+  "title" : "Einstein Product in all category",
+  "recommendationType" : "Product In All Category",
+  "ctaLink" : "$url('Search-Show', 'cgid', 'gap-sale')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="d478a75f6c3cf03f2cca9a30ff">
+        <type>component.product.einsteinCategoryProductRecommCarousel</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "ctaText" : "Mens",
+  "title" : "Einstein Products Carousel By Category",
+  "category" : "mens",
+  "ctaLink" : "$url('Search-Show', 'cgid', 'mens')$",
+  "ctaAppearance" : "Link"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="8642c9d6fcbb68c71a272e0ca7">
+        <type>component.product.einsteinProductToProductSlot</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "productID" : "008885004571",
+  "ctaText" : "Mens Look",
+  "title" : "Product 2 Product Einstein",
+  "ctaLink" : "$url('Search-Show', 'cgid', 'mens')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="fb5c94f054e9e85eaa23c01997">
+        <type>component.product.productCarousel</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "ctaText" : "Mens",
+  "title" : "Manual Product Recommendation",
+  "ctaLink" : "$url('Search-Show', 'cgid', 'mens')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+        <content-links>
+            <content-link content-id="e9edbef0715e412e3af8848466" type="component.product.productCarousel.productsCarousel">
+                <position>0.0</position>
+            </content-link>
+            <content-link content-id="499599db7b0c4e26bd9314896d" type="component.product.productCarousel.productsCarousel">
+                <position>1.0</position>
+            </content-link>
+            <content-link content-id="15908a8d8d70085564858cd096" type="component.product.productCarousel.productsCarousel">
+                <position>2.0</position>
+            </content-link>
+        </content-links>
+    </content>
+
+    <content content-id="e9edbef0715e412e3af8848466">
+        <type>component.commerce_assets.productTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "product" : "000422176",
+  "displayRatings" : true
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="499599db7b0c4e26bd9314896d">
+        <type>component.commerce_assets.productTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "product" : "000118881",
+  "displayRatings" : true
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="15908a8d8d70085564858cd096">
+        <type>component.commerce_assets.productTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "product" : "000239396",
+  "displayRatings" : true
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
     </content>
 
     <content content-id="homepage-example">
@@ -1750,23 +1866,155 @@
             <page-title xml:lang="x-default">Home Page Banana Republic</page-title>
         </page-attributes>
         <content-links>
-            <content-link content-id="582eb113cb91e55577ed168d3e" type="page.storePage.main">
-                <position>1.0</position>
-            </content-link>
-            <content-link content-id="adbe386769017a5f2126e53ed9" type="page.storePage.main">
+            <content-link content-id="c2ed4fd2b6124a5c2f9e910ce0" type="page.storePage.main">
                 <position>0.0</position>
             </content-link>
-            <content-link content-id="b090fbea238c5bcf7a1a532e55" type="page.storePage.main">
+            <content-link content-id="228a590880341ae8eaf9aae1b3" type="page.storePage.main">
+                <position>1.0</position>
+            </content-link>
+            <content-link content-id="61705bf23418bb12fb423ac667" type="page.storePage.main">
                 <position>2.0</position>
             </content-link>
-            <content-link content-id="ca1e5b3fa65228821dff08c7c7" type="page.storePage.main">
+            <content-link content-id="4a82a5405c1ba64311d4b8e348" type="page.storePage.main">
                 <position>3.0</position>
             </content-link>
-            <content-link content-id="853a2f9ff472f4581fe3eb8c95" type="page.storePage.main">
+            <content-link content-id="398895c78d65489181c72f97b5" type="page.storePage.main">
                 <position>4.0</position>
+            </content-link>
+            <content-link content-id="b090fbea238c5bcf7a1a532e55" type="page.storePage.main">
+                <position>5.0</position>
+            </content-link>
+            <content-link content-id="ca1e5b3fa65228821dff08c7c7" type="page.storePage.main">
+                <position>6.0</position>
+            </content-link>
+            <content-link content-id="853a2f9ff472f4581fe3eb8c95" type="page.storePage.main">
+                <position>7.0</position>
             </content-link>
         </content-links>
         <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
+    <content content-id="c2ed4fd2b6124a5c2f9e910ce0">
+        <type>component.commerce_assets.simpleContentTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "CTAlink2" : null,
+  "imglink" : "$url('Search-Show', 'cgid', '5002')$",
+  "CTAtext2" : null,
+  "imageMobile" : null,
+  "CTAtext1" : null,
+  "alt" : null,
+  "imageDesktop" : {
+    "path" : "/images/Landing/BRSP220602_SITE_JP_HP_03_IMG_XL.jpeg",
+    "focal_point" : {
+      "x" : 0.5,
+      "y" : 0.5
+    }
+  },
+  "overlayText" : "&lt;p&gt;Womens&lt;/p&gt;",
+  "CTAlink1" : null
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="61705bf23418bb12fb423ac667">
+        <type>component.product.einsteinGlobalProductRecommendation</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "ctaText" : "New In",
+  "title" : "BR Einstein Product Recommendations In All Categories",
+  "recommendationType" : "Product In All Category",
+  "ctaLink" : "$url('Search-Show', 'cgid', 'new-in')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="228a590880341ae8eaf9aae1b3">
+        <type>component.product.productCarousel</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "ctaText" : "ウィメンズ",
+  "title" : "Products Carousel Manual Config",
+  "ctaLink" : "$url('Search-Show', 'cgid', '56725')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+        <content-links>
+            <content-link content-id="e9bac259d18dabc5b32194f6e7" type="component.product.productCarousel.productsCarousel">
+                <position>0.0</position>
+            </content-link>
+            <content-link content-id="a48f2261f1f8b6297b761cd376" type="component.product.productCarousel.productsCarousel">
+                <position>1.0</position>
+            </content-link>
+        </content-links>
+    </content>
+
+    <content content-id="e9bac259d18dabc5b32194f6e7">
+        <type>component.commerce_assets.productTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "product" : "000322981",
+  "displayRatings" : true
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="a48f2261f1f8b6297b761cd376">
+        <type>component.commerce_assets.productTile</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "product" : "000509054",
+  "displayRatings" : true
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="4a82a5405c1ba64311d4b8e348">
+        <type>component.product.einsteinCategoryProductRecommCarousel</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "ctaText" : "New In",
+  "title" : "Einstein Product Recommendation By Category",
+  "category" : "new-in",
+  "ctaLink" : "$url('Search-Show', 'cgid', 'new-in')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="398895c78d65489181c72f97b5">
+        <type>component.product.einsteinProductToProductSlot</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "productID" : "000267508A014-17507",
+  "ctaText" : "靴とアクセサリー",
+  "title" : "BR Einstein Product 2 Product Recommendation",
+  "ctaLink" : "$url('Search-Show', 'cgid', '57318')$",
+  "ctaAppearance" : "Button"
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
     </content>
 
     <content content-id="womens">

@@ -1,0 +1,41 @@
+<div class="product-carousel">
+    <isif condition="${pdict.title || (pdict.ctaText && pdict.ctaLink)}">
+        <div class="container px-2 px-lg-6">
+            <div class="carousel-title d-flex justify-content-between align-items-center">
+                <isif condition="${pdict.title}">
+                    <div class="col-8 col-md-6 col-lg-6">
+                        <h4>
+                            <isprint value="${pdict.title}" encoding="on" />
+                        </h4>
+                    </div>
+                </isif>
+                <isif condition="${pdict.ctaText && pdict.ctaLink}">
+                    <div class="${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
+                        <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                            <isprint value="${pdict.ctaText}" encoding="on" />
+                        </a>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </isif>
+
+    <div class="container-full">
+        <div id="${pdict.id}" class="product-slide slide position-relative">
+            <div class="carousel-inner row w-100 mx-auto" role="listbox">
+                <isreplace/>
+            </div>
+            <div class="dot-controls"></div>
+            <div class="arrow-controls"></div>
+        </div>
+        <isif condition="${pdict.ctaText && pdict.ctaLink && pdict.ctaAppearance == "Button"}">
+            <div class="row">
+                <div class="d-block d-md-none d-lg-none">
+                    <a class="text-center d-block m-auto ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                        <isprint value="${pdict.ctaText}" encoding="on" />
+                    </a>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>

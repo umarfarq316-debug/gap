@@ -1,0 +1,99 @@
+@import "../../../utilities/unit";
+@import "../../../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "~base/utilities/swatch";
+
+.product-tile-pd {
+    border: 0;
+    margin-bottom: 0;
+
+    @include media-breakpoint-down(md) {
+        min-height: 23.4375em;
+    }
+
+    @include media-breakpoint-down(sm) {
+        min-height: 19.6875em;
+    }
+
+    @include media-breakpoint-down(xs) {
+        min-height: 13.4375em;
+    }
+
+    .product-tile-image {
+        .product-tile-component-figure {
+            width: 100%;
+        }
+
+        .product-tile-component-image {
+            width: 100%;
+        }
+    }
+
+    .product-tile-image .quick-shop {
+        display: none;
+    }
+
+    .product-tile-body {
+        .product-name-link {
+            padding: 0.4rem 0;
+            line-height: 2rem;
+
+            a {
+                text-decoration: none;
+                font-size: rem-calc(12);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem-calc(14);
+                }
+            }
+        }
+
+        .product-price {
+            font-size: rem-calc(14);
+            line-height: 2rem;
+            color: inherit;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem-calc(19);
+                line-height: 2.4rem;
+            }
+
+            .sales {
+                font-weight: 500;
+            }
+
+            .tiered {
+                font-size: 1.2em;
+
+                .value {
+                    font-weight: 500;
+                }
+            }
+        }
+
+        .product-ratings {
+            display: flex;
+            padding-bottom: 0.7rem;
+            padding-top: 0.7rem;
+
+            i {
+                height: rem-calc(14);
+                width: rem-calc(14);
+            }
+        }
+
+        .product-swatches {
+            a {
+                text-decoration: none;
+            }
+        }
+
+        .swatch-circle {
+            // $white will be replaced by color image background via Javascript
+            @include swatch(1.8em, $white);
+        }
+    }
+}

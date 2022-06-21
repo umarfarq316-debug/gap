@@ -1,0 +1,7 @@
+<isdecorate template="experience/layout/einsteinProductCarouselLayout">
+    <isif condition="${session.custom.brand && session.custom.brand == "br"}">
+        <isslot id="einstein-recently-viewed-br" context="global" description="Banana Republic Einstein Recently Viewed"/>
+    <iselse>
+        <isslot id="einstein-recently-viewed-gap" context="global" description="GAP Einstein Recently Viewed"/>
+    </isif>
+</isdecorate>

@@ -1,6 +1,7 @@
 "use strict";
 
 require("slick-carousel/slick/slick");
+var breakpointUtil = require("../util/breakpoints");
 
 module.exports = function () {
     $(".slick-carousel").each(function () {
@@ -8,6 +9,42 @@ module.exports = function () {
         config.appendDots = $(this).find(".dot-controls");
         config.appendArrows = $(this).find(".arrow-controls");
         $(this).find(".carousel-inner").slick(config);
+    });
+
+    $(".glide__slides").each(function () {
+        $(this).slick({
+            infinite: false,
+            mobileFirst: true,
+            dots: false,
+            arrows: true,
+            slidesToShow: 2.75,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: {
+                        slidesToShow: 5.1
+                    }
+                }
+            ]
+        });
+    });
+
+    $(".product-carousel [id^=cq_recomm_slot-]").each(function () {
+        $(this).slick({
+            infinite: false,
+            mobileFirst: true,
+            dots: false,
+            arrows: true,
+            slidesToShow: 2.75,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: {
+                        slidesToShow: 5.1
+                    }
+                }
+            ]
+        });
     });
 
     if ($(".wayfinder-carousel").length) {

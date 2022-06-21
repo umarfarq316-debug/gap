@@ -6,7 +6,6 @@
 @import "gap/variables";
 @import "bootstrap-custom-import";
 @import "bootstrapOverrides";
-@import "slick";
 @import "gap/fonts";
 
 @import "utilities/buttons";
@@ -33,6 +32,7 @@
 @import "components/headerSearch";
 @import "experience/experienceGlobal";
 @import "experience/wayFinder";
+@import "./components/carousel";
 
 //Brand Specific
 @import "gap/components/typography";

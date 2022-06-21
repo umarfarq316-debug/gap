@@ -63,12 +63,20 @@
 
     &.slick-next {
         background-image: url($icon-chevron-right);
-        right: rem-calc(16);
+        right: rem-calc(8);
+
+        @include media-breakpoint-up(lg) {
+            right: rem-calc(16);
+        }
     }
 
     &.slick-prev {
         background-image: url($icon-chevron-left);
-        left: rem-calc(16);
+        left: rem-calc(8);
+
+        @include media-breakpoint-up(lg) {
+            left: rem-calc(16);
+        }
     }
 
     &.slick-disabled {

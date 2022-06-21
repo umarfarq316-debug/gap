@@ -1,0 +1,7 @@
+<isdecorate template="experience/layout/einsteinProductCarouselLayout">
+    <isif condition="${session.custom.brand && session.custom.brand == "br"}">
+        <isslot id="einstein-product-in-a-category-br" context="category" context-object="${pdict.category}" description="Banana Republic Einstein Product In a Category"/>
+    <iselse>
+        <isslot id="einstein-product-in-a-category-gap" context="category" context-object="${pdict.category}" description="GAP Einstein Product In a Category"/>
+    </isif>
+</isdecorate>

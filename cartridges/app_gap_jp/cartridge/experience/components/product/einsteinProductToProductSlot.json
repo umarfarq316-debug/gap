@@ -1,0 +1,61 @@
+{
+    "name": "Einstein Product To Product Slot",
+    "description": "This Einstein Product To Product Slot component.",
+    "group": "products",
+    "attribute_definition_groups": [
+        {
+            "id": "header",
+            "name": "Header",
+            "description": "Heading to be displayed above the carousel elements",
+            "attribute_definitions": [{
+                "id": "title",
+                "name": "Title",
+                "type": "string",
+                "required": true
+            }]
+        },
+        {
+            "id": "productRecommendorConfig",
+            "name": "Product recommendor config",
+            "attribute_definitions": [
+                {
+                    "id": "productID",
+                    "name": "Anchor Product ID",
+                    "description": "The ID of the Anchor product",
+                    "type": "product",
+                    "required": true
+                }
+
+            ]
+        },
+        {
+            "id": "cta",
+            "name": "Call To Action",
+            "attribute_definitions": [{
+                    "id": "ctaText",
+                    "name": "Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaLink",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaAppearance",
+                    "name": "Appearance",
+                    "type": "enum",
+                    "values": [
+                        "Button",
+                        "Link"
+                    ],
+                    "default_value": "Button",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

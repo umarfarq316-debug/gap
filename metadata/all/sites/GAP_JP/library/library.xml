@@ -9514,7 +9514,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             </classification-link>
         </folder-links>
     </content>
-    
+
     <content content-id="promotion-drawer-br">
         <display-name xml:lang="x-default">promotion Drawer for BR</display-name>
         <description xml:lang="x-default">This is for the configuration of the promotion drawer for the brand BR</description>

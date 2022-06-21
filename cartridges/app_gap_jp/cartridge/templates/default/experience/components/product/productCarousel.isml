@@ -1,0 +1,3 @@
+<isdecorate template="experience/layout/einsteinProductCarouselLayout">
+    <isprint value="${pdict.regions.productsCarousel.render()}" encoding="off"/>
+</isdecorate>

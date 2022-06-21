@@ -6,10 +6,7 @@
 @import "br/variables";
 @import "bootstrap-custom-import";
 @import "bootstrapOverrides";
-@import "slick";
 @import "br/fonts";
-
-@import "slick-carousel/slick/slick";
 
 @import "utilities/utilityClasses";
 @import "components/modal";
@@ -30,6 +27,7 @@
 @import "~base/search";
 @import "~base/components/tooltip";
 @import "components/headerSearch";
+@import "./components/carousel";
 @import "experience/experienceGlobal";
 @import "experience/wayFinder";
 

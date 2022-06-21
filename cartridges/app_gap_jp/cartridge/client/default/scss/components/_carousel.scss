@@ -1,0 +1,85 @@
+@import "slick-carousel/slick/slick";
+
+.slick-carousel {
+    position: relative;
+
+    .slick-track {
+        display: flex;
+    }
+
+    img {
+        margin: auto;
+    }
+}
+
+.slick-dots {
+    display: flex;
+    justify-content: center;
+    padding-top: rem-calc(16);
+
+    li {
+        display: flex;
+        align-items: center;
+        padding: 0 rem-calc(4);
+
+        button {
+            background-color: $lavender-gray;
+            border: 0;
+            border-radius: 50%;
+            height: rem-calc(4);
+            width: rem-calc(4);
+            padding: 0;
+            text-indent: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        &.slick-active {
+            button {
+                background-color: $prussian-blue;
+                height: rem-calc(8);
+                width: rem-calc(8);
+            }
+        }
+    }
+}
+
+.slick-arrow {
+    background-color: rgba(255, 255, 255, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-shadow: 0 rem-calc(4) rem-calc(8) rgba(0, 0, 0, 0.101025);
+    border: 0;
+    border-radius: 50%;
+    height: rem-calc(32);
+    width: rem-calc(32);
+    position: absolute;
+    top: calc(50% - rem-calc(16));
+    padding: rem-calc(4);
+    text-indent: 200%;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 1;
+
+    &.slick-next {
+        background-image: url($icon-chevron-right);
+        right: rem-calc(8);
+
+        @include media-breakpoint-up(lg) {
+            right: rem-calc(16);
+        }
+    }
+
+    &.slick-prev {
+        background-image: url($icon-chevron-left);
+        left: rem-calc(8);
+
+        @include media-breakpoint-up(lg) {
+            left: rem-calc(16);
+        }
+    }
+
+    &.slick-disabled {
+        display: none !important;
+    }
+}

@@ -128,3 +128,54 @@
         }
     }
 }
+
+.product-carousel {
+    .carousel-title {
+        padding: 0 0 rem-calc(8);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 0 rem-calc(16);
+        }
+
+        .btn {
+            text-decoration: none;
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(8) rem-calc(16);
+            }
+        }
+    }
+
+    .carousel-inner {
+        .product {
+            padding: 0 0.4rem;
+            @include media-breakpoint-up(lg) {
+                padding: 0 1.2rem;
+            }
+
+            .tile-body {
+                padding: rem-calc(4) 0 rem-calc(20);
+            }
+        }
+
+        .slick-list {
+            padding-left: calc($grid-gutter-width / 2);
+            padding-right: calc($grid-gutter-width / 2);
+
+            @include media-breakpoint-up(lg) {
+                padding-left: calc($container-empty-space-lg + 2.4rem);
+            }
+
+            @include media-breakpoint-up(xl) {
+                padding-left: calc($container-empty-space-xl + 2.4rem);
+            }
+
+            @include media-breakpoint-up(xxl) {
+                padding-left: calc($container-empty-space-xxl + 2.4rem);
+            }
+        }
+
+        .slick-arrow {
+            top: calc((50% - rem-calc(90)));
+        }
+    }
+}

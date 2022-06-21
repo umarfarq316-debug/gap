@@ -133,6 +133,54 @@
         </content>
     </slot-configuration>
 
+    <slot-configuration slot-id="einstein-products-in-all-category-gap" context="global" configuration-id="einstein-products-in-all-category-gap" assigned-to-site="true">
+        <template>slots/recommendation/einsteinProductRecommendation.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <recommended-products recommendation-rule-id="recently-viewed"/>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="einstein-products-in-all-category-br" context="global" configuration-id="einstein-products-in-all-category-br" assigned-to-site="true">
+        <template>slots/recommendation/einsteinProductRecommendation.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <recommended-products recommendation-rule-id="recently-viewed"/>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="einstein-product-to-product-gap" context="global" configuration-id="einstein-product-to-product-gap" assigned-to-site="true">
+        <template>slots/recommendation/einsteinProductRecommendation.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <recommended-products recommendation-rule-id="pdp"/>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="einstein-product-to-product-br" context="global" configuration-id="einstein-product-to-product-br" assigned-to-site="true">
+        <template>slots/recommendation/einsteinProductRecommendation.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <recommended-products recommendation-rule-id="pdp"/>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="einstein-recently-viewed-gap" context="global" configuration-id="einstein-recently-viewed-gap" assigned-to-site="true">
+        <template>slots/recommendation/einsteinProductRecommendation.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <recommended-products recommendation-rule-id="recently-viewed"/>
+        </content>
+    </slot-configuration>
+
+    <slot-configuration slot-id="einstein-recently-viewed-br" context="global" configuration-id="einstein-recently-viewed-br" assigned-to-site="true">
+        <template>slots/recommendation/einsteinProductRecommendation.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <recommended-products recommendation-rule-id="recently-viewed"/>
+        </content>
+    </slot-configuration>
+
     <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="New Slot Configuration - 2022-05-23 12:46:23" campaign-id="TEST CAMPAIGN 2"/>
 
     <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="New Slot Configuration - 2022-05-20 16:58:43" campaign-id="TEST CAMPAIGN 2"/>

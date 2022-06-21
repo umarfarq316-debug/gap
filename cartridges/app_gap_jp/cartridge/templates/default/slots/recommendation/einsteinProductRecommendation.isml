@@ -1,0 +1,24 @@
+<isif condition="${slotcontent}">
+    <hr />
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        assets.addCss("/css/experience/components/commerceAssets/productTile.css");
+    </isscript>
+
+    <isset name="refinedProducts" value="${require("*/cartridge/scripts/cart/cartHelpers").refineProductsBasedOnStock(slotcontent.content)}" scope="page" />
+    <isif condition="${refinedProducts && refinedProducts.length > 0}">
+        <div class="recommendations">
+            <div class="row">
+                <div class="col-sm-12 col-md-8 col-lg-9 value content">
+                    <div class="row product-grid">
+                        <isloop items="${refinedProducts}" var="product">
+                            <isobject object="${product}" view="recommendation">
+                                <isinclude url="${URLUtils.url("PageDesigner-CommerceAssets_ProductTile", "pview", "tile", "productID", product.ID)}" />
+                            </isobject>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isif>
+</isif>
