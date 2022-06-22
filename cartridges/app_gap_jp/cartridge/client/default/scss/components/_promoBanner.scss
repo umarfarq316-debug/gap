@@ -22,6 +22,7 @@
             margin: 0;
             font-size: inherit;
             font-weight: 700;
+            line-height: rem-calc(16);
         }
     }
 
@@ -44,6 +45,7 @@
             text-decoration: none;
             justify-content: center;
             border-radius: 0;
+            font-weight: 400;
 
             @include media-breakpoint-up(lg) {
                 background-color: $transparent;
@@ -75,6 +77,8 @@
             }
 
             a {
+                font-size: rem-calc(14);
+                line-height: rem-calc(24);
                 border-color: $nero;
                 border-radius: 0;
                 border-top: 0;
