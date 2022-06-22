@@ -13,6 +13,18 @@
             border: 0;
             background-color: $cultured;
         }
+
+        .svg-icon-close {
+            background-image: none;
+        }
+
+        input {
+            color: $tundora;
+            line-height: rem-calc(24);
+            font-size: rem-calc(14);
+            font-weight: 400;
+            font-family: $font-helvetica-neue;
+        }
     }
 }
 
@@ -68,6 +80,11 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+        margin-top: 5rem;
+
+        .search-box-section .inline-search-field {
+            font-family: $font-lynstone;
+        }
     }
 
     .heading-section {
@@ -142,6 +159,7 @@
 
 .inline-search-field {
     padding: rem-calc(8);
+    color: $tundora;
 }
 
 .reset {
