@@ -122,3 +122,13 @@
     line-height: rem-calc(24);
     margin: rem-calc(12 0 16);
 }
+
+.clear-filters {
+    .secondary-bar {
+        .reset {
+            @include media-breakpoint-down(lg) {
+                float: none;
+            }
+        }
+    }
+}
