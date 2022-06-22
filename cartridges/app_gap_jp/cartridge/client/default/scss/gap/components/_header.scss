@@ -44,6 +44,10 @@ header {
         height: 62px;
     }
 
+    .row {
+        flex-wrap: nowrap;
+    }
+
     [class*="col-"] {
         display: flex;
 
