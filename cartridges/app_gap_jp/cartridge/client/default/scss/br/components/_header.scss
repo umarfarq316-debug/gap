@@ -308,7 +308,7 @@ header {
 
         @include media-breakpoint-up(xl) {
             width: rem-calc(80);
-            margin: 0 rem-calc(24) 0 rem-calc(40);
+            margin: 0 rem-calc(24);
         }
     }
 
