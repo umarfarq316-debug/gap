@@ -7,15 +7,10 @@
 
     .breadcrumbs-item {
         text-decoration: none;
-        padding: rem-calc(0 0 0 10);
+        padding: 0;
         font-size: rem-calc(12);
         line-height: rem-calc(16);
         color: $davy;
-
-        &.base-link {
-            padding-right: rem-calc(10);
-            padding-left: 0;
-        }
     }
 
     .breadcrumbs-title {
@@ -29,5 +24,9 @@
             line-height: rem-calc(56);
             margin: rem-calc(16 0);
         }
+    }
+
+    .separator {
+        margin: rem-calc(0 6);
     }
 }
