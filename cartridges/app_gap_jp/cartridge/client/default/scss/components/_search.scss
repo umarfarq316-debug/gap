@@ -153,8 +153,15 @@
     }
 }
 
-.br-heading {
+.br-heading,
+.br-header-padding {
     margin-top: 14rem;
+}
+
+.br-header-padding {
+    @include media-breakpoint-down(lg) {
+        margin-top: 5rem;
+    }
 }
 
 .inline-search-field {
