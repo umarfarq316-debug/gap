@@ -10,10 +10,11 @@
         <iselse>
             <isinclude template="product/components/pricing/main" />
         </isif>
-
-        <isif condition="${pdict.display.swatches !== false}">
-            <isinclude template="product/components/productTileSwatch" />
-        </isif>
+        <iscomment>
+            <isif condition="${pdict.display.swatches !== false}">
+                <isinclude template="product/components/productTileSwatch" />
+            </isif>
+        </iscomment>
 
         <isif condition="${pdict.display.ratings !== false}">
             <isinclude template="product/productTileFooter" />
