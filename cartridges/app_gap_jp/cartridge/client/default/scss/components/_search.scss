@@ -17,11 +17,10 @@
 }
 
 .matching-result-count {
-    margin-top: 3.2rem;
-    margin-bottom: 3.2rem;
+    margin: rem-calc(14 0 24);
     font-size: rem-calc(16);
     color: $davy;
-    line-height: rem-calc(22);
+    line-height: rem-calc(24);
 }
 
 .search-did-you-mean {
@@ -46,41 +45,6 @@
     text-align: center;
 }
 
-@include media-breakpoint-down(md) {
-    .br-section {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 5rem;
-    }
-
-    .heading-section {
-        order: 2;
-        width: 100%;
-    }
-
-    .search-box-section {
-        order: 1;
-        width: 100%;
-        background-color: $cultured;
-    }
-
-    .matching-result-count {
-        text-align: center;
-        margin-top: rem-calc(0);
-        margin-bottom: rem-calc(40);
-    }
-
-    .br-heading {
-        margin-top: 4rem !important;
-    }
-
-    .result-heading {
-        margin-top: rem-calc(16);
-        margin-bottom: rem-calc(16);
-    }
-}
-
 .search-box {
     margin-left: 3rem;
     height: 4rem;
@@ -96,6 +60,68 @@
         &::-webkit-search-cancel-button {
             display: none;
         }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .br-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .heading-section {
+        order: 2;
+        width: 100%;
+    }
+
+    .search-box-section {
+        order: 1;
+        width: 100%;
+        background-color: $cultured;
+    }
+
+    .matching-result-count {
+        line-height: rem-calc(22);
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .br-heading {
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    .result-heading {
+        margin-top: rem-calc(16);
+        margin-bottom: rem-calc(16);
+    }
+}
+
+.container {
+    .product-grid {
+        .col-6 {
+            padding-left: rem-calc(4);
+            padding-right: rem-calc(4);
+
+            @include media-breakpoint-up(lg) {
+                padding-left: rem-calc(12);
+                padding-right: rem-calc(12);
+            }
+        }
+    }
+}
+
+.grid-footer {
+    padding-top: rem-calc(30);
+}
+
+.show-more {
+    .loaded-results-message {
+        display: block;
+        font-size: rem-calc(19);
+        line-height: rem-calc(32);
+        margin-bottom: rem-calc(12);
     }
 }
 

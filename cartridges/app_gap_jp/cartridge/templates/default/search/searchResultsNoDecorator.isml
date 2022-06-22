@@ -1,7 +1,7 @@
 <div class="container search-results">
-    <div class="row">
+    <div class="row g-0">
         <div class="tab-content col-12">
-            <div class="tab-pane container active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
+            <div class="tab-pane container p-0 active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                 <isinclude template="search/pageHeading" />
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
                     <div class="col-6 col-sm-3 order-sm-1">
@@ -18,19 +18,19 @@
 
             <isif condition="${pdict.productSearch.productIds.length > 0}">
                 <!--- Refinement bar --->
-                <div class="row">
-                    <div class="refinement-bar col-md-3 position-static">
+                <div class="row g-0">
+                    <div class="refinement-bar col-md-3">
                         <isinclude url="${pdict.refineurl}"/>
                     </div>
 
-                    <div class="col-sm-12 col-md-9">
+                    <div class="col-sm-12 col-tablet-9 px-md-2 px-lg-0">
                         <!--- Selected filters bar --->
-                        <div class="row filter-bar d-md-none">
+                        <div class="row g-0 filter-bar d-md-none">
                             <isinclude template="search/filterBar" />
                         </div>
 
                         <!--- Product Grid --->
-                        <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
+                        <div class="row g-0 product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
                             <isinclude template="search/productGrid" />
                         </div>
                     </div>
@@ -38,7 +38,7 @@
             </isif>
         </div>
         <!--- Content Grid --->
-        <div class="tab-pane container" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
+        <div class="tab-pane container p-0" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
             <div id="content-search-results" class="content-grid-header"></div>
         </div>
 

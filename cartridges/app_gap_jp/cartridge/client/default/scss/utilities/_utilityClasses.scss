@@ -103,3 +103,17 @@
 .overflow-y-hidden {
     overflow-y: hidden;
 }
+
+.g-0 {
+    --bs-gutter-y: 0 !important;
+    --bs-gutter-x: 0 !important;
+}
+
+.col-tablet-9 {
+    @media (min-width: 769px) {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 auto;
+        flex: 0 0 auto;
+        width: 75%;
+    }
+}

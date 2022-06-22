@@ -9,3 +9,37 @@
         color: $ivory;
     }
 }
+
+.result-heading {
+    color: $ivory;
+    font-size: rem-calc(23);
+    line-height: rem-calc(32);
+    font-weight: 400;
+
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(32);
+        line-height: rem-calc(40);
+    }
+}
+
+.matching-result-count {
+    margin: rem-calc(24 0);
+    color: $scorpion;
+
+    @include media-breakpoint-down(lg) {
+        margin-top: 0;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+    }
+}
+
+.show-more {
+    .loaded-results-message {
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+    }
+
+    .more {
+        padding: rem-calc(7 16);
+    }
+}
