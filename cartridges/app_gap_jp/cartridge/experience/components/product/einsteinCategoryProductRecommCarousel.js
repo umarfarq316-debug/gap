@@ -24,7 +24,7 @@ module.exports.render = function (context, modelIn) {
     model.ctaLink = content.get("ctaLink");
     model.ctaAppearance = content.get("ctaAppearance");
     model.id = "product-carousel-" + PageRenderHelper.safeCSSClass(context.component.getID());
-    model.slotContextObject = context.content.category;
+    model.category = context.content.category;
 
     return new Template("experience/components/product/einsteinProductsInCategory").render(model).text;
 };
