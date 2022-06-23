@@ -28,6 +28,7 @@
             <preference preference-id="enableBrandSwitchByHostname">false</preference>
             <preference preference-id="enableWishlistForBR">true</preference>
             <preference preference-id="enableWishlistForGAP">true</preference>
+            <preference preference-id="defaultPageSize">8.0</preference>
         </development>
         <staging/>
         <production/>

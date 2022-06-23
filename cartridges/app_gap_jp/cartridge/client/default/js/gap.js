@@ -7,7 +7,6 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/consentTracking"));
     processInclude(require("./components/clientSideValidation"));
     processInclude(require("./components/search"));
-    processInclude(require("./search/search"));
     processInclude(require("base/components/footer"));
     processInclude(require("base/components/miniCart"));
     processInclude(require("base/components/collapsibleItem"));

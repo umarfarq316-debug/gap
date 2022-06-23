@@ -5667,6 +5667,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="defaultPageSize">
+                <display-name xml:lang="x-default">Default Page Size</display-name>
+                <description xml:lang="x-default">Default number of products to display for product listing page</description>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>8.0</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="buildNotificationEmailList">
                 <display-name xml:lang="x-default">Build Notification Email List</display-name>
                 <description xml:lang="x-default">Semicolon separated list</description>
@@ -5982,6 +5990,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="countryCode"/>
                 <attribute attribute-id="customerServiceEmail"/>
                 <attribute attribute-id="mapAPI"/>
+                <attribute attribute-id="defaultPageSize"/>
                 <attribute attribute-id="enableBreadcrumbsGAP"/>
                 <attribute attribute-id="enableBreadcrumbsBR"/>
             </attribute-group>
