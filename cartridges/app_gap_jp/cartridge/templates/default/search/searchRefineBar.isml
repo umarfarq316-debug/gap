@@ -17,17 +17,21 @@
 <div>
     <div class="refinements">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
-            <div class="card collapsible-sm refinement refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}">
-                <div class="card-header col-sm-12">
-                    <button class="title btn text-left btn-block d-md-none"
-                        aria-controls="refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}"
+            <isset name="refinementHtmlName" value="${'refinement-' + refinement.displayName.toLowerCase().replace(/ /g, '-')}" scope="page" />
+            <div class="collapsible-sm refinement m-1 pt-1 pb-1 border-bottom border-2 ${refinementHtmlName}">
+                <div class="col-sm-12 d-flex justify-content-between align-items-center">
+                    <a class="title text-left text-decoration-none w-100"
+                        data-bs-toggle="collapse" href="${'#' + refinementHtmlName}"
+                        aria-controls="${refinementHtmlName}" role="button"
                         aria-expanded="false"
-                    >
-                        <span>${refinement.displayName}</span>
-                    </button>
-                    <h2 aria-label="${refinement.displayName}" class="d-none d-md-block">${refinement.displayName}</h2>
+                        >
+                        <h6 aria-label="${refinement.displayName}" class="d-md-block">
+                            <isprint value="${refinement.displayName}" encoding="off" />
+                        </h6>
+                        <i class="fa fa-angle-down"></i>
+                    </a>
                 </div>
-                <div class="card-body content value" id="refinement-${refinement.displayName.toLowerCase().replace(/ /g, '-')}">
+                <div class="collapse content value" id="${refinementHtmlName}">
                     <!--- CATEGORY REFINEMENTS --->
                     <isif condition="${refinement.isCategoryRefinement}">
                         <isset name="categories" value="${refinement.values}" scope="page" />

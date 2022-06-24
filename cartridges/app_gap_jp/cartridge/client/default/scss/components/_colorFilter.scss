@@ -1,0 +1,40 @@
+.color-attribute {
+    width: 24%;
+    margin-top: rem-calc(11);
+
+    .color-selected {
+        border: 1px solid $black;
+        padding: 3px;
+        border-radius: 50%;
+        width: rem-calc(48);
+        margin-bottom: rem-calc(7) !important;
+    }
+
+    .swatch-circle {
+        height: rem-calc(40);
+        width: rem-calc(40);
+        border-radius: 50%;
+    }
+
+    .color-name {
+        padding-top: rem-calc(11);
+        color: $onyx;
+        font-weight: 400;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+    }
+
+    .color-circle {
+        margin-bottom: rem-calc(11);
+
+        .color-value.selected::after {
+            display: none;
+        }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .color-filter-buttton {
+        padding-left: rem-calc(17) !important;
+    }
+}

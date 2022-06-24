@@ -1,0 +1,15 @@
+<li class="color-attribute d-inline-block ${!refinementValue.selectable ? 'disabled' : ''}">
+    <button class="border-0 bg-transparent color-filter-buttton" data-href="${refinementValue.url}" <isif condition="${!refinementValue.selectable}">disabled</isif> >
+        <div class="color-circle <isif condition="${refinementValue.selected}">color-selected</isif>"
+        >
+            <span class="${refinementValue.swatchId} swatch-circle color-value swatch-mark
+                    <isif condition="${refinementValue.selected && refinementValue.selectable}">selected</isif>
+                    <isif condition="${!refinementValue.selectable}">disabled</isif>"
+                >
+            </span>
+        </div>
+        <span id="${refinementValue.swatchId}-assistive" class="sr-only selected-assistive-text color-name">
+            <isprint value="${refinementValue.displayValue}" encoding="off" />
+        </span>
+    </button>
+</li>
