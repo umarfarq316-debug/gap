@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page-meta-tags xmlns="http://www.demandware.com/xml/impex/pagemetatag/2016-08-22">
+    <page-meta-tag-definitions>
+        <page-meta-tag-definition meta-tag-id="title" type="title"/>
+    </page-meta-tag-definitions>
+    <page-meta-tag-rules>
+        <product-listing-page-meta-tag-rules>
+            <page-meta-tag-rule rule-id="Category Landing Page" meta-tag-id="title">
+                <rule xml:lang="x-default">${Category.pageTitle}</rule>
+            </page-meta-tag-rule>
+        </product-listing-page-meta-tag-rules>
+    </page-meta-tag-rules>
+</page-meta-tags>
