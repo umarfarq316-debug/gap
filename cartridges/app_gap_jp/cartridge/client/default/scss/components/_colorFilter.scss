@@ -38,3 +38,21 @@
         padding-left: rem-calc(17) !important;
     }
 }
+
+.swatch-circle-gray {
+    border: 0.063em solid rgba($black, 0.3);
+    background: $gray;
+    display: block;
+}
+
+.swatch-circle-multi {
+    background: linear-gradient(0deg,
+    $black 0,
+    $yellow 25%,
+    $blue 50%,
+    $white 75%,
+    $zhohltyi 100%);
+    border: 0.063em solid rgba($black, 0.3);
+    display: block;
+    transform: rotate(35deg);
+}
