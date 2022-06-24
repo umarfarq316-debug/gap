@@ -12,5 +12,7 @@ module.exports = {
     defaultPageSize: Site.current.preferences.custom.defaultPageSize,
     plpBackButtonOn: true,
     plpBackButtonLimit: 10,
-    minTermLength: 1
+    minTermLength: 1,
+    imageSize: "hi-res",
+    maxSuggestions: 5
 };

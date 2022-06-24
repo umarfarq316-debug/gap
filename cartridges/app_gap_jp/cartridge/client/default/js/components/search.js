@@ -224,6 +224,17 @@ module.exports = function () {
             e.preventDefault();
             suggestionsList.filter(".selected").find("a")[0].click();
         }
+    }).on("focus", "[name=\"q\"]", function () {
+        // show default suggestions on focus of search field
+        $(".suggestions-wrapper").removeClass("d-none");
+    });
+
+    $("body").on("click", function (e) {
+        // hide default suggestions on click outside the search div
+        if ($(e.target).is(".suggestions-wrapper") || $(e.target).is("[name=\"q\"]")) {
+            return;
+        }
+        $(".suggestions-wrapper").addClass("d-none");
     });
 
     $(".svg-icon-search.search-svg-icon").on("click", function (e) {
@@ -238,7 +249,7 @@ module.exports = function () {
          * browser blink with every key press.
          */
         var debounceSuggestions = debounce(getSuggestions, 300);
-        $(this).on("keyup focus", function (e) {
+        $(this).on("keyup", function (e) {
             // Capture Down/Up Arrow Key Events
             switch (e.which) {
                 case DOWN_KEY:

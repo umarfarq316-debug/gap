@@ -5981,6 +5981,24 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableEinsteinPopularSearchTermsBR">
+                <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for BR</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableEinsteinPopularSearchTermsGAP">
+                <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for GAP</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="defaultPopularSearchTerms">
+                <display-name xml:lang="x-default">Default Popular Search Terms</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6001,6 +6019,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="brHostName"/>
                 <attribute attribute-id="enableWishlistForGAP"/>
                 <attribute attribute-id="enableWishlistForBR"/>
+            </attribute-group>
+            <attribute-group group-id="SearchConfigurations">
+                <display-name xml:lang="x-default">Search Configurations</display-name>
+                <attribute attribute-id="enableEinsteinPopularSearchTermsBR"/>
+                <attribute attribute-id="enableEinsteinPopularSearchTermsGAP"/>
+                <attribute attribute-id="defaultPopularSearchTerms"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

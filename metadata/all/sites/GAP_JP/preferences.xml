@@ -28,6 +28,15 @@
             <preference preference-id="enableBrandSwitchByHostname">false</preference>
             <preference preference-id="enableWishlistForBR">true</preference>
             <preference preference-id="enableWishlistForGAP">true</preference>
+            <preference preference-id="defaultPopularSearchTerms">
+                <value>Women's Jeans</value>
+                <value>Men's Jeans</value>
+                <value>Maternaty</value>
+                <value>Pants</value>
+                <value>Skirts</value>
+            </preference>
+            <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>
+            <preference preference-id="enableEinsteinPopularSearchTermsGAP">false</preference>
             <preference preference-id="defaultPageSize">8.0</preference>
         </development>
         <staging/>

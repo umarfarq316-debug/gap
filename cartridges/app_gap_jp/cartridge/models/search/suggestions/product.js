@@ -8,12 +8,16 @@ module.exports = function (suggestions, maxItems) {
     module.superModule.call(this, suggestions, maxItems);
     var thisProducts = this.products;
     var productSuggestions = suggestions.productSuggestions;
-    var productSuggestion = productSuggestions.suggestedProducts;
-    while (productSuggestion.hasNext()) {
-        var product = productSuggestion.next().productSearchHit.product;
-        var currentMatch = thisProducts.filter(function (prod) {
-            return prod.url.toString() == URLUtils.url(ACTION_ENDPOINT, "pid", product.ID).toString();
-        });
-        currentMatch[0].id = product.ID;
+
+    if (productSuggestions) {
+        // retrieve product suggestion from search phrase
+        var productSuggestion = productSuggestions.suggestedProducts;
+        while (productSuggestion.hasNext()) {
+            var product = productSuggestion.next().productSearchHit.product;
+            var currentMatch = thisProducts.filter(function (prod) {
+                return prod.url.toString() == URLUtils.url(ACTION_ENDPOINT, "pid", product.ID).toString();
+            });
+            currentMatch[0].id = product.ID;
+        }
     }
 };

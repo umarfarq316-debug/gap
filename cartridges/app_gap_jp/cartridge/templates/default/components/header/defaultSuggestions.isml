@@ -1,0 +1,25 @@
+<isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
+
+<isif condition="${popularSearchItems.available}">
+    <div class="container default-suggestions d-flex flex-column">
+        <li class="row justify-content-end header">
+            <div class="col-xs-12 col-sm-10 p-0">
+                ${Resource.msg('label.suggest.popular', 'search', null)}
+            </div>
+        </li>
+        <li class="row flex-column items">
+            <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex">
+                <div class="item" id="phrase-3-${listindex.index}" role="option">
+                    <div class="row">
+                        <div class="col-xs-12 offset-sm-2 col-sm-10 name">
+                            <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
+                                <isinlinesvg svg_src="icon-search" svg_width="14" />
+                            </span>
+                            <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
+                        </div>
+                    </div>
+                </div>
+            </isloop>
+        </li>
+    </div>
+</isif>
