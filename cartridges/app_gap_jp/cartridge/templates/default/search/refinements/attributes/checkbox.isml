@@ -1,0 +1,12 @@
+<li class="col-sm-4 col-md-12 ${!refinementValue.selectable ? 'disabled' : ''}">
+    <input type="checkbox" id="${refinementValue.displayValue.toLowerCase().replace(/\s/g, '-')}"
+        name="${refinementValue.displayValue.toLowerCase().replace(/\s/g, '-')}"
+        data-href="${refinementValue.url}" class="${!refinementValue.selectable ? 'disabled' : ''}"
+        <isif condition="${!refinementValue.selectable}">disabled</isif>
+        <isif condition="${refinementValue.selected}">checked</isif>
+        value="${refinementValue.displayValue}"
+        >
+    <label for="${refinementValue.displayValue.toLowerCase().replace(/\s/g, '-')}">
+        <isprint value="${refinementValue.displayValue}" encoding="off" />
+    </label>
+</li>

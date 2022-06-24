@@ -87,39 +87,54 @@ function showOrHideResetLink(selectedUrl) {
     });
 }
 
+/**
+ * Renders the new products grid content based on the refinement/filter selection
+ *
+ * @param {Object} jQuery this object/target element
+ * @param {Event} event
+ */
+function updateProductGrids($this, event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    $.spinner().start();
+    $this.trigger("search:filter", event);
+    var attributeId = "#" + $this.find("span").last().attr("id");
+    var $url = $this.data("href");
+
+    $.ajax({
+        url: $url,
+        data: {
+            page: $(".grid-footer").data("page-number"),
+            selectedUrl: $url
+        },
+        method: "GET",
+        success: function (response) {
+            showOrHideResetLink($url);
+            parseResults(response);
+            $.spinner().stop();
+            $(attributeId).parent("button").focus();
+        },
+        error: function () {
+            $.spinner().stop();
+            $(attributeId).parent("button").focus();
+        }
+    });
+}
 
 Object.assign(search, {
     applyFilter: function () {
         // Handle refinement value selection and reset click
         $(".container")
             .on("click",
-                ".refinements li button, .refinement-bar button.reset, .filter-value button, .swatch-filter button",
+                ".refinements li button, .refinement-bar button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
                 function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-
-                    $.spinner().start();
-                    $(this).trigger("search:filter", e);
-                    var attributeId = "#" + $(this).find("span").last().attr("id");
-                    var $url = $(this).data("href");
-                    $.ajax({
-                        url: $url,
-                        data: {
-                            page: $(".grid-footer").data("page-number"),
-                            selectedUrl: $url
-                        },
-                        method: "GET",
-                        success: function (response) {
-                            showOrHideResetLink($url);
-                            parseResults(response);
-                            $.spinner().stop();
-                            $(attributeId).parent("button").focus();
-                        },
-                        error: function () {
-                            $.spinner().stop();
-                            $(attributeId).parent("button").focus();
-                        }
-                    });
+                    return updateProductGrids($(this), e);
+                })
+            .on("change",
+                ".refinements [type=\"checkbox\"], .refinements [type=\"radio\"]",
+                function (e) {
+                    return updateProductGrids($(this), e);
                 });
     }
 });

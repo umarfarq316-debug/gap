@@ -183,3 +183,30 @@
         }
     }
 }
+
+.refinements {
+    .refinement {
+        margin: 0 rem-calc(8);
+        padding: rem-calc(12) 0;
+    }
+
+    .title {
+        h6 {
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+        }
+    }
+
+    ul {
+        li {
+            display: flex;
+            align-items: center;
+            margin: rem-calc(8) 0;
+        }
+
+        label {
+            margin-left: rem-calc(8);
+            line-height: rem-calc(20);
+        }
+    }
+}
