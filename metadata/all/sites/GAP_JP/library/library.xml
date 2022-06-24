@@ -3751,6 +3751,52 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         </folder-links>
     </content>
 
+    <content content-id="checkout-company-information-br">
+        <display-name xml:lang="x-default">Company information on footer for checkout page brand BR</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
+	&lt;ul&gt;&#13;
+		&lt;li&gt;©2022 The Gap Inc , All Rights reserved&lt;/li&gt;&#13;
+		&#13;
+		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'privacy-policy-gap')$" target="_blank"&gt;プライバシーポリシー &lt;/a&gt;&#13;
+&#13;
+		&lt;/li&gt;&#13;
+		&#13;
+		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&#13;
+&#13;
+		&lt;/li&gt;&#13;
+		&#13;
+&lt;/ul&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="checkout-company-information-gap">
+        <display-name xml:lang="x-default">Company information on footer for checkout page brand GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
+	&lt;ul&gt;&#13;
+		&lt;li&gt;©2022 The Gap Inc , All Rights reserved&lt;/li&gt;&#13;
+		&#13;
+		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'privacy-policy-gap')$" target="_blank"&gt;プライバシーポリシー &lt;/a&gt;&#13;
+&#13;
+		&lt;/li&gt;&#13;
+		&#13;
+		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&#13;
+&#13;
+		&lt;/li&gt;&#13;
+		&#13;
+&lt;/ul&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="checkout-coupon-help">
         <description xml:lang="x-default">Help text for the coupons located on the checkout payment page.</description>
         <description xml:lang="fr-FR">Texte d'aide pour les bons de réduction figurant sur la page de paiement.</description>

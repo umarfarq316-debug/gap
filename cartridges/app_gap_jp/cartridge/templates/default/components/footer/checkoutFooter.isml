@@ -1,0 +1,7 @@
+<footer class="simplified-footer">
+    <div class="footer-company-info">
+        <div class="container g-0">
+            <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('checkout-company-information')}" />
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,20 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<header class="simplified-header">
+    <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+    <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
+    <isset name="storeName" value="${brandHelper.getResourceMsg('global.storename', 'common')}" scope="page"/>
+    <div class="container g-0">
+        <div class="d-flex align-items-center justify-content-center position-relative">
+            <a href="${URLUtils.url('Cart-Show')}" class="back-to-cart d-flex align-items-center">
+                <isinlinesvg svg_src="icon-left" svg_width="12" />
+                <isprint value="${Resource.msg("checkout.header.bag","common",null)}" encoding="on" />
+            </a>
+            <div class="col-auto header-logo">
+                <a class="site-logo" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
+                    <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" class="dark" alt="${storeName}" />
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

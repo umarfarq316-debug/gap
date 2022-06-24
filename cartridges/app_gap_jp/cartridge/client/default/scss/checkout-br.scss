@@ -1,0 +1,27 @@
+@import "variables";
+@import "utilities/unit";
+@import "utilities/bgSVGs";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "~base/components/formFields";
+
+@import "checkout/checkout-common";
+
+.simplified-header {
+    padding: rem-calc(22 18);
+
+    @include media-breakpoint-up(lg) {
+        padding: rem-calc(20 52);
+    }
+
+    .site-logo {
+        img {
+            height: rem-calc(12);
+
+            @include media-breakpoint-up(lg) {
+                height: rem-calc(15);
+            }
+        }
+    }
+}
