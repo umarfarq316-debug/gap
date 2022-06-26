@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shipping xmlns="http://www.demandware.com/xml/impex/shipping/2007-03-31">
+    <shipping-method method-id="standardShipping" default="true">
+        <display-name xml:lang="x-default">Standard Shipping</display-name>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">525</amount>
+            <amount order-value="5000">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+    </shipping-method>
+
+</shipping>
