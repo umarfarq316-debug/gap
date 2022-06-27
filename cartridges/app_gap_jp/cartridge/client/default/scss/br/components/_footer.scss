@@ -27,6 +27,7 @@ footer {
 
             @include media-breakpoint-down(lg) {
                 left: 0;
+                width: 100%;
             }
 
             .promotion-heading {
@@ -258,6 +259,17 @@ footer {
                 display: inline-block;
                 padding: rem-calc(8);
             }
+        }
+    }
+}
+
+footer {
+    .footer-company-info.footer-wrapper {
+        margin-bottom: rem-calc(64);
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(10 24 32);
+            margin-bottom: rem-calc(25);
         }
     }
 }

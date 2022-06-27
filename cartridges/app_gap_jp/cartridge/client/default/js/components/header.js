@@ -56,10 +56,12 @@ module.exports = function () {
             $("header").removeClass("fixed");
         }
 
+        $(".promo-drawer-slot, .back-to-top").addClass("d-none");
         $("body").addClass("no-scroll");
     });
 
     $(document).on("click", ".close-button button", function () {
+        $(".promo-drawer-slot, .back-to-top").removeClass("d-none");
         $("body").removeClass("no-scroll");
     });
 

@@ -24,6 +24,7 @@ footer {
 
             @include media-breakpoint-down(lg) {
                 left: 0;
+                width: 100%;
             }
 
             .down-arrow {
@@ -368,6 +369,17 @@ footer {
             font-size: rem-calc(14);
             color: $nero;
             line-height: rem-calc(20);
+        }
+    }
+}
+
+footer {
+    .footer-company-info.footer-wrapper {
+        margin-bottom: rem-calc(32);
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(10 24 32);
+            margin-bottom: rem-calc(25);
         }
     }
 }

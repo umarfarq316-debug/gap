@@ -177,6 +177,10 @@ footer {
 
     &.promo-backdrop {
         z-index: 99;
+
+        @include media-breakpoint-down(lg) {
+            width: 100%;
+        }
     }
 }
 
