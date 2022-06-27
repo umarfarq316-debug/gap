@@ -22,6 +22,7 @@ function getEinsteinPopularSearchTerms() {
 */
 function getDefaultPopularSearchTerms() {
     var System = require("dw/system/System");
+    var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var phrases = [];
 
     if (System.getInstanceType() != System.PRODUCTION_SYSTEM) {
@@ -33,7 +34,7 @@ function getDefaultPopularSearchTerms() {
             var phrase = defaultPhrases[i];
             phrases.push({
                 value: phrase,
-                url: URLUtils.url(ACTION_ENDPOINT, "q", phrase).toString()
+                url: URLUtils.url(ACTION_ENDPOINT, "q", phrase, "brand", BrandHelper.getActiveBrandId()).toString()
             });
         }
     }
