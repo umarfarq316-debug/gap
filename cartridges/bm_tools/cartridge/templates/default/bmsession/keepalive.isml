@@ -1,0 +1,115 @@
+<isdecorate template="application/MenuFrame">
+	<iscontent type="text/html" charset="UTF-8">
+	<isinclude template="inc/Modules">
+	<!-- Page Navigator -->
+	<isset name="TOP_URL" value="${URLUtils.url('SiteNavigationBar-ShowMenuitemOverview', 'CurrentMenuItemId', pdict.CurrentHttpParameterMap.CurrentMenuItemId)}" scope="PAGE">
+	<ISBreadcrumb name1="${pdict.CurrentHttpParameterMap.mainmenuname.stringValue}" url1="${TOP_URL.toString()}" name2="BM Session Keep Alive">
+	<!-- EO Page Navigator -->
+	<hr/>
+	<h1 class="overview_title">BM Session Keep Alive</h1>
+	<h2 class="table_title_description">This Business Manager Module Keeps Your Business Manager Session From Timing Out</h2>
+	<p>
+		To keep your Business Manager Session alive: <br/>
+		- in Production environment you need to start the timer with the below button and keep this page open.<br/>
+		- in non Production environment you just need to keep this page open.
+	</p>
+	<p id="timer_expiration_container" style="display:none;">
+		This timer will end on <b><span id="timer_expiration_date"></span></b>
+	</p>
+	<img id="unicorn" src="${URLUtils.staticURL('./running_unicorn.gif')}" style="display: none; position: absolute; top: 330px; z-index: 9999;">
+	<p>
+		<button id="btn_timer" type="submit" class="button" onclick="startTimer()" style="display:none;">Start timer</button>
+	</p>
+	<isscript>
+		var isProduction = (dw.system.System.instanceType === dw.system.System.PRODUCTION_SYSTEM);
+	</isscript>
+	<script>
+	/**
+     * This module keeps the BM session alive while this page is opened in the browser.
+     * 
+	 * In production environment, a button to start a 1 day timer will be displayed.
+	 * Until the timer expires, the BM session will be kept alive.
+     *
+     * In non production environment, no time limit is imposed.
+     *
+     */
+
+	var setCookie = function (name, expiry) {
+		document.cookie = name + '=' + expiry + '; expires=' + expiry + '; path=/';
+	}
+
+	var getCookie = function (name) {
+		var allCookies = document.cookie.split(';'),
+			cookieCounter = 0,
+			currentCookie = '';
+		for (cookieCounter = 0; cookieCounter < allCookies.length; cookieCounter++) {
+			currentCookie = allCookies[cookieCounter];
+			while (currentCookie.charAt(0) === ' ') {
+				currentCookie = currentCookie.substring(1, currentCookie.length);
+			}
+			if (currentCookie.indexOf(name + '=') === 0) {
+				return currentCookie.substring(name.length + 1, currentCookie.length);
+			}
+		}
+		return false;
+	}
+
+	function displayExpirationDate(bmAliveCookie) {
+		if (bmAliveCookie) {
+			document.getElementById('timer_expiration_container').style.display = 'block';
+			document.getElementById('timer_expiration_date').innerHTML = bmAliveCookie;
+		}
+
+		animateLeft(document.getElementById('unicorn'), 0, window.innerWidth / 2);
+	}
+	
+	function startTimer() {
+		var date = new Date();
+		date.setDate(date.getDate() + 1);
+		expiry = date.toGMTString();
+		setCookie('bm_alive', expiry);
+
+		// After timer is set, init the page to set the expiration date
+		document.getElementById('btn_timer').style.display = 'none';
+		init();
+	}
+
+	// Animation for the unicorn gif
+	function animateLeft(obj, from, to) {
+		obj.style.display = 'block';
+		if(from >= to){         
+			animateLeft(obj, -to, from);
+			return;  
+		}
+		else {
+			var box = obj;
+			box.style.marginLeft = from + "px";
+			setTimeout(function(){
+				animateLeft(obj, from + 1, to);
+			}, 25) 
+		}
+	}
+
+	// Function executed on page loading
+	function init () {
+		// Until the cookie 'bm_alive' isn't expired, we'll keep the session alive
+		// No time limit needed on non production environments
+		var isProd = ${isProduction};
+		var bmAliveCookie = getCookie('bm_alive');
+		if (bmAliveCookie || !isProd) {
+			displayExpirationDate(bmAliveCookie);
+
+			var timeout = 300000; //5 mins
+			setTimeout(function() {
+				location.reload();
+			}, timeout);
+		}
+		else {
+			// If the timer is not set, display the button to start it
+			document.getElementById('btn_timer').style.display = 'block';
+		}
+	}
+
+	init();
+	</script>
+</isdecorate>

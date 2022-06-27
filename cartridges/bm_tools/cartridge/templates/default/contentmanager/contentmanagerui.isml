@@ -1,0 +1,304 @@
+<isdecorate template="application/MenuFrame">
+<iscontent type="text/html" charset="UTF-8">
+<isinclude template="inc/Modules">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+<link rel="stylesheet" href="${URLUtils.staticURL('/lib/contentmanager.css')}" />
+
+<!-- Page Navigator -->
+<isset name="TOP_URL" value="${URLUtils.url('SiteNavigationBar-ShowMenuitemOverview', 'CurrentMenuItemId', 'customadminmenuextension_tools')}" scope="PAGE">
+<ISBreadcrumb name1="Tool Box" url1="${TOP_URL.toString()}" name2="Content Manager">
+<!-- EO Page Navigator -->
+
+<hr/>
+<h1 class="overview_title">Content Asset Sync</h1>
+<h2 class="table_title_description">This Business Manager Module gives you the possibility to synchronise content between each realm</h2>
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr>
+<td width="100%" class="table_title aldi" colspan="6">
+<isif condition="${session.privacy.na !== true && session.privacy.apac !== true && session.privacy.eu !== true}">
+    <form action="${URLUtils.https('ContentManager-Connect')}" method="post">
+        <h2>SFCC Realm Connection</h2>
+
+        <div class="input-container">
+            <i class="fa fa-envelope icon"></i>
+            <input class="input-field" type="text" placeholder="Email" id="login" name="login">
+        </div>
+
+        <div class="input-container">
+            <i class="fa fa-key icon"></i>
+            <input class="input-field" type="password" placeholder="Password" id="login" name="password">
+        </div>
+
+        <button type="submit" class="btnform">Connect</button>
+    </form>
+<iselse>
+    <isloop items="${Object.keys(pdict.RealmConfig)}" var="realmId">
+        <div class="chip">
+            <span class="${session.privacy[realmId] !== true ? 'offline' : 'online'}"></span>
+            OCAPI ${realmId}
+        </div>
+    </isloop>
+    <div class="resetform">
+        <form action="${URLUtils.https('ContentManager-Reset')}" method="post">
+            <button type="submit" class="btnform">Reset Connection</button>
+        </form>
+    </div>
+    </td>
+    </tr>
+    <tr>
+        <td class="w e s" colspan="5"><img
+                src="/on/demandware.static/Sites-Site/-/default/v2568166a597e648698fc841acd1bd5d7a6917032/images/space.gif"
+                width="1" height="2" alt="" border="0"></td>
+    </tr>
+    <!-- delete confirmation -->
+
+    <tr>
+        <td class="table_title_description w e s" colspan="6">
+            <p>The library content list view allows you to search for content assets. Provide a search term and click
+                <b>Find</b> to view matching content in your library. Use the paging controls to navigate through your
+                search results.</p>
+        </td>
+    </tr>
+    <!-- Simple Search -->
+    <tr>
+        <td colspan="6">
+            <table border="0" cellpadding="4" cellspacing="0" width="100%" class="infobox w e s">
+                <tbody>
+                    <tr>
+                        <td class="infobox_title" colspan="4" nowrap="nowrap">Search Content</td>
+                    </tr>
+                    <tr>
+                        <td class="infobox_item" colspan="2"><input type="text" name="SearchTerm"
+                                placeholder="ID of the content you want to synchronize" value=""
+                                class="input-field not_disabled"></td>
+                        <td class="infobox_item" width="100px"><button type="submit" id="find" name="find"
+                                class="btnform not_disabled">Find</button></td>
+                        <td class="infobox_item" width="150px"><button type="submit" id="sync" name="sync"
+                                class="btnform not_disabled">Synchronize</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+    </table>
+    <isloop items="${Object.keys(pdict.RealmConfig)}" var="realmId">
+        <isloop items="${pdict.RealmConfig[realmId].libraries}" var="library">
+            <div class="columns ${session.privacy[realmId] !== true ? 'notavailable' : 'library'}" data-realmId="${realmId}"
+                data-libraryId="${library}" data-content-found="false">
+                <ul class="price" id="${realmId}-${library}">
+                    <li class="myheader">${realmId} - ${library}</li>
+                    <li class="grey">
+                        <button class="btn">No search</button>
+                    </li>
+                    <li>
+                        <label>Source</label>
+                        <label class="switch source">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>Target</label>
+                        <label class="switch target">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </li>
+                    <li class="grey"></li>
+                </ul>
+            </div>
+        </isloop>
+    </isloop>
+
+    <div id="myModal" class="modal">
+
+        <!-- Modal content -->
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-data"></div>
+        </div>
+
+    </div>
+
+<!-- JS Process -->
+<script type="text/javascript">
+
+   $$('#find')[0].observe('click', findContent);
+   
+   $$('#sync')[0].observe('click', sync);
+   
+   var listButton = $$('.price button');
+   for (var i = 0; i < listButton.length; i++) {
+	   listButton[i].observe('click', detail);   
+   }
+   
+   var modal = document.getElementById("myModal");
+// Get the <span> element that closes the modal
+   var span = document.getElementsByClassName("close")[0];
+
+// When the user clicks on <span> (x), close the modal
+   span.onclick = function() {
+     modal.style.display = "none";
+   }
+
+   // When the user clicks anywhere outside of the modal, close it
+   window.onclick = function(event) {
+     if (event.target == modal) {
+       modal.style.display = "none";
+     }
+   }
+   
+   function detail() {
+	   console.log(this);
+	   var container = this.closest('div');
+	   console.log(container.attributes['data-realmid'].value);
+	   console.log(container.attributes['data-libraryid'].value);
+	   var contentOk = $$("${'#'}" + container.attributes['data-realmid'].value + '-' + container.attributes['data-libraryid'].value)[0].attributes['data-json'];
+
+	   if(contentOk) {
+		    if(contentOk.ok) {
+		    	  contentOk = JSON.parse(contentOk.object);
+		    }
+		    console.log($$("${'#'}" + container.attributes['data-realmid'].value + '-' + container.attributes['data-libraryid'].value)[0]);
+		    console.log(contentOk);
+		    var txt=''; 
+		    txt += "<table border='0'>"
+		    for (x in contentOk) {
+		        txt += "<tr><td>" + x + "</td><td>" + JSON.stringify(contentOk[x]) + "</td></tr>";
+		    }
+		    txt += "</table>";
+		    $$('#modal-data')[0].innerHTML = txt;
+		    modal.style.display = "block";
+	   }
+   }
+   
+   function findContent() {
+	   
+	   var contentId = $$('input[name=SearchTerm]')[0].value;
+	   var libraries = $$('.library');
+	   for (var i = 0; i < libraries.length; i++) {
+		   var library = libraries[i];
+		   getContent(library.attributes['data-realmid'].value, library.attributes['data-libraryid'].value, contentId);
+	   }
+	   
+   }
+   
+   function sync() {
+	   var sources = $$('.switch.source input:checked');
+	   if(sources.length <= 0) {
+		   return;
+	   }
+	   var reference = sources[0].closest('div');
+	   
+	   var contentId = $$('input[name=SearchTerm]')[0].value;
+	   
+	   var libToSyncs = $$('.switch.target input:checked');
+	   
+	   for(var i = 0; i < libToSyncs.length; i++) {
+		   var libToSync = libToSyncs[i].closest('div');
+		   var async = i !== 0;
+		   syncContent(async, 
+                reference.attributes['data-libraryid'].value, 
+                reference.attributes['data-realmid'].value, 
+                contentId, 
+                libToSync.attributes['data-libraryid'].value, 
+                libToSync.attributes['data-realmid'].value,
+                libToSync.attributes['data-content-found'].value
+            );
+	   }
+   }
+   
+   function syncContent(async, libraryRefId, realmRefId, contentId, libraryId, realmId, contentAlreadyExists) {
+	   
+       $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "<i class='fa fa-spinner fa-spin'></i>Synchronization in progress...";
+       $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.remove('success');
+       $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.remove('danger');
+       $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.remove('warning');
+       
+	   new Ajax.Request( '${URLUtils.url('ContentManager-Synchronize')}', {
+            async : async,
+            method:'post',
+            parameters : 
+                        "libraryRefId=" + libraryRefId + 
+                        "&realmRefId=" + realmRefId + 
+                        "&contentId=" + contentId + 
+                        "&libraryId=" + libraryId + 
+                        "&realmId=" + realmId + 
+                        "&async=" + async + 
+                        "&contentAlreadyExists=" + contentAlreadyExists,
+            onSuccess: function(transport, json){
+               try {
+                    var response = JSON.parse(transport.responseText);
+                    console.log(transport.responseText);
+                    if ( response.ok && response.ok == true ) {
+                        fillLibraryDiv(realmId, libraryId, response);
+                    } else {
+                        $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.add('warning');
+                        $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "Technical error";
+                        $$("${'#'}" + realmId + '-' + libraryId)[0].attributes['data-json'] = response;
+                    }
+               } catch(e) {
+                   $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.add('warning');
+                   $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "Technical error";
+                   $$("${'#'}" + realmId + '-' + libraryId)[0].attributes['data-json'] = response;
+               }
+           },
+           onComplete : function() {
+           }
+       });
+   }
+   
+    function getContent(realmId, libraryId, contentId) {
+        $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "<i class='fa fa-spinner fa-spin'></i>Loading";
+        $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.remove('success');
+        $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.remove('danger');
+        $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.remove('warning');
+
+        new Ajax.Request( '${URLUtils.url('ContentManager-GetContent')}', {
+            method:'post',
+            parameters : "contentId=" + contentId + "&libraryId=" + libraryId + "&realmId=" + realmId,
+            onSuccess: function(transport, json){
+                try {
+                    var response = JSON.parse(transport.responseText);
+                    console.log(response);
+                    fillLibraryDiv(realmId, libraryId, response);
+                } catch(e) {
+                    //do nothing
+                    $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.add('warning');
+                    $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "Technical error";
+                }
+            },
+            onComplete : function() {
+            }
+        });
+    }
+   
+    function fillLibraryDiv(realmId, libraryId, response) {
+        console.log(realmId);
+        console.log(libraryId);
+        console.log(response);
+        console.log($$("${'#'}" + realmId + '-' + libraryId));
+        if(response.msg == 'OK' || response.msg == 'Created') {
+            $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.add('success');
+            $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "Show details";
+            $$(".library[data-realmid='" + realmId + "'][data-libraryid='" + libraryId + "']")[0].dataset.contentFound = true;
+        }
+        else if (response.msg == 'Not Found') {
+            $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.add('danger');
+            $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "No content found";
+            $$(".library[data-realmid='" + realmId + "'][data-libraryid='" + libraryId + "']")[0].dataset.contentFound = false;
+        }
+        else {
+            $$("${'#'}" + realmId + '-' + libraryId + " button")[0].classList.add('warning');
+            $$("${'#'}" + realmId + '-' + libraryId + " button")[0].innerHTML = "Technical error";
+            $$(".library[data-realmid='" + realmId + "'][data-libraryid='" + libraryId + "']")[0].dataset.contentFound = false;
+        }
+        $$("${'#'}" + realmId + '-' + libraryId)[0].attributes['data-json'] = response;
+    }
+
+</script>
+
+</isif>
+</isdecorate>
