@@ -14,6 +14,8 @@
             }
 
             .site-search {
+                background-color: $header-search-bg;
+                
                 input {
                     color: $white;
                 }
