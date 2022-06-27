@@ -22,22 +22,29 @@
                 <isinclude template="checkout/shipping/shippingAddress" />
             </fieldset>
 
+        <iscomment>
+            * Due for the next phase
             <fieldset class="shipping-method-block">
                 <h3>${Resource.msg('heading.shipping.method', 'checkout', null)}</h3>
 
                 <isinclude template="checkout/shipping/shippingMethod" />
             </fieldset>
 
+        
             <fieldset class="gift-message-block">
                 <isinclude template="checkout/shipping/isGift" />
             </fieldset>
+        </iscomment>
         </div>
 
         <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
             <isinclude template="checkout/shipping/shippingCard" />
         </div>
 
-        <isinclude template="checkout/shipping/multiShippingButtons" />
+        <iscomment>
+            OOS
+            <isinclude template="checkout/shipping/multiShippingButtons" />
+        </iscomment>
 
         <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
     </form>

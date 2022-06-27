@@ -477,6 +477,10 @@
                             <br/><kbd>icon-checkmark-circle</kbd>
                         </div>
                         <div class="col-6 col-lg-2 mb-5">
+                            <isinlinesvg svg_src="icon-checkmark-green" svg_width="50" />
+                            <br/><kbd>icon-checkmark-green</kbd>
+                        </div>
+                        <div class="col-6 col-lg-2 mb-5">
                             <isinlinesvg svg_src="icon-camera" svg_width="50" />
                             <br/><kbd>icon-camera</kbd>
                         </div>

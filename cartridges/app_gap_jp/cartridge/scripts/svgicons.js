@@ -184,7 +184,9 @@ var icons = {
     "icon-play-o":
         "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='currentColor' class='bi bi-play' viewBox='0 0 16 16'><path d='M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z'/></svg>",
     "icon-pause-o":
-        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='currentColor' class='bi bi-pause' viewBox='0 0 16 16'><path d='M6 3.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5zm4 0a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5z'/></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='currentColor' class='bi bi-pause' viewBox='0 0 16 16'><path d='M6 3.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5zm4 0a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5z'/></svg>",
+    "icon-checkmark-green":
+        "<svg width='33' height='32' viewBox='0 0 33 32' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0.738281 16C0.738281 7.16344 7.90173 0 16.7383 0C25.5748 0 32.7383 7.16344 32.7383 16C32.7383 24.8366 25.5748 32 16.7383 32C7.90173 32 0.738281 24.8366 0.738281 16Z' fill='#138612'/><path d='M24.7383 11L13.7383 22L8.73828 17' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>"
 };
 
 module.exports.getIcon = function getIcon(src) {

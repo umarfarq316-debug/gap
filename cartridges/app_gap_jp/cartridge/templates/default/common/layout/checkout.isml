@@ -20,7 +20,7 @@
     <body>
         ${require("dw/system/HookMgr").callHook('app.template.beforeHeader', 'beforeHeader', pdict) || ''}
 
-        <div class="page">
+        <div class="page checkout-page">
             <isinclude template="/components/header/pageHeaderNomenu" />
             <div role="main" id="maincontent">
                 <isreplace/>

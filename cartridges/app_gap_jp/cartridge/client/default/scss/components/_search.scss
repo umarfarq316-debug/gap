@@ -2,6 +2,12 @@
     margin-top: 2rem;
 }
 
+.container {
+    .refinement-bar {
+        position: static;
+    }
+}
+
 .site-search {
     background-color: $cultured;
 

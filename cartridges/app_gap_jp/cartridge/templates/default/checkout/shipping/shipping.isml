@@ -1,0 +1,51 @@
+<div class="card ghost shipping">
+    <div class="card-header">
+        <h2 class="card-header-custom">
+            <isprint value="${Resource.msg('checkout.shipping.title', 'checkout', null)}" />
+        </h2>
+    </div>
+</div>
+
+<div class="card shipping-section">
+    <div class="single-shipping">
+        <isset name="shippingModel" value="${pdict.order.shipping[0]}" scope="page" />
+        <isset name="shipmentLoopState" value="${null}" scope="page" />
+        <isset name="lineItem" value="${null}" scope="page" />
+        <div data-shipment-uuid="${shippingModel.UUID}">
+            <div class="card-header">
+                <h2 class="card-header-custom">
+                    <span class="checkout-step-mark">
+                        ${Resource.msg('checkout.shipping.mark', 'checkout', null)}
+                    </span>
+                    <isprint value="${Resource.msg('checkout.shipping.title', 'checkout', null)}" />
+                </h2>
+            </div>
+
+            <div class="shipping-error"></div>
+
+            <isinclude template="checkout/shipping/shipmentCard" />
+        </div>
+
+        <div class="col-12 next-step-button-shipping">
+            <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" <isif condition="${pdict.order.usingMultiShipping && !pdict.order.shippable}">disabled</isif>>
+                <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
+            </button>
+        </div>
+    </div>
+    <iscomment>
+    OOS
+    <div class="multi-shipping">
+        <isloop items="${pdict.order.shipping}" var="shippingModel" status="shipmentLoopState">
+            <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                <div class="card" data-shipment-uuid="${shippingModel.UUID}">
+                    <div class="card-header">
+                        <isinclude template="checkout/productCard/productShippingCard" />
+                    </div>
+
+                    <isinclude template="checkout/shipping/shipmentCard" />
+                </div>
+            </isloop>
+        </isloop>
+    </div>
+    </iscomment>
+</div>

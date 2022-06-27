@@ -1,0 +1,7 @@
+<span class="summary-section-label customer-label d-block">
+    ${Resource.msg('label.customer.data', 'checkout', null)}
+</span>
+<div class="customer">
+    <span class="customer-summary-email">${(pdict.customer.profile && pdict.customer.profile.email) ? pdict.customer.profile.email : pdict.order.orderEmail}</span>
+</div>
+

@@ -5698,13 +5698,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <value-definitions>
-                    <value-definition default="true">
+                    <value-definition>
                         <display xml:lang="x-default">USA</display>
                         <value>US</value>
                     </value-definition>
                     <value-definition>
                         <display xml:lang="x-default">CANADA</display>
                         <value>CA</value>
+                    </value-definition>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">JAPAN</display>
+                        <value>JP</value>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>

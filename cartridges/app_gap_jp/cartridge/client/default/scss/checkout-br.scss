@@ -1,12 +1,16 @@
-@import "variables";
 @import "utilities/unit";
 @import "utilities/bgSVGs";
+@import "variables";
+@import "br/variables";
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
-@import "~base/components/formFields";
+@import "br/components/typography";
+@import "~base/checkout/checkout";
 
 @import "checkout/checkout-common";
+@import "checkout/checkout-shipping";
+@import "components/input";
 
 .simplified-header {
     padding: rem-calc(22 18);
