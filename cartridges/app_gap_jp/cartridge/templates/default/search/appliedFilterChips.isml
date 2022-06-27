@@ -1,0 +1,15 @@
+<div class="row applied-filters-container">
+    <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
+    <div class="applied-filters-chips d-flex justify-content-start my-1">
+        <isloop items="${selectedFilters}" var="filter" status="loopstatus">
+            <div class="selected-refinement badge rounded-pill bg-light text-dark bg-transparent border-1" data-href="${filter.url}">
+                <span>
+                    <isprint value="${filter.displayValue}" encoding="off" />
+                </span>
+                <span class="close">
+                    <i class='svg-icon svg-icon-close'></i>
+                </span>
+            </div>
+        </isloop>
+    </div>
+</div>

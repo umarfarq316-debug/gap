@@ -12,6 +12,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("base/components/collapsibleItem"));
     processInclude(require("base/components/countrySelector"));
     processInclude(require("base/components/toolTip"));
+    processInclude(require("./search/search"));
 
     processInclude(require("./components/header"));
     processInclude(require("./components/footer"));

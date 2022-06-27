@@ -18,7 +18,8 @@
 
             <isif condition="${pdict.productSearch.productIds.length > 0}">
                 <!--- Refinement bar --->
-                <div class="row g-0">
+                <div class="row">
+                    <isinclude template="search/appliedFilterChips" />
                     <div class="refinement-bar col-md-3">
                         <isinclude url="${pdict.refineurl}"/>
                     </div>

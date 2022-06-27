@@ -124,6 +124,43 @@
     margin-top: 14rem;
 }
 
+.applied-filters-container,
+.refinement-bar {
+    .selected-refinement {
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        font-weight: 400;
+        border: 1px solid $bright-gray;
+        padding: rem-calc(3 16);
+        margin-right: rem-calc(8);
+        cursor: pointer;
+    }
+
+    .close {
+        padding-left: rem-calc(5);
+
+        .svg-icon-close {
+            width: rem-calc(8);
+            height: rem-calc(8);
+        }
+    }
+}
+
+.applied-filters-chips {
+    @include media-breakpoint-down(lg) {
+        width: 100vw;
+        overflow: auto;
+        white-space: nowrap;
+        padding-right: rem-calc(10);
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .applied-filters-container {
+        display: none;
+    }
+}
+
 .br-header-padding {
     @include media-breakpoint-down(lg) {
         margin-top: 5rem;

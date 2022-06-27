@@ -46,6 +46,7 @@ function parseResults(response) {
     // Update DOM elements that do not require special handling
     [
         ".grid-header",
+        ".applied-filters-chips",
         ".header-bar",
         ".header.page-title",
         ".product-grid",
@@ -123,6 +124,22 @@ function updateProductGrids($this, event) {
 }
 
 Object.assign(search, {
+    filter: function () {
+        // Display refinements bar when Menu icon clicked
+        $(".container").on("click", "button.filter-results", function () {
+            var appliedFiltersChips = $(".applied-filters-container");
+            if (appliedFiltersChips.length) {
+                $(".refinement-bar .clear-filters").before(appliedFiltersChips.html());
+                appliedFiltersChips.remove();
+            }
+            $(".refinement-bar, .modal-background").show();
+            $(".refinement-bar").siblings().attr("aria-hidden", true);
+            $(".refinement-bar").closest(".row").siblings().attr("aria-hidden", true);
+            $(".refinement-bar").closest(".tab-pane.active").siblings().attr("aria-hidden", true);
+            $(".refinement-bar").closest(".container.search-results").siblings().attr("aria-hidden", true);
+            $(".refinement-bar .close").focus();
+        });
+    },
     applyFilter: function () {
         // Handle refinement value selection and reset click
         $(".container")

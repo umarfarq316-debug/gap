@@ -1,4 +1,5 @@
 "use strict";
+/*global request*/
 
 /**
  * @module refinements.js
@@ -9,23 +10,35 @@ module.exports = {
     /**
      * @method isResetLinkVisible
      * @description Returns a boolean indicating if the clear filter button should be visible.
-     * @param {Array.<CategoryRefinementValue|AttributeRefinementValue|PriceRefinementValue>} refinements
+     * @param {Object} productSearch
      * @param {URL || String} clearFilterUrl
      * @returns {Boolean}
      */
     isResetLinkVisible: function (productSearch, resetUrl) {
-        var urlHelper = require("./url");
-        var selectedRefinements = this.getSelectedRefinements(productSearch.refinements);
-        var currentCategoryID = urlHelper.getQueryVal(resetUrl, "cgid");
-        var isVisible = true; // Default to true. the reset link should be visible, if there are no hits and there is no refinement available.
-
-        //checks if there is only one refinement selected and it is based on category, if it is current PLP category, then the reset link is not visible
-        //if there is more than one refinement selected, then the reset link is visible
-        if (productSearch.isCategorySearch && selectedRefinements.length == 1 && selectedRefinements[0].type === "category") {
-            isVisible = currentCategoryID != productSearch.category.id;
+        // checks if no search hit found, if so, the link is visible
+        if (productSearch.count == 0) {
+            return true;
         }
 
-        return isVisible;
+        var urlHelper = require("./url");
+        var selectedRefinements = this.getSelectedRefinements(productSearch.refinements);
+        var selectedCategoryID = urlHelper.getQueryVal(request.httpQueryString, "cgid");
+        var currentCategoryID = urlHelper.getQueryVal(resetUrl, "cgid");
+        var searchTerm = urlHelper.getQueryVal(resetUrl, "q");
+
+        //The reset link button is visible or hidden, depending on the following conditions:
+        //1. If there is no refinement selected, the button is not visible.
+        //2. If there is one refinement selected, the button is visible if the refinement is not a category or not the category that user is on.
+        //3. If there are more than one refinement selected, the button is visible.
+        switch (selectedRefinements.length) {
+            case 0:
+                return false;
+            case 1:
+                return (!empty(searchTerm) && !empty(selectedCategoryID))
+                    || (productSearch.iCategorySearch && currentCategoryID != selectedCategoryID);
+            default:
+                return true;
+        }
     },
     /**
      * @method getSelectedRefinements

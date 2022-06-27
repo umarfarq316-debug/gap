@@ -39,7 +39,8 @@ module.exports = {
         var URL = require("dw/web/URL");
         var query = {};
         var urlString = url instanceof URL ? url.toString() : url;
-        var queryString = urlString.split("?")[1];
+        var urlChunks = urlString.split("?");
+        var queryString = urlChunks[urlChunks.length - 1];
         var pairs = (queryString[0] === "?" ? queryString.substr(1) : queryString).split("&");
 
         for (var pair of pairs) {
