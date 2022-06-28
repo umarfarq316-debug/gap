@@ -23,16 +23,19 @@ function loadYoutubeApi() {
 window.onYouTubePlayerAPIReady = function () {
     $(".video-tile iframe[data-type=" + TYPE_YOUTUBE + "]").each(function () {
         var videoTile = $(this).closest(".video-tile");
-        new window.YT.Player($(this).attr("id"), {
-            events: {
-                onReady: function (event) {
-                    videoTile.attr("data-muted", event.target.isMuted());
-                },
-                onStateChange: function (event) {
-                    videoTile.attr("data-playing", (event.data === 1));
+        var id = $(this).attr("id");
+        if (id) {
+            new window.YT.Player(id, {
+                events: {
+                    onReady: function (event) {
+                        videoTile.attr("data-muted", event.target.isMuted());
+                    },
+                    onStateChange: function (event) {
+                        videoTile.attr("data-playing", (event.data === 1));
+                    }
                 }
-            }
-        });
+            });
+        }
     });
 };
 
@@ -42,17 +45,20 @@ window.onYouTubePlayerAPIReady = function () {
 function initVimeoVideos() {
     $(".video-tile iframe[data-type=" + TYPE_VIMEO + "]").each(function () {
         var videoTile = $(this).closest(".video-tile");
-        player = new Vimeo.default($(this).attr("id"));
+        var id = $(this).attr("id");
+        if (id) {
+            player = new Vimeo.default(id);
 
-        player.on("play", function () {
-            videoTile.attr("data-playing", true);
-        });
-        player.on("pause", function () {
-            videoTile.attr("data-playing", false);
-        });
-        player.getMuted().then(function (muted) {
-            videoTile.attr("data-muted", muted);
-        });
+            player.on("play", function () {
+                videoTile.attr("data-playing", true);
+            });
+            player.on("pause", function () {
+                videoTile.attr("data-playing", false);
+            });
+            player.getMuted().then(function (muted) {
+                videoTile.attr("data-muted", muted);
+            });
+        }
     });
 }
 
@@ -66,6 +72,10 @@ module.exports = function () {
         var type = videoTile.find("iframe").data("type");
         var action = $(this).data("action");
         videoTile.attr("data-touched", true);
+
+        if (!id) {
+            return;
+        }
 
         if (type === TYPE_YOUTUBE && typeof(YT) != "undefined") {
             player = window.YT.get(id);

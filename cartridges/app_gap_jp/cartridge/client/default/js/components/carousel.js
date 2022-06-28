@@ -9,6 +9,20 @@ module.exports = function () {
         config.appendDots = $(this).find(".dot-controls");
         config.appendArrows = $(this).find(".arrow-controls");
         $(this).find(".carousel-inner").slick(config);
+
+        $(this).on("beforeChange", function (event, slick, currentSlide) {
+            var slide = $(slick.$slides.get(currentSlide));
+            if (slide && slide.find(".video-tile").length) {
+                slide.find(".video-tile").find(".pause-video").trigger("click");
+            }
+        });
+
+        $(this).on("afterChange", function (event, slick, currentSlide) {
+            var slide = $(slick.$slides.get(currentSlide));
+            if (slide && slide.find(".video-tile").length) {
+                slide.find(".video-tile").find(".play-video").trigger("click");
+            }
+        });
     });
 
     $(".glide-slides").each(function () {
