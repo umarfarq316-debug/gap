@@ -26,7 +26,7 @@
             <isinclude template="checkout/shipping/shipmentCard" />
         </div>
 
-        <div class="col-12 next-step-button-shipping">
+        <div class="col-12 next-step-button-shipping next-step-button">
             <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" <isif condition="${pdict.order.usingMultiShipping && !pdict.order.shippable}">disabled</isif>>
                 <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
             </button>

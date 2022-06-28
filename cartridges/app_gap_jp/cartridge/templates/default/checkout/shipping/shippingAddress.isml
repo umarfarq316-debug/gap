@@ -76,15 +76,15 @@
 <div class="row">
     <div class="col-sm-12 full-input">
         <div class="form-group
-                ${addressFields.prefectures.prefectureCode.mandatory === true ? 'required' : ''}
-                ${addressFields.prefectures.prefectureCode.htmlName}"
+                ${addressFields.states.stateCode.mandatory === true ? 'required' : ''}
+                ${addressFields.states.stateCode.htmlName}"
                 >
             <select class="form-control shippingState custom-select" id="shippingState${lineItem ? lineItem.UUID : 'default'}"
-                <isprint value=${addressFields.prefectures.prefectureCode.attributes} encoding="off"/>
+                <isprint value=${addressFields.states.stateCode.attributes} encoding="off"/>
                 autocomplete="shipping address-level1"
                 aria-describedby="${lineItem ? lineItem.UUID : 'default'}State"
                 >
-                <isloop items=${addressFields.prefectures.prefectureCode.options} var="state">
+                <isloop items=${addressFields.states.stateCode.options} var="state">
                     <option id="${state.id}" value="${state.htmlValue}" ${state.id===shippingAddress.stateCode ? 'selected' : ''}>
                         <isprint value="${state.label || ' '}" />
                     </option>
@@ -94,7 +94,7 @@
                 <isprint value="${Resource.msg('field.shipping.address.prefecture','address',null)}" />
             </label>
             <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}State">
-                <isprint value="${addressFields.prefectures.prefectureCode.error}" />
+                <isprint value="${addressFields.states.stateCode.error}" />
             </div>
         </div>
     </div>
