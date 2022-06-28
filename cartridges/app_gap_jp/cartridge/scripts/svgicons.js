@@ -151,10 +151,10 @@ var icons = {
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15.4 15.4'><defs><style>.d{fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px}</style></defs><g id='b'><g id='c'><path class='d' d='M7.7.7v14M.7 7.7h14'/></g></g></svg>",
     "icon-close":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14.83 14.83'><defs><style>.d{fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:2px}</style></defs><g id='b'><g id='c'><path class='d' d='m13.41 1.41-12 12M1.41 1.41l12 12'/></g></g></svg>",
+    "icon-play":
+        "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'><path fill-rule='evenodd' clip-rule='evenodd' d='M5 3L19 12L5 21V3V3Z' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
     "icon-pause":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'><defs><style>.d{fill-rule:evenodd;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px}</style></defs><g id='b'><g id='c'><path class='d' d='M1 1h4v16H1V1ZM9 1h4v16H9V1Z'/></g></g></svg>",
-    "icon-play":
-        "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M5 3L19 12L5 21V3V3Z' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
     "icon-arrow-up":
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.98 7.69'><path d='m12.99 6.7-6-6-6 6' style='fill:none;stroke:#000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/></svg>",
     "icon-arrow-right":
@@ -185,6 +185,10 @@ var icons = {
         "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='currentColor' class='bi bi-play' viewBox='0 0 16 16'><path d='M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z'/></svg>",
     "icon-pause-o":
         "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='currentColor' class='bi bi-pause' viewBox='0 0 16 16'><path d='M6 3.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5zm4 0a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5z'/></svg>",
+    "icon-mute":
+        "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M10 5L5 9H1V15H5L10 19V5V5Z' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M22 9L16 15' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M16 9L22 15' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "icon-unmute":
+        "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M11 5L6 9H2V15H6L11 19V5V5Z' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M19.07 4.92999L19.7772 4.22299C19.4912 3.93693 19.0611 3.85132 18.6874 4.00608C18.3137 4.16085 18.07 4.5255 18.07 4.92999H19.07ZM19.07 19.07H18.07C18.07 19.4745 18.3137 19.8391 18.6874 19.9939C19.0611 20.1487 19.4912 20.0631 19.7772 19.777L19.07 19.07ZM15.54 8.45999L16.2472 7.75299C15.9612 7.46693 15.5311 7.38132 15.1574 7.53608C14.7837 7.69085 14.54 8.0555 14.54 8.45999H15.54ZM15.54 15.53H14.54C14.54 15.9345 14.7837 16.2991 15.1574 16.4539C15.5311 16.6087 15.9612 16.5231 16.2472 16.237L15.54 15.53ZM18.3628 5.63699C21.8762 9.15149 21.8762 14.8485 18.3628 18.363L19.7772 19.777C24.0714 15.4815 24.0714 8.51849 19.7772 4.22299L18.3628 5.63699ZM20.07 19.07V4.92999H18.07V19.07H20.07ZM14.8328 9.16699C16.3943 10.729 16.3943 13.261 14.8328 14.823L16.2472 16.237C18.5895 13.894 18.5895 10.096 16.2472 7.75299L14.8328 9.16699ZM16.54 15.53V8.45999H14.54V15.53H16.54Z' fill='currentColor'/></svg>",
     "icon-checkmark-green":
         "<svg width='33' height='32' viewBox='0 0 33 32' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0.738281 16C0.738281 7.16344 7.90173 0 16.7383 0C25.5748 0 32.7383 7.16344 32.7383 16C32.7383 24.8366 25.5748 32 16.7383 32C7.90173 32 0.738281 24.8366 0.738281 16Z' fill='#138612'/><path d='M24.7383 11L13.7383 22L8.73828 17' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>"
 };

@@ -2,6 +2,7 @@ window.jQuery = window.$ = require("jquery");
 var processInclude = require("base/util");
 
 $(document).ready(function () { // eslint-disable-line no-undef
+    processInclude(require("./util/functions"));
     processInclude(require("base/components/menu"));
     processInclude(require("base/components/cookie"));
     processInclude(require("./components/consentTracking"));
@@ -19,6 +20,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/heroBanner"));
     processInclude(require("./footer/promoDrawer"));
     processInclude(require("./components/carousel"));
+    processInclude(require("./components/video"));
 });
 
 require("./thirdParty/bootstrap");

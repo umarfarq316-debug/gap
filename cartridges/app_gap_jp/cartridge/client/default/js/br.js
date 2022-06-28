@@ -19,6 +19,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/heroBanner"));
     processInclude(require("./footer/promoDrawer"));
     processInclude(require("./components/carousel"));
+    processInclude(require("./components/video"));
 });
 
 require("./thirdParty/bootstrap");

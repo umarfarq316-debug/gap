@@ -1,0 +1,58 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
+<isset name="youtubeLink" value="${Site.getCurrent().getCustomPreferenceValue("youtubeEmbedLink")}" scope="page" />
+<isset name="vimeoLink" value="${Site.getCurrent().getCustomPreferenceValue("vimeoEmbedLink")}" scope="page" />
+<isset name="youtubeParams" value="${Resource.msg('youtube.params', 'pageDesigner', null)}" scope="page" />
+<isset name="vimeoParams" value="${Resource.msg('vimeo.params', 'pageDesigner', null)}" scope="page" />
+
+<div class="video-block">
+    <div class="video-tile">
+        <isif condition="${pdict.isLocalUpload}">
+            <isif condition="${pdict.uploadedVideo}">
+                <video id="localUpload" width="" height="" muted>
+                    <source src="${pdict.uploadedVideo.url}"  />
+                </video>
+            </isif>
+        <iselse>
+            <iframe id="${pdict.videoId}" data-type="${pdict.thirdPartySelector}" allow="autoplay"
+                src= "${pdict.thirdPartySelector == 'Youtube' ? youtubeLink + pdict.videoId + youtubeParams: vimeoLink + pdict.videoId + vimeoParams}"
+                >
+            </iframe>
+        </isif>
+
+        <div class="video-overlay">
+            <div class="video-controls">
+                <a href="javascript:;" class="play-video" data-action="play">
+                    <isinlinesvg svg_src="icon-play" svg_width="16"/>
+                </a>
+                <a href="javascript:;" class="pause-video" data-action="pause" style="display: none">
+                    <isinlinesvg svg_src="icon-pause" svg_width="11"/>
+                </a>
+            </div>
+            <div class="video-overlay-text text-center">
+                <isprint value="${pdict.overlayText}" encoding="off" />
+            </div>
+            <div class="video-controls">
+                <a href="javascript:;" class="mute-video" data-action="unmute">
+                    <isinlinesvg svg_src="icon-mute" svg_width="24"/>
+                </a>
+                <a href="javascript:;" class="unmute-video" data-action="mute" style="display: none">
+                    <isinlinesvg svg_src="icon-unmute" svg_width="24"/>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="video-tile-button pt-3">
+        <isif condition="${pdict.CTALink1 && pdict.CTAText1}">
+            <a href="${pdict.CTALink1}" class="btn btn-secondary">
+                <isprint value="${pdict.CTAText1}" encoding="on" />
+            </a>
+        </isif>
+        <isif condition="${pdict.CTALink2 && pdict.CTAText2}">
+            <a href="${pdict.CTALink2}" class="btn btn-secondary">
+                <isprint value="${pdict.CTAText2}" encoding="on" />
+            </a>
+        </isif>
+    </div>
+</div>

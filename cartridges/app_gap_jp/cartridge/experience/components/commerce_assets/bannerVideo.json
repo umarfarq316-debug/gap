@@ -1,0 +1,83 @@
+{
+    "name": "Banner Video",
+    "description": "Full width banner video",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "videoBlock",
+    "attribute_definitions": [
+        {
+        "id": "isLocalUpload",
+        "name": "Video is uploaded from local source",
+        "description":"Specify whether or not video is uploaded from local source",
+        "type": "boolean",
+        "required": false
+        },
+        {
+        "id": "videoUpload",
+        "name": "Upload Video file",
+        "type": "file",
+        "required": false
+        },
+        {
+        "id": "overlayText",
+        "name": "Overlay Text",
+        "type": "markup",
+        "required": false
+        }
+        ]
+    },
+    {
+    "id": "CTAConfigs",
+    "attribute_definitions": [
+        {
+        "id": "CTAText1",
+        "name": "CTA 1 Text",
+        "description": "The string to display on button 1",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTALink1",
+        "name": "CTA 1 Redirect URL",
+        "type": "url",
+        "required": false
+        },
+        {
+        "id": "CTAText2",
+        "name": "CTA 2 Text",
+        "description": "The string to display on button 2",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTALink2",
+        "name": "CTA 2 Redirect URL",
+        "type": "url",
+        "required": false
+        }
+    ]
+    },
+    {
+    "id": "thirdPartyVideoConfigs",
+    "name": "Third Party Video Configs",
+    "attribute_definitions": [
+        {
+        "id": "thirdPartySelector",
+        "name": "Select a third party player",
+        "description": "Choose the third party video provider services to be used",
+        "type": "enum",
+        "values": ["Youtube","Vimeo"],
+        "required": false
+        },
+        {
+        "id": "videoId",
+        "name": "Enter video id ",
+        "type": "string",
+        "required": false
+        }
+    ]
+    }
+],
+"region_definitions": []
+}

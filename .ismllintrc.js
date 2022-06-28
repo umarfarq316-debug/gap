@@ -41,7 +41,7 @@ module.exports = {
         "empty-eof": {},
         //"align-isset": {},
         "disallow-tags": {
-            values: ["br", "style", "iframe"],
+            values: ["br", "style"],
         },
         "enforce-security": {},
 

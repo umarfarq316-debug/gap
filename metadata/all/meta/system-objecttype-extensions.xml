@@ -5985,6 +5985,23 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+
+            <attribute-definition attribute-id="vimeoEmbedLink">
+                <display-name xml:lang="x-default">Embedded vimeo URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://player.vimeo.com/video/</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="youtubeEmbedLink">
+                <display-name xml:lang="x-default">Embedded youtube video URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://www.youtube.com/embed/</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableEinsteinPopularSearchTermsBR">
                 <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for BR</display-name>
                 <type>boolean</type>
@@ -6015,6 +6032,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="defaultPageSize"/>
                 <attribute attribute-id="enableBreadcrumbsGAP"/>
                 <attribute attribute-id="enableBreadcrumbsBR"/>
+                <attribute attribute-id="youtubeEmbedLink"/>
+                <attribute attribute-id="vimeoEmbedLink"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
