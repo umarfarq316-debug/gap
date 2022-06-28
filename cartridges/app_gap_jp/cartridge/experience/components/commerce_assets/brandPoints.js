@@ -18,7 +18,7 @@ module.exports.render = function (context) {
 
     model.imageMobile = "";
     model.imageDesktop = "";
-    model.alt = content.alt;
+    model.alt = content.alt || null;
     model.brandPointImageLink = content.brandPointImageLink || null;
     if (content.imageMobile) {
         model.imageMobile = ImageTransformation.getScaledImage(content.imageMobile);

@@ -7,7 +7,7 @@
                     <img
                         class="image-fluid bnr-image"
                         src="${pdict.imageMobile.src.mobile}"
-                        alt="${pdict.alt}"
+                        alt="<isprint value="${pdict.alt}" encoding="off" />"
                     />
                 </picture>
             </a>
