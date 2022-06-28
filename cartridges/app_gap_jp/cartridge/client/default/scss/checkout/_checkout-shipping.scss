@@ -54,6 +54,10 @@
         }
     }
 
+    .shipping-section {
+        margin-bottom: rem-calc(20);
+    }
+
     .edit-button {
         font-size: rem-calc(16);
         line-height: rem-calc(24);
@@ -117,6 +121,9 @@
 
     .next-step-button-shipping {
         padding: rem-calc(16);
+        border: 0;
+        box-shadow: none;
+        position: static;
 
         @include media-breakpoint-up(lg) {
             padding: rem-calc(16 48 48);
