@@ -22,7 +22,7 @@
 
     <div class="container-full">
         <div id="${pdict.id}" class="product-slide slide position-relative">
-            <div class="carousel-inner row w-100 mx-auto" role="listbox">
+            <div class="carousel-inner w-100 mx-auto" role="listbox">
                 <isreplace/>
             </div>
             <div class="dot-controls"></div>

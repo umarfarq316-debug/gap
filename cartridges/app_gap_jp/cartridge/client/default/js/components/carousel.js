@@ -17,12 +17,12 @@ module.exports = function () {
             mobileFirst: true,
             dots: false,
             arrows: true,
-            slidesToShow: 2.75,
+            slidesToShow: 2.5,
             responsive: [
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
-                        slidesToShow: 5.1
+                        slidesToShow: 5
                     }
                 }
             ]
@@ -40,7 +40,7 @@ module.exports = function () {
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
-                        slidesToShow: 5.1
+                        slidesToShow: 5
                     }
                 }
             ]

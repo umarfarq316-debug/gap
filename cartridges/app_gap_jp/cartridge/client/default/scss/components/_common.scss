@@ -1,6 +1,10 @@
 .container-full {
     width: 100%;
     max-width: 187.2rem;
+
+    @include media-breakpoint-down(lg) {
+        max-width: 100%;
+    }
 }
 
 .modal-background {
