@@ -29,10 +29,10 @@
             <preference preference-id="enableWishlistForBR">true</preference>
             <preference preference-id="enableWishlistForGAP">true</preference>
             <preference preference-id="defaultPopularSearchTerms">
-                <value>Women's Jeans</value>
-                <value>Men's Jeans</value>
-                <value>Maternaty</value>
-                <value>Pants</value>
+                <value>Shirt</value>
+                <value>V-neck</value>
+                <value>Denim</value>
+                <value>Socks</value>
                 <value>Skirts</value>
             </preference>
             <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>

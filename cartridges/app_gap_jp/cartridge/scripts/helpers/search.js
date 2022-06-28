@@ -29,8 +29,7 @@ function getDefaultPopularSearchTerms() {
         var URLUtils = require("dw/web/URLUtils");
         var ACTION_ENDPOINT = "Search-Show";
         var defaultPhrases = preferenceHelper.getValue("defaultPopularSearchTerms") || "";
-        for (var i = 0; i < maxSuggestions; i++) {
-            // retrieve no of maxSuggestions for popular search terms
+        for (var i = 0; i < defaultPhrases.length; i++) {
             var phrase = defaultPhrases[i];
             phrases.push({
                 value: phrase,

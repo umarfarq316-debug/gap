@@ -1,6 +1,7 @@
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
 
 <isif condition="${popularSearchItems.available}">
+    <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
     <div class="container default-suggestions d-flex flex-column">
         <li class="row justify-content-end header">
             <div class="col-xs-12 col-sm-10 p-0">
@@ -8,7 +9,7 @@
             </div>
         </li>
         <li class="row flex-column items">
-            <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex">
+            <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
                 <div class="item" id="phrase-3-${listindex.index}" role="option">
                     <div class="row">
                         <div class="col-xs-12 offset-sm-2 col-sm-10 name">
