@@ -11,7 +11,7 @@ module.exports = function () {
         $(this).find(".carousel-inner").slick(config);
     });
 
-    $(".glide__slides").each(function () {
+    $(".glide-slides").each(function () {
         $(this).slick({
             infinite: false,
             mobileFirst: true,
@@ -22,7 +22,7 @@ module.exports = function () {
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
-                        slidesToShow: 5
+                        slidesToShow: 5.05
                     }
                 }
             ]
@@ -35,12 +35,12 @@ module.exports = function () {
             mobileFirst: true,
             dots: false,
             arrows: true,
-            slidesToShow: 2.75,
+            slidesToShow: 2.5,
             responsive: [
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
-                        slidesToShow: 5
+                        slidesToShow: 5.05
                     }
                 }
             ]

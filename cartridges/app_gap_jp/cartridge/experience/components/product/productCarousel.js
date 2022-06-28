@@ -20,8 +20,8 @@ module.exports.render = function (context, modelIn) {
 
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(component);
-    model.regions.productsCarousel.setClassName("glide__slides");
-    model.regions.productsCarousel.setComponentClassName("glide__slide");
+    model.regions.productsCarousel.setClassName("glide-slides");
+    model.regions.productsCarousel.setComponentClassName("glide-slide");
     model.title = content.get("title");
     model.ctaText = content.get("ctaText");
     model.ctaLink = content.get("ctaLink");
