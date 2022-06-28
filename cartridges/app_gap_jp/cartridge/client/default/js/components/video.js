@@ -151,8 +151,6 @@ module.exports = function () {
 
             if (tile.isInViewport()) {
                 tile.find(".play-video").trigger("click");
-            } else {
-                tile.find(".pause-video").trigger("click");
             }
         });
     });
