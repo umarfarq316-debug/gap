@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<site xmlns="http://www.demandware.com/xml/impex/site/2007-04-30" site-id="GAP_JP">
-    <name>GapJP</name>
+<site xmlns="http://www.demandware.com/xml/impex/site/2007-04-30" site-id="ShopJP">
+    <name>ShopJP</name>
     <description>Multi brand site for GAP and BR</description>
     <currency>JPY</currency>
     <taxation>gross</taxation>

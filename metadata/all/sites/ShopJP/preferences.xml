@@ -10,10 +10,10 @@
             <preference preference-id="IntegrationOrderCenterIncludeSite">true</preference>
             <preference preference-id="SiteCatalog">gap-storefront-catalog-jp</preference>
             <preference preference-id="SiteCurrencies">JPY</preference>
-            <preference preference-id="SiteCustomerList">GapJP</preference>
+            <preference preference-id="SiteCustomerList">ShopJP</preference>
             <preference preference-id="SiteDefaultLocale">ja_JP</preference>
             <preference preference-id="SiteInventoryList">inventory_jp</preference>
-            <preference preference-id="SiteLibrary">GAP_JP</preference>
+            <preference preference-id="SiteLibrary">ShopJP</preference>
             <preference preference-id="SiteLocales">ja_JP:default</preference>
             <preference preference-id="SitePriceBooks">jp-sales-yen:jp_standard_yen</preference>
             <preference preference-id="SiteTimezone">Japan</preference>
