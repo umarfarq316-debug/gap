@@ -102,6 +102,12 @@
     .field-standard {
         margin-right: 0;
 
+        @include media-breakpoint-down(lg) {
+            flex: 0 0 100%;
+            margin-bottom: rem-calc(16);
+            margin-right: 0;
+        }
+
         &:first-of-type {
             margin-right: rem-calc(16);
         }
@@ -141,11 +147,37 @@
         top: calc(50% - 1.2rem);
     }
 
-    input {
-        &:focus,
-        &:not(:placeholder-shown) {
-            + label {
-                top: rem-calc(-10);
+    form {
+        input {
+            &:focus,
+            &:not(:placeholder-shown) {
+                + label {
+                    top: rem-calc(-12);
+                }
+            }
+
+            &.is-invalid {
+                margin-bottom: rem-calc(20);
+            }
+
+            ~ .invalid-feedback {
+                position: absolute;
+                bottom: rem-calc(-25);
+            }
+        }
+
+        select {
+            background-repeat: no-repeat;
+            background-position: 95%;
+            background-size: rem-calc(15);
+
+            &.is-invalid {
+                margin-bottom: rem-calc(20);
+            }
+
+            ~ .invalid-feedback {
+                position: absolute;
+                bottom: rem-calc(-25);
             }
         }
     }
