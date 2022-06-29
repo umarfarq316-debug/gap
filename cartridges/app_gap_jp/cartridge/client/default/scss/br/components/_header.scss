@@ -47,6 +47,10 @@ header {
                 display: block;
             }
         }
+
+        .site-search {
+            background-color: $header-search-bg;
+        }
     }
 
     &.fixed {
@@ -244,10 +248,12 @@ header {
     }
 
     .search-link {
-        .modal .modal-dialog {
-            @include media-breakpoint-down(lg) {
-                top: rem-calc(75);
-            }
+        .modal-dialog {
+            max-width: 100%;
+        }
+        
+        .modal-content {
+            border: 0;
         }
 
         .modal form {
@@ -294,6 +300,13 @@ header {
                     left: rem-calc(25);
                 }
             }
+
+            .btn-close {
+                @include media-breakpoint-down(lg) {
+                    margin-left: rem-calc(10);
+                    padding: rem-calc(8);
+                }
+            }
         }
     }
 
@@ -334,6 +347,18 @@ header {
                 height: rem-calc(13);
                 width: rem-calc(13);
                 text-align: center;
+            }
+        }
+    }
+}
+
+.default-suggestions {
+    .item {
+        .row {
+            a {
+                color: $warm-gray;
+                margin-bottom: rem-calc(16);
+                text-decoration: none;
             }
         }
     }

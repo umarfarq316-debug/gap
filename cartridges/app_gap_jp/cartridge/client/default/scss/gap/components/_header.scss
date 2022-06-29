@@ -173,13 +173,16 @@ header {
         }
 
         .modal .modal-dialog {
-            @include media-breakpoint-down(lg) {
-                top: rem-calc(75);
+            max-width: 100%;
+            
+            .modal-content {
+                border: 0;
             }
 
             .btn-close {
                 @include media-breakpoint-down(lg) {
                     margin-left: rem-calc(10);
+                    padding: rem-calc(8);
                 }
             }
         }
@@ -224,6 +227,18 @@ header {
                     position: absolute;
                     top: rem-calc(20);
                     left: rem-calc(25);
+                }
+            }
+        }
+    }
+
+    .default-suggestions {
+        .item {
+            .row {
+                a {
+                    color: $davy;
+                    margin-bottom: rem-calc(16);
+                    text-decoration: none;
                 }
             }
         }

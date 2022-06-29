@@ -41,7 +41,6 @@
     width: rem-calc(315);
     padding: 0;
     position: relative;
-    border: rem-calc(1) solid $gray80;
     background-color: $white;
     right: 0;
     top: rem-calc(16);
@@ -49,6 +48,7 @@
 
     @include media-breakpoint-down(lg) {
         right: rem-calc(16);
+        top: rem-calc(14);
         width: 100%;
     }
 
@@ -60,11 +60,21 @@
         margin-top: rem-calc(32);
         margin-left: rem-calc(-45);
 
-        @include media-breakpoint-down(lg) {
+        @include media-breakpoint-down(sm) {
             margin-bottom: rem-calc(16);
             margin-top: rem-calc(24);
             padding-left: rem-calc(30);
             margin-left: rem-calc(-16);
+        }
+
+        @include media-breakpoint-only(md) {
+            margin-left: -18%;
+        }
+    }
+
+    .items {
+        @include media-breakpoint-only(md) {
+            margin-left: -22%;
         }
     }
 
@@ -88,11 +98,6 @@
                 @include media-breakpoint-down(lg) {
                     top: rem-calc(-4);
                 }
-            }
-    
-            a {
-                margin-bottom: rem-calc(16);
-                text-decoration: none;
             }
         }
     }
