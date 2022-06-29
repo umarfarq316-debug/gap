@@ -158,9 +158,6 @@
         }
 
         .slick-list {
-            padding-left: calc($grid-gutter-width / 2);
-            padding-right: calc($grid-gutter-width / 2);
-
             @include media-breakpoint-up(lg) {
                 padding-left: calc($container-empty-space-lg + 2.4rem);
             }

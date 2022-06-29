@@ -26,17 +26,18 @@ module.exports = function () {
     });
 
     $(".glide-slides").each(function () {
+        var slideContainer = $(this).closest(".product-carousel");
         $(this).slick({
             infinite: false,
             mobileFirst: true,
             dots: false,
             arrows: true,
-            slidesToShow: 2.5,
+            slidesToShow: slideContainer.data("sm-slides") ? slideContainer.data("sm-slides") : 2.5,
             responsive: [
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
-                        slidesToShow: 5.05
+                        slidesToShow: slideContainer.data("lg-slides") ? slideContainer.data("lg-slides") : 5.1,
                     }
                 }
             ]
@@ -54,7 +55,7 @@ module.exports = function () {
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
-                        slidesToShow: 5.05
+                        slidesToShow: 5.1
                     }
                 }
             ]
