@@ -22,6 +22,8 @@ module.exports.render = function (context, modelIn) {
     model.regions = PageRenderHelper.getRegionModelRegistry(component);
     model.regions.productsCarousel.setClassName("glide-slides");
     model.regions.productsCarousel.setComponentClassName("glide-slide");
+    model.carouselSizeMobile = content.get("carouselSizeMobile");
+    model.carouselSizeDesktop =content.get("carouselSizeDesktop");
     model.title = content.get("title");
     model.ctaText = content.get("ctaText");
     model.ctaLink = content.get("ctaLink");

@@ -14,6 +14,24 @@
             }]
         },
         {
+            "id": "carouselConfig",
+            "name": "Carousel Configuration",
+            "description": "Number of product that should be displayed on store front",
+            "attribute_definitions": [{
+                "id": "carouselSizeDesktop",
+                "name": "Product count on carousel for Desktop",
+                "description": "Number of product that should be displayed on store front",
+                "type": "string",
+                "required": true
+            }, {
+                "id": "carouselSizeMobile",
+                "name": "Product count on carousel for Mobile",
+                "description": "Number of product that should be displayed on store front",
+                "type": "string",
+                "required": true
+            }]
+        },
+        {
             "id": "data",
             "name": "Category",
             "description": "Category of the products",
