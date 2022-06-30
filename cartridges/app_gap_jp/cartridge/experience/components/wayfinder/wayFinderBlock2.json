@@ -27,6 +27,13 @@
             "name": "Heading",
             "attribute_definitions": [
                 {
+                    "id": "svgImage",
+                    "name": "SVG Image",
+                    "description": "Select a SVG image to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
                     "id": "ctaHeader",
                     "name": "Text",
                     "type": "string",

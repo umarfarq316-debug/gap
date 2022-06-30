@@ -18,6 +18,7 @@ module.exports.render = function (context, modelIn) {
 
     model.imageLarge = ImageTransformation.getScaledImage(content.imageDesktop);
     model.imageMedium = content.imageMobile ? ImageTransformation.getScaledImage(content.imageMobile) : null;
+    model.svgImage = content.svgImage ? content.svgImage.getFile().getURL() : null;
     model.heading = content.ctaHeader;
     model.headingStyleDesktop = content.desktopCtaHeaderStyle;
     model.headingStyleMobile = content.mobileCtaHeaderStyle;
