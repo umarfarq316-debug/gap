@@ -46,6 +46,9 @@ footer {
             }
 
             .message h3 {
+                font-family: $font-secondary;
+                font-weight: 400;
+
                 @include media-breakpoint-down(lg) {
                     padding-bottom: rem-calc(16);
                 }
