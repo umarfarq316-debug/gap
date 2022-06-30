@@ -1,0 +1,13 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
+<isset name="youtubeLink" value="${Site.getCurrent().getCustomPreferenceValue("youtubeEmbedLink")}" scope="page" />
+<isset name="vimeoLink" value="${Site.getCurrent().getCustomPreferenceValue("vimeoEmbedLink")}" scope="page" />
+<isset name="youtubeParams" value="${Resource.msg('youtube.params', 'pageDesigner', null)}" scope="page" />
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 px-0 px-lg-3 text-center">
+            <isinclude template="experience/components/commerce_assets/bannerVideo"/>
+        </div>
+    </div>
+</div>

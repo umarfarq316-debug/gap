@@ -1,0 +1,78 @@
+{
+    "name": "Video Block",
+    "description": "This is a component to display video",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "videoBlock",
+    "attribute_definitions": [
+        {
+        "id": "isLocalUpload",
+        "name": "Video is uploaded from local source",
+        "description":"Specify whether or not video is uploaded from local source",
+        "type": "boolean",
+        "required": false
+        },
+        {
+        "id": "videoUpload",
+        "name": "Upload Video file",
+        "type": "file",
+        "required": false
+        }
+        ]
+    },
+    {
+    "id": "CTAConfigs",
+    "attribute_definitions": [
+        {
+        "id": "CTAText",
+        "name": "CTA button Text",
+        "description": "The string to display on CTA",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTATextColor",
+        "name": "CTA button Text Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTABackgroundColor",
+        "name": "CTA Background Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTAUrl",
+        "name": "CTA button redirect url",
+        "type": "url",
+        "required": false
+        }
+    ]
+    },
+    {
+    "id": "thirdPartyVideoConfigs",
+    "name": "Third Party Video Configs",
+    "attribute_definitions": [
+        {
+        "id": "thirdPartySelector",
+        "name": "select third party player",
+        "description": "choose the third party video provider services to be used",
+        "type": "enum",
+        "values": ["Youtube","Vimeo"],
+        "required": false
+        },
+        {
+        "id": "videoId",
+        "name": "Enter video id ",
+        "type": "string",
+        "required": false
+        }
+    ]
+    }
+],
+"region_definitions": []
+}

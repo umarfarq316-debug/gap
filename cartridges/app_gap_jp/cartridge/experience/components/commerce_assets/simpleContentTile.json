@@ -20,7 +20,7 @@
                 },
                 {
                 "id": "imglink",
-                "name": "Image Redirect Url",
+                "name": "Image Redirect URL",
                 "type": "url",
                 "required": false
                 },
@@ -33,31 +33,31 @@
                 },
                 {
                 "id": "overlayText",
-                "name": "Image overlay text",
+                "name": "Image Overlay Text",
                 "type": "markup",
                 "required": false
                 },
                 {
                 "id": "CTAlink1",
-                "name": "CTA button 1 redirect url",
+                "name": "CTA Button 1 Redirect URL",
                 "type": "url",
                 "required": false
                 },
                 {
                 "id": "CTAtext1",
-                "name": "CTA button 1 text",
+                "name": "CTA Button 1 Text",
                 "type": "string",
                 "required": false
                 },
                 {
                 "id": "CTAlink2",
-                "name": "CTA button 2 redirect url",
+                "name": "CTA Button 2 Redirect URL",
                 "type": "url",
                 "required": false
                 },
                 {
                 "id": "CTAtext2",
-                "name": "CTA button 2 text",
+                "name": "CTA Button 2 Text",
                 "type": "string",
                 "required": false
                 }
