@@ -5,6 +5,11 @@
 .container {
     .refinement-bar {
         position: static;
+
+        @include media-breakpoint-up(lg) {
+            //to be removed after filers section is complete
+            display: block !important;
+        }
     }
 }
 

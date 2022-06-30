@@ -102,3 +102,13 @@
         }
     }
 }
+
+.search-results {
+    .product-grid {
+        margin-bottom: rem-calc(58);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem-calc(87);
+        }
+    }
+}
