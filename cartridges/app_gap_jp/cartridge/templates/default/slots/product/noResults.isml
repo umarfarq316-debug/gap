@@ -1,5 +1,19 @@
-<div class="recommendations">
-    <h5>${Resource.msg('label.noresults.recommendations', 'search', null)}</h5>
-    <isset name="end" value="${5}" scope="page" />
-    <isinclude template="components/products" />
+<div class="product-carousel recommendations">
+    <div class="container px-2 px-lg-6">
+        <div class="carousel-title d-flex justify-content-between align-items-center">
+            <div class="col-8 col-md-6 col-lg-6">
+                <h4>
+                    ${Resource.msg('label.noresults.recommendations', 'search', null)}
+                </h4>
+            </div>
+        </div>
+    </div>
+    <div class="container-full einstein-carousel">
+        <div class="carousel-inner glide__slides row w-100 mx-auto" role="listbox">
+            <isset name="end" value="${5}" scope="page" />
+            <isinclude template="components/productsList" />
+        </div>
+        <div class="dot-controls"></div>
+        <div class="arrow-controls"></div>
+    </div>
 </div>

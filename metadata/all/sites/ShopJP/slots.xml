@@ -37,6 +37,9 @@
                 <product product-id="000102168"/>
                 <product product-id="000390037"/>
                 <product product-id="000869631"/>
+                <product product-id="000869785"/>
+                <product product-id="000720240"/>
+                <product product-id="000916590"/>
             </products>
         </content>
     </slot-configuration>
@@ -48,7 +51,10 @@
             <products>
                 <product product-id="000466714RF15-18917"/>
                 <product product-id="000309533RS14-15201"/>
+                <product product-id="000784933H114-17810"/>
                 <product product-id="000310070H114-17810"/>
+                <product product-id="000744970B020-20237"/>
+                <product product-id="000784933HO12-18518"/>
             </products>
         </content>
     </slot-configuration>

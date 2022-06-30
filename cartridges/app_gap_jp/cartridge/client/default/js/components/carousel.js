@@ -3,6 +3,59 @@
 require("slick-carousel/slick/slick");
 var breakpointUtil = require("../util/breakpoints");
 
+const observerConfig = {
+    attributes: false,
+    childList: true,
+    subtree: true
+};
+
+/**
+ * Setup Mutation Observers for Recommendations Slots
+ * When recommendations markup is loaded, fire off Mutation Observer callback
+ * - Init glideSlider on Recommendation Product Tiles
+ */
+function watchEinsteinRecommendations() {
+    $(".glide__slides").each(function () {
+        if ($(this).data("observed")) {
+            return;
+        }
+
+        var $item = $(this);
+        // Create an observer instance
+        var observer = new MutationObserver(function () {
+            if ($item.hasClass(".slick-initialized")) {
+                return;
+            }
+            glideSlider();
+            observer.disconnect();
+        });
+
+        $(this).data("observed", true);
+        observer.observe(this, observerConfig);
+    });
+}
+
+function glideSlider() {
+    $(".glide-slides").each(function () {
+        var slideContainer = $(this).closest(".product-carousel");
+        $(this).slick({
+            infinite: false,
+            mobileFirst: true,
+            dots: false,
+            arrows: true,
+            slidesToShow: slideContainer.data("sm-slides") ? slideContainer.data("sm-slides") : 2.5,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: {
+                        slidesToShow: slideContainer.data("lg-slides") ? slideContainer.data("lg-slides") : 5.1,
+                    }
+                }
+            ]
+        });
+    });
+}
+
 module.exports = function () {
     $(".slick-carousel").each(function () {
         var config = $(this).data("slick");
@@ -25,24 +78,7 @@ module.exports = function () {
         });
     });
 
-    $(".glide-slides").each(function () {
-        var slideContainer = $(this).closest(".product-carousel");
-        $(this).slick({
-            infinite: false,
-            mobileFirst: true,
-            dots: false,
-            arrows: true,
-            slidesToShow: slideContainer.data("sm-slides") ? slideContainer.data("sm-slides") : 2.5,
-            responsive: [
-                {
-                    breakpoint: breakpointUtil.breakpoints.lg,
-                    settings: {
-                        slidesToShow: slideContainer.data("lg-slides") ? slideContainer.data("lg-slides") : 5.1,
-                    }
-                }
-            ]
-        });
-    });
+
 
     $(".product-carousel [id^=cq_recomm_slot-]").each(function () {
         $(this).slick({
@@ -83,4 +119,6 @@ module.exports = function () {
             $(this).find(".svg-icon-"+icon).show();
         });
     }
+
+    watchEinsteinRecommendations();
 };
