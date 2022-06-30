@@ -7,7 +7,7 @@
         name="simpleSearch"
     >
         <isinlinesvg svg_src="icon-search" svg_width="24" />
-        <input class="form-control search-field"
+        <input class="form-control search-field header-search-input"
             type="search"
             name="q"
             value="${"productSearch" in pdict && "searchKeywords" in pdict.productSearch && pdict.productSearch.searchKeywords != null ? pdict.productSearch.searchKeywords : ""}"

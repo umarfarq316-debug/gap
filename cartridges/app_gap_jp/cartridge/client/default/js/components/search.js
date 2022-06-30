@@ -224,14 +224,14 @@ module.exports = function () {
             e.preventDefault();
             suggestionsList.filter(".selected").find("a")[0].click();
         }
-    }).on("focus", "[name=\"q\"]", function () {
+    }).on("focus", ".header-search-input", function () {
         // show default suggestions on focus of search field
         $(".suggestions-wrapper").removeClass("d-none");
     });
 
     $("body").on("click", function (e) {
         // hide default suggestions on click outside the search div
-        if ($(e.target).is(".suggestions-wrapper") || $(e.target).is("[name=\"q\"]")) {
+        if ($(e.target).is(".suggestions-wrapper") || $(e.target).is(".header-search-input")) {
             return;
         }
         $(".suggestions-wrapper").addClass("d-none");
