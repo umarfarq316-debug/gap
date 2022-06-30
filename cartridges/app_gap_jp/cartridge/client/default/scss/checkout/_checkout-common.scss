@@ -24,6 +24,7 @@
     }
 
     .back-to-cart {
+        color: $tundora;
         font-size: rem-calc(12);
         text-decoration: none;
         line-height: rem-calc(16);
@@ -37,7 +38,7 @@
         span {
             margin-right: rem-calc(8);
             height: auto;
-            display: flex;
+            display: block;
         }
     }
 }
@@ -46,6 +47,12 @@
     color: $white;
     background-color: $nero;
 
+    @include media-breakpoint-only(md) {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+    
     .footer-company-info {
         padding: rem-calc(24 44);
         text-align: left;

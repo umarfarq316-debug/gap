@@ -7,7 +7,7 @@
     <div class="container g-0">
         <div class="d-flex align-items-center justify-content-center position-relative">
             <a href="${URLUtils.url('Cart-Show')}" class="back-to-cart d-flex align-items-center">
-                <isinlinesvg svg_src="icon-left" svg_width="12" />
+                <isinlinesvg svg_src="icon-left" svg_width="16" />
                 <isprint value="${Resource.msg("checkout.header.bag","common",null)}" encoding="on" />
             </a>
             <div class="col-auto header-logo">
