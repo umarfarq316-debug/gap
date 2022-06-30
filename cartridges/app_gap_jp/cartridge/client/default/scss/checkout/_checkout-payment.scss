@@ -1,0 +1,19 @@
+.shipping-summary {
+    margin-bottom: rem-calc(16);
+
+    @include media-breakpoint-down(lg) {
+        .card-body {
+            padding: rem-calc(16);
+        }
+    }
+
+    .summary-section-label {
+        margin-bottom: rem-calc(8);
+    }
+
+    .summary-details {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        color: $nero;
+    }
+}

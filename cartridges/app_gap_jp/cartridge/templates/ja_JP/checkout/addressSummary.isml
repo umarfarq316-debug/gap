@@ -1,0 +1,25 @@
+<div class="address-summary">
+    <div>
+        <span class="lastName">
+            <isif condition="${address && address.lastName}">${address.lastName}</isif>
+        </span>
+        <span class="firstName">
+            <isif condition="${address && address.firstName}">${address.firstName}</isif>
+        </span>
+    </div>
+    <div>
+        <span class="postalCode">
+            <isif condition="${address && address.postalCode}">
+                <isprint value="${Resource.msg("zip.code.official.sign","checkout", null)}" />${address.postalCode}
+            </isif>
+        </span>
+        <div class="address">
+            <isif condition="${address}">
+                <isprint value="${address.stateCode}" encoding="on" />
+                <isprint value="${address.city}" encoding="on" />
+                <isprint value="${address.address1}" encoding="on" />
+                <isprint value="${address.address2}" encoding="on" />
+            </isif>
+        </div>
+    </div>
+</div>
