@@ -73,11 +73,7 @@ module.exports = function () {
         var action = $(this).data("action");
         videoTile.attr("data-touched", true);
 
-        if (!id) {
-            return;
-        }
-
-        if (type === TYPE_YOUTUBE && typeof(YT) != "undefined") {
+        if (id && type === TYPE_YOUTUBE && typeof(YT) != "undefined") {
             player = window.YT.get(id);
 
             if (player) {
@@ -98,9 +94,7 @@ module.exports = function () {
                         break;
                 }
             }
-        }
-
-        if (type === TYPE_VIMEO) {
+        } else if (id && type === TYPE_VIMEO) {
             player = new Vimeo.default(id);
 
             if (player) {
@@ -123,30 +117,28 @@ module.exports = function () {
                         break;
                 }
             }
-        }
-
-        //html5 video
-        if (videoTile.find("video").length) {
-            player = videoTile.find("video");
-
-            if (player) {
-                switch (action) {
-                    case "play":
-                        player[0].play();
-                        videoTile.attr("data-playing", true);
-                        break;
-                    case "pause":
-                        player[0].pause();
-                        videoTile.attr("data-playing", false);
-                        break;
-                    case "mute":
-                        player[0].muted = true;
-                        videoTile.attr("data-muted", true);
-                        break;
-                    case "unmute":
-                        player[0].muted = false;
-                        videoTile.attr("data-muted", false);
-                        break;
+        } else {
+            if (videoTile.find("video").length) {
+                player = videoTile.find("video");
+                if (player) {
+                    switch (action) {
+                        case "play":
+                            player[0].play();
+                            videoTile.attr("data-playing", true);
+                            break;
+                        case "pause":
+                            player[0].pause();
+                            videoTile.attr("data-playing", false);
+                            break;
+                        case "mute":
+                            player[0].muted = true;
+                            videoTile.attr("data-muted", true);
+                            break;
+                        case "unmute":
+                            player[0].muted = false;
+                            videoTile.attr("data-muted", false);
+                            break;
+                    }
                 }
             }
         }

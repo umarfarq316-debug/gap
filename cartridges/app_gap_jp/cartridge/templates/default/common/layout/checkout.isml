@@ -22,7 +22,7 @@
 
         <div class="page checkout-page">
             <isinclude template="/components/header/pageHeaderNomenu" />
-            <div role="main" id="maincontent">
+            <div role="main" class="maincontent" id="maincontent">
                 <isreplace/>
             </div>
             <isinclude template="/components/footer/checkoutFooter" />
