@@ -22,6 +22,26 @@ function isPopularSearchTermsEnabled() {
 }
 
 /**
+* Returns the value of product carousel size for active brand
+*
+* @return {Object}
+*/
+function getProductCarouselSize() {
+    var productCarouselSize = null;
+    productCarouselSize = BrandHelper.isGAPBrand() ? getValue("productCarouselSizeForGAP") : getValue("productCarouselSizeForBR");
+    if (productCarouselSize != null && typeof productCarouselSize !== "undefined") {
+        productCarouselSize = JSON.parse(productCarouselSize);
+    } else {
+        // set default value if there is no value in the preference
+        productCarouselSize = {
+            "desktop": 5,
+            "mobile": 3
+        };
+    }
+    return productCarouselSize;
+}
+
+/**
 * Returns a value of boolean site preference
 * Otherwise false is returned.
 * @return {Boolean}
@@ -43,6 +63,7 @@ function getValue(preferenceID) {
 module.exports = {
     isWishlistEnabled: isWishlistEnabled,
     isPopularSearchTermsEnabled: isPopularSearchTermsEnabled,
+    getProductCarouselSize: getProductCarouselSize,
     isEnabled: isEnabled,
     getValue: getValue
 };

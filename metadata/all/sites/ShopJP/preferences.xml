@@ -35,6 +35,15 @@
                 <value>Socks</value>
                 <value>Skirts</value>
             </preference>
+            <preference preference-id="productCarouselSizeForBR">{
+                "desktop": 3,
+                "mobile": 1
+            }
+            </preference>
+            <preference preference-id="productCarouselSizeForGAP">{
+                "desktop": 5,
+                "mobile": 3
+            }</preference>
             <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>
             <preference preference-id="enableEinsteinPopularSearchTermsGAP">false</preference>
             <preference preference-id="defaultPageSize">8.0</preference>

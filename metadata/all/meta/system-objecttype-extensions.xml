@@ -6020,6 +6020,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="productCarouselSizeForBR">
+                <display-name xml:lang="x-default">Product Carousel Size For BR</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productCarouselSizeForGAP">
+                <display-name xml:lang="x-default">Product Carousel Size For GAP</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6042,6 +6054,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="brHostName"/>
                 <attribute attribute-id="enableWishlistForGAP"/>
                 <attribute attribute-id="enableWishlistForBR"/>
+                <attribute attribute-id="productCarouselSizeForGAP"/>
+                <attribute attribute-id="productCarouselSizeForBR"/>
             </attribute-group>
             <attribute-group group-id="SearchConfigurations">
                 <display-name xml:lang="x-default">Search Configurations</display-name>
