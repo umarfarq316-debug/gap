@@ -61,6 +61,9 @@ module.exports = function () {
         var config = $(this).data("slick");
         config.appendDots = $(this).find(".dot-controls");
         config.appendArrows = $(this).find(".arrow-controls");
+        config.autoplaySpeed = 4000;
+        config.pauseOnFocus = false;
+        config.pauseOnHover = false;
         $(this).find(".carousel-inner").slick(config);
 
         $(this).on("beforeChange", function (event, slick, currentSlide) {
