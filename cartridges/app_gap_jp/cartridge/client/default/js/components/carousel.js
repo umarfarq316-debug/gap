@@ -15,7 +15,7 @@ const observerConfig = {
  * - Init glideSlider on Recommendation Product Tiles
  */
 function watchEinsteinRecommendations() {
-    $(".glide__slides").each(function () {
+    $(".glide-slides").each(function () {
         if ($(this).data("observed")) {
             return;
         }
