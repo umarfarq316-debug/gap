@@ -21,6 +21,10 @@ function getAttributeRefinementValueModel(refinementDefinition) {
         return require(SearchFilters.color.model);
     } else if (!empty(SearchFilters[refinementDefinition.attributeID])) { // checks if attribute is defined in enum
         return require(SearchFilters[refinementDefinition.attributeID].model);
+    } else if (refinementDefinition.valueTypeCode == 3) { // checks if attribute has type string then display with checkbox styling
+        return require("*/cartridge/models/search/attributeRefinementValue/checkbox");
+    } else if (refinementDefinition.valueTypeCode == 8) { // checks if attribute has type boolean then display with toggle switch styling
+        return require("*/cartridge/models/search/attributeRefinementValue/toggle");
     }
 
     return require("*/cartridge/models/search/attributeRefinementValue/boolean");

@@ -1,0 +1,11 @@
+<li class="col-sm-4 col-md-12 ${!refinementValue.selectable ? 'disabled' : ''}">
+    <div class="toggle-switch">
+        <input class="toggle-button" type="checkbox" id="${refinementValue.displayValue.toLowerCase().replace(/\s/g, '-')}"
+            name="toggle-button"
+            data-href="${refinementValue.url}"
+            <isif condition="${!refinementValue.selectable}">disabled</isif>
+            <isif condition="${refinementValue.selected}">checked</isif>
+            value="${refinementValue.displayValue}"
+            ><label data-off="OFF" data-on="ON" for="${refinementValue.displayValue.toLowerCase().replace(/\s/g, '-')}"></label>
+    </div>
+</li>

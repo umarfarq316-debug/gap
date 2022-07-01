@@ -80,7 +80,13 @@ module.exports = {
      */
     getSelectedRefinementsForSubCategory: function (refinementValue, selectedRefinements) {
         if (refinementValue.selected) {
-            selectedRefinements.push(refinementValue);
+            var Resource = require("dw/web/Resource");
+            var excludedRootCategories = [Resource.msg("global.brand.gap", "common", null), Resource.msg("global.brand.bananarepublic", "common", null)];
+            if (refinementValue.type == "category" && excludedRootCategories.indexOf(refinementValue.id) == -1) {
+                // excluding refinement value of root categories from selected filters
+                selectedRefinements.push(refinementValue);
+            }
+            
         } else if (!empty(refinementValue.subCategories)) {
             this.getSelectedRefinementsForCategories(refinementValue.subCategories, selectedRefinements);
         }

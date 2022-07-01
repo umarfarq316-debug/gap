@@ -4,8 +4,10 @@
             <isinclude template="search/refinements/attributes/color"/>
         <iselseif condition="${refinementValue.type === 'size'}">
             <isinclude template="search/refinements/attributes/size"/>
-        <iselseif condition="${refinementValue.id === 'fit'}">
+        <iselseif condition="${refinementValue.type === 'checkbox'}">
             <isinclude template="search/refinements/attributes/checkbox"/>
+        <iselseif condition="${refinementValue.type === 'toggle'}">
+            <isinclude template="search/refinements/attributes/toggle"/>
         <iselse>
             <isinclude template="search/refinements/attributes/boolean"/>
         </isif>

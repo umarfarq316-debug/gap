@@ -1,0 +1,68 @@
+.toggle-switch {
+    padding-bottom: rem-calc(10);
+    margin-left: rem-calc(-8);
+    margin-top: rem-calc(-10);
+
+    input[type=checkbox] {
+        height: 0;
+        width: 0;
+        visibility: hidden;
+    }
+
+    label {
+        cursor: pointer;
+        width: rem-calc(61);
+        height: rem-calc(32);
+        background: $cultured;
+        display: block;
+        border-radius: rem-calc(15);
+        position: relative;
+    }
+
+    label::before {
+        content: attr(data-off);
+        position: absolute;
+        top: rem-calc(2);
+        left: rem-calc(24);
+        font-size: rem-calc(12);
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        line-height: rem-calc(16);
+        padding: rem-calc(7) rem-calc(7);
+        color: $black;
+    }
+
+    input:checked + label::before {
+        content: attr(data-on);
+        position: absolute;
+        left: rem-calc(2);
+        top: rem-calc(2);
+        font-size: rem-calc(12);
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        line-height: rem-calc(16);
+        padding-left: rem-calc(7);
+        color: $white;
+    }
+
+    label::after {
+        content: "";
+        position: absolute;
+        top: rem-calc(4);
+        left: rem-calc(4);
+        width: rem-calc(24);
+        height: rem-calc(24);
+        background: $white;
+        border-radius: rem-calc(15);
+    }
+
+    input:checked + label {
+        background: $prussian-blue;
+    }
+
+    input:checked + label::after {
+        transform: translateX(rem-calc(56) - rem-calc(28));
+    }
+}
