@@ -30,3 +30,15 @@
         }
     }
 }
+
+.checkout-page {
+    .checkout-step-mark {
+        background-color: $ivory;
+    }
+
+    .next-step-button-shipping {
+        .btn-block {
+            background-color: $ivory;
+        }
+    }
+}
