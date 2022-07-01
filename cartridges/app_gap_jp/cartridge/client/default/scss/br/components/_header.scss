@@ -24,6 +24,18 @@
     }
 }
 
+.homepage-br.modal-open {
+    padding-right: 0 !important;
+    
+    .navbar-header {
+        .header-links-left,
+        .header-logo,
+        .header-links {
+            opacity: 0.3;
+        }
+    }
+}
+
 header {
     color: $menu-link-color;
 
