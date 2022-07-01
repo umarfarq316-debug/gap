@@ -24,6 +24,34 @@
         "name": "Overlay Text",
         "type": "markup",
         "required": false
+        },
+        {
+        "id": "overlayAlignment",
+        "name": "Overlay Alignment",
+        "type": "enum",
+        "values": ["left","right","center"],
+        "required": false
+        },
+        {
+        "id": "textColor",
+        "name": "Text Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "textAlignment",
+        "name": "Text Alignment",
+        "type": "enum",
+        "values": ["left","right","center"],
+        "required": false
+        },
+        {
+        "id": "textDescriptionSize",
+        "name": "Description Text Size",
+        "type": "enum",
+        "values": [10,12,14,16,18,20],
+        "required": false
         }
         ]
     },
@@ -54,6 +82,20 @@
         "id": "CTALink2",
         "name": "CTA 2 Redirect URL",
         "type": "url",
+        "required": false
+        },
+        {
+        "id": "CTATextColor",
+        "name": "CTA Text Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
+        "required": false
+        },
+        {
+        "id": "CTABackgroundColor",
+        "name": "CTA Background Color",
+        "description": "Enter Hex value of the color",
+        "type": "string",
         "required": false
         }
     ]

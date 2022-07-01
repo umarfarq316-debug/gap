@@ -20,7 +20,13 @@ module.exports.render = function (context) {
     model.CTALink1 = content.CTALink1 || null;
     model.CTAText2 = content.CTAText2 || null;
     model.CTALink2 = content.CTALink2 || null;
+    model.CTATextColor = content.CTATextColor || null;
+    model.CTABackgroundColor = content.CTABackgroundColor || null;
     model.overlayText = content.overlayText || null;
+    model.overlayAlignment = content.overlayAlignment || null;
+    model.textDescriptionSize = content.textDescriptionSize || null;
+    model.textAlignment = content.textAlignment || null;
+    model.textColor = content.textColor || null;
     model.thirdPartySelector = content.thirdPartySelector || null;
     model.videoId = content.videoId || null;
 

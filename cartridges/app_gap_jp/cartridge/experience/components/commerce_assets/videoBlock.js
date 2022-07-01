@@ -14,14 +14,14 @@ module.exports.render = function (context) {
     var model = new HashMap();
     var content = context.content;
 
-    model.isLocalUpload = content.isLocalUpload;
-    model.uploadedVideo = content.videoUpload;
-    model.CTAText = content.CTAText;
-    model.CTAUrl = content.CTAUrl;
-    model.CTATextColor = content.CTATextColor;
-    model.CTABackgroundColor = content.CTABackgroundColor;
-    model.thirdPartySelector = content.thirdPartySelector;
-    model.videoId = content.videoId;
+    model.isLocalUpload = content.isLocalUpload || null;
+    model.uploadedVideo = content.videoUpload || null;
+    model.CTAText1 = content.CTAText || null;
+    model.CTALink1 = content.CTAUrl || null;
+    model.CTATextColor = content.CTATextColor || null;
+    model.CTABackgroundColor = content.CTABackgroundColor || null;
+    model.thirdPartySelector = content.thirdPartySelector || null;
+    model.videoId = content.videoId || null;
 
     return new Template("experience/components/commerce_assets/videoBlock").render(model).text;
 };

@@ -90,6 +90,14 @@
     text-align: right;
 }
 
+.justify-content-left {
+    justify-content: left;
+}
+
+.justify-content-right {
+    justify-content: right;
+}
+
 .no-scroll {
     @include media-breakpoint-down(lg) {
         overflow: hidden;

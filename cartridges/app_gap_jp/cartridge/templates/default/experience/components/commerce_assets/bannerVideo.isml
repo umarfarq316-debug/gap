@@ -29,7 +29,7 @@
                     <isinlinesvg svg_src="icon-pause" svg_width="11"/>
                 </a>
             </div>
-            <div class="video-overlay-text text-center">
+            <div class="px-4 py-1 video-overlay-text d-flex justify-content-${pdict.overlayAlignment} text-${pdict.textAlignment}" style="font-size: ${pdict.textDescriptionSize}px; color: ${pdict.textColor}">
                 <isprint value="${pdict.overlayText}" encoding="off" />
             </div>
             <div class="video-controls">
@@ -45,12 +45,12 @@
 
     <div class="video-tile-button py-3">
         <isif condition="${pdict.CTALink1 && pdict.CTAText1}">
-            <a href="${pdict.CTALink1}" class="btn btn-secondary">
+            <a href="${pdict.CTALink1}" class="btn btn-secondary" style="background-color:${pdict.CTABackgroundColor} ; color: ${pdict.CTATextColor}">
                 <isprint value="${pdict.CTAText1}" encoding="on" />
             </a>
         </isif>
         <isif condition="${pdict.CTALink2 && pdict.CTAText2}">
-            <a href="${pdict.CTALink2}" class="btn btn-secondary">
+            <a href="${pdict.CTALink2}" class="btn btn-secondary" style="background-color:${pdict.CTABackgroundColor} ; color: ${pdict.CTATextColor}">
                 <isprint value="${pdict.CTAText2}" encoding="on" />
             </a>
         </isif>

@@ -33,7 +33,7 @@
         },
         {
         "id": "CTATextColor",
-        "name": "CTA button Text Color",
+        "name": "CTA Text Color",
         "description": "Enter Hex value of the color",
         "type": "string",
         "required": false
