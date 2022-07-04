@@ -29,10 +29,16 @@
     .checkout-step-mark {
         font-size: rem-calc(19);
         line-height: rem-calc(32);
+        color: $tundora;
     }
 
     .svg-icon {
         margin-right: rem-calc(16);
+    }
+
+    .svg-icon-checkmark-green {
+        height: rem-calc(32);
+        margin-right: rem-calc(11);
     }
 
     .card-summary,
@@ -63,6 +69,7 @@
         font-size: rem-calc(16);
         line-height: rem-calc(24);
         text-decoration: underline;
+        color: $tundora;
     }
 
     .email-card {
