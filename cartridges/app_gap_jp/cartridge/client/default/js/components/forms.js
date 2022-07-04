@@ -34,7 +34,7 @@ module.exports = {
                     form.removeClass("error-state");
                 }
                 button.removeAttr("disabled");
-            }, 2000);
+            }, 5000);
         }
     }
 };

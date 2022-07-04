@@ -1,6 +1,9 @@
 "use strict";
 
 var forms = require("./forms");
+var preventFormSubmit = [
+    { selector: ".shipping-form", submitBtn: ".submit-shipping" }
+];
 
 /**
  * Validate whole form. Requires `this` to be set to form object
@@ -35,6 +38,26 @@ function clearForm(form) {
     $(form).find(".form-control.is-invalid").removeClass("is-invalid");
 }
 
+/**
+ * checkout if form is valid or not
+ * @param {element} form 
+ */
+function checkValid(form) {
+    var valid = true;
+    form.find("input, select").each(function () {
+        if (!this.validity.valid) {
+            valid = false;
+        }
+    });
+
+    if (valid) {
+        form.trigger("valid");
+    } else {
+        form.trigger("invalid");
+    }
+    return valid;
+}
+
 module.exports = {
     invalid: function () {
         $("form input, form select").on("invalid", function (e) {
@@ -66,6 +89,28 @@ module.exports = {
                 }
             }
         });
+
+        $("form input, form select").on("valid", function (e) {
+            e.preventDefault();
+            this.setCustomValidity("");
+            if (this.validity.valid) {
+                $(this).removeClass("is-invalid");
+                $(this).parents(".form-group").find(".invalid-feedback").text("");
+            }
+        });
+    },
+
+    blur: function () {
+        $("form").find("input, select").on("blur", function () {
+            var element = $(this);
+            if (!this.validity.valid) {
+                element.trigger("invalid", this.validity);
+            } else {
+                element.trigger("valid", this.validity);
+            }
+            var form = element.closest("form");
+            checkValid(form);
+        });
     },
 
     submit: function () {
@@ -78,6 +123,26 @@ module.exports = {
         $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
+        });
+    },
+
+    initialize: function () {
+        $("form").on("valid", function () {
+            $(this).find("[type='submit']").removeAttr("disabled");
+        });
+        $("form").on("invalid", function () {
+            $(this).find("[type='submit']").attr("disabled", true);
+        });
+        preventFormSubmit.forEach(function (list) {
+            var form = $(list.selector);
+            var button = $(list.submitBtn);
+            form.on("valid", function () {
+                button.removeAttr("disabled");
+            });
+            form.on("invalid", function () {
+                button.attr("disabled", true);
+            });
+            checkValid(form);
         });
     },
 
