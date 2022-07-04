@@ -69,14 +69,14 @@ module.exports = function () {
         $(this).on("beforeChange", function (event, slick, currentSlide) {
             var slide = $(slick.$slides.get(currentSlide));
             if (slide && slide.find(".video-tile").length) {
-                slide.find(".video-tile").find(".pause-video").trigger("click");
+                slide.find(".video-tile").find(".pause-video").triggerHandler("click");
             }
         });
 
         $(this).on("afterChange", function (event, slick, currentSlide) {
             var slide = $(slick.$slides.get(currentSlide));
             if (slide && slide.find(".video-tile").length) {
-                slide.find(".video-tile").find(".play-video").trigger("click");
+                slide.find(".video-tile").find(".play-video").triggerHandler("click");
             }
         });
     });
