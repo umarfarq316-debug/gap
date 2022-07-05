@@ -31,7 +31,7 @@
                         <i class="fa fa-angle-down"></i>
                     </a>
                 </div>
-                <div class="collapse content value" id="${refinementHtmlName}">
+                <div class="collapse content value ${refinement.isApplied ? 'show' : ''}" id="${refinementHtmlName}">
                     <!--- CATEGORY REFINEMENTS --->
                     <isif condition="${refinement.isCategoryRefinement}">
                         <isset name="categories" value="${refinement.values}" scope="page" />

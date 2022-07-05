@@ -29,6 +29,28 @@ function getResetLink(search, httpParams) {
 }
 
 /**
+ * Return boolean value for RefinedBy option (category, price and attributeID)
+ *
+ * @param {dw.catalog.ProductSearchModel} productSearch - Product search object
+ * @param {ArrayList.<dw.catalog.ProductSearchRefinementDefinition>} definition - List of
+ *     product search refinement definitions
+ * @return {refinedBy} -boolean value return
+ */
+function isRefinementApplied(productSearch, definition) {
+    var refinedBy = false;
+
+    if (definition.categoryRefinement) {
+        refinedBy = productSearch.isRefinedByCategory();
+    } else if (definition.priceRefinement) {
+        refinedBy = productSearch.isRefinedByPrice();
+    } else if (definition.attributeID) {
+        refinedBy = productSearch.isRefinedByAttribute(definition.attributeID);
+    }
+
+    return refinedBy;
+}
+
+/**
  * Retrieves search refinements
  *
  * @param {dw.catalog.ProductSearchModel} productSearch - Product search object
@@ -48,7 +70,8 @@ function getRefinements(productSearch, refinements, refinementDefinitions) {
             isAttributeRefinement: definition.attributeRefinement,
             isPriceRefinement: definition.priceRefinement,
             isPromotionRefinement: definition.promotionRefinement,
-            values: values
+            values: values,
+            isApplied : isRefinementApplied(productSearch, definition),
         };
     });
 }
