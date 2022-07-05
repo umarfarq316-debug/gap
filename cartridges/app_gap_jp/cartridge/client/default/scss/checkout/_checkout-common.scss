@@ -47,12 +47,6 @@
     color: $white;
     background-color: $nero;
 
-    @include media-breakpoint-only(md) {
-        position: absolute;
-        bottom: 0;
-        width: 100%;
-    }
-    
     .footer-company-info {
         padding: rem-calc(24 44);
         text-align: left;
