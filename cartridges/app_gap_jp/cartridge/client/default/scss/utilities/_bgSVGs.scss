@@ -15,6 +15,7 @@ $icon-chevron-left: "data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0
 $icon-arrow-up: "data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13 7L7 1L1 7' stroke='white' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E";
 $icon-cross: "data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 6L6 18' stroke='currentColor' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3Cpath d='M6 6L18 18' stroke='currentColor' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E";
 $icon-tick: "data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 7L9 18L4 13' stroke='%233AB200' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E";
+$icon-arrow-black: "data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13 7L7 1L1 7' stroke='black' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E";
 $icon-arrow-down: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.98 7.69'%3E%3Cpath d='m.99.99 6 6 6-6' style='fill:none;stroke:%23000;stroke-linecap:square;stroke-linejoin:round;stroke-width:1.4px'/%3E%3C/svg%3E%0A";
 
 .svg-icon {
@@ -75,4 +76,8 @@ $icon-arrow-down: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 
 .svg-bg-icon-error {
     background-image: url($icon-cross);
+}
+
+.svg-bg-icon-arrow-black {
+    background-image: url($icon-arrow-black);
 }

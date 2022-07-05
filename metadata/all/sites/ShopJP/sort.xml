@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sort xmlns="http://www.demandware.com/xml/impex/sort/2009-05-15">
+
+    <dynamic-attribute dynamic-attribute-id="most-popular">
+        <weighted-attribute>
+            <attribute-path>product.activeData.viewsMonth</attribute-path>
+            <weight>25</weight>
+            <default-value>minimum</default-value>
+            <direction>descending</direction>
+        </weighted-attribute>
+        <weighted-attribute>
+            <attribute-path>product.activeData.salesVelocityMonth</attribute-path>
+            <weight>25</weight>
+            <default-value>minimum</default-value>
+            <direction>descending</direction>
+        </weighted-attribute>
+        <weighted-attribute>
+            <attribute-path>product.activeData.lookToBookRatioMonth</attribute-path>
+            <weight>25</weight>
+            <default-value>average</default-value>
+            <direction>descending</direction>
+        </weighted-attribute>
+        <weighted-attribute>
+            <attribute-path>product.availabilityModel.availability</attribute-path>
+            <weight>25</weight>
+            <default-value>minimum</default-value>
+            <direction>descending</direction>
+        </weighted-attribute>
+    </dynamic-attribute>
+
+    <sorting-rule rule-id="best-matches">
+        <description>Applies static sortings (category position, search placement/rank), then text relevance, then explicit sortings</description>
+        <sorting-attributes>
+            <category-position/>
+            <attribute>
+                <attribute-path>product.searchPlacement</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+            <attribute>
+                <attribute-path>product.searchRank</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+            <text-relevance/>
+            <explicit-sortings/>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="most-popular">
+        <description>Sorts by combination of product views, sales velocity, look to book, and availability</description>
+        <sorting-attributes>
+            <dynamic-attribute dynamic-attribute-id="most-popular" attribute-context="site">
+                <include-text-relevance>false</include-text-relevance>
+            </dynamic-attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="price-high-to-low">
+        <description>Sorts by price descending</description>
+        <sorting-attributes>
+            <price>
+                <direction>descending</direction>
+            </price>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="price-low-to-high">
+        <description>Sorts by price ascending</description>
+        <sorting-attributes>
+            <price>
+                <direction>ascending</direction>
+            </price>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="product-name-ascending">
+        <description>Sorts by product name A-Z</description>
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.name</attribute-path>
+                <direction>ascending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="product-name-descending">
+        <description>Sorts by product name Z-A</description>
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.name</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-options>
+        <sorting-option option-id="best-matches">
+            <rule-id>best-matches</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Best Matches</display-name>
+        </sorting-option>
+        <sorting-option option-id="price-low-to-high">
+            <rule-id>price-low-to-high</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Price Low To High</display-name>
+        </sorting-option>
+        <sorting-option option-id="price-high-to-low">
+            <rule-id>price-high-to-low</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Price High to Low</display-name>
+        </sorting-option>
+        <sorting-option option-id="product-name-ascending">
+            <rule-id>product-name-ascending</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Product Name A - Z</display-name>
+        </sorting-option>
+        <sorting-option option-id="product-name-descending">
+            <rule-id>product-name-descending</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Product Name Z - A</display-name>
+        </sorting-option>
+        <sorting-option option-id="most-popular">
+            <rule-id>most-popular</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Most Popular</display-name>
+        </sorting-option>
+    </sorting-options>
+
+</sort>

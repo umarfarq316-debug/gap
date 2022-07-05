@@ -5827,6 +5827,20 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-value>0.0</min-value>
                 <default-value>5</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="searchRefinementSortOrder">
+                <display-name xml:lang="x-default">Sort Order of refinements on Search Page</display-name>
+                <description xml:lang="x-default">This json handles the placement order for refinements filters for both brands on search Page. you can add refinement Display name in json for respective brand and you can get refinement display name from (Merchant Tools > Products and Catalogs > Catalogs > JP Storefront Catalog > Edit > Search Refinement Definitions) </description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="plpRefinementSortOrder">
+                <display-name xml:lang="x-default">Sort Order of refinements on PLP Page</display-name>
+                <description xml:lang="x-default">This json handles the placement order for refinements filters for both brands on category or PLP Page. you can add refinement Display name in json for respective brand and you can get refinement display name from (Merchant Tools > Products and Catalogs > Catalogs > JP Storefront Catalog > Edit > Search Refinement Definitions) </description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="slideshoweffect">
                 <display-name xml:lang="x-default">Slide Slow effect</display-name>
                 <description xml:lang="x-default">Please visit http://jquery.malsup.com/cycle/browser.html for complete visual effects</description>
@@ -6099,6 +6113,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="enableEinsteinPopularSearchTermsBR"/>
                 <attribute attribute-id="enableEinsteinPopularSearchTermsGAP"/>
                 <attribute attribute-id="defaultPopularSearchTerms"/>
+                <attribute attribute-id="searchRefinementSortOrder"/>
+                <attribute attribute-id="plpRefinementSortOrder"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

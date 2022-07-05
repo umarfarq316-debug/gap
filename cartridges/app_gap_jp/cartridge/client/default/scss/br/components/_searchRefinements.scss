@@ -1,0 +1,24 @@
+@include media-breakpoint-down(sm) {
+    .sort-by {
+        top: rem-calc(212);
+    }
+
+    .custom-select {
+        top: rem-calc(1) !important;
+        padding-left: rem-calc(40);
+    }
+
+    .refinement-bar {
+        top: rem-calc(-90);
+    }
+}
+
+@include media-breakpoint-up(sm) {
+    .sort-by {
+        top: rem-calc(240);
+
+        .custom-select {
+            top: rem-calc(0);
+        }
+    }
+}

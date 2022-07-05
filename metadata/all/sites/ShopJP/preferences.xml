@@ -47,6 +47,14 @@
             <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>
             <preference preference-id="enableEinsteinPopularSearchTermsGAP">false</preference>
             <preference preference-id="defaultPageSize">8.0</preference>
+            <preference preference-id="plpRefinementSortOrder">{
+                "gap": ["分割", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
+                "br": ["分割", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"]
+            }</preference>
+            <preference preference-id="searchRefinementSortOrder">{
+                "gap": ["分割", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
+                "br": ["分割", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"]
+            }</preference>
         </development>
         <staging/>
         <production/>

@@ -286,4 +286,18 @@ module.exports = function () {
     $(".icon-svg-close").on("click", function () {
         $(".inline-search-field").removeAttr("value");
     });
+
+    $(".sort-by .sort-by-list").mousedown(function () {
+        // event listener for mousedown to change the arrow icons of sort-by dropdown
+        var arrows = $(".sort-by-arrows");
+        var triangleUp = arrows.hasClass("triangle-up");
+
+        if (!triangleUp) {
+            arrows.removeClass("triangle-down");
+            arrows.addClass("triangle-up");
+        } else {
+            arrows.removeClass("triangle-up");
+            arrows.addClass("triangle-down");
+        }
+    });
 };

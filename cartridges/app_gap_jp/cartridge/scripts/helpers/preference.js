@@ -60,10 +60,36 @@ function getValue(preferenceID) {
     return preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : null;
 }
 
+/**
+* Returns a brand value from json site preference
+* Otherwise null is returned.
+*
+* @return {String|null}
+*/
+function getBrandValueFromJson(preferenceID) {
+    var Logger = require("dw/system/Logger");
+    var prefValue = preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : null;
+
+    if (prefValue != null && typeof prefValue !== "undefined") {
+        // checking if prefValue is not null and undefined
+        try {
+            prefValue = JSON.parse(prefValue);
+            var brand = BrandHelper.getActiveBrandId();
+            prefValue = brand in prefValue ? prefValue[brand] : null;
+        } catch (e) {
+            Logger.error("Error in fetching site preference value of ID - {0} : [{1}]", preferenceID, e.toString());
+            return null;
+        }
+    }
+
+    return prefValue;
+}
+
 module.exports = {
     isWishlistEnabled: isWishlistEnabled,
     isPopularSearchTermsEnabled: isPopularSearchTermsEnabled,
     getProductCarouselSize: getProductCarouselSize,
     isEnabled: isEnabled,
-    getValue: getValue
+    getValue: getValue,
+    getBrandValueFromJson: getBrandValueFromJson
 };

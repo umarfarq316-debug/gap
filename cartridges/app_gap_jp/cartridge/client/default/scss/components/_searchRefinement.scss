@@ -1,0 +1,202 @@
+.refinements {
+    .collapsible-sm {
+        gap: rem-calc(10);
+        box-shadow: inset 0 rem-calc(1) 0 $bright-gray;
+        background-color: $white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+
+        .refinement-name {
+            font-family: $font-primary;
+            font-style: normal;
+            font-weight: 500;
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+            color: $tundora;
+        }
+
+        .collapse {
+            width: 100%;
+        }
+
+    }
+
+    .title {
+        height: rem-calc(48);
+
+        h6 {
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+        }
+
+        .down-arrow {
+            background: url($icon-arrow-black) no-repeat;
+            position: absolute;
+            bottom: rem-calc(10);
+            right: rem-calc(15);
+            transform: rotate(180deg);
+            width: rem-calc(12);
+            height: rem-calc(6);
+            color: $nero;
+        }
+
+        .up-arrow {
+            display: none;
+            background: url($icon-arrow-black) no-repeat;
+            position: absolute;
+            bottom: rem-calc(10);
+            right: rem-calc(17);
+            transform: rotate(360deg);
+            width: rem-calc(12);
+            height: rem-calc(6);
+            color: $nero;
+        }
+
+        &[aria-expanded="true"] {
+            .down-arrow {
+                display: none;
+            }
+
+            .up-arrow {
+                display: block;
+            }
+        }
+    }
+}
+
+.refinement-bar {
+    display: block;
+}
+
+.custom-select {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.triangle {
+    position: absolute;
+    top: 50%;
+    right: rem-calc(5);
+    content: "";
+    pointer-events: none;
+    z-index: 1;
+}
+
+.triangle-up {
+    border: rem-calc(6) solid $transparent;
+    border-top: rem-calc(6) solid $nero;
+
+}
+
+.triangle-down {
+    top: 30%;
+    border: rem-calc(6) solid $transparent;
+    border-bottom: rem-calc(6) solid  $nero;
+}
+
+
+.sort-by {
+    padding: rem-calc(8);
+    gap: rem-calc(10);
+    position: absolute;
+    width: rem-calc(250);
+    height: rem-calc(40);
+    right: rem-calc(-10);
+    top: rem-calc(60);
+    z-index: 0;
+    border: rem-calc(1) solid $lavender-gray;
+
+    .custom-select {
+        width: rem-calc(250);
+        height: rem-calc(40);
+        position: absolute;
+        right: rem-calc(0);
+        top: rem-calc(0);
+        z-index: 1;
+        padding-left: rem-calc(30);
+
+        option {
+            padding: rem-calc(20);
+        }
+    }
+
+    .svg-icon-sort {
+        margin-right: rem-calc(8);
+        z-index: 2;
+        position: absolute;
+
+        .bi-arrow-down-up {
+            color: $nero;
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .sort-by {
+        width: rem-calc(180);
+        right: rem-calc(0);
+        top: rem-calc(159);
+        border: 0;
+
+        .custom-select {
+            width: rem-calc(187);
+            border: 0;
+            border-left: rem-calc(1) solid $lavender-gray;
+            padding-left: rem-calc(40);
+        }
+    }
+
+    .filter-button {
+        width: 50%;
+
+        .filter-results {
+            background-color: $white;
+            padding: rem-calc(8) rem-calc(16);
+            color: $davy;
+            border: 0;
+        }
+    }
+
+    .search-filter-section {
+        border: rem-calc(1) solid $lavender-gray;
+        margin-bottom: rem-calc(16);
+    }
+
+    .filter-results {
+        height: rem-calc(40);
+    }
+
+    .refinements .title .position-relative {
+        position: absolute !important;
+        right: rem-calc(15);
+    }
+
+    .overlay-close-button {
+        border: 0;
+        background-color: $white;
+        float: right;
+    }
+
+    .svg-icon-close g {
+        display: none;
+    }
+
+    .header-bar {
+        padding: rem-calc(15) 0;
+
+        .result-count {
+            position: absolute;
+            left: rem-calc(25);
+        }
+    }
+
+    .refinement-bar {
+        z-index: 1;
+        background-color: $white;
+        display: none;
+        position: absolute !important;
+        top: rem-calc(-180);
+    }
+}

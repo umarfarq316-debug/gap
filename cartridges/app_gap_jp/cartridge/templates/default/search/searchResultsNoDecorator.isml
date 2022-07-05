@@ -4,14 +4,16 @@
             <div class="tab-pane container p-0 active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                 <isinclude template="search/pageHeading" />
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
-                    <div class="col-6 col-sm-3 order-sm-1">
-                        <isinclude template="search/sortOrderMenu" />
-                    </div>
-
-                    <div class="col-6 col-sm-3 text-right d-md-none order-sm-3">
-                        <button type="button" class="btn btn-primary filter-results col-12">
-                            ${Resource.msg('button.filter', 'search', null)}
-                        </button>
+                    <div class="row search-filter-section">
+                        <div class="col-md-12 col-sm-6 col-xs-6 order-sm-1">
+                            <isinclude template="search/sortOrderMenu" />
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-6 text-right d-md-none order-sm-3 filter-button">
+                            <button type="button" class="btn btn-primary filter-results col-12">
+                                <isinlinesvg svg_src="icon-sliders" svg_width="24" />
+                                ${Resource.msg('button.filter', 'search', null)}
+                            </button>
+                        </div>
                     </div>
                 </isif>
             </div>
@@ -20,7 +22,7 @@
                 <!--- Refinement bar --->
                 <div class="row">
                     <isinclude template="search/appliedFilterChips" />
-                    <div class="refinement-bar col-md-3">
+                    <div class="refinement-bar col-md-3 d-md-block">
                         <isinclude url="${pdict.refineurl}"/>
                     </div>
 

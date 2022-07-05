@@ -51,6 +51,56 @@ function isRefinementApplied(productSearch, definition) {
 }
 
 /**
+ * Retrieves search refinements with sort order
+ *
+ * @param {dw.catalog.ProductSearchModel} productSearch - Product search object
+ * @param {dw.catalog.ProductSearchRefinements} refinements - Search refinements
+ * @param {ArrayList.<dw.catalog.ProductSearchRefinementDefinition>} refinementDefinitions - List of
+ *     product serach refinement definitions
+ * @return {Refinement[]} - List of parsed refinements
+ */
+function getRefinementsWithSortOrder(productSearch, refinements, refinementDefinitions) {
+    var ArrayList = require("dw/util/ArrayList");
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var isCategorySearch = productSearch.categorySearch;
+    var refinementSortOrder = isCategorySearch ? preferenceHelper.getBrandValueFromJson("plpRefinementSortOrder") : preferenceHelper.getBrandValueFromJson("searchRefinementSortOrder");
+
+    if (refinementSortOrder !== null) {
+        var sortedFilterList = new ArrayList();
+
+        collections.forEach(refinementDefinitions, function (definition) {
+            var position = refinementSortOrder.indexOf(definition.displayName);
+
+            if (isCategorySearch) {
+                // refinements definitions for category or plp page
+                sortedFilterList.add({
+                    definition: definition,
+                    // any refinement added at category level will be placed at the last position of refinements
+                    position: position != -1 ? position : sortedFilterList.length + 100
+                });
+            } else {
+                // refinements definitions for search result page
+                if (position != -1) {
+                    sortedFilterList.add({
+                        definition: definition,
+                        position: position
+                    });
+                }
+            }
+        });
+
+        if (sortedFilterList.length > 0) {
+            // sorts the refinements according to position and returns the sorted array
+            sortedFilterList.sort(function (a, b) {
+                return a.position - b.position;
+            });
+            refinementDefinitions = sortedFilterList;
+        }
+    }
+    return refinementDefinitions;
+}
+
+/**
  * Retrieves search refinements
  *
  * @param {dw.catalog.ProductSearchModel} productSearch - Product search object
@@ -60,7 +110,12 @@ function isRefinementApplied(productSearch, definition) {
  * @return {Refinement[]} - List of parsed refinements
  */
 function getRefinements(productSearch, refinements, refinementDefinitions) {
-    return collections.map(refinementDefinitions, function (definition) {
+    // get refinements in sort order according to site preference
+    refinementDefinitions = getRefinementsWithSortOrder(productSearch, refinements, refinementDefinitions);
+
+    return collections.map(refinementDefinitions, function (refinement) {
+        // check if refinement is from refinementDefinitions or sortedFilterList, for sortedFilterList get refinement as refinement.definition
+        var definition = "position" in refinement ? refinement["definition"] : refinement;
         var refinementValues = refinements.getAllRefinementValues(definition);
         var values = searchRefinementsFactory.get(productSearch, definition, refinementValues);
 
