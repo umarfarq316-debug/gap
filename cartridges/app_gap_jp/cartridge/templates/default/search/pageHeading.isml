@@ -60,6 +60,8 @@
         </div>
     </div>
     <isif condition="${!pdict.productSearch.productIds.length}">
-        <isinclude template="search/noResultsProduct" />
+        <div class="no-results-found">
+            <isinclude template="search/noResultsProduct" />
+        </div>
     </isif>
 </isobject>

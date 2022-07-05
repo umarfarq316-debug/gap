@@ -111,4 +111,41 @@
             margin-bottom: rem-calc(87);
         }
     }
+
+    .product-carousel {
+        padding-left: rem-calc(16);
+        padding-right: rem-calc(16);
+
+        @include media-breakpoint-up(lg) {
+            padding-left: rem-calc(24);
+            padding-right: rem-calc(24);
+        }
+
+        .carousel-heading {
+            padding-left: 0;
+
+            @include media-breakpoint-up(lg) {
+                padding-left: rem-calc(24);
+            }
+        }
+    }
+
+    .no-results-found {
+        .product-carousel {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .carousel-heading {
+            padding-left: 0;
+        }
+
+        .container-full {
+            padding-left: 0;
+        }
+
+        .slick-list {
+            padding-left: 0;
+        }
+    }
 }

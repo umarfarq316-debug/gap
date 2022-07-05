@@ -38,10 +38,6 @@
                         </div>
                     </div>
                 </div>
-                <isif condition="${!pdict.productSearch.isCategorySearch && require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-                    <!--- Product carousel on search result page for GAP only --->
-                    <isslot id="noresult-recommendations-gap" description="Slot above the site header" context="global" />
-                </isif>
             </isif>
         </div>
         <!--- Content Grid --->
@@ -50,4 +46,10 @@
         </div>
 
     </div>
+    <isif condition="${pdict.productSearch.productIds.length > 0}">
+        <isif condition="${!pdict.productSearch.isCategorySearch && require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+            <!--- Product carousel on search result page for GAP only --->
+            <isslot id="noresult-recommendations-gap" description="Slot above the site header" context="global" />
+        </isif>
+    </isif>
 </div>
