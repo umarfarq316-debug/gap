@@ -4563,6 +4563,40 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="marketingFlags">
+                <display-name xml:lang="x-default">Marketing Flags</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingFlagColors">
+                <display-name xml:lang="x-default">Marketing Flag Text Colors</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingFlagsPosition">
+                <display-name xml:lang="x-default">Marketing Flags Display Position</display-name>
+                <type>set-of-int</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <max-value>3.0</max-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -4597,6 +4631,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="lengthTags"/>
                 <attribute attribute-id="lengthValue"/>
                 <attribute attribute-id="lensAperture"/>
+                <attribute attribute-id="marketingFlags"/>
+                <attribute attribute-id="marketingFlagColors"/>
+                <attribute attribute-id="marketingFlagsPosition"/>
                 <attribute attribute-id="neck"/>
                 <attribute attribute-id="necklineTags"/>
                 <attribute attribute-id="neckValue"/>

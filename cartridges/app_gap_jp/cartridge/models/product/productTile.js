@@ -25,5 +25,7 @@ module.exports = function productTile(product, apiProduct, productType) {
 
     decorators.searchVariationAttributes(product, productSearchHit);
 
+    decorators.flags(product, apiProduct);
+
     return product;
 };

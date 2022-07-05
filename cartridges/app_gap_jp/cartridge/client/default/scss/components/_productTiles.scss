@@ -160,4 +160,11 @@
             right: 0.8rem;
         }
     }
+
+    .marketing-flag {
+        @extend %micro9;
+        padding: 0.4rem 0.8rem;
+        margin: 0 0.4rem 0.4rem 0;
+        width: fit-content;
+    }
 }

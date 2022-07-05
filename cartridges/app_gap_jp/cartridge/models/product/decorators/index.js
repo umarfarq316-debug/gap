@@ -1,0 +1,12 @@
+"use strict";
+
+/**
+ * @module decorators/index.js
+ * @description This module contains all the decorators used by the product model.
+ *
+ * @see module:models/product/decorators/flags.js
+ */
+
+module.exports = Object.assign(module.superModule, {
+    flags: require("*/cartridge/models/product/decorators/flags")
+});
