@@ -1,9 +1,6 @@
 "use strict";
 
 var forms = require("./forms");
-var preventFormSubmit = [
-    { selector: ".shipping-form", submitBtn: ".submit-shipping" }
-];
 
 /**
  * Validate whole form. Requires `this` to be set to form object
@@ -55,6 +52,7 @@ function checkValid(form) {
     } else {
         form.trigger("invalid");
     }
+
     return valid;
 }
 
@@ -129,20 +127,21 @@ module.exports = {
     initialize: function () {
         $("form").on("valid", function () {
             $(this).find("[type='submit']").removeAttr("disabled");
+
+            if ($(".checkout-page").length) {
+                $("body").trigger("checkout:enableButton", ".next-step-button button");
+            }
         });
         $("form").on("invalid", function () {
             $(this).find("[type='submit']").attr("disabled", true);
+
+            if ($(".checkout-page").length) {
+                $("body").trigger("checkout:disableButton", ".next-step-button button");
+            }
         });
-        preventFormSubmit.forEach(function (list) {
-            var form = $(list.selector);
-            var button = $(list.submitBtn);
-            form.on("valid", function () {
-                button.removeAttr("disabled");
-            });
-            form.on("invalid", function () {
-                button.attr("disabled", true);
-            });
-            checkValid(form);
+
+        $("body").on("shipping:updateShippingInformation", function () {
+            checkValid($(".shipping-form"));
         });
     },
 
