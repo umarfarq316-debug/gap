@@ -5,14 +5,14 @@
                 <isinclude template="search/pageHeading" />
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
                     <div class="row search-filter-section">
-                        <div class="col-md-12 col-sm-6 col-xs-6 order-sm-1">
-                            <isinclude template="search/sortOrderMenu" />
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-6 text-right d-md-none order-sm-3 filter-button">
+                        <div class="col-md-6 col-sm-6 col-xs-6 text-right d-md-none filter-button">
                             <button type="button" class="btn btn-primary filter-results col-12">
                                 <isinlinesvg svg_src="icon-sliders" svg_width="24" />
                                 ${Resource.msg('button.filter', 'search', null)}
                             </button>
+                        </div>
+                        <div class="col-lg-12 col-md-6 col-sm-6 col-xs-6">
+                            <isinclude template="search/sortOrderMenu" />
                         </div>
                     </div>
                 </isif>
@@ -22,11 +22,11 @@
                 <!--- Refinement bar --->
                 <div class="row">
                     <isinclude template="search/appliedFilterChips" />
-                    <div class="refinement-bar col-md-3 d-md-block">
+                    <div class="refinement-bar col-md-4 col-lg-3 d-md-block">
                         <isinclude url="${pdict.refineurl}"/>
                     </div>
 
-                    <div class="col-sm-12 col-tablet-9 px-md-2 px-lg-0">
+                    <div class="col-sm-12 col-md-8 col-lg-9 px-md-2 px-lg-0">
                         <!--- Selected filters bar --->
                         <div class="row g-0 filter-bar d-md-none">
                             <isinclude template="search/filterBar" />

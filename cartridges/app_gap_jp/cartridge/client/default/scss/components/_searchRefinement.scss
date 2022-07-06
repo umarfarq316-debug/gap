@@ -133,15 +133,15 @@
     }
 }
 
-@include media-breakpoint-down(sm) {
+@include media-breakpoint-down(md) {
     .sort-by {
-        width: rem-calc(180);
+        width: rem-calc(320);
         right: rem-calc(0);
         top: rem-calc(159);
         border: 0;
 
         .custom-select {
-            width: rem-calc(187);
+            width: rem-calc(320);
             border: 0;
             border-left: rem-calc(1) solid $lavender-gray;
             padding-left: rem-calc(40);
@@ -198,5 +198,15 @@
         display: none;
         position: absolute !important;
         top: rem-calc(-180);
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .sort-by {
+        width: rem-calc(180) !important;
+    }
+
+    .custom-select {
+        width: rem-calc(187) !important;
     }
 }
