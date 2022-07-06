@@ -33,7 +33,7 @@
     </div>
     <div id="checkout-main" class="container contain g-0 data-checkout-stage <isif condition="${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1}">multi-ship</isif>" data-customer-type="${pdict.customer.registeredUser ? "registered" : "guest"}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https("CheckoutServices-Get")}">
         <div class="row">
-            <div class="col-sm-7">
+            <div class="col-sm-8">
 
                 <!----------------------------------------------------------------------------------->
                 <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
@@ -120,7 +120,7 @@
             <!----------------------------------------------------------------------------------->
             <!-- Order Totals, Details and Summary -->
             <!----------------------------------------------------------------------------------->
-            <div class="col-sm-5">
+            <div class="col-sm-4">
 
                 <div class="card">
                     <div class="card-header">

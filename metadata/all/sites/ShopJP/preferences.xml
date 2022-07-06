@@ -36,13 +36,13 @@
                 <value>Skirts</value>
             </preference>
             <preference preference-id="productCarouselSizeForBR">{
-                "desktop": 3,
-                "mobile": 1
+                "desktop": 3.1,
+                "mobile": 1.1
             }
             </preference>
             <preference preference-id="productCarouselSizeForGAP">{
-                "desktop": 5,
-                "mobile": 3
+                "desktop": 5.1,
+                "mobile": 3.1
             }</preference>
             <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>
             <preference preference-id="enableEinsteinPopularSearchTermsGAP">false</preference>
