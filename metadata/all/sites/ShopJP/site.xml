@@ -5,7 +5,7 @@
     <currency>JPY</currency>
     <taxation>gross</taxation>
     <brand>GAP</brand>
-    <custom-cartridges>app_gap_jp:app_storefront_base</custom-cartridges>
+    <custom-cartridges>app_gap_jp:int_gap_jp:app_storefront_base</custom-cartridges>
     <storefront-status>protected</storefront-status>
     <storefront-password>$s0$b0401$RRlHFMICPUzQsk9lSpMqMQ==$WnDQjtIa6Gi6Fs1Bw6Udc8i7AmPaCJ6G6LKsbGKEJko=</storefront-password>
 </site>

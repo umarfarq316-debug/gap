@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <custom-type type-id="ServiceMock">
+        <display-name xml:lang="x-default">Service Mock</display-name>
+        <description xml:lang="x-default">Custom Object to add Mocked Data for a Mocked Service</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <key-definition attribute-id="name">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="mockedData">
+                <display-name xml:lang="x-default">Mocked Data</display-name>
+                <description xml:lang="x-default">Data string for Mocked Data</description>
+                <type>text</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>true</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="attributes">
+                <display-name xml:lang="x-default">Attributes</display-name>
+                <attribute attribute-id="name"/>
+                <attribute attribute-id="mockedData"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+</metadata>
