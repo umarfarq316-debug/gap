@@ -15,7 +15,7 @@
         </span>
         <div class="address">
             <isif condition="${address}">
-                <span class="state">
+                <span class="stateCode">
                     <isprint value="${address.stateCode}" encoding="on" />
                 </span>
                 <span class="city">
