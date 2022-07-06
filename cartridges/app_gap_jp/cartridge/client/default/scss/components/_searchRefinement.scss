@@ -137,7 +137,7 @@
     .sort-by {
         width: rem-calc(320);
         right: rem-calc(0);
-        top: rem-calc(159);
+        top: 0;
         border: 0;
 
         .custom-select {
@@ -162,6 +162,7 @@
     .search-filter-section {
         border: rem-calc(1) solid $lavender-gray;
         margin-bottom: rem-calc(16);
+        position: relative;
     }
 
     .filter-results {
