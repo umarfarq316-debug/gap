@@ -299,5 +299,9 @@ module.exports = function () {
             arrows.removeClass("triangle-up");
             arrows.addClass("triangle-down");
         }
+    }).on("blur change", function () {
+        var arrows = $(".sort-by-arrows");
+        arrows.removeClass("triangle-down");
+        arrows.addClass("triangle-up");
     });
 };
