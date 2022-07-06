@@ -1,6 +1,13 @@
 .checkout-page {
     background: $light-bg;
 
+    @include media-breakpoint-between(sm, lg) {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
     .page-title {
         color: $tundora;
         padding: 0;
