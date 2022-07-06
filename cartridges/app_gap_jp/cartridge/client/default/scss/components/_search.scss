@@ -151,6 +151,10 @@
     }
 }
 
+.applied-filters-container {
+    margin-bottom: rem-calc(2);
+}
+
 .applied-filters-chips {
     @include media-breakpoint-down(lg) {
         width: 100vw;
@@ -160,9 +164,16 @@
     }
 }
 
-@include media-breakpoint-down(lg) {
+@include media-breakpoint-down(md) {
     .applied-filters-container {
         display: none;
+    }
+
+    .clear-filters {
+        .secondary-bar {
+            padding-top: rem-calc(8);
+            padding-left: 0;
+        }
     }
 }
 
@@ -179,7 +190,7 @@
 
 .reset {
     line-height: rem-calc(24);
-    margin: rem-calc(12 0 16);
+    margin: 0 0 rem-calc(16);
 }
 
 @include media-breakpoint-down(md) {
