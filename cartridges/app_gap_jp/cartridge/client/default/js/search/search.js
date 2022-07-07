@@ -26,6 +26,7 @@ function handleRefinements($results) {
         var activeDiv = $results.find("." + $(this)[0].className.replace(/ /g, "."));
         activeDiv.addClass("active");
         activeDiv.find("button.title").attr("aria-expanded", "true");
+        activeDiv.find(".content.value").addClass("show");
     });
 
     updateDom($results, ".refinements");
