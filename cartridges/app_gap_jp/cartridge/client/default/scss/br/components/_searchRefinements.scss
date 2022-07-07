@@ -1,24 +1,24 @@
-@include media-breakpoint-down(sm) {
+@include media-breakpoint-down(md) {
     .sort-by {
-        top: rem-calc(212);
+        top: rem-calc(-1);
     }
 
     .custom-select {
         top: rem-calc(1) !important;
         padding-left: rem-calc(40);
     }
-
-    .refinement-bar {
-        top: rem-calc(-90);
-    }
 }
 
-@include media-breakpoint-up(sm) {
+@include media-breakpoint-up(md) {
     .sort-by {
-        top: rem-calc(240);
+        top: rem-calc(1);
 
         .custom-select {
             top: rem-calc(0);
         }
     }
+}
+
+.apply-filter-button {
+    background: $ivory;
 }

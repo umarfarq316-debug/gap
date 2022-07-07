@@ -55,5 +55,10 @@
                 </div>
             </div>
         </isloop>
+        <div class="d-md-none apply-filter">
+            <button class="apply-filter-button close">
+                <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
+            </button>
+        </div>
     </div>
 </div>

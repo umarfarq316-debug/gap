@@ -194,11 +194,20 @@
     }
 
     .refinement-bar {
-        z-index: 1;
         background-color: $white;
         display: none;
-        position: absolute !important;
-        top: rem-calc(-180);
+        overflow-y: auto;
+        left: 0;
+        position: fixed !important;
+        top: 0;
+        height: 100%;
+        z-index: 1000;
+        min-width: 100%;
+
+        .close .svg-icon-close {
+            width: 2.8rem;
+            height: 1.8rem;
+        }
     }
 }
 
@@ -210,4 +219,22 @@
     .custom-select {
         width: rem-calc(187) !important;
     }
+}
+
+.apply-filter-button {
+    justify-content: center;
+    align-items: center;
+    padding: rem-calc(8) rem-calc(16);
+    gap: rem-calc(10);
+    width: 100%;
+    height: rem-calc(40);
+    background: $prussian-blue;
+    color: $white;
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: rem-calc(14);
+    line-height: rem-calc(24);
+    margin-bottom: rem-calc(15);
+    margin-top: rem-calc(10);
 }
