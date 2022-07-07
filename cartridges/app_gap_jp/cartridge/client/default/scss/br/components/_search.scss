@@ -23,7 +23,7 @@
 }
 
 .matching-result-count {
-    margin: rem-calc(24 0);
+    margin: rem-calc(24 0 24 10);
     color: $scorpion;
 
     @include media-breakpoint-down(lg) {
@@ -35,12 +35,25 @@
 
 .show-more {
     .loaded-results-message {
+        color: $nero;
         font-size: rem-calc(16);
         line-height: rem-calc(22);
     }
 
     .more {
         padding: rem-calc(7 16);
+    }
+
+    .btn {
+        padding: rem-calc(8 24);
+    }
+}
+
+.product-carousel {
+    .carousel-title {
+        h4 {
+            font-family: $font-secondary;
+        }
     }
 }
 

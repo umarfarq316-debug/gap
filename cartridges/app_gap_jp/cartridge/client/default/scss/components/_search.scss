@@ -1,12 +1,25 @@
 .search-result-section {
     margin-top: 2rem;
+
+    .site-search {
+        margin-left: rem-calc(8);
+        margin-right: rem-calc(44);
+    }
+}
+
+.search-results {
+    .container {
+        .custom-select {
+            margin-left: rem-calc(10);
+        }
+    }
 }
 
 .container {
     .refinement-bar {
         position: static;
 
-        @include media-breakpoint-up(lg) {
+        @include media-breakpoint-down(lg) {
             //to be removed after filers section is complete
             display: block !important;
         }
@@ -40,7 +53,7 @@
 }
 
 .matching-result-count {
-    margin: rem-calc(14 0 24);
+    margin: rem-calc(14 0 24 10);
     font-size: rem-calc(16);
     color: $davy;
     line-height: rem-calc(24);
@@ -66,6 +79,7 @@
 
 .result-heading {
     text-align: center;
+    font-weight: 400;
 }
 
 .search-box {
@@ -111,6 +125,10 @@
         line-height: rem-calc(32);
         margin-bottom: rem-calc(12);
     }
+
+    .btn {
+        padding: rem-calc(12 16);
+    }
 }
 
 .search-svg-icon {
@@ -137,7 +155,7 @@
         font-weight: 400;
         border: 1px solid $bright-gray;
         padding: rem-calc(3 16);
-        margin-right: rem-calc(8);
+        margin: rem-calc(0 8);
         cursor: pointer;
     }
 
@@ -230,6 +248,12 @@
     .result-heading {
         margin-top: rem-calc(16);
         margin-bottom: rem-calc(16);
+    }
+}
+
+.br-heading {
+    @include media-breakpoint-only(md) {
+        margin-top: rem-calc(50);
     }
 }
 

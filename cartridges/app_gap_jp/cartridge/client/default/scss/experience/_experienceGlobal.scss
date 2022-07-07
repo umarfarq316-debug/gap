@@ -143,6 +143,10 @@
                 padding: rem-calc(8) rem-calc(16);
             }
         }
+
+        h4 {
+            font-weight: 400;
+        }
     }
 
     .carousel-inner {
@@ -168,6 +172,10 @@
 
             @include media-breakpoint-up(xxl) {
                 padding-left: calc($container-empty-space-xxl + 2.4rem);
+            }
+
+            .slick-track {
+                margin-left: 0;
             }
         }
 
