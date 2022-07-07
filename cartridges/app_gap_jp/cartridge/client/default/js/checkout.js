@@ -8,5 +8,6 @@
 var processInclude = require("base/util");
 
 $(document).ready(function () {
+    processInclude(require("./components/inputFields"));
     processInclude(require("./checkout/checkout"));
 });
