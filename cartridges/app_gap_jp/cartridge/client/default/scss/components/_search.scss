@@ -18,11 +18,6 @@
 .container {
     .refinement-bar {
         position: static;
-
-        @include media-breakpoint-down(lg) {
-            //to be removed after filers section is complete
-            display: block !important;
-        }
     }
 }
 
@@ -274,7 +269,7 @@
 
     .title {
         padding: rem-calc(12) 0;
-        
+
         h6 {
             font-size: rem-calc(16);
             line-height: rem-calc(24);
