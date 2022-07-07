@@ -1,6 +1,6 @@
 <isset name="productCarouselSize" value="${require("*/cartridge/scripts/helpers/preference").getProductCarouselSize()}" scope="page" />
 <isset name="category" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
-<div class="product-carousel recommendations px-0">
+<div class="product-carousel recommendations px-0" data-sm-slides="${productCarouselSize.mobile}" data-lg-slides="${productCarouselSize.desktop}">
     <div class="container carousel-heading">
         <div class="carousel-title d-flex justify-content-between align-items-center">
             <div class="col-12 recommendations">
