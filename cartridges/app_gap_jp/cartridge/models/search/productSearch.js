@@ -39,9 +39,7 @@ function getResetLink(search, httpParams) {
 function isRefinementApplied(productSearch, definition) {
     var refinedBy = false;
 
-    if (definition.categoryRefinement) {
-        refinedBy = productSearch.isRefinedByCategory();
-    } else if (definition.priceRefinement) {
+    if (definition.priceRefinement) {
         refinedBy = productSearch.isRefinedByPrice();
     } else if (definition.attributeID) {
         refinedBy = productSearch.isRefinedByAttribute(definition.attributeID);
