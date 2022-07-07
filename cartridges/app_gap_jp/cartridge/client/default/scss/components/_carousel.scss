@@ -127,6 +127,16 @@
             @include media-breakpoint-up(lg) {
                 padding-left: rem-calc(24);
             }
+
+            @include media-breakpoint-down(lg) {
+                padding-right: 0;
+            }
+
+            .recommendations {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
         }
     }
 

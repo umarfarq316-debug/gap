@@ -1,11 +1,15 @@
 <isset name="productCarouselSize" value="${require("*/cartridge/scripts/helpers/preference").getProductCarouselSize()}" scope="page" />
-<div class="product-carousel recommendations px-0" data-sm-slides="${productCarouselSize.mobile}" data-lg-slides="${productCarouselSize.desktop}">
+<isset name="category" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
+<div class="product-carousel recommendations px-0">
     <div class="container carousel-heading">
         <div class="carousel-title d-flex justify-content-between align-items-center">
-            <div class="col-12">
+            <div class="col-12 recommendations">
                 <h4>
                     ${Resource.msg('label.noresults.recommendations', 'search', null)}
                 </h4>
+                <a href="${URLUtils.url('Search-Show', 'cgid', category)}" class="view-all">
+                    ${Resource.msg('label.noresults.viewall', 'search', null)}
+                </a>
             </div>
         </div>
     </div>
