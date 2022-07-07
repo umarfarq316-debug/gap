@@ -158,4 +158,13 @@
             padding-left: 0;
         }
     }
+
+    .view-all {
+        right: 0;
+        top: rem-calc(8);
+
+        @include media-breakpoint-up(lg) {
+            top: rem-calc(16);
+        }
+    }
 }

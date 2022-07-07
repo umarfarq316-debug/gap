@@ -3,11 +3,11 @@
 <div class="product-carousel recommendations px-0" data-sm-slides="${productCarouselSize.mobile}" data-lg-slides="${productCarouselSize.desktop}">
     <div class="container carousel-heading">
         <div class="carousel-title d-flex justify-content-between align-items-center">
-            <div class="col-12 recommendations">
+            <div class="col-12 position-relative">
                 <h4>
                     ${Resource.msg('label.noresults.recommendations', 'search', null)}
                 </h4>
-                <a href="${URLUtils.url('Search-Show', 'cgid', category)}" class="view-all">
+                <a href="${URLUtils.url('Search-Show', 'cgid', category)}" class="view-all position-absolute">
                     ${Resource.msg('label.noresults.viewall', 'search', null)}
                 </a>
             </div>
