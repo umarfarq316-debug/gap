@@ -62,3 +62,14 @@
         text-align: center;
     }
 }
+
+.refinements {
+    ul {
+        li {
+            label,
+            .color-name {
+                color: $onyx;
+            }
+        }
+    }
+}
