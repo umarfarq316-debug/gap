@@ -1,0 +1,23 @@
+.toggle-switch {
+    input:checked + label {
+        background: $ivory;
+    }
+}
+
+.refinements .collapsible-sm {
+    input {
+        &[type="checkbox"] {
+            accent-color: $ivory;
+
+            &:checked {
+                &:hover {
+                    accent-color: $ivory;
+                }
+            }
+        }
+    }
+
+    label {
+        color: $onyx;
+    }
+}
