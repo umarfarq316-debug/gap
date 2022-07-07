@@ -27,11 +27,6 @@
                     </div>
 
                     <div class="col-sm-12 col-md-8 col-lg-9 px-md-2 px-lg-0">
-                        <!--- Selected filters bar --->
-                        <div class="row g-0 filter-bar d-md-none">
-                            <isinclude template="search/filterBar" />
-                        </div>
-
                         <!--- Product Grid --->
                         <div class="row g-0 product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
                             <isinclude template="search/productGrid" />

@@ -51,7 +51,6 @@ function parseResults(response) {
         ".header.page-title",
         ".product-grid",
         ".show-more",
-        ".filter-bar",
         ".matching-result-count"
     ].forEach(function (selector) {
         updateDom($results, selector);
