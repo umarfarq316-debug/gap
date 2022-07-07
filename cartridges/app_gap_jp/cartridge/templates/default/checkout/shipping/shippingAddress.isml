@@ -138,64 +138,24 @@
     </div>
 </div>
 
-<isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-    <div class="row">
-        <div class="col-sm-12 full-input">
-            <div class="form-group
-                    ${addressFields.address2.mandatory === true ? 'required' : ''}
-                    ${addressFields.address2.htmlName}"
-                    >
-                <input type="text" class="form-control shippingAddressTwo" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
-                    placeholder="${shippingAddress.address2||''}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
-                    autocomplete="shipping address-line2">
-                <label class="form-control-label" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
-                    <isprint value="${Resource.msg('field.shipping.address.two','address',null)}" />
-                </label>
-                <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}AddressLine2">
-                    <isprint value="${addressFields.address2.error}" />
-                </div>
+<div class="row">
+    <div class="col-sm-12 full-input">
+        <div class="form-group
+                ${addressFields.address2.mandatory === true ? 'required' : ''}
+                ${addressFields.address2.htmlName}"
+                >
+            <input type="text" class="form-control shippingAddressTwo" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
+                placeholder="${shippingAddress.address2||''}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
+                autocomplete="shipping address-line2">
+            <label class="form-control-label" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
+                <isprint value="${Resource.msg('field.shipping.address.two','address',null)}" />
+            </label>
+            <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}AddressLine2">
+                <isprint value="${addressFields.address2.error}" />
             </div>
         </div>
     </div>
-<iselse>
-    <div class="row">
-        <div class="col-sm-12 full-input">
-            <div class="form-group
-                    ${addressFields.apartmentname.mandatory === true ? 'required' : ''}
-                    ${addressFields.apartmentname.htmlName}"
-                    >
-                <input type="text" class="form-control shippingAddressTwo" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
-                    placeholder="${shippingAddress.apartmentname||''}" <isprint value="${addressFields.apartmentname.attributes}" encoding="off"/>
-                    autocomplete="shipping address-line2">
-                <label class="form-control-label" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
-                    <isprint value="${Resource.msg('field.shipping.address.apartment','address',null)}" />
-                </label>
-                <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}AddressLine2">
-                    <isprint value="${addressFields.apartmentname.error}" />
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 full-input">
-            <div class="form-group
-                    ${addressFields.housenumber.mandatory === true ? 'required' : ''}
-                    ${addressFields.housenumber.htmlName}"
-                    >
-                <input type="text" class="form-control shippingAddressTwo" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
-                    placeholder="${shippingAddress.housenumber||''}" <isprint value="${addressFields.housenumber.attributes}" encoding="off"/>
-                    autocomplete="shipping address-line2">
-                <label class="form-control-label" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
-                    <isprint value="${Resource.msg('field.shipping.address.housenumber','address',null)}" />
-                </label>
-                <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}AddressLine2">
-                    <isprint value="${addressFields.housenumber.error}" />
-                </div>
-            </div>
-        </div>
-    </div>
-</isif>
-
+</div>
 
 <!--- make drop down--->
 <div class="row d-none">
