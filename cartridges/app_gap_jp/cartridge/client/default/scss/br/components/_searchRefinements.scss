@@ -1,27 +1,32 @@
 @include media-breakpoint-down(md) {
     .sort-by {
         top: rem-calc(-1);
+
+        .custom-select {
+            top: rem-calc(1) !important;
+            padding-left: rem-calc(40);
+            border-left: 0;
+        }
     }
 
-    .custom-select {
-        top: rem-calc(1) !important;
-        padding-left: rem-calc(40);
+    .search-filter-section {
+        border: 0;
     }
 }
 
 @include media-breakpoint-up(md) {
     .sort-by {
-        top: rem-calc(250);
+        top: rem-calc(0);
 
         .custom-select {
-            top: rem-calc(0);
+            top: rem-calc(-1);
         }
     }
 }
 
 @include media-breakpoint-only(md) {
     .sort-by {
-        top: rem-calc(150);
+        top: rem-calc(0);
     }
 }
 
@@ -33,6 +38,10 @@
 
 .refinements .collapsible-sm .refinement-name {
     color: $onyx;
+}
+
+.sort-by .custom-select {
+    color: $warm-gray;
 }
 
 .header-bar .result-count {
