@@ -24,6 +24,10 @@
         label {
             color: $tundora;
         }
+
+        .justify-content-between {
+            width: 100%;
+        }
     }
 
     .title {
@@ -204,7 +208,7 @@
         position: fixed !important;
         top: 0;
         height: 100%;
-        z-index: 1000;
+        z-index: 2000;
         min-width: 100%;
 
         .close .svg-icon-close {
@@ -238,6 +242,20 @@
     font-weight: 400;
     font-size: rem-calc(14);
     line-height: rem-calc(24);
-    margin-bottom: rem-calc(15);
     margin-top: rem-calc(10);
+    border: 0;
+}
+
+.apply-filter {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    left: 0;
+    padding: rem-calc(16);
+    background-color: $white;
+}
+
+.header-bar .result-count {
+    color: $davy;
 }

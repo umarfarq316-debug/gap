@@ -27,8 +27,14 @@
 
 .apply-filter-button {
     background: $ivory;
+    border-radius: rem-calc(4);
+    border: 0;
 }
 
 .refinements .collapsible-sm .refinement-name {
     color: $onyx;
+}
+
+.header-bar .result-count {
+    color: $warm-gray;
 }
