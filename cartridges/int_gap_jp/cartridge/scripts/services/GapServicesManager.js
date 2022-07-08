@@ -16,12 +16,11 @@ function createHttpRequest(service, data) {
         if (path) {
             var thisURL = service.getURL();
             service.setURL(thisURL + path);
-            service.svcPath = path;
         }
 
         if (headers) {
             Object.keys(headers).forEach(function (header) {
-                service.addHeader(header, header[header]);
+                service.addHeader(header, headers[header]);
             });
         }
 
@@ -32,7 +31,7 @@ function createHttpRequest(service, data) {
         return body ? JSON.stringify(body) : "";
     } catch (error) {
         Logger.error(Resource.msgf("service.error", "errors", null, service.configuration.ID));
-        return null;
+        return "";
     }
 }
 
@@ -98,7 +97,7 @@ GapService.prototype.setHeaders = function (headers) {
     var self = this;
     if (!empty(headers)) {
         Object.keys(headers).forEach(function (header) {
-            self.svc.addHeader(header, header[header]);
+            self.svc.addHeader(header, headers[header]);
         });
     }
     return this;
