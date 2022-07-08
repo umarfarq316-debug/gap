@@ -125,3 +125,11 @@
         width: 75%;
     }
 }
+
+.sr-only {
+    visibility: hidden;
+    font-size: rem-calc(1);
+    padding: 0;
+    margin: 0;
+    display: inline;
+}

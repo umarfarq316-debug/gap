@@ -220,18 +220,6 @@ var scrollAnimate = require("base/components/scrollAnimate");
                         }
                     });
 
-                    var contactInfoForm = $("#dwfrm_billing .contact-info-block :input").serialize();
-
-                    $("body").trigger("checkout:serializeBilling", {
-                        form: $("#dwfrm_billing .contact-info-block"),
-                        data: contactInfoForm,
-                        callback: function (data) {
-                            if (data) {
-                                contactInfoForm = data;
-                            }
-                        }
-                    });
-
                     var activeTabId = $(".tab-pane.active").attr("id");
                     var paymentInfoSelector = "#dwfrm_billing ." + activeTabId + " .payment-form-fields :input";
                     var paymentInfoForm = $(paymentInfoSelector).serialize();
@@ -246,7 +234,7 @@ var scrollAnimate = require("base/components/scrollAnimate");
                         }
                     });
 
-                    var paymentForm = billingAddressForm + "&" + contactInfoForm + "&" + paymentInfoForm;
+                    var paymentForm = billingAddressForm + "&" + paymentInfoForm;
 
                     if ($(".data-checkout-stage").data("customer-type") === "registered") {
                         // if payment method is credit card
@@ -571,7 +559,7 @@ var scrollAnimate = require("base/components/scrollAnimate");
 
         return this;
     };
-}(jQuery)); // eslint-disable-line 
+}(jQuery)); // eslint-disable-line
 
 
 var exports = {
@@ -595,6 +583,7 @@ var exports = {
                     data.options
                 );
             });
+            billingHelpers.methods.updateShippingUUID(data.order);
             billingHelpers.methods.updateBillingInformation(
                 data.order,
                 data.customer,

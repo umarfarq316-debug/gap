@@ -100,18 +100,16 @@
                 <!-- Checkout Workflow Buttons -->
                 <!----------------------------------------------------------------------------------->
                 <div class="row g-0">
-                    <div class="col-12 next-step-button next-step-second">
-                        <div class="mb-sm-3">
-                            <button class="btn btn-primary btn-block submit-payment" type="submit" name="submit" value="submit-payment">
-                                <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
-                            </button>
+                    <div class="col-12 next-step-button next-step-button-payment next-step-second pt-0">
+                        <button class="btn btn-primary btn-block submit-payment w-100" type="submit" name="submit" value="submit-payment">
+                            <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
+                        </button>
 
-                            <button class="btn btn-primary btn-block place-order" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
-                                type="submit" name="submit" value="place-order"
-                                >
-                                <isprint value="${Resource.msg("button.place.order", "checkout", null)}" />
-                            </button>
-                        </div>
+                        <button class="btn btn-primary btn-block place-order" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
+                            type="submit" name="submit" value="place-order"
+                            >
+                            <isprint value="${Resource.msg("button.place.order", "checkout", null)}" />
+                        </button>
                     </div>
                 </div>
 

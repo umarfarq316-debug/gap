@@ -13,8 +13,6 @@
            max-length="50" missing-error="address.address1.missing" range-error="error.message.50orless"/>
     <field formid="apartmentname" label="label.input.apartment" type="string" mandatory="false" binding="address2"
            max-length="50" range-error="error.message.50orless"/>
-    <field formid="housenumber" label="label.input.housenumber" type="string" mandatory="false" binding="address2"
-           max-length="50" range-error="error.message.50orless"/>
     <field formid="city" label="label.input.city" type="string" mandatory="true" binding="city" min-length="2"
            max-length="50" missing-error="address.city.missing" range-error="error.message.between2and50"/>
 

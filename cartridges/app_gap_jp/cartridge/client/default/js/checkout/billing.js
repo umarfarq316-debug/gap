@@ -210,6 +210,19 @@ function clearCreditCardForm() {
     $("input[name$='_securityCode']").val("");
 }
 
+/**
+ * Adds the shippent UUID to a button on billing page.
+ * This UUID will be used to identify the shipping address in the address dropdown on billing.
+ */
+function updateShippingUUID(order) {
+    var shippings = order.shipping;
+    var form = $("form[name$=billing]")[0];
+
+    if (shippings.length > 0) {
+        $(".back-btn-same-as-shipping", form).attr("shipping-add-uuid", shippings[0].UUID);
+    }
+}
+
 module.exports = {
     methods: {
         updateBillingAddressSelector: updateBillingAddressSelector,
@@ -220,7 +233,8 @@ module.exports = {
         clearCreditCardForm: clearCreditCardForm,
         updateBillingAddress: updateBillingAddress,
         validateAndUpdateBillingPaymentInstrument: validateAndUpdateBillingPaymentInstrument,
-        updateBillingAddressSummary: updateBillingAddressSummary
+        updateBillingAddressSummary: updateBillingAddressSummary,
+        updateShippingUUID: updateShippingUUID
     },
 
     showBillingDetails: function () {
@@ -323,5 +337,23 @@ module.exports = {
             var methodID = $(this).data("method-id");
             $(".payment-information").data("payment-method-id", methodID);
         });
+    },
+
+    /**
+     * populates the shipping address into billing address form
+     */
+    shippingAddressToBilling: function () {
+        $(".back-btn-same-as-shipping").on("click", function (e) {
+            e.preventDefault();
+            var $el = $(this);
+
+            if ($el.parents("#dwfrm_billing").length > 0) {
+                // Handle shipping address case
+                var $newEl = $el.parents("#dwfrm_billing").find(".addressSelector option[value='"+ $el.attr("shipping-add-uuid")+"']");
+                $newEl.prop("selected", "selected");
+                $newEl.parent().trigger("change");
+            }
+        });
     }
+
 };

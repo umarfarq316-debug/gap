@@ -1,0 +1,67 @@
+<div class="card ghost payment">
+    <div class="card-header">
+        <h2 class="card-header-custom">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+    </div>
+</div>
+
+<div class="card payment-form">
+    <div class="card-header">
+        <h2 class="card-header-custom">
+            <span class="checkout-step-mark">
+                ${Resource.msg('checkout.billing.mark', 'checkout', null)}
+            </span>
+            ${Resource.msg('heading.payment', 'checkout', null)}
+        </h2>
+    </div>
+    <div class="card-body email-card cc-card">
+        <form autocomplete="on" method="POST" action="${URLUtils.url('CheckoutServices-SubmitPayment')}"
+            data-address-mode="${!pdict.order.billing.billingAddress.address ? 'new' : 'edit'}"
+            <isprint value=${pdict.forms.billingForm.attributes} encoding="off" /> novalidate
+        >
+
+
+
+            <!-------------------------------------------------------------------------->
+            <!-- Payment Options                                                      -->
+            <!-------------------------------------------------------------------------->
+            <label class="form-control-label summary-section-label" for="billingAddressSelector">
+                <isprint value="${Resource.msg('heading.billing.card.details', 'checkout', null)}" encoding="on" />
+            </label>
+            <fieldset>
+                <isinclude template="checkout/billing/paymentOptions" />
+            </fieldset>
+
+            <label class="form-control-label summary-section-label mt-2 pb-1" for="billingAddressSelector">
+                <isprint value="${Resource.msg('heading.billing.address', 'checkout', null)}" encoding="on" />
+            </label>
+            <fieldset class="billing-address-block">
+                <!-------------------------------------------------------------------------->
+                <!-- Billing Address Selector                                             -->
+                <!-------------------------------------------------------------------------->
+                <fieldset class="address-selector-block">
+                    <div class="form-group">
+
+                        <isinclude template="checkout/billing/addressSelector" />
+                        <label class="form-control-label" for="billingAddress">${Resource.msg('label.billing.address','checkout',null)}</label>
+                        <div class="invalid-feedback"></div>
+                        <div class="row g-0">
+                            <button class="text-center btn-show-details mt-2 d-none" type="button">${Resource.msg('action.update.address', 'checkout', null)}</button>
+                            <button class="text-center mt-2 btn-add-new" type="button">${Resource.msg('action.add.new', 'checkout', null)}</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-------------------------------------------------------------------------->
+                <!-- Billing Address                                                      -->
+                <!-------------------------------------------------------------------------->
+                <fieldset class="billing-address">
+                    <isinclude template="checkout/billing/billingAddress" />
+                </fieldset>
+
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+                <input type="hidden" name="localizedNewAddressTitle" value="${Resource.msg('msg.new.address', 'checkout', null)}"/>
+            </fieldset>
+
+        </form>
+    </div>
+</div>

@@ -81,3 +81,26 @@
         }
     }
 }
+
+.data-checkout-stage {
+    .form-group.required {
+        .form-control-label {
+            &::before {
+                display: none;
+            }
+
+            &::after {
+                content: "*";
+                color: $davy;
+                display: inline-block;
+                margin-left: 3px;
+                position: relative;
+                top: -2px;
+            }
+        }
+    }
+}
+
+#pli-shipping-summary-template { // stylelint-disable-line
+    display: none;
+}
