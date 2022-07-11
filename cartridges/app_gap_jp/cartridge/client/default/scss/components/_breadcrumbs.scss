@@ -1,10 +1,6 @@
 .breadcrumbs {
     margin: rem-calc(16 0);
 
-    @include media-breakpoint-up(lg) {
-        margin: rem-calc(16 0 16 24);
-    }
-
     .breadcrumbs-item {
         text-decoration: none;
         padding: 0;

@@ -1,48 +1,71 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isobject object="${pdict.apiProductSearch}" view="none">
-    <div class="row g-0 search-result-section">
+    <div class="search-result-section row">
         <isif condition="${!brandHelper.isGAPBrand()}">
             <div class="br-section p-0">
-                <div class="heading-section col-xs-12 col-sm-12 col-md-12 col-lg-12 br-heading">
-                    <h3 class="result-heading">
-                        <span class="search-result-header">
-                            <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
-                        </span>
-                    </h3>
-                </div>
-                <div class="search-box-section col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                    <isinclude template="search/components/inlineSearchBox" />
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9"></div>
-            </div>
-        </isif>
-        <isif condition="${brandHelper.isGAPBrand()}">
-            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 p-0">
-                <isinclude template="search/components/inlineSearchBox" />
-            </div>
-            <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9">
-                <isif condition="${pdict.productSearch.isCategorySearch}">
-                    <span>
-                        <isprint value="${Resource.msgf('label.results', 'search', null, pdict.productSearch.count)}" />
-                    </span>
-                <iselse>
-                    <isif condition="${brandHelper.isGAPBrand()}">
+                <!--- only for search result page and for BR --->
+                <isif condition="${!pdict.productSearch.isCategorySearch}">
+                    <div class="heading-section col-xs-12 col-sm-12 col-md-12 col-lg-12 br-heading">
                         <h3 class="result-heading">
                             <span class="search-result-header">
                                 <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
                             </span>
                         </h3>
-                    </isif>
+                    </div>
+                    <!--- inlineSearch box --->
+                    <div class="search-box-section col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                        <isinclude template="search/components/inlineSearchBox" />
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9"></div>
+                    <p class="matching-result-count">
+                        <span class="search-matching-results">
+                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                        </span>
+                    </p>
+                <iselse>
+                    <!--- item count --->
+                    <p class="matching-result-count">
+                        <span class="search-matching-results">
+                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                        </span>
+                    </p>
+                </isif>
+            </div>
+        </isif>
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9">
+                <!--- only for search result page and for GAP --->
+                <isif condition="${!pdict.productSearch.isCategorySearch}">
+                    <span>
+                        <isprint value="${Resource.msgf('label.results', 'search', null, pdict.productSearch.count)}" />
+                    </span>
+                    <!--- inlineSearch box --->
+                    <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 p-0">
+                        <isinclude template="search/components/inlineSearchBox" />
+                    </div>
+                    <h3 class="result-heading">
+                        <span class="search-result-header">
+                            <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
+                        </span>
+                    </h3>
+                    <!--- result count --->
+                    <p class="matching-result-count">
+                        <span class="search-matching-results">
+                            <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                        </span>
+                    </p>
+                <iselse>
+                    <!--- item count --->
+                    <p class="matching-result-count">
+                        <span class="search-matching-results">
+                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                        </span>
+                    </p>
                 </isif>
             </div>
         </isif>
         <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 p-0">
-            <p class="matching-result-count">
-                <span class="search-matching-results">
-                    <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
-                </span>
-            </p>
             <isif condition="${pdict.productSearch.isSearchSuggestionsAvailable && pdict.productSearch.productIds.length === 0}">
                 <isloop items="${pdict.productSearch.suggestionPhrases}" alias="phrase" status="loopState">
                     <isif condition="${loopState.first}">

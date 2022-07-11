@@ -23,7 +23,6 @@
 }
 
 .matching-result-count {
-    margin: rem-calc(24 0 24 10);
     color: $scorpion;
 
     @include media-breakpoint-down(lg) {

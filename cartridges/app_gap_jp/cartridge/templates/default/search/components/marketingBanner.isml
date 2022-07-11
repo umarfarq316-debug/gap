@@ -1,0 +1,17 @@
+<div class="marketing-tile">
+    <isif condition="${subCategory.custom.productGridBannerImage}">
+        <img src="${subCategory.custom.productGridBannerImage.absURL}" alt="">
+    </isif>
+    <div class="overlay">
+        <isif condition="${subCategory.custom.productGridBannerOverlayText}">
+            <div class="product-banner-overlay-text">
+                <isprint value="${subCategory.custom.productGridBannerOverlayText}" encoding="on" />
+            </div>
+        </isif>
+        <isif condition="${subCategory.custom.productGridBannerCtaText && subCategory.custom.productGridBannerCtaLink}">
+            <a class="btn btn-primary" href="${subCategory.custom.productGridBannerCtaLink}">
+                <isprint value="${subCategory.custom.productGridBannerCtaText}" encoding="on" />
+            </a>
+        </isif>
+    </div>
+</div>

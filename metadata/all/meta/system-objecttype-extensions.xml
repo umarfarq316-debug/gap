@@ -486,6 +486,102 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="marketingBanner">
+                <display-name xml:lang="x-default">Marketing Banner Image</display-name>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingBannerDescription">
+                <display-name xml:lang="x-default">Marketing Banner Description</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingBannerHeading">
+                <display-name xml:lang="x-default">Marketing Banner Heading</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="mainBannerImage">
+                <display-name xml:lang="x-default">Main Banner Image</display-name>
+                <description xml:lang="x-default">Enter Image for Main Banner</description>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="mainBannerUrl">
+                <display-name xml:lang="x-default">Main banner redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaLink">
+                <display-name xml:lang="x-default">CTA Redirect URL</display-name>
+                <description xml:lang="x-default">Enter URL to be redirected when user clicks CTA</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaText">
+                <display-name xml:lang="x-default">CTA Text</display-name>
+                <description xml:lang="x-default">Enter Text to be displayed on CTA of product grid marketing banner</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImage">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner Image</display-name>
+                <description xml:lang="x-default">Enter the image to be displayed in the product grid marketing banner</description>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerOverlayText">
+                <display-name xml:lang="x-default">Banner Overlay Text</display-name>
+                <description xml:lang="x-default">Enter text to be displayed on the banner on top of CTA</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerPosition">
+                <display-name xml:lang="x-default">Product Grid Banner Position</display-name>
+                <description xml:lang="x-default">Select the position of the product grid marketing banner</description>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">First Tile</display>
+                        <value>firstTile</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Last Tile</display>
+                        <value>lastTile</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Both Position</display>
+                        <value>bothPosition</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -529,6 +625,22 @@
                 <attribute attribute-id="alternativeUrl"/>
                 <attribute attribute-id="isSaleCategory"/>
                 <attribute attribute-id="disableClickOnCategory"/>
+                <attribute attribute-id="marketingBanner"/>
+                <attribute attribute-id="marketingBannerHeading"/>
+                <attribute attribute-id="marketingBannerDescription"/>
+            </attribute-group>
+            <attribute-group group-id="mainBannerConfigs">
+                <display-name xml:lang="x-default">Main Banner Configs</display-name>
+                <attribute attribute-id="mainBannerUrl"/>
+                <attribute attribute-id="mainBannerImage"/>
+            </attribute-group>
+            <attribute-group group-id="productGridBannerConfigs">
+                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
+                <attribute attribute-id="productGridBannerImage"/>
+                <attribute attribute-id="productGridBannerPosition"/>
+                <attribute attribute-id="productGridBannerCtaLink"/>
+                <attribute attribute-id="productGridBannerCtaText"/>
+                <attribute attribute-id="productGridBannerOverlayText"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -6036,7 +6148,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
-
             <attribute-definition attribute-id="vimeoEmbedLink">
                 <display-name xml:lang="x-default">Embedded vimeo URL</display-name>
                 <type>string</type>
@@ -6083,6 +6194,20 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
+                <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="plpGridSize">
+                <display-name xml:lang="x-default">Number of tiles to be displayed on PLP grid</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>8.0</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6097,6 +6222,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="enableBreadcrumbsBR"/>
                 <attribute attribute-id="youtubeEmbedLink"/>
                 <attribute attribute-id="vimeoEmbedLink"/>
+                <attribute attribute-id="plpGridSize"/>
+                <attribute attribute-id="enablePLPCategoryMarketingBanner"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>

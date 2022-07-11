@@ -1,6 +1,6 @@
-<div class="row applied-filters-container">
+<div class="col-12 applied-filters-container">
     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
-    <div class="applied-filters-chips d-flex justify-content-start my-1">
+    <div class="applied-filters-chips d-flex justify-content-start">
         <isloop items="${selectedFilters}" var="filter" status="loopstatus">
             <isif condition="${filter.type!=="category"}">
                 <div class="selected-refinement badge rounded-pill bg-light text-dark bg-transparent border-1" data-href="${filter.url}">

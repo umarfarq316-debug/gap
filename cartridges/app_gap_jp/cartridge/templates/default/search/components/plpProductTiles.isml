@@ -1,0 +1,57 @@
+<isset name="subCategories" value="${pdict.apiProductSearch.category.getOnlineSubCategories()}" scope="page" />
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
+<isset name="pageSize" value="${Site.getCurrent().getCustomPreferenceValue("plpGridSize")}" scope="page" />
+<isset name="searchHelpers" value="${require('*/cartridge/scripts/helpers/searchHelpers')}" scope="page" />
+<iscomment> looping subcategories </iscomment>
+<isloop items="${subCategories}" var="subCategory" status="loopstatus">
+    <isset name="productSearch" value="${searchHelpers.getProductSearch(subCategory.ID)}" scope="page" />
+    <isset name="subCategoryCustom" value="${subCategory.custom}" scope="page" />
+    <isif condition="${productSearch.productIds != 0}">
+        <iscomment> marketing banner heading and description </iscomment>
+        <isif condition="${Site.getCurrent().getCustomPreferenceValue("enablePLPCategoryMarketingBanner")}">
+            <div class="marketing-banner">
+                <isif condition="${subCategoryCustom.marketingBanner}">
+                    <img src="${subCategoryCustom.marketingBanner.absURL}" alt="">
+                </isif>
+                <isif condition="${subCategoryCustom.marketingBannerHeading}">
+                    <h4 class="marketing-heading">
+                        <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
+                    </h4>
+                </isif>
+                <isif condition="${subCategoryCustom.marketingBannerDescription}">
+                    <div class="marketing-description">
+                        <isprint value="${subCategoryCustom.marketingBannerDescription}" encoding="on" />
+                    </div>
+                </isif>
+            </div>
+        </isif>
+        <iscomment>  No. of tiles to be displayed  </iscomment>
+        <isif condition="${subCategoryCustom.productGridBannerImage.absURL && subCategoryCustom.productGridBannerPosition}">
+            <isset name="tilesLimit" value="${pageSize >= productSearch.productIds.length ? productSearch.productIds.length-2 : pageSize-1 }" scope="page" />
+        <iselse>
+            <isset name="tilesLimit" value="${pageSize >= productSearch.productIds.length ? productSearch.productIds.length-1 : pageSize }" scope="page" />
+        </isif>
+
+        <iscomment> marketing banner first tile </iscomment>
+        <isif condition="${subCategoryCustom.productGridBannerImage && (subCategoryCustom.productGridBannerPosition == "firstTile" || subCategoryCustom.productGridBannerPosition =="bothposition")}">
+            <div class="col-6 col-sm-3">
+                <isinclude template="search/components/marketingBanner" sf-toolkit="on" />
+            </div>
+        </isif>
+        <iscomment>  looping subcategories products  </iscomment>
+        <isloop items="${productSearch.productIds}" var="product" end="${tilesLimit}">
+            <div class="col-6 col-sm-3">
+                <isobject object="${product.productSearchHit}" view="searchhit">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true)}" />
+                </isobject>
+            </div>
+        </isloop>
+        <iscomment> marketing banner last tile </iscomment>
+        <isif condition="${subCategoryCustom.productGridBannerImage && (subCategoryCustom.productGridBannerPosition == "lastTile" || subCategoryCustom.productGridBannerPosition =="bothposition")}">
+            <div class="col-6 col-sm-3">
+                <isinclude template="search/components/marketingBanner" sf-toolkit="on" />
+            </div>
+        </isif>
+    </isif>
+</isloop>
+

@@ -1,5 +1,5 @@
 .search-result-section {
-    margin-top: 2rem;
+    padding-bottom: 1.2rem;
 
     .site-search {
         margin-left: rem-calc(8);
@@ -48,10 +48,10 @@
 }
 
 .matching-result-count {
-    margin: rem-calc(14 0 24 10);
     font-size: rem-calc(16);
     color: $davy;
     line-height: rem-calc(24);
+    margin: 0;
 }
 
 .search-did-you-mean {
@@ -97,14 +97,29 @@
 
 .container {
     .product-grid {
-        .col-6 {
+        padding: 0;
+        margin: rem-calc(0 -12);
+
+        .marketing-banner,
+        [class*="col-"] {
             padding-left: rem-calc(4);
             padding-right: rem-calc(4);
 
             @include media-breakpoint-up(lg) {
                 padding-left: rem-calc(12);
                 padding-right: rem-calc(12);
+                padding-bottom: 2.4rem;
             }
+        }
+
+        .marketing-heading {
+            padding: 0.8rem 0;
+        }
+
+        .marketing-description {
+            color: $gray42;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
         }
     }
 }
@@ -162,10 +177,6 @@
             height: rem-calc(8);
         }
     }
-}
-
-.applied-filters-container {
-    margin-bottom: rem-calc(16);
 }
 
 .applied-filters-chips {
@@ -264,7 +275,7 @@
 
 .refinements {
     .refinement {
-        margin: 0 rem-calc(8);
+        margin: 0;
     }
 
     .title {
@@ -289,3 +300,31 @@
         }
     }
 }
+
+.marketing-tile {
+    position: relative;
+
+    .overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .btn {
+            padding: 0.7rem 1.6rem;
+        }
+
+        .product-banner-overlay-text {
+            color: $prussian-blue;
+            font-size: rem-calc(19);
+            line-height: rem-calc(32);
+            padding: 0 0 0.8rem;
+        }
+    }
+}
+

@@ -12,6 +12,13 @@
 @import "utilities/utilityClasses";
 @import "utilities/unit";
 
+@import "~base/components/notification";
+@import "~base/components/pricing";
+@import "~base/components/hero";
+@import "~base/components/tabs";
+@import "~base/components/breadcrumb";
+@import "~base/components/tooltip";
+
 @import "components/modal";
 @import "components/common";
 @import "components/breadcrumbs";
@@ -19,19 +26,19 @@
 @import "components/promoBanner";
 @import "components/header";
 @import "components/footer";
-@import "~base/components/hero";
-@import "~base/components/notification";
-@import "~base/components/pricing";
 @import "components/productTiles";
-@import "~base/components/tabs";
-@import "~base/components/breadcrumb";
-@import "./components/spinner";
+@import "components/spinner";
 @import "miniCart";
-@import "~base/components/tooltip";
 @import "components/headerSearch";
+@import "components/carousel";
+@import "components/brandPoint";
+@import "components/search";
+@import "components/colorFilter";
+@import "components/heroBanner";
+@import "components/searchRefinement";
+@import "components/productFilter";
 @import "experience/experienceGlobal";
 @import "experience/wayFinder";
-@import "./components/carousel";
 
 //Brand Specific
 @import "gap/components/typography";
@@ -40,10 +47,5 @@
 @import "gap/components/header";
 @import "gap/components/menu";
 @import "gap/components/footer";
-@import "components/brandPoint";
-@import "components/search";
 @import "gap/components/search";
-@import "components/colorFilter";
-@import "components/heroBanner";
-@import "components/searchRefinement";
-@import "components/productFilter";
+
