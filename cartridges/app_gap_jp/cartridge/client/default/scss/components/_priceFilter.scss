@@ -1,0 +1,106 @@
+.range-slider {
+    position: relative;
+    width: 100%;
+    height: rem-calc(35);
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: rem-calc(50);
+
+    .slider-bar {
+        height: rem-calc(8);
+        border-radius: rem-calc(100);
+
+        &:not(:invalid),
+        &:not(:invalid):focus {
+            background-image: none;
+        }
+    }
+
+    .range-values-min {
+        float: left;
+        background-color: $bright-gray;
+        border-radius: rem-calc(3);
+        padding: rem-calc(8);
+        gap: rem-calc(10);
+    }
+
+    .range-values-max {
+        float: right;
+        background-color: $bright-gray;
+        border-radius: rem-calc(3);
+        padding: rem-calc(8);
+        gap: rem-calc(10);
+    }
+
+    input {
+        cursor: pointer;
+        position: absolute;
+        left: 0;
+        top: rem-calc(60);
+        width: 100%;
+        outline: none;
+        height: rem-calc(6);
+        margin: 0;
+        padding: 0;
+        -webkit-appearance: none;
+        background-color: $bright-gray;
+    }
+
+    input::-webkit-slider-thumb {
+        pointer-events: all;
+        position: relative;
+        z-index: 1;
+        outline: 0;
+        -webkit-appearance: none;
+        background: $white;
+        width: rem-calc(24);
+        height: rem-calc(24);
+        box-shadow: 0 rem-calc(8) rem-calc(16) rgba(0, 0, 0, 0.166242);
+        border: rem-calc(1) solid $cultured;
+        border-radius: 50%;
+    }
+
+    input::-moz-range-thumb {
+        pointer-events: all;
+        position: relative;
+        z-index: 1;
+        color: $white;
+        -moz-appearance: none;
+        width: rem-calc(9);
+    }
+
+    input::-moz-range-track {
+        position: relative;
+        z-index: -1;
+        background-color: rgba(0, 0, 0, 1);
+        border: 0;
+    }
+
+    input:last-of-type::-moz-range-track {
+        -moz-appearance: none;
+        background: none transparent;
+        border: 0;
+    }
+
+    input[type=range]::-moz-focus-outer {
+        border: 0;
+    }
+}
+
+.slider {
+    height: rem-calc(6);
+    position: relative;
+    background: $bright-gray;
+    border-radius: rem-calc(100);
+    margin-top: rem-calc(61);
+}
+
+.slider .progress {
+    height: 100%;
+    left: 0%;
+    right: 0%;
+    position: absolute;
+    border-radius: rem-calc(100);
+    background: $prussian-blue;
+    z-index: 1;
+}

@@ -1,0 +1,32 @@
+<ul class="values content">
+    <isloop items="${refinement.values}" var="refinementValue" status="status">
+        <isset name="pMin" value="${refinementValue.priceMin}" scope="page" />
+        <isset name="pMax" value="${refinementValue.priceMax}" scope="page" />
+        <li class="col-sm-4 col-md-12">
+            <section class="range-slider" title="${refinementValue.title}">
+                <iscomment> price filter min and max display value </iscomment>
+                <span class="range-values-min">
+                    <isprint value="${pMin.displayValue}" />
+                </span>
+                <span class="range-values-max">
+                    <isprint value="${pMax.displayValue}" />
+                </span>
+
+                <iscomment> price filter min and max slider input value </iscomment>
+                <div class="slider">
+                    <div class="progress"></div>
+                </div>
+
+                <input class="range-min slider-bar" value="${pMin.value}" min="${refinementValue.valueFrom}" max="${refinementValue.valueTo}" data-href="${refinementValue.url}" step=".01"
+                    type="range">
+                <input class="range-max slider-bar" value="${pMax.value}" min="${refinementValue.valueFrom}" max="${refinementValue.valueTo}" data-href="${refinementValue.url}" step=".01"
+                    type="range">
+
+                <iscomment> storing price filter min and max values on price slider change </iscomment>
+                <input type="hidden" value="${refinementValue.currencySymbol}" class="currencysymbol" />
+                <input type="hidden" value="${pMin.value}" class="customrefinementpricemin" />
+                <input type="hidden" value="${pMax.value}" class="customrefinementpricemax" />
+            </section>
+        </li>
+    </isloop>
+</ul>

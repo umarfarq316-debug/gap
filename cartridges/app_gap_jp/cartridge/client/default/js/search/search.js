@@ -1,6 +1,7 @@
 "use strict";
 
 var search = require("base/search/search");
+var utils = require("../utils");
 
 /**
  * Update DOM elements with Ajax results
@@ -114,6 +115,7 @@ function updateProductGrids($this, event) {
         success: function (response) {
             showOrHideResetLink($url);
             parseResults(response);
+            initPriceFilterSlider();
             $.spinner().stop();
             $(attributeId).parent("button").focus();
         },
@@ -122,6 +124,85 @@ function updateProductGrids($this, event) {
             $(attributeId).parent("button").focus();
         }
     });
+}
+
+/**
+ * Initializes the slider for price filter with start and end range values
+ */
+function initPriceFilterSlider() {
+    var sliderSections = $(".range-slider");
+
+    for (var x = 0; x < sliderSections.length; x++) {
+        var sliders = sliderSections[x].getElementsByClassName("slider-bar");
+
+        for (var y = 0; y < sliders.length; y++) {
+            if (sliders[y].type ==="range") {
+                sliders[y].oninput = getRangeValue;
+                sliders[y].oninput();
+            }
+        }
+    }
+}
+
+/**
+ * Updates the range values of price filter range in the price slider
+ * and stores the updated values in HTML hidden input field
+ */
+function getRangeValue() {
+    var parent = this.parentNode;
+    var slides = parent.getElementsByClassName("slider-bar");
+
+    if (slides.length >= 2) {
+        var slide1 = slides[0].value;
+        var slide2 = slides[1].value;
+
+        if (slide1 > slide2) { var tmp = slide2; slide2 = slide1; slide1 = tmp; }
+
+        var minRange = parent.getElementsByClassName("range-values-min")[0];
+        var maxRange = parent.getElementsByClassName("range-values-max")[0];
+
+        var customrefinementpricemin = parent.getElementsByClassName("customrefinementpricemin")[0];
+        var customrefinementpricemax = parent.getElementsByClassName("customrefinementpricemax")[0];
+
+        var currencysymbol = parent.getElementsByClassName("currencysymbol")[0].value;
+
+        minRange.innerHTML = currencysymbol + parseFloat(slide1).toFixed();
+        maxRange.innerHTML = currencysymbol + parseFloat(slide2).toFixed();
+
+        customrefinementpricemin.value = slide1;
+        customrefinementpricemax.value = slide2;
+
+        var maxValue = $(".range-min").attr("max");
+        var minValue = $(".range-min").attr("min");
+
+        var minRangeValue = parseFloat(slides[0].value);
+        var maxRangeValue = parseFloat(slides[1].value);
+
+        const range1 = document.querySelector(".slider .progress");
+        range1.style.left = ((minRangeValue - minValue) * 100) / (maxValue - minValue) + "%";
+        range1.style.right = ((maxRangeValue - maxValue) * 100) / (minValue - maxValue) + "%";
+    }
+}
+
+/**
+ * Updates the price refinement url with new values of pmin and pmax
+ */
+function updatePriceRefinementUrl($this, event) {
+    var url = $this.data("href");
+    var pMin = $(".range-slider .customrefinementpricemin").val();
+    var pMax = $(".range-slider .customrefinementpricemax").val();
+
+    var params = utils.getQueryStringParams(url); // fetching params array from url
+
+    //updating the params of pmin and pmax
+    params.pmin = pMin;
+    params.pmax = pMax;
+
+    url = url.split("?")[0]; // fetch url without querystring
+    var newUrl =  utils.appendParamsToUrl(url, params); // adding the params back with updated values of pmin and pmax
+    $this.data("href", newUrl);
+
+    return updateProductGrids($this, event);
 }
 
 Object.assign(search, {
@@ -153,7 +234,15 @@ Object.assign(search, {
                 ".refinements [type=\"checkbox\"], .refinements [type=\"radio\"]",
                 function (e) {
                     return updateProductGrids($(this), e);
+                })
+            // Handle price refinement selection
+            .on("change",
+                ".refinements [type=\"range\"]",
+                function (e) {
+                    return updatePriceRefinementUrl($(this), e);
                 });
+        // Initializes the slider for price filter
+        initPriceFilterSlider();
     }
 });
 
