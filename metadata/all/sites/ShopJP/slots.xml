@@ -32,6 +32,7 @@
     <slot-configuration slot-id="noresult-recommendations-gap" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:24:27" assigned-to-site="true">
         <template>slots/product/noResults.isml</template>
         <enabled-flag>true</enabled-flag>
+        <callout-msg xml:lang="x-default">View all</callout-msg>
         <content>
             <products>
                 <product product-id="000102168"/>
@@ -42,6 +43,10 @@
                 <product product-id="000916590"/>
             </products>
         </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="viewAllLink">https://www.youtube.com/</custom-attribute>
+        </custom-attributes>
     </slot-configuration>
 
     <slot-configuration slot-id="noresult-recommendations-br" context="global" configuration-id="New Slot Configuration - 2022-05-31 23:26:51" assigned-to-site="true">

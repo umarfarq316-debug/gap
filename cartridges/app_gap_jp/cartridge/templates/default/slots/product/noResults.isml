@@ -1,28 +1,36 @@
 <isset name="productCarouselSize" value="${require("*/cartridge/scripts/helpers/preference").getProductCarouselSize()}" scope="page" />
-<isset name="category" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
-<div class="product-carousel recommendations px-0" data-sm-slides="${productCarouselSize.mobile}" data-lg-slides="${productCarouselSize.desktop}">
-    <div class="container carousel-heading">
-        <div class="carousel-title d-flex justify-content-between align-items-center">
-            <div class="col-12 position-relative">
-                <h4>
-                    ${Resource.msg('label.noresults.recommendations', 'search', null)}
-                </h4>
-                <a href="${URLUtils.url('Search-Show', 'cgid', category)}" class="view-all position-absolute">
-                    ${Resource.msg('label.noresults.viewall', 'search', null)}
-                </a>
-            </div>
-        </div>
-    </div>
-    <div class="container-full einstein-carousel">
-        <div class="product-slide slide position-relative">
-            <div class="carousel-inner w-100 mx-auto">
-                <div class="glide-slides slick-slider" role="listbox">
-                    <isset name="end" value="${5}" scope="page" />
-                    <isinclude template="components/productsList" />
+<isset name="slotCustomAttributes" value="${slotcontent.custom}" scope="page" />
+<isif condition="${slotcontent.content.length > 0}">
+    <div class="product-carousel recommendations px-0 position-relative" data-sm-slides="${productCarouselSize.mobile}" data-lg-slides="${productCarouselSize.desktop}">
+        <div class="container carousel-heading">
+            <div class="carousel-title d-flex justify-content-between align-items-center">
+                <div class="col-12">
+                    <h4>
+                        ${Resource.msg('label.noresults.recommendations', 'search', null)}
+                    </h4>
                 </div>
             </div>
-            <div class="dot-controls"></div>
-            <div class="arrow-controls"></div>
+        </div>
+        <isif condition="${slotCustomAttributes.ctaAsLink}">
+            <a href="${slotCustomAttributes.viewAllLink}" class="view-all position-absolute">
+                <isprint value="${slotcontent.calloutMsg}" encoding="on" />
+            </a>
+        <iselse>
+            <a href="${slotCustomAttributes.viewAllLink}" class="view-all btn btn-outline-primary">
+                <isprint value="${slotcontent.calloutMsg}" encoding="on" />
+            </a>
+        </isif>
+        <div class="container-full einstein-carousel">
+            <div class="product-slide slide position-relative">
+                <div class="carousel-inner w-100 mx-auto">
+                    <div class="glide-slides slick-slider" role="listbox">
+                        <isset name="end" value="${5}" scope="page" />
+                        <isinclude template="components/productsList" />
+                    </div>
+                </div>
+                <div class="dot-controls"></div>
+                <div class="arrow-controls"></div>
+            </div>
         </div>
     </div>
-</div>
+</isif>
