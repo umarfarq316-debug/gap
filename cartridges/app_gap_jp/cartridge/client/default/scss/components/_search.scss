@@ -193,6 +193,12 @@
         display: none;
     }
 
+    .applied-filters-chips {
+        .selected-refinement {
+            margin-bottom: rem-calc(12);
+        }
+    }
+
     .clear-filters {
         .secondary-bar {
             padding-top: rem-calc(8);
@@ -327,4 +333,3 @@
         }
     }
 }
-
