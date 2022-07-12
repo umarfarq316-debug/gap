@@ -87,7 +87,7 @@ PriceAttributeValue.prototype.getPrice = function (rangeValue) {
 
     return {
         value: rangeValue,
-        displayValue: StringUtils.formatMoney(price)
+        displayValue: StringUtils.formatMoney(price).replace(" ", "")
     };
 };
 

@@ -153,8 +153,8 @@ function getRangeValue() {
     var slides = parent.getElementsByClassName("slider-bar");
 
     if (slides.length >= 2) {
-        var slide1 = slides[0].value;
-        var slide2 = slides[1].value;
+        var slide1 = parseFloat(slides[0].value);
+        var slide2 = parseFloat(slides[1].value);
 
         if (slide1 > slide2) { var tmp = slide2; slide2 = slide1; slide1 = tmp; }
 
