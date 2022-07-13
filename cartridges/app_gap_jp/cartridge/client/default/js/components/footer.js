@@ -11,6 +11,7 @@ module.exports = function () {
     $(window).on("scroll", function () {
         if ($(window).scrollTop() > 0) {
             $(".back-to-top").addClass("show");
+            $(".back-to-top").removeClass("d-none");
         } else {
             $(".back-to-top").removeClass("show");
         }
