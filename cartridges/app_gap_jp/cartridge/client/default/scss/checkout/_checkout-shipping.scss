@@ -163,9 +163,9 @@
 
     .form-group label {
         font-size: rem-calc(16);
-        line-height: rem-calc(24);
+        line-height: rem-calc(14);
         font-weight: 400;
-        top: calc(50% - 1.2rem);
+        top: calc(50% - 0.7rem);
     }
 
     form {
@@ -193,6 +193,30 @@
 
             &.is-invalid {
                 margin-bottom: rem-calc(20);
+
+                + label {
+                    line-height: rem-calc(14);
+                    top: calc(50% - 2.8rem);
+                }
+
+                &:focus,
+                &:not(:placeholder-shown) {
+                    + label {
+                        top: rem-calc(-8);
+                        visibility: visible;
+                        font-size: rem-calc(12);
+                        line-height: rem-calc(16);
+                        color: $davy;
+                    }
+
+                    &.form-field-address::placeholder {
+                        visibility: hidden;
+                    }
+
+                    &.form-field-address {
+                        position: relative;
+                    }
+                }
             }
 
             &.form-control {
@@ -205,7 +229,7 @@
         input {
             ~ .invalid-feedback {
                 position: absolute;
-                bottom: rem-calc(-25);
+                bottom: rem-calc(15);
                 font-weight: 400;
                 padding: 0;
             }
@@ -226,6 +250,7 @@
 
 
         select {
+            width: 100% !important;
             background-repeat: no-repeat;
             background-position: 95%;
             background-size: rem-calc(15);
@@ -233,11 +258,45 @@
 
             &.is-invalid {
                 margin-bottom: rem-calc(20);
+
+                + label {
+                    line-height: rem-calc(14);
+                    top: calc(50% - 2.8rem);
+                }
             }
 
             ~ .invalid-feedback {
                 position: absolute;
-                bottom: rem-calc(-25);
+                bottom: rem-calc(15);
+            }
+        }
+
+        .clear-control {
+            position: relative;
+            top: rem-calc(-53);
+            padding: rem-calc(1 7);
+            cursor: pointer;
+        }
+
+        .clear-control-full {
+            left: 96%;
+        }
+
+        .clear-control-full-md {
+            @include media-breakpoint-between(sm, lg) {
+                left: 95%;
+            }
+            
+            @include media-breakpoint-down(sm) {
+                left: 92%;
+            }
+        }
+
+        .clear-control-half {
+            left: 92%;
+
+            @include media-breakpoint-between(sm, lg) {
+                left: 95%;
             }
         }
 

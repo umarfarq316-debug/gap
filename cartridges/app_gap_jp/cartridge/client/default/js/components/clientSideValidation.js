@@ -35,6 +35,19 @@ function clearForm(form) {
     $(form).find(".form-control.is-invalid").removeClass("is-invalid");
 }
 
+function loadInputErrorHandler($form) {
+    var formElements = $form.find("input, select");
+    $.each(formElements, function (i, $el) {
+        if ($($el).hasClass("is-invalid") && !$($el).siblings(".clear-control").length) {
+            if ($($el).parents(".field-standard").length) {
+                $($el).siblings("label").after("<span class=\"clear-control clear-control-half\"></span>");
+            } else {
+                $($el).siblings("label").after("<span class=\"clear-control clear-control-full clear-control-full-md\"></span>");
+            }
+        }
+    });
+}
+
 /**
  * checkout if form is valid or not
  * @param {element} form 
@@ -138,6 +151,8 @@ module.exports = {
             if ($(".checkout-page").length) {
                 $("body").trigger("checkout:disableButton", ".next-step-button button");
             }
+
+            loadInputErrorHandler($(this));
         });
 
         $("body").on("shipping:updateShippingInformation", function () {
