@@ -24,11 +24,24 @@
 
 .matching-result-count {
     color: $scorpion;
+    left: 0;
 
     @include media-breakpoint-down(lg) {
         margin-top: 0;
         font-size: rem-calc(14);
         line-height: rem-calc(24);
+    }
+
+    @include media-breakpoint-down(md) {
+        order: 4;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.applied-filters-chips {
+    @include media-breakpoint-down(lg) {
+        padding-top: rem-calc(8);
     }
 }
 

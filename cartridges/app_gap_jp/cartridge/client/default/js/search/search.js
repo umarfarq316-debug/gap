@@ -69,7 +69,7 @@ function parseResults(response) {
  * @param {String} selectedUrl - Selected filter url
  */
 function showOrHideResetLink(selectedUrl) {
-    var $resetButton = $(".refinement-bar button.reset");
+    var $resetButton = $(".search-results-top button.reset");
     var selectedQueryParams = selectedUrl.split("?")[1];
     var resetLink = $resetButton.data("href");
 
@@ -82,10 +82,16 @@ function showOrHideResetLink(selectedUrl) {
         success: function (res) {
             //Updates the DOM with new reset button content
             var newButton = $(res).filter(".clear-filters").html();
-            $(".refinement-bar .clear-filters").empty().html(newButton);
+            $(".search-results-top .clear-filters").empty().html(newButton);
 
             //sets the original reset link url to the reset button
-            $(".refinement-bar button.reset").data("href", resetLink);
+            $(".search-results-top button.reset").data("href", resetLink);
+
+            // for mobile filter bar
+            if ($(".refinement-bar .reset-container").length) {
+                $(".refinement-bar .reset-container").remove();
+                $(".refinement-bar .refinements").before($(".search-results-top .clear-filters").html());
+            }
         }
     });
 }
@@ -118,6 +124,7 @@ function updateProductGrids($this, event) {
             initPriceFilterSlider();
             $.spinner().stop();
             $(attributeId).parent("button").focus();
+            $(".search-results-top").addClass("updated-position");
         },
         error: function () {
             $.spinner().stop();
@@ -210,9 +217,11 @@ Object.assign(search, {
         // Display refinements bar when Menu icon clicked
         $(".container").on("click", "button.filter-results", function () {
             var appliedFiltersChips = $(".applied-filters-container");
+            $(".refinements").before($(".search-results-top .clear-filters").html());
             if (appliedFiltersChips.length) {
-                $(".refinement-bar .clear-filters").before(appliedFiltersChips.html());
+                $(".refinements").before(appliedFiltersChips.html());
                 appliedFiltersChips.remove();
+                $(".search-results-top").removeClass("updated-position");
             }
             $(".refinement-bar, .modal-background").show();
             $(".refinement-bar").siblings().attr("aria-hidden", true);
@@ -226,7 +235,7 @@ Object.assign(search, {
         // Handle refinement value selection and reset click
         $(".container")
             .on("click",
-                ".refinements li button, .refinement-bar button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
+                ".refinements li button, .tab-content button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
                 function (e) {
                     return updateProductGrids($(this), e);
                 })

@@ -18,11 +18,10 @@
             </isif>
 
             <div class="tab-content">
-                <div class="tab-pane container p-0 active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
+                <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                     <isinclude template="search/pageHeading" />
-                    <iscomment> only for search result page  </iscomment>
-                    <isif condition="${pdict.productSearch.productIds.length > 0 && !pdict.productSearch.isCategorySearch}">
-                        <div class="container ">
+                    <isif condition="${pdict.productSearch.productIds.length > 0}">
+                        <div class="container search-applied-container">
                             <div class="row search-filter-section">
                                 <div class="col-md-6 col-sm-6 col-xs-6 text-right d-md-none filter-button">
                                     <button type="button" class="btn btn-primary filter-results col-12">
@@ -30,23 +29,28 @@
                                         ${Resource.msg('button.filter', 'search', null)}
                                     </button>
                                 </div>
-                                <div class="col-lg-12 col-md-6 col-sm-6 col-xs-6">
+                                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                                    <isinclude template="search/appliedFilterChips" />
+                                </isif>
+                                <div class="sort-container position-relative">
                                     <isinclude template="search/sortOrderMenu" />
                                 </div>
                             </div>
                         </div>
                     </isif>
+
+                    <!--- Refinements reset link --->
+                    <isinclude template="search/components/resetLink" />
                 </div>
 
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
                     <iscomment>  Refinement bar  </iscomment>
                     <div class="row">
-                        <isinclude template="search/appliedFilterChips" />
                         <div class="refinement-bar col-md-4 col-lg-3 d-md-block">
                             <isinclude url="${pdict.refineurl}"/>
                         </div>
 
-                        <div class="col-sm-12 col-md-8 col-lg-9 ps-0">
+                        <div class="col-sm-12 col-md-8 col-lg-9 ps-lg-0">
                             <iscomment>  Product Grid  </iscomment>
                             <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
                                 <isinclude template="search/productGrid" />

@@ -77,7 +77,8 @@
 }
 
 .search-filter-section {
-    margin-bottom: rem-calc(26);
+    margin-bottom: rem-calc(16);
+    height: rem-calc(40);
 }
 
 .refinement-bar {
@@ -87,6 +88,14 @@
 .custom-select {
     appearance: none;
     -webkit-appearance: none;
+}
+
+.search-applied-container {
+    ~ .clear-filters {
+        @include media-breakpoint-down(md) {
+            display: none;
+        }
+    }
 }
 
 .triangle {
@@ -117,14 +126,14 @@
     position: absolute;
     width: rem-calc(250);
     height: rem-calc(40);
-    right: rem-calc(-10);
+    right: rem-calc(-20);
     top: rem-calc(0);
     z-index: 0;
     border: rem-calc(1) solid $lavender-gray;
 
     .custom-select {
         width: rem-calc(250);
-        height: rem-calc(40);
+        height: rem-calc(38);
         position: absolute;
         right: rem-calc(0);
         top: rem-calc(0);
@@ -136,6 +145,10 @@
         font-weight: 400;
         border: rem-calc(1) solid $lavender-gray;
         outline: none;
+
+        @include media-breakpoint-up(md) {
+            height: rem-calc(40);
+        }
 
         option {
             padding: rem-calc(20);
@@ -187,7 +200,7 @@
     }
 
     .filter-results {
-        height: rem-calc(40);
+        height: rem-calc(36);
     }
 
     .refinements .title .position-relative {

@@ -11,9 +11,6 @@
     </div>
 </div>
 
-<!--- Refinements reset link --->
-<isinclude template="search/components/resetLink" />
-
 <div>
     <div class="refinements">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
