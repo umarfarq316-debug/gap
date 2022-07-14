@@ -7,6 +7,7 @@
 
     .breadcrumbs-title {
         color: $ivory;
+        text-align: center;
 
         @include media-breakpoint-down(lg) {
             font-size: rem-calc(23);

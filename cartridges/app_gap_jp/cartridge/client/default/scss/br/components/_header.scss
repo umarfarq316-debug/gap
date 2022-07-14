@@ -3,6 +3,13 @@
         color: $white;
 
         .navbar-header {
+            border: 0;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: auto;
+            z-index: 1;
+
             .header-logo {
                 img.light {
                     display: block;
@@ -15,7 +22,7 @@
 
             .site-search {
                 background-color: $header-search-bg;
-                
+
                 input {
                     color: $white;
                 }
@@ -26,7 +33,7 @@
 
 .homepage-br.modal-open {
     padding-right: 0 !important;
-    
+
     .navbar-header {
         .header-links-left,
         .header-logo,
@@ -44,11 +51,7 @@ header {
     }
 
     .navbar-header {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: auto;
-        z-index: 1;
+        border: solid 0.1rem $bright-gray;
 
         .header-logo {
             img.light {
