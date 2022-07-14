@@ -8,7 +8,7 @@
                 >
             </span>
         </div>
-        <span id="${refinementValue.swatchId}-assistive" class="sr-only selected-assistive-text color-name">
+        <span id="${refinementValue.swatchId}-assistive" class="selected-assistive-text color-name">
             <isprint value="${refinementValue.displayValue}" encoding="off" />
         </span>
     </button>

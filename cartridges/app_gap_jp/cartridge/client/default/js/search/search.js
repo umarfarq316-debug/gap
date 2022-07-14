@@ -50,6 +50,7 @@ function parseResults(response) {
         ".grid-header",
         ".applied-filters-chips",
         ".header-bar",
+        ".sort-container",
         ".header.page-title",
         ".product-grid",
         ".show-more",

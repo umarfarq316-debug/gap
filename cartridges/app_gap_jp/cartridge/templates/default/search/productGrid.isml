@@ -1,8 +1,8 @@
 <iscomment>  If there are any query or refinements go to productTiles or else go to plpProductTiles version  </iscomment>
-<isinclude template="${!pdict.query ? 'search/components/plpProductTiles' : 'search/components/productTiles'}" />
+<isinclude template="${!pdict.query && pdict.productSearch.isCategorySearch ? 'search/components/plpProductTiles' : 'search/components/productTiles'}" />
 
 <iscomment> More button for query an refinements  </iscomment>
-<isif condition="${pdict.query}">
+<isif condition="${pdict.query != null}">
     <div class="col-12 grid-footer"
         data-sort-options="${JSON.stringify(pdict.productSearch.productSort)}"
         data-page-size="${pdict.productSearch.pageSize}"

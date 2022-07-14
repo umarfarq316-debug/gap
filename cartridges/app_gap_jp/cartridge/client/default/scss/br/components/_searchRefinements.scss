@@ -16,8 +16,6 @@
 
 @include media-breakpoint-up(md) {
     .sort-by {
-        top: rem-calc(0);
-
         .custom-select {
             top: rem-calc(-1);
         }

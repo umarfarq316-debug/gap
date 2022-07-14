@@ -16,13 +16,13 @@ server.extend(module.superModule);
  * @name Base/Search-UpdateGrid
  * @function
  * @memberof Search
- * query -  prefv1, prefv2 ... prefv(n) - Values of the selected preferences e.g. Blue. These will be added to the query parameters only when refinements are selected
- * @param {serverfunction} - prepend - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP 
+ * {query} - for SRP, get searchkeywords and for PLP, get querystring preferences e.g prefv1, prefv2 ... prefv(n) - Values of the selected preferences e.g. Blue.
+ * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
-server.prepend("UpdateGrid", function (req, res, next) {
+server.append("UpdateGrid", function (req, res, next) {
     var viewData = res.getViewData();
-    
-    viewData.query = req.querystring.preferences || null;
+    // for SRP, get searchkeywords and for PLP, get querystring preferences
+    viewData.query = !viewData.productSearch.isCategorySearch ? viewData.productSearch.searchKeywords : (req.querystring.preferences || null);
     res.setViewData(viewData);
 
     next();
@@ -36,17 +36,18 @@ server.prepend("UpdateGrid", function (req, res, next) {
  * {brandId} - brand id of the current site for eg. (BR,GAP)
  * {breadcrumbList} - It has a list which contains category ID name and the category redirect URL
  * {apiProductSearch} - contains data for the product search model
- *  {query} - prefv1, prefv2 ... prefv(n) - Values of the selected preferences e.g. Blue. These will be added to the query parameters only when refinements are selected 
- * @param {serverfunction} - prepend - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
+ * {query} - for SRP, get searchkeywords and for PLP, get querystring preferences e.g prefv1, prefv2 ... prefv(n) - Values of the selected preferences e.g. Blue.
+ * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
-server.prepend("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
+server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     var BreadcrumbHelper = require("*/cartridge/scripts/helpers/breadcrumb");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var result = searchHelper.search(req, res);
     var viewData = res.getViewData();
-    
-    viewData.query = req.querystring.preferences || null;
+
+    // for SRP, get searchkeywords and for PLP, get querystring preferences
+    viewData.query = !viewData.productSearch.isCategorySearch ? viewData.productSearch.searchKeywords : (req.querystring.preferences || null);
     viewData.apiProductSearch = result.apiProductSearch;
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
