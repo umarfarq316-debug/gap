@@ -6,7 +6,7 @@
             <div class="br-section p-0">
                 <!--- only for search result page and for BR --->
                 <isif condition="${!pdict.productSearch.isCategorySearch}">
-                    <div class="heading-section col-12">
+                    <div class="heading-section ${pdict.productSearch.productIds.length ? '' : 'no-results-header'} col-12">
                         <h3 class="result-heading text-center">
                             <span class="search-result-header">
                                 <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />

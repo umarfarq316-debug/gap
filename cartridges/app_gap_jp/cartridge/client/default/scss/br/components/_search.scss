@@ -21,6 +21,13 @@
 
             @include media-breakpoint-up(md) {
                 padding-top: rem-calc(24);
+                margin-bottom: rem-calc(16);
+            }
+        }
+
+        .no-results-header {
+            @include media-breakpoint-up(md) {
+                margin-bottom: rem-calc(30);
             }
         }
     }
