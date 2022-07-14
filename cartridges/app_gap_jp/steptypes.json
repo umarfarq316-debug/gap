@@ -1,0 +1,29 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.AssignPrimaryCategoryId",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Assign product primary category id to the custom attribute",
+                "module": "app_gap_jp/cartridge/scripts/jobs/assignPrimaryCategoryId.js",
+                "function": "assignPrimaryCategoryId",
+                "transactional": "true",
+                "parameters": {
+                    "parameter": []
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR"
+                        },
+                        {
+                            "@code": "OK"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -881,7 +881,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <!-- Main Promotion --><attribute-definition attribute-id="bannerTextContent">
+            <!-- Main Promotion -->
+            <attribute-definition attribute-id="bannerTextContent">
                 <display-name xml:lang="x-default">Banner Text</display-name>
                 <type>text</type>
                 <localizable-flag>false</localizable-flag>
@@ -4097,6 +4098,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="primaryCategoryId">
+                <display-name xml:lang="x-default">Primary Category Id</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="refinementColor">
                 <display-name xml:lang="x-default">Refinement Color</display-name>
                 <type>enum-of-string</type>
@@ -4749,6 +4762,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="neck"/>
                 <attribute attribute-id="necklineTags"/>
                 <attribute attribute-id="neckValue"/>
+                <attribute attribute-id="primaryCategoryId"/>
                 <attribute attribute-id="size1"/>
                 <attribute attribute-id="size1Value"/>
                 <attribute attribute-id="size2"/>
@@ -6120,7 +6134,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-             <attribute-definition attribute-id="enableWishlistForBR">
+            <attribute-definition attribute-id="enableWishlistForBR">
                 <display-name xml:lang="x-default">Enable Wishlist For Banana Republic Site</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
