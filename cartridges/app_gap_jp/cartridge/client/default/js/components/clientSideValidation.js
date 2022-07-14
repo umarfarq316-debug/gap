@@ -122,6 +122,10 @@ module.exports = {
             var form = element.closest("form");
             checkValid(form);
         });
+
+        $("form").on("change", function () { console.log($(this));
+            checkValid($(this));
+        });
     },
 
     submit: function () {

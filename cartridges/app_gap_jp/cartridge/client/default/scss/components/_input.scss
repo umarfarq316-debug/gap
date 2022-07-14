@@ -23,6 +23,14 @@ input,
         background-color: $transparent;
     }
 
+    &:not(:invalid),
+    &:not(:invalid):focus {
+        background-image: url($icon-tick);
+        background-repeat: no-repeat;
+        background-position: right $input-height-inner-quarter center;
+        background-size: $input-height-inner-half $input-height-inner-half;
+        border-color: $success;
+    }
 
     &.is-invalid,
     &.is-invalid:focus {
@@ -32,15 +40,6 @@ input,
 
     &.is-valid,
     &.is-valid:focus {
-        border-color: $success;
-    }
-
-    &:not(:invalid),
-    &:not(:invalid):focus {
-        background-image: url($icon-tick);
-        background-repeat: no-repeat;
-        background-position: right $input-height-inner-quarter center;
-        background-size: $input-height-inner-half $input-height-inner-half;
         border-color: $success;
     }
 
