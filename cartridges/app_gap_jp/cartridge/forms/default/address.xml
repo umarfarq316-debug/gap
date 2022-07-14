@@ -4,17 +4,17 @@
     <field formid="addressId" label="label.input.addressid" type="string" mandatory="true"
     	   max-length="20" missing-error="error.message.required" range-error="error.message.20orless"/>
     <field formid="firstName" label="label.input.firstname.profile" type="string" mandatory="true" binding="firstName"
-           max-length="50" missing-error="address.firstname.missing" range-error="error.message.50orless"/>
-    <field formid="lastName" label="label.input.lastname.profile" type="string" mandatory="true" binding="lastName" max-length="50"
+           max-length="30" missing-error="address.firstname.missing" range-error="error.message.50orless"/>
+    <field formid="lastName" label="label.input.lastname.profile" type="string" mandatory="true" binding="lastName" max-length="30"
            missing-error="address.lastname.missing" range-error="error.message.50orless"/>
-    <field formid="address1" label="label.input.address1" type="string" mandatory="true" binding="address1" max-length="50"
+    <field formid="address1" label="label.input.address1" type="string" mandatory="true" binding="address1" max-length="35"
            missing-error="address.address1.missing" range-error="error.message.50orless"/>
     <field formid="address2" label="label.input.address2" type="string" mandatory="true" binding="address2"
-           max-length="50" missing-error="address.address1.missing" range-error="error.message.50orless"/>
+           max-length="35" missing-error="address.address1.missing" range-error="error.message.50orless"/>
     <field formid="apartmentname" label="label.input.apartment" type="string" mandatory="false" binding="address2"
-           max-length="50" range-error="error.message.50orless"/>
+           max-length="35" range-error="error.message.50orless"/>
     <field formid="city" label="label.input.city" type="string" mandatory="true" binding="city" min-length="2"
-           max-length="50" missing-error="address.city.missing" range-error="error.message.between2and50"/>
+           max-length="30" missing-error="address.city.missing" range-error="error.message.between2and50"/>
 
     <!--  postal code -->
     <field formid="postalCode" label="label.input.zipcode" type="string" mandatory="true" min-length="5" max-length="8"

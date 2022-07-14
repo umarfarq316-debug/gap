@@ -31,7 +31,7 @@ function createAddressObject(addressObject) {
             suffix: addressObject.suffix,
             suite: addressObject.suite,
             title: addressObject.title,
-            postalCodeSign: Resource.msg("zip.code.official.sign", "checkout", null)
+            postalCodeSign: Resource.msg("zip.code.sign", "checkout", null)
         };
 
         if (result.stateCode === "undefined") {

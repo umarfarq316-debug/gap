@@ -12273,5 +12273,13 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
         </custom-attributes>
     </content>
-
+    <content content-id="order-review-user-acknowledgement">
+        <display-name xml:lang="x-default">User acknowledgement for order review</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">By clicking the "Place Order" button, you confirm that you have read, understand, and accept our &lt;a href=""&gt;Terms of Use&lt;/a&gt;, &lt;a href=""&gt;Terms of Sale&lt;/a&gt; , &lt;a href=""&gt;Privacy Policy&lt;/a&gt; , and &lt;a href=""&gt;Return Policy&lt;/a&gt; .</custom-attribute>
+        </custom-attributes>
+    </content>
 </library>

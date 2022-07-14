@@ -13,12 +13,12 @@
         padding: 0;
         font-size: rem-calc(23);
         line-height: rem-calc(32);
-        margin: rem-calc(16) 0 rem-calc(16);
+        margin: rem-calc(16) 0;
 
         @include media-breakpoint-up(lg) {
             font-size: rem-calc(32);
             line-height: rem-calc(40);
-            margin: rem-calc(16 0 24);
+            margin: rem-calc(16 0 24 -16);
         }
     }
 
@@ -139,6 +139,10 @@
         line-height: rem-calc(24);
         font-weight: 500;
         padding: rem-calc(24 0 16);
+    }
+
+    .shipping-address-block.title {
+        padding-top: rem-calc(12);
     }
 
     .full-input {

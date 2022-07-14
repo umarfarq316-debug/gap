@@ -109,3 +109,31 @@
 #pli-shipping-summary-template { // stylelint-disable-line
     display: none;
 }
+
+.checkout-page {
+    .card {
+        @include media-breakpoint-down(lg) {
+            margin: rem-calc(16);
+        }
+    }
+
+    .next-step-button {
+        @include media-breakpoint-down(lg) {
+            margin: rem-calc(0 16 16);
+
+            .btn {
+                margin-top: rem-calc(16);
+            }
+        }
+
+        .btn {
+            padding: rem-calc(11 16);
+        }
+    }
+}
+
+.address-selector-block {
+    .custom-select {
+        background-image: url($icon-arrow-down);
+    }
+}

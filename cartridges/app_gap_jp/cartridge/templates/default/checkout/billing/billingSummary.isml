@@ -1,0 +1,13 @@
+<iscomment>  Payment information  </iscomment>
+<div class="summary-details">
+    <span class="summary-section-label payment-info-label d-block pb-1">${Resource.msg('label.order.payment.info', 'confirmation', null)}</span>
+    <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
+</div>
+
+<iscomment> Billing Address Details </iscomment>
+<span class="summary-section-label billing-addr-label d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
+<isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
+<div class="summary-details billing">
+    <isinclude template="checkout/billing/billingAddressSummary" />
+</div>
+

@@ -1,0 +1,17 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="order-review d-flex flex-column">
+    <span class="total-order-review d-flex flex-row">
+        <span class="total-label">
+            ${Resource.msg('order.review.total', 'confirmation', null)}
+            <span class="tax-included-text">
+                <isprint value="${Resource.msg('order.review.tax.included', 'confirmation', null)}" encoding="on" />
+            </span>
+        </span>
+        <span class="total-amount">
+            ${pdict.order.priceTotal}
+        </span>
+    </span>
+    <div class="user-acknowledgement-text">
+        <iscontentasset aid="order-review-user-acknowledgement" />
+    </div>
+</div>
