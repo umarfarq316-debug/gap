@@ -10,7 +10,7 @@
         <input class="form-control search-field is-custom-feedback inline-search-field"
             type="search"
             name="q"
-            value="${"productSearch" in pdict && "searchKeywords" in pdict.productSearch && pdict.productSearch.searchKeywords != null ? pdict.productSearch.searchKeywords : ""}"
+            value="${"productSearch" in pdict ? pdict.productSearch.searchValue : ""}"
             placeholder="${Resource.msg('label.inline.search.placeholder', 'search', null)}"
             data-missing-error="${Resource.msg("placeholdertext.form.inline.search.missing", "search", null)}"
             role="combobox"
@@ -27,7 +27,7 @@
         <button type="reset" name="reset-button" class="icon-svg-close">
             <isinlinesvg svg_src="icon-close" svg_width="8" />
         </button>
-        <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
+        <button type="submit" name="inlineSearch" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
         <input type="hidden" value="${pdict.locale}" name="lang">
         <input type="hidden" value="${brandHelper.getActiveBrandId()}" name="brand">
         <div class="custom-feedback"></div>
