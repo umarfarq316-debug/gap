@@ -6,7 +6,7 @@
             <div class="carousel-title d-flex justify-content-between align-items-center">
                 <div class="col-12">
                     <h4>
-                        ${Resource.msg('label.noresults.recommendations', 'search', null)}
+                        <isprint value="${slotCustomAttributes.textHeading}" encoding="off" />
                     </h4>
                 </div>
             </div>

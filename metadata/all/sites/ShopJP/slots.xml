@@ -45,6 +45,7 @@
         </content>
         <custom-attributes>
             <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="textHeading">Recommendations</custom-attribute>
             <custom-attribute attribute-id="viewAllLink">https://www.youtube.com/</custom-attribute>
         </custom-attributes>
     </slot-configuration>
