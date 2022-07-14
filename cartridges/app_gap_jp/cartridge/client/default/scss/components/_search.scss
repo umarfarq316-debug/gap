@@ -102,6 +102,23 @@
 }
 
 .search-box {
+    .inline-search-field::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        display: inline-block;
+        width: rem-calc(8);
+        height: rem-calc(8);
+        margin-right: rem-calc(12);
+        background:
+            linear-gradient(45deg, $black-transparent 0%, $black-transparent 43%, $tundora 45%, $tundora 55%, $black-transparent 57%, $black-transparent 100%),
+            linear-gradient(135deg, $transparent 0%, $transparent 43%, $tundora 45%, $tundora 55%, $transparent 57%, $transparent 100%);
+    }
+
+    .inline-search-field.is-invalid {
+        padding-right: rem-calc(8);
+    }
+}
+
+.search-box {
     margin-left: 3rem;
     height: 4rem;
 
@@ -113,9 +130,9 @@
             background: none;
         }
 
-        &::-webkit-search-cancel-button {
-            display: none;
-        }
+        // &::-webkit-search-cancel-button {
+        //     display: none;
+        // }
     }
 }
 
