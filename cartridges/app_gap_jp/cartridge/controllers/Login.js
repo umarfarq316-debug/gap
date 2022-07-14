@@ -1,0 +1,174 @@
+"use strict";
+
+/**
+ * @namespace Login
+ */
+
+var server = require("server");
+
+server.extend(module.superModule);
+
+var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+
+/**
+ * Login-OAuthLoginInclude : This endpoint invokes the External OAuth Providers Login
+ * @name Base/Login-OAuthLoginInclude
+ * @function
+ * @memberof Login
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - oauthProvider - ID of the OAuth Provider. e.g. Facebook, Google
+ * @param {category} - sensitive
+ * @param {redirect} - External OAuth provider iframe
+ * @param {serverfunction} - get
+ */
+server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent, function (req, res, next) {
+    var oauthLoginFlowMgr = require("dw/customer/oauth/OAuthLoginFlowMgr");
+    var Resource = require("dw/web/Resource");
+    var oauthProvider = req.querystring.oauthProvider;
+
+    if (!empty(oauthProvider)) {
+        req.session.privacyCache.set("oauthProvider", oauthProvider); // sets the OAuth provider ID to session.
+        var result = oauthLoginFlowMgr.initiateOAuthLogin(oauthProvider); // builds the external OAuth login url
+
+        if (result) { // checks if external login iframe url available and renders iframe.
+            res.redirect(result.location + "&response_mode=form_post");
+
+            return next();
+        }
+    }
+
+    // renders error page if no OAuth provider ID present in request or iframe url not found.
+    res.render("/error", {
+        message: Resource.msg("error.oauth.login.failure", "login", null)
+    });
+
+    return next();
+});
+
+/**
+ * Login-OAuthReentryPost : This endpoint is called by the GAP OAuth Login Provider (ping)
+ * @name Base/Login-OAuthReentryPost
+ * @function
+ * If the user has been authenticated by the external provider and the provider returns an authentication code,
+ * @memberof Login
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - code - given by OAuth provider
+ * @param {querystringparameter} - state - given by OAuth provider
+ * @param {renders} - isml only if there is a error
+ * @param {serverfunction} - post
+ */
+server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent, function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+    var CustomerMgr = require("dw/customer/CustomerMgr");
+    var Transaction = require("dw/system/Transaction");
+    var Resource = require("dw/web/Resource");
+    var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
+
+    // script modules
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+
+    var userInfo, oauthProviderID, externalProfile, userID;
+    var oauthProvider = req.session.privacyCache.get("oauthProvider");
+
+    try {
+        // final OAuth call, this internally calls the token and profile API to get the access token and customer profile.
+        var finalizeOAuthLoginResult = AuthHelper.finalizeOAuthLogin(oauthProvider);
+
+        if (finalizeOAuthLoginResult) {
+            userInfo = finalizeOAuthLoginResult.userInfoResponse.userInfo;
+            oauthProviderID = finalizeOAuthLoginResult.accessTokenResponse.oauthProviderId;
+            externalProfile = userInfo ? JSONHelper.parse(userInfo) : {};
+            userID = externalProfile.id || externalProfile.externalCustomerId;
+        }
+
+        // checks if any of the following information not available/missing from the final auth call and renders the iframe
+        //      1. OAuth Provider ID
+        //      2. Customer Profile (UserInfo)
+        //      3. User ID (external customer ID)
+        if (!oauthProviderID || empty(externalProfile) || !userID) {
+            res.redirect(URLUtils.url("Login-OAuthLoginInclude", "oauthProvider", oauthProvider));
+
+            return next();
+        }
+
+        // retrieves the customer profile from sfcc database
+        var authenticatedCustomerProfile = CustomerMgr.getExternallyAuthenticatedCustomerProfile(
+            oauthProviderID,
+            userID
+        );
+
+        // checks if customer profile exists in sfcc and create a one if not found
+        if (!authenticatedCustomerProfile) {
+            // Create new profile
+            Transaction.wrap(function () {
+                var newCustomer = CustomerMgr.createExternallyAuthenticatedCustomer(
+                    oauthProviderID,
+                    userID
+                );
+
+                authenticatedCustomerProfile = newCustomer.getProfile();
+                var firstName, lastName, email;
+
+                // Google comes with a 'name' property that holds first and last name.
+                if (typeof externalProfile.name === "object") {
+                    firstName = externalProfile.name.givenName;
+                    lastName = externalProfile.name.familyName;
+                } else {
+                    // The other providers use one of these, GitHub has just a 'name'.
+                    firstName = externalProfile["first-name"]
+                        || externalProfile.firstName
+                        || externalProfile.name;
+
+                    lastName = externalProfile["last-name"]
+                        || externalProfile.lastName
+                        || externalProfile.name;
+                }
+
+                email = externalProfile.emailAddress || externalProfile.email;
+
+                if (!email) {
+                    var emails = externalProfile.emails;
+
+                    if (emails && emails.length) {
+                        email = externalProfile.emails[0].value;
+                    }
+                }
+
+                authenticatedCustomerProfile.setFirstName(firstName);
+                authenticatedCustomerProfile.setLastName(lastName);
+                authenticatedCustomerProfile.setEmail(email);
+            });
+        }
+
+        var credentials = authenticatedCustomerProfile.getCredentials();
+
+        // checks if customer profile enabled and authenticate the customer externally
+        if (credentials.isEnabled()) {
+            Transaction.wrap(function () {
+                CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
+            });
+
+            // renders success page after login successfully
+            res.render("/login/success", {
+                message: Resource.msg("login.success", "login", null)
+            });
+
+            return next();
+        }
+
+    } catch (error) {
+        Logger.error(error);
+    }
+
+    // renders error page if sfcc customer account not created or authentication failed
+    res.render("/error", {
+        message: Resource.msg("error.oauth.login.failure", "login", null)
+    });
+
+    return next();
+});
+
+module.exports = server.exports();

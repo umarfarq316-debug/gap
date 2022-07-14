@@ -1,0 +1,21 @@
+<div class="card ghost customer">
+    <div class="card-header">
+        <h2 class="card-header-custom">${Resource.msg('heading.checkout.customer', 'checkout', null)}</h2>
+    </div>
+</div>
+
+<div class="card customer-section">
+    <div class="card-header">
+        <h2 class="card-header-custom">${Resource.msg('heading.checkout.customer', 'checkout', null)}</h2>
+    </div>
+    <div class="customer-error"></div>
+    <div class="p-1">
+        <iframe class="gap-oauth-iframe js-gap-oauth-form"
+            src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
+            title="${Resource.msg('login.iframe.title','account',null)}"
+            >
+        </iframe>
+    </div>
+    <isinclude template="checkout/customer/customerCard" />
+    <isinclude template="checkout/customer/customerOAuthCard" />
+</div>

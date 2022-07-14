@@ -22,7 +22,10 @@
     <content-rule/>
     <content-page-url-override>false</content-page-url-override>
     <content-id-separator>/</content-id-separator>
-    <pipeline-trailing-slash>false</pipeline-trailing-slash>
+    <pipeline-aliases xml:lang="x-default">
+        <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
+    </pipeline-aliases>
+    <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>false</pipeline-perform-redirect>
     <search-refinement-url-settings>
         <position>after</position>

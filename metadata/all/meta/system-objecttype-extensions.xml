@@ -6222,6 +6222,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>8.0</default-value>
             </attribute-definition>
+            <!-- APIGEE SERVICE -->
+            <attribute-definition attribute-id="gapApigeeApiKey">
+                <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
+                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6256,6 +6265,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="defaultPopularSearchTerms"/>
                 <attribute attribute-id="searchRefinementSortOrder"/>
                 <attribute attribute-id="plpRefinementSortOrder"/>
+            </attribute-group>
+            <attribute-group group-id="Apigee Service">
+                <display-name xml:lang="x-default">Apigee Service</display-name>
+                <attribute attribute-id="gapApigeeApiKey"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

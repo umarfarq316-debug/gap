@@ -55,6 +55,7 @@
                 "gap": ["分割", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
                 "br": ["分割", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"]
             }</preference>
+            <preference preference-id="gapApigeeApiKey">Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</preference>
         </development>
         <staging/>
         <production/>

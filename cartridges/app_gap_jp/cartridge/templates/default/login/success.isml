@@ -1,0 +1,4 @@
+<iscontent type="text/html" charset="UTF-8"  />
+<script>
+    window.top.location.reload();
+</script>

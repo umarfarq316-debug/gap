@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<custom-objects xmlns="http://www.demandware.com/xml/impex/customobject/2006-10-31">
+    <custom-object type-id="ServiceMock" object-id="gaptech.credentials.https.post">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+            "access_token": "0002TTSZqXGSM9P72VH5MISZBxgn",&#13;
+            "refresh_token": "F16WE2X6vlGSFNKfkbeLjMZLbHOs3N1o",&#13;
+            "expires_in": 1799,&#13;
+            "scope": "openid profile customer:profile:write checkout:draftorders:lookup customer:profile:address:write customer:address:validate customer:profile:creditcard:write payment:cancel:write customer:profile:creditcard:lookup customer:profile:address:lookup payment:authorization:write payment:payer-validation:fraud:write customer:profile:lookup orders:taxes:taxquotation:lookup orders:taxes:jurisdiction:lookup customer:profile:credentials:write checkout:draftorders:write customer:vault-entry:write",&#13;
+            "token_type": "Bearer",&#13;
+            "id_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IngtOFYxZFlGZUhVODVOX0wxSWZLZFBSU0ZOQSJ9.eyJzdWIiOiJoYXJpc0B0ZXN0SlAuY29tIiwiYXVkIjoiWTk1VjA4eEdBVnhwNjJUSkdHbFNGNVRQUFBVbzZMbVAiLCJqdGkiOiJqbkNTVmRrUVkwSjA0cTJmdm5qa3RPIiwiaXNzIjoiaHR0cHM6Ly9zdGFnZS5hcGkuYXpldXMuZ2FwLmNvbS9jb21tZXJjZS9jcmVkZW50aWFscyIsImlhdCI6MTY1Njk5OTk3MSwiZXhwIjoxNjU3MDAwMjcxLCJhdXRoX3RpbWUiOjE2NTY5OTk5NzEsInVzZXJfdHlwZSI6IkN1c3RvbWVyIiwiYXV0aF9zb3VyY2UiOiJMb2NhbCIsImF1dGhfbW9kZSI6IkF1dGhlbnRpY2F0ZWQiLCJFeHRlcm5hbEN1c3RvbWVySWQiOiJoYXJpc0B0ZXN0SlAuY29tIiwicGkuc3JpIjoiSXVKTGpBaEwtblB4TmYyUG1XQ3B1ZTdpWjBzLi53OHVrIn0.fvpf-lQdmYCEui8UheZgv6d76XN5BRlLBDhYnXye88VtHOaWDgqe_1cGws19a4XNfbXsZCouICqRIvC00vUcjZX030yQL-UWaioU5IdMUlFSlTscrHIX10EbCC5_d9jGwssurxi3hI-cNY7j8hMfppPcTk11Gl8Tl0R6SbaxR2Sxd77pHMtJMRMQSJjpn_JYwNIoMmWeZlLYPVTToiyCO8mYpg_K6bNbP2WJrTWLTWG4DMLY3vdtKp1ZN57CgEEaj1QPY5KKPbc-ffFqQ-UI-V3iUsrMwdDlQYWc5N_812LM_of_bjTiY0rlj0ajnY1xVwp7hOF2cS03mGkQvLLSBQ"&#13;
+        }</object-attribute>
+    </custom-object>
+
+    <custom-object type-id="ServiceMock" object-id="gaptech.profile.customers.all">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+            "externalCustomerId": "995c62243bb84b819f3e8cde9bb7b792",&#13;
+            "emailAddress": "haris@testJP.com",&#13;
+            "title": "Mr",&#13;
+            "firstName": "Haris",&#13;
+            "lastName": "GapJP",&#13;
+            "zipCode": "580-0015",&#13;
+            "nickName": "hary",&#13;
+            "registrationBrand": "GP",&#13;
+            "marketCode": "JP",&#13;
+            "accountType": "WEB",&#13;
+            "locale": "ja_JP",&#13;
+            "isActive": "true",&#13;
+            "createdBy": "995c62243bb84b819f3e8cde9bb7b792",&#13;
+            "creationDate": "2022-07-05T05:14:07.650Z",&#13;
+            "updatedDate": "2022-07-05T05:14:07.651Z",&#13;
+            "updatedBy": "995c62243bb84b819f3e8cde9bb7b792",&#13;
+            "isSpecialCare": "false",&#13;
+            "customerPhones": {&#13;
+                "phoneNumber": "0723340550",&#13;
+                "phoneType": "CELL"&#13;
+            }&#13;
+        }</object-attribute>
+    </custom-object>
+
+</custom-objects>

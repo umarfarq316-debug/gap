@@ -2,9 +2,22 @@
 
 
 module.exports = {
+    //service names
+    OAUTH_TOKEN_SERVICE: "gaptech.credentials.https.post",
+    OAUTH_USER_INFO_SERVICE: "gaptech.profile.customers.all",
+
+    //endpoints
+    OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
+
+    //headers
+    OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
+    OAUTH_REFRESH_TOKEN_GRANT_TYPE: "refresh_token",
+    OAUTH_TOKEN_APP_NAME: "SFCCGapJP",
+
     // content-types
     CONTENT_TYPE_URLENCODED: "application/x-www-form-urlencoded",
     CONTENT_TYPE_JSON: "application/json",
+    CONTENT_TYPE_XML: "application/xml",
     CONTENT_TYPE_MULTIPART: "multipart/form-data",
     CONTENT_TYPE_TEXT: "text/plain",
     CONTENT_TYPE_HTML: "text/html"

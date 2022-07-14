@@ -1,15 +1,19 @@
 "use strict";
 
+// API includes
 var LocalServiceRegistry = require("dw/svc/LocalServiceRegistry");
-var Logger = require("dw/system/Logger").getLogger("GapService");
+var Logger = require("dw/system/Logger").getLogger("GapService", "HTTPService");
 var Resource = require("dw/web/Resource");
+
+//Constants
+var { CONTENT_TYPE_JSON, CONTENT_TYPE_XML,
+    CONTENT_TYPE_URLENCODED } = require("*/cartridge/scripts/APIConstants");
 
 /** createRequest callback for a service
  * @param  {dw.svc.HTTPService} service Called service object
  * @param  {Object} data Called service passed data
  * @returns {String} request body
  */
-
 function createHttpRequest(service, data) {
     try {
         var { path, method, headers, body } = data;
@@ -28,9 +32,10 @@ function createHttpRequest(service, data) {
             service.setRequestMethod(method);
         }
 
-        return body ? JSON.stringify(body) : "";
+        return body;
     } catch (error) {
-        Logger.error(Resource.msgf("service.error", "errors", null, service.configuration.ID));
+        Logger.error(Resource.msgf("service.error." + service.configuration.ID, "errors", "{0}", error.toString()));
+
         return "";
     }
 }
@@ -51,6 +56,14 @@ function mockCall(service) {
     };
 }
 
+/**
+ * Constructs new GAPService instance with the given serviceName and applies the settings.
+ * GapService class uses LocalserviceRegistry to create the underlying dw service instance (can be accessed by GapService.svc)
+ *
+ * @param {String} serviceName
+ * @param {Object} settings
+ * @returns {GapService} GapService
+ */
 function GapService(serviceName, settings) {
     this.serviceName = serviceName;
     this.settings = settings || {};
@@ -74,52 +87,160 @@ function GapService(serviceName, settings) {
     this.setPath(this.settings.path);
     this.setRequestMethod(this.settings.method);
     this.setHeaders(this.settings.headers);
+    this.appendParams(this.settings.params);
+    this.setMaxRetry(this.settings.maxRetry);
+
     return this;
 }
 
+/**
+ * This method appends the given endpoint to the underlying dw service url
+ *
+ * @param {String} path
+ * @returns {GapService} GapService
+ */
 GapService.prototype.setPath = function (path) {
     if (!empty(path)) {
         var thisURL = this.svc.getURL();
         this.svc.setURL(thisURL + path);
         this.svcPath = path;
     }
+
     return this;
 };
 
+/**
+* This methods sets the request method to the underlying dw service instance
+
+ * @param {String} method
+ * @returns {GapService} GapService
+ */
 GapService.prototype.setRequestMethod = function (method) {
     if (!empty(method)) {
         this.svc.setRequestMethod(method);
     }
+
     return this;
 };
 
+/**
+ * This methods Adds HTTP headers to the underlying dw service instance
+ *
+ * @param {Object} headers
+ * @returns {GapService} GapService
+ */
 GapService.prototype.setHeaders = function (headers) {
     var self = this;
     if (!empty(headers)) {
         Object.keys(headers).forEach(function (header) {
             self.svc.addHeader(header, headers[header]);
         });
+        this.settings.headers = headers;
     }
+
     return this;
 };
 
+/**
+* Adds the QueryParams to the underlying dw service instance and this will be later appended to the URL
+ *
+ * @param {Object} params
+ * @returns {GapService} GapService
+ */
+GapService.prototype.appendParams = function (params) {
+    var self = this;
+    if (!empty(params)) {
+        Object.keys(params).forEach(function (key) {
+            self.svc.addParam(key, params[key]);
+        });
+        this.settings.params = params;
+    }
+
+    return this;
+};
+
+/**
+* Sets the maximum number of retries for the service.
+* If no values passed, the default value of 0 will be used.
+* @param {Number} maxRetry
+* @returns {GapService} GapService
+*/
+GapService.prototype.setMaxRetry = function (maxRetry) {
+    this.settings.maxRetry = maxRetry || 0;
+
+    return this;
+};
+
+/**
+ * Prepares the request body before making actual call to the underlying dw service.
+ * This converts the request body into the required format for the service call based on the content type set.
+ *
+ * @param {Object} data
+ * @return {Object} requestData
+ */
+GapService.prototype.prepareRequestData = function (data) {
+    var requestData = data || {};
+    try {
+        var rawBody = !empty(requestData) && !empty(requestData.body) ? requestData.body : "";
+        var contentType = this.settings.headers ? this.settings.headers["Content-Type"] : null;
+
+        switch (contentType) {
+            case CONTENT_TYPE_JSON:
+                requestData.body = JSON.stringify(rawBody);
+                break;
+
+            case CONTENT_TYPE_XML:
+                requestData.body = new XML(rawBody).toXMLString(); //eslint-disable-line
+                break;
+
+            case CONTENT_TYPE_URLENCODED:
+                requestData.body = Object.keys(requestData.body).map(function (key) {
+                    return encodeURIComponent(key) + "=" + encodeURIComponent(requestData.body[key]);
+                }).join("&");
+                break;
+
+            default:
+                requestData.body = rawBody || "";
+                break;
+        }
+    } catch (error) {
+        Logger.error(error);
+        requestData.body = "";
+    }
+
+    return requestData;
+};
+
+/**
+* Calls the underlying dw service.
+ *
+ * @param {Object} data
+ * @returns {GapService} GapService
+ */
 GapService.prototype.send = function (data) {
     this.response = null;
     this.error = null;
     var errorMessage = "";
     try {
-        var result = this.svc.call(data);
+        var finalRequestData = this.prepareRequestData(data);
+        var result = this.svc.call(finalRequestData);
+
+        //checks if http response is OK, then returns the response object
         if (result.isOk()) {
             this.response = result.object;
+        } else if (this.settings.maxRetry > 0) {//if service call failed and maxRetry count is not 0, then calls the service again
+            this.settings.maxRetry--;
+
+            return this.send(data);
         }
 
         if (result.errorMessage) {
             errorMessage = result.errorMessage;
             Logger.error(errorMessage);
         }
-    } catch (error) {
-        errorMessage = Resource.msgf("service.generalerror", "error", null, this.serviceName);
-        Logger.error(errorMessage + "\r\n" + error);
+    } catch (e) {
+        errorMessage = Resource.msgf("service.error." + this.serviceName, "errors", "{0}", e.toString());
+        Logger.error(errorMessage);
     }
 
     if (!empty(errorMessage)) {
@@ -129,14 +250,21 @@ GapService.prototype.send = function (data) {
     return this;
 };
 
+/**
+ * This method parses the JSON response into ES object.
+ *
+ * @returns {Object}
+ */
 GapService.prototype.parseJSON = function () {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     if (this.error != null) {
         return {};
     }
+
     return JSONHelper.parse(this.response);
 };
 
+// global exports
 module.exports = {
     createInstance: function (serviceName, settings, method) {
         var svcSettings = settings || {};
