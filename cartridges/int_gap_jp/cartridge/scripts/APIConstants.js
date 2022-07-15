@@ -6,6 +6,7 @@ module.exports = {
     OAUTH_TOKEN_SERVICE: "gaptech.credentials.https.post",
     OAUTH_USER_INFO_SERVICE: "gaptech.profile.customers.all",
     ORDER_NUMBER_SERVICE: "gaptech.orders.https.all",
+    CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",

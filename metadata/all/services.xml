@@ -19,6 +19,12 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.vault.vaultid.post.credential">
+        <url>https://stage.api.gap.com/commerce/vault/vault-ids</url>
+        <user-id/>
+        <password masked="true">********</password>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.credentials.https.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -50,6 +56,16 @@
         <custom-attributes>
             <custom-attribute attribute-id="maxRetryCalls">1</custom-attribute>
         </custom-attributes>
+    </service-profile>
+
+     <service-profile service-profile-id="gaptech.vault.vaultid.post.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
     </service-profile>
 
     <service service-id="gaptech.credentials.https.post">
@@ -84,4 +100,16 @@
         <profile-id>gaptech.orders.https.all.profile</profile-id>
         <credential-id>gaptech.orders.https.all.credential</credential-id>
     </service>
+
+    <service service-id="gaptech.vault.vaultid.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-vaultid</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.vault.vaultid.post.profile</profile-id>
+        <credential-id>gaptech.vault.vaultid.post.credential</credential-id>
+    </service>
+
 </services>

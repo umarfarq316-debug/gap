@@ -1,0 +1,12 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.gaptech_credit_card",
+            "script": "./cartridge/scripts/hooks/payment/processor/GAPTECH_CREDIT_CARD"
+        },
+        {
+            "name": "app.payment.form.processor.gaptech_credit_card",
+            "script": "./cartridge/scripts/hooks/payment/processor/gaptech_credit_form_processor"
+        }
+    ]
+}
