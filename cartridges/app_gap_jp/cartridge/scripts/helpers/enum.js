@@ -18,5 +18,8 @@ module.exports = {
             name: "Size",
             model: "*/cartridge/models/search/attributeRefinementValue/size"
         }
+    },
+    Order: {
+        INVALID_ORDER_NUMBER: 0
     }
 };

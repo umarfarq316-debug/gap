@@ -166,7 +166,18 @@ GapService.prototype.appendParams = function (params) {
 * @returns {GapService} GapService
 */
 GapService.prototype.setMaxRetry = function (maxRetry) {
-    this.settings.maxRetry = maxRetry || 0;
+    var retryCount = maxRetry;
+
+    // checks if value set while creating service callback, if not then get value from service profile configuration.
+    if (empty(retryCount)) {
+        var svcProfile = this.svc.configuration.profile;
+
+        // checks if max retry value set in service profile, if not, then defaults to 0.
+        retryCount = "maxRetryCalls" in svcProfile.custom
+            && !empty(svcProfile.custom.maxRetryCalls) ? svcProfile.custom.maxRetryCalls : 0;
+    }
+
+    this.settings.maxRetry = retryCount;
 
     return this;
 };

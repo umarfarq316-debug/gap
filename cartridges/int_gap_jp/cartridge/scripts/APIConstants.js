@@ -2,14 +2,16 @@
 
 
 module.exports = {
-    //service names
+    // service names
     OAUTH_TOKEN_SERVICE: "gaptech.credentials.https.post",
     OAUTH_USER_INFO_SERVICE: "gaptech.profile.customers.all",
+    ORDER_NUMBER_SERVICE: "gaptech.orders.https.all",
 
-    //endpoints
+    // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
+    ORDER_NUMBER_ENDPOINT: "/order-numbers",
 
-    //headers
+    // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
     OAUTH_REFRESH_TOKEN_GRANT_TYPE: "refresh_token",
     OAUTH_TOKEN_APP_NAME: "SFCCGapJP",

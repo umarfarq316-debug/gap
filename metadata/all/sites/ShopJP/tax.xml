@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tax xmlns="http://www.demandware.com/xml/impex/tax/2007-02-14">
+    <tax-classes>
+        <tax-class class-id="A1">
+            <display-name>A1</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="A2">
+            <display-name>A2</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="A3">
+            <display-name>A3</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="C1">
+            <display-name>C1</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="C2" default="true">
+            <display-name>C2</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="HA">
+            <display-name>HA</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="S5">
+            <display-name>S5</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="S7">
+            <display-name>S7</display-name>
+            <description/>
+        </tax-class>
+
+        <tax-class class-id="Standard">
+            <display-name>Standard</display-name>
+            <description/>
+        </tax-class>
+
+    </tax-classes>
+    <tax-jurisdictions>
+        <tax-jurisdiction jurisdiction-id="JP" default="true">
+            <display-name>Japan</display-name>
+            <address-mappings>
+                <address-mapping key1="JP" key2="-"/>
+            </address-mappings>
+        </tax-jurisdiction>
+
+    </tax-jurisdictions>
+    <tax-rates>
+        <tax-rate jurisdiction-id="JP" class-id="C1">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="S7">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="A2">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="A1">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="S5">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="A3">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="HA">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="Standard">0.1</tax-rate>
+
+        <tax-rate jurisdiction-id="JP" class-id="C2">0.1</tax-rate>
+
+    </tax-rates>
+</tax>
