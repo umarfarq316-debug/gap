@@ -19,6 +19,10 @@
         .custom-select {
             top: rem-calc(-1);
         }
+
+        .svg-icon-sort .bi-arrow-down-up {
+            color: $ivory;
+        }
     }
 }
 
@@ -44,4 +48,8 @@
 
 .header-bar .result-count {
     color: $warm-gray;
+}
+
+.sort-by-arrows {
+    color: $ivory;
 }

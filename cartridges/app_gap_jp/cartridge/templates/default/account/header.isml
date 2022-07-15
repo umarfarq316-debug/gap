@@ -4,7 +4,7 @@
             <span class="user-message">${Resource.msg('link.header.login', 'account', null)}</span>
         </a>
     <iselse>
-        <a href="${URLUtils.https('Account-Show')}" role="button" aria-label="${Resource.msg('link.header.myaccount', 'account', null)}" title="${Resource.msg('link.header.myaccount', 'account', null)}">
+        <a href="${URLUtils.https('Account-Show')}" class="my-account-btn" role="button" aria-label="${Resource.msg('link.header.myaccount', 'account', null)}" title="${Resource.msg('link.header.myaccount', 'account', null)}">
             <span class="user-message">${Resource.msg('link.header.myaccount', 'account', null)}</span>
         </a>
     </isif>

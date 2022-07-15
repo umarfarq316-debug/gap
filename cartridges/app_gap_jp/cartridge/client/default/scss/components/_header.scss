@@ -59,6 +59,7 @@ header {
             a {
                 color: $white;
                 text-decoration: underline;
+                font-weight: 500;
             }
 
             ul {
@@ -84,9 +85,14 @@ header {
                 text-align: center;
                 width: rem-calc(120);
                 padding: 0 5px;
+                font-family: $font-lynstone;
 
                 a {
                     text-decoration: none;
+                }
+
+                .my-account-btn {
+                    line-height: rem-calc(16);
                 }
             }
         }
@@ -105,7 +111,8 @@ header {
         .header-promotion .overlay-dialog-trigger {
             color: $white;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 400;
+            font-family: $font-lynstone;
 
             span {
                 text-decoration: underline;

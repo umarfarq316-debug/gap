@@ -1,6 +1,6 @@
 <isif condition="${pdict.productSearch.productIds.length > 0}">
     <div class="sort-by">
-        <isinlinesvg svg_src="icon-sort" svg_width="24" />
+        <isinlinesvg svg_src="icon-sort" class="icon-sort" svg_width="24" />
         <select name="sort-order" class="sort-by-list custom-select" aria-label="${Resource.msg('label.sort.by', 'search', null)}">
             <option value="${option.url}" data-id="${option.id}" disabled selected hidden>
                 <isprint value="${Resource.msg('label.sort.by', 'search', null)}" encoding="off" />
