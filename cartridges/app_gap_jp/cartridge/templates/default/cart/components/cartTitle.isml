@@ -1,0 +1,5 @@
+<div class="container">
+    <h1 class="cart-page-title">
+        <isprint value="${Resource.msg('title.cart','cart',null)}" />
+    </h1>
+</div>
