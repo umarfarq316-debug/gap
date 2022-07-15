@@ -63,7 +63,7 @@
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
         <rate-limit-millis>0</rate-limit-millis>
-        <cb-enabled>true</cb-enabled>
+        <cb-enabled>false</cb-enabled>
         <cb-calls>0</cb-calls>
         <cb-millis>0</cb-millis>
     </service-profile>
@@ -106,7 +106,7 @@
         <enabled>true</enabled>
         <log-prefix>gaptech-vaultid</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
-        <force-prd-enabled>true</force-prd-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.vault.vaultid.post.profile</profile-id>
         <credential-id>gaptech.vault.vaultid.post.credential</credential-id>
