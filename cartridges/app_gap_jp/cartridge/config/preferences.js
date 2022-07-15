@@ -14,5 +14,8 @@ module.exports = {
     plpBackButtonLimit: 10,
     minTermLength: 1,
     imageSize: "hi-res",
-    maxSuggestions: 5
+    maxSuggestions: 5,
+    maxProductSuggestions: 7,
+    maxProductSuggestionsForDesktop: 6,
+    maxProductSuggestionsForMobile: 4
 };

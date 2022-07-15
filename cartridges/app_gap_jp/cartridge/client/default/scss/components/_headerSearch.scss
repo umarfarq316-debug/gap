@@ -1,3 +1,5 @@
+@import "./loaderSkeleton";
+
 .site-search {
     position: relative;
     background-color: $header-search-bg;
@@ -30,10 +32,75 @@
 
 .suggestions-wrapper {
     position: absolute;
+    background-color: $white;
+    right: 0;
+    top: rem-calc(56);
+    z-index: 1;
 
     @include media-breakpoint-down(lg) {
         top: rem-calc(57);
         width: 100%;
+    }
+
+    .suggestions {
+        border: 0;
+
+        @include media-breakpoint-down(lg) {
+            top: 0;
+        }
+
+        .suggest-product-grid {
+            width: 60%;
+
+            @include media-breakpoint-down(lg) {
+                width: 100%;
+            }
+
+            .header {
+                color: $menu-gray;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                padding-left: rem-calc(16);
+
+                @include media-breakpoint-down(lg) {
+                    padding-left: 0;
+                }
+            }
+        }
+
+        .search-results {
+            width: 40%;
+
+            @include media-breakpoint-down(md) {
+                width: 100%;
+            }
+
+            .header {
+                color: $menu-gray;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                margin-bottom: rem-calc(8);
+                margin-left: rem-calc(-75);
+
+                @include media-breakpoint-down(md) {
+                    margin-left: rem-calc(-15);
+                }
+            }
+        }
+    }
+
+    .view-all-search-results {
+        margin-bottom: rem-calc(40);
+        margin-top: rem-calc(10);
+
+        a {
+            color: $nero;
+            line-height: rem-calc(24);
+            padding: rem-calc(8 12);
+            border: rem-calc(2) solid $nero;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
     }
 }
 
@@ -107,6 +174,27 @@
     }
 }
 
+.navbar-header {
+    .search-link {
+        .modal-dialog {
+            .backspace-icon {
+                right: 18%;
+                top: rem-calc(25);
+
+                @include media-breakpoint-between(sm, lg) {
+                    right: 10%;
+                }
+            }
+
+            .reset-button {
+                @include media-breakpoint-between(sm, lg) {
+                    display: none !important;
+                }                    
+            }
+        }
+    }
+}
+
 .suggestions {
     display: flex;
     flex-direction: row;
@@ -148,6 +236,11 @@
         .list {
             padding: 0;
             list-style-type: none;
+
+            li {
+                min-height: rem-calc(308);
+                padding: rem-calc(8 4 16 4);
+            }
         }
 
         .link {
@@ -166,8 +259,29 @@
             padding-bottom: 0.938em;
         }
 
-        .name {
+        div.name {
             margin-top: 0.313em;
+            color: $davy;
+            padding: 0;
+            margin-left: rem-calc(-35);
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+            font-family: $font-helvetica-neue;
+            
+            span.svg-icon-search {
+                position: relative;
+                top: 0;
+                left: 0;
+
+                @include media-breakpoint-down(lg) {
+                    top: rem-calc(-3);
+                }
+            }
+
+            a {
+                text-decoration: none;
+                margin-left: rem-calc(12);
+            }
         }
 
         .ellipsis {
@@ -189,6 +303,38 @@
     .container {
         list-style-type: none;
     }
+
+    .product-tile {
+        .tile-body {
+            span.icon {
+                color: $cyan-blue;
+                position: relative;
+                top: 0;
+                left: 0;
+            }
+
+            .pdp-link {
+                a {
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                }
+            }
+
+            .price {
+                .range {
+                    line-height: rem-calc(20);
+                }
+
+                .sales {
+                    font-size: rem-calc(14);
+                }                
+            }
+
+            .ratings {
+                padding: 0;
+            }
+        }
+    }    
 }
 
 .more-below {

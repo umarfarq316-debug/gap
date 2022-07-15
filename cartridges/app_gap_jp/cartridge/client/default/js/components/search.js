@@ -1,6 +1,8 @@
 "use strict";
 
 var debounce = require("lodash/debounce");
+var SkeletonLoader = require("../util/skeletonLoader");
+var suggestionsLoader = new SkeletonLoader(SkeletonLoader.SEARCH_SUGGESTION);
 var endpoint = $(".suggestions-wrapper").data("url");
 var minChars = 1;
 var UP_KEY = 38;
@@ -128,7 +130,7 @@ function positionSuggestions(scope) {
 function processResponse(response) {
     var $suggestionsWrapper = getSuggestionsWrapper(this).empty();
 
-    $.spinner().stop();
+    suggestionsLoader($suggestionsWrapper).stop();
 
     if (typeof (response) !== "object") {
         $suggestionsWrapper.append(response).show();
@@ -159,14 +161,18 @@ function processResponse(response) {
  */
 function getSuggestions(scope) {
     if ($(scope).val().length >= minChars) {
-        $.spinner().start();
+        var $suggestionsWrapper = getSuggestionsWrapper(scope);
+        var mobileSearch = isMobileSearch(scope);
+        var searchURL = endpoint + encodeURIComponent($(scope).val()) + "&mobile=" + mobileSearch;
+        suggestionsLoader($suggestionsWrapper).start();
+
         $.ajax({
             context: scope,
-            url: endpoint + encodeURIComponent($(scope).val()),
+            url: searchURL,
             method: "GET",
             success: processResponse,
             error: function () {
-                $.spinner().stop();
+                suggestionsLoader($suggestionsWrapper).stop();
             }
         });
     } else {
@@ -231,10 +237,22 @@ module.exports = function () {
 
     $("body").on("click", function (e) {
         // hide default suggestions on click outside the search div
-        if ($(e.target).is(".suggestions-wrapper") || $(e.target).is(".header-search-input")) {
+        if ($(e.target).is(".suggestions-wrapper")
+            || $(e.target).is(".header-search-input")
+            || $(e.target).is(".backspace")) {
             return;
         }
         $(".suggestions-wrapper").addClass("d-none");
+    });
+
+    var searchInput = $(".modal-search.header-search-input");
+    // Adding backspace-icon for mobile search on key press
+    searchInput.on("keyup", function () {
+        if (searchInput.val().length > 0) {
+            $(".backspace-icon").removeClass("d-none");
+        } else {
+            $(".backspace-icon").addClass("d-none");
+        }
     });
 
     $(".svg-icon-search.search-svg-icon").on("click", function (e) {

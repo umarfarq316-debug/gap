@@ -141,13 +141,24 @@ header {
         .suggestions-wrapper {
             .suggestions {
                 width: 800px;
+                padding: rem-calc(32);
 
                 @include media-breakpoint-down(lg) {
                     width: 100%;
+                    padding: rem-calc(16);
+                    top: rem-calc(2) !important;
+                }
+
+                @include media-breakpoint-between(sm, lg) {
+                    flex-direction: column-reverse;
                 }
 
                 .search-results {
                     margin-left: rem-calc(15);
+
+                    @include media-breakpoint-down(lg) {
+                        margin-left: 0;
+                    }
                 }
             }
         }
