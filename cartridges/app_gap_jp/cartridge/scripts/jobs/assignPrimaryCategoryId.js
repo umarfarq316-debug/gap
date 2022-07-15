@@ -39,9 +39,14 @@ function assignPrimaryCategoryId() {
             }
 
             if (category) {
+                // assign the primary category id to the custom attribute
                 product.custom.primaryCategoryId = category.getID();
-                numberOfUpdatedProducts += 1;
+            } else {
+                // empty it if there is no primary category assignment
+                product.custom.primaryCategoryId = "";
             }
+
+            numberOfUpdatedProducts += 1;
         });
     }
 
