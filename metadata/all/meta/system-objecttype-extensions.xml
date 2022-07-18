@@ -6358,14 +6358,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="ctaAsLink">
                 <display-name xml:lang="x-default">Display CTA as a link</display-name>
                 <type>boolean</type>
-                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="textHeading">
                 <display-name xml:lang="x-default">Text Heading</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
-                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
@@ -6373,7 +6371,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">View Button Link</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
-                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
