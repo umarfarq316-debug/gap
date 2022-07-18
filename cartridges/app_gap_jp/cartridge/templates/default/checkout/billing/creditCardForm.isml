@@ -72,6 +72,7 @@
                 <isprint value=${creditFields.expirationYear.attributes} encoding="off"/>
                 autocomplete="cc-exp-year"
                 aria-describedby="expirationYearInvalidMessage"
+                data-missing-error="${Resource.msg('payment.card.year.missing','forms',null)}"
             >
                 <option value="${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].htmlValue}">${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].label}</option>
                 <isloop items=${pdict.expirationYears} var="year">
