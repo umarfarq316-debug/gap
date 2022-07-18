@@ -123,7 +123,7 @@ module.exports = {
             checkValid(form);
         });
 
-        $("form").on("change", function () { console.log($(this));
+        $("form").on("change", function () {
             checkValid($(this));
         });
     },
