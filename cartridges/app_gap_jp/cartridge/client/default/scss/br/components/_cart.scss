@@ -2,7 +2,7 @@
     font-family: $font-primary;
     font-weight: 350;
     color: $ivory;
-    margin-top: rem-calc(120);
+    margin-top: rem-calc(16);
 }
 
 .empty-cart {
@@ -31,12 +31,21 @@
     }
 }
 
+.product-carousel {
+    .carousel-title {
+        .title {
+            font-family: $font-primary;
+            color: $ivory;
+        }
+    }
+}
+
 @include media-breakpoint-down(sm) {
     .cart-page-title {
         font-weight: 350;
         font-size: rem-calc(23);
         line-height: rem-calc(32);
-        margin-top: rem-calc(60);
+        margin-top: rem-calc(8);
     }
 
     .empty-cart {

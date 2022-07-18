@@ -64,7 +64,12 @@
 
         <isinclude template="cart/cartRemoveCouponModal"/>
     </isif>
+    <!---recently wiewed section--->
     <div class="container">
-        <isslot id="cart-recommendations-m" description="Recommended products" context="global" />
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
+        <iselse>
+            <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
+        </isif>
     </div>
 </isdecorate>

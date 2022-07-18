@@ -6377,6 +6377,22 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="carouselSizeDesktop">
+                <display-name xml:lang="x-default">Carousel Size for Desktop</display-name>
+                <description xml:lang="x-default">Indicates the number of product tile shown in recommendations for desktop.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="carouselSizeMobile">
+                <display-name xml:lang="x-default">Carousel Size for Mobile</display-name>
+                <description xml:lang="x-default">Indicates the number of product tile shown in recommendations for mobile.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="custom">
@@ -6384,6 +6400,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="viewAllLink"/>
                 <attribute attribute-id="ctaAsLink"/>
                 <attribute attribute-id="textHeading"/>
+                <attribute attribute-id="carouselSizeDesktop"/>
+                <attribute attribute-id="carouselSizeMobile"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
