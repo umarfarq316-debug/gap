@@ -17,6 +17,13 @@
     }
 }
 
+.card-number-wrapper {
+    &::after {
+        background-image: none;
+        top: 10px;
+    }
+}
+
 .payment-summary,
 .shipping-summary {
     margin-bottom: rem-calc(16);
