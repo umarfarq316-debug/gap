@@ -6,12 +6,12 @@ var URLUtils = require("dw/web/URLUtils");
 var preferences = require("*/cartridge/config/preferences");
 var ProductSortOptions = require("*/cartridge/models/search/productSortOptions");
 var urlHelper = require("*/cartridge/scripts/helpers/urlHelpers");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
 var ACTION_ENDPOINT = "Search-Show";
 var ACTION_ENDPOINT_AJAX = "Search-ShowAjax";
 var DEFAULT_PAGE_SIZE = preferences.defaultPageSize ? preferences.defaultPageSize : 12;
 var nextStart = 0;
-
 
 /**
  * Generates URL that removes refinements, essentially resetting search criteria
@@ -55,11 +55,10 @@ function isRefinementApplied(productSearch, definition) {
  * @param {dw.catalog.ProductSearchRefinements} refinements - Search refinements
  * @param {ArrayList.<dw.catalog.ProductSearchRefinementDefinition>} refinementDefinitions - List of
  *     product serach refinement definitions
- * @return {Refinement[]} - List of parsed refinements
+ * @return {ArrayList.<dw.catalog.ProductSearchRefinementDefinition>} - List of parsed refinements
  */
 function getRefinementsWithSortOrder(productSearch, refinements, refinementDefinitions) {
     var ArrayList = require("dw/util/ArrayList");
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var isCategorySearch = productSearch.categorySearch;
     var refinementSortOrder = isCategorySearch ? preferenceHelper.getBrandValueFromJson("plpRefinementSortOrder") : preferenceHelper.getBrandValueFromJson("searchRefinementSortOrder");
 
@@ -69,7 +68,7 @@ function getRefinementsWithSortOrder(productSearch, refinements, refinementDefin
         collections.forEach(refinementDefinitions, function (definition) {
             var position = refinementSortOrder.indexOf(definition.displayName);
 
-            if (isCategorySearch) {
+            if (isCategorySearch && definition.attributeID != preferences.gapTechSizeIDsAttrID) {
                 // refinements definitions for category or plp page
                 sortedFilterList.add({
                     definition: definition,
@@ -105,9 +104,11 @@ function getRefinementsWithSortOrder(productSearch, refinements, refinementDefin
  * @param {dw.catalog.ProductSearchRefinements} refinements - Search refinements
  * @param {ArrayList.<dw.catalog.ProductSearchRefinementDefinition>} refinementDefinitions - List of
  *     product serach refinement definitions
- * @return {Refinement[]} - List of parsed refinements
+ * @return {ArrayList.<dw.catalog.ProductSearchRefinementDefinition>} - List of parsed refinements
  */
 function getRefinements(productSearch, refinements, refinementDefinitions) {
+    var sizeRefinementsFactory = require("*/cartridge/scripts/factories/sizeRefinements");
+    var gapTechSizeValuesAttrID = preferences.gapTechSizeValuesAttrID;
     // get refinements in sort order according to site preference
     refinementDefinitions = getRefinementsWithSortOrder(productSearch, refinements, refinementDefinitions);
 
@@ -115,7 +116,15 @@ function getRefinements(productSearch, refinements, refinementDefinitions) {
         // check if refinement is from refinementDefinitions or sortedFilterList, for sortedFilterList get refinement as refinement.definition
         var definition = "position" in refinement ? refinement["definition"] : refinement;
         var refinementValues = refinements.getAllRefinementValues(definition);
-        var values = searchRefinementsFactory.get(productSearch, definition, refinementValues);
+
+        // get refinements values
+        var values = null;
+        if (definition.attributeID == gapTechSizeValuesAttrID) {
+            // get size refinement values object by parsing gapTechSizeValue (e.g 3b07aa86374dd9a3845e8e4fbf88d6e9|Bottoms|size|Regular|6/7|S)
+            values = sizeRefinementsFactory.get(productSearch, definition, refinementValues);
+        } else {
+            values = searchRefinementsFactory.get(productSearch, definition, refinementValues);
+        }
 
         return {
             displayName: definition.displayName,
@@ -125,6 +134,7 @@ function getRefinements(productSearch, refinements, refinementDefinitions) {
             isPromotionRefinement: definition.promotionRefinement,
             values: values,
             isApplied : isRefinementApplied(productSearch, definition),
+            isSizeValueRefinement: definition.attributeID == gapTechSizeValuesAttrID
         };
     });
 }

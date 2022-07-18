@@ -1,21 +1,25 @@
 "use strict";
 
-// TODO: wire minTermLength to cartridges/app_gap_jp/cartridge/client/default/js/components/search.js
-// minTermLength value here should be the same as minChars at line # 5 in search.js
-// should also be in sync with BM > Merchant Tools >  Search >  Search Indexes > Language Options
-// default is set to 1 but can be edited upto a value of 5 as in BM
+/**
+ * @config preferences.js
+ * config file for preferences, parameters and initial settings
+ */
 
-var Site = require("dw/system/Site");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
 module.exports = {
     maxOrderQty: 10,
-    defaultPageSize: Site.current.preferences.custom.defaultPageSize,
+    defaultPageSize: preferenceHelper.getValue("defaultPageSize"),
     plpBackButtonOn: true,
     plpBackButtonLimit: 10,
     minTermLength: 1,
     imageSize: "hi-res",
+    // search suggestions customization
     maxSuggestions: 5,
     maxProductSuggestions: 7,
     maxProductSuggestionsForDesktop: 6,
-    maxProductSuggestionsForMobile: 4
+    maxProductSuggestionsForMobile: 4,
+    // size refinements attribute Ids
+    gapTechSizeIDsAttrID: preferenceHelper.getValue("gapTechSizeRefinementIDsAttributeID"),
+    gapTechSizeValuesAttrID: preferenceHelper.getValue("gapTechSizeRefinementValuesAttributeID")
 };

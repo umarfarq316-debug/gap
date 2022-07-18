@@ -1,0 +1,45 @@
+<iscomment> Size Variant Description - e.g Regular </iscomment>
+<span class="size-variant-description">
+    <isprint value="${refinementValue.displayName}" />
+</span>
+
+
+<iscomment> Size Category Variant - e.g Tops (size) </iscomment>
+<isloop items="${refinementValue.refinementCategories}" var="refinementCategories">
+    <div class="size-category">
+        <span class="size-refinement-category-name">
+            <isprint value="${refinementCategories.refinementCategoryName}" />
+            <isif condition="${refinementCategories.showRefinementCategorySecondaryName && refinementCategories.refinementCategorySecondaryName}">
+                <span class="label">
+                    <isprint value="${Resource.msgf('label.size.refinement.dimension.name', 'search', null, refinementCategories.refinementCategorySecondaryName)}" />
+                </span>
+            </isif>
+        </span>
+
+        <div class="swatches swatches_size facet_swatches p-1" data-component="size-swatches" aria-labeledby="label-for-size">
+            <ul>
+                <isloop items="${refinementCategories.refinementValues}" var="refinementValue">
+                    <li class="size-list">
+                        <div class="size-btn">
+                            <input type="checkbox" id="gapIncSizeFacetIds_${refinementValue.id}"
+                                name="${refinementValue.value}"
+                                data-href="${refinementValue.url}"
+                                value="${refinementValue.value}"
+                                <isif condition="${!refinementValue.selectable}">disabled</isif>
+                                <isif condition="${refinementValue.selected}">checked</isif>>
+
+                            <label class="size-label" for="gapIncSizeFacetIds_${refinementValue.id}">
+                                <isprint value="${refinementValue.value}" encoding="off" />
+                                <isif condition="${refinementValue.subValue && empty(refinementValue.value)}">
+                                    <span class="swatch-sub-value">
+                                        <isprint value="${refinementValue.subValue}" />
+                                    </span>
+                                </isif>
+                            </label>
+                        </div>
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+    </div>
+</isloop>

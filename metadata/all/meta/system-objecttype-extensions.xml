@@ -5982,6 +5982,22 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapTechSizeRefinementIDsAttributeID">
+                <display-name xml:lang="x-default">Gap size Refinement IDs Attribute ID</display-name>
+                <description xml:lang="x-default">Mention the size refinement attribute ID for refinements where the gap Tech Size ID (e.g 3b07aa86374dd9a3845e8e4fbf88d6e9) information is stored on product level.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapTechSizeRefinementValuesAttributeID">
+                <display-name xml:lang="x-default">Gap size Refinement Values Attribute ID</display-name>
+                <description xml:lang="x-default">Mention the size refinement attribute ID for refinements where the gap Tech Size Value(e.g "3b07aa86374dd9a3845e8e4fbf88d6e9|Bottoms|size|Regular|6/7|S" ) information is stored on product level.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="slideshoweffect">
                 <display-name xml:lang="x-default">Slide Slow effect</display-name>
                 <description xml:lang="x-default">Please visit http://jquery.malsup.com/cycle/browser.html for complete visual effects</description>
@@ -6280,6 +6296,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="defaultPopularSearchTerms"/>
                 <attribute attribute-id="searchRefinementSortOrder"/>
                 <attribute attribute-id="plpRefinementSortOrder"/>
+                <attribute attribute-id="gapTechSizeRefinementValuesAttributeID"/>
+                <attribute attribute-id="gapTechSizeRefinementIDsAttributeID"/>
             </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>

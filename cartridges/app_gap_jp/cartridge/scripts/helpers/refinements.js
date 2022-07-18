@@ -41,6 +41,25 @@ module.exports = {
         }
     },
     /**
+     * @method getSelectedSizes
+     * @description Returns the selected size refinements for the current search.
+     * @param {Object} refinement
+     * @return {ArrayList} - List of selected size Refinements
+     */
+    getSelectedSizes: function (refinement) {
+        var ArrayList = require("dw/util/ArrayList");
+        var selectedSizeValues = new ArrayList();
+        refinement.values.filter(function (item) {
+            item.refinementCategories.filter(function (sizeRefinementCategory) {
+                var selectedValue = sizeRefinementCategory.refinementValues.filter(function (refinementValue) {
+                    return refinementValue.selected;
+                });
+                selectedSizeValues.add(selectedValue);
+            });
+        });
+        return selectedSizeValues;
+    },
+    /**
      * @method getSelectedRefinements
      * @description Returns the selected refinements for the current search.
      * @param {Array.<CategoryRefinementValue|AttributeRefinementValue|PriceRefinementValue>} refinements
@@ -48,12 +67,18 @@ module.exports = {
      */
     getSelectedRefinements: function (refinements) {
         var selectedRefinements = [];
+        var selectedValues = [];
 
         for (var refinement of refinements) {
             if (refinement.isCategoryRefinement) {
                 this.getSelectedRefinementsForCategories(refinement.values, selectedRefinements);
             } else {
-                var selectedValues = refinement.values.filter(function (value) { return value.selected; });
+                if (refinement.isSizeValueRefinement) {
+                    // get selected size values for size value refinement
+                    selectedValues = this.getSelectedSizes(refinement);
+                } else {
+                    selectedValues = refinement.values.filter(function (value) { return value.selected; });
+                }
 
                 if (selectedValues.length) {
                     selectedRefinements.push.apply(selectedRefinements, selectedValues);

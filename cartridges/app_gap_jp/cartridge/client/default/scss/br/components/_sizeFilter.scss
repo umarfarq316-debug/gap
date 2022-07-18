@@ -1,0 +1,17 @@
+.size-category {
+    input:checked ~ .size-label {
+        background-color: $ivory;
+        color: $white;
+        border: 0;
+    }
+
+    .size-refinement-category-name {
+        font-family: $font-primary;
+        color: $ivory;
+    }
+}
+
+.size-variant-description {
+    font-family: $font-primary;
+    color: $ivory;
+}

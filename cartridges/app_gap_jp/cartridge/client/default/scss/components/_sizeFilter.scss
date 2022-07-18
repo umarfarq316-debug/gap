@@ -1,0 +1,61 @@
+.size-category {
+    display: block;
+
+    .size-refinement-category-name {
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        color: $menu-gray;
+    }
+
+    ul {
+        margin-left: rem-calc(-15);
+    }
+
+    input:checked ~ .size-label {
+        background-color: $prussian-blue;
+        color: $white;
+        border: 0;
+    }
+
+    .size-list {
+        box-sizing: border-box;
+        list-style-type: none;
+        display: inline-block !important;
+        margin-top: 0 !important;
+        margin-right: -5.8px;
+
+        .size-label {
+            background-color: $white;
+            border: rem-calc(1) solid $bright-gray;
+            border-radius: rem-calc(8);
+            padding: rem-calc(8);
+            gap: rem-calc(10);
+            font-family: $font-primary;
+            font-style: normal;
+            font-weight: 400;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+            text-align: center;
+            color: $tundora;
+        }
+
+        input {
+            position: absolute;
+            display: none;
+        }
+    }
+}
+
+.size-variant-description {
+    font-family: $font-primary;
+    font-style: normal;
+    font-weight: 400;
+    font-size: rem-calc(14);
+    line-height: rem-calc(24);
+    color: $menu-gray;
+}
+
+
