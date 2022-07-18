@@ -213,6 +213,20 @@ function updatePriceRefinementUrl($this, event) {
     return updateProductGrids($this, event);
 }
 
+/**
+ * Update sort option URLs from Ajax response
+ *
+ * @param {string} response - Ajax response HTML code
+ * @return {undefined}
+ */
+function updateSortOptions(response) {
+    var $tempDom = $("<div>").append($(response));
+    var sortOptions = $tempDom.find(".grid-footer").data("sort-options").options;
+    sortOptions.forEach(function (option) {
+        $("option." + option.id).val(option.url);
+    });
+}
+
 Object.assign(search, {
     filter: function () {
         // Display refinements bar when Menu icon clicked
@@ -253,6 +267,31 @@ Object.assign(search, {
                 });
         // Initializes the slider for price filter
         initPriceFilterSlider();
+    },
+    showMore: function () {
+        // Show more products
+        $(".container").on("click", ".show-more button", function (e) {
+            e.stopPropagation();
+            var showMoreUrl = $(this).data("url");
+            var containerRef = $(this).closest(".grid-footer");
+            e.preventDefault();
+
+            $.spinner().start();
+            $(this).trigger("search:showMore", e);
+            $.ajax({
+                url: showMoreUrl,
+                data: { selectedUrl: showMoreUrl },
+                method: "GET",
+                success: function (response) {
+                    containerRef.replaceWith(response);
+                    updateSortOptions(response);
+                    $.spinner().stop();
+                },
+                error: function () {
+                    $.spinner().stop();
+                }
+            });
+        });
     }
 });
 

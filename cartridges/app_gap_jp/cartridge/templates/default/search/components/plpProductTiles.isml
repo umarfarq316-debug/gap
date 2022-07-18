@@ -26,12 +26,7 @@
             </div>
         </isif>
         <iscomment>  No. of tiles to be displayed  </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage.absURL && subCategoryCustom.productGridBannerPosition}">
-            <isset name="tilesLimit" value="${pageSize >= productSearch.productIds.length ? productSearch.productIds.length-2 : pageSize-1 }" scope="page" />
-        <iselse>
-            <isset name="tilesLimit" value="${pageSize >= productSearch.productIds.length ? productSearch.productIds.length-1 : pageSize }" scope="page" />
-        </isif>
-
+        <isset name="tilesLimit" value="${pageSize >= productSearch.productIds.length ? productSearch.productIds.length-1 : pageSize }" scope="page" />
         <iscomment> marketing banner first tile </iscomment>
         <isif condition="${subCategoryCustom.productGridBannerImage && (subCategoryCustom.productGridBannerPosition == "firstTile" || subCategoryCustom.productGridBannerPosition =="bothposition")}">
             <div class="col-6 col-sm-3">
@@ -52,6 +47,30 @@
                 <isinclude template="search/components/marketingBanner" sf-toolkit="on" />
             </div>
         </isif>
+        <div class="col-12 grid-footer"
+            data-sort-options="${JSON.stringify(productSearch.productSort)}"
+            data-page-size="${productSearch.pageSize}"
+            data-page-number="${productSearch.pageNumber}"
+        >
+            <iscomment>  More button  </iscomment>
+            <isif condition="${productSearch.showMoreUrl !== ''}">
+                <div class="show-more">
+                    <div class="text-center">
+                        <span class="loaded-results-message">
+                            ${productSearch.loadedResultsMsg}
+                        </span>
+                        <button class="btn btn-outline-primary more" data-url="${productSearch.showMoreUrl}">
+                            ${Resource.msg('button.more', 'search', null)}
+                        </button>
+                    </div>
+                </div>
+            </isif>
+
+            <input type="hidden" class="permalink" value="${productSearch.permalink}" />
+            <isif condition="${productSearch.category != null}">
+                <input type="hidden" class="category-id" value="${productSearch.category.id}" />
+            </isif>
+        </div>
     </isif>
 </isloop>
 

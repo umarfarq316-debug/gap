@@ -22,7 +22,7 @@ server.extend(module.superModule);
 server.append("UpdateGrid", function (req, res, next) {
     var viewData = res.getViewData();
     // for SRP, get searchkeywords and for PLP, get querystring preferences
-    viewData.query = !viewData.productSearch.isCategorySearch ? viewData.productSearch.searchKeywords : (req.querystring.preferences || null);
+    viewData.query = !viewData.productSearch.isCategorySearch ? viewData.productSearch.searchKeywords : (req.querystring || null);
     res.setViewData(viewData);
 
     next();
