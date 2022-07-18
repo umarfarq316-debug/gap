@@ -42,6 +42,7 @@
                 <isprint value=${creditFields.expirationMonth.attributes} encoding="off"/>
                 autocomplete="cc-exp-month"
                 aria-describedby="expirationMonthInvalidMessage"
+                data-missing-error="${Resource.msg('payment.card.month.missing','forms',null)}"
             >
                 <isloop items=${creditFields.expirationMonth.options} var="month">
                     <option id="${month.id}" value="${month.htmlValue}"

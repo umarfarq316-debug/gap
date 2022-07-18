@@ -94,10 +94,8 @@ module.exports = {
                 if ($(this).hasClass("is-custom-feedback")) {
                     var form = $(this).closest("form");
                     forms.displayMessage(form, false, validationMessage, form.find("button"));
-                } else {
-                    $(this).parents(".form-group").find(".invalid-feedback")
-                        .text(validationMessage);
                 }
+                $(this).parents(".form-group").find(".invalid-feedback").text(validationMessage);
             }
         });
 
