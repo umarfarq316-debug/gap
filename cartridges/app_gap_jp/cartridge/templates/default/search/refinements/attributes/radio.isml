@@ -1,0 +1,19 @@
+<li class="department-filter col-sm-4 col-md-12 ${!refinementValue.selectable ? 'disabled' : ''}" title="${refinementValue.title}">
+    <input class="radio-btn" type="radio" id="${refinementValue.inputId}"
+        name="${refinementValue.inputName}"
+        data-href="${refinementValue.url}" class="${!refinementValue.selectable ? 'disabled' : ''}"
+        <isif condition="${!refinementValue.selectable}">disabled</isif>
+        <isif condition="${refinementValue.selected}">checked</isif>
+        style="visibility: <isif condition="${refinementValue.selectable}">hidden</isif>;"
+        value="${refinementValue.displayValue}"
+        >
+    <isif condition="${refinementValue.selectable}">
+        <label class="filter-label" for="${refinementValue.inputId}">
+            <isprint value="${refinementValue.displayValue}" encoding="off" />
+        </label>
+    <iselse>
+        <label class="radio-disabled" for="${refinementValue.inputId}">
+            <isprint value="${refinementValue.displayValue}" encoding="off" />
+        </label>
+    </isif>
+</li>

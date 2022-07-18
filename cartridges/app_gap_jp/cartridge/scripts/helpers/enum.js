@@ -17,6 +17,16 @@ module.exports = {
             id: "size",
             name: "Size",
             model: "*/cartridge/models/search/attributeRefinementValue/size"
+        },
+        gapIncDepartmentTags: {
+            id: "gapIncDepartmentTags",
+            name: "Department",
+            model: "*/cartridge/models/search/attributeRefinementValue/radio"
+        },
+        primaryCategoryId: {
+            id: "primaryCategoryId",
+            name: "Category",
+            model: "*/cartridge/models/search/attributeRefinementValue/category"
         }
     },
     Order: {

@@ -47,6 +47,9 @@ ToggleAttributeValue.prototype.initialize = function () {
         this.refinementDefinition.displayName,
         this.displayValue
     );
+    // values of attribute name and id for radio input
+    this.inputName = this.getInputName(this.displayValue);
+    this.inputId = this.getInputId(this.id, this.inputName);
 };
 
 /**
@@ -71,7 +74,9 @@ function ToggleRefinementValueWrapper(productSearch, refinementDefinition, refin
         "selected",
         "selectable",
         "title",
-        "url"
+        "url",
+        "inputName",
+        "inputId"
     ];
     items.forEach(function (item) {
         this[item] = value[item];

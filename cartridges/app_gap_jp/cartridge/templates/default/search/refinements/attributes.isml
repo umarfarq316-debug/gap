@@ -6,6 +6,8 @@
             <isinclude template="search/refinements/attributes/size"/>
         <iselseif condition="${refinementValue.type === 'checkbox'}">
             <isinclude template="search/refinements/attributes/checkbox"/>
+        <iselseif condition="${refinementValue.type === 'radio'}">
+            <isinclude template="search/refinements/attributes/radio"/>
         <iselseif condition="${refinementValue.type === 'toggle'}">
             <isinclude template="search/refinements/attributes/toggle"/>
         <iselse>

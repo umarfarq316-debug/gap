@@ -46,6 +46,9 @@ CheckboxAttributeValue.prototype.initialize = function () {
         this.refinementDefinition.displayName,
         this.displayValue
     );
+    // values of attribute name and id for radio input
+    this.inputName = this.getInputName(this.displayValue);
+    this.inputId = this.getInputId(this.id, this.inputName);
 };
 
 /**
@@ -66,11 +69,14 @@ function CheckboxRefinementValueWrapper(productSearch, refinementDefinition, ref
     var items = [
         "id",
         "type",
+        "value",
         "displayValue",
         "selected",
         "selectable",
         "title",
-        "url"
+        "url",
+        "inputName",
+        "inputId"
     ];
     items.forEach(function (item) {
         this[item] = value[item];
