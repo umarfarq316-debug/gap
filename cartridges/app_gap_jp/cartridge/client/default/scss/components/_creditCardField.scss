@@ -1,0 +1,40 @@
+.card-number-wrapper {
+    position: relative;
+
+    &[data-type="jcb"]::after,
+    &[data-type="diners"]::after {
+        content: "";
+        position: absolute;
+        right: rem-calc(3);
+        background-repeat: no-repeat;
+        background-image: url("../../images/credit.png");
+        background-size: contain;
+        width: rem-calc(48);
+        height: rem-calc(30);
+        top: rem-calc(5);
+    }
+
+    &[data-type="visa"]::after {
+        background-image: url("../../images/payment-types.png");
+        background-size: auto;
+        background-position: rem-calc(-162) rem-calc(-110);
+    }
+
+    &[data-type="mastercard"]::after {
+        background-image: url("../../images/payment-types.png");
+        background-size: auto;
+        background-position: rem-calc(-295) rem-calc(-110);
+    }
+
+    &[data-type="amex"]::after {
+        background-image: url("../../images/payment-types.png");
+        background-size: auto;
+        background-position: rem-calc(-230) rem-calc(-15);
+    }
+
+    &[data-type="discover"]::after {
+        background-image: url("../../images/payment-types.png");
+        background-size: auto;
+        background-position: rem-calc(-95) rem-calc(-110);
+    }
+}
