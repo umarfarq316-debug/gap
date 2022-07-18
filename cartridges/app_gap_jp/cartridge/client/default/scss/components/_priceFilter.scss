@@ -4,7 +4,7 @@
     height: rem-calc(35);
     text-align: center;
     cursor: pointer;
-    margin-bottom: rem-calc(50);
+    margin-bottom: rem-calc(30);
 
     .slider-bar {
         height: rem-calc(8);
@@ -21,7 +21,17 @@
         background-color: $bright-gray;
         border-radius: rem-calc(3);
         padding: rem-calc(8);
-        gap: rem-calc(10);
+        color: $davy;
+        height: rem-calc(24);
+        width: rem-calc(64);
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        display: flex;
+        align-items: center;
+
     }
 
     .range-values-max {
@@ -29,14 +39,23 @@
         background-color: $bright-gray;
         border-radius: rem-calc(3);
         padding: rem-calc(8);
-        gap: rem-calc(10);
+        color: $davy;
+        height: rem-calc(24);
+        width: rem-calc(64);
+        font-family: $font-primary;
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        display: flex;
+        align-items: center;
     }
 
     input {
         cursor: pointer;
         position: absolute;
         left: 0;
-        top: rem-calc(60);
+        top: rem-calc(40);
         width: 100%;
         outline: none;
         height: rem-calc(6);
@@ -92,7 +111,7 @@
     position: relative;
     background: $bright-gray;
     border-radius: rem-calc(100);
-    margin-top: rem-calc(61);
+    margin-top: rem-calc(41);
 }
 
 .slider .progress {
