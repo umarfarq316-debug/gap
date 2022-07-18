@@ -7,6 +7,7 @@ var preferences = require("*/cartridge/config/preferences");
 var ProductSortOptions = require("*/cartridge/models/search/productSortOptions");
 var urlHelper = require("*/cartridge/scripts/helpers/urlHelpers");
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+var Site = require("dw/system/Site");
 
 var ACTION_ENDPOINT = "Search-Show";
 var ACTION_ENDPOINT_AJAX = "Search-ShowAjax";
@@ -270,6 +271,10 @@ function getPhrases(suggestedPhrases) {
 function ProductSearch(productSearch, httpParams, sortingRule, sortingOptions, rootCategory) {
     var Resource = require("dw/web/Resource");
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
+    // Different page size for PLP v1 and v2 and search result page 
+    if (productSearch.categorySearch && !httpParams.q && !httpParams.preferences) {
+        DEFAULT_PAGE_SIZE = Site.getCurrent().getCustomPreferenceValue("plpGridSize") || DEFAULT_PAGE_SIZE ;
+    }
 
     this.pageSize = parseInt(httpParams.sz, 10) || DEFAULT_PAGE_SIZE;
     this.productSearch = productSearch;
