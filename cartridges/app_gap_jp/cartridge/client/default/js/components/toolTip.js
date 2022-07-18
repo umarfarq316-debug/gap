@@ -6,6 +6,7 @@ function closeTooltip() {
 
     $closeBtn.on("click", function () {
         $tooltip.addClass("d-none");
+        $(this).blur();
     });
 }
 
@@ -16,6 +17,7 @@ module.exports = function () {
 
     $(".info-icon").on("mouseleave focusout", function () {
         $(this).find(".tooltip").addClass("d-none");
+        $(this).blur();
     });
 
     $(".info-icon").on("touchstart", function () {
