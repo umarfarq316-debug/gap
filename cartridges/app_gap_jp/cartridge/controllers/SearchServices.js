@@ -41,7 +41,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setCategoryID(activeBrand);
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
-        var maxProductsToShow = req.querystring.mobile ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
+        var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
         if (productSuggestions.available) {
             res.render("search/suggestions", {
