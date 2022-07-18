@@ -22,6 +22,16 @@
     }
 }
 
+.search {
+    .site-search {
+        .header-search-input {
+            &:focus {
+                background-image: none;
+            }
+        }
+    }
+}
+
 @include media-breakpoint-down(xs) {
     .header-search {
         .site-search {
