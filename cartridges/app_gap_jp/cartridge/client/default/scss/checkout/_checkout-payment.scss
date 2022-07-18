@@ -29,6 +29,11 @@
     margin-bottom: rem-calc(16);
 }
 
+.billing-heading {
+    position: relative;
+    top: -14px;
+}
+
 .checkout-page {
     @include media-breakpoint-down(md) {
         .expiration-date {
