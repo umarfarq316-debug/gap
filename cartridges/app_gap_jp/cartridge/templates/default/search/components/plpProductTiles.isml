@@ -1,6 +1,4 @@
 <isset name="subCategories" value="${pdict.apiProductSearch.category.getOnlineSubCategories()}" scope="page" />
-<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
-<isset name="pageSize" value="${Site.getCurrent().getCustomPreferenceValue("plpGridSize")}" scope="page" />
 <isset name="searchHelpers" value="${require('*/cartridge/scripts/helpers/searchHelpers')}" scope="page" />
 <iscomment> looping subcategories </iscomment>
 <isloop items="${subCategories}" var="subCategory" status="loopstatus">
@@ -25,16 +23,14 @@
                 </isif>
             </div>
         </isif>
-        <iscomment>  No. of tiles to be displayed  </iscomment>
-        <isset name="tilesLimit" value="${pageSize >= productSearch.productIds.length ? productSearch.productIds.length-1 : pageSize }" scope="page" />
         <iscomment> marketing banner first tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage && (subCategoryCustom.productGridBannerPosition == "firstTile" || subCategoryCustom.productGridBannerPosition =="bothposition")}">
+        <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner}">
             <div class="col-6 col-sm-3">
-                <isinclude template="search/components/marketingBanner" sf-toolkit="on" />
+                <isinclude template="search/components/firstMarketingBanner" sf-toolkit="on" />
             </div>
         </isif>
         <iscomment>  looping subcategories products  </iscomment>
-        <isloop items="${productSearch.productIds}" var="product" end="${tilesLimit}">
+        <isloop items="${productSearch.productIds}" var="product">
             <div class="col-6 col-sm-3">
                 <isobject object="${product.productSearchHit}" view="searchhit">
                     <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true)}" />
@@ -42,9 +38,9 @@
             </div>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage && (subCategoryCustom.productGridBannerPosition == "lastTile" || subCategoryCustom.productGridBannerPosition =="bothposition")}">
+        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts}">
             <div class="col-6 col-sm-3">
-                <isinclude template="search/components/marketingBanner" sf-toolkit="on" />
+                <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
             </div>
         </isif>
         <div class="col-12 grid-footer"

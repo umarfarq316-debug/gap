@@ -392,8 +392,19 @@
         align-items: center;
         justify-content: center;
 
+        .img-link {
+            display: block;
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 9;
+        }
+
         .btn {
             padding: 0.7rem 1.6rem;
+            z-index: 99;
         }
 
         .product-banner-overlay-text {

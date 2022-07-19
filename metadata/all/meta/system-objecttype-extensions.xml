@@ -560,27 +560,64 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerPosition">
-                <display-name xml:lang="x-default">Product Grid Banner Position</display-name>
-                <description xml:lang="x-default">Select the position of the product grid marketing banner</description>
-                <type>enum-of-string</type>
+            <attribute-definition attribute-id="enableLastProductGridBanner">
+                <display-name xml:lang="x-default">Enable Last Position Of Product Grid Banner</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enablefirstProductGridBanner">
+                <display-name xml:lang="x-default">Enable First Position Of Product Grid Banner</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaLink2">
+                <display-name xml:lang="x-default">CTA 2 Redirect URL</display-name>
+                <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">First Tile</display>
-                        <value>firstTile</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Last Tile</display>
-                        <value>lastTile</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Both Position</display>
-                        <value>bothPosition</value>
-                    </value-definition>
-                </value-definitions>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaText2">
+                <display-name xml:lang="x-default">CTA 2 Text</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImage2">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner 2 Image</display-name>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImageUrl">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner Image Redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImageUrl2">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner Image 2 Redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerOverlayText2">
+                <display-name xml:lang="x-default">Banner 2 Overlay Text</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -634,13 +671,23 @@
                 <attribute attribute-id="mainBannerUrl"/>
                 <attribute attribute-id="mainBannerImage"/>
             </attribute-group>
-            <attribute-group group-id="productGridBannerConfigs">
-                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
+            <attribute-group group-id="firstProductGridBannerConfigs">
+                <display-name xml:lang="x-default">First Product Grid Banner Configuration</display-name>
+                <attribute attribute-id="enablefirstProductGridBanner"/>
                 <attribute attribute-id="productGridBannerImage"/>
-                <attribute attribute-id="productGridBannerPosition"/>
                 <attribute attribute-id="productGridBannerCtaLink"/>
                 <attribute attribute-id="productGridBannerCtaText"/>
                 <attribute attribute-id="productGridBannerOverlayText"/>
+                <attribute attribute-id="productGridBannerImageUrl"/>
+            </attribute-group>
+            <attribute-group group-id="lastProductGridBannerConfigs">
+                <display-name xml:lang="x-default">Last Product Grid Banner Configuration</display-name>
+                <attribute attribute-id="enableLastProductGridBanner"/>
+                <attribute attribute-id="productGridBannerImage2"/>
+                <attribute attribute-id="productGridBannerOverlayText2"/>
+                <attribute attribute-id="productGridBannerCtaLink2"/>
+                <attribute attribute-id="productGridBannerCtaText2"/>
+                <attribute attribute-id="productGridBannerImageUrl2"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

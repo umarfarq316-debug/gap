@@ -334,6 +334,7 @@ function ProductSearch(productSearch, httpParams, sortingRule, sortingOptions, r
     this.searchValue = this.searchKeywords != null ? this.searchKeywords : ""; // Search keyword for inline search field
     this.headerSearchValue = !("inlineSearch" in httpParams) ? this.searchValue : ""; // Search keyword for header search field
     this.loadedResultsMsg = Resource.msgf("label.viewed.loaded.results.text", "search", null, nextStart, productSearch.count);
+    this.nextProducts = nextStart ;
 }
 
 Object.defineProperty(ProductSearch.prototype, "refinements", {

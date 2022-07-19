@@ -20,8 +20,13 @@ server.extend(module.superModule);
  * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
 server.append("UpdateGrid", function (req, res, next) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
     var viewData = res.getViewData();
-
+    // category only when in PLP without refinements 
+    var cgid = req.querystring.cgid;
+    if (viewData.productSearch.isCategorySearch && !req.querystring.preferences) {
+        viewData.category = CatalogMgr.getCategory(cgid);
+    }
     viewData.query = req.querystring || null;
     res.setViewData(viewData);
 

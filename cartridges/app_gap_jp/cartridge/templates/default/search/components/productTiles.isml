@@ -5,3 +5,13 @@
         </isobject>
     </div>
 </isloop>
+<iscomment> when the data is fetched for PLP page only </iscomment>
+<isif condition="${pdict.category}">
+    <isif condition="${pdict.category.custom.productGridBannerImage2 && pdict.category.custom.enableLastProductGridBanner && !pdict.productSearch.nextProducts}">
+        <div class="col-6 col-sm-3">
+            <isset name="subCategoryCustom" value="${pdict.category.custom}" scope="page" />
+            <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
+        </div>
+    </isif>
+</isif>
+
