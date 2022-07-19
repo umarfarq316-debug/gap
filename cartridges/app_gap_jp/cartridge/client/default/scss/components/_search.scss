@@ -19,6 +19,7 @@
 .container {
     .refinement-bar {
         position: static;
+        padding-top: 1.6rem;
     }
 }
 
@@ -53,7 +54,7 @@
     color: $davy;
     line-height: rem-calc(22);
     margin: 0;
-    bottom: rem-calc(4);
+    bottom: rem-calc(-20);
     position: absolute;
 }
 
