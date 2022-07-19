@@ -105,7 +105,9 @@
             <input type="text" class="form-control securityCode" id="securityCode"
                 placeholder="${Resource.msg('field.credit.card.security.code','creditCard',null)}"
                 <isprint value=${creditFields.securityCode.attributes} encoding="off"/>
-                aria-describedby="securityCodeInvalidMessage" >
+                aria-describedby="securityCodeInvalidMessage"
+                data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
+                >
 
             <label class="form-control-label" for="securityCode">${Resource.msg('field.credit.card.security.code','creditCard',null)}</label>
             <div class="invalid-feedback" id="securityCodeInvalidMessage"></div>
