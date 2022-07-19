@@ -27,6 +27,7 @@
         .header-search-input {
             &:focus {
                 background-image: none;
+                border-color: $lavender-gray;
             }
         }
     }
