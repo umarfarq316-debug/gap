@@ -274,6 +274,8 @@ var scrollAnimate = require("base/components/scrollAnimate");
                         success: function (data) {
                             // enable the next:Place Order button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");
+                            //clear invalid-feedback div if any previous errors
+                            formHelpers.clearPreviousErrors(".payment-form");
                             // look for field validation errors
                             if (data.error) {
                                 if (data.fieldErrors.length) {
