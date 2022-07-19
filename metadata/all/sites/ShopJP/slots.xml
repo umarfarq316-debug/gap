@@ -66,9 +66,8 @@
     </slot-configuration>
 
     <slot-configuration slot-id="cart-recently-viewed-gap" context="global" configuration-id="New Slot Configuration - 2022-07-10 12:14:15" assigned-to-site="true">
-        <template>slots/product/recommendations.isml</template>
+        <template>slots/product/recommendation.isml</template>
         <enabled-flag>true</enabled-flag>
-        <callout-msg xml:lang="x-default">Recently Viewed</callout-msg>
         <content>
             <products>
                 <product product-id="000102168"/>
@@ -81,14 +80,14 @@
         </content>
         <custom-attributes>
             <custom-attribute attribute-id="carouselSizeDesktop">4.0</custom-attribute>
+            <custom-attribute attribute-id="textHeading">Recently Viewed</custom-attribute>
             <custom-attribute attribute-id="carouselSizeMobile">2.0</custom-attribute>
         </custom-attributes>
     </slot-configuration>
 
     <slot-configuration slot-id="cart-recently-viewed-br" context="global" configuration-id="New Slot Configuration - 2022-07-10 12:14:15" assigned-to-site="true">
-        <template>slots/product/recommendations.isml</template>
+        <template>slots/product/recommendation.isml</template>
         <enabled-flag>true</enabled-flag>
-        <callout-msg xml:lang="x-default">Recently Viewed</callout-msg>
         <content>
             <products>
                 <product product-id="000466714RF15-18917"/>
@@ -101,6 +100,7 @@
         </content>
         <custom-attributes>
             <custom-attribute attribute-id="carouselSizeDesktop">4.0</custom-attribute>
+            <custom-attribute attribute-id="textHeading">Recently Viewed</custom-attribute>
             <custom-attribute attribute-id="carouselSizeMobile">2.0</custom-attribute>
         </custom-attributes>
     </slot-configuration>

@@ -18,7 +18,7 @@
             </div>
         </div>
     </isif>
-    <isif condition="${pdict.suggestions.product && pdict.suggestions.product.phrases.available > 0}">
+    <isif condition="${pdict.suggestions.product && pdict.suggestions.product.phrases.length > 0}">
         <ul class="container search-results" role="listbox" id="search-results">
             <li class="row justify-content-end header">
                 <div class="col-xs-12 col-sm-10 p-0">
