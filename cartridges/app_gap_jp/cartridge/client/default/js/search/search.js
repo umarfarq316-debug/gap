@@ -28,6 +28,8 @@ function handleRefinements($results) {
         activeDiv.addClass("active");
         activeDiv.find("button.title").attr("aria-expanded", "true");
         activeDiv.find(".content.value").addClass("show");
+        activeDiv.find(".up-arrow").css("display", "block");
+        activeDiv.find(".down-arrow").css("display", "none");
     });
 
     updateDom($results, ".refinements");
