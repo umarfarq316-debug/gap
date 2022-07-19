@@ -16,13 +16,13 @@ server.extend(module.superModule);
  * @name Base/Search-UpdateGrid
  * @function
  * @memberof Search
- * {query} - for SRP, get searchkeywords and for PLP, get querystring preferences e.g prefv1, prefv2 ... prefv(n) - Values of the selected preferences e.g. Blue.
+ * {query} - Indicates whether there is any search keyword or at least one refinement is part of the query or sort rule or load more action.
  * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
 server.append("UpdateGrid", function (req, res, next) {
     var viewData = res.getViewData();
-    // for SRP, get searchkeywords and for PLP, get querystring preferences
-    viewData.query = !viewData.productSearch.isCategorySearch ? viewData.productSearch.searchKeywords : (req.querystring || null);
+
+    viewData.query = req.querystring || null;
     res.setViewData(viewData);
 
     next();
@@ -36,7 +36,7 @@ server.append("UpdateGrid", function (req, res, next) {
  * {brandId} - brand id of the current site for eg. (BR,GAP)
  * {breadcrumbList} - It has a list which contains category ID name and the category redirect URL
  * {apiProductSearch} - contains data for the product search model
- * {query} - for SRP, get searchkeywords and for PLP, get querystring preferences e.g prefv1, prefv2 ... prefv(n) - Values of the selected preferences e.g. Blue.
+ * {query} - Indicates whether it is the plp page at least one refinement is part of the query or search result page.
  * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
 server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
@@ -46,8 +46,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     var result = searchHelper.search(req, res);
     var viewData = res.getViewData();
 
-    // for SRP, get searchkeywords and for PLP, get querystring preferences
-    viewData.query = !viewData.productSearch.isCategorySearch ? viewData.productSearch.searchKeywords : (req.querystring.preferences || null);
+    viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
     viewData.apiProductSearch = result.apiProductSearch;
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
@@ -62,16 +61,16 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
  * @param {middleware} - consentTracking.consent
  * {brandId} - brand id of the current site for eg. (BR,GAP)
  * {breadcrumbList} - It has a list which contains category ID name and the category redirect URL
- * {query} - the query has a value when the user has used the search box to search a product
+ * {query} - Indicates whether it is search result page.
 
- * @param {serverfunction} - prepend - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
+ * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
-server.prepend("Show", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
+server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
     var BreadcrumbHelper = require("*/cartridge/scripts/helpers/breadcrumb");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var viewData = res.getViewData();
 
-    viewData.query = req.querystring.q || null;
+    viewData.query = !viewData.productSearch.isCategorySearch;
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     res.setViewData(viewData);
