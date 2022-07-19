@@ -255,9 +255,10 @@ module.exports = function () {
         }
     });
 
-    $(".svg-icon-search.search-svg-icon").on("click", function (e) {
+    $(".site-search .svg-icon-search").on("click", function (e) {
+        // submit the search form on click of search icon
         e.preventDefault();
-        $("#product-search-results form[name='simpleSearch']").submit();
+        $(this).closest("form[name='simpleSearch']").find("button[type='submit']").click();
     });
 
     $(".navbar-header input.search-field").each(function () {

@@ -21,14 +21,6 @@ module.exports = function (suggestions, maxItems) {
         }
     }
 
-    var thisPhrases = this.phrases;
-    // retrieve non exact match phrases from product phrases
-    var matchingItemsAvailable = thisPhrases.filter(function (phrase) {
-        return !phrase.exactMatch;
-    });
-
-    // true if there are non exact match pharses to display
-    this.phrases.available = matchingItemsAvailable.length;
     // Show view all CTA if products are more than 6 and 4 for mobile
     var pLength = this.products.length;
     this.showCTA = "d-none";
