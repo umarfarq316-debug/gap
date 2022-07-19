@@ -4,9 +4,12 @@
 //API Includes
 var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
+var Encoding = require("dw/crypto/Encoding");
+var Bytes = require("dw/util/Bytes");
 var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
 
 //script module includes
+var preferences = require("*/cartridge/scripts/helpers/preference");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var ApiConstants = require("*/cartridge/scripts/APIConstants");
@@ -166,9 +169,16 @@ module.exports = {
      * @returns {Object} The OAuth token request object.
      */
     getOAuthTokenRequest: function () {
+        //preferences
+        var apiKey = preferences.getValue("gapApigeeApiKey");
+        var apiSecret = preferences.getValue("gapApigeeApiSecret");
+
+        var clientCredential = new Bytes(apiKey + ":" + apiSecret);
+
         return GapServicesManager.post(ApiConstants.OAUTH_TOKEN_SERVICE)
             .setPath(ApiConstants.OAUTH_TOKEN_SERVICE_ENDPOINT)
             .setHeaders({
+                "Authorization": "Basic " + Encoding.toBase64(clientCredential),
                 "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
                 "X-commerce-app": ApiConstants.OAUTH_TOKEN_APP_NAME
             });
@@ -205,8 +215,6 @@ module.exports = {
      */
     parseExternalCustomerID: function (response) {
         try {
-            var Encoding = require("dw/crypto/Encoding");
-
             // Token ID is a base64 encoded string.
             var tokenID = Encoding.fromBase64(response.id_token).toString();
             var jsonChunks = tokenID.split("}");
