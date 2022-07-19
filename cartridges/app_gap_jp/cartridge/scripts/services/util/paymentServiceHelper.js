@@ -42,10 +42,10 @@ function getVaultIDSettings() {
 function getVaultIDRequestBody(paymentInformation) {
     var getVaultIDReqBody = {};
     getVaultIDReqBody.type = "CREDIT_CARD_NUMBER";
-    getVaultIDReqBody.plainText = paymentInformation.cardNumber.value;
+    getVaultIDReqBody.plaintext = paymentInformation.cardNumber.value;
     getVaultIDReqBody.index = 0;
 
-    return getVaultIDReqBody;
+    return [getVaultIDReqBody];
 }
 module.exports = {
     getTokenService: getTokenService,

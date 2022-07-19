@@ -130,8 +130,8 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
                 );
 
                 return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
-            } else if (ccTokenResponse.response.vaultId) {
-                ccToken = ccTokenResponse.response.vaultId;
+            } else if (ccTokenResponse.response && ccTokenResponse.response.length > 0 && ccTokenResponse.response[0].vaultId) {
+                ccToken = ccTokenResponse.response[0].vaultId;
             } else {
                 Logger.error(Resource.msg("error.token.not.found", "checkout", null));
                 serverErrors.push(
