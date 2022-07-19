@@ -232,12 +232,17 @@ Object.assign(search, {
         // Display refinements bar when Menu icon clicked
         $(".container").on("click", "button.filter-results", function () {
             var appliedFiltersChips = $(".applied-filters-container");
-            $(".refinements").before($(".search-results-top .clear-filters").html());
+
+            if ($(".refinement-bar .reset").length == 0) {
+                $(".refinements").before($(".search-results-top .clear-filters").html());
+            }
+
             if (appliedFiltersChips.length) {
                 $(".refinements").before(appliedFiltersChips.html());
                 appliedFiltersChips.remove();
                 $(".search-results-top").removeClass("updated-position");
             }
+
             $(".refinement-bar, .modal-background").show();
             $(".refinement-bar").siblings().attr("aria-hidden", true);
             $(".refinement-bar").closest(".row").siblings().attr("aria-hidden", true);
