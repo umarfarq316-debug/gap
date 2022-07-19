@@ -110,7 +110,12 @@
                     </option>
                 </isloop>
             </select>
-            <div class="invalid-feedback"></div>
+            <label class="form-control-label" for="billingState${lineItem ? lineItem.UUID : 'default'}">
+                <isprint value="${Resource.msg('field.billing.address.prefecture','address',null)}" />
+            </label>
+            <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}State">
+                <isprint value="${addressFields.states.stateCode.error}" />
+            </div>
         </div>
     </div>
 </div>

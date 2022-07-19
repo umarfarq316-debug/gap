@@ -48,3 +48,21 @@
         }
     }
 }
+
+.checkout-page {
+    .credit-card-form {
+        .security-code-field {
+            .info-icon {
+                top: rem-calc(20);
+
+                @include media-breakpoint-down(sm) {
+                    top: rem-calc(12);
+                }
+
+                @include media-breakpoint-between(sm, lg) {
+                    top: rem-calc(7);
+                }
+            }
+        }
+    }
+}

@@ -194,6 +194,14 @@
         top: calc(50% - 0.7rem);
     }
 
+    .form-group {
+        select {
+            + label {
+                top: calc(50% - 0.8rem);
+            }
+        }
+    }
+
     form {
         input {
             color: $davy;
@@ -218,11 +226,11 @@
             }
 
             &.is-invalid {
-                margin-bottom: rem-calc(20);
+                margin-bottom: 0;
 
                 + label {
                     line-height: rem-calc(14);
-                    top: calc(50% - 2.8rem);
+                    top: calc(50% - 1.8rem);
                 }
 
                 &:focus,
@@ -255,7 +263,7 @@
         input {
             ~ .invalid-feedback {
                 position: absolute;
-                bottom: rem-calc(15);
+                bottom: rem-calc(-5);
                 font-weight: 400;
                 padding: 0;
             }
@@ -283,24 +291,24 @@
             font-weight: 400;
 
             &.is-invalid {
-                margin-bottom: rem-calc(20);
+                margin-bottom: 0;
 
                 + label {
                     line-height: rem-calc(14);
-                    top: calc(50% - 2.8rem);
+                    top: calc(50% - 1.8rem);
                 }
             }
 
             ~ .invalid-feedback {
                 position: absolute;
-                bottom: rem-calc(15);
+                bottom: rem-calc(-5);
             }
         }
 
         .clear-control {
             position: relative;
-            top: rem-calc(-53);
-            padding: rem-calc(1 7);
+            top: rem-calc(-33);
+            padding: rem-calc(4 10);
             cursor: pointer;
         }
 
@@ -310,19 +318,19 @@
 
         .clear-control-full-md {
             @include media-breakpoint-between(sm, lg) {
-                left: 95%;
+                left: 94%;
             }
             
             @include media-breakpoint-down(sm) {
-                left: 92%;
+                left: 91%;
             }
         }
 
         .clear-control-half {
-            left: 92%;
+            left: 91%;
 
             @include media-breakpoint-between(sm, lg) {
-                left: 95%;
+                left: 94%;
             }
         }
 

@@ -39,11 +39,12 @@
         .expiration-date {
             select {
                 &.is-invalid {
-                    margin-bottom: rem-calc(40);
+                    margin-bottom: 0;
                 }
 
                 ~ .invalid-feedback {
-                    bottom: rem-calc(-50);
+                    position: relative;
+                    bottom: rem-calc(20);
                 }
             }
         }
@@ -83,9 +84,22 @@
     }
 
     .credit-card-form {
+        .card-number-wrapper {
+            .clear-control {
+                z-index: 1;
+            }
+        }
+
         .form-control-label {
             color: $davy;
         }
+
+        .expiration-date,
+        .security-code-field {
+            .clear-control-full {
+                left: 92%;
+            }
+        }        
 
         .svg-icon-info-1 {
             path {
@@ -93,9 +107,40 @@
             }
         }
 
+        .expiration-date {
+            .clear-control-full {
+                @include media-breakpoint-down(sm) {
+                    left: 82%;
+                    top: rem-calc(-30);
+                }
+
+                @include media-breakpoint-between(sm, lg) {
+                    left: 87%;
+                    top: rem-calc(-30);
+                }
+            }
+        }
+
         .security-code-field {
             @include media-breakpoint-down(lg) {
                 position: relative;
+            }
+
+            .info-icon {
+                position: relative;
+                top: 12px;
+            }
+
+            .clear-control-full {
+                @include media-breakpoint-down(sm) {
+                    left: 90%;
+                    top: rem-calc(-28);
+                }
+
+                @include media-breakpoint-between(sm, lg) {
+                    left: 87%;
+                    top: rem-calc(-35);
+                }
             }
         }
 
