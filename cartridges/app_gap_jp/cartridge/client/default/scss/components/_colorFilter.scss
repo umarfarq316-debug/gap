@@ -44,6 +44,24 @@
     display: block;
 }
 
+.swatch-circle-clear {
+    border: 0.063em solid rgba($black, 0.3);
+    background: $white;
+    display: block;
+}
+
+.swatch-circle-gold {
+    border: 0.063em solid rgba($black, 0.3);
+    background: $gold;
+    display: block;
+}
+
+.swatch-circle-silver {
+    border: 0.063em solid rgba($black, 0.3);
+    background: $silver;
+    display: block;
+}
+
 .swatch-circle-multi {
     background: linear-gradient(0deg,
     $black 0,
