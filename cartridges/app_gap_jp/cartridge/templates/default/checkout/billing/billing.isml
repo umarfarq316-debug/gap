@@ -1,6 +1,11 @@
-<div class="card ghost payment">
+<div class="card ghost-state payment">
     <div class="card-header">
-        <h2 class="card-header-custom">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+        <h2 class="card-header-custom">
+            <span class="checkout-step-mark disabled-state">
+                ${Resource.msg('checkout.billing.mark', 'checkout', null)}
+            </span>
+            ${Resource.msg('heading.payment', 'checkout', null)}
+        </h2>
     </div>
 </div>
 

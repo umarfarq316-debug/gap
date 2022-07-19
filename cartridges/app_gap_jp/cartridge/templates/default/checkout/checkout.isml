@@ -123,6 +123,17 @@
                         <isprint value="${Resource.msg("button.place.order", "checkout", null)}" />
                     </button>
                 </div>
+
+                <div class="card ghost-state order-review-step">
+                    <div class="card-header">
+                        <h2 class="card-header-custom">
+                            <span class="checkout-step-mark disabled-state">
+                                ${Resource.msg('checkout.review.mark', 'checkout', null)}
+                            </span>
+                            ${Resource.msg('order.review', 'checkout', null)}
+                        </h2>
+                    </div>
+                </div>
             </div>
 
             <!----------------------------------------------------------------------------------->
