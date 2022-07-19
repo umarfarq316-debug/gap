@@ -26,8 +26,16 @@
             <isinclude template="checkout/shipping/shipmentCard" />
         </div>
 
-        <div class="col-12 next-step-button-shipping next-step-button">
+        <div class="col-12 next-step-button-shipping next-step-button d-none">
             <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" disabled>
+                <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
+            </button>
+        </div>
+        <div class="col-12 js-address-validate validate-shipping-address">
+            <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping"
+                disabled data-href="${URLUtils.url("Address-Validate", "formType", "shipping")}"
+                data-form-id="${pdict.CurrentForms.shipping.htmlName}"
+                >
                 <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
             </button>
         </div>

@@ -9,7 +9,7 @@
            missing-error="address.lastname.missing" range-error="error.message.50orless"/>
     <field formid="address1" label="label.input.address1" type="string" mandatory="true" binding="address1" max-length="35"
            missing-error="address.address1.missing" range-error="error.message.50orless"/>
-    <field formid="address2" label="label.input.address2" type="string" mandatory="true" binding="address2"
+    <field formid="address2" label="label.input.address2" type="string" mandatory="false" binding="address2"
            max-length="35" missing-error="address.address1.missing" range-error="error.message.50orless"/>
     <field formid="apartmentname" label="label.input.apartment" type="string" mandatory="false" binding="address2"
            max-length="35" range-error="error.message.50orless"/>

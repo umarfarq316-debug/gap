@@ -1,0 +1,56 @@
+"use strict";
+
+// API Includes
+var Resource = require("dw/web/Resource");
+
+module.exports = {
+    ADDRESS_FORM_TYPE: {
+        SHIPPING: "shipping",
+        BILLING: "billing",
+        CUSTOMER: "customer"
+    },
+    ADDRESS_FORM_FIELDS: {
+        ADDRESS1: "address1",
+        ADDRESS2: "address2",
+        CITY: "city",
+        POSTAL: "postalCode",
+        STREET: "street",
+        STATE: "states.stateCode",
+        COUNTRY: "country",
+        PHONE: "phone",
+        COMPANY: "company",
+        FIRST_NAME: "firstName",
+        LAST_NAME: "lastName"
+    },
+    AVS_MANDATORY_FIELDS: {
+        ADDRESS1: {
+            name: "address1",
+            validationError: Resource.msg("error.address.address1.invalid", "avs", null)
+        },
+        CITY: {
+            name: "city",
+            validationError: Resource.msg("error.address.city.invalid", "avs", null)
+        },
+        POSTAL: {
+            name: "postalCode",
+            validationError: Resource.msg("error.address.zip.invalid", "avs", null)
+        },
+        STATE: {
+            name: "states.stateCode",
+            validationError: Resource.msg("error.address.state.invalid", "avs", null)
+        }
+    },
+    AVS_MATCH_ACCURACY: {
+        APPROXIMATE_MATCH_FOUND: "APPROXIMATE_MATCH_FOUND",
+        ADDRESS_LINE_SUGGESTIONS_FOUND: "ADDRESS_LINE_SUGGESTIONS_FOUND",
+        LAST_LINE_SUGGESTIONS_FOUND: "LAST_LINE_SUGGESTIONS_FOUND",
+        MATCH_FOUND: "MATCH_FOUND",
+        NO_MATCH_FOUND: "NO_MATCH_FOUND"
+    },
+    AVS_COUNTRY_CODE: {
+        JAPAN: "JP"
+    },
+    AVS_ADDRESS_TYPE: {
+        HOME: "HOME"
+    }
+};

@@ -78,7 +78,7 @@
                     top: rem-calc(-8);
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                }    
+                }
             }
         }
     }
@@ -99,7 +99,7 @@
             .clear-control-full {
                 left: 92%;
             }
-        }        
+        }
 
         .svg-icon-info-1 {
             path {
@@ -384,6 +384,11 @@
 
         ~ .next-step-second {
             box-shadow: 0 rem-calc(2) rem-calc(10) $bright-gray;
+
+            &.validate-billing-address {
+                margin-top: rem-calc(-10);
+                background-color: $white;
+            }
         }
     }
 

@@ -30,7 +30,7 @@
                 <isinclude template="checkout/shipping/shippingMethod" />
             </fieldset>
 
-        
+
             <fieldset class="gift-message-block">
                 <isinclude template="checkout/shipping/isGift" />
             </fieldset>

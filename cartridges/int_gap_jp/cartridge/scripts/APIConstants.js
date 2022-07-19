@@ -7,10 +7,12 @@ module.exports = {
     OAUTH_USER_INFO_SERVICE: "gaptech.profile.customers.all",
     ORDER_NUMBER_SERVICE: "gaptech.orders.https.all",
     CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
+    AVS_SERVICE: "gaptech.avs.https.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
     ORDER_NUMBER_ENDPOINT: "/order-numbers",
+    AVS_SERVICE_ENDPOINT: "/validate",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

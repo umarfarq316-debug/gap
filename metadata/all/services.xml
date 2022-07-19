@@ -25,6 +25,12 @@
         <password masked="true">********</password>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.avs.https.post.credential">
+        <url>https://stage.api.gap.com/commerce/customers/addresses</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.credentials.https.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -66,6 +72,16 @@
         <cb-enabled>false</cb-enabled>
         <cb-calls>0</cb-calls>
         <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.avs.https.post.profile">
+        <timeout-millis>3000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>10</cb-calls>
+        <cb-millis>20000</cb-millis>
     </service-profile>
 
     <service service-id="gaptech.credentials.https.post">
@@ -110,6 +126,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.vault.vaultid.post.profile</profile-id>
         <credential-id>gaptech.vault.vaultid.post.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.avs.https.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>avs</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.avs.https.post.profile</profile-id>
+        <credential-id>gaptech.avs.https.post.credential</credential-id>
     </service>
 
 </services>

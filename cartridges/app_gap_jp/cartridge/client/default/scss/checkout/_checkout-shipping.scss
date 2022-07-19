@@ -172,6 +172,8 @@
     }
 
     .next-step-button-shipping,
+    .validate-shipping-address,
+    .validate-billing-address,
     .next-step-button-payment {
         padding: rem-calc(16);
         border: 0;
@@ -320,7 +322,7 @@
             @include media-breakpoint-between(sm, lg) {
                 left: 94%;
             }
-            
+
             @include media-breakpoint-down(sm) {
                 left: 91%;
             }

@@ -12,7 +12,9 @@ $(document).ready(function () {
     processInclude(require("./components/formHandler"));
 
     // checkout main includes
-    processInclude(require("base/checkout/checkout"));
     processInclude(require("./components/inputFields"));
+    processInclude(require("./components/address"));
     processInclude(require("./checkout/checkout"));
 });
+
+require("base/components/spinner");

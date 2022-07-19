@@ -50,7 +50,7 @@ function loadInputErrorHandler($form) {
 
 /**
  * checkout if form is valid or not
- * @param {element} form 
+ * @param {element} form
  */
 function checkValid(form) {
     var valid = true;
@@ -73,7 +73,12 @@ module.exports = {
     invalid: function () {
         $("form input, form select").on("invalid", function (e) {
             e.preventDefault();
-            this.setCustomValidity("");
+
+            if (!e.originalEvent) {
+                this.setCustomValidity("");
+                $(this).siblings(".invalid-feedback").text("");
+            }
+
             if (!this.validity.valid) {
                 var validationMessage = this.validationMessage;
                 $(this).addClass("is-invalid");
@@ -144,14 +149,14 @@ module.exports = {
             $(this).find("[type='submit']").removeAttr("disabled");
 
             if ($(".checkout-page").length) {
-                $("body").trigger("checkout:enableButton", ".next-step-button button");
+                $("body").trigger("checkout:enableButton", ".next-step-button button, .js-address-validate button");
             }
         });
         $("form").on("invalid", function () {
             $(this).find("[type='submit']").attr("disabled", true);
 
             if ($(".checkout-page").length) {
-                $("body").trigger("checkout:disableButton", ".next-step-button button");
+                $("body").trigger("checkout:disableButton", ".next-step-button button, .js-address-validate button");
             }
 
             loadInputErrorHandler($(this));
