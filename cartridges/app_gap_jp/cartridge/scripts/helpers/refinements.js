@@ -1,5 +1,4 @@
 "use strict";
-/*global request*/
 
 /**
  * @module refinements.js
@@ -11,34 +10,18 @@ module.exports = {
      * @method isResetLinkVisible
      * @description Returns a boolean indicating if the clear filter button should be visible.
      * @param {Object} productSearch
-     * @param {URL || String} clearFilterUrl
      * @returns {Boolean}
      */
-    isResetLinkVisible: function (productSearch, resetUrl) {
+    isResetLinkVisible: function (productSearch) {
         // checks if no search hit found, if so, the link is visible
         if (productSearch.count == 0) {
             return true;
         }
 
-        var urlHelper = require("./url");
         var selectedRefinements = this.getSelectedRefinements(productSearch.refinements);
-        var selectedCategoryID = urlHelper.getQueryVal(request.httpQueryString, "cgid");
-        var currentCategoryID = urlHelper.getQueryVal(resetUrl, "cgid");
-        var searchTerm = urlHelper.getQueryVal(resetUrl, "q");
 
-        //The reset link button is visible or hidden, depending on the following conditions:
-        //1. If there is no refinement selected, the button is not visible.
-        //2. If there is one refinement selected, the button is visible if the refinement is not a category or not the category that user is on.
-        //3. If there are more than one refinement selected, the button is visible.
-        switch (selectedRefinements.length) {
-            case 0:
-                return false;
-            case 1:
-                return (!empty(searchTerm) && !empty(selectedCategoryID))
-                    || (productSearch.iCategorySearch && currentCategoryID != selectedCategoryID);
-            default:
-                return true;
-        }
+        // checks if one refinement is selected then reset link is visible
+        return selectedRefinements.length != 0;
     },
     /**
      * @method getSelectedSizes
