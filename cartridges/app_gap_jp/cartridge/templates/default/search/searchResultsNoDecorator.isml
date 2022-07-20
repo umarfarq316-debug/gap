@@ -23,7 +23,7 @@
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <div class="container search-applied-container">
                             <div class="row search-filter-section">
-                                <div class="col-md-6 col-sm-6 col-xs-6 text-right d-md-none filter-button">
+                                <div class="col-md-6 col-sm-6 col-xs-6 d-md-none filter-button">
                                     <button type="button" class="btn btn-primary filter-results col-12">
                                         <isinlinesvg svg_src="icon-sliders" svg_width="24" />
                                         ${Resource.msg('button.filter', 'search', null)}

@@ -101,22 +101,29 @@
 .triangle {
     position: absolute;
     top: 50%;
-    right: rem-calc(5);
+    right: rem-calc(22);
     content: "";
     pointer-events: none;
     z-index: 1;
 }
 
 .triangle-up {
-    border: rem-calc(6) solid $transparent;
-    border-top: rem-calc(6) solid $nero;
-
+    border-right: rem-calc(3) solid $nero;
+    border-bottom: rem-calc(3) solid $nero;
+    height: rem-calc(10);
+    width: rem-calc(10);
+    transform: rotate(45deg);
+    border-radius: rem-calc(1);
+    top: rem-calc(11);
 }
 
 .triangle-down {
-    top: 30%;
-    border: rem-calc(6) solid $transparent;
-    border-bottom: rem-calc(6) solid  $nero;
+    border-right: rem-calc(3) solid $nero;
+    border-bottom: rem-calc(3) solid $nero;
+    height: rem-calc(10);
+    width: rem-calc(10);
+    transform: rotate(-135deg);
+    border-radius: rem-calc(1);
 }
 
 
@@ -309,4 +316,12 @@
         right: rem-calc(-1);
         top: rem-calc(-0.9);
     }
+}
+
+.main-banner-image {
+    margin-bottom: rem-calc(20);
+}
+
+.sort-by-list {
+    background-color: $white;
 }

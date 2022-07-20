@@ -12,6 +12,11 @@
     .search-filter-section {
         border: 0;
     }
+
+    .filter-results {
+        text-align: left;
+        margin-left: rem-calc(-20);
+    }
 }
 
 @include media-breakpoint-up(md) {
@@ -52,4 +57,14 @@
 
 .sort-by-arrows {
     color: $ivory;
+}
+
+.triangle-up {
+    border-right: rem-calc(3) solid $ivory;
+    border-bottom: rem-calc(3) solid $ivory;
+}
+
+.triangle-down {
+    border-right: rem-calc(3) solid $ivory;
+    border-bottom: rem-calc(3) solid $ivory;
 }
