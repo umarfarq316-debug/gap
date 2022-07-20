@@ -9,3 +9,21 @@ $.fn.isInViewport = function () {
 
     return (elementBottom > viewportTop && elementTop < viewportBottom);
 };
+
+$.fn.setCursorPosition = function (pos) {
+    this.each(function (index, thisElement) { // eslint-disable-line
+
+        if (thisElement.setSelectionRange) {
+            thisElement.focus();
+            thisElement.setSelectionRange(pos, pos);
+        } else if (thisElement.createTextRange) {
+            var range = thisElement.createTextRange();
+            range.collapse(true);
+            range.moveEnd("character", pos);
+            range.moveStart("character", pos);
+            range.select();
+        }
+    });
+
+    return this;
+};

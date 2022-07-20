@@ -323,4 +323,26 @@ module.exports = function () {
         arrows.removeClass("triangle-down");
         arrows.addClass("triangle-up");
     });
+    
+    $(document).on("click", ".backspace-icon", function (e) {
+        var textInput = document.querySelector("input.modal-search");
+        var cursorPosition = textInput.selectionEnd;
+        var inputString = textInput.value;
+
+        if (inputString.length && cursorPosition > 0) {
+            var newPosition = cursorPosition - 1;
+            var inputChunks = [inputString.slice(0, newPosition), inputString.slice(cursorPosition)];
+            var newValue = inputChunks.join("");
+
+            $(textInput).val(newValue);
+            $(textInput).setCursorPosition(newPosition);
+
+            if (newValue.length == 0) {
+                $(this).addClass("d-none");
+            }
+            
+            var debounceSuggestions = debounce(getSuggestions, 300);
+            debounceSuggestions($("input.modal-search"), e);
+        }
+    });
 };

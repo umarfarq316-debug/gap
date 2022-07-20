@@ -71,7 +71,7 @@
                 color: $menu-gray;
                 font-size: rem-calc(12);
                 line-height: rem-calc(16);
-                padding-left: rem-calc(16);
+                padding-left: rem-calc(4);
 
                 @include media-breakpoint-down(lg) {
                     padding-left: 0;
@@ -103,6 +103,12 @@
     .view-all-search-results {
         margin-bottom: rem-calc(40);
         margin-top: rem-calc(10);
+        margin-left: 20%;
+
+        @include media-breakpoint-between(sm, lg) {
+            margin-left: 0;
+            text-align: center;
+        }
 
         a {
             color: $nero;
@@ -291,7 +297,7 @@
 
             a {
                 text-decoration: none;
-                margin-left: rem-calc(12);
+                margin-left: rem-calc(2);
             }
         }
 

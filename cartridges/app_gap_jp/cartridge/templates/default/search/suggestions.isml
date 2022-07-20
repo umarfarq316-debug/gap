@@ -47,7 +47,7 @@
 </div>
 
 <iscomment> Show view all CTA if products are more than 6 and 4 for mobile </iscomment>
-<div class="view-all-search-results text-center ${pdict.suggestions.product.showCTA}">
+<div class="view-all-search-results ${pdict.suggestions.product.showCTA}">
     <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.all.matching.items', 'search', null)}">
         <isprint value="${Resource.msg('label.view.all.matching.items', 'search', null)}" />
     </a>
