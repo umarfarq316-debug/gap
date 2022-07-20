@@ -265,6 +265,11 @@ Object.assign(search, {
             $(".refinement-bar").closest(".tab-pane.active").siblings().attr("aria-hidden", true);
             $(".refinement-bar").closest(".container.search-results").siblings().attr("aria-hidden", true);
             $(".refinement-bar .close").focus();
+            $("body").addClass("no-scroll");
+        });
+
+        $(".container").on("click", ".close", function () {
+            $("body").removeClass("no-scroll");
         });
     },
     applyFilter: function () {
@@ -300,6 +305,8 @@ Object.assign(search, {
                     if ($(this).data("href")) {
                         return updateProductGrids($(this), e, false);
                     }
+
+                    $("body").removeClass("no-scroll");
                 });
 
         // Initializes the slider for price filter
