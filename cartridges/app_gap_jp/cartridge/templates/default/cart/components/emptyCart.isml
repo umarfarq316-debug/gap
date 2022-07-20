@@ -22,5 +22,13 @@
                 </div>
             </div>
         </div>
+        <div class="offset-md-2 col-md-8">
+            <!---recently wiewed section--->
+            <isif condition="${brandHelper.isGAPBrand()}">
+                <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
+            <iselse>
+                <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
+            </isif>
+        </div>
     </div>
 </div>

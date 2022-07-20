@@ -22,7 +22,12 @@
         line-height: rem-calc(22);
         margin-left: rem-calc(8);
         color: $nero;
+        margin-bottom: rem-calc(-8);
     }
+}
+
+.recently-viewed-slider {
+    margin-top: rem-calc(16);
 }
 
 .empty-cart {
@@ -95,5 +100,11 @@
             margin-top: rem-calc(16);
             width: 100%;
         }
+    }
+}
+
+.recommendations {
+    .carousel-inner .slick-arrow {
+        color: $nero;
     }
 }

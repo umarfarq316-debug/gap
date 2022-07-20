@@ -41,6 +41,15 @@
                         </isif>
                     </isloop>
                     <isinclude template="cart/cartApproachingDiscount" />
+
+                    <!---recently wiewed section--->
+                    <div class=" recently-viewed-slider">
+                        <isif condition="${brandHelper.isGAPBrand()}">
+                            <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
+                        <iselse>
+                            <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
+                        </isif>
+                    </div>
                 </div>
                 <!---totals, and checkout actions--->
                 <div class="col-sm-5 col-md-4 totals">
@@ -64,12 +73,4 @@
 
         <isinclude template="cart/cartRemoveCouponModal"/>
     </isif>
-    <!---recently wiewed section--->
-    <div class="container">
-        <isif condition="${brandHelper.isGAPBrand()}">
-            <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
-        <iselse>
-            <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
-        </isif>
-    </div>
 </isdecorate>
