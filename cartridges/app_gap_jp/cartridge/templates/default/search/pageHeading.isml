@@ -19,6 +19,16 @@
                         <isinclude template="search/components/inlineSearchBox" />
                     </div>
 
+                    <isif condition="${!pdict.productSearch.productIds.length}">
+                        <div class="no-results-count">
+                            <div class="matching-result-count">
+                                <span class="search-matching-results">
+                                    ${Resource.msg('label.noresults', 'search', null)}
+                                </span>
+                            </div>
+                        </div>
+                    </isif>
+
                     <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9"></div>
                 </isif>
             </div>
@@ -38,6 +48,16 @@
                                 <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
                             </span>
                         </h3>
+
+                        <isif condition="${!pdict.productSearch.productIds.length}">
+                            <div class="no-results-count">
+                                <div class="matching-result-count">
+                                    <span class="search-matching-results">
+                                        ${Resource.msg('label.noresults', 'search', null)}
+                                    </span>
+                                </div>
+                            </div>
+                        </isif>
                     </div>
                 </isif>
             </div>

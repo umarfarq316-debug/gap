@@ -423,3 +423,23 @@
         }
     }
 }
+
+.noresult-container-carousel {
+    margin-top: rem-calc(36);
+
+    @include media-breakpoint-up(lg) {
+        margin-top: rem-calc(76);
+    }
+}
+
+.no-results-count {
+    .search-matching-results {
+        color: $davy;
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+    }
+
+    .matching-result-count {
+        text-align: left;
+    }
+}

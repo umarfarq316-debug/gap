@@ -8,3 +8,12 @@
         }
     }
 }
+
+.no-results-count {
+    margin-top: rem-calc(8);
+    margin-bottom: rem-calc(16);
+
+    @include media-breakpoint-up(md) {
+        margin-bottom: rem-calc(20);
+    }
+}

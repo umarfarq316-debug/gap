@@ -32,6 +32,12 @@
         }
     }
 
+    .site-search {
+        @include media-breakpoint-up(md) {
+            margin-left: 0;
+        }
+    }
+
     .search-box-section {
         background-color: transparent;
 
@@ -117,6 +123,27 @@
             .color-name {
                 color: $onyx;
             }
+        }
+    }
+}
+
+.no-results-count {
+    @include media-breakpoint-down(md) {
+        order: 3;
+        width: 100%;
+    }
+
+    .search-matching-results {
+        color: $scorpion;
+    }
+
+    .matching-result-count {
+        text-align: center;
+        padding-bottom: rem-calc(72);
+
+        @include media-breakpoint-up(md) {
+            text-align: left;
+            padding-bottom: rem-calc(32);
         }
     }
 }
