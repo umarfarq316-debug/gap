@@ -280,12 +280,20 @@ header {
                     flex-direction: column-reverse;
                 }
             }
+
+            .view-all-search-results {
+                a {
+                    color: $ivory;
+                    letter-spacing: rem-calc(1);
+                    border-radius: rem-calc(5);
+                }
+            }
         }
     }
 
     .suggestions {
         .search-results {
-            margin-left: rem-calc(15);
+            margin-left: rem-calc(8);
 
             .header {
                 margin-left: rem-calc(-52);
@@ -324,15 +332,17 @@ header {
 
         div.name {
             span.svg-icon-search {
+                color: $onyx;
                 left: 0;
 
                 @include media-breakpoint-down(lg) {
                     top: 0;
-                    left: rem-calc(0);
                 }
             }
 
             a {
+                font-family: $font-lynstone;
+                color: $warm-gray;
                 margin-left: rem-calc(38);
 
                 @include media-breakpoint-down(lg) {

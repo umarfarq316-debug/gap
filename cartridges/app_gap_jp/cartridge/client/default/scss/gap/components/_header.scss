@@ -154,7 +154,7 @@ header {
                 }
 
                 .search-results {
-                    margin-left: rem-calc(15);
+                    margin-left: rem-calc(8);
 
                     @include media-breakpoint-down(lg) {
                         margin-left: 0;
