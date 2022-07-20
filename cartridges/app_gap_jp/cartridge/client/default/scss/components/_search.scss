@@ -16,7 +16,7 @@
     }
 
     .main-banner-image {
-        @include media-breakpoint-down(lg) {
+        @include media-breakpoint-down(md) {
             display: block;
             margin: 0 -1.6rem;
         }
@@ -387,6 +387,7 @@
 
 .marketing-tile {
     position: relative;
+    text-align: center;
 
     .overlay {
         position: absolute;
