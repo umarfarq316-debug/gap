@@ -1,10 +1,6 @@
 @include media-breakpoint-down(md) {
     .sort-by {
-        top: rem-calc(-1);
-
         .custom-select {
-            top: rem-calc(1) !important;
-            padding-left: rem-calc(40);
             border-left: 0;
         }
     }
@@ -21,10 +17,6 @@
 
 @include media-breakpoint-up(md) {
     .sort-by {
-        .custom-select {
-            top: rem-calc(-1);
-        }
-
         .svg-icon-sort .bi-arrow-down-up {
             color: $ivory;
         }

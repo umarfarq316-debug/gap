@@ -20,18 +20,6 @@
                     </div>
 
                     <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9"></div>
-                    <p class="matching-result-count">
-                        <span class="search-matching-results">
-                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
-                        </span>
-                    </p>
-                <iselse>
-                    <!--- item count --->
-                    <p class="matching-result-count">
-                        <span class="search-matching-results">
-                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
-                        </span>
-                    </p>
                 </isif>
             </div>
         </isif>
@@ -40,7 +28,7 @@
                 <!--- only for search result page and for GAP --->
                 <isif condition="${!IsCategoryPage}">
                     <!--- inlineSearch box --->
-                    <div class="row mt-4">
+                    <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-5 col-lg-4 p-1">
                             <isinclude template="search/components/inlineSearchBox" />
                         </div>
@@ -51,19 +39,6 @@
                             </span>
                         </h3>
                     </div>
-                    <!--- result count --->
-                    <p class="matching-result-count">
-                        <span class="search-matching-results">
-                            <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
-                        </span>
-                    </p>
-                <iselse>
-                    <!--- item count --->
-                    <p class="matching-result-count">
-                        <span class="search-matching-results">
-                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
-                        </span>
-                    </p>
                 </isif>
             </div>
         </isif>

@@ -96,16 +96,10 @@ function showOrHideResetLink(selectedUrl) {
         success: function (res) {
             //Updates the DOM with new reset button content
             var newButton = $(res).filter(".clear-filters").html();
-            $(".search-results-top .clear-filters").empty().html(newButton);
+            $(".refinement-bar .clear-filters").empty().html(newButton);
 
             //sets the original reset link url to the reset button
-            $(".search-results-top button.reset").data("href", resetLink);
-
-            // for mobile filter bar
-            if ($(".refinement-bar .reset-container").length) {
-                $(".refinement-bar .reset-container").remove();
-                $(".refinement-bar .refinements").before($(".search-results-top .clear-filters").html());
-            }
+            $(".refinement-bar button.reset").data("href", resetLink);
         }
     });
 }
@@ -254,8 +248,7 @@ Object.assign(search, {
             }
 
             if (appliedFiltersChips.length) {
-                $(".refinements").before(appliedFiltersChips.html());
-                appliedFiltersChips.remove();
+                $(".mobile-applied-filter-chips").html(appliedFiltersChips.html());
                 $(".search-results-top").removeClass("updated-position");
             }
 

@@ -20,33 +20,71 @@
             <div class="tab-content">
                 <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                     <isinclude template="search/pageHeading" />
+
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
-                        <div class="container search-applied-container">
+                        <div class="pt-1 pb-2 d-lg-none">
+                            <isif condition="${!pdict.productSearch.isCategorySearch}">
+                                <div class="matching-result-count">
+                                    <span class="search-matching-results">
+                                        <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                                    </span>
+                                </div>
+                            <iselse>
+                                <div class="matching-result-count">
+                                    <span class="search-matching-results">
+                                        <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                                    </span>
+                                </div>
+                            </isif>
+                        </div>
+                        <div class="search-applied-container">
                             <div class="row search-filter-section">
-                                <div class="col-md-6 col-sm-6 col-xs-6 d-md-none filter-button">
+                                <div class="col-6 d-lg-none filter-button px-0 px-lg-3">
                                     <button type="button" class="btn btn-primary filter-results col-12">
                                         <isinlinesvg svg_src="icon-sliders" svg_width="24" />
                                         ${Resource.msg('button.filter', 'search', null)}
                                     </button>
                                 </div>
                                 <isif condition="${pdict.productSearch.productIds.length > 0}">
-                                    <isinclude template="search/appliedFilterChips" />
+                                    <div class="col-9 d-none d-lg-block">
+                                        <isinclude template="search/appliedFilterChips" />
+                                    </div>
                                 </isif>
-                                <div class="sort-container position-relative">
-                                    <isinclude template="search/sortOrderMenu" />
+                                <div class="col-6 col-lg-3 px-0 px-lg-3">
+                                    <div class="sort-container position-relative">
+                                        <isinclude template="search/sortOrderMenu" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </isif>
 
                     <!--- Refinements reset link --->
-                    <isinclude template="search/components/resetLink" />
+                    <div class="d-none">
+                        <isinclude template="search/components/resetLink" />
+                    </div>
                 </div>
 
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
                     <iscomment>  Refinement bar  </iscomment>
                     <div class="row">
                         <div class="refinement-bar col-md-4 col-lg-3 d-md-block">
+                            <div class="d-none d-lg-block">
+                                <isinclude template="search/components/resetLink" />
+                                <isif condition="${!pdict.productSearch.isCategorySearch}">
+                                    <div class="matching-result-count">
+                                        <span class="search-matching-results">
+                                            <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                                        </span>
+                                    </div>
+                                <iselse>
+                                    <div class="matching-result-count">
+                                        <span class="search-matching-results">
+                                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                                        </span>
+                                    </div>
+                                </isif>
+                            </div>
                             <isinclude url="${pdict.refineurl}"/>
                         </div>
 

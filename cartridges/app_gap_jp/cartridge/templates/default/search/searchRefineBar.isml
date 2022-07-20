@@ -12,6 +12,10 @@
 </div>
 
 <div>
+    <div class="d-lg-none">
+        <div class="mobile-applied-filter-chips d-lg-none"></div>
+        <isinclude template="search/components/resetLink" />
+    </div>
     <div class="refinements">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
             <isset name="refinementHtmlName" value="${'refinement-' + refinement.displayName.toLowerCase().replace(/ /g, '-')}" scope="page" />
