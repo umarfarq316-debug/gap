@@ -106,8 +106,12 @@ module.exports = {
             }
         });
 
-        $(document).on("click", ".address-selector-block .btn-add-new", function () {
-            displayOrHideCheckoutNextButton(false);
-        });
+        $(document).on(
+            "click",
+            ".address-selector-block .btn-add-new, .shipping-summary .edit-button",
+            function () {
+                displayOrHideCheckoutNextButton(false);
+            }
+        );
     }
 };
