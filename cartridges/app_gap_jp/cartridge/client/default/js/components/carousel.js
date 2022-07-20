@@ -41,7 +41,7 @@ function glideSlider() {
         $(this).slick({
             infinite: false,
             mobileFirst: true,
-            dots: false,
+            dots: slideContainer.data("dots") != undefined,
             arrows: true,
             slidesToShow: slideContainer.data("sm-slides") ? slideContainer.data("sm-slides") : 2.5,
             responsive: [

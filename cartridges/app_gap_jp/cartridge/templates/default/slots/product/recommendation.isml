@@ -1,7 +1,8 @@
 <isset name="slotCustomAttributes" value="${slotcontent.custom}" scope="page" />
 <div class="product-carousel recommendations recently-viewed"
-    data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile : 2}"
-    data-lg-slides="${"carouselSizeDesktop" in slotCustomAttributes ? slotCustomAttributes.carouselSizeDesktop : 4}"
+    data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile.toFixed() : '2'}"
+    data-lg-slides="${"carouselSizeDesktop" in slotCustomAttributes ? slotCustomAttributes.carouselSizeDesktop.toFixed() : '4'}"
+    data-dots= "true"
 >
     <div class="carousel-heading">
         <div class="carousel-title d-flex justify-content-between align-items-center">
@@ -20,7 +21,7 @@
         <div class="product-slide slide position-relative">
             <div class="carousel-inner w-100 mx-auto">
                 <div class="glide-slides slick-slider" role="listbox">
-                    <isset name="end" value="${5}" scope="page" />
+                    <isset name="end" value="${15}" scope="page" />
                     <isinclude template="components/productsList" />
                 </div>
             </div>
