@@ -7,11 +7,14 @@
 
     .search-filter-section {
         border: 0;
+
+        .sort-by {
+            border: 0;
+        }
     }
 
     .filter-results {
         text-align: left;
-        margin-left: rem-calc(-20);
     }
 }
 
