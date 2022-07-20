@@ -180,6 +180,9 @@ module.exports = {
                 $option.text($newTitle);
                 $option.prop("selected", "selected");
                 $el.parents("[data-address-mode]").attr("data-address-mode", "new");
+                // Hide Address selector Div
+                $(".addressSelector").hide();
+                $("#billingLabel").hide();
             } else {
                 // Handle shipping address case
                 var $newEl = $el.parents("form").find(".addressSelector option[value=new]");

@@ -15,6 +15,7 @@ $(document).ready(function () {
     processInclude(require("./components/inputFields"));
     processInclude(require("./components/address"));
     processInclude(require("./checkout/checkout"));
+    processInclude(require("./checkout/address"));
 });
 
 require("base/components/spinner");

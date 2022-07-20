@@ -50,7 +50,7 @@
                     <div class="form-group">
 
                         <isinclude template="checkout/billing/addressSelector" />
-                        <label class="form-control-label" for="billingAddress">${Resource.msg('label.billing.address','checkout',null)}</label>
+                        <label class="form-control-label" id="billingLabel" for="billingAddress">${Resource.msg('label.billing.address','checkout',null)}</label>
                         <div class="invalid-feedback"></div>
                         <div class="row g-0">
                             <button class="text-center btn-show-details mt-2 d-none" type="button">${Resource.msg('action.update.address', 'checkout', null)}</button>
