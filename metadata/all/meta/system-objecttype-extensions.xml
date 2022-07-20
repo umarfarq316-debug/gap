@@ -4735,7 +4735,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="marketingFlags">
+            <attribute-definition attribute-id="gapIncMarketingFlags">
                 <display-name xml:lang="x-default">Marketing Flags</display-name>
                 <type>set-of-string</type>
                 <localizable-flag>true</localizable-flag>
@@ -4746,7 +4746,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="marketingFlagColors">
+            <attribute-definition attribute-id="gapIncMarketingFlagColors">
                 <display-name xml:lang="x-default">Marketing Flag Text Colors</display-name>
                 <type>set-of-string</type>
                 <localizable-flag>false</localizable-flag>
@@ -4757,7 +4757,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="marketingFlagsPosition">
+            <attribute-definition attribute-id="gapIncMarketingFlagBorderColors">
+                <display-name xml:lang="x-default">Marketing Flag Border Colors</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncMarketingFlagPositionNumber">
                 <display-name xml:lang="x-default">Marketing Flags Display Position</display-name>
                 <type>set-of-int</type>
                 <localizable-flag>false</localizable-flag>
@@ -4803,9 +4814,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="lengthTags"/>
                 <attribute attribute-id="lengthValue"/>
                 <attribute attribute-id="lensAperture"/>
-                <attribute attribute-id="marketingFlags"/>
-                <attribute attribute-id="marketingFlagColors"/>
-                <attribute attribute-id="marketingFlagsPosition"/>
+                <attribute attribute-id="gapIncMarketingFlags"/>
+                <attribute attribute-id="gapIncMarketingFlagColors"/>
+                <attribute attribute-id="gapIncMarketingFlagBorderColors"/>
+                <attribute attribute-id="gapIncMarketingFlagPositionNumber"/>
                 <attribute attribute-id="neck"/>
                 <attribute attribute-id="necklineTags"/>
                 <attribute attribute-id="neckValue"/>
