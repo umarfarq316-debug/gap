@@ -13,11 +13,11 @@
         display: block;
 
         @include media-breakpoint-down(lg) {
-            margin: 0 -2.4rem;
+            margin: 0 -2.4rem 1.6rem;
         }
 
         @include media-breakpoint-down(md) {
-            margin: 0 -1.6rem;
+            margin: 0 -1.6rem 1.6rem;
         }
     }
 }
@@ -323,6 +323,7 @@
         line-height: rem-calc(20);
         margin-top: 0;
         color: $gray42;
+        padding: rem-calc(0 0 24 0);
     }
 
     .br-heading {
