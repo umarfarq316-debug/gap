@@ -5,6 +5,34 @@ var maxSuggestions = preferences.maxSuggestions ? preferences.maxSuggestions : 5
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
 /**
+* Generates the refine url for apply filter button in mobile specific only.
+* @param {Object} querystring - query string parameters
+* @return {String} - apply filter refine URL
+*/
+function createApplyFilterUrl(querystring) {
+    var URLUtils = require("dw/web/URLUtils");
+    var applyFilterUrl = URLUtils.url("Search-ShowAjax");
+    var allowedParams = ["q", "cgid", "pmin", "pmax", "srule", "pmid"];
+
+    Object.keys(querystring).forEach(function (element) {
+        if (allowedParams.indexOf(element) > -1) {
+            applyFilterUrl.append(element, querystring[element]);
+        }
+
+        if (element === "preferences") {
+            var i = 1;
+            Object.keys(querystring[element]).forEach(function (preference) {
+                applyFilterUrl.append("prefn" + i, preference);
+                applyFilterUrl.append("prefv" + i, querystring[element][preference]);
+                i++;
+            });
+        }
+    });
+    return applyFilterUrl.toString();
+}
+
+
+/**
 * Retrieves popular storefront search list provided by commerce cloud einstein.
 */
 function getEinsteinPopularSearchTerms() {
@@ -52,5 +80,6 @@ function getPopularSearchTerms() {
 }
 
 module.exports = {
-    getPopularSearchTerms: getPopularSearchTerms
+    getPopularSearchTerms: getPopularSearchTerms,
+    createApplyFilterUrl: createApplyFilterUrl
 };

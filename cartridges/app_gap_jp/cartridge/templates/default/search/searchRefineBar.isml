@@ -53,7 +53,7 @@
             </div>
         </isloop>
         <div class="d-md-none apply-filter">
-            <button class="apply-filter-button close">
+            <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
                 <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
             </button>
         </div>

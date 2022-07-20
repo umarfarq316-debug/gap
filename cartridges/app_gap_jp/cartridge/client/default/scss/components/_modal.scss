@@ -1,5 +1,6 @@
 .modal {
     color: $modal-color;
+    z-index: 2002;
 
     .modal-header {
         background-color: $modal-header-bg;

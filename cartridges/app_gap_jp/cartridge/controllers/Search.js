@@ -84,6 +84,21 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
 }, pageMetaData.computedPageMetaData);
 
 /**
+ * Search-Refinebar : The endpoint Search-Refinebar render the refinement bar on product list page, PLP (i.e. the search result page and category listing page)
+ * @param {middleware} - cache.applyDefaultCache
+ * {applyFilterUrl} - refine url for apply filter button
+ *
+ * @param {serverfunction} - append - to send extra required data in template for getting refine url for apply filter button
+ */
+server.append("Refinebar", cache.applyDefaultCache, function (req, res, next) {
+    var viewData = res.getViewData();
+
+    viewData.applyFilterUrl = require("*/cartridge/scripts/helpers/search").createApplyFilterUrl(req.querystring);
+    res.setViewData(viewData);
+
+    next();
+}, pageMetaData.computedPageMetaData);
+/**
 * Search-ShowResetLink : This end point is used to re-render (ajax) the reset link button on the PLP page.
  *
  * @name GAP_JP/Search-ShowResetLink

@@ -1,6 +1,7 @@
 "use strict";
 
 var search = require("base/search/search");
+var breakpointUtil = require("../util/breakpoints");
 var utils = require("../utils");
 
 /**
@@ -39,16 +40,17 @@ function handleRefinements($results) {
  * Parse Ajax results and updated select DOM elements
  *
  * @param {string} response - Ajax response HTML code
+ * @param {Boolean} updateRefinementBarOnly - update refinement bar DOM only after ajax call
  * @return {undefined}
  */
-function parseResults(response) {
+function parseResults(response, updateRefinementBarOnly) {
     var $results = $(response);
     var specialHandlers = {
         ".refinements": handleRefinements
     };
 
     // Update DOM elements that do not require special handling
-    [
+    var updateDomElements = [
         ".grid-header",
         ".applied-filters-chips",
         ".header-bar",
@@ -57,7 +59,16 @@ function parseResults(response) {
         ".product-grid",
         ".show-more",
         ".matching-result-count"
-    ].forEach(function (selector) {
+    ];
+
+    if (updateRefinementBarOnly) {
+        // for mobile refinements, update only refinement bar not product grid
+        updateDomElements = [
+            ".applied-filters-chips",
+            ".header-bar",
+        ];
+    }
+    updateDomElements.forEach(function (selector) {
         updateDom($results, selector);
     });
 
@@ -105,7 +116,7 @@ function showOrHideResetLink(selectedUrl) {
  * @param {Object} jQuery this object/target element
  * @param {Event} event
  */
-function updateProductGrids($this, event) {
+function updateProductGrids($this, event, updateRefinementBarOnly) {
     event.preventDefault();
     event.stopPropagation();
 
@@ -123,11 +134,14 @@ function updateProductGrids($this, event) {
         method: "GET",
         success: function (response) {
             showOrHideResetLink($url);
-            parseResults(response);
+            parseResults(response, updateRefinementBarOnly);
             initPriceFilterSlider();
             $.spinner().stop();
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
+            if (updateRefinementBarOnly) {
+                $(".apply-filter-button").removeAttr("disabled");
+            }
         },
         error: function () {
             $.spinner().stop();
@@ -197,7 +211,7 @@ function getRangeValue() {
 /**
  * Updates the price refinement url with new values of pmin and pmax
  */
-function updatePriceRefinementUrl($this, event) {
+function updatePriceRefinementUrl($this, event, IsMobile) {
     var url = $this.data("href");
     var pMin = $(".range-slider .customrefinementpricemin").val();
     var pMax = $(".range-slider .customrefinementpricemax").val();
@@ -212,7 +226,7 @@ function updatePriceRefinementUrl($this, event) {
     var newUrl =  utils.appendParamsToUrl(url, params); // adding the params back with updated values of pmin and pmax
     $this.data("href", newUrl);
 
-    return updateProductGrids($this, event);
+    return updateProductGrids($this, event, IsMobile);
 }
 
 /**
@@ -254,24 +268,40 @@ Object.assign(search, {
         });
     },
     applyFilter: function () {
+        var breakpointSize  = breakpointUtil.breakpoints.lg;
+        var windowWidth = $(window).width();
+        // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
+        var IsMobile = windowWidth < breakpointSize;
+
         // Handle refinement value selection and reset click
         $(".container")
             .on("click",
                 ".refinements li button, .tab-content button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
                 function (e) {
-                    return updateProductGrids($(this), e);
+                    return updateProductGrids($(this), e, IsMobile);
                 })
+            // Handle checkbox and radio refinement selection
             .on("change",
                 ".refinements [type=\"checkbox\"], .refinements [type=\"radio\"]",
                 function (e) {
-                    return updateProductGrids($(this), e);
+                    return updateProductGrids($(this), e, IsMobile);
                 })
             // Handle price refinement selection
             .on("change",
                 ".refinements [type=\"range\"]",
                 function (e) {
-                    return updatePriceRefinementUrl($(this), e);
+                    return updatePriceRefinementUrl($(this), e, IsMobile);
+                })
+            // Handle apply filter refinement selection for mobile
+            .on("click",
+                ".refinements .apply-filter-button",
+                function (e) {
+                    e.preventDefault();
+                    if ($(this).data("href")) {
+                        return updateProductGrids($(this), e, false);
+                    }
                 });
+
         // Initializes the slider for price filter
         initPriceFilterSlider();
     },
