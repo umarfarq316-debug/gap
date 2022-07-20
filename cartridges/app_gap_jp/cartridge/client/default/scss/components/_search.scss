@@ -14,6 +14,13 @@
             margin-left: rem-calc(10);
         }
     }
+
+    .main-banner-image {
+        @include media-breakpoint-down(lg) {
+            display: block;
+            margin: 0 -1.6rem;
+        }
+    }
 }
 
 .container {
