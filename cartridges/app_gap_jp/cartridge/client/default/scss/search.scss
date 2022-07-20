@@ -1,0 +1,129 @@
+@import "variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "~base/utilities/swatch";
+@import "~base/components/categoryTiles";
+
+.refinement-bar {
+    overflow: auto;
+
+    ul {
+        padding-left: 0;
+    }
+}
+
+.refinements {
+    @include media-breakpoint-down(sm) {
+        padding: 0;
+    }
+
+    .header,
+    .values {
+        padding: 0.313rem 0;
+
+        @include media-breakpoint-only(sm) {
+            li {
+                display: inline-block;
+            }
+        }
+    }
+
+    .header {
+        font-size: 1.125rem;
+    }
+
+    ul {
+        overflow: auto;
+
+        li {
+            padding-left: rem-calc(1);
+
+            button {
+                border: 0;
+            }
+        }
+    }
+
+    li {
+        list-style-type: none;
+        padding-left: 0;
+
+        &.color-attribute {
+            display: inline-block;
+            padding-left: 0;
+
+            button {
+                padding: 0;
+            }
+        }
+
+        &.disabled {
+            opacity: 0.5;
+        }
+    }
+
+    .card-header h2 {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        margin-bottom: 0;
+    }
+}
+
+.secondary-bar {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 1rem;
+    overflow: auto;
+
+    @include media-breakpoint-down(sm) {
+        padding: 0.938rem 2.813rem;
+    }
+}
+
+.refinement-header {
+    overflow: auto;
+}
+
+.disabled {
+    pointer-events: none;
+}
+
+.refinement {
+    a {
+        text-decoration: none;
+    }
+}
+
+.tab-content {
+    @include media-breakpoint-down(sm) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+.search-tips {
+    text-align: left;
+    margin-top: 1.875rem;
+}
+
+.category-item {
+    margin-bottom: 0.938rem;
+}
+
+.show-more,
+.show-more-content {
+    padding: 0.938em;
+    clear: both;
+}
+
+.swatch-mark {
+    @include swatch-check-mark();
+}
+
+.product-options .quantity {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
