@@ -255,7 +255,7 @@ module.exports = function () {
         }
     });
 
-    $(".site-search .svg-icon-search").on("click", function (e) {
+    $(".svg-icon-search").on("click", function (e) {
         // submit the search form on click of search icon
         e.preventDefault();
         $(this).closest("form[name='simpleSearch']").find("button[type='submit']").click();
@@ -323,7 +323,7 @@ module.exports = function () {
         arrows.removeClass("triangle-down");
         arrows.addClass("triangle-up");
     });
-    
+
     $(document).on("click", ".backspace-icon", function (e) {
         var textInput = document.querySelector("input.modal-search");
         var cursorPosition = textInput.selectionEnd;
@@ -340,7 +340,7 @@ module.exports = function () {
             if (newValue.length == 0) {
                 $(this).addClass("d-none");
             }
-            
+
             var debounceSuggestions = debounce(getSuggestions, 300);
             debounceSuggestions($("input.modal-search"), e);
         }
