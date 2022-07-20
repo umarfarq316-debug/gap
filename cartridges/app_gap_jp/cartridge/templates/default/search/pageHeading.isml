@@ -1,11 +1,12 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsCategoryPage" value="${pdict.productSearch.isCategorySearch}" scope="page" />
 <isobject object="${pdict.apiProductSearch}" view="none">
-    <div class="search-result-section row">
+    <div class="search-result-section ${IsCategoryPage ? 'row' : ''}">
         <isif condition="${!brandHelper.isGAPBrand()}">
             <div class="br-section p-0">
                 <!--- only for search result page and for BR --->
-                <isif condition="${!pdict.productSearch.isCategorySearch}">
+                <isif condition="${!IsCategoryPage}">
                     <div class="heading-section ${pdict.productSearch.productIds.length ? '' : 'no-results-header'} col-12">
                         <h3 class="result-heading text-center">
                             <span class="search-result-header">
@@ -37,7 +38,7 @@
         <isif condition="${brandHelper.isGAPBrand()}">
             <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9">
                 <!--- only for search result page and for GAP --->
-                <isif condition="${!pdict.productSearch.isCategorySearch}">
+                <isif condition="${!IsCategoryPage}">
                     <!--- inlineSearch box --->
                     <div class="row mt-4">
                         <div class="col-xs-12 col-sm-12 col-md-5 col-lg-4 p-1">
