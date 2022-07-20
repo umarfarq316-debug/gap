@@ -75,7 +75,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var viewData = res.getViewData();
 
-    viewData.query = !viewData.productSearch.isCategorySearch;
+    viewData.query = req.querystring.q || null;
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     res.setViewData(viewData);
