@@ -113,9 +113,9 @@ function validateAndUpdateBillingPaymentInstrument(order) {
     var instrument = billing.payment.selectedPaymentInstruments[0];
     $("select[name$=expirationMonth]", form).val(instrument.expirationMonth);
     $("select[name$=expirationYear]", form).val(instrument.expirationYear);
-    // Force security code and card number clear
+    $("select[name$=cardNumber]", form).val(instrument.cardNumber);
+    // Force security code clear
     $("input[name$=securityCode]", form).val("");
-    $("input[name$=cardNumber]").data("cleave").setRawValue("");
 }
 
 /**
