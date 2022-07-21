@@ -19,6 +19,10 @@
         @include media-breakpoint-down(md) {
             margin: 0 -1.6rem 1.6rem;
         }
+
+        img {
+            margin-bottom: rem-calc(20);
+        }
     }
 }
 
