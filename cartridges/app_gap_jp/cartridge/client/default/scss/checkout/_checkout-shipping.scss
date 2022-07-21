@@ -259,14 +259,8 @@
                 padding-right: rem-calc(35);
                 font-weight: 400;
             }
-        }
 
-        select,
-        input {
             ~ .invalid-feedback {
-                position: absolute;
-                bottom: rem-calc(-5);
-                font-weight: 400;
                 padding: 0;
             }
         }
@@ -292,6 +286,10 @@
             background-size: rem-calc(15);
             font-weight: 400;
 
+            ~ .invalid-feedback {
+                padding: 0;
+            }
+
             &.is-invalid {
                 margin-bottom: 0;
 
@@ -300,17 +298,13 @@
                     top: calc(50% - 1.8rem);
                 }
             }
-
-            ~ .invalid-feedback {
-                position: absolute;
-                bottom: rem-calc(-5);
-            }
         }
 
         .clear-control {
-            position: relative;
-            top: rem-calc(-33);
-            padding: rem-calc(4 10);
+            position: absolute;
+            top: rem-calc(16);
+            right: rem-calc(11);
+            padding: rem-calc(8);
             cursor: pointer;
         }
 

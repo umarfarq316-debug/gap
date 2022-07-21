@@ -41,11 +41,6 @@
                 &.is-invalid {
                     margin-bottom: 0;
                 }
-
-                ~ .invalid-feedback {
-                    position: relative;
-                    bottom: rem-calc(20);
-                }
             }
         }
     }

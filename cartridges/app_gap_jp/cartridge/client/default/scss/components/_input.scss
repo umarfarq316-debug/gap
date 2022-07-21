@@ -43,6 +43,15 @@ input,
 
 input,
 .form-control:not(.addressSelector) { // stylelint-disable-line
+    &:not(:invalid),
+    &:not(:invalid):focus {
+        background-image: url($icon-tick);
+        background-repeat: no-repeat;
+        background-position: right $input-height-inner-quarter center;
+        background-size: $input-height-inner-half $input-height-inner-half;
+        border-color: $success;
+    }
+
     &.is-invalid,
     &.is-invalid:focus {
         border-color: $danger;
@@ -51,15 +60,6 @@ input,
 
     &.is-valid,
     &.is-valid:focus {
-        border-color: $success;
-    }
-
-    &:not(:invalid),
-    &:not(:invalid):focus {
-        background-image: url($icon-tick);
-        background-repeat: no-repeat;
-        background-position: right $input-height-inner-quarter center;
-        background-size: $input-height-inner-half $input-height-inner-half;
         border-color: $success;
     }
 }
@@ -72,7 +72,7 @@ input,
         @extend %micro12;
         background-color: $white;
         position: absolute;
-        top: calc(50% - rem-calc(8));
+        top: rem-calc(17);
         left: rem-calc(16);
         overflow: hidden;
         text-overflow: ellipsis;
