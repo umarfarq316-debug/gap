@@ -1,8 +1,7 @@
-<isset name="subCategories" value="${pdict.apiProductSearch.category.getOnlineSubCategories()}" scope="page" />
-<isset name="searchHelpers" value="${require('*/cartridge/scripts/helpers/searchHelpers')}" scope="page" />
 <iscomment> looping subcategories </iscomment>
-<isloop items="${subCategories}" var="subCategory" status="loopstatus">
-    <isset name="productSearch" value="${searchHelpers.getProductSearch(subCategory.ID)}" scope="page" />
+<isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
+    <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
+    <isset name="productSearch" value="${productSearchCategory.productSearch}" scope="page" />
     <isset name="subCategoryCustom" value="${subCategory.custom}" scope="page" />
     <isif condition="${productSearch.productIds != 0}">
         <iscomment> marketing banner heading and description </iscomment>
@@ -69,4 +68,3 @@
         </div>
     </isif>
 </isloop>
-

@@ -32,7 +32,7 @@
                             <iselse>
                                 <div class="matching-result-count">
                                     <span class="search-matching-results">
-                                        <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                                        <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                     </span>
                                 </div>
                             </isif>
@@ -80,7 +80,7 @@
                                 <iselse>
                                     <div class="matching-result-count">
                                         <span class="search-matching-results">
-                                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.productSearch.count)}" />
+                                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                         </span>
                                     </div>
                                 </isif>

@@ -51,8 +51,14 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     var result = searchHelper.search(req, res);
     var viewData = res.getViewData();
 
-    viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
     viewData.apiProductSearch = result.apiProductSearch;
+    viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
+    // plpSubCategoryModel while showing plpProductTiles
+    if (!viewData.query && result.apiProductSearch) {
+        var plpProductSearch = searchHelper.getPlpProductSearch(result.apiProductSearch);
+        viewData.productSearchCategories = plpProductSearch.productSearchCategories;
+        viewData.plpCount = plpProductSearch.plpCount ;
+    }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     res.setViewData(viewData);
@@ -73,9 +79,16 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
 server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
     var BreadcrumbHelper = require("*/cartridge/scripts/helpers/breadcrumb");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+    var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     var viewData = res.getViewData();
 
     viewData.query = req.querystring.q || null;
+    // plpSubCategoryModel while showing plpProductTiles
+    if (!viewData.query && viewData.apiProductSearch) {
+        var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch);
+        viewData.productSearchCategories = plpProductSearch.productSearchCategories;
+        viewData.plpCount = plpProductSearch.plpCount ;
+    }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     res.setViewData(viewData);
