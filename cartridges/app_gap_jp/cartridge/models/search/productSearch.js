@@ -201,6 +201,7 @@ function getShowMoreUrl(productSearch, httpParams) {
     );
 
     if (pageSize >= hitsCount) {
+        nextStart = 0;
         return "";
     } else if (pageSize > DEFAULT_PAGE_SIZE) {
         nextStart = pageSize;
