@@ -147,23 +147,24 @@ module.exports = {
     initialize: function () {
         $("form").on("valid", function () {
             $(this).find("[type='submit']").removeAttr("disabled");
-
-            if ($(".checkout-page").length) {
-                $("body").trigger("checkout:enableButton", ".next-step-button button, .js-address-validate button");
-            }
+            if ($(this).attr("id") === "dwfrm_shipping") {
+                $(".submit-shipping").removeAttr("disabled");
+            } else if ($(this).attr("id") === "dwfrm_billing") {
+                $(".submit-payment").removeAttr("disabled");
+            } 
         });
         $("form").on("invalid", function () {
             $(this).find("[type='submit']").attr("disabled", true);
-
-            if ($(".checkout-page").length) {
-                $("body").trigger("checkout:disableButton", ".next-step-button button, .js-address-validate button");
+            if ($(this).attr("id") === "dwfrm_shipping") {
+                $(".submit-shipping").attr("disabled", true);
+            } else if ($(this).attr("id") === "dwfrm_billing") {
+                $(".submit-payment").attr("disabled", true);
             }
-
             loadInputErrorHandler($(this));
         });
 
-        $("body").on("shipping:updateShippingInformation", function () {
-            checkValid($(".shipping-form"));
+        $("body").on("checkout:newstage", function () {
+            checkValid($("#checkout-main").find("form:visible"));
         });
     },
 

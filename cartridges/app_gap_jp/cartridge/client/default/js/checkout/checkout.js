@@ -528,6 +528,7 @@ var scrollAnimate = require("base/components/scrollAnimate");
 
                 // Set the next stage on the DOM
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
+                $("body").trigger("checkout:newstage");
             },
 
             /**
@@ -593,10 +594,6 @@ var exports = {
             );
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
             summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options);
-
-            $("#checkout-main").find("form:visible").each(function () {
-                $(this).triggerHandler("change");
-            });
         });
     },
 
