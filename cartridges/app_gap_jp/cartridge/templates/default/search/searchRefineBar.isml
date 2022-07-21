@@ -24,7 +24,7 @@
                     <a class="title text-left text-decoration-none w-100"
                         data-bs-toggle="collapse" href="${'#' + refinementHtmlName}"
                         aria-controls="${refinementHtmlName}" role="button"
-                        aria-expanded="false"
+                        aria-expanded="${refinement.isApplied}"
                         >
                         <h6 aria-label="${refinement.displayName}" class="refinement-name d-md-block">
                             <isprint value="${refinement.displayName}" encoding="off" />
