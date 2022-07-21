@@ -54,12 +54,14 @@ input,
 
     &.is-invalid,
     &.is-invalid:focus {
+        background-image: url($icon-error);
         border-color: $danger;
         box-shadow: none;
     }
 
     &.is-valid,
     &.is-valid:focus {
+        background-image: url($icon-tick);
         border-color: $success;
     }
 }
