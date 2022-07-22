@@ -73,6 +73,7 @@ module.exports = {
                         $form.trigger("invalid");
                     } else {
                         // trigger the valid event to enable the continue button if address is valid
+                        $form.find("[name$=\"verified\"]").attr("checked", "checked");
                         $form.trigger("valid");
                         $continueBtn.trigger("click");
                         displayOrHideCheckoutNextButton(true);

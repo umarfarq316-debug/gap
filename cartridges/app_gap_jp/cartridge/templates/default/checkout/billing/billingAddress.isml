@@ -216,3 +216,6 @@
         </div>
     </div>
 </div>
+
+<iscomment> Address verification status </iscomment>
+<input type="checkbox" class="d-none" <isprint value=${billingFields.verified.attributes} encoding="off"/> value="true" />

@@ -43,6 +43,8 @@
            parse-error="error.message.parse.phone"
            regexp="^(0([1-9]{1}[-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[-,\s]?\d{4}|0[789]0-?\d{4}-?\d{4}|050-?\d{4}-?\d{4})$"/>
 
+    <field formid="verified" label="label.address.status.verification" default-value="false" type="boolean"/>
+
     <!-- actions provided by the edit shipping address dialog -->
     <action formid="apply" valid-form="true"/>
     <action formid="remove" valid-form="false"/>
