@@ -19,11 +19,11 @@ var URLUtils = require("dw/web/URLUtils");
  * @returns {Object} a token service response
  */
 function createToken(paymentInformation) {
+    var ccTokenHelper = require("*/cartridge/scripts/token/ccTokenHelper");
     //Makes a call to the Vault service to get our token, if we need to tokenize from the billing page
     // && only tokenize if we dont have a saved card, which should already have a token attached
-    var paymentServiceHelper = require("*/cartridge/scripts/services/util/paymentServiceHelper");
-    var tokenService = paymentServiceHelper.getTokenService();
-    var ccTokenResponse = tokenService.send({"body": paymentServiceHelper.getVaultIDRequestBody(paymentInformation)});
+    var tokenService = ccTokenHelper.getTokenService();
+    var ccTokenResponse = tokenService.send({"body": ccTokenHelper.getVaultIDRequestBody(paymentInformation)});
     ccTokenResponse.response = ccTokenResponse.response ? JSON.parse(ccTokenResponse.response) : null;
 
     return ccTokenResponse;
@@ -76,6 +76,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
 
     // Do CC Validation or Generate CC token only for new credit card
     if (!ccToken) {
+
         if (paymentCard) {
             creditCardStatus = paymentCard.verify(
                 expirationMonth,
@@ -143,12 +144,12 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
         } catch (e) {
             Logger.error(Resource.msgf("error.CC.token.service.call", "checkout", "", e.message, e.stack));
             serverErrors.push(
+                //TODO customer-service-br & customer-service-gap content asset for customer service page should be added in respective tasks.
                 Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
             );
 
             return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
         }
-
     }
 
     //create order payment instrument when we have credit card token available
@@ -203,17 +204,39 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     var fieldErrors = {};
     var error = false;
 
+    var OrderMgr = require("dw/order/OrderMgr");
+    var order = OrderMgr.getOrder(orderNumber);
+    var ccAuthResBody;
+    var { AUTH_RESPONSE_CODE } = require("*/cartridge/scripts/helpers/enum");
+
+    //Payment Authorization
     try {
+        var ccAuthHelper = require("*/cartridge/scripts/ccAuth/ccAuthHelper");
+        var ccAuthRequestBody = ccAuthHelper.getCCAuthRequestBody(order);
+        var ccAuthResponse = ccAuthHelper.getCCAuthService().send({"body": ccAuthRequestBody});
+        ccAuthResBody = ccAuthResponse.response ? JSON.parse(ccAuthResponse.response) : null;
+
+        if (ccAuthResponse.error) {
+            error = true;
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === AUTH_RESPONSE_CODE.Fail) {
+            error = true;
+            Logger.error(Resource.msgf("error.cc.not.authorized", "checkout", "", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result));
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === AUTH_RESPONSE_CODE.Success) {
+            //Do fraud validation when status is SUCCESS.
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === AUTH_RESPONSE_CODE.SoftDecline) {
+            //When status is SOFTDECLINE, skip fraud validation.
+        } else {
+            error = true;
+            Logger.error(Resource.msgf("error.cc.auth.no.authorizations.found", "checkout", "", orderNumber));
+        }
+
         Transaction.wrap(function () {
             paymentInstrument.paymentTransaction.setTransactionID(orderNumber);
             paymentInstrument.paymentTransaction.setPaymentProcessor(paymentProcessor);
         });
     } catch (e) {
         error = true;
-        Logger.error(Resource.msgf("error.authorize.cc", "checkout", "", e.message));
-        serverErrors.push(
-            Resource.msg("error.technical", "checkout", null)
-        );
+        Logger.error(Resource.msgf("error.authorize.cc", "checkout", "", orderNumber, e.message, e.stack));
     }
 
     return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error };

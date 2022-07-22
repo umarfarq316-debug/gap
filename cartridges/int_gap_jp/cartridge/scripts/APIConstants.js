@@ -8,6 +8,7 @@ module.exports = {
     ORDER_NUMBER_SERVICE: "gaptech.orders.https.all",
     CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
     AVS_SERVICE: "gaptech.avs.https.post",
+    CC_AUTH_SERVICE: "gaptech.cc.auth.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -25,5 +26,5 @@ module.exports = {
     CONTENT_TYPE_XML: "application/xml",
     CONTENT_TYPE_MULTIPART: "multipart/form-data",
     CONTENT_TYPE_TEXT: "text/plain",
-    CONTENT_TYPE_HTML: "text/html"
+    CONTENT_TYPE_HTML: "text/html",
 };

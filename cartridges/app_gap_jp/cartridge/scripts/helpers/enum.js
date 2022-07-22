@@ -31,5 +31,10 @@ module.exports = {
     },
     Order: {
         INVALID_ORDER_NUMBER: 0
+    },
+    AUTH_RESPONSE_CODE: {
+        Success: "SUCCESS",
+        Fail: "FAIL",
+        SoftDecline: "SOFTDECLINE"
     }
 };
