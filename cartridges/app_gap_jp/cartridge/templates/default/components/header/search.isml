@@ -39,7 +39,7 @@
         <div class="modal-dialog m-0">
             <div class="modal-content">
                 <!-- Modal body -->
-                <div class="modal-body">
+                <div class="modal-body-search">
                     <form class="d-flex search-mobile" role="search" action="${URLUtils.url('Search-Show')}" method="get" name="simpleSearch">
                         <isinlinesvg svg_src="icon-search" svg_width="24" />
                         <input class="modal-search search-field header-search-input" type="search" name="q" value=""

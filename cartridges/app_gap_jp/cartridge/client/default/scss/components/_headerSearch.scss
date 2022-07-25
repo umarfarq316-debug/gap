@@ -195,6 +195,10 @@
 .navbar-header {
     .search-link {
         .modal-dialog {
+            .modal-body-search {
+                padding: rem-calc(16);
+            }
+            
             .backspace-icon {
                 right: 18%;
                 top: rem-calc(25);
