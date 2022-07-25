@@ -7,14 +7,14 @@
             <isif condition="${pdict.productSearch.isCategorySearch}">
                 <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
                 <iscomment>  main category banner   </iscomment>
-                <isif condition="${categoryCustomAttributes.mainBannerImage && categoryCustomAttributes.mainBannerUrl }">
+                <isif condition="${categoryCustomAttributes.mainBannerImage }">
                     <a href="${categoryCustomAttributes.mainBannerUrl}" class="main-banner-image">
                         <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
                     </a>
                 </isif>
-                <isslot id="category-banner" context="category" description="GAP Category Banner " context-object="${pdict.apiProductSearch.category.ID}"/>
-                <isslot id="anchor-blocks-section" context="category" description="GAP category anchor blocks section" context-object="${pdict.apiProductSearch.category.ID}"  />
-                <isslot id="style-selector-icons" context="category" description="GAP category style selector icons" context-object="${pdict.apiProductSearch.category.ID}"/>
+                <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category.ID}"/>
+                <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category.ID}"  />
+                <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category.ID}"/>
             </isif>
 
             <div class="tab-content">

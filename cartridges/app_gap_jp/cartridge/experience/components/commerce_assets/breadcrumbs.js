@@ -18,6 +18,7 @@ module.exports.render = function (context) {
 
     model.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(cgid);
     model.brandId = brandId;
+    model.isPageDesigner = true;
     model.id = "breadcrumbs" + brandId + context.component.getID();
 
     return new Template("experience/components/commerce_assets/breadcrumbs").render(model).text;

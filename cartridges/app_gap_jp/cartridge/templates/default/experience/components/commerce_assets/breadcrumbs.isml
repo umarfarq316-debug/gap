@@ -22,9 +22,12 @@
                 </div>
             </isif>
             <isif condition="${loopStatus.index == listLength-1}">
-                <span class="d-block breadcrumbs-title">
-                    <isprint value="${breadcrumbName}" encoding="on" />
-                </span>
+                <iscomment> dont show title when mainBanner is configured for BR </iscomment>
+                <isif condition="${pdict.isPageDesigner || (IsGAPBrand) || (!IsGAPBrand && !categoryCustomAttributes.mainBannerImage)}">
+                    <span class="d-block breadcrumbs-title">
+                        <isprint value="${breadcrumbName}" encoding="on" />
+                    </span>
+                </isif>
             </isif>
         </isloop>
     </div>
