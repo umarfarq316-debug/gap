@@ -1,0 +1,18 @@
+<div class="mb-sm-3">
+    <a href="${URLUtils.https('Checkout-Begin')}"
+        class="btn btn-primary btn-block checkout-btn ${pdict.valid.error ? 'disabled' : ''}" role="button"
+        >
+        ${Resource.msg('button.checkout', 'cart', null)}
+    </a>
+</div>
+
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
+
+<div class="mb-sm-3">
+    <a href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}"
+        class="btn btn-primary btn-block checkout-btn" role="button"
+        >
+        ${Resource.msg('link.continue.shopping', 'cart', null)}
+    </a>
+</div>
