@@ -81,10 +81,10 @@ header {
             .user {
                 border: rem-calc(1) solid $davy;
                 display: inline-block;
-                line-height: rem-calc(24);
+                line-height: rem-calc(16);
                 text-align: center;
                 width: rem-calc(120);
-                padding: 0 5px;
+                padding: rem-calc(4 8);
                 font-family: $font-lynstone;
 
                 a {
