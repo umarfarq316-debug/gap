@@ -24,6 +24,7 @@
                     autocomplete="cc-number"
                     aria-describedby="cardNumberInvalidMessage"
                     data-missing-error="${Resource.msg('payment.card.number.missing','forms',null)}"
+                    data-invalid-number="${Resource.msg("error.invalid.card.number", "creditCard", null)}"
                 >
                 <label class="form-control-label" for="cardNumber">${Resource.msg('field.credit.card.number','creditCard',null)}</label>
                 <div class="invalid-feedback" id="cardNumberInvalidMessage"></div>

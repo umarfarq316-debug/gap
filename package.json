@@ -78,6 +78,7 @@
         "@popperjs/core": "^2.11.5",
         "@vimeo/player": "^2.17.0",
         "bootstrap": "^5.2.0-beta1",
+        "card-validator": "^8.1.1",
         "cleave.js": "^1.5.10",
         "flag-icons": "^6.1.1",
         "font-awesome": "^4.7.0",

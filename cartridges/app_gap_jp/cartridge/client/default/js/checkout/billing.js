@@ -2,6 +2,7 @@
 
 var addressHelpers = require("./address");
 var cleave = require("base/components/cleave");
+var creditCardValidator = require("card-validator");
 
 /**
  * updates the billing address selector within billing forms
@@ -279,6 +280,25 @@ module.exports = {
 
     handleCreditCardNumber: function () {
         cleave.handleCreditCardNumber(".cardNumber", "#cardType");
+        $("#cardNumber").on("blur", function () {
+            var cardNumberElem = $("#cardNumber");
+            var errorMsg = cardNumberElem.data("invalid-number");
+            var cardNumber = $(this).val();
+            var isValidCardNumber = creditCardValidator.number(cardNumber).isValid;
+
+            if (cardNumber) {
+                if (!isValidCardNumber) {
+                    cardNumberElem.addClass("is-invalid");
+                    $("input[id=cardNumber]")[0].setCustomValidity("invalid Error");
+                    $("#cardNumberInvalidMessage").text(errorMsg);
+                }
+                else {
+                    cardNumberElem.removeClass("is-invalid");
+                    $("input[id=cardNumber]")[0].setCustomValidity("");
+                    $("#cardNumberInvalidMessage").text("");
+                }
+            }
+        });
     },
 
     santitizeForm: function () {
