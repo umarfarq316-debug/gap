@@ -111,10 +111,6 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         }
 
         @include media-breakpoint-down($breakpoint-name) {
-            .nav-item + .nav-item {
-                border-top: 1px solid $gray-200;
-            }
-
             .dropdown {
                 display: block;
                 position: static;
@@ -125,7 +121,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             }
 
             .svg-icon-right-simple {
-                margin-right: 25px;
+                margin-right: 0.8rem;
             }
 
             .show > .dropdown-menu {
@@ -180,7 +176,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
             .svg-icon-arrow-up {
                 display: inline-block;
-                margin-right: 20px;
+                margin-right: 0.8rem;
             }
 
             .collapsed {
@@ -190,7 +186,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
                 .svg-icon-arrow-down {
                     display: inline-block;
-                    margin-right: 20px;
+                    margin-right: 0.8rem;
                 }
 
                 .svg-icon-arrow-up {
@@ -259,8 +255,9 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     .nav-item {
         font-family: $font-primary;
         font-size: rem-calc(16);
-        padding: 0 0 0 16px;
+        margin: rem-calc(0 16);
         box-shadow: inset 0 -1px 0 $bright-gray;
+        width: auto;
 
         @include media-breakpoint-up(lg) {
             font-size: rem-calc(14);
@@ -275,6 +272,15 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             .non-clickable-category {
                 cursor: default;
             }
+        }
+
+        &.logo-item {
+            box-shadow: none;
+        }
+
+        &.member-item {
+            margin: 0;
+            padding: rem-calc(0 16);
         }
 
         &:hover,
@@ -296,6 +302,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                     display: none;
                 }
             }
+        }
+
+        li {
+            padding: 0;
         }
     }
 }
@@ -361,7 +371,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
     .logo-item {
         order: -2;
-    
+
         img {
             width: 32px;
         }

@@ -30,7 +30,7 @@
                     <isinlinesvg svg_src="icon-arrow-right" svg_width="24" />
                 </button>
             </div>
-            <div class="custom-feedback mt-1"></div>
+            <div class="custom-feedback"></div>
             <div class="email-description">
                 <isset name="privacyPolicyAssetID" value="${require('*/cartridge/scripts/helpers/content').getAssetID('privacy-policy')}" scope="page" />
                 <isprint value="${brandHelper.getResourceMsgf('description.form.emailsignup','forms', URLUtils.url('Page-Show', 'cid', privacyPolicyAssetID))}" encoding="off" />
