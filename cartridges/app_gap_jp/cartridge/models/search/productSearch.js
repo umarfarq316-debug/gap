@@ -42,6 +42,9 @@ function isRefinementApplied(productSearch, definition) {
 
     if (definition.priceRefinement) {
         refinedBy = productSearch.isRefinedByPrice();
+    } else if (definition.attributeID == preferences.gapTechSizeValuesAttrID) {
+        // for refinements attribute - gapTechSizeValuesAttrID, check if gapTechSizeIDsAttrID is refined or not
+        refinedBy = preferences.gapTechSizeIDsAttrID ? productSearch.isRefinedByAttribute(preferences.gapTechSizeIDsAttrID) : false;
     } else if (definition.attributeID) {
         refinedBy = productSearch.isRefinedByAttribute(definition.attributeID);
     }
