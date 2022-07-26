@@ -29,7 +29,6 @@
 .container {
     .refinement-bar {
         position: static;
-        padding-top: 1.6rem;
 
         @include media-breakpoint-down(md) {
             padding-bottom: rem-calc(82);

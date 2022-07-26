@@ -63,3 +63,9 @@
     border-right: rem-calc(3) solid $ivory;
     border-bottom: rem-calc(3) solid $ivory;
 }
+
+@include media-breakpoint-down(sm) {
+    .refinement-bar .refinements {
+        margin-top: rem-calc(-10);
+    }
+}

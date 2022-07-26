@@ -138,6 +138,7 @@
         padding: 0 4rem;
         -webkit-appearance: none;
         width: 100%;
+        color: $davy;
     }
 
     .svg-icon-sort {
@@ -201,7 +202,7 @@
 
         .result-count {
             position: absolute;
-            left: rem-calc(25);
+            left: rem-calc(15);
         }
     }
 
@@ -237,7 +238,6 @@
     font-weight: 400;
     font-size: rem-calc(14);
     line-height: rem-calc(24);
-    margin-top: rem-calc(10);
     border: 0;
 
     &:disabled {
@@ -255,6 +255,7 @@
     left: 0;
     padding: rem-calc(16);
     background-color: $white;
+    box-shadow: inset rem-calc(0 1 0) $bright-gray;
 }
 
 .header-bar .result-count {
@@ -263,4 +264,21 @@
 
 .sort-by-list {
     background-color: $white;
+}
+
+.filter-header {
+    box-shadow: inset rem-calc(0 -1 0) $bright-gray;
+}
+
+@include media-breakpoint-down(sm) {
+    .refinement-bar .refinements {
+        margin-top: rem-calc(-1);
+    }
+}
+
+@include media-breakpoint-only(md) {
+    .sort-by {
+        border: 0.1rem solid $lavender-gray;
+        margin-right: rem-calc(15);
+    }
 }

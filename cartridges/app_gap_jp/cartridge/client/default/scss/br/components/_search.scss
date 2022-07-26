@@ -35,6 +35,7 @@
     .site-search {
         @include media-breakpoint-up(md) {
             margin-left: 0;
+            max-width: rem-calc(300);
         }
 
         @include media-breakpoint-down(md) {

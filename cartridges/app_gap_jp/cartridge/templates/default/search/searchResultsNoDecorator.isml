@@ -40,7 +40,7 @@
                         <div class="search-applied-container">
                             <div class="row search-filter-section">
                                 <div class="col-6 d-lg-none filter-button px-0 px-lg-3">
-                                    <button type="button" class="btn btn-primary filter-results col-12">
+                                    <button type="button" class="btn btn-primary filter-results d-md-none col-12">
                                         <isinlinesvg svg_src="icon-sliders" svg_width="24" />
                                         ${Resource.msg('button.filter', 'search', null)}
                                     </button>
