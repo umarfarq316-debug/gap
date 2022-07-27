@@ -35,6 +35,7 @@
 @include media-breakpoint-down(md) {
     .color-filter-buttton {
         padding-left: rem-calc(17) !important;
+        outline: none;
     }
 }
 
