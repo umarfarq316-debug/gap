@@ -256,6 +256,7 @@
     padding: rem-calc(16);
     background-color: $white;
     box-shadow: inset rem-calc(0 1 0) $bright-gray;
+    z-index: 1;
 }
 
 .header-bar .result-count {
