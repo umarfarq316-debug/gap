@@ -24,6 +24,14 @@
             color: $ivory;
         }
     }
+
+    .search-result-section .site-search {
+        margin: 0 0 rem-calc(-34);
+    }
+
+    .updated-position .applied-filters {
+        margin-top: rem-calc(44);
+    }
 }
 
 @include media-breakpoint-only(md) {
