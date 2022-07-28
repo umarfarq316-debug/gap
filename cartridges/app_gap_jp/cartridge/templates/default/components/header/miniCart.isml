@@ -8,3 +8,4 @@
     </a>
 </div>
 <div class="popover popover-bottom"></div>
+<isinclude template="cart/cartRemoveProductModal"/>

@@ -1,0 +1,42 @@
+.minicart {
+    color: $ivory;
+
+    .minicart-title {
+        font-weight: 600;
+    }
+
+    .line-item-name {
+        color: $ivory;
+    }
+
+    .line-item-attributes {
+        color: $warm-gray;
+
+        &.promo-attribute {
+            color: $tundora;
+
+            span {
+                color: $davy;
+            }
+        }
+    }
+
+    .price {
+        color: $ivory;
+    }
+
+    .minicart-footer .btn {
+        border-radius: 0;
+        background-color: $ivory;
+    }
+}
+
+.remove-product-modal {
+    .modal-footer {
+        .btn {
+            &.btn-primary {
+                background-color: $ivory;
+            }
+        }
+    }
+}

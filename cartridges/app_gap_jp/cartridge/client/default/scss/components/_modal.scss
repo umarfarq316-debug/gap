@@ -43,3 +43,48 @@
         }
     }
 }
+
+.remove-product-modal {
+    .modal-content {
+        padding: 1.6rem;
+        max-width: 34.5rem;
+        margin: auto;
+    }
+
+    .modal-header {
+        background: none;
+        padding: 0 0 0.8rem;
+
+        .modal-title {
+            font-size: 1.9rem;
+            line-height: 3.2rem;
+        }
+
+        .close {
+            line-height: 1;
+        }
+    }
+
+    .modal-body {
+        padding: 1.6rem 0;
+        font-size: 1.4rem;
+        line-height: 2rem;
+    }
+
+    .modal-footer {
+        background: none;
+        padding: 1.6rem 0 0;
+        flex-wrap: nowrap;
+        gap: 1.6rem;
+
+        .btn {
+            padding: rem-calc(7 16);
+            width: 50%;
+            margin: 0;
+
+            &.btn-primary {
+                background-color: $prussian-blue;
+            }
+        }
+    }
+}

@@ -1,0 +1,73 @@
+<div class="product-line-item" data-product-line-item="${lineItem.UUID}">
+
+    <isif condition="${lineItem.productType === 'bundle'}">
+        <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
+        <!--- individual bundled line items --->
+        <isinclude template="cart/productCard/cartProductCardBundledItems" />
+    <iselse>
+        <div class="line-item-info">
+            <div class="item-image">
+                <img class="product-image"
+                    src="${lineItem.images.small[0].url}"
+                    alt="${lineItem.images.small[0].alt}"
+                    title="${lineItem.images.small[0].title}">
+            </div>
+            <div class="item-details">
+                <div class="line-item-header">
+                    <isif condition=${miniCart}>
+                        <isinclude template="checkout/productCard/productCardProductNameAndRemove" />
+                    <iselse>
+                        <isinclude template="checkout/productCard/productCardProductName" />
+                    </isif>
+                </div>
+                <div class="item-attributes">
+                    <isloop items="${lineItem.variationAttributes}" var="attribute">
+                        <p class="line-item-attributes">
+                            <span>${attribute.displayName}:</span> ${attribute.displayValue}
+                        </p>
+                    </isloop>
+
+                    <div class="line-item-attributes price-attribute">
+                        <isif condition="${lineItem.price}">
+                            <span> ${Resource.msg('label.item.price', 'cart', null)}:</span>
+                            <isset name="price" value="${lineItem.price}" scope="page" />
+                            <div class="unit-price">
+                                <isinclude template="/product/components/pricing/main" />
+                            </div>
+                        </isif>
+                    </div>
+                    <isif condition=${miniCart}>
+                        <div class="line-item-attributes promo-attribute item-${lineItem.UUID}">
+                            <span> ${Resource.msg('label.item.promo', 'cart', null)}:</span>
+                            <div class="promo-list">
+                                <isinclude template="checkout/productCard/productCardProductPromotions" />
+                            </div>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+    <div class="price-details">
+        <!--- quantity --->
+        <div class="line-item-quantity">
+            <isif condition=${miniCart}>
+                <isinclude template="checkout/productCard/productCardQuantitySelector" />
+            <iselse>
+                <isinclude template="checkout/productCard/productCardQuantityDisplay" />
+            </isif>
+        </div>
+        <!--- line item total price --->
+        <div class="line-item-total-price">
+            <p class="line-item-pricing-info">
+                <span class="line-item-total-text line-item-total-price-label">
+                    ${Resource.msg('label.total.price','cart',null)}
+                </span>
+            </p>
+            <div class="item-total-${lineItem.UUID} price">
+                <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+            </div>
+        </div>
+    </div>
+</div>
