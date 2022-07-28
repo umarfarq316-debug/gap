@@ -1,0 +1,10 @@
+<div class="d-flex flex-column iframe-container">
+    <span class="text-capitalize checkout-login-title">
+        <isprint value="${Resource.msg('button.checkout.guest','checkout',null)}" encoding="off" />
+    </span>
+    <iframe class="gap-oauth-iframe-guest js-gap-oauth-form"
+        src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapGuestAuthentication')}"
+        title="${Resource.msg('login.iframe.title','account',null)}"
+        >
+    </iframe>
+</div>

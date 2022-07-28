@@ -1,0 +1,15 @@
+<div class="d-flex flex-column iframe-container">
+    <span class="text-capitalize checkout-login-title">
+        <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
+    </span>
+    <iframe class="gap-oauth-iframe js-gap-oauth-form"
+        src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
+        title="${Resource.msg('login.iframe.title','account',null)}"
+        >
+    </iframe>
+    <span class="text-center">
+        <a href="">
+            <isprint value="${Resource.msg('msg.link.forgot.password','checkout',null)}" encoding="off" />
+        </a>
+    </span>
+</div>

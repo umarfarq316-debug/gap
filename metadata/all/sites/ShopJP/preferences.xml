@@ -64,6 +64,8 @@
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="gapApigeeApiKey">Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</preference>
             <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
+            <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
+            <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
         </development>
         <staging/>
         <production/>

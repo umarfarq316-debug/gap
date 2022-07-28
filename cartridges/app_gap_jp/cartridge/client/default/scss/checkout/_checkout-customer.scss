@@ -1,0 +1,44 @@
+.checkout-page {
+    .customer-section {
+        margin-bottom: 1.6rem;
+    }
+
+    .customer-card {
+        padding: rem-calc(24 48);
+
+        .checkout-login-title {
+            font-size: 1.6rem;
+            line-height: 2.4rem;
+            font-weight: 500;
+            padding-bottom: 1.6rem;
+        }
+
+        .iframe-container {
+            box-shadow: inset rem-calc(0 -1 0) $bright-gray;
+            padding-bottom: 1.6rem;
+            line-height: 2.4rem;
+        }
+
+        .card-body {
+            padding: rem-calc(24 0);
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+        }
+
+        button {
+            padding: rem-calc(7 16);
+        }
+    }
+
+    .customer-login-card {
+        iframe {
+            height: 21.6rem;
+        }
+    }
+
+    .guest-checkout-card {
+        iframe {
+            height: 14.6rem;
+        }
+    }
+}

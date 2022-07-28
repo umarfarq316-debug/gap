@@ -1,0 +1,14 @@
+<div class="d-flex flex-column card-body text-center">
+    <div class="btn-block account-register">
+        <div>${Resource.msg('msg.customer.register','checkout',null)}</div>
+        <button type="button" class="btn btn-outline-primary mt-1 mb-2">
+            ${Resource.msg('button.account.register','checkout',null)}
+        </button>
+    </div>
+    <div class="btn-block guest-checkout">
+        <div>${Resource.msg('msg.customer.guest.continue','checkout',null)}</div>
+        <button type="button" class="btn btn-outline-primary js-btn-switch-card mt-1" data-card="guest-checkout-card">
+            ${Resource.msg('button.checkout.guest','checkout',null)}
+        </button>
+    </div>
+</div>

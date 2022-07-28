@@ -24,6 +24,7 @@
     <content-id-separator>/</content-id-separator>
     <pipeline-aliases xml:lang="x-default">
         <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
+        <pipeline-alias pipeline="Login-OAuthGuestReentry">oauthGuestreentry</pipeline-alias>
     </pipeline-aliases>
     <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>false</pipeline-perform-redirect>

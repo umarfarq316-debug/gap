@@ -69,9 +69,10 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     // script modules
     var AuthHelper = require("*/cartridge/scripts/login/auth");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var Enums = require("*/cartridge/scripts/helpers/enum");
 
     var userInfo, oauthProviderID, externalProfile, userID;
-    var oauthProvider = req.session.privacyCache.get("oauthProvider");
+    var oauthProvider = Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION;
 
     try {
         // final OAuth call, this internally calls the token and profile API to get the access token and customer profile.
@@ -151,6 +152,8 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
                 CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
             });
 
+            req.session.privacyCache.set("isGuestCheckout", false);
+
             // renders success page after login successfully
             res.render("/login/success", {
                 message: Resource.msg("login.success", "login", null)
@@ -170,5 +173,81 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
 
     return next();
 });
+
+/**
+ * Login-OAuthGuestReentry : This endpoint is called by the GAP Guest Login Provider (ping)
+ * @name Base/Login-OAuthGuestReentry
+ * @function
+ * If the user has been authenticated by the external provider and the provider returns an authentication code,
+ * @memberof Login
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - code - given by OAuth provider
+ * @param {querystringparameter} - state - given by OAuth provider
+ * @param {renders} - isml only if there is a error
+ * @param {serverfunction} - post
+ */
+server.post("OAuthGuestReentry", function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+    var Resource = require("dw/web/Resource");
+    var Transaction = require("dw/system/Transaction");
+    var BasketMgr = require("dw/order/BasketMgr");
+    var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
+
+    // script modules
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+
+    // Guest OAuth Provider
+    var oauthProvider = Enums.OAuthProviders.GAP_GUEST_USER_AUTHENTICATION;
+
+    try {
+        // final OAuth call for guest checkout flow, this internally calls the token endpoint and returns the access token.
+        var loginResult = AuthHelper.finalizeOAuthLogin(oauthProvider);
+
+        // checks if any of the following information not available/missing from the final auth call and renders the iframe
+        //      1. Access Token
+        //      2. User ID (external customer ID)
+        //      3. Email ID
+        if (empty(loginResult) || empty(loginResult.accessTokenResponse) || empty(loginResult.accessTokenResponse.customerEmail)
+            || empty(loginResult.accessTokenResponse.customerID) || empty(loginResult.accessTokenResponse.access_token)) {
+
+            res.redirect(URLUtils.url("Login-OAuthLoginInclude", "oauthProvider", oauthProvider));
+
+            return next();
+        }
+
+        // Current active basket
+        var basket = BasketMgr.getCurrentBasket();
+        var customerEmail = loginResult.accessTokenResponse.customerEmail;
+
+        if (basket) {
+            // sets the guest customer email to the basket
+            Transaction.wrap(function () {
+                basket.setCustomerEmail(customerEmail);
+            });
+
+            // Flags the current session as guest checkout
+            req.session.privacyCache.set("isGuestCheckout", true);
+
+            // renders success page after login successfully
+            res.render("/login/success", {
+                message: Resource.msg("login.success", "login", null)
+            });
+
+            return next();
+        }
+    } catch (error) {
+        Logger.error(error);
+    }
+
+    // renders error page if guest login failed or no active basket found for the current session
+    res.render("/error", {
+        message: Resource.msg("error.oauth.login.failure", "login", null)
+    });
+
+    return next();
+});
+
 
 module.exports = server.exports();

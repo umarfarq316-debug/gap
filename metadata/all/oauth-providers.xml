@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <oauth-providers xmlns="http://www.demandware.com/xml/impex/oauthprovider/2013-07-16">
     <oauth-provider provider-id="GapRegUserAuthentication">
-        <description>GAP OAuth Provider</description>
+        <description>GAP Registered User OAuth Provider</description>
         <client-id>Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</client-id>
         <client-secret>v67iXH0vYAzYPkCK</client-secret>
         <scopes>openid profile</scopes>
@@ -10,6 +10,18 @@
         <user-info-url>https://stage.api.gap.com/commerce/customers</user-info-url>
         <access-token-name>access_token</access-token-name>
         <redirect-pipeline-node>Login-OAuthReentryPost</redirect-pipeline-node>
+    </oauth-provider>
+
+    <oauth-provider provider-id="GapGuestAuthentication">
+        <description>GAP Guest User OAuth Provider</description>
+        <client-id>zUBiacwqmrC85YwcLyzD55syBxOK9AcO</client-id>
+        <client-secret>RAFowAAT8R5OdJYN</client-secret>
+        <scopes>openid profile</scopes>
+        <authorization-url>https://stage.api.gap.com/commerce/credentials/authorize</authorization-url>
+        <token-url>https://stage.api.gap.com/commerce/credentials/token</token-url>
+        <user-info-url>https://stage.api.gap.com/commerce/customers</user-info-url>
+        <access-token-name>access_token</access-token-name>
+        <redirect-pipeline-node>Login-OAuthGuestReentry</redirect-pipeline-node>
     </oauth-provider>
 
 </oauth-providers>

@@ -13,6 +13,7 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var ApiConstants = require("*/cartridge/scripts/APIConstants");
+var Enums = require("*/cartridge/scripts/helpers/enum");
 
 module.exports = {
     /**
@@ -24,7 +25,7 @@ module.exports = {
     */
     finalizeOAuthLogin: function (oauthProvider) {
         // Get an access token and fail, if none is provided
-        var tokenResponse = this.obtainAccessToken();
+        var tokenResponse = this.obtainAccessToken(oauthProvider);
 
         if (tokenResponse.error || empty(tokenResponse.response)) {
             return null;
@@ -37,9 +38,14 @@ module.exports = {
 
             // Persist the access and refresh tokens in the session for use by other
             var authObject = this.setAccessToken(response);
+            response.customerID = authObject.externalCustomerID;
+            response.customerEmail = authObject.customerEmail;
 
-            // User info data
-            var userInfoResponse = this.obtainUserInfo(authObject.externalCustomerID, response.access_token);
+            var userInfoResponse = {};
+            if (empty(authObject.customerEmail)) {
+                // User info data
+                userInfoResponse = this.obtainUserInfo(authObject.externalCustomerID, response.access_token);
+            }
 
             return {
                 accessTokenResponse : response,
@@ -59,7 +65,7 @@ module.exports = {
      * @param {string} redirectUri The redirect URI to use.
      * @return {Object} The access token response from the OAuth provider.
      */
-    obtainAccessToken:  function () {
+    obtainAccessToken:  function (oauthProvider) {
         try {
             var authenticationCode = request.httpParameterMap.code.stringValue;
 
@@ -68,11 +74,13 @@ module.exports = {
                 return { error: true };
             }
 
-            return this.getOAuthTokenRequest().send({
+            var redirectAction = oauthProvider == Enums.OAuthProviders.GAP_GUEST_USER_AUTHENTICATION ? "Login-OAuthGuestReentry" : "Login-OAuthReentryPost";
+
+            return this.getOAuthTokenRequest(oauthProvider).send({
                 body: {
                     code: request.httpParameterMap.code.stringValue,
                     grant_type: ApiConstants.OAUTH_TOKEN_GRANT_TYPE,
-                    redirect_uri: URLUtils.https("Login-OAuthReentryPost").toString()
+                    redirect_uri: URLUtils.https(redirectAction).toString()
                 }
             });
         } catch (error) {
@@ -90,12 +98,18 @@ module.exports = {
      */
     obtainRefreshToken: function (authObj) {
         try {
-            return this.getOAuthTokenRequest()
+            // check if current session is guest checkout and determines the OAuth provider
+            var isGuestCustomer = session.privacy.isGuestCheckout;
+
+            var oAuthProvider = isGuestCustomer ? Enums.OAuthProviders.GAP_GUEST_USER_AUTHENTICATION : Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION;
+            var redirectAction = isGuestCustomer ? "Login-OAuthGuestReentry" : "Login-OAuthReentryPost";
+
+            return this.getOAuthTokenRequest(oAuthProvider)
                 .send({
                     body: {
                         refresh_token: authObj.refreshToken,
                         grant_type: ApiConstants.OAUTH_REFRESH_TOKEN_GRANT_TYPE,
-                        redirect_uri: URLUtils.https("Login-OAuthReentryPost").toString()
+                        redirect_uri: URLUtils.https(redirectAction).toString()
                     }
                 })
                 .parseJSON();
@@ -168,11 +182,13 @@ module.exports = {
      *
      * @returns {Object} The OAuth token request object.
      */
-    getOAuthTokenRequest: function () {
+    getOAuthTokenRequest: function (oauthProvider) {
         //preferences
-        var apiKey = preferences.getValue("gapApigeeApiKey");
-        var apiSecret = preferences.getValue("gapApigeeApiSecret");
+        var apiKeyAttr = oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION ? "gapApigeeApiKey" : "gapApigeeGuestApiKey";
+        var apiSecretAttr = oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION ? "gapApigeeApiSecret" : "gapApigeeGuestApiSecret";
 
+        var apiKey = preferences.getValue(apiKeyAttr);
+        var apiSecret = preferences.getValue(apiSecretAttr);
         var clientCredential = new Bytes(apiKey + ":" + apiSecret);
 
         return GapServicesManager.post(ApiConstants.OAUTH_TOKEN_SERVICE)
@@ -198,7 +214,12 @@ module.exports = {
 
         if (response.id_token) {
             // sets external customer ID.
-            authObj.externalCustomerID = this.parseExternalCustomerID(response);
+            var tokenObj = this.parseTokenID(response);
+            authObj.externalCustomerID = tokenObj.customerID;
+
+            if (!empty(tokenObj.customerEmail)) {
+                authObj.customerEmail = tokenObj.customerEmail;
+            }
         }
 
         // sets the auth object to the session so that it can be used by other scripts.
@@ -208,30 +229,41 @@ module.exports = {
     },
 
     /**
-     * Decodes the OAuth token response and retrieves the external customer ID
+     * Decodes the OAuth token response and retrieves the external customer ID and email (incase of guest user)
      *
      * @param {Object} response
-     * @returns {String} external customer ID
+     * @returns {Object} external customer ID
      */
-    parseExternalCustomerID: function (response) {
+    parseTokenID: function (response) {
         try {
             // Token ID is a base64 encoded string.
             var tokenID = Encoding.fromBase64(response.id_token).toString();
             var jsonChunks = tokenID.split("}");
             var customerID = "";
+            var customerEmail = "";
 
             // The decoded string is split into chunks, each chunk is a JSON object.
             for (var chunk of jsonChunks) {
                 var obj = JSONHelper.parse(chunk + "}");
 
-                // Gets the external customer ID from the "sub" property.
+                // Gets the external customer ID from the "sub/ssub" property.
                 if (obj && obj.sub) {
+                    // if customer is anonymous or guest
+                    if (obj.auth_mode == "Anonymous") {
+                        customerEmail = obj.sub;
+                        customerID = obj.ssub;
+                        break;
+                    }
+
                     customerID = obj.sub;
                     break;
                 }
             }
 
-            return customerID;
+            return {
+                customerEmail: customerEmail,
+                customerID: customerID
+            };
         } catch (error) {
             Logger.error(error);
 

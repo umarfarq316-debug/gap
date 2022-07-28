@@ -6,16 +6,20 @@
 
 <div class="card customer-section">
     <div class="card-header">
-        <h2 class="card-header-custom">${Resource.msg('heading.checkout.customer', 'checkout', null)}</h2>
+        <h2 class="card-header-custom">
+            <span class="checkout-step-mark">
+                <isprint value="${Resource.msg('checkout.customer.mark', 'checkout', null)}" encoding="off" />
+            </span>
+            <isprint value="${Resource.msg('heading.checkout.customer.email', 'checkout', null)}" encoding="off" />
+        </h2>
     </div>
     <div class="customer-error"></div>
-    <div class="p-1">
-        <iframe class="gap-oauth-iframe js-gap-oauth-form"
-            src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
-            title="${Resource.msg('login.iframe.title','account',null)}"
-            >
-        </iframe>
+    <div id="checkout-login-card" class="customer-login-card customer-card">
+        <isinclude template="login/loginIframeInclude" />
+        <isinclude template="checkout/customer/customerCard" />
     </div>
-    <isinclude template="checkout/customer/customerCard" />
-    <isinclude template="checkout/customer/customerOAuthCard" />
+    <div id="guest-checkout-card" class="guest-checkout-card customer-card d-none">
+        <isinclude template="login/guestLoginIframeInclude" />
+        <isinclude template="checkout/customer/guestCustomerCard" />
+    </div>
 </div>

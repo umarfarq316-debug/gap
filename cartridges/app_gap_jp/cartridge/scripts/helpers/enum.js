@@ -36,5 +36,9 @@ module.exports = {
         Success: "SUCCESS",
         Fail: "FAIL",
         SoftDecline: "SOFTDECLINE"
+    },
+    OAuthProviders: {
+        GAP_REG_USER_AUTHENTICATION: "GapRegUserAuthentication",
+        GAP_GUEST_USER_AUTHENTICATION: "GapGuestAuthentication"
     }
 };
