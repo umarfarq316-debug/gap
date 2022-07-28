@@ -140,7 +140,7 @@ header {
 
         .suggestions-wrapper {
             .suggestions {
-                width: 800px;
+                width: 955px;
                 padding: rem-calc(32);
 
                 @include media-breakpoint-down(lg) {
@@ -154,7 +154,7 @@ header {
                 }
 
                 .search-results {
-                    margin-left: rem-calc(8);
+                    margin-left: 10%;
 
                     @include media-breakpoint-down(lg) {
                         margin-left: 0;

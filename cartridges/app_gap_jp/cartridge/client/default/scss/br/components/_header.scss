@@ -267,7 +267,7 @@ header {
             }
 
             .suggestions {
-                width: 800px;
+                width: 955px;
                 padding: rem-calc(32);
     
                 @include media-breakpoint-down(lg) {
@@ -282,10 +282,18 @@ header {
             }
 
             .view-all-search-results {
+                margin-left: 23%;
+
+                @include media-breakpoint-down(lg) {
+                    margin-left: 29%;
+                }
+                
                 a {
                     color: $ivory;
                     letter-spacing: rem-calc(1);
                     border-radius: rem-calc(5);
+                    padding: rem-calc(13 30);
+                    font-weight: 600;
                 }
             }
         }
@@ -293,7 +301,7 @@ header {
 
     .suggestions {
         .search-results {
-            margin-left: rem-calc(8);
+            margin-left: 10%;
 
             .header {
                 margin-left: rem-calc(-52);

@@ -61,7 +61,7 @@
         }
 
         .suggest-product-grid {
-            width: 60%;
+            width: 58%;
 
             @include media-breakpoint-down(lg) {
                 width: 100%;
@@ -80,7 +80,7 @@
         }
 
         .search-results {
-            width: 40%;
+            width: 30%;
 
             @include media-breakpoint-down(md) {
                 width: 100%;

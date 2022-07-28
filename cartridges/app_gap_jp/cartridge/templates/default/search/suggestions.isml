@@ -1,4 +1,5 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
 <div class="container suggestions d-flex">
     <isif condition="${pdict.suggestions.product && pdict.suggestions.product.available}">
@@ -48,7 +49,13 @@
 
 <iscomment> Show view all CTA if products are more than 6 and 4 for mobile </iscomment>
 <div class="view-all-search-results ${pdict.suggestions.product.showCTA}">
-    <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.all.matching.items', 'search', null)}">
-        <isprint value="${Resource.msg('label.view.all.matching.items', 'search', null)}" />
-    </a>
+    <isif condition="${brandHelper.isGAPBrand()}">
+        <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.all.matching.items', 'search', null)}">
+            <isprint value="${Resource.msg('label.view.all.matching.items', 'search', null)}" />
+        </a>
+    <iselse>
+        <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.more', 'search', null)}">
+            <isprint value="${Resource.msg('label.view.more', 'search', null)}" />
+        </a>
+    </isif>
 </div>
