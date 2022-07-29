@@ -17,9 +17,9 @@ server.extend(module.superModule);
  * @param {serverfunction} - post
  */
 server.post("Validate", function (req, res, next) {
-    var AvsHelper = require("*/cartridge/scripts/avs/AVSHelper");
+    var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
 
-    var avsResponse = AvsHelper.validateAddress(req);
+    var avsResponse = addressHelper.validate(req);
     res.json(avsResponse);
 
     next();

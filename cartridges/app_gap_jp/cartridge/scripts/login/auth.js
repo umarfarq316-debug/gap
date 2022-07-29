@@ -269,5 +269,23 @@ module.exports = {
 
             return "";
         }
+    },
+
+    /**
+     * Gets the external customer id from the session privacy cache,
+     *
+     * @returns {String} The external customer id.
+     */
+    getExternalCustomerID: function () {
+        var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
+
+        // For the users external ID is stored in session
+        if (empty(authObj) || empty(authObj.externalCustomerID)) {
+            Logger.error("externalCustomerID not found.");
+
+            return "";
+        }
+
+        return authObj.externalCustomerID;
     }
 };

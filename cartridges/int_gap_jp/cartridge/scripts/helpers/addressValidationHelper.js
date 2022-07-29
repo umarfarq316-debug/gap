@@ -1,15 +1,16 @@
 "use strict";
 
 // API Includes
-var Logger = require("dw/system/Logger").getLogger("Checkout", "AddressValidator");
+var Logger = require("dw/system/Logger");
 var Site = require("dw/system/Site").getCurrent();
 var Resource = require("dw/web/Resource");
 
 // script module includes
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var APIConstants = require("*/cartridge/scripts/APIConstants");
-var GapServicesManger = require("*/cartridge/scripts/services/GapServicesManager");
-var { AVS_MATCH_ACCURACY, ADDRESS_FORM_TYPE, AVS_MANDATORY_FIELDS } = require("./ValidatorConfig");
+var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+var { ADDRESS_FORM_TYPE, AVS_MATCH_ACCURACY, AVS_MANDATORY_FIELDS } = require("../AddressValidatorConfig");
 
 
 module.exports = {
@@ -17,13 +18,15 @@ module.exports = {
      * This method validates the address by sending the address fields to the AVS service.
      *
      * @param {Object} req - sfra request object
+     * @param {String} addressType - address form type
      * @returns {Object} - validation response
      */
-    validateAddress: function (req) {
-        var addressForm = this.getSubmittedForm(req);
+    validateAddress: function (req, addressType) {
+        var formType = addressType || req.querystring.formType || ADDRESS_FORM_TYPE.ALL;
+        var addressForm = addressHelper.getSubmittedForm(formType);
 
-        //checks if form is valid and returns error if not
-        if (!this.validateForm(addressForm)) {
+        // Checks if the form is valid
+        if (!addressForm.valid) {
             return { validForm: false };
         }
 
@@ -54,7 +57,7 @@ module.exports = {
                 // if match accuracy not found, or in-case of service failure
                 return {
                     valid : false,
-                    invalidFields: this.getMandatoryFormFields(),
+                    invalidFields: addressHelper.getMandatoryFormFields(AVS_MANDATORY_FIELDS),
                     originalAddress: addressObj
                 };
         }
@@ -93,47 +96,12 @@ module.exports = {
         }
 
         // if no field change status found, then assume all the mandatory fields need to be fixed
-        invalidFields = invalidFields.length > 0 ? invalidFields : this.getMandatoryFormFields();
+        invalidFields = invalidFields.length > 0 ? invalidFields : addressHelper.getMandatoryFormFields(AVS_MANDATORY_FIELDS);
         return {
             valid : false,
             invalidFields : invalidFields,
             originalAddress : addressObj
         };
-    },
-
-    /**
-     * Validates the form by checking the mandatory form fields are not empty
-     *
-     * @param {Object} form - dw form
-     * @returns {Boolean}
-     */
-    validateForm: function (form) {
-        if (!empty(AVS_MANDATORY_FIELDS) && !empty(form)) {
-            var mandatoryFormFields = this.getMandatoryFormFields();
-
-            // checks if all the mandatory fields have values and are valid
-            return mandatoryFormFields.every(function (formField) {
-                var formID = formField.name;
-                var fields = formID.split(".");
-
-                // checks for the formField which is a nested form or included by the another form
-                if (fields.length > 1) {
-                    var newForm = form;
-
-                    for (var key of fields) {
-                        newForm = newForm[key];
-                        if (newForm == null) {
-                            break;
-                        }
-                    }
-                    return newForm != null && newForm.valid;
-                }
-
-                return form[formID].valid;
-            });
-        }
-
-        return false;
     },
 
     /**
@@ -154,7 +122,7 @@ module.exports = {
             var apiKey = preferences.getValue("gapApigeeApiKey");
 
             // HTTP call to AVS service
-            return GapServicesManger.post(APIConstants.AVS_SERVICE)
+            return GapServicesManager.post(APIConstants.AVS_SERVICE)
                 .setPath(APIConstants.AVS_SERVICE_ENDPOINT)
                 .setHeaders({
                     "Content-Type": APIConstants.CONTENT_TYPE_JSON,
@@ -172,70 +140,6 @@ module.exports = {
     },
 
     /**
-     * Gets the mandatory form fields from the config
-     *
-     * @returns {Array}
-     */
-    getMandatoryFormFields: function () {
-        return Object.keys(AVS_MANDATORY_FIELDS).map(function (key) {
-            return AVS_MANDATORY_FIELDS[key];
-        });
-    },
-
-    /**
-     * Gets the dw session form based on the form type submitted
-     *
-     * @param {Object} req - sfra request object
-     * @returns
-     */
-    getSubmittedForm: function (req) {
-        var server = require("server");
-        var formType = req.querystring.formType;
-
-        //checks for the formType parameter and returns the relevant dw form
-        switch (formType) {
-            case ADDRESS_FORM_TYPE.SHIPPING:
-                var shippingForm = server.forms.getForm("shipping");
-                return shippingForm.shippingAddress.addressFields;
-            case ADDRESS_FORM_TYPE.BILLING:
-                var billingForm = server.forms.getForm("billing");
-                return billingForm.addressFields;
-            case ADDRESS_FORM_TYPE.CUSTOMER:
-                return server.forms.getForm("address");
-            default:
-                // returns null if parameter formType not submitted
-                return {};
-        }
-    },
-
-    /**
-     * Gets the numerical code of the selected prefecture.
-     *
-     * @param {Object} addressForm
-     * @returns {String}
-     */
-    getPrefectureCode: function (addressForm) {
-        try {
-            var prefectureForm = addressForm.states.stateCode;
-            var prefectureValue = !empty(prefectureForm) ? prefectureForm.value : null;
-
-            if (!empty(prefectureValue)) {
-                var selectedPrefectures = prefectureForm.options.filter(function (option) {
-                    return option.selected || option.value === prefectureValue;
-                });
-
-                return selectedPrefectures.length > 0 ? selectedPrefectures[0].id : prefectureForm.options[0].id;
-            }
-
-            return "";
-        } catch (error) {
-            Logger.error(error);
-
-            return "";
-        }
-    },
-
-    /**
      * Constructs the payload object to send to AVS service call
      *
      * @param {Object} addressForm
@@ -247,7 +151,7 @@ module.exports = {
             addressLine2 : addressForm.address2.value || "",
             cityName : addressForm.city.value || "",
             postalCode : addressForm.postalCode.value || "",
-            stateProvinceCode: this.getPrefectureCode(addressForm),
+            stateProvinceCode: addressHelper.getPrefectureCode(addressForm),
             countryCode : addressForm.country.value.toUpperCase()
                 || Site.getCustomPreferenceValue("countryCode").value
         } : {};

@@ -37,6 +37,12 @@
         <password masked="true">********</password>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.address.https.post.credential">
+        <url>https://stage.api.gap.com/commerce/customers</url>
+        <user-id/>
+        <password masked="true">********</password>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.credentials.https.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -70,7 +76,7 @@
         </custom-attributes>
     </service-profile>
 
-     <service-profile service-profile-id="gaptech.vault.vaultid.post.profile">
+    <service-profile service-profile-id="gaptech.vault.vaultid.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -98,6 +104,19 @@
         <cb-enabled>false</cb-enabled>
         <cb-calls>0</cb-calls>
         <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.address.https.post.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>10</cb-calls>
+        <cb-millis>20000</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="maxRetryCalls">2</custom-attribute>
+        </custom-attributes>
     </service-profile>
 
     <service service-id="gaptech.credentials.https.post">
@@ -164,6 +183,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.cc.auth.post.profile</profile-id>
         <credential-id>gaptech.cc.auth.post.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.address.https.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-address</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.address.https.post.profile</profile-id>
+        <credential-id>gaptech.address.https.post.credential</credential-id>
     </service>
 
 </services>

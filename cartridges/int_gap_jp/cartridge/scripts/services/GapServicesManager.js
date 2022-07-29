@@ -229,6 +229,8 @@ GapService.prototype.prepareRequestData = function (data) {
  * @returns {GapService} GapService
  */
 GapService.prototype.send = function (data) {
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+
     this.response = null;
     this.error = null;
     var errorMessage = "";
@@ -248,6 +250,15 @@ GapService.prototype.send = function (data) {
         if (result.errorMessage) {
             errorMessage = result.errorMessage;
             Logger.error(errorMessage);
+        }
+
+        // Return mock result error message if there is any and the service mode is mocked
+        if (result.mockResult && !empty(result.object)) {
+            var mockResult = JSONHelper.parse(result.object);
+
+            if (!empty(mockResult.errorMessage)) {
+                this.error = new Error(JSONHelper.stringify(mockResult.errorMessage));
+            }
         }
     } catch (e) {
         errorMessage = Resource.msgf("service.error." + this.serviceName, "errors", "{0}", e.toString());

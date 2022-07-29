@@ -1,0 +1,91 @@
+"use strict";
+
+// API Includes
+const Logger = require("dw/system/Logger");
+
+// Script module includes
+const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+
+/**
+ * Validates the customer input address
+ *
+ * @param {Object} req - sfra request object
+ * @param {String} formType - address form type
+ * @returns {Object} - validation response
+ */
+function validate(req, formType) {
+    var addressValidationHelper = require("*/cartridge/scripts/helpers/addressValidationHelper");
+
+    return addressValidationHelper.validateAddress(req, formType);
+}
+
+/**
+ * Gets the mandatory form fields from the config
+ *
+ * @param {Object} mandatoryFields - mandatory form fields
+ * @returns {Array}
+ */
+function getMandatoryFormFields(mandatoryFields) {
+    return Object.keys(mandatoryFields).map(function (key) {
+        return mandatoryFields[key];
+    });
+}
+
+/**
+ * Gets the dw session form based on the form type submitted
+ *
+ * @param {String} formType - address form type
+ * @returns
+ */
+function getSubmittedForm(formType) {
+    var server = require("server");
+
+    // Checks for the formType parameter and returns the relevant dw form
+    switch (formType) {
+        case AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING:
+            var shippingForm = server.forms.getForm("shipping");
+            return shippingForm.shippingAddress.addressFields;
+        case AddressValidatorConfig.ADDRESS_FORM_TYPE.BILLING:
+            var billingForm = server.forms.getForm("billing");
+            return billingForm.addressFields;
+        case AddressValidatorConfig.ADDRESS_FORM_TYPE.CUSTOMER:
+            return server.forms.getForm("address");
+        default:
+            // Returns null if parameter formType not submitted
+            return {};
+    }
+}
+
+/**
+ * Gets the numerical code of the selected prefecture.
+ *
+ * @param {Object} addressForm
+ * @returns {String}
+ */
+function getPrefectureCode(addressForm) {
+    try {
+        var prefectureForm = addressForm.states.stateCode;
+        var prefectureValue = !empty(prefectureForm) ? prefectureForm.value : null;
+
+        if (!empty(prefectureValue)) {
+            var selectedPrefectures = prefectureForm.options.filter(function (option) {
+                return option.selected || option.value === prefectureValue;
+            });
+
+            return selectedPrefectures.length > 0 ? selectedPrefectures[0].id : prefectureForm.options[0].id;
+        }
+
+        return "";
+    } catch (error) {
+        Logger.error(error);
+
+        return "";
+    }
+}
+
+module.exports = {
+    validate: validate,
+    getMandatoryFormFields: getMandatoryFormFields,
+    getSubmittedForm: getSubmittedForm,
+    getPrefectureCode: getPrefectureCode
+};

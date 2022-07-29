@@ -9,11 +9,13 @@ module.exports = {
     CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
     AVS_SERVICE: "gaptech.avs.https.post",
     CC_AUTH_SERVICE: "gaptech.cc.auth.post",
+    ADDRESS_POST_SERVICE: "gaptech.address.https.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
     ORDER_NUMBER_ENDPOINT: "/order-numbers",
     AVS_SERVICE_ENDPOINT: "/validate",
+    ADDRESS_SERVICE_ENDPOINT: "/addresses",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

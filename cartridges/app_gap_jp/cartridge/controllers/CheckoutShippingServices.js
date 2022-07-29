@@ -32,6 +32,26 @@ server.extend(module.superModule);
  * @param {serverfunction} - post
  */
 server.append("SubmitShipping", function (req, res, next) {
+    var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+    var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+    var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+
+    // Validate the address first
+    var avsResponse = addressHelper.validate(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
+    if (!avsResponse.valid) {
+        res.json(avsResponse);
+
+        return next();
+    }
+
+    // Save the address by calling GAP service API
+    var addressResponse = profileAddressHelper.saveAddress(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
+    if (!addressResponse.valid) {
+        res.json(addressResponse);
+
+        return next();
+    }
+
     var shippingForm = server.forms.getForm("shipping");
 
     var viewData = res.getViewData();

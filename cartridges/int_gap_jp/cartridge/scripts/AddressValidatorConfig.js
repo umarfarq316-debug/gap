@@ -5,9 +5,10 @@ var Resource = require("dw/web/Resource");
 
 module.exports = {
     ADDRESS_FORM_TYPE: {
-        SHIPPING: "shipping",
-        BILLING: "billing",
-        CUSTOMER: "customer"
+        SHIPPING: "SHIPPING",
+        BILLING: "BILLING",
+        CUSTOMER: "CUSTOMER",
+        ALL: "ALL"
     },
     ADDRESS_FORM_FIELDS: {
         ADDRESS1: "address1",
@@ -52,5 +53,35 @@ module.exports = {
     },
     AVS_ADDRESS_TYPE: {
         HOME: "HOME"
+    },
+    SAVE_ADDRESS_MANDATORY_FIELDS: {
+        ADDRESS1: {
+            name: "address1",
+            validationError: Resource.msg("error.address.address1.invalid", "avs", null)
+        },
+        CITY: {
+            name: "city",
+            validationError: Resource.msg("error.address.city.invalid", "avs", null)
+        },
+        FIRST_NAME: {
+            name: "firstName",
+            validationError: Resource.msg("error.address.firstname.invalid", "avs", null)
+        },
+        LAST_NAME: {
+            name: "lastName",
+            validationError: Resource.msg("error.address.lastname.invalid", "avs", null)
+        },
+        PHONE: {
+            name: "phone",
+            validationError: Resource.msg("error.address.phone.invalid", "avs", null)
+        },
+        POSTAL: {
+            name: "postalCode",
+            validationError: Resource.msg("error.address.zip.invalid", "avs", null)
+        },
+        STATE: {
+            name: "states.stateCode",
+            validationError: Resource.msg("error.address.state.invalid", "avs", null)
+        }
     }
 };
