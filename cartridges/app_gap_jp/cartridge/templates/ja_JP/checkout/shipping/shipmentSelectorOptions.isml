@@ -1,0 +1,5 @@
+<option value="new" data-first-name="" data-last-name="" data-address1="" data-address2="" data-city=""
+    data-state-code="" data-country-code="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("countryCode").value}" data-postal-code="" data-phone=""
+>
+    ${Resource.msg('msg.add.new.address', 'checkout', null)}
+</option>
