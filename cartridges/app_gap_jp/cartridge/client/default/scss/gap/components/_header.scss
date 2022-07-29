@@ -266,14 +266,15 @@ header {
                 background-color: $cart-qty-bg;
                 border-radius: 50%;
                 position: absolute;
+                padding: rem-calc(1);
                 top: rem-calc(-2);
                 right: rem-calc(-2);
                 color: $white;
                 font-size: rem-calc(8);
                 font-weight: bold;
                 line-height: rem-calc(12);
-                height: rem-calc(13);
-                width: rem-calc(13);
+                height: rem-calc(14);
+                width: rem-calc(14);
                 text-align: center;
             }
         }

@@ -3,6 +3,7 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addCss("/css/cart.css");
+        assets.addJs("/js/cart.js");
     </isscript>
 
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
@@ -67,6 +68,26 @@
                         </div>
                     </div>
                 </div>
+                <div class="sticky-footer d-lg-none">
+                    <div class="total-main">
+                        <p class="sticky-total">
+                            <strong class="total-text">${Resource.msg("cart.total", "cart", null)}</strong>
+                            <span class="tax-text">${Resource.msg("cart.tax", "cart", null)}</span>
+                        </p>
+                        <p class="text-right grand-total">${pdict.totals.grandTotal}</p>
+                    </div>
+                    <p class="sticky-promo-code">${Resource.msg("cart.promo.code", "cart", null)}</p>
+                    <div class="col-12 proceed-checkout">
+                        <a class="btn btn-block btn-primary w-100" type="submit" name="submit" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}">
+                            <isprint value="${Resource.msg("button.proceed.checkout", "cart", null)}" />
+                        </a>
+                    </div>
+                </div>
+                <a href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}"
+                    class="continue-shopping d-lg-none" role="button"
+                    >
+                    ${Resource.msg("cart.continue.shopping", "cart", null)}
+                </a>
             </div>
             <isinclude template="cart/cartRemoveProductModal"/>
         </div>

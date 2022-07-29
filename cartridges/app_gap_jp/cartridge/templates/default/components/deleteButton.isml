@@ -1,0 +1,11 @@
+<button type="button" class="remove-btn-lg remove-product btn btn-light" data-bs-toggle="modal"
+    data-bs-target="#removeProductModal" data-pid="${lineItem.id}"
+    data-name="${lineItem.productName}"
+    data-action="${pdict.actionUrls.removeProductLineItemUrl}"
+    data-uuid="${lineItem.UUID}"
+    aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}"
+>
+    <span class="svg-icon icon svg-wrapper svg-bg-icon-cancel">
+        <isinlinesvg svg_src="icon-cancel" svg_width="14" />
+    </span>
+</button>

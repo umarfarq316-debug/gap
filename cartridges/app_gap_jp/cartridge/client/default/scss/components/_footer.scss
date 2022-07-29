@@ -228,3 +228,11 @@ footer {
         display: block;
     }
 }
+
+.page[data-action="Cart-Show"] {
+    .promotion-lid {
+        @include media-breakpoint-down(lg) {
+            display: none;
+        }
+    }
+}

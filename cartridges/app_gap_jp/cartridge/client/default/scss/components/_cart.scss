@@ -5,7 +5,265 @@
     font-size: rem-calc(32);
     line-height: rem-calc(40);
     color: $nero;
-    margin-top: rem-calc(20);
+    margin: rem-calc(16 0 8);
+    white-space: nowrap;
+}
+
+.cart-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: rem-calc(16);
+    padding: rem-calc(0 145);
+
+    @include media-breakpoint-down(lg) {
+        padding: rem-calc(0 16);
+    }
+
+    .grand-total {
+        color: $nero;
+        margin-bottom: 0;
+        font-size: rem-calc(12);
+        font-weight: 500;
+        line-height: rem-calc(16);
+    }
+}
+
+.cart-page {
+    padding: rem-calc(0 145);
+
+    @include media-breakpoint-down(lg) {
+        padding: rem-calc(0 16);
+    }
+
+    .product-info {
+        padding: rem-calc(16);
+        border-radius: rem-calc(4);
+        margin-bottom: rem-calc(16);
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(8);
+            margin-bottom: rem-calc(8);
+        }
+        
+        .line-item-name {
+            @extend %ellipsis;
+            -webkit-line-clamp: 2;
+            color: $nero;
+            font-weight: 700;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+            margin-bottom: rem-calc(8);
+            cursor: pointer;
+            white-space: normal;
+        }
+
+        .line-item-attributes {
+            color: $davy;
+            font-weight: 400;
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            margin-bottom: rem-calc(4);
+
+            .attribute-name {
+                width: rem-calc(50);
+                display: inline-block;
+                margin-right: rem-calc(16);
+            }
+        }
+
+        .item-attributes {
+            .product-price {
+                display: flex;
+
+                .unit-price {
+                    margin-left: rem-calc(42);
+                }
+            }
+        }
+
+        .item-image {
+            width: rem-calc(150);
+
+            @include media-breakpoint-down(lg) {
+                width: rem-calc(116);
+            }
+        }
+
+        .product-card-footer {
+            .line-item-total-price {
+                display: flex;
+                position: absolute;
+                right: 0;
+                width: 30%;
+                top: 85%;
+
+                @include media-breakpoint-down(lg) {
+                    right: rem-calc(-17);
+                    width: 50%;
+                }
+
+                .line-item-price-info {
+                    margin-right: rem-calc(34);
+                }
+            }
+        }
+
+        .remove-product {
+            color: $nero;
+            background-color: $white;
+            border: 0;
+            font-size: rem-calc(25);
+            position: absolute;
+            top: rem-calc(16);
+            right: rem-calc(16);
+            padding: 0;
+            cursor: pointer;
+
+            @include media-breakpoint-down(lg) {
+                top: rem-calc(8);
+                right: rem-calc(4);
+            }
+        }
+
+        .line-item-divider {
+            @include media-breakpoint-down(lg) {
+                margin: rem-calc(8 0);
+            }
+        }
+    }
+
+    .sticky-footer {
+        background: $white;
+        padding: rem-calc(8 16);
+        position: sticky;
+        bottom: 0;
+        z-index: 2000;
+        margin-top: rem-calc(20);
+
+        .total-main {
+            display: flex;
+            justify-content: space-between;
+
+            .sticky-total {
+                margin-bottom: 0;
+            }
+
+            .total-text {
+                color: $nero;
+                font-size: rem-calc(16);
+                line-height: rem-calc(22);
+            }
+
+            .tax-text {
+                color: $tundora;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                font-weight: 400;
+            }
+
+            .grand-total {
+                color: $nero;
+                font-size: rem-calc(16);
+                line-height: rem-calc(22);
+                font-weight: 700;
+                margin-bottom: 0;
+            }
+        }
+
+        .sticky-promo-code {
+            color: $venice-blue;
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            font-weight: 400;
+            text-align: right;
+        }
+
+        .proceed-checkout {
+            .btn {
+                background: $prussian-blue;
+                font-size: rem-calc(14);
+                line-height: rem-calc(24);
+            }
+        }        
+    }
+
+    .continue-shopping {
+        text-align: center;
+        margin: rem-calc(24 0);
+        line-height: rem-calc(24);
+    }
+}
+
+.remove-item {
+    .modal-dialog {
+        width: rem-calc(345);
+    }
+
+    .modal-content {
+        padding: rem-calc(16);
+    }
+
+    .modal-footer {
+        background-color: $white;
+        padding: 0;
+        box-shadow: inset rem-calc(0 1) $bright-gray;
+        border-top: 0;
+        justify-content: space-between;
+
+        .btn {
+            width: 47%;
+            color: $nero;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+            padding: rem-calc(8 16);
+            margin: rem-calc(16 0 0);
+            letter-spacing: rem-calc(1);
+
+            &:hover {
+                background: $white;
+            }
+        }
+
+        .cart-delete-confirmation-btn {
+            color: $white;
+            background: $prussian-blue;
+
+            &:hover {
+                background: $prussian-blue;
+            }
+        }
+    }
+
+    .delete-confirmation-header {
+        background: $white;
+        box-shadow: inset rem-calc(0 -1 0) $bright-gray;
+        padding: rem-calc(0 0 8);
+        border-bottom: 0;
+    
+        .modal-title {
+            color: $nero;
+            font-weight: 500;
+            font-size: rem-calc(19);
+            line-height: rem-calc(32);
+        }
+    
+        .btn-close {
+            color: $nero;
+            opacity: 1;
+        }
+    }
+    
+    .modal-body-remove {
+        padding: rem-calc(18 0 16);
+    
+        .remove-product-text {
+            color: $nero;
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            margin-bottom: 0;
+        }
+    }
 }
 
 .recently-viewed {
@@ -80,7 +338,7 @@
     .cart-page-title {
         font-size: rem-calc(23);
         line-height: rem-calc(32);
-        margin-top: rem-calc(16);
+        margin-top: 0;
     }
 
     .empty-cart {

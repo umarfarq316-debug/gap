@@ -1,9 +1,13 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="thresholdQty" value="${require("*/cartridge/config/preferences").cartIconQtyThreshold}" scope="page" />
+<isset name="quantity" value="${pdict.quantityTotal > thresholdQty ? thresholdQty + "+" : pdict.quantityTotal}" scope="page" />
 <div class="minicart-total hide-link-med">
-    <a class="minicart-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-label="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-haspopup="true">
+    <a class="minicart-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}"
+        aria-label="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-haspopup="true" data-max-threshold="${thresholdQty}"
+        >
         <isinlinesvg svg_src="icon-cart" svg_width="24" />
         <span class="minicart-quantity">
-            <isprint value="${pdict.quantityTotal}" formatter="##" />
+            <isprint value="${quantity}" formatter="##" />
         </span>
     </a>
 </div>

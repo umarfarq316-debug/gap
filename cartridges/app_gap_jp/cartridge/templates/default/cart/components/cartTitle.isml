@@ -1,5 +1,6 @@
-<div class="container">
-    <h1 class="cart-page-title">
+<div class="container cart-title">
+    <h1 class="cart-page-title col-lg-12 col-sm-6">
         <isprint value="${Resource.msg('title.cart','cart',null)}" />
     </h1>
+    <p class="text-right d-lg-none col-sm-6 grand-total">${Resource.msgf('cart.total.amount','cart',null, pdict.totals.grandTotal)}</p>
 </div>
