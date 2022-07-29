@@ -262,6 +262,7 @@
         white-space: nowrap;
         padding-right: rem-calc(10);
     }
+
 }
 
 @include media-breakpoint-down(md) {
@@ -298,7 +299,7 @@
     line-height: rem-calc(24);
 }
 
-@include media-breakpoint-down(md) {
+@include media-breakpoint-down(lg) {
     .br-section {
         display: flex;
         flex-direction: column;

@@ -1,8 +1,8 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <!--- Close button --->
 <div class="filter-header">
-    <div class="header-bar d-md-none clearfix">
-        <div class="pull-left d-md-none result-count">
+    <div class="header-bar d-lg-none clearfix">
+        <div class="pull-left d-lg-none result-count">
             <isprint value="${Resource.msg('button.filter', 'search', null)}" encoding="on" />
         </div>
         <button class="pull-right close overlay-close-button">
@@ -12,7 +12,7 @@
 </div>
 
 <div>
-    <div class="d-lg-none d-md-none">
+    <div class="d-lg-none">
         <div class="mobile-applied-filter-chips d-lg-none"></div>
         <isinclude template="search/components/resetLink" />
     </div>
@@ -56,7 +56,7 @@
                 </div>
             </div>
         </isloop>
-        <div class="d-md-none apply-filter">
+        <div class="d-lg-none apply-filter">
             <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
                 <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
             </button>

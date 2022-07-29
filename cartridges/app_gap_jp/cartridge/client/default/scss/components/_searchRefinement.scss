@@ -159,7 +159,30 @@
     }
 }
 
-@include media-breakpoint-down(md) {
+@include media-breakpoint-only(md) {
+    .sort-by {
+        max-width: 100%;
+    }
+
+    .applied-filters-chips {
+        margin-top: rem-calc(10);
+    }
+
+    .clear-filters {
+        margin-bottom: rem-calc(-15);
+        margin-top: rem-calc(10);
+    }
+
+    .filter-header {
+        margin-bottom: rem-calc(-6);
+    }
+
+    .header-bar .result-count {
+        left: rem-calc(25) !important;
+    }
+}
+
+@include media-breakpoint-down(lg) {
     .filter-button {
         width: 50%;
 
@@ -274,12 +297,5 @@
 @include media-breakpoint-down(sm) {
     .refinement-bar .refinements {
         margin-top: rem-calc(-1);
-    }
-}
-
-@include media-breakpoint-only(md) {
-    .sort-by {
-        border: 0.1rem solid $lavender-gray;
-        margin-right: rem-calc(15);
     }
 }

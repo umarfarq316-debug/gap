@@ -38,6 +38,41 @@
     .sort-by {
         top: rem-calc(0);
     }
+
+    .applied-filters-chips {
+        margin-top: rem-calc(2);
+    }
+
+    .search-filter-section {
+        border: 0;
+
+        .sort-by {
+            border: 0;
+        }
+    }
+
+    .filter-results {
+        text-align: left;
+    }
+
+    .search-result-section {
+        .br-section .heading-section {
+            padding-top: rem-calc(50);
+            margin-bottom: 0;
+        }
+
+        .site-search {
+            max-width: 100%;
+            margin-top: rem-calc(16);
+        }
+    }
+
+    .br-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 5rem;
+    }
 }
 
 .apply-filter-button {
