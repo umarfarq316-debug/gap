@@ -14,9 +14,10 @@ const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConf
  *
  * @param {Object} req - sfra request object
  * @param {String} addressType - address form type
+ * @param {Object} customer - current customer
  * @returns {Object} - save address response
  */
-function saveAddress(req, addressType) {
+function saveAddress(req, addressType, customer) {
     var formType = addressType || req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
     var addressForm = addressHelper.getSubmittedForm(formType);
 
@@ -26,7 +27,7 @@ function saveAddress(req, addressType) {
     }
 
     // Address object to send to save address service call
-    var addressObj = getSaveAddressObj(addressForm, formType, req.currentCustomer);
+    var addressObj = getSaveAddressObj(addressForm, formType, customer);
     // Response object from save address service call
     var saveAddressResult = profileAddressServices.saveAddress(addressObj);
 

@@ -44,12 +44,14 @@ server.append("SubmitShipping", function (req, res, next) {
         return next();
     }
 
-    // Save the address by calling GAP service API
-    var addressResponse = profileAddressHelper.saveAddress(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
-    if (!addressResponse.valid) {
-        res.json(addressResponse);
+    if (req.currentCustomer.raw.authenticated) {
+        // Save the address by calling GAP service API if the customer is not a guest
+        var addressResponse = profileAddressHelper.saveAddress(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING, req.currentCustomer);
+        if (!addressResponse.valid) {
+            res.json(addressResponse);
 
-        return next();
+            return next();
+        }
     }
 
     var shippingForm = server.forms.getForm("shipping");
