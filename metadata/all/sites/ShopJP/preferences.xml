@@ -26,6 +26,7 @@
         <all-instances/>
         <development>
             <preference preference-id="enableBrandSwitchByHostname">false</preference>
+            <preference preference-id="enableVertexTax">true</preference>
             <preference preference-id="enableWishlistForBR">true</preference>
             <preference preference-id="enableWishlistForGAP">true</preference>
             <preference preference-id="defaultPopularSearchTerms">
@@ -75,6 +76,20 @@
             <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
             <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
             <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
+            <preference preference-id="vertexConfigs">{
+                "primaryCompanyCode": 4000,
+                "secondaryCompanyCode": 505,
+                "originAddress": {
+                    "addressLine1": "\u5948\u826f\u770c",
+                    "addressLine2": "",
+                    "addressLine3": "",
+                    "cityName": "\u306a\u3089\u3057",
+                    "countyName": "\u306a",
+                    "stateProvinceCode": "10",
+                    "postalCode": "630-8255",
+                    "countryCode": "JP"
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>

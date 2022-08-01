@@ -2,6 +2,7 @@
 
 var Site = require("dw/system/Site");
 var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+var Logger = require("dw/system/Logger");
 
 /**
 * Check if wishlist is enabled in site preference
@@ -51,13 +52,14 @@ function isEnabled(preferenceID) {
 }
 
 /**
-* Returns a value of site preference
+* Returns a value of site preference.
 * Otherwise null is returned.
+* @param {String} key A custom preference id
 *
-* @return {String|null}
+* @return {String|null} Returned value for the given custom preference key.
 */
-function getValue(preferenceID) {
-    return preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : null;
+function getValue(key) {
+    return key in Site.current.preferences.custom ? Site.current.preferences.custom[key] : null;
 }
 
 /**
@@ -67,7 +69,6 @@ function getValue(preferenceID) {
 * @return {String|null}
 */
 function getBrandValueFromJson(preferenceID) {
-    var Logger = require("dw/system/Logger");
     var prefValue = preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : null;
 
     if (prefValue != null && typeof prefValue !== "undefined") {

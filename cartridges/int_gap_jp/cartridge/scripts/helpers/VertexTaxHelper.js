@@ -1,0 +1,259 @@
+"use strict";
+
+/* API Includes */
+var Logger = require("dw/system/Logger").getLogger("GapTech");
+var Site = require("dw/system/Site");
+var Money  = require("dw/value/Money");
+var Calendar = require("dw/util/Calendar");
+var Transaction = require("dw/system/Transaction");
+var StringUtils = require("dw/util/StringUtils");
+
+/**
+ * Calculates taxes for the given basket.
+ *
+ * @param {dw.order.Basket} basket - The basket for which taxes should be calculated.
+ * @returns {Object} An object containing the success status, the tax summary and the raw tax data.
+ */
+function calculateTaxes(basket) {
+    var message;
+    var result;
+    var success = true;
+    var taxSummary = {};
+    var taxes;
+
+    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress)) {
+        try {
+            result = require("*/cartridge/scripts/services/VertexGetTaxes.js").getTaxes(basket);
+
+            if (!result || result.error) {
+                success = false;
+                message = "gaptech.vertex.post.taxes error: " + result.error;
+                Logger.error(message);
+
+                return { "success": success };
+            }
+
+            taxSummary = getTaxSummary(result);
+
+            Transaction.wrap(function () {
+                taxes = setTaxes(basket, taxSummary);
+                basket.updateTotals();
+            });
+
+            Logger.info("Vertex Response: {0}", JSON.stringify(result));
+        } catch (e) {
+            success = false;
+            Logger.error("[VertexTaxHelper.js #" + e.lineNumber + "] - " + e);
+
+            return { "success" : success };
+        }
+    }
+
+    return {
+        "success": success,
+        "taxSummary": taxSummary,
+        "taxes": taxes,
+        "rawTaxData": result
+    };
+}
+
+/*
+ * Local methods
+ */
+
+/**
+ * Creates a JSON object that can be used to make a request to the Vertex API.
+ *
+ * @param {dw.order.LineItemCtnr} lineItemCtnr - The line item container to be used to create the JSON object.
+ * @returns {Object} - The JSON object that can be used to make a request to the Vertex API.
+ */
+function createVertexRequestObject(lineItemCtnr) {
+    var vertexConfigsJSON =  require("*/cartridge/scripts/helpers/preference").getValue("vertexConfigs");
+    var vertexConfigs = require("*/cartridge/scripts/helpers/json").parse(vertexConfigsJSON) || [];
+
+    var requestJson = {
+        "orderHeader" : {
+            "destinationAddress" : getShipToAddress(lineItemCtnr.defaultShipment.shippingAddress),
+            "documentDate" : StringUtils.formatCalendar(new Calendar(), "yyyy-MM-dd-HH:mm"),
+            "originAddress" : getOriginAddress(),
+            "primaryCompanyCode" : vertexConfigs.primaryCompanyCode ? vertexConfigs.primaryCompanyCode : "",
+            "secondaryCompanyCode" : vertexConfigs.secondaryCompanyCode ? vertexConfigs.secondaryCompanyCode : "",
+            "vatInclusive" : true // Always true for JP
+        },
+        "lineItems" : []
+    };
+
+    requestJson.lineItems = getLineItems(lineItemCtnr);
+
+    return requestJson;
+}
+
+/**
+ * Generate a shipTo object from an address object
+ * @param {Object} address - The address object
+ * @returns {Object} shipTo - The shipTo object
+ */
+function getShipToAddress(address) {
+    var shipTo = {};
+
+    // Assigning required values to shipTo object
+    shipTo.addressLine1 = address.address1;
+    shipTo.cityName = address.city;
+    shipTo.stateProvinceCode = address.stateCode;
+    shipTo.postalCode = address.postalCode;
+    shipTo.countryCode = address.countryCode.value.toUpperCase();
+
+    // Assigning optional values to shipTo object
+    if (!empty(address.address2)) {
+        shipTo.addressLine2 = address.address2;
+    }
+
+    // Assigning custom attributes values to shipTo object
+    if ("county" in address.custom && address.custom.county != null) {
+        shipTo.countyName = address.custom.county;
+    }
+
+    return shipTo;
+}
+
+/**
+ * Get the origin address from the preferences
+ * @returns {Object}
+ */
+function getOriginAddress() {
+    var vertexConfigsJSON =  require("*/cartridge/scripts/helpers/preference").getValue("vertexConfigs");
+    var vertexConfigs = require("*/cartridge/scripts/helpers/json").parse(vertexConfigsJSON) || [];
+
+    var shipFrom = {};
+    var address2 = vertexConfigs.originAddress.addressLine2;
+    var county = vertexConfigs.originAddress.countyName;
+
+    // Assigning custom defined values to shipFrom object
+    shipFrom.addressLine1 = vertexConfigs.originAddress.addressLine1;
+    shipFrom.cityName = vertexConfigs.originAddress.cityName;
+    shipFrom.stateProvinceCode = vertexConfigs.originAddress.stateProvinceCode;
+    shipFrom.postalCode = vertexConfigs.originAddress.postalCode;
+    shipFrom.countryCode = vertexConfigs.originAddress.countryCode;
+
+    if (address2 != null) {
+        shipFrom.addressLine2 = address2;
+    }
+
+    if (county != null) {
+        shipFrom.countyName = county;
+    }
+
+    return shipFrom;
+}
+
+/**
+ * Generates a JSON array of line items for the given line item container.
+ *
+ * @param {dw.order.LineItemCtnr} lineItemCtnr - The line item container.
+ * @returns {Array} - The JSON array of line items.
+ */
+function getLineItems(lineItemCtnr) {
+    var shipments = lineItemCtnr.shipments;
+    var itemsJson = [];
+
+    // Break out by shipments to capture non-exempt shipping costs by shipping method
+    for (var n = 0; n < shipments.length; n++) {
+        var shipment = shipments[n];
+        var productLineItems = shipment.productLineItems;
+        var productLineItemsCount = productLineItems.length;
+
+        // Iterating product line items
+        for (var i = 0; i < productLineItemsCount; i++) {
+            var productLineItem = productLineItems[i];
+            var item = {};
+
+            item.userDefinedId = productLineItem.UUID;
+            item.skuNumber = productLineItem.productID;
+            item.quantity = productLineItem.quantityValue;
+            item.taxCode = productLineItem.product.taxClassID;
+            item.price = productLineItem.price.value;
+
+            itemsJson.push(item);
+        }
+    }
+
+    return itemsJson;
+}
+
+/**
+ * @summary Get tax summary for the order
+ * @param {dw.svc.HTTPResponse} response - Tax service response
+ * @returns {Object} Tax summary
+ */
+function getTaxSummary(resultObject) {
+    var productLineItem;
+    var currencyCode = Site.getCurrent().getDefaultCurrency();
+    var productLineItems = {};
+
+    // Iterate through the Vertex returned line items with Tax Quotes
+    for (var i = 0; i < resultObject.lineItemTaxQuotes.length; i++) {
+        var quote = resultObject.lineItemTaxQuotes[i];
+        var lineItemPosition = quote.lineItem.userDefinedId;
+
+        // Prepare object of productLineItems with positions
+        if (productLineItems[lineItemPosition.toString()]) {
+            productLineItem = productLineItems[lineItemPosition.toString()];
+            productLineItem.itemTaxRate = quote.taxRate/100;
+            productLineItem.itemTax = new Money(productLineItem.itemTax, currencyCode).add(new Money(quote.taxCharged, currencyCode)).value;
+            productLineItem.shippingTax = new Money(productLineItem.shippingTax, currencyCode).add(new Money(quote.taxOnProratedShippingCharge, currencyCode)).value;
+            productLineItem.itemRebate = new Money(productLineItem.itemRebate, currencyCode).add(new Money(quote.rebateOnLineItem, currencyCode)).value;
+            productLineItem.shippingRebate = new Money(productLineItem.shippingRebate, currencyCode).add(new Money(quote.rebateOnProratedShippingCharge, currencyCode)).value;
+        } else {
+            productLineItem = {
+                "productID" : quote.lineItem.skuNumber,
+                "itemTax" : quote.taxCharged,
+                "itemTaxRate" : quote.taxRate/100,
+                "shippingTax" : quote.taxOnProratedShippingCharge,
+                "itemRebate" : quote.rebateOnLineItem,
+                "shippingRebate" : quote.rebateOnProratedShippingCharge
+            };
+            productLineItems[lineItemPosition.toString()] = productLineItem;
+        }
+    }
+
+    return productLineItems;
+}
+
+/**
+ * Sets taxes for the given basket.
+ *
+ * @param {dw.order.Basket} basket - The basket to set taxes for.
+ * @param {Object} taxSummary - The tax summary object.
+ */
+function setTaxes(basket, taxSummary) {
+    var taxes = [];
+    var collections = require("*/cartridge/scripts/util/collections");
+    var shipments = basket.getShipments();
+    var currencyCode = Site.getCurrent().getDefaultCurrency();
+
+    collections.forEach(shipments, function (shipment) {
+        var lineItems = shipment.getAllLineItems();
+
+        collections.forEach(lineItems, function (lineItem) {
+            var taxObject = taxSummary[lineItem.UUID.toString()];
+            if (taxObject) {
+                var productLineItemTax = new Money(taxObject.itemTax, currencyCode);
+
+                // Add updated tax to lineitem
+                lineItem.updateTaxAmount(productLineItemTax);
+            }
+            // calculate the tax of the line item
+            taxes.push({ uuid: lineItem.UUID, value: lineItem.taxRate, amount: false });
+
+            Logger.debug("Vertex returned Tax: {0} for Line Item {1} with Tax Class {2} and Tax Rate {3}", productLineItemTax, lineItem.lineItemText, lineItem.taxClassID, lineItem.taxRate);
+        });
+    });
+
+    return taxes;
+}
+
+module.exports = {
+    calculateTaxes : calculateTaxes,
+    createVertexRequestObject: createVertexRequestObject
+};
+

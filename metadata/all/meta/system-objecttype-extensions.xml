@@ -6026,6 +6026,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableVertexTax">
+                <display-name xml:lang="x-default">Enable Vertex Tax</display-name>
+                <description xml:lang="x-default">Enable tax calculation using Gap Vertex Service</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="gapHostName">
                 <display-name xml:lang="x-default">Gap Site Host Name</display-name>
                 <type>string</type>
@@ -6086,6 +6094,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="vertexConfigs">
+                <display-name xml:lang="x-default">Vertex JSON Configs</display-name>
+                <description xml:lang="x-default">A JSON configuration object for both Brands</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="slideshoweffect">
                 <display-name xml:lang="x-default">Slide Slow effect</display-name>
@@ -6425,6 +6440,11 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapApigeeGuestApiKey"/>
                 <attribute attribute-id="gapApigeeGuestApiSecret"/>
                 <attribute attribute-id="paymentApiAttributes"/>
+            </attribute-group>
+            <attribute-group group-id="GapVertex">
+                <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>
+                <attribute attribute-id="enableVertexTax"/>
+                <attribute attribute-id="vertexConfigs"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
