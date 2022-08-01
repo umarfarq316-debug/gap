@@ -1,0 +1,25 @@
+<isset name="miniCart" value="${false}" scope="page" />
+<div class="order-product-summary">
+    <div class="product-summary-block">
+        <h4 class="title bxsh-bottom">
+            <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
+        </h4>
+        <isloop items="${pdict.order.shipping}" var="shippingModel">
+            <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                    <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                        <div class="card-body">
+                            <isinclude template="checkout/productCard/bonusProductCard" />
+                        </div>
+                    </div>
+                <iselse>
+                    <isinclude template="checkout/productCard/productCard" />
+                </isif>
+            </isloop>
+
+            <isif condition="${pdict.order.shipping.length > 1}">
+                <isinclude template="checkout/shipping/shippingCard" />
+            </isif>
+        </isloop>
+    </div>
+</div>

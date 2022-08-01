@@ -1,0 +1,75 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        assets.addCss("/css/checkout/checkout.css");
+        assets.addJs("/js/checkoutRegistration.js");
+    </isscript>
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <div class="container order-confirmation-page">
+        <div class="row">
+            <div class="col-12 col-lg-10 m-auto p-lg-5">
+                <div class="pt-4 pb-3">
+                    <h4 class="page-title m-0 p-0 pb-2">${Resource.msg('title.thank.you.page','confirmation',null)}</h4>
+                    <div class="order-note">
+                        <p class="order-thank-you-msg">${Resource.msg('msg.placed.order.thank.you','confirmation',null)}</p>
+                        <isif condition="${pdict.order.orderEmail}">
+                            <p class="order-thank-you-email-msg">
+                                <isprint value="${Resource.msgf('info.receive.email.confirmation', 'confirmation', null, pdict.order.orderEmail)}" encoding="htmlcontent" />
+                            </p>
+                        </isif>
+                        <p class="order-no">
+                            <span class="summary-section-label order-number-label">
+                                <isprint value="${Resource.msg('label.order.number', 'confirmation', null)}" encoding="on" />
+                            </span>
+                            <span class="summary-details order-number">
+                                <isprint value="${pdict.order.orderNumber}" encoding="on" />
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-1">
+                    <div class="col-lg-8">
+                        <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
+                            <div class="card px-2 px-lg-4 mb-2">
+                                <isinclude template="checkout/confirmation/confirmationCreateAccount" />
+                            </div>
+                        </isif>
+                        <isinclude template="checkout/confirmation/confirmationDetails" />
+                        <isif condition="${brandHelper.isGAPBrand()}">
+                            <isslot id="order-confirmation-recommendation-gap" context="global" description="Reccommended products for GAP order confirmation page" />
+                        <iselse>
+                            <isslot id="order-confirmation-recommendation-br" context="global" description="Recommended products for BR order confirmation page" />
+                        </isif>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body p-2">
+                                <isinclude template="checkout/orderProductSummary" />
+                                <div class="order-status">
+                                    <div class="row">
+                                        <div class="col-6 text-left">
+                                            <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
+                                        </div>
+                                        <div class="col-6 text-right">
+                                            <b>${pdict.order.getStatus()}</b>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="checkout-order-total-summary">
+                                    <div class="order-total-summary">
+                                        <isinclude template="checkout/orderTotalSummary" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

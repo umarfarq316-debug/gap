@@ -1,0 +1,10 @@
+<div class="card confirm-details px-2 px-lg-4 mb-2">
+    <div class="card-header py-2 pt-lg-4 pb-lg-3 bxsh-bottom">
+        <h5 class="card-header-custom">${Resource.msg('title.receipt', 'confirmation', null)}</h5>
+    </div>
+
+    <div class="card-body">
+        <isinclude template="checkout/shipping/shippingSummary" />
+        <isinclude template="checkout/billing/billingSummary" />
+    </div>
+</div>
