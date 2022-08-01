@@ -180,6 +180,10 @@
     .header-bar .result-count {
         left: rem-calc(25) !important;
     }
+
+    .applied-filter-chips {
+        width: 100%;
+    }
 }
 
 @include media-breakpoint-down(lg) {
@@ -199,6 +203,23 @@
         border-bottom: rem-calc(1) solid $lavender-gray;
         margin-bottom: rem-calc(16);
         position: relative;
+
+        .filter-button {
+            order: 1;
+        }
+
+        .sort-by-section {
+            order: 2;
+        }
+
+        .applied-filter-chips {
+            order: 3;
+            width: 100%;
+        }
+    }
+
+    .updated-position .applied-filters {
+        margin-bottom: rem-calc(16);
     }
 
     .filter-results {

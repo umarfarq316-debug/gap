@@ -45,17 +45,17 @@
                                         ${Resource.msg('button.filter', 'search', null)}
                                     </button>
                                 </div>
-                                <isif condition="${pdict.productSearch.productIds.length > 0}">
-                                    <div class="col-9 d-none d-lg-block">
-                                        <isinclude template="search/appliedFilterChips" />
-                                    </div>
-                                </isif>
-                                <div class="col-6 col-lg-3 px-0 px-lg-3">
+                                <div class="col-6 col-lg-12 px-0 px-lg-3 sort-by-section">
                                     <div class="sort-container position-relative">
                                         <isinclude template="search/sortOrderMenu" />
                                     </div>
                                 </div>
                             </div>
+                            <isif condition="${pdict.productSearch.productIds.length > 0}">
+                                <div class="col-9 applied-filter-chips d-lg-block">
+                                    <isinclude template="search/appliedFilterChips" />
+                                </div>
+                            </isif>
                         </div>
                     </isif>
 

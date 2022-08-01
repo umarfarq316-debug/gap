@@ -28,10 +28,6 @@
     .search-result-section .site-search {
         margin: 0 0 rem-calc(-34);
     }
-
-    .updated-position .applied-filters {
-        margin-top: rem-calc(44);
-    }
 }
 
 @include media-breakpoint-only(md) {
@@ -110,5 +106,9 @@
 @include media-breakpoint-down(sm) {
     .refinement-bar .refinements {
         margin-top: rem-calc(-10);
+    }
+
+    .updated-position .applied-filter-chips {
+        width: 100%;
     }
 }
