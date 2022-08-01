@@ -97,6 +97,12 @@ header {
             order: 4;
             margin-left: auto;
         }
+
+        @include media-breakpoint-between(lg, xl) {
+            position: relative;
+            left: rem-calc(40);
+            padding: 0;
+        }
     }
 
     .main-menu {
@@ -107,6 +113,14 @@ header {
             display: block;
             padding: 0;
             width: calc(100% - rem-calc(48));
+        }
+
+        .header-nav {
+            .navbar-nav {
+                @include media-breakpoint-between(lg, xl) {
+                    display: none;
+                }
+            }
         }
     }
 

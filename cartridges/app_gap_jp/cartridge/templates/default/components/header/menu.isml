@@ -40,7 +40,7 @@
     </nav>
 <iselse>
     <div class="scrollable-menu-container">
-        <ul class="scrollable-menu list-unstyled d-lg-none">
+        <ul class="scrollable-menu list-unstyled">
             <isif condition="${pdict.categories}">
                 <isloop items="${pdict.categories}" var="category">
                     <li class="nav-item main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
