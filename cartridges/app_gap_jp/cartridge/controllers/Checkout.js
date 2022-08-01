@@ -42,6 +42,7 @@ server.get(
         var Locale = require("dw/util/Locale");
         var collections = require("*/cartridge/scripts/util/collections");
         var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
+        var TotalsModel = require("*/cartridge/models/totals");
 
         var currentBasket = BasketMgr.getCurrentBasket();
         if (!currentBasket) {
@@ -157,6 +158,8 @@ server.get(
             }
         }
 
+        var totalsModel = new TotalsModel(currentBasket);
+
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
@@ -169,7 +172,11 @@ server.get(
             expirationYears: creditCardExpirationYears,
             currentStage: currentStage,
             reportingURLs: reportingURLs,
-            oAuthReentryEndpoint: 2
+            oAuthReentryEndpoint: 2,
+            actionUrls: {
+                submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString()
+            },
+            totals: totalsModel
         });
 
         return next();

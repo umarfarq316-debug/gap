@@ -107,6 +107,217 @@
             }
         }
     }
+
+    .summary {
+        border: 0;
+
+        @include media-breakpoint-down(lg) {
+            display: none;
+            padding: 0;
+        }
+
+        .card {
+            @include media-breakpoint-down(lg) {
+                margin: 0;
+                border: 0;
+            }
+        }
+
+        .line-item-divider {
+            margin: rem-calc(0 18 0 12);
+        }
+
+        .continue-checkout-btn {
+            display: none;
+
+            @include media-breakpoint-down(lg) {
+                display: block;
+                color: $nero;
+                font-size: rem-calc(14);
+                line-height: rem-calc(24);
+                width: 90%;
+                background-color: $white;
+                padding: rem-calc(12 30);
+                margin: rem-calc(0 16);
+            }            
+        }
+    }
+
+    .order-summary-heading {
+        background: $white;
+        display: flex;
+        align-items: center;
+        padding: rem-calc(16);
+        box-shadow: none;
+        border-bottom: 0;
+
+        @include media-breakpoint-down(lg) {
+            display: none;
+        }
+
+        .svg-bg-icon-bag {
+            margin-right: rem-calc(14);
+        }
+
+        .card-header-custom {
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+        }
+    }
+
+    .order-product-summary {
+        box-shadow: none;
+        border: 0;
+
+        .card-body {
+            padding: rem-calc(16);
+        }
+
+        .product-summary-block {
+            margin: rem-calc(0 0 16);
+
+            .shipment-block {
+                max-height: 425px;
+                overflow-x: hidden;
+                overflow-y: scroll;
+
+                &::-webkit-scrollbar {
+                    width: rem-calc(4);
+                }
+                    
+                &::-webkit-scrollbar-thumb {
+                    border-radius: rem-calc(10);
+                    height: 176px;
+                    background-color: $lavender-gray;
+                }
+            }
+        }
+
+        .checkout-coupon-block {
+            position: relative;
+            top: rem-calc(10);
+
+            .promo-heading {
+                color: $tundora;
+                font-size: rem-calc(16);
+                line-height: rem-calc(22);
+                font-weight: 500;
+            }
+
+            .promo-code-input {
+                padding-right: 0;
+
+                input {
+                    border: 2px solid $lavender-gray;
+                    border-radius: 0;
+                }
+            }
+
+            .promo-code-submit {
+                padding: 0;
+
+                .promo-code-btn {
+                    border-radius: 0;
+                }
+            }
+
+            .form-group label {
+                top: calc(50% - 1.2rem);
+                line-height: rem-calc(24);
+            }
+
+            .coupon-code-field {
+                background-image: none;
+            }
+        }
+
+        .product-line-item-details {
+            .item-image {
+                margin-right: rem-calc(8);
+            }
+
+            .item-attributes {
+                width: 100%;
+
+                .line-item-name {
+                    white-space: normal;
+                }
+
+                .attribute-name {
+                    width: rem-calc(46);
+                    display: inline-block;
+                    margin-right: rem-calc(4);
+                }
+
+                .line-item-divider {
+                    margin: rem-calc(8 0 4);
+                }
+            }
+
+            .line-item-pricing-info {
+                display: flex;
+
+                .qty-card-quantity-label {
+                    width: rem-calc(46);
+                    margin-right: rem-calc(8);
+                }
+
+                .qty-card-quantity-count {
+                    font-weight: normal;
+                }
+            }
+
+            .product-price {
+                display: flex;
+
+                .line-item-price-info {
+                    width: rem-calc(46);
+                    margin-right: rem-calc(8);
+                }
+            }
+
+            .line-item-attributes {
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                margin-bottom: rem-calc(4);
+            }
+
+            .line-item-total-price {
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+    }
+
+    .order-total-summary {
+        padding: rem-calc(16);
+
+        .start-lines {
+            &::before {
+                content: "";
+            }
+
+            .order-receipt-label {
+                font-size: rem-calc(16);
+                line-height: rem-calc(22);
+                font-weight: normal;
+            }
+        }
+
+        .end-lines {
+            .text-right {
+                font-size: rem-calc(16);
+                line-height: rem-calc(22);
+                font-weight: 600;
+            }
+        }
+    }
+
+    .container-main {
+        @include media-breakpoint-down(lg) {
+            flex-direction: column-reverse;
+        }
+    }
 }
 
 #pli-shipping-summary-template { // stylelint-disable-line
@@ -166,6 +377,81 @@
             padding: rem-calc(11 16);
         }
     }
+
+    .row.order-summary-header {
+        background-color: $white;
+        margin: 0;
+        max-width: 100%;
+        box-shadow: inset rem-calc(0 -2 0) $bright-gray;
+
+        @include media-breakpoint-down(lg) {
+            box-shadow: none;
+        }
+    }
+
+    .order-summary-main {
+        @include media-breakpoint-down(lg) {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: rem-calc(8);
+        }
+
+        .grand-total-price {
+            @include media-breakpoint-down(lg) {
+                position: relative;
+                right: rem-calc(15);
+            }
+
+            .tax-text {
+                font-weight: normal;
+                margin-bottom: 0;
+            }
+
+            .down-arrow {
+                @include media-breakpoint-down(lg) {
+                    position: absolute;
+                    top: rem-calc(20);
+                    right: rem-calc(-40);
+                    transform: rotate(180deg);
+                }
+            }
+
+            .up-arrow {
+                @include media-breakpoint-down(lg) {
+                    position: absolute;
+                    top: rem-calc(20);
+                    right: rem-calc(-40);
+                }
+            }
+
+            .add-promo-code {
+                color: $venice-blue;
+                font-size: rem-calc(14);
+                line-height: rem-calc(20);
+                font-weight: 400;
+            }
+        }
+    }
+
+    .order-summary-title {
+        @include media-breakpoint-down(lg) {
+            display: flex;
+            align-items: center;
+        }
+
+        .svg-bg-icon-bag {
+            @include media-breakpoint-down(lg) {
+                margin-right: rem-calc(10);
+            }
+        }
+
+        .card-header-custom,
+        .grand-total-label {
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+        }
+    }    
 }
 
 .address-selector-block {

@@ -16,24 +16,35 @@
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
         <isinclude template="reporting/reportingUrls" />
     </isif>
-    <div class="row d-sm-none contain">
-        <div class="col-12">
-            <span class="grand-total-label">
-                <isprint value="${Resource.msgf("label.number.items.in.cart","cart", null, pdict.order.items.totalQuantity)}" />
-            </span>
+    <div class="row d-sm-none contain order-summary-header">
+        <div class="col-12 order-summary-main">
+            <div class="card-header order-summary-title">
+                <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
+                    <isinlinesvg svg_src="icon-bag" svg_width="14" />
+                </span>
+                <h2 class="card-header-custom">
+                    <isprint value="${Resource.msg("heading.order.summary", "checkout", null)}" />
+                </h2>
+                <span class="grand-total-label">
+                    <isprint value="${Resource.msgf("label.number.items.in.cart","cart", null, pdict.order.items.totalQuantity)}" />
+                </span>
+            </div>
             <span class="grand-total-price">
+                <p class="tax-text">${Resource.msg("cart.total.tax", "cart", null)}</p>
                 <isprint value="${pdict.order.totals.subTotal}" />
+                <p class="add-promo-code">${Resource.msg("cart.add.promo.code", "cart", null)}</p>
+                <div class="svg-icon svg-bg-icon-arrow-black down-arrow toggle-arrow"></div>
             </span>
         </div>
     </div>
-    <div class="contain">
+    <div class="contain container-heading">
         <h1 class="page-title">
             <isprint value="${Resource.msg("title.checkout","checkout",null)}" />
         </h1>
     </div>
     <div id="checkout-main" class="container contain g-0 data-checkout-stage <isif condition="${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1}">multi-ship</isif>" data-customer-type="${pdict.customer.registeredUser ? "registered" : "guest"}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https("CheckoutServices-Get")}">
-        <div class="row">
-            <div class="col-sm-8 g-0">
+        <div class="row container-main">
+            <div class="col-sm-8 g-0 checkout-container">
 
                 <!----------------------------------------------------------------------------------->
                 <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
@@ -147,20 +158,29 @@
             <!----------------------------------------------------------------------------------->
             <!-- Order Totals, Details and Summary -->
             <!----------------------------------------------------------------------------------->
-            <div class="col-sm-4">
+            <div class="col-sm-4 summary">
 
                 <div class="card">
-                    <div class="card-header">
+                    <div class="card-header order-summary-heading">
+                        <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
+                            <isinlinesvg svg_src="icon-bag" svg_width="14" />
+                        </span>
                         <h2 class="card-header-custom">
                             <isprint value="${Resource.msg("heading.order.summary", "checkout", null)}" />
                         </h2>
                     </div>
+                    <hr class="line-item-divider">
+
+                    <isinclude template="checkout/orderProductSummary" />
                     <div class="card-body order-total-summary">
                         <isinclude template="checkout/orderTotalSummary" />
                     </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary btn-block continue-checkout-btn">
+                            ${Resource.msg('button.continue.checkout','checkout',null)}
+                        </button>
+                    </div>
                 </div>
-
-                <isinclude template="checkout/orderProductSummary" />
             </div>
         </div>
     </div>

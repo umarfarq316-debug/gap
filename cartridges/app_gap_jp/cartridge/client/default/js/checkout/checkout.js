@@ -411,6 +411,18 @@ var scrollAnimate = require("base/components/scrollAnimate");
                     members.nextStage();
                 });
 
+                $(document).on("click", ".order-summary-header .toggle-arrow", function () {
+                    if ($(this).hasClass("down-arrow")) {
+                        $(this).removeClass("down-arrow").addClass("up-arrow");
+                        $(".summary").show();
+                        $(".container-heading, .checkout-container").hide();
+                    } else {
+                        $(this).addClass("down-arrow").removeClass("up-arrow");
+                        $(".summary").hide();
+                        $(".container-heading, .checkout-container").show();
+                    }
+                });
+
                 //
                 // Handle Payment option selection
                 //
