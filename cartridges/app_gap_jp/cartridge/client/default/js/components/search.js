@@ -261,6 +261,12 @@ module.exports = function () {
         $(this).closest("form[name='simpleSearch']").find("button[type='submit']").click();
     });
 
+    $("#productSearch").on("shown.bs.modal", function () {
+        $("body").addClass("search-modal-open");
+    }).on("hidden.bs.modal", function () {
+        $("body").removeClass("search-modal-open");
+    });
+
     $(".navbar-header input.search-field").each(function () {
         /**
          * Use debounce to avoid making an Ajax call on every single key press by waiting a few
