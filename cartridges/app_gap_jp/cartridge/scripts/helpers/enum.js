@@ -40,5 +40,15 @@ module.exports = {
     OAuthProviders: {
         GAP_REG_USER_AUTHENTICATION: "GapRegUserAuthentication",
         GAP_GUEST_USER_AUTHENTICATION: "GapGuestAuthentication"
+    },
+    CC_FRAUD_VALIDATION_CODE: {
+        Accept: "ACCEPT",
+        Deny: "DENY",
+        Challenge: "CHALLENGE",
+        NotValidated: "NOT_VALIDATED"
+    },
+    AVS_STATUS: {
+        Verified: "VERIFIED",
+        NotVerified: "NOT_VERIFIED"
     }
 };

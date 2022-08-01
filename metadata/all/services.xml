@@ -43,6 +43,18 @@
         <password masked="true">********</password>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.cc.fraud.validation.post.credential">
+        <url>https://stage.api.gap.com/commerce/payments/payer-validations/v2/fraud-validations</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="gaptech.customer.fraud.status.get.credential">
+        <url>https://stage.api.gap.com/commerce/customer-accounts/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.credentials.https.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -117,6 +129,26 @@
         <custom-attributes>
             <custom-attribute attribute-id="maxRetryCalls">2</custom-attribute>
         </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.cc.fraud.validation.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.customer.fraud.status.get.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
     </service-profile>
 
     <service service-id="gaptech.credentials.https.post">
@@ -194,6 +226,28 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.address.https.post.profile</profile-id>
         <credential-id>gaptech.address.https.post.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.cc.fraud.validation.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>cc-fraud-validation</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.cc.fraud.validation.post.profile</profile-id>
+        <credential-id>gaptech.cc.fraud.validation.post.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.customer.fraud.status.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>get-customer-fraud-status</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.customer.fraud.status.get.profile</profile-id>
+        <credential-id>gaptech.customer.fraud.status.get.credential</credential-id>
     </service>
 
 </services>

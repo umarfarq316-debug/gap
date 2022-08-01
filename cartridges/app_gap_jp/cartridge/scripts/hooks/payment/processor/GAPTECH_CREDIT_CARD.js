@@ -1,8 +1,6 @@
 "use strict";
 
-//scripts Includes
-var collections = require("*/cartridge/scripts/util/collections");
-var brandHelper = require("*/cartridge/scripts/helpers/brand");
+/* global request */
 
 //API Includes
 var PaymentInstrument = require("dw/order/PaymentInstrument");
@@ -39,6 +37,10 @@ function createToken(paymentInformation) {
  * @return {Object} returns an error object
  */
 function Handle(basket, paymentInformation, paymentMethodID, req) {
+    //scripts Includes
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var collections = require("*/cartridge/scripts/util/collections");
+
     var currentBasket = basket;
     var cardErrors = {};
     var cardNumber = paymentInformation.cardNumber.value;
@@ -65,7 +67,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
 
         //checks if the entered CC type is available in the list of applicable credit card types
         if (!applicablePaymentCards.contains(paymentCardValue)) {
-            Logger.error(Resource.msgf("error.applicable.cc.type.not.found", "checkout", "", paymentCardValue));
+            Logger.error("Credit Card type - {0} is not found in applicable CC types", paymentCardValue);
             // Invalid Payment Instrument
             var invalidPaymentMethod = Resource.msg("error.payment.not.valid", "checkout", null);
 
@@ -134,7 +136,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
             } else if (ccTokenResponse.response && ccTokenResponse.response.length > 0 && ccTokenResponse.response[0].vaultId) {
                 ccToken = ccTokenResponse.response[0].vaultId;
             } else {
-                Logger.error(Resource.msg("error.token.not.found", "checkout", null));
+                Logger.error("GetVaultIds Service: Credit Card Token not found");
                 serverErrors.push(
                     Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
                 );
@@ -142,7 +144,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
                 return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
             }
         } catch (e) {
-            Logger.error(Resource.msgf("error.CC.token.service.call", "checkout", "", e.message, e.stack));
+            Logger.error("Error while making service call to get the Credit Card token. Error message: {0}, Stack trace: {1}", e.message, e.stack);
             serverErrors.push(
                 //TODO customer-service-br & customer-service-gap content asset for customer service page should be added in respective tasks.
                 Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
@@ -154,8 +156,9 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
 
     //create order payment instrument when we have credit card token available
     if (ccToken) {
-        try {
 
+        try {
+            session.privacy.blackboxdeviceid = request.httpParameterMap.blackboxdeviceid.stringValue || "";
             Transaction.wrap(function () {
                 var paymentInstruments = currentBasket.getPaymentInstruments(
                     PaymentInstrument.METHOD_CREDIT_CARD
@@ -178,13 +181,14 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
                 paymentInstrument.setCreditCardToken(ccToken);
             });
         } catch (e) {
-            Logger.error(Resource.msgf("error.creating.payment.instrument", "checkout", "", e.message, e.stack));
+            Logger.error("Error while creating payment instrument. Error message: {0}, Stack trace: {1}", e.message, e.stack);
             serverErrors.push(
                 Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
             );
 
             return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
         }
+
     }
 
     return { fieldErrors: cardErrors, serverErrors: serverErrors, error: false };
@@ -200,6 +204,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  * @return {Object} returns an error object
  */
 function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
     var error = false;
@@ -207,7 +212,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     var OrderMgr = require("dw/order/OrderMgr");
     var order = OrderMgr.getOrder(orderNumber);
     var ccAuthResBody;
-    var { AUTH_RESPONSE_CODE } = require("*/cartridge/scripts/helpers/enum");
+    var hasFraudCheckResult = false;
+    var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
     //Payment Authorization
     try {
@@ -216,30 +222,81 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         var ccAuthResponse = ccAuthHelper.getCCAuthService().send({"body": ccAuthRequestBody});
         ccAuthResBody = ccAuthResponse.response ? JSON.parse(ccAuthResponse.response) : null;
 
+        setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody);
+
         if (ccAuthResponse.error) {
             error = true;
-        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === AUTH_RESPONSE_CODE.Fail) {
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
-            Logger.error(Resource.msgf("error.cc.not.authorized", "checkout", "", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result));
-        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === AUTH_RESPONSE_CODE.Success) {
-            //Do fraud validation when status is SUCCESS.
-        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === AUTH_RESPONSE_CODE.SoftDecline) {
+            Logger.error("Credit Card is not authorized for order - {0}. Authorization status - {1}. Header Status - {2}", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result);
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Success) {
+            //Do fraud validation when Authorization is SUCCESS.
+            //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status.
+            var ccFraudValidationStatusHelper = require("*/cartridge/scripts/helpers/fraudValidationStatusHelper");
+            hasFraudCheckResult = true;
+            fraudValidationCode = ccFraudValidationStatusHelper.getCCFraudValidationStatus(order, ccAuthResBody);
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline) {
             //When status is SOFTDECLINE, skip fraud validation.
+
         } else {
             error = true;
-            Logger.error(Resource.msgf("error.cc.auth.no.authorizations.found", "checkout", "", orderNumber));
+            Logger.error("No authorizations object found in authorization respone for order - {0}", orderNumber);
         }
 
-        Transaction.wrap(function () {
-            paymentInstrument.paymentTransaction.setTransactionID(orderNumber);
-            paymentInstrument.paymentTransaction.setPaymentProcessor(paymentProcessor);
-        });
     } catch (e) {
         error = true;
-        Logger.error(Resource.msgf("error.authorize.cc", "checkout", "", orderNumber, e.message, e.stack));
+        var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
+
+        if (hasFraudCheckResult) { //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status
+            error = false;
+            messageID = "Error during CC fraud validation. Order Number - {0}, Error- {1}, Stack - {2}";
+        }
+
+        Logger.error(messageID, orderNumber, e.message, e.stack);
     }
 
+    //set fraud status code
+    setFraudStatusCode(paymentInstrument, fraudValidationCode);
+
     return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error };
+}
+
+/**
+ * Saves transaction id and processor in order payment instrument
+ * @param {dw.order.OrderPaymentInstrument} paymentInstrument
+ * @param {dw.order.PaymentProcessor} paymentProcessor
+ * @param {Object} ccAuthResBody
+ */
+function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody) {
+    try {
+        var transactionID = ccAuthResBody && ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].paymentTransactionGUID : "";
+        var paymentTransactions = paymentInstrument.paymentTransaction;
+        var authResponseString = ccAuthResBody ? JSON.stringify(ccAuthResBody) : "";
+
+        Transaction.wrap(function () {
+            paymentTransactions.setTransactionID(transactionID);
+            paymentTransactions.setPaymentProcessor(paymentProcessor);
+            paymentTransactions.custom.ccAuthResponse = authResponseString;
+        });
+
+    } catch (error) {
+        Logger.error(error);
+    }
+}
+
+/**
+ * Saves fraud validation status in in order payment instrument
+ * @param {dw.order.OrderPaymentInstrument} paymentInstrument
+ * @param {String} fraudValidationCode
+ */
+function setFraudStatusCode(paymentInstrument, fraudValidationCode) {
+    try {
+        Transaction.wrap(function () {
+            paymentInstrument.paymentTransaction.custom.fraudValidationCode = fraudValidationCode;
+        });
+    } catch (error) {
+        Logger.error(error);
+    }
 }
 
 exports.Handle = Handle;

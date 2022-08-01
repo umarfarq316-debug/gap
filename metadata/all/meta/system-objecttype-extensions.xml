@@ -2423,11 +2423,29 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="fraudValidationCode">
+                <display-name xml:lang="x-default">Fraud Validation Code</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="ccAuthResponse">
+                <display-name xml:lang="x-default">CC Authorization Response</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Custom">
                 <display-name xml:lang="x-default">Custom</display-name>
                 <attribute attribute-id="eFundsTransactionHistory"/>
+            </attribute-group>
+            <attribute-group group-id="GapPaymentAttributes">
+                <display-name xml:lang="x-default">Gap Payment Attributes</display-name>
+                <attribute attribute-id="fraudValidationCode"/>
+                <attribute attribute-id="ccAuthResponse"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

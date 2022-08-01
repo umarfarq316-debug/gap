@@ -1,0 +1,23 @@
+<iscomment>
+    Renders a hidden input field for the device type ID, whose value is captured
+    by the JS below, provided by iovation
+    Used by the fraud check service
+</iscomment>
+
+<script language="javascript" src="https://ci-mpsnare.iovation.com/snare.js"></script>
+
+<script type="text/javascript">
+    //Subscriber supplied variables for snare Snare operation to perform
+    var io_operation = 'ioBegin';
+
+    // io_bbout_element_id should refer to the hidden field in your form that contains the blackbox
+    var io_bbout_element_id = 'blackboxdeviceid';
+    var io_install_stm  = false;
+    //io_install_flash = false To avoid prompted dialog box to install the flash. Don't set to true.
+    var io_install_flash = false;
+    var io_exclude_stm = 12;
+    var io_enable_rip = true;
+</script>
+
+<iscomment>form input hidden variable</iscomment>
+<input type="hidden" id="blackboxdeviceid" name="blackboxdeviceid" value="" />

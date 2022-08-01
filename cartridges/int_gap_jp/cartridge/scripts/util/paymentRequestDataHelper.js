@@ -1,23 +1,23 @@
 "use strict";
-/* global request */
 
-//Scripts Includes
-var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
-var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+/* global request */
 
 //API Includes
 var Logger = require("dw/system/Logger").getLogger("GapCCPaymentDataHelper");
-var Resource = require("dw/web/Resource");
+var StringUtils = require("dw/util/StringUtils");
+var Calendar = require("dw/util/Calendar");
+
 
 /**
  * Returns the config attributes for payment API calls
  * @returns {Object} Payment API attributes object
  */
 function getPaymentApiAttributes() {
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var paymentApiAttributes = preferenceHelper.getValue("paymentApiAttributes");
 
     if (!paymentApiAttributes) {
-        Logger.error(Resource.msg("payment.attribute.config.missing", "checkout", ""));
+        Logger.error("Payment attribute config is missing from site preference- paymentApiAttributes");
     }
 
     try {
@@ -29,6 +29,8 @@ function getPaymentApiAttributes() {
 
     return paymentApiAttributes;
 }
+
+//Private functions
 
 /**
  * Gets the device type of the current user.
@@ -67,6 +69,24 @@ function getAuditData(auditData, order, paymentApiAttributes) {
 }
 
 /**
+ * Returns formated date for customer creation date
+ * @param {dw.order.Order} order
+ * @returns {String} customer creation date
+ */
+function getExternalCustomerCreationDate(customer) {
+    var creationDate = null;
+
+    if (customer.isExternallyAuthenticated()) {
+        creationDate = customer.getProfile().getCreationDate();
+    } else {//for guest user, creation date is current date
+        creationDate = new Date();
+    }
+
+    return  StringUtils.formatCalendar(new Calendar(creationDate), "YYYY-MM-dd HH:mm:ss");
+}
+
+
+/**
  * Returns the Auth response obtained from checkout login API
  * @returns {Object}
  */
@@ -95,7 +115,7 @@ function getExternalCustomerID(customer) {
     } else if (customer.isExternallyAuthenticated() && customer.getExternalProfiles().length > 0) { // this will be rarely used. but added code anyway because will have external customer for loggedin user.
         externalCustomerID = customer.getExternalProfiles()[0].getExternalID();
     } else {
-        Logger.error(Resource.msg("error.externalCustomerID.not.found", "checkout", ""));
+        Logger.error("externalCustomerID not found during payment processing API calls");
     }
 
     return externalCustomerID;
@@ -112,7 +132,7 @@ function getCCPaymentInstrument(order) {
     var ccPaymentInstrument =  paymentInstruments && paymentInstruments.length > 0 ? paymentInstruments[0] : null;
 
     if (!ccPaymentInstrument) {
-        Logger.error(Resource.msg("error.payment.instrument.cc.not.found", "checkout", ""));
+        Logger.error("Credit card payment instrument not found during payment processing API calls");
     }
 
     return ccPaymentInstrument;
@@ -125,6 +145,8 @@ function getCCPaymentInstrument(order) {
  * @returns
  */
 function getHeaders(header, order, paymentApiAttributes) {
+    var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+
     header.marketCode = paymentApiAttributes.marketCode;
     header.brand = paymentApiAttributes.brand;
     header.channel = PaymentApiConst.CHANNEL;
@@ -142,6 +164,7 @@ function getHeaders(header, order, paymentApiAttributes) {
  * @returns
  */
 function copyAddressToObject(apiAddress, email) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
     address.addressLine2 = apiAddress.address2;
@@ -154,12 +177,12 @@ function copyAddressToObject(apiAddress, email) {
     address.stateProvinceCode = getStateCode(apiAddress.stateCode);
     address.stateProvinceName = apiAddress.stateCode;
 
-    if (email) {//these fields are used in fraud validation services
+    if (email) {//these fields are used in fraud validation and order placement services
         address.emailAddress = email;
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
         address.phoneNumber = apiAddress.phone;
-        address.verificationStatus = "NOT_VERIFIED"; //TODO mention status based on the address varification. maybe a custom attribute in shipping/billing address
+        address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
     }
 
     return address;
@@ -195,6 +218,16 @@ function getCountryName(countryCode) {
     return countryOption && countryOption.label ? countryOption.label : "";
 }
 
+function getProductBrand(product) {
+    var paymentApiAttributes = getPaymentApiAttributes();
+    var productBrand = product.isVariant() ? product.variationModel.master.brand : product.brand;
+
+    if (productBrand && paymentApiAttributes && paymentApiAttributes["productBrand" + productBrand.toUpperCase()]) {
+        productBrand = paymentApiAttributes["productBrand" + productBrand.toUpperCase()];
+    }
+
+    return productBrand || "";
+}
 
 module.exports = {
     getPaymentApiAttributes: getPaymentApiAttributes,
@@ -206,5 +239,7 @@ module.exports = {
     getHeaders: getHeaders,
     copyAddressToObject: copyAddressToObject,
     getStateCode: getStateCode,
-    getCountryName: getCountryName
+    getCountryName: getCountryName,
+    getExternalCustomerCreationDate: getExternalCustomerCreationDate,
+    getProductBrand: getProductBrand
 };

@@ -1,6 +1,5 @@
 "use strict";
 
-
 module.exports = {
     // service names
     OAUTH_TOKEN_SERVICE: "gaptech.credentials.https.post",
@@ -10,12 +9,15 @@ module.exports = {
     AVS_SERVICE: "gaptech.avs.https.post",
     CC_AUTH_SERVICE: "gaptech.cc.auth.post",
     ADDRESS_POST_SERVICE: "gaptech.address.https.post",
+    CC_FRAUD_CHECK_SERVICE: "gaptech.cc.fraud.validation.post",
+    GET_CUSTOMER_FRAUD_STATUS_SERVICE: "gaptech.customer.fraud.status.get",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
     ORDER_NUMBER_ENDPOINT: "/order-numbers",
     AVS_SERVICE_ENDPOINT: "/validate",
     ADDRESS_SERVICE_ENDPOINT: "/addresses",
+    CUSTOMER_FRAUD_ENDPOINT: "/fraud-status",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
