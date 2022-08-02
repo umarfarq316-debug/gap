@@ -10,6 +10,62 @@ const profileAddressServices = require("*/cartridge/scripts/services/ProfileAddr
 const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
 /**
+ * This method get the address list of a customer from the GAP service.
+ *
+ * @param {String} addressType - address type
+ * @returns {Object} - get address list response
+ */
+function getAddressList(addressType) {
+    var addressListFromSession = getAddressListFromSession();
+
+    if (!addressListFromSession.expired && !empty(addressListFromSession.addresses)) {
+        return {
+            valid: true,
+            addressList: addressListFromSession.addresses
+        };
+    }
+
+    var countryCode = Site.getCustomPreferenceValue("countryCode").value;
+    addressType = addressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
+    var addressList = [];
+
+    var addressListResult = profileAddressServices.getAddressList(addressType, countryCode);
+    if (addressListResult.error) {
+        // Invalid API call
+        // Clean the session object
+        delete session.privacy.addressList;
+
+        return {
+            valid: false,
+            addressList: addressList
+        };
+    }
+
+    // Gets the addressList
+    // API returns an object if there is only one address, otherwise an array
+    var addressListObj = JSONHelper.parse(addressListResult.response);
+    if (addressListObj.addresses) {
+        addressList = addressListObj.addresses.length ? addressListObj.addresses : [addressListObj.addresses];
+
+        addressListObj = getAddressListObj(addressList);
+        session.privacy.addressList = getAddressListForSession(addressList);
+
+        return {
+            valid: true,
+            addressList: addressListObj
+        };
+    }
+
+    // Clean the session object
+    delete session.privacy.addressList;
+
+    return {
+        valid: false,
+        addressList: addressList
+    };
+}
+
+/**
  * This method saves the address by sending the address fields to the GAP service.
  *
  * @param {Object} req - sfra request object
@@ -46,6 +102,10 @@ function saveAddress(req, addressType, customer) {
             originalAddress : addressObj
         };
     }
+
+    // Invalidating session object and getting the address list to save it in the session
+    delete session.privacy.addressList;
+    getAddressList(formType);
 
     return {
         valid : true,
@@ -113,6 +173,96 @@ function getSaveAddressObj(addressForm, addressType, customer) {
     } : {};
 }
 
+/**
+ * Returns only necessary fields for address list
+ *
+ * @param {Object} addressList - address list
+ * @returns {String}
+ */
+function getAddressListObj(addressList) {
+    if (empty(addressList)) {
+        return "";
+    }
+
+    addressList = addressList.map(function (address) {
+        return {
+            fn: address.firstName,
+            ln: address.lastName,
+            a1: address.addressLine1,
+            a2: address.addressLine2,
+            city: address.city,
+            state: address.state,
+            country: address.countryCode,
+            zip: address.zipCode,
+            type: address.addressType,
+            default: address.isDefaultAddress,
+            phone: address.dayPhone
+        };
+    });
+
+    return addressList;
+}
+
+/**
+ * Creates stringified address list object to save in session
+ *
+ * @param {Object} addressList - address list
+ * @returns {String}
+ */
+function getAddressListForSession(addressList) {
+    var addressListArray = getAddressListObj(addressList);
+
+    if (empty(addressListArray)) {
+        return "";
+    }
+
+    // Stringify the address list with current time info
+    var addressListObj = JSONHelper.stringify(
+        {
+            timestamp: Date.now(),
+            addresses: addressListArray
+        }
+    );
+
+    // If character count in object is bigger than 2000, we don't save it in session
+    return addressListObj.length <= 2000 ? addressListObj : "";
+}
+
+/**
+ * Checks if address lists session object is expired and returns it if it's not
+ *
+ * @returns {Object}
+ */
+function getAddressListFromSession() {
+    if (!empty(session.privacy.addressList)) {
+        var sessionAddressList = JSONHelper.parse(session.privacy.addressList);
+
+        if (!empty(sessionAddressList.timestamp) && !empty(sessionAddressList.addresses)) {
+            // Check if the necessary data is there and get timeout limit from the preference
+            var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+            var sessionCustomCacheTimeout = preferenceHelper.getValue("sessionCustomCacheTimeout");
+
+            if (sessionCustomCacheTimeout) {
+                // Check if session is not expired (sessionCustomCacheTimeout * min)
+                var timeoutLimitInMsec = 60000 * parseInt(sessionCustomCacheTimeout, 10);
+
+                if (sessionAddressList.timestamp >= (Date.now() - timeoutLimitInMsec)) {
+                    return {
+                        expired: false,
+                        addresses: sessionAddressList.addresses
+                    };
+                }
+            }
+
+        }
+    }
+
+    return {
+        expired: true
+    };
+}
+
 module.exports = {
-    saveAddress: saveAddress
+    saveAddress: saveAddress,
+    getAddressList: getAddressList
 };

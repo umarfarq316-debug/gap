@@ -43,6 +43,8 @@ server.get(
         var collections = require("*/cartridge/scripts/util/collections");
         var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
         var TotalsModel = require("*/cartridge/models/totals");
+        var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+        var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
         var currentBasket = BasketMgr.getCurrentBasket();
         if (!currentBasket) {
@@ -160,6 +162,16 @@ server.get(
 
         var totalsModel = new TotalsModel(currentBasket);
 
+        // Gets the address list by calling GAP service API
+        var addressList = [];
+        if (currentStage === "shipping" && currentCustomer.authenticated) {
+            var addressListResult = profileAddressHelper.getAddressList(AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
+
+            if (addressListResult.valid) {
+                addressList = addressListResult.addressList;
+            }
+        }
+
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
@@ -176,7 +188,8 @@ server.get(
             actionUrls: {
                 submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString()
             },
-            totals: totalsModel
+            totals: totalsModel,
+            addressList: addressList
         });
 
         return next();

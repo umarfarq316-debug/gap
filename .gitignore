@@ -8,6 +8,9 @@
 /.vscode/
 /.vscode/*.d.ts
 
+# IDEA
+/.idea/
+
 # SFRA
 # SFRA
 /cartridges/**/cartridge/static/*/css/

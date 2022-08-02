@@ -41,6 +41,45 @@ function createHttpRequest(service, data) {
 }
 
 /**
+ * Filters the log messages to prevent to log sensitive data
+ *
+ * @param {String} msg
+ * @param {String} serviceName
+ * @returns {String}
+ */
+function filterLogMessageByService(msg, serviceName) {
+    var APIConstants = require("*/cartridge/scripts/APIConstants");
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var gapServicesManagerHelper = require("*/cartridge/scripts/helpers/gapServicesManagerHelper");
+    var msgObj;
+    var addresses;
+
+    switch (serviceName) {
+        case APIConstants.ADDRESS_GET_SERVICE:
+            // Filters response object for get address service
+            msgObj = JSONHelper.parse(msg);
+
+            if (msgObj.addresses) {
+                addresses = msgObj.addresses.length ? msgObj.addresses : [msgObj.addresses];
+                return gapServicesManagerHelper.getLogMessageForGetAddressService(addresses);
+            }
+
+            break;
+        case APIConstants.ADDRESS_POST_SERVICE:
+            // Filters request and response object for save address service
+            msgObj = JSONHelper.parse(msg);
+
+            if (!empty(msgObj.firstName)) {
+                return gapServicesManagerHelper.getLogMessageForSaveAddressService(msgObj);
+            }
+
+            break;
+    }
+
+    return msg;
+}
+
+/**
  *  This function returns the mocked response object
  *  @param   {Object} service service instance
  *  @return  {Object} response Returns the mocked response
@@ -74,7 +113,7 @@ function GapService(serviceName, settings) {
         },
         mockCall: mockCall,
         filterLogMessage: function (msg) {
-            return msg;
+            return filterLogMessageByService(msg, serviceName);
         },
         getRequestLogMessage: function (request) {
             return request;

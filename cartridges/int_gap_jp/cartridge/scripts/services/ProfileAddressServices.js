@@ -9,6 +9,38 @@ const APIConstants = require("*/cartridge/scripts/APIConstants");
 const GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 
 /**
+ * This method builds the HTTP call to get saved addresses service and returns the address list
+ *
+ * @param {String} addressType - address type
+ * @param {string} countryCode - the associated Site countryCode
+ * @returns {Object}
+ */
+function getAddressList(addressType, countryCode) {
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
+
+    try {
+        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_POST_SERVICE);
+        if (empty(headers)) {
+            return { error: true };
+        }
+
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+        var path = "/" + externalCustomerID + APIConstants.ADDRESS_SERVICE_ENDPOINT + "?addressType=" + addressType + "&countryCode=" + countryCode;
+
+        // HTTP call to Address service
+        return GapServicesManager.get(APIConstants.ADDRESS_GET_SERVICE).setPath(path).setHeaders(headers).send({});
+    } catch (err) {
+        Logger.error(err);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
+/**
  * This method builds the HTTP call to save address service and post the address
  *
  * @param {Object} addressObj - address object to be sent to save address service
@@ -47,5 +79,6 @@ function saveAddress(addressObj) {
 }
 
 module.exports = {
-    saveAddress: saveAddress
+    saveAddress: saveAddress,
+    getAddressList: getAddressList
 };

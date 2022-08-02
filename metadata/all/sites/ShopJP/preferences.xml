@@ -90,6 +90,7 @@
                     "countryCode": "JP"
                 }
             }</preference>
+            <preference preference-id="sessionCustomCacheTimeout">30</preference>
         </development>
         <staging/>
         <production/>

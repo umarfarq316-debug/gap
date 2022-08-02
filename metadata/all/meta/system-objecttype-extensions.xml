@@ -6396,6 +6396,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="sessionCustomCacheTimeout">
+                <display-name xml:lang="x-default">Session Custom Cache Timeout (minute)</display-name>
+                <description xml:lang="x-default">Timeout to keep an object in session for X minute</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6412,6 +6420,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="vimeoEmbedLink"/>
                 <attribute attribute-id="plpGridSize"/>
                 <attribute attribute-id="enablePLPCategoryMarketingBanner"/>
+                <attribute attribute-id="sessionCustomCacheTimeout"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
