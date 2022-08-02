@@ -1,6 +1,6 @@
 "use strict";
 
-module.exports = {
+module.exports = Object.assign((module.superModule || {}), {
     PromotionCountdownEventType: {
         None: "0",
         UntilCampaignStarts: "1",
@@ -29,26 +29,8 @@ module.exports = {
             model: "*/cartridge/models/search/attributeRefinementValue/category"
         }
     },
-    Order: {
-        INVALID_ORDER_NUMBER: 0
-    },
-    AUTH_RESPONSE_CODE: {
-        Success: "SUCCESS",
-        Fail: "FAIL",
-        SoftDecline: "SOFTDECLINE"
-    },
     OAuthProviders: {
         GAP_REG_USER_AUTHENTICATION: "GapRegUserAuthentication",
         GAP_GUEST_USER_AUTHENTICATION: "GapGuestAuthentication"
-    },
-    CC_FRAUD_VALIDATION_CODE: {
-        Accept: "ACCEPT",
-        Deny: "DENY",
-        Challenge: "CHALLENGE",
-        NotValidated: "NOT_VALIDATED"
-    },
-    AVS_STATUS: {
-        Verified: "VERIFIED",
-        NotVerified: "NOT_VERIFIED"
     }
-};
+});

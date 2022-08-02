@@ -61,6 +61,12 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.place.order.post.credential">
+        <url>https://stage.api.gap.com/commerce/orders/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">KrsHiKmCxOFitIbzNDj3ZxuChotg6OqEnx3xaUyFYoU=</password>
+    </service-credential>
+
     <service-credential service-credential-id="gaptech.address.https.get.credential">
         <url>https://stage.api.gap.com/commerce/customers</url>
         <user-id/>
@@ -177,6 +183,16 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.customer.fraud.status.get.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.place.order.post.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -305,6 +321,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.customer.fraud.status.get.profile</profile-id>
         <credential-id>gaptech.customer.fraud.status.get.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.place.order.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech_place_order</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.place.order.post.profile</profile-id>
+        <credential-id>gaptech.place.order.post.credential</credential-id>
     </service>
 
 </services>

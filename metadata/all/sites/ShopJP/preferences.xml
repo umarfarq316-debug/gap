@@ -90,6 +90,15 @@
                     "countryCode": "JP"
                 }
             }</preference>
+            <preference preference-id="shipmentPreferences">{
+                "standardShipping": {
+                    "maxDaysToDeliver": 3,
+                    "minDaysToDeliver": 5,
+                    "inBusinessDays": true,
+                    "withinCutoff": false,
+                    "shipMethod": "Standard Shipping"
+                }
+            }</preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
         </development>
         <staging/>

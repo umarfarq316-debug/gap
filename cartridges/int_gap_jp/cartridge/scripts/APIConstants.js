@@ -13,6 +13,7 @@ module.exports = {
     GET_CUSTOMER_FRAUD_STATUS_SERVICE: "gaptech.customer.fraud.status.get",
     VERTEX_SERVICE: "gaptech.vertex.post.taxes",
     ADDRESS_GET_SERVICE: "gaptech.address.https.get",
+    PLACE_ORDER_SERVICE: "gaptech.place.order.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",

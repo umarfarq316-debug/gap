@@ -1,0 +1,655 @@
+"use strict";
+
+/**
+ * @module OrderManager
+ * @description This module contains the functions to create and post order data to OMS.
+ *
+ * @requires dw.order.Order
+ */
+
+//API include
+var StringUtils = require("dw/util/StringUtils");
+var Calendar = require("dw/util/Calendar");
+var HashMap = require("dw/util/HashMap");
+var Money = require("dw/value/Money");
+var Promotion = require("dw/campaign/Promotion");
+var PriceBookMgr = require("dw/catalog/PriceBookMgr");
+var Discount = require("dw/campaign/Discount");
+var PaymentInstrument = require("dw/order/PaymentInstrument");
+var Site = require("dw/system/Site").getCurrent();
+
+//Script include
+var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var object = require("*/cartridge/scripts/util/object");
+var formatUtil = require("*/cartridge/scripts/util/formatting");
+
+/**
+ * @function getAuthValidationCode
+ *
+ * @description Returns the validation code from the given payment authorization object.
+ * @param {Object} paymentAuthorization
+ * @returns
+ */
+function getAuthValidationCode(paymentAuthorization) {
+    var validationCodeKey = Object.keys(paymentAuthorization.details).filter(function (key) {
+        return key.toLowerCase().indexOf("validationcode") > -1;
+    })[0];
+
+    return paymentAuthorization.details[validationCodeKey];
+}
+
+/**
+ * @constructor OrderManager
+ *
+ * @description
+ * Creates OMS order model from the given order
+ * @param {dw.order.Order} order
+ * @returns {OrderManager}
+ */
+function OrderManager(order) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
+    var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+
+    this.dwOrder = order;
+    this.dwAllProductLines = order.getAllProductLineItems().toArray();
+    this.dwShipments = order.shipments.toArray();
+    this.dwPaymentInstruments = order.paymentInstruments.toArray();
+    this.dwBillingAddress = order.getBillingAddress();
+    this.dwShippingAddress = order.getDefaultShipment().getShippingAddress();
+    this.customerEmail = order.getCustomerEmail();
+
+    this.apiAttributes = Object.assign(PaymentAPIAttributes, PaymentAPIConstants);
+    this.orderAttrs = Enums.Order;
+    this.pricingAttr = Enums.Pricing;
+    this.promotionsAttr = Enums.Promotions;
+    this.paymentStatus = Enums.PaymentStatus;
+    this.brand = Enums.Brand;
+    this.fraudValidation = Enums.CC_FRAUD_VALIDATION_CODE;
+    this.logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
+
+    return this;
+}
+
+// extended methods
+OrderManager.prototype = {
+    /**
+     * @method placeOrder
+     * @memberof module:helpers/OrderManager
+     * @description
+     * This method creates the new order data in OMS by calling the OMS service
+     * @returns {Object}
+     */
+    placeOrder: function () {
+        try {
+            var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
+            var orderData = this.createOrderData();
+
+            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+
+            return {
+                error: error
+            };
+        }
+    },
+
+    /**
+     * @method createOrderData
+     *
+     * @description This method creates the order data object to be sent to the OMS.
+     * @returns {Object} orderData
+     */
+    createOrderData: function () {
+        var orderData = {};
+
+        orderData.orderHeader = this.getOrderHeader();
+        orderData.customer = {
+            externalCustomerId: (JSONHelper.parse(session.privacy.auth) || {}).externalCustomerID || ""
+        };
+        orderData.customerTracking = {
+            webSessionId: session.getSessionID()
+        };
+        orderData.promotions = this.getHeaderPromotions();
+        orderData.lines = this.getProductLines();
+        orderData.headerPriceInfo = this.getHeaderPriceInfo();
+        orderData.shipmentPreference = this.getShipmentPreference();
+        orderData.shippingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwShippingAddress, this.customerEmail);
+        orderData.billingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwBillingAddress, this.customerEmail);
+        orderData.payment = this.getPaymentInfo();
+
+        return orderData;
+
+    },
+
+    /**
+     * @method getOrderHeader
+     *
+     * @description This method creates an object with standard order header information.
+     * @returns {Object} header
+     */
+    getOrderHeader: function () {
+        var header = {};
+
+        try {
+            header.orderNumber = this.dwOrder.getOrderNo();
+            header.orderType = this.orderAttrs.ORDER_TYPE_SALES;
+            header.orderDate = StringUtils.formatCalendar(new Calendar(this.dwOrder.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
+            header.marketCode = this.apiAttributes.marketCode;
+            header.brandCode = this.apiAttributes.brand;
+            header.channelCode = this.apiAttributes.CHANNEL;
+            header.orderInvoiceCurrencyCode = this.apiAttributes.CURRENCY;
+            header.countryCode = Site.getCustomPreferenceValue("countryCode").value;
+            header.localeCode = this.dwOrder.getCustomerLocaleID();
+            header.originatingClientApplication = this.orderAttrs.ORIGINATING_CLIENT_APP;
+            header.guestCheckout = session.privacy.isGuestCheckout || false;
+            header.taxApplied = true;
+            header.orderPurpose = this.orderAttrs.ORDER_PURPOSE;
+            header.vatInclusivePrices = true;
+            header.lineOfBusiness = this.orderAttrs.LINE_OF_BUSINESS;
+            header.originatingDeviceInteraction = this.orderAttrs.ORIGINATING_DEVICE_INTERACTION;
+            header.enteredBy = this.orderAttrs.ORIGINATING_CLIENT_APP;
+            header.fraudValidationStatus = this.dwPaymentInstruments[0]
+                ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
+
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+        }
+
+        return header;
+    },
+
+    /**
+     * @method getProductLines
+     *
+     * @description This method iterates through all the product line items of the order
+     *              and build the new object with info required for the API call
+     * @returns {Array} productLines
+     */
+    getProductLines: function () {
+        var productLines = [];
+        var lineNumber = 1; //initial value
+
+        for (var pli of this.dwAllProductLines) {
+            var productLine = {};
+            productLine.lineNumber = lineNumber;
+            productLine.orderedQuantity = pli.quantityValue;
+            productLine.eligibleReturnLocationCode = this.orderAttrs.ELIGIBLE_RETURN_LOCATION;
+            productLine.parentLine = false;
+
+            productLine.product = this.getProductInfo(pli);
+
+            productLine.linePriceInfo = this.getLinePriceInfo(pli);
+
+            productLines.push(productLine);
+            lineNumber++;
+        }
+
+        return productLines;
+    },
+
+    /**
+     * @method getProductInfo
+     *
+     * @description Gets the basic product info of the productLineitem
+     * @param {dw.order.ProductLineItem} pli
+     * @returns {Object}
+     */
+    getProductInfo: function (pli) {
+        try {
+            var lineProduct = pli.product;
+            var variationModel = lineProduct.getVariationModel();
+            var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
+            var lineStyleNumber = lineProduct.variant ? lineProduct.variationModel.master.ID : pli.productID;
+            var brandCode = lineProduct.brand == this.brand.BRAND_ID_DEFAULT ? this.brand.BRAND_TYPE_GP : this.brand.BRAND_TYPE_BR;
+
+            // Get color value from variation attribute if availabe or fall backs to custom attribute value
+            var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;
+            var colorValue = colorAttr ? colorAttr.value : (object.getAttributeValue(lineProduct, "color") || "");
+
+            var itemDesc = object.getAttributeValue(lineProduct, "gapIncItemSizeDescription") || "";
+
+            return {
+                description: lineDesc,
+                brandCode: brandCode,
+                itemType: object.getAttributeValue(lineProduct, "gapIncItemType") || this.orderAttrs.ITEM_TYPE_MERCH,
+                itemSizeCode: object.getAttributeValue(lineProduct, "gapIncItemSizeCode") || "0",
+                itemStyleNumber: lineStyleNumber,
+                itemSkuNumber: pli.getProductID(),
+                taxCode: pli.getTaxClassID(),
+                madeToOrder: false,
+                itemGiftWrappable: object.getAttributeValue(lineProduct, "gapIncItemGiftWrappable") || false,
+                itemIsHazmat: object.getAttributeValue(lineProduct, "gapIncItemIsHazmat") || false,
+                shippingChargeApplicable: true,
+                upcCode: lineProduct.getUPC(),
+                itemColorDescription: {
+                    ja_JP: (colorValue).substring(0, 100)
+                },
+                itemDescription: {
+                    ja_JP: lineProduct.name
+                },
+                itemSizeDescription: {
+                    ja_JP: itemDesc.substring(0, 100)
+                }
+            };
+
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+
+            return {};
+        }
+    },
+
+    /**
+     * @method getLinePriceInfo
+     *
+     * @description This method gets the price info of the line item. Ex: retail price, sale price, discounts and tax etc.,
+     * @param {dw.order.ProductLineItem} pli
+     * @returns {Object}
+     */
+    getLinePriceInfo: function (pli) {
+        try {
+            var applicablePriceBooks = PriceBookMgr.getApplicablePriceBooks();
+            var salePricebook = "", listPricebook = "";
+
+            if (applicablePriceBooks.size() > 0) {
+                salePricebook = applicablePriceBooks.toArray().filter(function (pb) {
+                    return pb.getID().toLowerCase().indexOf("sale") !== -1;
+                })[0];
+
+                // Gets the sale pricebook from the pricebook list
+                listPricebook = salePricebook.getParentPriceBook();
+            } else {
+                var brand = pli.product.brand || this.brand.BRAND_ID_DEFAULT;
+
+                var salePriceBookID = preferences.getValue(brand + "SalePriceDefault");
+                var listPriceBookID = preferences.getValue(brand + "ListPriceDefault");
+
+                salePricebook = PriceBookMgr.getPriceBook(salePriceBookID);
+                listPricebook = PriceBookMgr.getPriceBook(listPriceBookID);
+            }
+
+            var priceModel = pli.product.priceModel;
+
+            // Unit price of the product for the sale pricebook
+            var unitSalePrice = priceModel.getPriceBookPrice(salePricebook.ID);
+
+            // Unit price of the product for the list/markdown pricebook
+            var unitStandardPrice = priceModel.getPriceBookPrice(listPricebook.ID);
+
+            var priceType = "";
+
+            // Determines the price type based on the unit price of the product line item
+            switch (pli.getBasePrice().value) {
+                case unitSalePrice.value:
+                    priceType = this.pricingAttr.PRICE_TYPE_REGULAR;
+                    break;
+                case unitStandardPrice.value:
+                    priceType = this.pricingAttr.PRICE_TYPE_MARKDOWN;
+                    break;
+                default:
+                    priceType = this.pricingAttr.PRICE_TYPE_PROMOTION;
+                    break;
+            }
+
+            var lineCharge = this.getLineCharge(pli);
+
+            return {
+                currentPrice: formatUtil.formatMoneyValue(pli.getBasePrice()),
+                retailPrice: unitSalePrice ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
+                currentPriceType: priceType,
+                lineCharge: lineCharge,
+                lineTax: [{
+                    chargeCategory: this.pricingAttr.CHARGE_CATEGORY_PRICE,
+                    chargeName: this.pricingAttr.CHARGE_CATEGORY_PRICE,
+                    taxName: this.pricingAttr.TAX_TYPE_VAT,
+                    taxPercentage: (pli.getTaxRate() * 100),
+                    unitTaxAmount: formatUtil.formatMoneyValue(pli.getTax()),
+                    unitTaxableAmount: formatUtil.formatMoneyValue(pli.getTaxBasis()),
+                    unitTaxAmountInLocalCurrency: formatUtil.formatMoneyValue(pli.getTax())
+                }]
+            };
+
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+
+            return {};
+        }
+    },
+
+    /**
+     * @method getLineCharge
+     *
+     * @description This method gets promotion/discounts info for the line item
+     * @param {dw.order.ProductLineItem} lineItem
+     * @returns {Object}
+     */
+    getLineCharge: function (lineItem) {
+        var lineCharges = [];
+        var priceAdjustments = lineItem.getPriceAdjustments().toArray();
+
+        for (var priceAdjustment of priceAdjustments) {
+            var lineCharge = {};
+            var chargeCategory = "";
+            var discountType = "";
+            var promotion = priceAdjustment.getPromotion();
+
+            // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
+            if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
+                chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
+            } else {
+                chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
+            }
+
+            if (priceAdjustment.appliedDiscount) {
+
+                //Determines the applied discount type
+                switch (priceAdjustment.appliedDiscount.getType()) {
+                    case Discount.TYPE_PERCENTAGE:
+                    case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                    case Discount.TYPE_FREE:
+                        discountType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
+                        break;
+                    case Discount.TYPE_AMOUNT:
+                    case Discount.TYPE_TOTAL_FIXED_PRICE:
+                        discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
+                        break;
+                    case Discount.TYPE_FIXED_PRICE:
+                    case Discount.TYPE_PRICEBOOK_PRICE:
+                    case Discount.TYPE_FREE_SHIPPING:
+                    case Discount.TYPE_FIXED_PRICE_SHIPPING:
+                    case Discount.TYPE_BONUS:
+                    case Discount.TYPE_BONUS_CHOICE:
+                        discountType = this.promotionsAttr.DISCOUNT_TYPE_MUPS;
+                        break;
+                }
+            }
+
+            lineCharge.chargeCategory = chargeCategory;
+            lineCharge.chargeName = promotion ? promotion.getName() : "";
+            lineCharge.chargeId = priceAdjustment.getPromotionID();
+            lineCharge.chargeDesc = promotion && promotion.getCalloutMsg() ? promotion.getCalloutMsg() : "";
+            lineCharge.awardId = priceAdjustment.getPromotionID();
+            lineCharge.chargePerUnit = formatUtil.formatMoneyValue(priceAdjustment.getBasePrice());
+            lineCharge.discountType = discountType;
+
+            lineCharges.push(lineCharge);
+        }
+
+        return lineCharges;
+    },
+
+    /**
+     * @method getHeaderPriceInfo
+     *
+     * @description This method gets the shipping charge and and tax for the order
+     * @returns {Object}
+     */
+    getHeaderPriceInfo: function () {
+        var headerPrice = {};
+        var headerTaxes = [];
+        var thisObj = this;
+
+        try {
+            var apiOrder = this.dwOrder;
+            var shippingCharge = formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalPrice());
+
+            // Shipping Charge
+            headerPrice.headerCharges = [{
+                chargeAmount: shippingCharge,
+                chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE
+            }];
+
+            // Shipping Line taxes
+            for (var shipment of this.dwShipments) {
+                var shippingLineItems = shipment.getShippingLineItems().toArray();
+
+                for (var shippingLineItem of shippingLineItems) {
+                    headerTaxes.push({
+                        chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                        chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                        taxName: thisObj.pricingAttr.TAX_TYPE_VAT,
+                        taxAmount: formatUtil.formatMoneyValue(shippingLineItem.tax),
+                        taxPercentage: 0.00,
+                        taxableAmount: formatUtil.formatMoneyValue(shippingLineItem.adjustedPrice)
+                    });
+                }
+            }
+
+            headerPrice.headerTaxes = headerTaxes;
+
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+        }
+
+        return headerPrice;
+    },
+
+    /**
+     * @method getHeaderPromotions
+     *
+     * @description Returns all the promotions(including line item promotions) applied to the order
+     * @returns {Array}
+     */
+    getHeaderPromotions() {
+        var promotionMap = new HashMap();
+        var headerPromotions = [];
+        try {
+            // header level price adjustments
+            var orderPriceAdjustments = this.dwOrder.getPriceAdjustments().toArray();
+            var shippingPriceAdjustments = this.dwOrder.getAllShippingPriceAdjustments().toArray();
+
+            // order level promotions
+            for (var orderPriceAdjust of orderPriceAdjustments) {
+                this.getPromotionData(orderPriceAdjust, promotionMap);
+            }
+
+            // shipping level promotions
+            for (var shippingPriceAdjust of shippingPriceAdjustments) {
+                this.getPromotionData(shippingPriceAdjust, promotionMap);
+            }
+
+            // product level promotions
+            for (var lineItem of this.dwAllProductLines) {
+                var lineItemPriceAdjustments = lineItem.getPriceAdjustments().toArray();
+
+                for (var linePriceAdjust of lineItemPriceAdjustments) {
+                    this.getPromotionData(linePriceAdjust, promotionMap);
+                }
+            }
+
+            for (let i = 0; i < promotionMap.length; i++) {
+                headerPromotions.push(promotionMap[i]);
+            }
+
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+        }
+
+        return headerPromotions;
+    },
+
+    /**
+     * @method getPromotionData
+     *
+     * @description
+     * @param {dw.order.PriceAdjustment} priceAdjustment
+     * @param {HashMap} promotionMap
+     */
+    getPromotionData: function (priceAdjustment, promotionMap) {
+        try {
+            var promoID = priceAdjustment.promotionID;
+
+            // checks if the promotion already in the map, if so then increment award amount
+            if (promotionMap.containsKey(promoID)) {
+                var promo = promotionMap.get(promoID);
+                var currencyCode = this.dwOrder.getCurrencyCode();
+                var currentTotal = new Money(promo.awards[0].awardAmount, currencyCode);
+                var paPrice = new Money(Math.abs(priceAdjustment.price.value), currencyCode);
+                var newTotal = currentTotal.add(paPrice);
+                promo.awards[0].awardAmount = formatUtil.formatMoneyValue(newTotal);
+
+            } else {
+                var awardType = "";
+
+                if (priceAdjustment.appliedDiscount) {
+
+                    // Determines the award type based on the applied discount tye
+                    switch (priceAdjustment.appliedDiscount.getType()) {
+                        case Discount.TYPE_PERCENTAGE:
+                        case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                        case Discount.TYPE_FREE:
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PERCENT_OFF;
+                            break;
+                        case Discount.TYPE_AMOUNT:
+                        case Discount.TYPE_TOTAL_FIXED_PRICE:
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLAR_OFF;
+                            break;
+                        case Discount.TYPE_FIXED_PRICE:
+                        case Discount.TYPE_PRICEBOOK_PRICE:
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_FIXED_PRICE;
+                            break;
+                        case Discount.TYPE_FREE_SHIPPING:
+                        case Discount.TYPE_FIXED_PRICE_SHIPPING:
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_SHIPPING_UPGRADE;
+                            break;
+                        case Discount.TYPE_BONUS:
+                        case Discount.TYPE_BONUS_CHOICE:
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_GIFT_WITH_PURCHASE;
+                            break;
+                    }
+                }
+
+                var callOutMessage = priceAdjustment.getPromotion() ? priceAdjustment.getPromotion().getCalloutMsg() : "";
+
+                // Awards/Discounts applied
+                var awards = [{
+                    awardId : priceAdjustment.getPromotionID(),
+                    awardType : awardType,
+                    awardDescription : callOutMessage ? callOutMessage.toString() : "",
+                    awardAmount : formatUtil.formatMoneyValue(priceAdjustment.getPrice()),
+                    awardApplied: priceAdjustment.getAppliedDiscount() != null
+                }];
+
+                var promos = {};
+
+                promos.promotionDescription = callOutMessage ? callOutMessage.toString() : "";
+                promos.promotionApplied = true;
+                promos.promotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
+                promos.awards = awards;
+
+                // Applied coupons
+                if (priceAdjustment.isBasedOnCoupon()) {
+                    var couponCode = priceAdjustment.couponLineItem.couponCode;
+                    promos.promotionCode = couponCode.length > 19 ? couponCode.substring(0, 19) : couponCode;
+                }
+
+                promotionMap.put(promoID, promos);
+            }
+
+        } catch (error) {
+            this.logger.error(error.message + ":" + error.stack);
+        }
+    },
+
+    /**
+     * @method getShipmentPreference
+     *
+     * @description Creates an object with the shipping method attributes
+     * @returns {Object}
+     */
+    getShipmentPreference: function () {
+        var shipmentPreferences = preferences.getValue("shipmentPreferences");
+        var shipmentSettings = JSONHelper.parse(shipmentPreferences);
+
+        var shippingMethodID = this.dwOrder.getDefaultShipment().shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
+
+        return shipmentSettings[shippingMethodID];
+    },
+
+    /**
+     * @method getPaymentInfo
+     *
+     * @description This method gets payment card and authorizations details for the order
+     * @returns {Object}
+     */
+    getPaymentInfo: function () {
+        var paymentInfo = {}, creditcards = [], transactions = [];
+
+        try {
+            // CC Payment Instrument
+            var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+
+            for (var currentPaymentInstrument of ccPaymentInstruments) {
+                var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
+                if (empty(paymentGatewayResponse)) {
+                    continue;
+                }
+
+                var paymentAuthorization = paymentGatewayResponse.authorizations[0];
+                var paymentStatus = paymentAuthorization.status;
+                var transactionGuid = paymentAuthorization.paymentTransactionGUID;
+
+                // payment card/payment instrument details
+                var creditcard = {
+                    cardIdentifier: paymentAuthorization.paymentIdentifier,
+                    cardIdentifierFormat: paymentAuthorization.paymentIdentifierFormat,
+                    cardHolderName: currentPaymentInstrument.creditCardHolder,
+                    expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
+                    expiryYear: currentPaymentInstrument.creditCardExpirationYear,
+                    cardType: paymentAuthorization.cardType,
+                    displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
+                    paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
+                    creditCardAuthorization: []
+                };
+
+                if (creditcard.paymentStatus == this.paymentStatus.AUTHORIZED) {
+
+                    // payment authorization details
+                    var ccAuthorization = {
+                        authorizationStatusCode: paymentAuthorization.details.responseCode,
+                        authorizationId: paymentAuthorization.details.authorizationCode,
+                        avsResponse: paymentAuthorization.details.addressVerificationResultCode,
+                        authExpirationDate: paymentAuthorization.details.authorizationExpiryDate,
+                        authDateTime: paymentAuthorization.details.transactionDateTime,
+                        cvvResponse: paymentAuthorization.details.cvvResponseCode,
+                        requestedAmount: paymentAuthorization.authAmount,
+                        processedAmount: paymentAuthorization.authAmount,
+                        serviceCode: paymentAuthorization.details.aci,
+                        transactionId: paymentAuthorization.details.transactionNumber,
+                        validationCode: getAuthValidationCode(paymentAuthorization),
+                        transactionGUID: transactionGuid
+                    };
+
+                    creditcard.creditCardAuthorization.push(ccAuthorization);
+                }
+
+                creditcards.push(creditcard);
+
+                transactions.push({
+                    id: transactionGuid,
+                    status: paymentStatus
+                });
+            }
+
+            paymentInfo.creditCards = creditcards;
+
+            // paymemnt transactions info
+            paymentInfo.transactions = transactions;
+
+        } catch (error) {
+            this.logger.error(error.message + " : " + error.stack);
+        }
+
+        return paymentInfo;
+    }
+
+};
+
+
+module.exports = OrderManager;

@@ -1,0 +1,62 @@
+"use strict";
+
+module.exports = {
+    Order: {
+        INVALID_ORDER_NUMBER: 0,
+        ORDER_PURPOSE: "REGULAR",
+        ORDER_TYPE_SALES: "SALES",
+        LINE_OF_BUSINESS: "SPECIALTY",
+        ORIGINATING_CLIENT_APP: "SFCCJP",
+        ELIGIBLE_RETURN_LOCATION: "Online",
+        ORIGINATING_DEVICE_INTERACTION: "SelfServe",
+        ITEM_TYPE_MERCH: "Merch Products",
+        SHIPPING_METHOD_STANDARD: "standardShipping"
+    },
+    Pricing: {
+        CHARGE_CATEGORY_SHIP_AND_HANDLE: "ShipAndHandle",
+        CHARGE_CATEGORY_PRICE: "Price",
+        CHARGE_CATEGORY_PLCC_DISCOUNT: "PLCCDiscount",
+        CHARGE_CATEGORY_DISCOUNT: "Discount",
+        CHARGE_CATEGORY_LINE_DISCOUNT: "LineDiscount",
+        TAX_TYPE_VAT: "VAT",
+        PRICE_TYPE_REGULAR: "REGULAR",
+        PRICE_TYPE_MARKDOWN: "MARKDOWN",
+        PRICE_TYPE_PROMOTION: "PROMOTION"
+    },
+    Promotions: {
+        DISCOUNT_TYPE_PCTOFF: "PCTOFF",
+        DISCOUNT_TYPE_MUPS: "MUPS",
+        DISCOUNT_TYPE_DOLLOFF: "DOLLOFF",
+        DISCOUNT_TYPE_PERCENT_OFF: "Percent Off",
+        DISCOUNT_TYPE_DOLLAR_OFF: "Dollar Off",
+        DISCOUNT_TYPE_FIXED_PRICE: "Fixed Price",
+        DISCOUNT_TYPE_SHIPPING_UPGRADE: "Shipping Upgrade",
+        DISCOUNT_TYPE_GIFT_WITH_PURCHASE: "Gift with Purchase",
+        PROMO_REASON_CODE_QUALIFIED: "Qualified"
+    },
+    PaymentStatus: {
+        AUTHORIZED: "AUTHORIZATION",
+        DECLINED: "SOFT_DECLINED",
+        NOT_ATTEMPTED: "NOT_ATTEMPTED"
+    },
+    Brand: {
+        BRAND_TYPE_GP: "GP",
+        BRAND_TYPE_BR: "BR",
+        BRAND_ID_DEFAULT: "gap"
+    },
+    AUTH_RESPONSE_CODE: {
+        Success: "SUCCESS",
+        Fail: "FAIL",
+        SoftDecline: "SOFTDECLINE"
+    },
+    CC_FRAUD_VALIDATION_CODE: {
+        Accept: "ACCEPT",
+        Deny: "DENY",
+        Challenge: "CHALLENGE",
+        NotValidated: "NOT_VALIDATED"
+    },
+    AVS_STATUS: {
+        Verified: "VERIFIED",
+        NotVerified: "NOT_VERIFIED"
+    }
+};

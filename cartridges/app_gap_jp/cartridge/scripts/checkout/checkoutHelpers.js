@@ -2,6 +2,7 @@
 
 // API Includes
 var OrderMgr = require("dw/order/OrderMgr");
+var Order = require("dw/order/Order");
 var BasketMgr = require("dw/order/BasketMgr");
 var Transaction = require("dw/system/Transaction");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
@@ -79,7 +80,7 @@ function copyBillingAddressToBasket(address, currentBasket) {
  * @returns {dw.order.Order} The order object created from the current basket
  */
 function createOrder(currentBasket) {
-    var { Order } = require("*/cartridge/scripts/helpers/enum");
+    var Enums = require("*/cartridge/scripts/helpers/enum");
     var order;
 
     try {
@@ -87,7 +88,7 @@ function createOrder(currentBasket) {
         var orderNo = OrderMgr.createOrderNo();
 
         // if no order number is returned, the order cannot be created
-        if (orderNo == Order.INVALID_ORDER_NUMBER) {
+        if (orderNo == Enums.Order.INVALID_ORDER_NUMBER) {
             return null;
         }
 
@@ -104,9 +105,105 @@ function createOrder(currentBasket) {
     return order;
 }
 
+/**
+ * @function submitOrder
+ *
+ * @description
+ * Attempts to submit the order to OMS
+ * @param {dw.order.Order} order
+ */
+function submitOrder(order) {
+    var OMSPlaceOrderResult = {};
+
+    // OMS API Call begins
+    try {
+        var OrderManager = require("*/cartridge/scripts/helpers/OrderManager");
+        var OMSOrder = new OrderManager(order);
+
+        // creates new order in OMS
+        OMSPlaceOrderResult = OMSOrder.placeOrder();
+
+    } catch (error) {
+        Logger.error(error.message + ": " + error.stack);
+
+        OMSPlaceOrderResult = { error: error };
+    }
+    // OMS API call ends
+
+    // If the OMS API failed to respond within storefront timeout, the below code block will be unreached
+    // the order export status remains EXPORT_STATUS_READY and the order will be placed in the OMS fallback queue
+    // The OMS fallback job will query orders with the status
+    // 1. EXPORT_STATUS_FAILED or
+    // 2. EXPORT_STATUS_READY
+    // and will attempt to place them again
+    try {
+        Transaction.wrap(function () {
+            var note = "";
+
+            // set export status as exported if order was created successfully in OMS,
+            // set export failed if OMS API call failed.
+            if (OMSPlaceOrderResult.error) {
+                order.setExportStatus(Order.EXPORT_STATUS_FAILED);
+                note = OMSPlaceOrderResult.error.toString() || "";
+            } else {
+                order.setExportStatus(Order.EXPORT_STATUS_EXPORTED);
+                note = OMSPlaceOrderResult.response.toString() || "";
+            }
+
+            // adds note to the Order
+            order.addNote("OMS Order Placement", note.substring(0, 4000));
+        });
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+}
+
+/**
+ * Attempts to place the order
+ * @param {dw.order.Order} order - The order object to be placed
+ * @param {Object} fraudDetectionStatus - an Object returned by the fraud detection hook
+ * @returns {Object} an error object
+ */
+function placeOrder(order, fraudDetectionStatus) {
+    var Status = require("dw/system/Status");
+
+    var result = { error: false };
+    try {
+        Transaction.wrap(function () {
+            var placeOrderStatus = OrderMgr.placeOrder(order);
+            if (placeOrderStatus === Status.ERROR) {
+                throw new Error();
+            }
+
+            if (fraudDetectionStatus.status === "flag") {
+                order.setConfirmationStatus(Order.CONFIRMATION_STATUS_NOTCONFIRMED);
+            } else {
+                order.setConfirmationStatus(Order.CONFIRMATION_STATUS_CONFIRMED);
+            }
+
+            order.setExportStatus(Order.EXPORT_STATUS_READY);
+        });
+
+    } catch (e) {
+        Logger.error(e.message + ": " + e.stack);
+
+        Transaction.wrap(function () {
+            OrderMgr.failOrder(order, true);
+        });
+        result.error = true;
+    }
+
+    if (!result.error) {
+        // submit order to Order Management System
+        submitOrder(order);
+    }
+
+    return result;
+}
 
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
-    createOrder: createOrder
+    createOrder: createOrder,
+    placeOrder: placeOrder
 });
