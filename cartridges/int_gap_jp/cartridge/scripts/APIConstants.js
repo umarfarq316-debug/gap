@@ -14,6 +14,7 @@ module.exports = {
     VERTEX_SERVICE: "gaptech.vertex.post.taxes",
     ADDRESS_GET_SERVICE: "gaptech.address.https.get",
     PLACE_ORDER_SERVICE: "gaptech.place.order.post",
+    CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",

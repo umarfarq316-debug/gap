@@ -225,7 +225,10 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody);
 
         if (ccAuthResponse.error) {
-            error = true;
+            //trigger cancel auth if Auth call throws error or in case of timeout.
+            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            cancelAuthStatusHelper.cancelAuthorization(order);
+            //let the order get placed. Do not throw error
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
             Logger.error("Credit Card is not authorized for order - {0}. Authorization status - {1}. Header Status - {2}", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result);
