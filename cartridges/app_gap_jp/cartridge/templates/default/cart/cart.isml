@@ -54,17 +54,42 @@
                 </div>
                 <!---totals, and checkout actions--->
                 <div class="col-sm-5 col-md-4 totals">
-                    <isinclude template="cart/cartPromoCode" />
-                    <div class="coupons-and-promos">
-                        <isinclude template="cart/cartCouponDisplay" />
-                    </div>
-                    <div class="row">
-                        <isinclude template="cart/cartShippingMethodSelection" />
-                    </div>
-                    <isinclude template="cart/cartTotals" />
-                    <div class="row">
-                        <div class="col-12 checkout-continue">
-                            <isinclude template="cart/checkoutButtons" />
+                    <div class="card">
+                        <div class="cart-summary-header shadow-sm">
+                            <div class="card-header cart-summary-heading">
+                                <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
+                                    <isinlinesvg svg_src="icon-bag" svg_width="14" />
+                                </span>
+                                <h2 class="card-header-custom">
+                                    <isprint value="${Resource.msg("heading.order.summary", "cart", null)}" />
+                                </h2>
+                            </div>
+                            <hr class="line-header-divider">
+                            <div class="shipping-indicator">
+                                <div class="shipping-main">
+                                    <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
+                                        <isinlinesvg svg_src="icon-box" svg_width="24" />
+                                    </span>
+                                    <p class="shipping-text">${Resource.msg("shipping.text", "cart", null)}</p>
+                                </div>
+                                <div class="shipping-qualified">
+                                    <p class="qualified-text">${Resource.msg("shipping.qualified", "cart", null)}</p>
+                                </div>
+                            </div>
+                            <hr class="line-header-divider">
+                            <isinclude template="cart/cartTotals" />
+                        </div>
+                        <isinclude template="cart/cartPromoCode" />
+                        <div class="coupons-and-promos">
+                            <isinclude template="cart/cartCouponDisplay" />
+                        </div>
+                        <div class="row shipping-contain">
+                            <isinclude template="cart/cartShippingMethodSelection" />
+                        </div>
+                        <div class="row checkout-contain">
+                            <div class="col-12 checkout-continue">
+                                <isinclude template="cart/checkoutButtons" />
+                            </div>
                         </div>
                     </div>
                 </div>

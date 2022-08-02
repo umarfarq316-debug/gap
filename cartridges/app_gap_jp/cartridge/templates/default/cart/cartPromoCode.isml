@@ -3,8 +3,8 @@
         <p class="optional-promo">${Resource.msg('action.enter.promo.code','cart',null)}</p>
     </div>
 </div>
-<div class="row">
-    <div class="col-12">
+<div class="row coupon-main shadow-sm">
+    <div class="col-12 coupon-container">
         <div class="promo-heading">
             <p>${Resource.msg('promo.heading','cart',null)}</p>
         </div>

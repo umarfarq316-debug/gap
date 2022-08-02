@@ -1,0 +1,72 @@
+<div class="card-body order-total-summary">
+    <div class="row">
+        <div class="col-8">
+            <p class="label-name">${Resource.msg('label.total.quantity','cart',null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value item-quantity">${pdict.numItems.toFixed(0)}</p>
+        </div>
+    </div>
+
+    <!--- Shipping Discount --->
+    <div class="row shipping-discount <isif condition="${pdict.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
+        <div class="col-8">
+            <p class="label-name">${Resource.msg('label.shipping.discount', 'cart', null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value shipping-discount-total">- ${pdict.totals.shippingLevelDiscountTotal.formatted}</p>
+        </div>
+    </div>
+
+    <!-- Sales Tax -->
+    <div class="row">
+        <div class="col-8">
+            <p class="label-name">${Resource.msg('label.sales.tax','cart',null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value tax-total">${pdict.totals.totalTax}</p>
+        </div>
+    </div>
+
+    <!--- Order Discount --->
+    <div class="row order-discount <isif condition="${pdict.totals.orderLevelDiscountTotal.value === 0}">hide-order-discount</isif>">
+        <div class="col-8">
+            <p class="label-name">${Resource.msg('label.order.discount', 'common', null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value order-discount-total"> - ${pdict.totals.orderLevelDiscountTotal.formatted}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-8">
+            <p class="label-name">${Resource.msg('label.total.subtotal','cart',null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value sub-total">${pdict.totals.subTotal}</p>
+        </div>
+    </div>
+
+    <hr class="line-item-divider">
+
+    <div class="row">
+        <div class="col-8 total-value">
+            <strong>${Resource.msg('label.estimatedtotal','cart',null)}</strong>
+            <p class="tax-text">${Resource.msg('label.tax.included','cart',null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value grand-total">${pdict.totals.grandTotal}</p>
+        </div>
+    </div>
+    <hr class="total-item-divider">
+
+    <div class="col-12 checkout-submit">
+        <button type="submit" class="btn btn-primary btn-block continue-checkout-btn">
+            ${Resource.msg('button.checkout.submit','cart',null)}
+            <span class="svg-icon icon svg-wrapper svg-bg-icon-right">
+                <isinlinesvg svg_src="icon-arrow-white" svg_width="24" />
+            </span>
+        </button>
+    </div>
+</div>
+
