@@ -59,7 +59,7 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, creditC
         id: creditCardToken,
         idType: "VAULT",
         lastFourDigits: creditCardFields.cardNumber.value ? creditCardFields.cardNumber.value.substr(creditCardFields.cardNumber.value.length - 4) : "",
-        type: creditCardFields.cardType.value || "",
+        type: creditCardFields.cardType.value ? creditCardFields.cardType.value.toUpperCase() : "",
         expirationMonth: creditCardFields.expirationMonth.value || "",
         expirationYear: creditCardFields.expirationYear.value || "",
         billingAddress: {
