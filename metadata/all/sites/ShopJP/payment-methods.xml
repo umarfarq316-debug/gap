@@ -55,19 +55,19 @@
         <security-code-length>3</security-code-length>
     </payment-card>
 
-    <payment-card card-type="Discover">
-        <name xml:lang="x-default">Discover</name>
+    <payment-card card-type="Dinners">
+        <name xml:lang="x-default">Dinners</name>
         <enabled-flag>true</enabled-flag>
         <card-number-settings>
             <enable-checksum-verification>true</enable-checksum-verification>
             <number-length>
-                <length>16</length>
+                <length>14</length>
             </number-length>
             <number-prefix>
-                <prefix>6011</prefix>
-                <prefix>622126-622925</prefix>
-                <prefix>644-649</prefix>
-                <prefix>65</prefix>
+                <prefix>300-305</prefix>
+                <prefix>38-39</prefix>
+                <prefix>309</prefix>
+                <prefix>36</prefix>
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>

@@ -1,7 +1,7 @@
 "use strict";
 
 var addressHelpers = require("./address");
-var cleave = require("base/components/cleave");
+var cleave = require("../components/cleave");
 var creditCardValidator = require("card-validator");
 
 /**
