@@ -6041,37 +6041,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="gapListPriceDefault">
-                <display-name xml:lang="x-default">Default List Price Book ID (GAP)</display-name>
-                <type>string</type>
+            <attribute-definition attribute-id="listPriceDefault">
+                <display-name xml:lang="x-default">Default List Price Book ID's</display-name>
+                <description xml:lang="x-default">JSON mapping contains the default list pricebook id for each brand</description>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>jp-gap-standard-yen</default-value>
             </attribute-definition>
-            <attribute-definition attribute-id="brListPriceDefault">
-                <display-name xml:lang="x-default">Default List Price Book ID (BR)</display-name>
-                <type>string</type>
+            <attribute-definition attribute-id="salePriceDefault">
+                <display-name xml:lang="x-default">Default Sale Price Book ID's</display-name>
+                <description xml:lang="x-default">JSON mapping contains the default sale pricebook id for each brand</description>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>jp-br-standard-yen</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="gapSalePriceDefault">
-                <display-name xml:lang="x-default">Default Sale Price Book ID (GAP)</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>jp-gap-sales-yen</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="brSalePriceDefault">
-                <display-name xml:lang="x-default">Default Sale Price Book ID (BR)</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>jp-br-sales-yen </default-value>
             </attribute-definition>
             <attribute-definition attribute-id="mapAPI">
                 <display-name xml:lang="x-default">google map api key</display-name>
@@ -6438,10 +6420,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
                 <display-name xml:lang="x-default">Storefront Configurations</display-name>
-                <attribute attribute-id="gapListPriceDefault"/>
-                <attribute attribute-id="brListPriceDefault"/>
-                <attribute attribute-id="gapSalePriceDefault"/>
-                <attribute attribute-id="brSalePriceDefault"/>
+                <attribute attribute-id="listPriceDefault"/>
+                <attribute attribute-id="salePriceDefault"/>
                 <attribute attribute-id="GoogleVerificationTag"/>
                 <attribute attribute-id="countryCode"/>
                 <attribute attribute-id="customerServiceEmail"/>

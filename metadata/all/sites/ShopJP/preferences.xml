@@ -95,11 +95,18 @@
                     "maxDaysToDeliver": 3,
                     "minDaysToDeliver": 5,
                     "inBusinessDays": true,
-                    "withinCutoff": false,
-                    "shipMethod": "Standard Shipping"
+                    "withinCutoff": false
                 }
             }</preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
+            <preference preference-id="listPriceDefault">{
+                "gap": "jp-gap-standard-yen",
+                "br": "jp-br-standard-yen"
+            }</preference>
+            <preference preference-id="salePriceDefault">{
+                "gap": "jp-gap-sales-yen",
+                "br": "jp-br-sales-yen"
+            }</preference>
         </development>
         <staging/>
         <production/>

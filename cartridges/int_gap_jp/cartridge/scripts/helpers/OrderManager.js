@@ -53,13 +53,22 @@ function OrderManager(order) {
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
 
+    var emailAddress = order.getCustomerEmail();
+
+    // If customer email not found in the order
+    // try to get it from the customer profile associated with the order
+    if (!emailAddress) {
+        var customer = order.getCustomer();
+        emailAddress = customer && customer.profile ? customer.profile.email : "";
+    }
+
     this.dwOrder = order;
     this.dwAllProductLines = order.getAllProductLineItems().toArray();
     this.dwShipments = order.shipments.toArray();
     this.dwPaymentInstruments = order.paymentInstruments.toArray();
     this.dwBillingAddress = order.getBillingAddress();
     this.dwShippingAddress = order.getDefaultShipment().getShippingAddress();
-    this.customerEmail = order.getCustomerEmail();
+    this.customerEmail = emailAddress;
 
     this.apiAttributes = Object.assign(PaymentAPIAttributes, PaymentAPIConstants);
     this.orderAttrs = Enums.Order;
@@ -253,7 +262,7 @@ OrderManager.prototype = {
     getLinePriceInfo: function (pli) {
         try {
             var applicablePriceBooks = PriceBookMgr.getApplicablePriceBooks();
-            var salePricebook = "", listPricebook = "";
+            var salePricebook = {}, listPricebook = {};
 
             if (applicablePriceBooks.size() > 0) {
                 salePricebook = applicablePriceBooks.toArray().filter(function (pb) {
@@ -265,11 +274,14 @@ OrderManager.prototype = {
             } else {
                 var brand = pli.product.brand || this.brand.BRAND_ID_DEFAULT;
 
-                var salePriceBookID = preferences.getValue(brand + "SalePriceDefault");
-                var listPriceBookID = preferences.getValue(brand + "ListPriceDefault");
+                var salePriceBookID = preferences.getValue("salePriceDefault");
+                var listPriceBookID = preferences.getValue("listPriceDefault");
 
-                salePricebook = PriceBookMgr.getPriceBook(salePriceBookID);
-                listPricebook = PriceBookMgr.getPriceBook(listPriceBookID);
+                var salePricebookMap = JSONHelper.parse(salePriceBookID);
+                var listPricebookMap = JSONHelper.parse(listPriceBookID);
+
+                salePricebook = PriceBookMgr.getPriceBook(salePricebookMap[brand]);
+                listPricebook = PriceBookMgr.getPriceBook(listPricebookMap[brand]);
             }
 
             var priceModel = pli.product.priceModel;
@@ -566,9 +578,13 @@ OrderManager.prototype = {
         var shipmentPreferences = preferences.getValue("shipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences);
 
-        var shippingMethodID = this.dwOrder.getDefaultShipment().shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
+        var defaultShipment = this.dwOrder.getDefaultShipment();
+        var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
+        var shippingMethodName = this.apiAttributes.shippingMethod;
 
-        return shipmentSettings[shippingMethodID];
+        return Object.assign(shipmentSettings[shippingMethodID], {
+            shipMethod: defaultShipment.shippingMethod ? defaultShipment.shippingMethod.displayName : shippingMethodName
+        });
     },
 
     /**

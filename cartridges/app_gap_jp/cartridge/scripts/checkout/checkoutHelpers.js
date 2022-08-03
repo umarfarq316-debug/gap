@@ -5,10 +5,35 @@ var OrderMgr = require("dw/order/OrderMgr");
 var Order = require("dw/order/Order");
 var BasketMgr = require("dw/order/BasketMgr");
 var Transaction = require("dw/system/Transaction");
+var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
+
+/**
+ * Updates the email address of the customer associated with the given container
+ * @param {dw.order.LineItemCtnr} lineItemCtnr
+ */
+function updateCustomerEmail(lineItemCtnr) {
+    try {
+        var email = lineItemCtnr.getCustomerEmail();
+
+        // If the customer email address has not set in the previous stage,
+        // try to get it from the customer profile.
+        if (!email) {
+            var currentCustomer = session.getCustomer();
+            var customerProfile = currentCustomer && currentCustomer.externallyAuthenticated ? currentCustomer.profile : null;
+            email = customerProfile ? customerProfile.email : "";
+
+            Transaction.wrap(function () {
+                lineItemCtnr.setCustomerEmail(email);
+            });
+        }
+    } catch (error) {
+        Logger.error(Resource.msgf("error.technical.email.update", "checkout", null, error.message));
+    }
+}
 
 /**
  * Copies information from the shipping form to the associated shipping address
@@ -43,10 +68,13 @@ function copyShippingAddressToShipment(shippingData, shipmentOrNull) {
 
         ShippingHelper.selectShippingMethod(shipment, shippingData.shippingMethod);
     });
+
+    // update the customer email
+    updateCustomerEmail(currentBasket);
 }
 
 /**
- * Copies a raw address object to the baasket billing address
+ * Copies a raw address object to the basket billing address
  * @param {Object} address - an address-similar Object (firstName, ...)
  * @param {Object} currentBasket - the current shopping basket
  */
