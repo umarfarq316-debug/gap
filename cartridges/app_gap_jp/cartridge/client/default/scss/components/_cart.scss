@@ -7,6 +7,7 @@
     color: $nero;
     margin: rem-calc(16 0 8);
     white-space: nowrap;
+    text-transform: capitalize;
 }
 
 .cart-title {
@@ -66,7 +67,7 @@
             margin-bottom: rem-calc(4);
 
             .attribute-name {
-                width: rem-calc(50);
+                width: rem-calc(55);
                 display: inline-block;
                 margin-right: rem-calc(16);
             }
@@ -76,8 +77,16 @@
             .product-price {
                 display: flex;
 
+                .line-item-price-info {
+                    color: $davy;
+                }
+
                 .unit-price {
-                    margin-left: rem-calc(42);
+                    margin-left: rem-calc(40);
+                }
+
+                .price {
+                    color: $nero;
                 }
             }
         }
@@ -104,7 +113,13 @@
                 }
 
                 .line-item-price-info {
-                    margin-right: rem-calc(34);
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                    margin-right: rem-calc(35);
+                }
+
+                .line-item-total-price-amount {
+                    color: $nero;
                 }
             }
         }
