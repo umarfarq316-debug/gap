@@ -110,14 +110,6 @@ header {
             }
         }
     }
-
-    .main-menu-container {
-        .dropdown-menu.show {
-            @include media-breakpoint-up(lg) {
-                top: rem-calc(99);
-            }
-        }
-    }
 }
 
 .navbar-header {
