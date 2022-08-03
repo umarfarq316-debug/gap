@@ -94,16 +94,18 @@
                     </div>
                 </div>
                 <div class="sticky-footer d-lg-none">
-                    <div class="total-main">
-                        <p class="sticky-total">
-                            <strong class="total-text">${Resource.msg("cart.total", "cart", null)}</strong>
-                            <span class="tax-text">${Resource.msg("cart.tax", "cart", null)}</span>
-                        </p>
-                        <p class="text-right grand-total">${pdict.totals.grandTotal}</p>
+                    <div class="row cart-total-sticky-container p-1">
+                        <div class="total-main">
+                            <p class="sticky-total">
+                                <strong class="total-text">${Resource.msg("cart.total", "cart", null)}</strong>
+                                <span class="tax-text">${Resource.msg("cart.tax", "cart", null)}</span>
+                            </p>
+                            <p class="text-right grand-total">${pdict.totals.grandTotal}</p>
+                        </div>
+                        <span class="sticky-promo-code">${Resource.msg("cart.promo.code", "cart", null)}</span>
                     </div>
-                    <p class="sticky-promo-code">${Resource.msg("cart.promo.code", "cart", null)}</p>
                     <div class="col-12 proceed-checkout">
-                        <a class="btn btn-block btn-primary w-100" type="submit" name="submit" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}">
+                        <a class="btn btn-block btn-primary w-100" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}">
                             <isprint value="${Resource.msg("button.proceed.checkout", "cart", null)}" />
                         </a>
                     </div>

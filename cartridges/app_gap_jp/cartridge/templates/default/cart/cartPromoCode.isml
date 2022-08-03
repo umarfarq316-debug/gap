@@ -10,10 +10,10 @@
         </div>
         <form action="${pdict.actionUrls.submitCouponCodeUrl}" class="promo-code-form" method="GET" name="promo-code-form">
             <div class="form-group">
-                <label for="couponCode">${Resource.msg('label.promo.code','cart',null)}</label>
                 <div class="row">
                     <div class="col-9 promo-code-input">
                         <input type="text" class="form-control coupon-code-field" id="couponCode" name="couponCode" placeholder="${Resource.msg('placholder.text.promo.code.input','cart',null)}">
+                        <label for="couponCode">${Resource.msg('label.promo.code','cart',null)}</label>
                         <div class="coupon-error d-none">
                             <span class="coupon-missing-error" id="missingCouponCode" role="alert">${Resource.msg('error.missing.coupon.code', 'cart', null)}</span>
                             <span class="coupon-error-message" id="invalidCouponCode" role="alert"></span>

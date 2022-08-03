@@ -18,6 +18,12 @@ module.exports = function () {
         $("#removeProductModal").modal("hide");
     });
 
+    //Scrolls the user to focus the promo code input field
+    $(".sticky-footer .sticky-promo-code").on("click", function (e) {
+        e.preventDefault();
+        $(".promo-code-input input").trigger("focus");
+    });
+
     //show toast message after product is removed
     $("body").on("cart:update", function (e, data) {
         e.preventDefault();
