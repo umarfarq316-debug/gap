@@ -1,0 +1,905 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.StartupKit.EncryptFiles",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "true",
+                "description": "Used to encryt files in the folder",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/EncryptFiles.js",
+                "function": "run",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "SourceFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Source folder related to IMPEX/src/"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Target folder related to IMPEX/src/"
+                        },
+                        {
+                            "@name": "FilePattern",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "File pattern",
+                            "default-value": ".*"
+                        },
+                        {
+                            "@name": "hashKey",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "HashKey"
+                        },
+                        {
+                            "@name": "transformation",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "transformation type",
+                            "default-value": "AES/CBC/PKCS5Padding"
+                        },
+                        {
+                            "@name": "saltOrIV",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "saltOrIV value"
+                        },
+                        {
+                            "@name": "afterProcessAction",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Handle file after process",
+                            "enum-values": {
+                                "value": ["DELETE_FILE", "KEEP_FILE", "ARCHIVE_FILE"]
+                            }
+                        },
+                        {
+                            "@name": "archiveFolder",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Archive Folder path"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.DecryptFiles",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "true",
+                "description": "Used to decrypt files in the folder",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/DecryptFiles.js",
+                "function": "run",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "SourceFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Source folder related to IMPEX/src/"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Target folder related to IMPEX/src/"
+                        },
+                        {
+                            "@name": "FilePattern",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "File pattern",
+                            "default-value": ".*"
+                        },
+                        {
+                            "@name": "hashKey",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "HashKey"
+                        },
+                        {
+                            "@name": "transformation",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "transformation value",
+                            "default-value": "AES/CBC/PKCS5Padding"
+                        },
+                        {
+                            "@name": "saltOrIV",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "saltOrIV value"
+                        },
+                        {
+                            "@name": "afterProcessAction",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Handle file after process",
+                            "enum-values": {
+                                "value": ["DELETE_FILE", "KEEP_FILE", "ARCHIVE_FILE"]
+                            }
+                        },
+                        {
+                            "@name": "archiveFolder",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Archive Folder path"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.ZipFiles",
+                "description": "Zip files or directories locally",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/ZipFiles.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "SourceFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Local folder where to find files, relative to IMPEX/src/"
+                        },
+                        {
+                            "@name": "FilePattern",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "File pattern (Regular Expression)",
+                            "@trim": "true",
+                            "default-value": ".*"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Local folder where to store the generated archive, relative to IMPEX/src/"
+                        },
+                        {
+                            "@name": "ArchiveName",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "The name of the archive to generate",
+                            "default-value": "archive.zip"
+                        },
+                        {
+                            "@name": "RemoveFilesFromSourceFolder",
+                            "description": "Ask the script to remove the files from the source folder when adding them to the archive.",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true",
+                            "default-value": "false"
+                        },
+                        {
+                            "@name": "RemoveSourceFolderAfterCompletion",
+                            "description": "Ask the script to remove the source folder after completion. Can be usefull if the archive is stored in another directory than the source files to avoid having empty folders.",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true",
+                            "default-value": "false"
+                        },
+                        {
+                            "@name": "NoFileFoundStatus",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "enum-values": {
+                                "value": [
+                                    "OK",
+                                    "ERROR"
+                                ]
+                            },
+                            "description": "Exit code in case no files were found.",
+                            "default-value": "OK"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILE_FOUND",
+                            "description": "In case exit status is OK and no files were found."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.UnzipFiles",
+                "description": "Unzip files or directories locally",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/UnzipFiles.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "SourceFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Local folder where to find files, relative to IMPEX/src/"
+                        },
+                        {
+                            "@name": "FilePattern",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "File pattern (Regular Expression)",
+                            "@trim": "true",
+                            "default-value": ".*\\.zip"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Local folder where to store the generated archive, relative to IMPEX/src/"
+                        },
+                        {
+                            "@name": "RemoveArchivesAfterCompletion",
+                            "description": "If set to true, all archives that matches the given FilePattern will be removed after completion.",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true",
+                            "default-value": "false"
+                        },
+                        {
+                            "@name": "UseArchiveNameAsFolder",
+                            "description": "If set to true, the archive name will be appended to the TargetFolder parameter and the files in the archive will be uncompressed in there.",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true",
+                            "default-value": "true"
+                        },
+                        {
+                            "@name": "NoFileFoundStatus",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "enum-values": {
+                                "value": [
+                                    "OK",
+                                    "ERROR"
+                                ]
+                            },
+                            "description": "Exit code in case no files were found.",
+                            "default-value": "OK"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILE_FOUND",
+                            "description": "In case exit status is OK and no files were found."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.FtpDownload",
+                "description": "Download files from an (S)FTP server",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/FtpDownload.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "ServiceID",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true"
+                        },
+                        {
+                          "@name": "KeyAlias",
+                          "@type": "string",
+                          "@required": "false",
+                          "description": "Private Key Alias to retrieve from BM keystore",
+                          "@trim": "true"
+                        },
+                        {
+                            "@name": "FilePattern",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "File pattern (Regular Expression)",
+                            "@trim": "true",
+                            "default-value": ".*"
+                        },
+                        {
+                            "@name": "SourceFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Remote folder on Server where to find files, relative to home directory"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Local folder where to store files, relative to IMPEX/src/",
+                            "@trim": "true",
+                            "default-value": "download"
+                        },
+                        {
+                            "@name": "Recursive",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "When checked, the operation will include subfolders.",
+                            "default-value": "false"
+                        },
+                        {
+                            "@name": "DeleteRemoteFiles",
+                            "description": "If set to true, remove each file after a successful download",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "NoFileFoundStatus",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "enum-values": {
+                                "value": [
+                                    "OK",
+                                    "ERROR"
+                                ]
+                            },
+                            "description": "Exit code in case no files were found.",
+                            "default-value": "OK"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILE_FOUND",
+                            "description": "In case exit status is OK and no files were found."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.FtpUpload",
+                "description": "Upload files to an (S)FTP server",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/FtpUpload.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "ServiceID",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true"
+                        },
+                        {
+                          "@name": "KeyAlias",
+                          "@type": "string",
+                          "@required": "false",
+                          "description": "Private Key Alias to retrieve from BM keystore",
+                          "@trim": "true"
+                        },
+                        {
+                            "@name": "FilePattern",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "File pattern (Regular Expression)",
+                            "@trim": "true",
+                            "default-value": ".*"
+                        },
+                        {
+                            "@name": "SourceFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Local folder with files, relative to IMPEX/src/",
+                            "default-value": "upload"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Remote folder on Server, relative to home directory",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "Recursive",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "description": "If checked, We will take care of tree.",
+                            "default-value": "false"
+                        },
+                        {
+                            "@name": "ArchiveFolder",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Local folder where to archive files, relative to IMPEX/",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "NoFileFoundStatus",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "enum-values": {
+                                "value": [
+                                    "OK",
+                                    "ERROR"
+                                ]
+                            },
+                            "description": "Exit code in case no files were found.",
+                            "default-value": "OK"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        },
+                        {
+                            "@code": "NO_FILE_FOUND",
+                            "description": "In case exit status is OK and no files were found."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.ExportProfilesToCSV",
+                "description": "Export profiles data into CSV file/s",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/ExportProfilesToCSV.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "FromDate",
+                            "description": "After date",
+                            "@type": "date-string",
+                            "@required": "false",
+                            "@trim": "true"
+
+                        },
+                        {
+                            "@name": "UntilDate",
+                            "description": "Until date",
+                            "@type": "date-string",
+                            "@required": "false",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "customQuery",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Custom query. Ex: creationDate >= '+ fromDate+' AND creationDate <= '+ untilDate",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "orderBy",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "OrderBy. Ex: customerNo ASC",
+                            "@trim": "true",
+                            "default-value": "customerNo ASC"
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "FileName. Ex: {{brand}}_profiles_{{date}}_{{time}}_{{batch}}.csv",
+                            "@trim": "true",
+                            "default-value": "{{brand}}_profiles_{{date}}_{{time}}_{{batch}}.csv"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Remote folder on Server, relative to home directory",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "BatchSize",
+                            "@type": "long",
+                            "@required": "false",
+                            "description": "Number of maximum records per CSV file. Default: all the records"
+                        },
+                        {
+                            "@name": "FieldsToExport",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "fields to be exported, separated by comma",
+                            "@trim": "true",
+                            "default-value": "customerNo"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.ExportOrdersToCSV",
+                "description": "Export orders data into CSV file/s",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/ExportOrdersToCSV.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "FromDate",
+                            "description": "After date",
+                            "@type": "date-string",
+                            "@required": "false",
+                            "@trim": "true"
+
+                        },
+                        {
+                            "@name": "UntilDate",
+                            "description": "Until date",
+                            "@type": "date-string",
+                            "@required": "false",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "customQuery",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Custom query",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "orderBy",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "OrderBy. Ex: orderNo ASC",
+                            "@trim": "true",
+                            "default-value": "orderNo ASC"
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "FileName. Ex: {{brand}}_orders_{{date}}_{{time}}_{{batch}}.csv",
+                            "@trim": "true",
+                            "default-value": "{{brand}}_orders_{{date}}_{{time}}_{{batch}}.csv"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Remote folder on Server, relative to home directory",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "BatchSize",
+                            "@type": "long",
+                            "@required": "false",
+                            "description": "Number of maximum records per CSV file. Default: all the records"
+                        },
+                        {
+                            "@name": "FieldsToExport",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "fields to be exported, separated by comma",
+                            "@trim": "true",
+                            "default-value": "orderNo"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.ExportProductsToCSV",
+                "description": "Export Catalog products into CSV file/s",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/ExportProductsToCSV.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "FileName. Ex: {{brand}}_products_{{date}}_{{time}}_{{batch}}.csv",
+                            "@trim": "true",
+                            "default-value": "{{brand}}_products_{{date}}_{{time}}_{{batch}}.csv"
+                        },
+                        {
+                            "@name": "TargetFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Remote folder on Server, relative to home directory",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "BatchSize",
+                            "@type": "long",
+                            "@required": "false",
+                            "description": "Number of maximum records per CSV file. Default: all the records"
+                        },
+                        {
+                            "@name": "FieldsToExport",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "fields to be exported, separated by comma",
+                            "@trim": "true",
+                            "default-value": "ID, name"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "ExportMode",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "enum-values": {
+                                "value": [
+                                    "Catalog",
+                                    "AllProducts"
+                                ]
+                            },
+                            "description": "Export mode. ",
+                            "default-value": "AllProducts"
+                        },
+                        {
+                            "@name": "CatalogID",
+                            "@type": "string",
+                            "@required": "false",
+                            "@trim": "true",
+                            "description": "CatalogID from where to export the products"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.CleanUpFiles",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/CleanUpFiles.js",
+                "description": "Delete files older than a certain age.",
+                "function": "Run",
+                "parameters": {
+                    "parameter": [{
+                            "@name": "FilePattern",
+                            "description": "File pattern (Regular Expression)",
+                            "@type": "string",
+                            "@required": "false",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "WorkingFolder",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Source folder path",
+                            "default-value": "IMPEX/src/"
+                        },
+                        {
+                            "@name": "ProcessFilesInSubfolders",
+                            "description": "Ask the script to process files in subfolders as well.",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true",
+                            "default-value": "false"
+                        },
+                        {
+                            "@name": "NoFileFoundStatus",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "enum-values": {
+                                "value": [
+                                    "OK",
+                                    "ERROR"
+                                ]
+                            },
+                            "description": "No files found exit code"
+                        },
+                        {
+                            "@name": "IsDisabled",
+                            "description": "Mark the step as disabled. This will skip the step and returns a OK status",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "DaysToKeep",
+                            "description": "Number of days to keep old files",
+                            "@type": "double",
+                            "@required": "true",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when execution was successful."
+                        },
+                        {
+                            "@code": "NO_FILE_FOUND",
+                            "description": "Used when no file could be found in the source directory."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.StartupKit.GoogleMerchantFeeds",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Generate XML files for site locales with product data for Google Merchant",
+                "module": "bc_job_components/cartridge/scripts/jobsteps/GoogleMerchantFeed.js",
+                "function": "run",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "FolderName",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Name of the local folder in which the generated XML files will be created, relatively to IMPEX/src/ (default value: googleMerchantFeed)",
+                            "default-value": "googleMerchantFeed"
+                        },
+                        {
+                            "@name": "FileName",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true",
+                            "description": "Name of the generated XML file, relatively to IMPEX/src/FolderName (default value: google_merchant_feed_{0}, where {0} will be formatted using site locales in codebase)",
+                            "default-value": "google_merchant_feed_{0}"
+                        },
+                        {
+                            "@name": "SiteHostName",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Site Host Name (example: www.osf.com)",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ],
+        "chunk-script-module-step": []
+    }
+}
