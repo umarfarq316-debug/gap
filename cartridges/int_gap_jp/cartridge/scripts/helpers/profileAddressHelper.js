@@ -79,7 +79,7 @@ function saveAddress(req, addressType, customer) {
 
     // Checks if the form is valid
     if (!addressForm.valid) {
-        return { validForm: false };
+        return { valid: false };
     }
 
     // Address object to send to save address service call
@@ -168,7 +168,7 @@ function getSaveAddressObj(addressForm, addressType, customer) {
         countryCode: addressForm.country.value.toUpperCase()
             || Site.getCustomPreferenceValue("countryCode").value,
         addressType: addressType,
-        dayPhone: addressForm.phone.value,
+        dayPhone: addressForm.phone.value || "",
         isGuest: !customer.raw.authenticated
     } : {};
 }

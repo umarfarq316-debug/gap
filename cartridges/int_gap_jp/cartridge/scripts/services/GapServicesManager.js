@@ -74,6 +74,15 @@ function filterLogMessageByService(msg, serviceName) {
             }
 
             break;
+        case APIConstants.CC_SAVE_SERVICE:
+            // Filters request and response object for save credit card service
+            msgObj = JSONHelper.parse(msg);
+
+            if (!empty(msgObj.lastFourDigits)) {
+                return gapServicesManagerHelper.getLogMessageForSaveCreditCardService(msgObj);
+            }
+
+            break;
     }
 
     return msg;
@@ -286,8 +295,8 @@ GapService.prototype.send = function (data) {
             return this.send(data);
         }
 
-        if (result.errorMessage) {
-            errorMessage = result.errorMessage;
+        if (result.errorMessage || !result.isOk()) {
+            errorMessage = result.errorMessage || result.msg;
             Logger.error(errorMessage);
         }
 

@@ -40,6 +40,7 @@ server.append("SubmitPayment", function (req, res, next) {
     this.on("route:BeforeComplete", function () {
         var BasketMgr = require("dw/order/BasketMgr");
         var Transaction = require("dw/system/Transaction");
+        var ccHelper = require("*/cartridge/scripts/helpers/ccHelper");
 
         // Basket data
         var currentBasket = BasketMgr.getCurrentBasket();
@@ -59,6 +60,11 @@ server.append("SubmitPayment", function (req, res, next) {
         Transaction.wrap(function () {
             billingAddress.custom.verificationStatus = addressVerified;
         });
+
+        // Save credit card for registered user
+        if (req.currentCustomer.raw.authenticated && billingForm.creditCardFields.saveCard && billingForm.creditCardFields.saveCard.checked) {
+            ccHelper.saveCreditCard(currentBasket, req.currentCustomer, billingForm.addressFields, billingForm.creditCardFields);
+        }
     });
 
     return next();

@@ -53,7 +53,42 @@ function getLogMessageForSaveAddressService(address) {
     return JSONHelper.stringify({ address: addressObj });
 }
 
+/**
+ * Constructs filtered credit card object
+ *
+ * @param {Object} creditCard
+ * @returns {Object}
+ */
+function getLogMessageForCreditCardObj(creditCard) {
+    return {
+        idType: creditCard.idType,
+        lastFourDigits: creditCard.lastFourDigits,
+        type: creditCard.type,
+        billingAddress: {
+            addressLine2: creditCard.billingAddress ? creditCard.billingAddress.addressLine2 : "",
+            city: creditCard.billingAddress ? creditCard.billingAddress.city : "",
+            state: creditCard.billingAddress ? creditCard.billingAddress.state : "",
+            countryCode: creditCard.billingAddress ? creditCard.billingAddress.countryCode : "",
+            zipCode: creditCard.billingAddress ? creditCard.billingAddress.zipCode : "",
+            isGuest: creditCard.billingAddress ? creditCard.billingAddress.isGuest : ""
+        }
+    };
+}
+
+/**
+ * Returns stringified credit card object for save credit card service
+ *
+ * @param {Object} creditCard
+ * @returns {String}
+ */
+function getLogMessageForSaveCreditCardService(creditCard) {
+    var creditCardObj = getLogMessageForCreditCardObj(creditCard);
+
+    return JSONHelper.stringify({ creditCard: creditCardObj });
+}
+
 module.exports = {
     getLogMessageForGetAddressService: getLogMessageForGetAddressService,
-    getLogMessageForSaveAddressService: getLogMessageForSaveAddressService
+    getLogMessageForSaveAddressService: getLogMessageForSaveAddressService,
+    getLogMessageForSaveCreditCardService: getLogMessageForSaveCreditCardService
 };

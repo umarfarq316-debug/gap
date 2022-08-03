@@ -15,6 +15,7 @@ module.exports = {
     ADDRESS_GET_SERVICE: "gaptech.address.https.get",
     PLACE_ORDER_SERVICE: "gaptech.place.order.post",
     CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
+    CC_SAVE_SERVICE: "gaptech.profile.cards.all.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -22,6 +23,7 @@ module.exports = {
     AVS_SERVICE_ENDPOINT: "/validate",
     ADDRESS_SERVICE_ENDPOINT: "/addresses",
     CUSTOMER_FRAUD_ENDPOINT: "/fraud-status",
+    CC_SAVE_SERVICE_ENDPOINT: "/credit-cards",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
