@@ -55,8 +55,8 @@
         <security-code-length>3</security-code-length>
     </payment-card>
 
-    <payment-card card-type="Dinners">
-        <name xml:lang="x-default">Dinners</name>
+    <payment-card card-type="Diners">
+        <name xml:lang="x-default">Diners</name>
         <enabled-flag>true</enabled-flag>
         <card-number-settings>
             <enable-checksum-verification>true</enable-checksum-verification>
