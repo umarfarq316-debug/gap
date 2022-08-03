@@ -71,9 +71,6 @@
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>
-        <countries>
-            <country country-code="JP"/>
-        </countries>
     </payment-card>
 
     <payment-card card-type="JCB">
