@@ -13,7 +13,9 @@
                         <img class="product-image" src="${lineItem.images.small[0].url}" alt="${lineItem.images.small[0].alt}" title="${lineItem.images.small[0].title}">
                     </div>
                     <div class="item-attributes d-flex flex-column">
-                        <p class="line-item-name">${lineItem.productName}</p>
+                        <p class="line-item-name">
+                            <a href="${lineItem.pdpUrl}">${lineItem.productName}</a>
+                        </p>
                         <isloop items="${lineItem.variationAttributes}" var="attribute">
                             <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">
                                 <span class="attribute-name"> ${attribute.displayName}:</span>
