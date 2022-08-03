@@ -17,11 +17,13 @@ var StringUtils = require("dw/util/StringUtils");
 function calculateTaxes(basket) {
     var message;
     var result;
-    var success = true;
+    var success = false; // Setting default to SFCC tables
     var taxSummary = {};
     var taxes;
 
-    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress)) {
+    var basketChangedResult = require("~/cartridge/scripts/helpers/basketHelper.js").hasBasketChanged(basket);
+
+    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress) && basketChangedResult) {
         try {
             result = require("*/cartridge/scripts/services/VertexGetTaxes.js").getTaxes(basket);
 
@@ -40,7 +42,7 @@ function calculateTaxes(basket) {
                 basket.updateTotals();
             });
 
-            Logger.info("Vertex Response: {0}", JSON.stringify(result));
+            success = true;
         } catch (e) {
             success = false;
             Logger.error("[VertexTaxHelper.js #" + e.lineNumber + "] - " + e);
@@ -94,12 +96,13 @@ function createVertexRequestObject(lineItemCtnr) {
  * @returns {Object} shipTo - The shipTo object
  */
 function getShipToAddress(address) {
+    var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
     var shipTo = {};
 
     // Assigning required values to shipTo object
     shipTo.addressLine1 = address.address1;
     shipTo.cityName = address.city;
-    shipTo.stateProvinceCode = address.stateCode;
+    shipTo.stateProvinceCode = addressHelper.getStateCode(address.stateCode);
     shipTo.postalCode = address.postalCode;
     shipTo.countryCode = address.countryCode.value.toUpperCase();
 

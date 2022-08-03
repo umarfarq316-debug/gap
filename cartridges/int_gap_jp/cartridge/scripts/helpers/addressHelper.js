@@ -57,6 +57,21 @@ function getSubmittedForm(formType) {
 }
 
 /**
+ * Returns state code from prefectureName
+ * @param { String } prefectureName
+ * @returns { Number } state code
+ */
+function getStateCode(prefectureName) {
+    var server = require("server");
+    var billing = server.forms.getForm("billing");
+    var stateOption = billing.addressFields.states.stateCode.options.find(function (option) {
+        return option.label == prefectureName;
+    });
+
+    return stateOption && stateOption.id ? stateOption.id : "";
+}
+
+/**
  * Gets the numerical code of the selected prefecture.
  *
  * @param {Object} addressForm
@@ -87,5 +102,6 @@ module.exports = {
     validate: validate,
     getMandatoryFormFields: getMandatoryFormFields,
     getSubmittedForm: getSubmittedForm,
+    getStateCode: getStateCode,
     getPrefectureCode: getPrefectureCode
 };
