@@ -262,8 +262,9 @@
         min-width: 100%;
 
         .overlay-close-button .svg-icon-close {
-            width: 2.8rem;
-            height: 1.8rem;
+            width: rem-calc(20);
+            height: rem-calc(20);
+            margin-right: rem-calc(5);
         }
     }
 }

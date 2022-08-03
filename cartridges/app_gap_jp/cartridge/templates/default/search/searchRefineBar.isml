@@ -6,7 +6,7 @@
             <isprint value="${Resource.msg('button.filter', 'search', null)}" encoding="on" />
         </div>
         <button class="pull-right close overlay-close-button">
-            <isinlinesvg svg_src="icon-close" svg_width="24" />
+            <isinlinesvg svg_src="icon-close svg-bg-icon-close" svg_width="20" />
         </button>
     </div>
 </div>
