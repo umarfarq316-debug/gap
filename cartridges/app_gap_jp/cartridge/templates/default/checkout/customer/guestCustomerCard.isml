@@ -1,14 +1,21 @@
 <div class="d-flex flex-column card-body text-center">
     <div class="btn-block login-customer">
-        <div>${Resource.msg('msg.guest.customer.exists','checkout',null)}</div>
+        <div>
+            <isprint value="${Resource.msg('msg.guest.customer.exists','checkout',null)}" encoding="off" />
+        </div>
         <button type="button" class="btn btn-outline-primary js-btn-switch-card mt-1 mb-2" data-card="checkout-login-card">
-            ${Resource.msg('button.customer.login','checkout',null)}
+            <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
         </button>
     </div>
     <div class="btn-block account-register">
-        <div>${Resource.msg('msg.customer.register','checkout',null)}</div>
-        <button type="button" class="btn btn-outline-primary mt-1">
-            ${Resource.msg('button.account.register','checkout',null)}
+        <div>
+            <isprint value="${Resource.msg('msg.customer.register','checkout',null)}" encoding="off" />
+        </div>
+        <button type="button"
+            class="btn btn-outline-primary mt-1"
+            onclick="window.location='${URLUtils.url("Account-Show", 'rurl', pdict.oAuthReentryEndpoint + "#register")}'"
+            >
+            <isprint value="${Resource.msg('button.account.register','checkout',null)}" encoding="off" />
         </button>
     </div>
 </div>
