@@ -23,7 +23,20 @@ function calculateTaxes(basket) {
 
     var basketChangedResult = require("~/cartridge/scripts/helpers/basketHelper.js").hasBasketChanged(basket);
 
-    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress) && basketChangedResult) {
+    // If basket is not changed, do not perform any tax calculate by returning empty taxes List
+    if (!basketChangedResult) {
+        // Create empty tax list so it does not calculate tax for any line items
+        var emptyTaxes = [];
+
+        return {
+            "success": true, // Avoiding SFCC Fallback calculations
+            "taxes": emptyTaxes,
+            "custom": {}
+        };
+    }
+
+    // Call to Vertex for Updated taxes list for each line item
+    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress && basketChangedResult)) {
         try {
             result = require("*/cartridge/scripts/services/VertexGetTaxes.js").getTaxes(basket);
 
@@ -55,6 +68,7 @@ function calculateTaxes(basket) {
         "success": success,
         "taxSummary": taxSummary,
         "taxes": taxes,
+        "custom": {},
         "rawTaxData": result
     };
 }
