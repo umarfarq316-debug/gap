@@ -61,12 +61,12 @@
     <hr class="total-item-divider">
 
     <div class="col-12 checkout-submit">
-        <button type="submit" class="btn btn-primary btn-block continue-checkout-btn">
+        <a href="${URLUtils.https('Checkout-Begin')}" class="btn btn-primary btn-block continue-checkout-btn">
             ${Resource.msg('button.checkout.submit','cart',null)}
             <span class="svg-icon icon svg-wrapper svg-bg-icon-right">
                 <isinlinesvg svg_src="icon-arrow-white" svg_width="24" />
             </span>
-        </button>
+        </a>
     </div>
 </div>
 

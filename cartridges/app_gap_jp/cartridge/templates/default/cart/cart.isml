@@ -83,10 +83,10 @@
                         <div class="coupons-and-promos">
                             <isinclude template="cart/cartCouponDisplay" />
                         </div>
-                        <div class="row shipping-contain">
+                        <div class="row shipping-contain d-none">
                             <isinclude template="cart/cartShippingMethodSelection" />
                         </div>
-                        <div class="row checkout-contain">
+                        <div class="row checkout-contain d-none">
                             <div class="col-12 checkout-continue">
                                 <isinclude template="cart/checkoutButtons" />
                             </div>
@@ -105,7 +105,7 @@
                         <span class="sticky-promo-code">${Resource.msg("cart.promo.code", "cart", null)}</span>
                     </div>
                     <div class="col-12 proceed-checkout">
-                        <a class="btn btn-block btn-primary w-100" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}">
+                        <a class="btn btn-block btn-primary w-100" href="${URLUtils.https('Checkout-Begin')}">
                             <isprint value="${Resource.msg("button.proceed.checkout", "cart", null)}" />
                         </a>
                     </div>

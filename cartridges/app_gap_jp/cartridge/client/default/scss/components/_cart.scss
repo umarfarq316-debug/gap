@@ -151,7 +151,7 @@
     .sticky-footer {
         background: $white;
         padding: rem-calc(8 16);
-        position: sticky;
+        position: fixed;
         bottom: 0;
         z-index: 2000;
         margin-top: rem-calc(20);
@@ -311,7 +311,6 @@
             }
 
             .form-group label {
-                top: calc(50% - 1.2rem);
                 line-height: rem-calc(24);
             }
 
@@ -375,12 +374,13 @@
             .continue-checkout-btn {
                 width: 100%;
                 background: $prussian-blue;
+                display: flex;
+                justify-content: center;
                 border-color: $prussian-blue;
 
                 .svg-bg-icon-right {
                     position: relative;
                     left: rem-calc(5);
-                    top: rem-calc(7);
                 }
             }
         }
