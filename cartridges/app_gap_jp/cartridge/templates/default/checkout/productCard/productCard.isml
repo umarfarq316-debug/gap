@@ -23,18 +23,13 @@
                 </div>
                 <div class="item-attributes">
                     <isloop items="${lineItem.variationAttributes}" var="attribute">
-                        <p class="line-item-attributes">${attribute.displayName}: ${attribute.displayValue}</p>
+                        <isif condition="${attribute.displayName == "Color"}">
+                            <p class="line-item-attributes">${attribute.displayName}: ${attribute.displayValue}</p>
+                        </isif>
+                        <isif condition="${attribute.displayName == "Size"}">
+                            <p class="line-item-attributes">${Resource.msg('label.item.size','cart',null)}: ${lineItem.sizeWithLengthAttribute}</p>
+                        </isif>
                     </isloop>
-
-                    <div class="item-options">
-                        <isloop items="${lineItem.options}" var="option">
-                            <div class="line-item-option">${option.displayName}</div>
-                        </isloop>
-                    </div>
-
-                    <isif condition="${(pdict.order && !pdict.order.orderStatus) || miniCart}">
-                        <isinclude template="cart/productCard/cartProductCardAvailability" />
-                    </isif>
 
                     <div class="align-items-start">
                         <!--- item price --->
@@ -43,7 +38,7 @@
                                 <isif condition="${lineItem.price}">
                                     <p class="line-item-pricing-info">
                                         <span class="line-item-total-text unit-price-label">
-                                            ${Resource.msg('label.each.item.price','cart',null)}
+                                            ${Resource.msg('label.item.price','cart',null)}:
                                         </span>
                                         <isset name="price" value="${lineItem.price}" scope="page"/>
                                         <div class="unit-price">
@@ -64,9 +59,6 @@
                         <!--- line item total price --->
                         <div class="line-item-total-price">
                             <div class="item-total-${lineItem.UUID} price">
-                                <span class="line-item-total-text line-item-total-price-label">
-                                    ${Resource.msg('label.total.price','cart',null)}
-                                </span>
                                 <isinclude template="checkout/productCard/productCardProductTotalPrice" />
                             </div>
                         </div>
@@ -74,11 +66,6 @@
                 </div>
                 <isif condition="${lineItem.productType === 'bundle' && ((pdict.order && !pdict.order.orderStatus) || miniCart)}">
                     <isinclude template="cart/productCard/cartProductCardAvailability" />
-                </isif>
-                <isif condition=${miniCart}>
-                    <div class="line-item-promo item-${lineItem.UUID}">
-                        <isinclude template="checkout/productCard/productCardProductPromotions" />
-                    </div>
                 </isif>
             </div>
         </isif>
