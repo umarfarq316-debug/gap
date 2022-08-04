@@ -72,7 +72,7 @@
 <div class="row grand-total leading-lines">
     <div class="col-6 start-lines">
         <p class="order-receipt-label">
-            <span>${Resource.msg('label.order.grand.total','confirmation', null)}</span>
+            <isprint value="${Resource.msg('label.order.grand.total','checkout', null)}" encoding="off" />
         </p>
     </div>
     <div class="col-6 end-lines">

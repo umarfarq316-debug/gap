@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
@@ -22,10 +23,10 @@
                             </p>
                         </isif>
                         <p class="order-no">
-                            <span class="summary-section-label order-number-label">
+                            <span class="order-number-label">
                                 <isprint value="${Resource.msg('label.order.number', 'confirmation', null)}" encoding="on" />
                             </span>
-                            <span class="summary-details order-number">
+                            <span class="order-number">
                                 <isprint value="${pdict.order.orderNumber}" encoding="on" />
                             </span>
                         </p>
@@ -33,7 +34,7 @@
                 </div>
 
                 <div class="row g-1">
-                    <div class="col-lg-8">
+                    <div class="col-lg-8 px-lg-1">
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
                             <div class="card px-2 px-lg-4 mb-2">
                                 <isinclude template="checkout/confirmation/confirmationCreateAccount" />
@@ -46,17 +47,19 @@
                             <isslot id="order-confirmation-recommendation-br" context="global" description="Recommended products for BR order confirmation page" />
                         </isif>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-4 px-lg-1">
                         <div class="card">
                             <div class="card-body p-2">
                                 <isinclude template="checkout/orderProductSummary" />
                                 <div class="order-status">
                                     <div class="row">
                                         <div class="col-6 text-left">
-                                            <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
+                                            <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
                                         </div>
                                         <div class="col-6 text-right">
-                                            <b>${pdict.order.getStatus()}</b>
+                                            <b>
+                                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                                            </b>
                                         </div>
                                     </div>
                                 </div>
