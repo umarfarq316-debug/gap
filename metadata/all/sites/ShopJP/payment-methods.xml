@@ -21,6 +21,9 @@
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>
+        <custom-attributes>
+            <custom-attribute attribute-id="gapTechID">VISA</custom-attribute>
+        </custom-attributes>
     </payment-card>
 
     <payment-card card-type="Amex">
@@ -37,6 +40,9 @@
             </number-prefix>
         </card-number-settings>
         <security-code-length>4</security-code-length>
+        <custom-attributes>
+            <custom-attribute attribute-id="gapTechID">AE</custom-attribute>
+        </custom-attributes>
     </payment-card>
 
     <payment-card card-type="Master">
@@ -53,6 +59,9 @@
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>
+        <custom-attributes>
+            <custom-attribute attribute-id="gapTechID">MASTERCARD</custom-attribute>
+        </custom-attributes>
     </payment-card>
 
     <payment-card card-type="Diners">
@@ -71,6 +80,9 @@
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>
+        <custom-attributes>
+            <custom-attribute attribute-id="gapTechID">DINERS</custom-attribute>
+        </custom-attributes>
     </payment-card>
 
     <payment-card card-type="JCB">
@@ -87,6 +99,9 @@
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>
+        <custom-attributes>
+            <custom-attribute attribute-id="gapTechID">JCB</custom-attribute>
+        </custom-attributes>
     </payment-card>
 
 </payment-settings>
