@@ -1,4 +1,20 @@
-<span>
+<span class="discount-price">
+    <isif condition="${finalOrigPrice.list !== null}">
+        <isif condition="${temporaryDiscount}">
+            <isset name="price" value="${finalOrigPrice.list}" scope="page" />
+            <del>
+                <span class="strike-through list">
+                    <span class="value" content="${price.decimalPrice}">
+                        <isinclude template="/product/components/pricing/formatted" />
+                    </span>
+                </span>
+            </del>
+        <iselse>
+            <span class="text-color-red">
+                ${Resource.msg('label.sale.price', 'pricing', null)}
+            </span>
+        </isif>
+    </isif>
     <isset name="finalOrigPrice" value="${price}" scope="page" />
     <isset name="temporaryDiscount" value="${lineItem.appliedPromotions}" scope="page"/>
     <isif condition="${temporaryDiscount}">
@@ -12,20 +28,9 @@
             <isinclude template="/product/components/pricing/formatted" />
         </span>
     </span>
-    <isif condition="${finalOrigPrice.list !== null}">
-        <isif condition="${temporaryDiscount}">
-            <isset name="price" value="${finalOrigPrice.list}" scope="page" />
-            <del>
-                <span class="strike-through list">
-                    <span class="value" content="${price.decimalPrice}">
-                        <isinclude template="/product/components/pricing/formatted" />
-                    </span>
-                </span>
-            </del>
-        <iselse>
-            <span>
-                ${Resource.msg('label.sale.price', 'pricing', null)}
-            </span>
-        </isif>
-    </isif>
+    <span class="strike-through
+            <isif condition=${!lineItem.priceTotal.nonAdjustedPrice}>non-adjusted-price</isif>"
+            >
+        ${lineItem.priceTotal.nonAdjustedPrice}
+    </span>
 </span>

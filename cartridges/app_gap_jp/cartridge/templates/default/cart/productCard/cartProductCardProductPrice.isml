@@ -9,9 +9,9 @@
 
             <!--- line item total price --->
             <div class="col-4 line-item-total-price">
-                <p class="line-item-price-info">
+                <div class="line-item-price-info">
                     ${Resource.msg('label.total.price','cart',null)}
-                </p>
+                </div>
                 <div class="item-total-${lineItem.UUID} price">
                     <isinclude template="checkout/productCard/productCardProductTotalPrice" />
                 </div>

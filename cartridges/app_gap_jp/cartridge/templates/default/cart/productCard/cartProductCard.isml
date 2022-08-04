@@ -8,7 +8,7 @@
     <div class="row ${bonuslineitemrow}">
         <div class="col-lg-7">
             <div class="row">
-                <div class="col-lg-12 d-flex flex-row">
+                <div class="col-lg-12 d-flex flex-row product-container">
                     <div class="item-image">
                         <img class="product-image" src="${lineItem.images['hi-res'][0].url}" alt="${lineItem.images['hi-res'][0].alt}" title="${lineItem.images['hi-res'][0].title}">
                     </div>
@@ -29,6 +29,18 @@
                                 <isinclude template="/product/components/pricing/main" />
                             </div>
                         </div>
+                        <isif condition="${!empty(lineItem.appliedPromotions)}">
+                            <div class="promo-main d-flex">
+                                <p class="line-item-price-info">${Resource.msg('label.callout.message','cart',null)}</p>
+                                <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
+                                    <div class="col-12 promotion-callout d-flex flex-wrap">
+                                        <p class="call-out-message">
+                                            <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
+                                        </p>
+                                    </div>
+                                </isloop>
+                            </div>
+                        </isif>
                         <isloop items="${lineItem.options}" var="option">
                             <isif condition="${!!option}" />
                                 <div class="lineItem-options-values" data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">

@@ -46,6 +46,10 @@
             padding: rem-calc(8);
             margin-bottom: rem-calc(8);
         }
+
+        .product-container {
+            padding-right: 0;
+        }
         
         .line-item-name {
             @extend %ellipsis;
@@ -79,15 +83,39 @@
 
                 .line-item-price-info {
                     color: $davy;
+                    margin-bottom: rem-calc(4);
                 }
 
                 .unit-price {
-                    margin-left: rem-calc(40);
+                    margin-left: rem-calc(35);
+
+                    @include media-breakpoint-down(lg) {
+                        white-space: nowrap;
+                    }
                 }
 
                 .price {
                     color: $nero;
                 }
+            }
+
+            .discount-price {
+                display: flex;
+
+                .sales {
+                    padding: rem-calc(0 4);
+                }
+
+                .strike-through {
+                    font-size: rem-calc(10);
+                    line-height: rem-calc(14);
+                    margin-top: rem-calc(4);
+                }
+            }
+
+            .call-out-message {
+                margin-left: rem-calc(28);
+                margin-bottom: rem-calc(4);
             }
         }
 
@@ -113,8 +141,8 @@
                 top: 85%;
 
                 @include media-breakpoint-down(lg) {
-                    right: rem-calc(-17);
-                    width: 50%;
+                    right: 0;
+                    width: 60%;
                 }
 
                 .line-item-price-info {
@@ -125,6 +153,23 @@
 
                 .line-item-total-price-amount {
                     color: $nero;
+                }
+
+                .line-item-total-text {
+                    display: none;
+                }
+            }
+
+            .line-item-promo {
+                display: none;
+            }
+
+            .quantity-form {
+                .custom-select {
+                    appearance: auto;
+                    background: none;
+                    padding: rem-calc(6);
+                    border-color: $lavender-gray;
                 }
             }
         }
