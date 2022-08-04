@@ -65,10 +65,16 @@
         -webkit-appearance: none;
         cursor: pointer;
         position: relative;
-        right: rem-calc(16);
+        right: rem-calc(-4);
         height: 10px;
         width: 10px;
         background-image: url($icon-cancel);
+    }
+
+    input {
+        &::-webkit-search-cancel-button {
+            right: rem-calc(-4);
+        }
     }
 }
 
@@ -129,7 +135,7 @@
         display: inline-block;
         width: rem-calc(8);
         height: rem-calc(8);
-        margin-right: rem-calc(12);
+        right: rem-calc(-11);
         background:
             linear-gradient(45deg, $black-transparent 0%, $black-transparent 43%, $tundora 45%, $tundora 55%, $black-transparent 57%, $black-transparent 100%),
             linear-gradient(135deg, $transparent 0%, $transparent 43%, $tundora 45%, $tundora 55%, $transparent 57%, $transparent 100%);

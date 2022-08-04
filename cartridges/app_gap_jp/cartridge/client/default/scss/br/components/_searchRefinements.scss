@@ -16,6 +16,10 @@
     .filter-results {
         text-align: left;
     }
+
+    .search-result-section .site-search {
+        margin: 0;
+    }
 }
 
 @include media-breakpoint-up(md) {
@@ -25,7 +29,7 @@
         }
     }
 
-    .search-result-section .site-search {
+    .search-result-section {
         margin: 0 0 rem-calc(-34);
     }
 }
