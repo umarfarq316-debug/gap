@@ -93,9 +93,14 @@
 
         .item-image {
             width: rem-calc(150);
+            height: rem-calc(185);
 
             @include media-breakpoint-down(lg) {
                 width: rem-calc(116);
+            }
+
+            .product-image {
+                max-height: 100%;
             }
         }
 

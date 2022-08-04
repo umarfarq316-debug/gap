@@ -18,6 +18,7 @@ var productDecorators = require("*/cartridge/models/product/decorators/index");
  */
 module.exports = function productLineItem(product, apiProduct, options) {
     base.call(this, product, apiProduct, options);
+    productDecorators.images(product, apiProduct, { types: ["hi-res"], quantity: "single" });
     productDecorators.pdpUrl(product, apiProduct);
 
     return product;
