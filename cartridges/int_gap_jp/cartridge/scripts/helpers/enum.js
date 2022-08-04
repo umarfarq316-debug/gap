@@ -40,9 +40,7 @@ module.exports = {
         NOT_ATTEMPTED: "NOT_ATTEMPTED"
     },
     Brand: {
-        BRAND_TYPE_GP: "GP",
-        BRAND_TYPE_BR: "BR",
-        BRAND_ID_DEFAULT: "gap"
+        BRAND_CODE_DEFAULT: "GP"
     },
     AUTH_RESPONSE_CODE: {
         Success: "SUCCESS",

@@ -52,6 +52,7 @@ function OrderManager(order) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+    var brandCodeMap = preferences.getValue("brandCodeMap");
 
     var emailAddress = order.getCustomerEmail();
 
@@ -75,7 +76,8 @@ function OrderManager(order) {
     this.pricingAttr = Enums.Pricing;
     this.promotionsAttr = Enums.Promotions;
     this.paymentStatus = Enums.PaymentStatus;
-    this.brand = Enums.Brand;
+    this.brandCodes = JSONHelper.parse(brandCodeMap);
+    this.defaultBrandCode = Enums.Brand.BRAND_CODE_DEFAULT;
     this.fraudValidation = Enums.CC_FRAUD_VALIDATION_CODE;
     this.logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
 
@@ -148,7 +150,7 @@ OrderManager.prototype = {
             header.orderType = this.orderAttrs.ORDER_TYPE_SALES;
             header.orderDate = StringUtils.formatCalendar(new Calendar(this.dwOrder.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
             header.marketCode = this.apiAttributes.marketCode;
-            header.brandCode = this.apiAttributes.brand;
+            header.brandCode = this.dwOrder.custom.brandCode || this.defaultBrandCode;
             header.channelCode = this.apiAttributes.CHANNEL;
             header.orderInvoiceCurrencyCode = this.apiAttributes.CURRENCY;
             header.countryCode = Site.getCustomPreferenceValue("countryCode").value;
@@ -213,7 +215,7 @@ OrderManager.prototype = {
             var variationModel = lineProduct.getVariationModel();
             var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
             var lineStyleNumber = lineProduct.variant ? lineProduct.variationModel.master.ID : pli.productID;
-            var brandCode = lineProduct.brand == this.brand.BRAND_ID_DEFAULT ? this.brand.BRAND_TYPE_GP : this.brand.BRAND_TYPE_BR;
+            var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
 
             // Get color value from variation attribute if availabe or fall backs to custom attribute value
             var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;

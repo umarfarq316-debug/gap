@@ -10,6 +10,8 @@ var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
+var Enums = require("*/cartridge/scripts/helpers/enum");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 /**
  * Updates the email address of the customer associated with the given container
@@ -32,6 +34,31 @@ function updateCustomerEmail(lineItemCtnr) {
         }
     } catch (error) {
         Logger.error(Resource.msgf("error.technical.email.update", "checkout", null, error.message));
+    }
+}
+
+/**
+ * Updates the brand code of the order
+ * @param {dw.order.Order} order
+ */
+function setBrandCode(order) {
+    try {
+        if (order) {
+            var brandHelper = require("*/cartridge/scripts/helpers/brand");
+            var preferences = require("*/cartridge/scripts/helpers/preference");
+
+            var activeBrandID = brandHelper.getActiveBrandId(); // shopping brand id
+            var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
+
+            // try to get the Brand code from site preference, if not found then fallback to default brand code
+            var brandCode = brandCodeMap && brandCodeMap[activeBrandID] ? brandCodeMap[activeBrandID] : Enums.Brand.BRAND_CODE_DEFAULT;
+
+            Transaction.wrap(function () {
+                order.custom.brandCode = brandCode;
+            });
+        }
+    } catch (error) {
+        Logger.error(Resource.msgf("error.technical.brandcode.update", "checkout", null, error.message));
     }
 }
 
@@ -108,7 +135,6 @@ function copyBillingAddressToBasket(address, currentBasket) {
  * @returns {dw.order.Order} The order object created from the current basket
  */
 function createOrder(currentBasket) {
-    var Enums = require("*/cartridge/scripts/helpers/enum");
     var order;
 
     try {
@@ -129,6 +155,9 @@ function createOrder(currentBasket) {
 
         return null;
     }
+
+    // sets the current shopping brand code
+    setBrandCode(order);
 
     return order;
 }

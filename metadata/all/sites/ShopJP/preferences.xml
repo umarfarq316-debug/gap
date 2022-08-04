@@ -106,6 +106,10 @@
                 "gap": "jp-gap-sales-yen",
                 "br": "jp-br-sales-yen"
             }</preference>
+            <preference preference-id="brandCodeMap">{
+                "gap": "GP",
+                "br": "BR"
+            }</preference>
         </development>
         <staging/>
         <production/>
