@@ -37,7 +37,7 @@
                 </p>
             </div>
             <div class="col-4 justify-content-end">
-                <p class="text-right sub-total">${pdict.totals.subTotal}</p>
+                <p class="text-right grand-total">${pdict.totals.grandTotal}</p>
             </div>
         </div>
         <div class="row g-0">

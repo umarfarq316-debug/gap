@@ -1,9 +1,9 @@
 <div class="row">
-    <div class="col-12 d-sm-none">
+    <div class="col-12 d-sm-none d-none">
         <p class="optional-promo">${Resource.msg('action.enter.promo.code','cart',null)}</p>
     </div>
 </div>
-<div class="row coupon-main shadow-sm">
+<div class="row coupon-main">
     <div class="col-12 coupon-container">
         <div class="promo-heading">
             <p>${Resource.msg('promo.heading','cart',null)}</p>
@@ -11,22 +11,16 @@
         <form action="${pdict.actionUrls.submitCouponCodeUrl}" class="promo-code-form" method="GET" name="promo-code-form">
             <div class="form-group">
                 <div class="row">
-                    <div class="col-9 promo-code-input">
+                    <div class="col-12 promo-code-input">
                         <input type="text" class="form-control coupon-code-field" id="couponCode" name="couponCode" placeholder="${Resource.msg('placholder.text.promo.code.input','cart',null)}">
-                        <label for="couponCode">${Resource.msg('label.promo.code','cart',null)}</label>
-                        <div class="coupon-error d-none">
-                            <span class="coupon-missing-error" id="missingCouponCode" role="alert">${Resource.msg('error.missing.coupon.code', 'cart', null)}</span>
-                            <span class="coupon-error-message" id="invalidCouponCode" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
-
-                    <div class="col-3 promo-code-submit">
+                        <label class="coupon-code-label" for="couponCode">${Resource.msg('label.promo.code','cart',null)}</label>
                         <button type="submit" class="btn btn-primary btn-block promo-code-btn">
                             ${Resource.msg('button.submit.promo.code','cart',null)}
                         </button>
                     </div>
+                    <span class="coupon-missing-error" id="missingCouponCode" role="alert">${Resource.msg('error.missing.coupon.code', 'cart', null)}</span>
+                    <span class="coupon-error-message" id="invalidCouponCode" role="alert"></span>
+                    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
                 </div>
             </div>
         </form>

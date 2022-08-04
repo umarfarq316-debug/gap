@@ -1,0 +1,54 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isloop items="${pdict.totals.discounts}" var="discount" status="loopStatus">
+    <isif condition="${discount.type === 'coupon'}">
+        <div class="coupon-price-adjustment coupon-uuid-${discount.UUID}"
+            data-uuid="${discount.UUID}"
+            >
+            <isif condition="${loopStatus.index==0}">
+                <div class="applied-coupon-heading">
+                    <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
+                </div>
+            </isif>
+            <div class="row">
+                <div class="col-10 d-flex">
+                    <div class="coupon-code">
+                        <span>
+                            <isprint value="${discount.couponCode}" encoding="on" /> :
+                        </span>
+                    </div>
+                    <isif condition="${discount.applied}">
+                        <ul class="coupon-promotion-relationship">
+                            <isloop items="${discount.relationship}" var="relatedPromotion">
+                                <isif condition="${relatedPromotion.callOutMsg}">
+                                    <li>
+                                        <isprint value="${relatedPromotion.callOutMsg}" encoding="off"/>
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ul>
+                    </isif>
+                </div>
+                <div class="col-2">
+                    <button type="button" class="float-right delete-coupon-confirmation-btn"
+                        data-code="${discount.couponCode}"
+                        aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
+                        data-toggle="modal"
+                        data-target="#removeCouponModal"
+                        data-action="${pdict.actionUrls.removeCouponLineItem}"
+                        data-uuid="${discount.UUID}"
+                        >
+                        <isinlinesvg svg_src="icon-close" svg_width="12" />
+                    </button>
+                </div>
+            </div>
+        </div>
+    <iselse>
+        <isif condition="${loopStatus.index==0}">
+            <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
+        </isif>
+        <div class="promotion-information">
+            <span class="promotion-name">${discount.lineItemText}</span>
+            <span class="applied-promotion-discount">${discount.price}</span>
+        </div>
+    </isif>
+</isloop>

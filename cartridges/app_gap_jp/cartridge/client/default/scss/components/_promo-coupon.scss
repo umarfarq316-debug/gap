@@ -1,0 +1,112 @@
+.promos-coupons {
+    padding: rem-calc(16);
+    border-radius: rem-calc(4);
+    margin-bottom: rem-calc(16);
+    border: 1px solid $bright-gray;
+
+    .promo-heading {
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+        color: $tundora;
+        margin-bottom: rem-calc(16);
+    }
+
+    .promo-code-input {
+        display: flex;
+
+        .coupon-code-label {
+            height: rem-calc(24);
+            font-style: normal;
+            font-weight: 400;
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+            color: $davy;
+            margin-top: rem-calc(-5);
+        }
+    }
+
+    .promo-code-btn {
+        padding: rem-calc(8);
+        height: rem-calc(40);
+        background: $nero;
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        letter-spacing: 0.02em;
+        color: $white;
+        z-index: 1;
+    }
+
+    .coupon-code-field {
+        padding: rem-calc(8 16);
+        height: rem-calc(40);
+        background: $white;
+
+        &:not(:invalid) {
+            border-color: $bright-gray;
+            background-image: none;
+        }
+
+        &:not(:invalid):focus {
+            border-color: $nero;
+            background-image: none;
+        }
+    }
+
+    .coupon-missing-error {
+        display: none;
+    }
+}
+
+.coupon-price-adjustment {
+    .applied-coupon-heading {
+        height: rem-calc(24);
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        color: $tundora;
+        margin-top: rem-calc(8);
+    }
+
+    .coupon-code {
+        height: rem-calc(20);
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        color: $nero;
+    }
+
+    .coupon-promotion-relationship {
+        margin-left: rem-calc(5);
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        color: $tundora;
+    }
+}
+
+.coupon-missing-error,
+.coupon-error-message {
+    color: $dark-red;
+    font-weight: 400;
+    font-size: rem-calc(14);
+    line-height: rem-calc(24);
+    margin-left: rem-calc(16);
+}
+
+.delete-coupon-confirmation-btn {
+    border: 0;
+    padding: 0;
+    background: $white;
+    color: $tundora;
+
+    .svg-icon-close .d {
+        color: $tundora;
+    }
+}

@@ -1,0 +1,61 @@
+.promos-coupons {
+    .promo-heading {
+        font-weight: 600;
+        color: $onyx;
+    }
+
+    .coupon-code-field {
+        border-radius: 0;
+
+        &:not(:invalid):focus {
+            border-color: $ivory;
+        }
+    }
+
+    .promo-code-input {
+        display: flex;
+
+        .coupon-code-label {
+            color: $warm-gray;
+        }
+    }
+
+    .promo-code-btn {
+        background: $ivory;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: $white;
+        border-radius: 0;
+    }
+}
+
+.coupon-missing-error,
+.coupon-error-message {
+    line-height: rem-calc(20);
+}
+
+.coupon-price-adjustment {
+    .applied-coupon-heading {
+        font-weight: 600;
+        color: $onyx;
+    }
+
+    .coupon-code {
+        font-weight: 600;
+        color: $ivory;
+    }
+
+    .coupon-promotion-relationship {
+        font-weight: 400;
+        color: $onyx;
+    }
+}
+
+.delete-coupon-confirmation-btn {
+    border: 0;
+    color: $onyx;
+
+    .svg-icon-close .d {
+        color: $onyx;
+    }
+}
