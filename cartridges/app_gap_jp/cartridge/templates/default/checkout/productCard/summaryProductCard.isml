@@ -8,9 +8,9 @@
         <div class="product-line-item-details d-flex flex-row">
             <div class="item-image">
                 <img class="product-image"
-                    src="${lineItem.images.small[0].url}"
-                    alt="${lineItem.images.small[0].alt}"
-                    title="${lineItem.images.small[0].title}">
+                    src="${lineItem.images['hi-res'][0].url}"
+                    alt="${lineItem.images['hi-res'][0].alt}"
+                    title="${lineItem.images['hi-res'][0].title}">
             </div>
             <div class="item-attributes">
                 <div class="line-item-header">
