@@ -428,3 +428,25 @@
         height: rem-calc(15);
     }
 }
+
+.data-checkout-stage {
+    &[data-checkout-stage="placeOrder"] {
+        .payment-summary {
+            .summary-details:first-of-type {
+                margin-bottom: 0;
+            }
+
+            .email-card {
+                padding-top: 0;
+            }
+
+            .summary-details.billing {
+                box-shadow: none;
+            }
+        }
+
+        .total-order-review {
+            padding-top: rem-calc(16);
+        }
+    }
+}
