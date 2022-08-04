@@ -33,6 +33,79 @@
     }
 }
 
+.cart-page {
+    .totals {
+        .order-total-summary {
+            .continue-checkout-btn {
+                background: $ivory;
+                border-radius: 0;
+            }
+
+            .total-value {
+                color: $ivory;
+                align-items: center;
+
+                .tax-text {
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    margin-bottom: rem-calc(5);
+                }
+            }
+
+            .label-name {
+                color: $ivory;
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+            }
+
+            .label-value {
+                color: $ivory;
+            }
+        }
+
+        .card {
+            .promo-heading {
+                @include media-breakpoint-down(lg) {
+                    color: $onyx;
+                }
+            }
+
+            .form-group label {
+                color: $warm-gray;
+            }
+
+            .shipping-indicator {
+                .shipping-text {
+                    color: $onyx;
+                }
+
+                .qualified-text {
+                    color: $onyx;
+                }
+            }
+        }
+    }
+
+    .cart-summary-heading {
+        .card-header-custom {
+            color: $onyx;
+        }
+    }
+
+    .sticky-footer {
+        .proceed-checkout {
+            .btn {
+                background: $ivory;
+                border-radius: 0;
+            }
+        }
+
+        .sticky-promo-code {
+            color: $warm-gray;
+        }
+    }
+}
+
 .product-carousel {
     .carousel-title {
         .title {

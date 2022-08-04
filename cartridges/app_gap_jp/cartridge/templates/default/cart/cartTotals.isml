@@ -8,6 +8,15 @@
         </div>
     </div>
 
+    <div class="row">
+        <div class="col-8">
+            <p class="label-name">${Resource.msg('label.total.items','cart',null)}</p>
+        </div>
+        <div class="col-4">
+            <p class="text-right label-value sub-total">${pdict.totals.subTotal}</p>
+        </div>
+    </div>
+
     <!--- Shipping Discount --->
     <div class="row shipping-discount <isif condition="${pdict.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
         <div class="col-8">
@@ -38,20 +47,11 @@
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-8">
-            <p class="label-name">${Resource.msg('label.total.subtotal','cart',null)}</p>
-        </div>
-        <div class="col-4">
-            <p class="text-right label-value sub-total">${pdict.totals.subTotal}</p>
-        </div>
-    </div>
-
     <hr class="line-item-divider">
 
     <div class="row">
         <div class="col-8 total-value">
-            <strong>${Resource.msg('label.estimatedtotal','cart',null)}</strong>
+            <strong class="label-name">${Resource.msg('label.estimatedtotal','cart',null)}</strong>
             <p class="tax-text">${Resource.msg('label.tax.included','cart',null)}</p>
         </div>
         <div class="col-4">

@@ -90,6 +90,7 @@
                     margin-left: rem-calc(35);
 
                     @include media-breakpoint-down(lg) {
+                        width: 60%;
                         white-space: nowrap;
                     }
                 }
@@ -102,20 +103,45 @@
             .discount-price {
                 display: flex;
 
+                @include media-breakpoint-down(lg) {
+                    display: block;
+                    white-space: normal;
+                }
+
                 .sales {
                     padding: rem-calc(0 4);
+                }
+
+                .price-value {
+                    @include media-breakpoint-down(lg) {
+                        white-space: nowrap;
+                    }
                 }
 
                 .strike-through {
                     font-size: rem-calc(10);
                     line-height: rem-calc(14);
                     margin-top: rem-calc(4);
+
+                    @include media-breakpoint-down(lg) {
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            .promotion-callout {
+                @include media-breakpoint-down(lg) {
+                    width: 70%;
                 }
             }
 
             .call-out-message {
                 margin-left: rem-calc(28);
                 margin-bottom: rem-calc(4);
+
+                @include media-breakpoint-down(lg) {
+                    width: 65%;
+                }
             }
         }
 
@@ -253,10 +279,10 @@
         }        
     }
 
-    .continue-shopping {
-        text-align: center;
+    .continue-shopping-main {
         margin: rem-calc(24 0);
         line-height: rem-calc(24);
+        text-align: center;
     }
 
     .cart-summary-heading {
@@ -272,15 +298,25 @@
         }
 
         .card-header-custom {
+            color: $tundora;
             font-size: rem-calc(19);
             line-height: rem-calc(24);
         }
     }
 
     .totals {
+        @include media-breakpoint-down(lg) {
+            display: flex;
+            flex-direction: column;
+        }
+        
         .card {
             margin: 0;
             border: 0;
+
+            @include media-breakpoint-down(lg) {
+                order: 2;
+            }
 
             .cart-summary-header {
                 border: rem-calc(1) solid $bright-gray;
@@ -306,6 +342,7 @@
                 }
 
                 .shipping-text {
+                    color: $tundora;
                     font-size: rem-calc(14);
                     line-height: rem-calc(20);
                     font-weight: 700;
@@ -318,6 +355,7 @@
                 }
 
                 .qualified-text {
+                    color: $tundora;
                     margin-bottom: 0;
                 }
             }
@@ -362,6 +400,10 @@
 
             .form-group label {
                 line-height: rem-calc(24);
+
+                @include media-breakpoint-down(lg) {
+                    line-height: rem-calc(10);
+                }
             }
 
             .coupon-code-field {
@@ -378,6 +420,13 @@
                 @include media-breakpoint-down(lg) {
                     order: 4;
                 }
+            }
+        }
+
+        .recently-viewed-slider {
+            @include media-breakpoint-down(lg) {
+                order: 3;
+                margin-top: 0;
             }
         }
 
