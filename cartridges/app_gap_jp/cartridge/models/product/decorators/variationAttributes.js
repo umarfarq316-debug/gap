@@ -2,7 +2,7 @@
 
 var VariationAttributesModel = require("*/cartridge/models/product/productAttributes");
 
-function getSizeWithLength(product, variationModel) {
+function getSizeWithLength(variationModel) {
     var sizeVariationAttribute = variationModel.getProductVariationAttribute("size");
     var sizeVariationAttributeLength = variationModel.getProductVariationAttribute("size2");
     var selectedSize = sizeVariationAttribute ? variationModel.getSelectedValue(sizeVariationAttribute) : null;
@@ -29,6 +29,6 @@ module.exports = function (object, variationModel, config) {
     });
     Object.defineProperty(object, "sizeWithLengthAttribute", {
         enumerable: true,
-        value: getSizeWithLength(object, variationModel)
+        value: variationModel ? getSizeWithLength(variationModel) : null
     });
 };
