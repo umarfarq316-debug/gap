@@ -25,7 +25,7 @@ module.exports = function () {
     });
 
     //show toast message after product is removed
-    $("body").on("cart:update", function (e, data) {
+    $("body").off("cart:update").on("cart:update", function (e, data) {
         e.preventDefault();
 
         if ($(".add-to-cart-messages").length === 0) {
@@ -35,7 +35,7 @@ module.exports = function () {
         }
 
         $(".add-to-cart-messages").append(
-            "<div class=\"alert " + "alert-success" + " add-to-basket-alert text-center\" role=\"alert\">"
+            "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
             + data.message
             + "</div>"
         );

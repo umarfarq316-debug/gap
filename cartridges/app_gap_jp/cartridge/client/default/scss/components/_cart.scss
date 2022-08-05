@@ -30,6 +30,18 @@
     }
 }
 
+.add-to-cart-messages {
+    top: 35%;
+
+    .alert-remove {        
+        color: $white;
+        background: $prussian-blue;
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        padding: rem-calc(8 16);
+    }
+}
+
 .cart-page {
     padding: rem-calc(0 145);
 
