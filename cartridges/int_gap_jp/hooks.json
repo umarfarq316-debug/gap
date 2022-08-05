@@ -3,6 +3,18 @@
         {
             "name": "dw.order.createOrderNo",
             "script": "./cartridge/scripts/hooks/order/orderNumber.js"
+        },
+        {
+            "name": "dw.order.calculate",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.order.calculateShipping",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.order.calculateTax",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
         }
     ]
 }

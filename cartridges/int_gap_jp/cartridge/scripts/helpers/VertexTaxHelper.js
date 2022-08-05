@@ -21,9 +21,8 @@ function calculateTaxes(basket) {
     var taxSummary = {};
     var taxes;
 
-    var basketChangedResult = require("~/cartridge/scripts/helpers/basketHelper.js").hasBasketChanged(basket);
-
-    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress) && basketChangedResult) {
+    // Call to Vertex for Updated taxes list for each line item
+    if (!empty(basket) && !empty(basket.defaultShipment) && !empty(basket.defaultShipment.shippingAddress)) {
         try {
             result = require("*/cartridge/scripts/services/VertexGetTaxes.js").getTaxes(basket);
 
