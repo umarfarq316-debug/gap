@@ -368,6 +368,8 @@
 
                 .qualified-text {
                     color: $tundora;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
                     margin-bottom: 0;
                 }
             }
@@ -451,8 +453,12 @@
 
             .total-value {
                 display: flex;
+                align-items: center;
 
                 .tax-text {
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    margin-bottom: rem-calc(-4);
                     margin-left: rem-calc(4);
                 }
             }
@@ -467,7 +473,21 @@
                 font-size: rem-calc(16);
                 line-height: rem-calc(22);
                 margin-bottom: rem-calc(8);
-                font-weight: 600;
+                font-weight: 700;
+            }
+
+            .grand-total {
+                color: $nero;
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+                margin-bottom: 0;
+            }
+
+            .total-label {
+                color: $nero;
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+                font-weight: 700;
             }
 
             .line-item-divider {
@@ -475,11 +495,17 @@
             }
 
             .grand-total {
-                font-weight: 600;
+                font-weight: 700;
             }
 
             .total-item-divider {
                 margin: rem-calc(16 0);
+            }
+
+            .shipping-discount {
+                p {
+                    margin-bottom: 0;
+                }
             }
 
             .continue-checkout-btn {

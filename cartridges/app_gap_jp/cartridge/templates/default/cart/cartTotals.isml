@@ -27,34 +27,14 @@
         </div>
     </div>
 
-    <!-- Sales Tax -->
-    <div class="row">
-        <div class="col-8">
-            <p class="label-name">${Resource.msg('label.sales.tax','cart',null)}</p>
-        </div>
-        <div class="col-4">
-            <p class="text-right label-value tax-total">${pdict.totals.totalTax}</p>
-        </div>
-    </div>
-
-    <!--- Order Discount --->
-    <div class="row order-discount <isif condition="${pdict.totals.orderLevelDiscountTotal.value === 0}">hide-order-discount</isif>">
-        <div class="col-8">
-            <p class="label-name">${Resource.msg('label.order.discount', 'common', null)}</p>
-        </div>
-        <div class="col-4">
-            <p class="text-right label-value order-discount-total"> - ${pdict.totals.orderLevelDiscountTotal.formatted}</p>
-        </div>
-    </div>
-
     <hr class="line-item-divider">
 
     <div class="row">
-        <div class="col-8 total-value">
-            <strong class="label-name">${Resource.msg('label.estimatedtotal','cart',null)}</strong>
+        <div class="col-7 total-value">
+            <strong class="total-label">${Resource.msg('label.estimatedtotal','cart',null)}</strong>
             <p class="tax-text">${Resource.msg('label.tax.included','cart',null)}</p>
         </div>
-        <div class="col-4">
+        <div class="col-5">
             <p class="text-right label-value grand-total">${pdict.totals.grandTotal}</p>
         </div>
     </div>
