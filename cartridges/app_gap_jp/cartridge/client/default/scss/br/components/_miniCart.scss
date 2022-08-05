@@ -29,6 +29,10 @@
         border-radius: 0;
         background-color: $ivory;
     }
+
+    .sub-total {
+        font-weight: 700;
+    }
 }
 
 .remove-product-modal {
@@ -39,4 +43,21 @@
             }
         }
     }
+}
+
+.line-item-unit-price {
+    .unit-price .price-value {
+        font-weight: 600;
+    }
+
+    .line-item-pricing-info .unit-price-label {
+        font-family: $font-primary;
+        color: $warm-gray;
+    }
+}
+
+.line-item-attributes,
+.line-item-option {
+    font-family: $font-primary;
+    color: $warm-gray;
 }

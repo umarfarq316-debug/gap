@@ -1,10 +1,7 @@
-<div class="product-line-item bxsh-bottom py-2" data-product-line-item="${lineItem.UUID}">
+<div class="product-line-item" data-product-line-item="${lineItem.UUID}">
     <div class="left">
         <div class="item-image">
-            <img class="product-image"
-                src="${lineItem.images.small[0].url}"
-                alt="${lineItem.images.small[0].alt}"
-                title="${lineItem.images.small[0].title}">
+            <img class="product-image" src="${lineItem.images['hi-res'][0].url}" alt="${lineItem.images['hi-res'][0].alt}" title="${lineItem.images['hi-res'][0].title}">
         </div>
     </div>
     <div class="right">
@@ -24,10 +21,20 @@
                 <div class="item-attributes">
                     <isloop items="${lineItem.variationAttributes}" var="attribute">
                         <isif condition="${attribute.displayName == "Color"}">
-                            <p class="line-item-attributes">${attribute.displayName}: ${attribute.displayValue}</p>
+                            <p class="line-item-attributes">
+                                <span class="attribute-label">
+                                    <isprint value="${attribute.displayName}" encoding="on" />:
+                                </span>
+                                <isprint value="${attribute.displayValue}" encoding="on" />
+                            </p>
                         </isif>
                         <isif condition="${attribute.displayName == "Size"}">
-                            <p class="line-item-attributes">${Resource.msg('label.item.size','cart',null)}: ${lineItem.sizeWithLengthAttribute}</p>
+                            <p class="line-item-attributes">
+                                <span class="attribute-label">
+                                    <isprint value="${Resource.msg('label.item.size','cart',null)}" encoding="on" />:
+                                </span>
+                                <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
+                            </p>
                         </isif>
                     </isloop>
 
@@ -36,9 +43,9 @@
                         <isif condition=${miniCart}>
                             <div class="line-item-unit-price">
                                 <isif condition="${lineItem.price}">
-                                    <p class="line-item-pricing-info">
+                                    <p class="line-item-pricing-info attribute-label">
                                         <span class="line-item-total-text unit-price-label">
-                                            ${Resource.msg('label.item.price','cart',null)}:
+                                            <isprint value="${Resource.msg('label.item.price','cart',null)}" encoding="on" />:
                                         </span>
                                         <isset name="price" value="${lineItem.price}" scope="page"/>
                                         <div class="unit-price">
@@ -48,20 +55,6 @@
                                 </isif>
                             </div>
                         </isif>
-                        <!--- quantity --->
-                        <div class="line-item-quantity">
-                            <isif condition=${miniCart}>
-                                <isinclude template="checkout/productCard/productCardQuantitySelector" />
-                            <iselse>
-                                <isinclude template="checkout/productCard/productCardQuantityDisplay" />
-                            </isif>
-                        </div>
-                        <!--- line item total price --->
-                        <div class="line-item-total-price">
-                            <div class="item-total-${lineItem.UUID} price">
-                                <isinclude template="checkout/productCard/productCardProductTotalPrice" />
-                            </div>
-                        </div>
                     </div>
                 </div>
                 <isif condition="${lineItem.productType === 'bundle' && ((pdict.order && !pdict.order.orderStatus) || miniCart)}">
@@ -69,5 +62,24 @@
                 </isif>
             </div>
         </isif>
+    </div>
+
+    <div class="col-12 quantity-section">
+        <div class="quantity-price">
+            <!--- quantity --->
+            <div class="line-item-quantity">
+                <isif condition=${miniCart}>
+                    <isinclude template="checkout/productCard/productCardQuantitySelector" />
+                <iselse>
+                    <isinclude template="checkout/productCard/productCardQuantityDisplay" />
+                </isif>
+            </div>
+            <!--- line item total price --->
+            <div class="line-item-total-price">
+                <div class="item-total-${lineItem.UUID} price">
+                    <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+                </div>
+            </div>
+        </div>
     </div>
 </div>
