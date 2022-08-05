@@ -32,7 +32,7 @@ module.exports = {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 
         try {
-            var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+            var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
             var ccPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
 
             //header

@@ -59,9 +59,9 @@ function getHeaders() {
     return headers;
 }
 
-function getCustomerFraudStatus(customer) {
+function getCustomerFraudStatus(order, customer) {
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var fraudStatusCode = paymentApiAttributes && paymentApiAttributes.defaultCustomerFraudStatus ? paymentApiAttributes.defaultCustomerFraudStatus : "B";//default is B
 
     if (customer.authenticated) {

@@ -16,7 +16,7 @@ module.exports = {
      * @returns {Object}
      */
     getCCAuthRequestBody: function (order) {
-        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
 
         //request object for fraud validation/check
         var authReqBody = {};

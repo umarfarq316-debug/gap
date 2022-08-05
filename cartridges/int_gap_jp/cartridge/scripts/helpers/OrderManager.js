@@ -51,7 +51,7 @@ function getAuthValidationCode(paymentAuthorization) {
 function OrderManager(order) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
-    var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+    var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var brandCodeMap = preferences.getValue("brandCodeMap");
 
     var emailAddress = order.getCustomerEmail();

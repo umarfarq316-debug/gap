@@ -50,7 +50,6 @@
             <preference preference-id="defaultPageSize">8.0</preference>
             <preference preference-id="paymentApiAttributes">{
                 "marketCode": "JP",
-                "brand": "GP",
                 "clientApp": "ECOM",
                 "defaultCustomerFraudStatus": "B",
                 "entryType": "Web",

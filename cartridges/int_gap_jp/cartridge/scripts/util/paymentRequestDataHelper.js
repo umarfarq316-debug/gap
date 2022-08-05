@@ -12,7 +12,8 @@ var Calendar = require("dw/util/Calendar");
  * Returns the config attributes for payment API calls
  * @returns {Object} Payment API attributes object
  */
-function getPaymentApiAttributes() {
+function getPaymentApiAttributes(order) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var paymentApiAttributes = preferenceHelper.getValue("paymentApiAttributes");
 
@@ -22,6 +23,7 @@ function getPaymentApiAttributes() {
 
     try {
         paymentApiAttributes = paymentApiAttributes ? JSON.parse(paymentApiAttributes) : {};
+        paymentApiAttributes.brand = order && "brandCode" in order.custom ? order.custom.brandCode : Enums.Brand.BRAND_CODE_DEFAULT;
     } catch (error) {
         Logger.error(error);
         paymentApiAttributes = {};

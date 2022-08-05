@@ -14,7 +14,7 @@ var Logger = require("dw/system/Logger").getLogger("GapCCFraudValidation");
 function getOrderLines(orderLines, order) {
     //Scripts Includes
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var country = paymentApiAttributes && paymentApiAttributes.country ? paymentApiAttributes.country : "JP"; //default is JP
     var itemType = paymentApiAttributes && paymentApiAttributes.itemType ? paymentApiAttributes.itemType : "Merch Products"; //default is Merch Products
     var pickupType = paymentApiAttributes && paymentApiAttributes.pickupType ? paymentApiAttributes.pickupType : "SHIP"; //default is SHIP
@@ -138,7 +138,7 @@ function getPaymentObject(order, paymentInstrument, authorization) {
  */
 function getOrderInfo(orderInfo, order) {
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var country = paymentApiAttributes && paymentApiAttributes.country ? paymentApiAttributes.country : "JP"; //default is JP
     var entryType = paymentApiAttributes && paymentApiAttributes.entryType ? paymentApiAttributes.entryType : "Web"; //default is Web
     var StringUtils = require("dw/util/StringUtils");
@@ -206,7 +206,7 @@ module.exports = {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
 
-        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes();
+        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
         //request object for fraud validation/check
         var fvReqBody = {};
@@ -225,7 +225,7 @@ module.exports = {
         var sessionProfile = session.customer.profile;
         customerObj.firstName = sessionProfile && sessionProfile.firstName || billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.lastName = sessionProfile && sessionProfile.lastName || billingAddress.lastName;
-        customerObj.fraudStatus = customerFraudStatusHelper.getCustomerFraudStatus(customer);
+        customerObj.fraudStatus = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.specialCareFlag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
         customerObj.externalId = paymentRequestDataHelper.getExternalCustomerID(customer);
         customerObj.createdDate = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
