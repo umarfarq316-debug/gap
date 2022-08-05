@@ -6,6 +6,8 @@ const Logger = require("dw/system/Logger");
 // Script module includes
 const APIConstants = require("*/cartridge/scripts/APIConstants");
 const GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var AuthHelper = require("*/cartridge/scripts/login/auth");
+var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
 
 /**
  * This method builds the HTTP call to save credit card service and post the request
@@ -15,9 +17,6 @@ const GapServicesManager = require("*/cartridge/scripts/services/GapServicesMana
  * @returns {Object}
  */
 function saveCreditCard(creditCardObj, countryCode) {
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
-    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
-
     // Check the credit card object and prevents the HTTP call if the object is empty
     if (empty(creditCardObj)) {
         return { error: true };
@@ -30,7 +29,7 @@ function saveCreditCard(creditCardObj, countryCode) {
         }
 
         var externalCustomerID = AuthHelper.getExternalCustomerID();
-        var path = "/" + externalCustomerID + APIConstants.CC_SAVE_SERVICE_ENDPOINT + "?marketCode=" + countryCode;
+        var path = "/" + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT + "?marketCode=" + countryCode;
 
         // HTTP call to Save Credit Card service
         return GapServicesManager.post(APIConstants.CC_SAVE_SERVICE).setPath(path).setHeaders(headers).send({ body: creditCardObj });
@@ -44,6 +43,35 @@ function saveCreditCard(creditCardObj, countryCode) {
     }
 }
 
+/**
+ * This method builds the HTTP call to get saved addresses service and returns the address list
+ *
+ * @param {string} countryCode - the associated Site countryCode
+ * @returns {Object}
+ */
+function getCreditCardsList(countryCode) {
+    try {
+        var headers = serviceHelper.getServiceHeaders(APIConstants.CUSTOMER_GET_SERVICE);
+        if (empty(headers)) {
+            return { error: true };
+        }
+
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+        var path = "/" + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT + "?countryCode=" + countryCode;
+
+        // HTTP call to Address service
+        return GapServicesManager.get(APIConstants.CUSTOMER_GET_SERVICE).setPath(path).setHeaders(headers).send({});
+    } catch (err) {
+        Logger.error(err);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
 module.exports = {
-    saveCreditCard: saveCreditCard
+    saveCreditCard: saveCreditCard,
+    getCreditCardsList: getCreditCardsList
 };

@@ -4,10 +4,13 @@
 const Site = require("dw/system/Site").getCurrent();
 const PaymentInstrument = require("dw/order/PaymentInstrument");
 const PaymentMgr = require("dw/order/PaymentMgr");
+var Resource = require("dw/web/Resource");
+var Logger = require("dw/system/Logger").getLogger("GapTech");
 
 // Script module includes
+const JSONHelper = require("*/cartridge/scripts/helpers/json");
 const addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
-const ccServices = require("*/cartridge/scripts/services/CCServices");
+const creditCardServices = require("*/cartridge/scripts/services/CreditCardServices");
 
 /**
  * This method saves the credit card by sending the request to the GAP service.
@@ -33,7 +36,7 @@ function saveCreditCard(currentBasket, customer, addressFields, creditCardFields
     // Credit card object to send to save credit card service call
     var creditCardObj = getSaveCreditCardObj(customer, addressFields, creditCardFields, paymentCard, paymentInstruments[0].creditCardToken, countryCode);
     // Response object from save credit card service call
-    var saveCreditCardResult = ccServices.saveCreditCard(creditCardObj, countryCode);
+    var saveCreditCardResult = creditCardServices.saveCreditCard(creditCardObj, countryCode);
 
     if (saveCreditCardResult.error) {
         return {
@@ -82,6 +85,73 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, payment
     } : {};
 }
 
+/**
+ * This method get the Credit Cards list of a GAP customer from the GAP service.
+ * * @returns {Object} Credit Cards list response with status
+ */
+function getCreditCardsList() {
+    var countryCode = Site.getCustomPreferenceValue("countryCode").value || "JP";
+    var creditCardsList = [];
+
+    var creditCardsListResult = creditCardServices.getCreditCardsList(countryCode);
+
+    if (creditCardsListResult.error) {
+        // Invalid API call
+        return {
+            valid: false,
+            error: creditCardsListResult.error.message,
+            creditCardsList: creditCardsList
+        };
+    }
+
+    // Gets the creditCardsList
+    var creditCardsListObj = JSONHelper.parse(creditCardsListResult.response);
+
+    if (creditCardsListObj) {
+        creditCardsList = getCreditCardsListObj(creditCardsListObj);
+
+        return {
+            valid: true,
+            creditCardsList: creditCardsList
+        };
+    }
+
+    return {
+        valid: false,
+        creditCardsList: creditCardsList
+    };
+}
+
+/**
+ * Returns only necessary fields for credit cards list
+ *
+ * @param {Object} creditCardsList - Credit cards list
+ * @returns {Array}
+ */
+function getCreditCardsListObj(creditCardsList) {
+    if (empty(creditCardsList)) {
+        return [];
+    }
+
+    try {
+        creditCardsList = creditCardsList.map(function (card) {
+            return {
+                creditCardHolder: card.billingAddress.firstName + " " + card.billingAddress.lastName,
+                maskedCreditCardNumber: Resource.msgf("credit.card.masked.value", "payment", null, card.lastFourDigits),
+                creditCardType: card.type,
+                creditCardExpirationMonth: card.expirationMonth,
+                creditCardExpirationYear: card.expirationYear,
+                UUID: card.id
+            };
+        });
+    } catch (error) {
+        Logger.error("Error occurred while building request body for cancel authorization service. Error {0}, Stack Trace:{1}", error.message, error.stack);
+        creditCardsList = [];
+    }
+
+    return creditCardsList;
+}
 module.exports = {
-    saveCreditCard: saveCreditCard
+    saveCreditCard: saveCreditCard,
+    getCreditCardsList: getCreditCardsList
 };

@@ -13,6 +13,7 @@ module.exports = {
     GET_CUSTOMER_FRAUD_STATUS_SERVICE: "gaptech.customer.fraud.status.get",
     VERTEX_SERVICE: "gaptech.vertex.post.taxes",
     ADDRESS_GET_SERVICE: "gaptech.address.https.get",
+    CUSTOMER_GET_SERVICE: "gaptech.profile.customers.all",
     PLACE_ORDER_SERVICE: "gaptech.place.order.post",
     CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
     CC_SAVE_SERVICE: "gaptech.profile.cards.all.post",
@@ -23,7 +24,7 @@ module.exports = {
     AVS_SERVICE_ENDPOINT: "/validate",
     ADDRESS_SERVICE_ENDPOINT: "/addresses",
     CUSTOMER_FRAUD_ENDPOINT: "/fraud-status",
-    CC_SAVE_SERVICE_ENDPOINT: "/credit-cards",
+    CREDIT_CARDS_SERVICE_ENDPOINT: "/credit-cards",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
