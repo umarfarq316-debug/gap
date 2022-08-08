@@ -287,5 +287,73 @@ module.exports = {
         }
 
         return authObj.externalCustomerID;
+    },
+
+    /**
+     * Create customer account in GapTech system
+     * 
+     * @returns {Object} The api response
+     */
+    createCustomerAccount: function (registrationFormObj) {
+        var headers = {
+            "Content-Type": ApiConstants.CONTENT_TYPE_JSON,
+            "Accept": ApiConstants.CONTENT_TYPE_JSON,
+            "ApiKey": preferences.getValue("gapApigeeApiKey")
+        };
+
+        var accountData = this.createAccountRequestObject(registrationFormObj);
+        var response = GapServicesManager.post(ApiConstants.OAUTH_USER_INFO_SERVICE)
+            .setHeaders(headers)
+            .send({ body: accountData });
+
+        return response;
+    },
+    /**
+     * Create Request data for account creation api call
+     * @param {object} registrationFormObj 
+     * @returns {object}
+     */
+    createAccountRequestObject: function (registrationFormObj) {
+        return {
+            "emailAddress": registrationFormObj.email,
+            "password": registrationFormObj.password,
+            "title": "",
+            "firstName": registrationFormObj.firstName,
+            "lastName": registrationFormObj.lastName,
+            "gender": "",
+            "nickName": "",
+            "zipCode": registrationFormObj.form.customer.postalCode.value,
+            "phoneNumber": "",
+            "phoneType": "",
+            "registrationBrand": registrationFormObj.form.customer.brand.value,
+            "marketCode": "JP",
+            "accountType": "WEB",
+            "locale":"ja_JP",
+            "active": true,
+            "customerProfile": [],
+            "acquiredBy": [],
+            "specialCare": false
+        };
+    },
+    /**
+     * Get error field id from error code
+     * @param {string} code 
+     * @returns {string}
+     */
+    getErrorFieldByCode: function (code) {
+        var errorCodes = {
+            "0": "email",
+            "1": "gender",
+            "2": "brand",
+            "6": "password",
+            "7": "email",
+            "49": "firstname",
+            "50": "lastname",
+            "67": "phone",
+            "68": "phone",
+            "69": "phone"
+        };
+
+        return errorCodes[code];
     }
 };

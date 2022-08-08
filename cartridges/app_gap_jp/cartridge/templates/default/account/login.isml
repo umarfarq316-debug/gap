@@ -1,0 +1,97 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        assets.addCss("/css/login.css");
+        assets.addJs("/js/login.js");
+    </isscript>
+
+    <div class="account-login ${(!pdict.navTabValue || pdict.navTabValue === 'login') ? '' : 'd-none'}" id="login" >
+        <div class="hero slant-down login-banner">
+            <h1 class="page-title">${Resource.msg('header.hero.image.login', 'login', null)}</h1>
+        </div>
+        <div class="container login-page">
+            <div class="row justify-content-center equal-height">
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="login-form-nav">
+                                <div class="tab-content">
+                                    <iframe class="gap-oauth-iframe js-gap-oauth-form"
+                                        src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
+                                        title="${Resource.msg('login.iframe.title','account',null)}"
+                                        >
+                                    </iframe>
+                                    <a
+                                        id="password-reset"
+                                        class="hidden-xs-down"
+                                        title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
+                                        data-bs-toggle="modal"
+                                        href="${URLUtils.url('Account-PasswordResetDialogForm')}"
+                                        data-bs-target="#requestPasswordResetModal"
+                                        >
+                                        ${Resource.msg('link.login.forgotpassword', 'login', null)}
+                                    </a>
+                                    <isinclude template="account/password/requestPasswordResetModal"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>
+                                <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
+                            </h4>
+                            <iscontentasset aid="create-account-benefits" />
+                            <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-primary">
+                                <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <isinclude template="account/components/trackOrderForm" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="account-register ${pdict.navTabValue === 'register' ? '' : 'd-none'}" id="register">
+        <isinclude template="account/components/registerForm" />
+    </div>
+
+    <div class="account-register ${pdict.navTabValue === 'success' ? '' : 'd-none'}" id="success">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="title">
+                                <isprint value="${Resource.msg('title.success.account.creation', 'account', null)}" encoding="on" />
+                            </h3>
+                            <a class="btn btn-outline-primary" href="${URLUtils.url("Home-Show")}">
+                                <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" encoding="on" />
+                            </a>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary" href="${URLUtils.url("Login-Show")}">
+                        <isprint value="${Resource.msg('link.sucess.account.creation', 'account', null)}" encoding="on" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>
+<isscript>
+    if (session.clickStream && session.clickStream.last) {
+        if (session.clickStream.last.referer && session.clickStream.last.referer.indexOf("Login-Show") < 0) {
+            session.custom.oauthRedirect = session.clickStream.last.referer;
+        } else {
+            session.custom.oauthRedirect = "Account-Show";
+        }
+    }
+</isscript>

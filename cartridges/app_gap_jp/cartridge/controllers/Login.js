@@ -71,6 +71,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
+    var destination = session.custom.oauthRedirect;
     var userInfo, oauthProviderID, externalProfile, userID;
     var oauthProvider = Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION;
 
@@ -156,7 +157,8 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
 
             // renders success page after login successfully
             res.render("/login/success", {
-                message: Resource.msg("login.success", "login", null)
+                message: Resource.msg("login.success", "login", null),
+                destination: destination
             });
 
             return next();

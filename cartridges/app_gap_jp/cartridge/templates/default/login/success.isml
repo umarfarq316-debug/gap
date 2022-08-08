@@ -1,4 +1,10 @@
 <iscontent type="text/html" charset="UTF-8"  />
-<script>
-    window.top.location.reload();
-</script>
+<isif condition="${pdict.destination}">
+    <script>
+        window.top.location.href = "${pdict.destination}";
+    </script>
+<iselse>
+    <script>
+        window.top.location.reload();
+    </script>
+</isif>
