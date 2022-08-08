@@ -340,3 +340,60 @@
         }
     }
 }
+
+.title-address {
+    h6 {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        margin-top: rem-calc(16);
+        margin-bottom: rem-calc(12);
+
+        @include media-breakpoint-up(lg) {
+            margin-top: rem-calc(24);
+        }
+    }
+}
+
+.shipment-selector-block {
+    .form-group {
+        .form-control-label {
+            top: rem-calc(-7);
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+        }
+
+        select {
+            background-position: 97%;
+            padding-right: rem-calc(35);
+
+            @include media-breakpoint-up(lg) {
+                padding-right: rem-calc(45);
+            }
+
+            &:focus:active {
+                background-image: url($icon-arrow-up-black);
+            }
+        }
+    }
+}
+
+.new-address-selected {
+    .recipient-block {
+        padding-top: rem-calc(8);
+    }
+}
+
+.shipping-address-block {
+    .custom-checkbox {
+        display: flex;
+        align-items: center;
+
+        .checkout-checkbox {
+            color: $tundora;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+            position: static;
+            margin-left: rem-calc(8);
+        }
+    }
+}

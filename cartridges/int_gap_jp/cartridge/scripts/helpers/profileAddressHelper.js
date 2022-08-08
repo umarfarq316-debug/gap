@@ -196,7 +196,8 @@ function getAddressListObj(addressList) {
             zip: address.zipCode,
             type: address.addressType,
             default: address.isDefaultAddress,
-            phone: address.dayPhone
+            phone: address.dayPhone,
+            id: address.id
         };
     });
 

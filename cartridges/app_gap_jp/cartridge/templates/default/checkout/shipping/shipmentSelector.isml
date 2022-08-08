@@ -1,0 +1,22 @@
+<div class="row title-address">
+    <h6>${Resource.msg('select.shipping.text.heading', 'checkout', null)}</h6>
+</div>
+
+<div class="form-group">
+    <select id="shipmentSelector-${lineItem ? lineItem.UUID : 'default'}"
+        name="shipmentSelector"
+        class="addressSelector form-control custom-select svg-bg-icon-arrow-down"
+        data-create-shipment-url="${URLUtils.https('CheckoutAddressServices-CreateNewAddress')}"
+    >
+        <isinclude template="checkout/shipping/shipmentSelectorOptions" />
+    </select>
+
+    <label class="form-control-label select-address-label" for="shippingState${lineItem ? lineItem.UUID : 'default'}">
+        <isprint value="${Resource.msg('checkout.shipping.address.select','checkout',null)}" />
+    </label>
+
+    <div class="invalid-feedback"></div>
+    <div class="d-flex mt-2">
+        <button class="col-6 text-center btn-add-new plus-sign btn" type="button">${Resource.msg('action.add.new', 'checkout', null)}</button>
+    </div>
+</div>

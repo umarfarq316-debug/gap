@@ -1,5 +1,6 @@
 "use strict";
 
+
 /**
  * Populate the Billing Address Summary View
  * @param {string} parentSelector - the top level DOM selector for a unique address summary
@@ -188,6 +189,8 @@ module.exports = {
                 var $newEl = $el.parents("form").find(".addressSelector option[value=new]");
                 $newEl.prop("selected", "selected");
                 $newEl.parent().trigger("change");
+                $(".addressSelector, .select-address-label, .title-address").hide();
+                $(".shipping-address-block").addClass("new-address-selected");
             }
         });
     }

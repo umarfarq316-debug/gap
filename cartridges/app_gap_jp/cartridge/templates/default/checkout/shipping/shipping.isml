@@ -27,7 +27,7 @@
         </div>
 
         <div class="col-12 next-step-button-shipping next-step-button d-none">
-            <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" disabled>
+            <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" ${(pdict.order.usingMultiShipping || shipmentLoopState) || (pdict.customer.addresses && pdict.customer.addresses.length > 0)|| pdict.addressList.length != 0 ? '' : 'disabled'}>
                 <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
             </button>
         </div>

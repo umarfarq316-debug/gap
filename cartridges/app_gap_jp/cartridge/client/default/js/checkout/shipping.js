@@ -698,7 +698,7 @@ module.exports = {
     selectShippingMethod: function () {
         var baseObj = this;
 
-        $(".shipping-method-list").change(function () {
+        $(".shipping-method-list").on("change", function () {
             var $shippingForm = $(this).parents("form");
             var methodID = $(":checked", this).val();
             var shipmentUUID = $shippingForm.find("[name=shipmentUUID]").val();
@@ -812,7 +812,7 @@ module.exports = {
     },
 
     selectSingleShipAddress: function () {
-        $(".single-shipping .addressSelector").on("change", function () {
+        $(".single-shipping .addressSelector").on("change focus", function () {
             var form = $(this).parents("form")[0];
             var selectedOption = $("option:selected", this);
             var attrs = selectedOption.data();
@@ -822,6 +822,12 @@ module.exports = {
             Object.keys(attrs).forEach(function (attr) {
                 element = attr === "countryCode" ? "country" : attr;
                 $("[name$=" + element + "]", form).val(attrs[attr]);
+                // to set the state code option to be selected 
+                if (element == "stateCode" && (shipmentUUID.indexOf("ab_") === 0)) {
+                    var statecode = $("[name$=" + element + "]", form);
+                    var option = statecode[0][attrs[attr]];
+                    option.selected = true;
+                }
             });
             $("[name$=stateCode]", form).trigger("change");
             if (shipmentUUID === "new") {

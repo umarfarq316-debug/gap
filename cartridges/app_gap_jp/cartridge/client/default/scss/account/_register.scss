@@ -1,0 +1,49 @@
+.back-to-login {
+    display: flex;
+    align-items: center;
+    margin-top: rem-calc(24);
+
+    .arrow-link {
+        color: $tundora;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        text-decoration: none;
+    }
+}
+
+.account-register {
+    background-color: $light-bg;
+
+    .register-form {
+        background-color: $white;
+        padding: rem-calc(24 48);
+        box-shadow: inset 1px 0 0 $light-bg,
+            inset -1px 0 0 $light-bg,
+            inset 0 1px 0 $light-bg;
+    }
+
+    .registration-heading {
+        padding-bottom: rem-calc(16);
+        margin-bottom: rem-calc(16);
+        justify-content: space-between;
+
+        h2 {
+            font-size: rem-calc(19);
+            line-height: rem-calc(32);
+            font-weight: 500;
+        }
+
+        span {
+            color: $davy;
+            line-height: rem-calc(24);
+        }
+    }
+
+    .form-control-label {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 500;
+        position: static;
+        margin: rem-calc(16) 0;
+    }
+}

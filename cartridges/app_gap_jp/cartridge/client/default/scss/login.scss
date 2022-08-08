@@ -2,27 +2,28 @@
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
-@import "~base/components/formFields";
+@import "account/register";
+@import "utilities/unit";
 
 .login-page {
-    margin-top: 1em;
+    margin-top: 1rem;
 
     .login-form-nav {
-        margin-bottom: 1.25em;
+        margin-bottom: 1.25rem;
 
         .tab-pane {
-            margin-top: 1em;
+            margin-top: 1rem;
         }
     }
 
     .login {
-        margin-bottom: 0.938em;
+        margin-bottom: 0.938rem;
 
         .error-message-form {
-            padding: 0.625em;
+            padding: 0.625rem;
             background-color: $danger;
             color: $danger;
-            border-radius: 0.188em;
+            border-radius: 0.188rem;
         }
     }
 }

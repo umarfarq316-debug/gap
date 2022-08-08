@@ -200,6 +200,22 @@
         </div>
     </div>
 </div>
-
+<iscomment> save address flag checkbox </iscomment>
+<isif condition="${pdict.customer.registeredUser}">
+    <div class="row">
+        <div class="col-12">
+            <div class="form-group">
+                <div class="custom-control custom-checkbox">
+                    <input class="custom-control-input save-address" type="checkbox" id="save-address"
+                        <isprint value="${pdict.forms.shippingForm.shippingAddress.saveAddress.attributes}" encoding="off" />
+                    >
+                    <label for="save-address" class="custom-control-label checkout-checkbox">
+                        ${Resource.msg('save.address', 'checkout', null)}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>
 <iscomment> Address verification status </iscomment>
 <input type="checkbox" class="d-none" <isprint value=${addressFields.verified.attributes} encoding="off"/> value="true" />

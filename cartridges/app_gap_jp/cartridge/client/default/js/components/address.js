@@ -114,5 +114,37 @@ module.exports = {
                 displayOrHideCheckoutNextButton(false);
             }
         );
+    },
+
+    /**
+     * @method selectedAddress
+     * @memberof module:components/address
+     *
+     * This method is used to handle the DOM events for already selected address.
+     * When an address is selected, the next step button is shown.
+     * If address not available or being edited then the next step button is hidden.
+     */
+
+    selectedAddress: function () {
+        if ($("#shipmentSelector-default").is(":visible") && $("[name=\"addressSelector\"]").find("option:selected")) {
+            displayOrHideCheckoutNextButton(true);
+            $(document).find(".shipping-address-block").addClass("d-none");
+        }
+    },
+
+    /**
+     * @method triggerFormPopulate
+     * @memberof module:components/address
+     *
+     * This method is used to handle the DOM events for already selected address.
+     * When the page is loaded, the address is selected,
+     * the form is populated, to not throw validation errors
+     */
+    triggerFormPopulate: function () {
+        const select_arr = [".form-group select", ".form-group input"] ;// and use multiple select
+
+        $(document).ready(function () {
+            $(select_arr.join(",")).trigger("change");
+        });
     }
 };

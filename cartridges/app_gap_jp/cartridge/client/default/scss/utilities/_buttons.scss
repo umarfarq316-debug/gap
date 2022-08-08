@@ -55,3 +55,22 @@ button.link {
 .input-group .btn {
     z-index: 0;
 }
+
+.btn {
+    &.plus-sign {
+        position: relative;
+        padding-right: rem-calc(48) !important;
+
+        &::after {
+            content: "+";
+            position: absolute;
+            right: rem-calc(20);
+            font-size: rem-calc(24);
+            top: rem-calc(5);
+            display: flex;
+            align-items: center;
+            line-height: rem-calc(24);
+            color: $venice-blue;
+        }
+    }
+}
