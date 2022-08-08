@@ -28,7 +28,6 @@
             <isinclude template="/components/header/defaultSuggestions" />
         </div>
         <input type="hidden" value="${pdict.locale}" name="lang">
-        <input type="hidden" value="${activeBrandID}" name="brand">
     </form>
 </div>
 <div class="search-link d-lg-none">
@@ -64,7 +63,6 @@
                             <isinclude template="/components/header/defaultSuggestions" />
                         </div>
                         <input type="hidden" value="${pdict.locale}" name="lang">
-                        <input type="hidden" value="${activeBrandID}" name="brand">
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </form>
                 </div>

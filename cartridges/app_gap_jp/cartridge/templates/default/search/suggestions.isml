@@ -32,7 +32,7 @@
                     <div class="col-12 item term">
                         <div class="row justify-content-end">
                             <div class="col-xs-12 col-sm-10 name">
-                                <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', phrase.value, "brand", pdict.activeBrand)}">
+                                <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
                                     <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
                                         <isinlinesvg svg_src="icon-search" svg_width="14" />
                                     </span>

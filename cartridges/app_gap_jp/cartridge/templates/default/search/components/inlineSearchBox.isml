@@ -26,7 +26,6 @@
             required />
         <button type="submit" name="inlineSearch" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
         <input type="hidden" value="${pdict.locale}" name="lang">
-        <input type="hidden" value="${brandHelper.getActiveBrandId()}" name="brand">
         <div class="custom-feedback"></div>
     </form>
 </div>
