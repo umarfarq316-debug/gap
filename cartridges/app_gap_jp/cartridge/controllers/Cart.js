@@ -16,4 +16,23 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     return next();
 });
 
+server.append("Show", function (req, res, next) {
+    var BasketMgr = require("dw/order/BasketMgr");
+    var viewData = res.getViewData();
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var ShippingMgr = require("dw/order/ShippingMgr");
+    var freeShippingAmount;
+
+    if (currentBasket) {
+        if (currentBasket.totalGrossPrice.available) {
+            viewData.totalGrossPrice = parseInt(currentBasket.totalGrossPrice.value, 10);
+            freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
+            viewData.freeShippingAmount = freeShippingAmount;
+        }
+        res.setViewData(viewData);
+    }
+
+    return next();
+});
+
 module.exports = server.exports();

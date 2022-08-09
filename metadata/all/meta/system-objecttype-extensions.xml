@@ -5806,6 +5806,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="freeShippingAmount">
+                <display-name xml:lang="x-default">Free Shipping Amount</display-name>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="storePickupEnabled">
                 <display-name xml:lang="x-default">Store Pickup Enabled</display-name>
                 <type>boolean</type>
@@ -5821,6 +5828,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-group group-id="shippingMethodAttr">
                 <display-name xml:lang="x-default">Shipping Method Attributes</display-name>
                 <attribute attribute-id="estimatedArrivalTime"/>
+                <attribute attribute-id="freeShippingAmount"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

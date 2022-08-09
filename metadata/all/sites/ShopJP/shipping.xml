@@ -5,9 +5,10 @@
         <online-flag>true</online-flag>
         <price-table>
             <amount order-value="0">525</amount>
-            <amount order-value="5000">0</amount>
+            <amount order-value="30000">0</amount>
         </price-table>
         <custom-attributes>
+            <custom-attribute attribute-id="freeShippingAmount">30000.0</custom-attribute>
             <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
         </custom-attributes>
     </shipping-method>

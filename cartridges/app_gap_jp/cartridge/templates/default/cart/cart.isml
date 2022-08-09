@@ -65,15 +65,27 @@
                                 </h2>
                             </div>
                             <hr class="line-header-divider">
+                            <!---Free shipping countdown--->
                             <div class="shipping-indicator">
+                                <isset name="totalGrossPrice" value="${pdict.totalGrossPrice}" scope="page" />
+                                <isset name="freeShippingAmount" value="${pdict.freeShippingAmount}" scope="page" />
+
                                 <div class="shipping-main">
                                     <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
                                         <isinlinesvg svg_src="icon-box" svg_width="24" />
                                     </span>
-                                    <p class="shipping-text">${Resource.msg("shipping.text", "cart", null)}</p>
+                                    <p class="shipping-text">${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}</p>
                                 </div>
-                                <div class="shipping-qualified">
-                                    <p class="qualified-text">${Resource.msg("shipping.qualified", "cart", null)}</p>
+                                <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
+                                    <p class="result-success d-none">${Resource.msgf("free.shipping.applied", "cart", null)}</p>
+                                    <div class="result-error-show d-none">
+                                        ${Resource.msgf("remaining.amount.message.currency", "cart", null)}<span class="result-error d-none"></span> ${Resource.msgf("remaining.amount.remaining.message", "cart", null)}
+                                    </div>
+                                    <isif condition="${freeShippingAmount == totalGrossPrice || totalGrossPrice > freeShippingAmount}">
+                                        <p class="qualified-text">${Resource.msgf("free.shipping.applied", "cart", null)}</p>
+                                    <iselse>
+                                        <p class="qualified-text">${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-totalGrossPrice)}</p>
+                                    </isif>
                                 </div>
                             </div>
                             <hr class="line-header-divider">

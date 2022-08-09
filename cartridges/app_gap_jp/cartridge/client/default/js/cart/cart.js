@@ -43,5 +43,24 @@ module.exports = function () {
         setTimeout(function () {
             $(".add-to-cart-messages").remove();
         }, 5000);
+
+        //To handle Free Shipping countdown after user changes quantity
+        var subTotal = data.totals.subTotal.substring(1).split(",").join("");
+        var shippingCost = data.totals.totalShippingCost.substring(1).split(",").join("");
+        var shippingValue = $(".shipping-qualified").attr("shippingCost");
+        var formatedValue;
+
+        $(".qualified-text").hide();
+        $(".result-error").empty();
+        $(".result-success, .result-error, .result-error-show").addClass("d-none");
+
+        if (shippingCost == 0) {
+            $(".result-success").removeClass("d-none");
+        }
+        else {
+            $(".result-error-show, .result-error").removeClass("d-none");
+            formatedValue = (shippingValue - subTotal).toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            $(".result-error").text(formatedValue);
+        }
     });
 };
