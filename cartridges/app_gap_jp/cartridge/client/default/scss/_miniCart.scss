@@ -234,7 +234,7 @@
 .hide-link-med {
 
     @include media-breakpoint-only(sm) {
-        display: none;
+        display: block;
     }
 }
 

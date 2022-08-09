@@ -12,6 +12,8 @@ header {
 
     .navbar-header {
         .header-logo {
+            padding-right: 0;
+
             img.light {
                 display: none;
             }
@@ -64,6 +66,10 @@ header {
         @include media-breakpoint-up(lg) {
             display: none;
         }
+
+        @include media-breakpoint-down(lg) {
+            align-items: center;
+        }
     }
 
     .header-logo {
@@ -91,11 +97,13 @@ header {
         @include media-breakpoint-down(lg) {
             width: rem-calc(100);
             justify-content: space-between;
+            align-items: center;
         }
 
         @include media-breakpoint-up(lg) {
             order: 4;
             margin-left: auto;
+            padding: 0;
         }
 
         @include media-breakpoint-between(lg, xl) {
@@ -186,7 +194,7 @@ header {
 
         @include media-breakpoint-up(lg) {
             width: rem-calc(80);
-            margin: 0 rem-calc(24);
+            margin: 0 rem-calc(20);
         }
     }
 
