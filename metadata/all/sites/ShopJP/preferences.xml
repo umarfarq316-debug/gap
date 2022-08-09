@@ -110,6 +110,42 @@
                 "gap": "GP",
                 "br": "BR"
             }</preference>
+            <preference preference-id="gapIncMarketingFlagsConfig">{
+                "gap": {
+                    "GW Special 40% Off just for testing this feature. Given larger text":
+                    {
+                        "borderColor": "#f7058e",
+                        "fontColor": "#18edd4"
+                    },
+                    "SNS":
+                    {
+                        "borderColor": "#d3f743",
+                        "fontColor": "f7058e"
+                    },
+                    "Online products":
+                    {
+                        "borderColor": "#18edd4",
+                        "fontColor": "3118ed"
+                    }
+                },
+                "br": {
+                    "GW Special 40% Off just for testing this feature. Given larger text":
+                    {
+                        "borderColor": "#f7058e",
+                        "fontColor": "#18edd4"
+                    },
+                    "SNS":
+                    {
+                        "borderColor": "#d3f743",
+                        "fontColor": "f7058e"
+                    },
+                    "Online products":
+                    {
+                        "borderColor": "#18edd4",
+                        "fontColor": "3118ed"
+                    }
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>
