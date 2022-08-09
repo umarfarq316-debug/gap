@@ -12,4 +12,5 @@
     </a>
 </div>
 <div class="popover popover-bottom"></div>
+<isset name="modalScope" value="MiniCart" scope="page" />
 <isinclude template="cart/cartRemoveProductModal"/>

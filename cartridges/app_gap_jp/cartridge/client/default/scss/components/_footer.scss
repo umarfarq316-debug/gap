@@ -235,4 +235,10 @@ footer {
             display: none;
         }
     }
+
+    .back-to-top {
+        @include media-breakpoint-down(lg) {
+            bottom: rem-calc(120);
+        }        
+    }
 }

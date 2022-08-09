@@ -7,15 +7,15 @@ var toggleElement = require("../components/toggleElement");
 
 module.exports = function () {
     //show modal
-    toggleElement.toggleElement("click", "show", ".remove-product", "#removeProductModal");
+    toggleElement.toggleElement("click", "show", ".remove-product-line", "#removeProductModalMiniCart");
 
     //closes modal if clicked on cancel or X
-    toggleElement.toggleElement("click", "hide", "button[data-dismiss]", "#removeProductModal");
+    toggleElement.toggleElement("click", "hide", "button[data-dismiss]", "#removeProductModalMiniCart, #removeProductModalCart");
 
     $("body").on("cart:beforeUpdate", function (e) {
         e.preventDefault();
 
-        $("#removeProductModal").modal("hide");
+        $("#removeProductModalMiniCart, #removeProductModalCart").modal("hide");
     });
 
     //Scrolls the user to focus the promo code input field

@@ -1,4 +1,4 @@
-<div class="modal fade remove-item" id="removeProductModal" tabindex="-1" role="dialog" aria-labelledby="removeProductLineItemModal">
+<div class="modal fade remove-item" id="removeProductModal${modalScope}" tabindex="-1" role="dialog" aria-labelledby="removeProductLineItemModal">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header delete-confirmation-header">
