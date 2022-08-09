@@ -6035,6 +6035,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncMarketingFlagsConfig">
+                <display-name xml:lang="x-default">Marketing Flags Config</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="listPriceDefault">
                 <display-name xml:lang="x-default">Default List Price Book ID's</display-name>
                 <description xml:lang="x-default">JSON mapping contains the default list pricebook id for each brand</description>
@@ -6445,6 +6451,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="shipmentPreferences"/>
                 <attribute attribute-id="sessionCustomCacheTimeout"/>
                 <attribute attribute-id="customerServiceAssetName"/>
+                <attribute attribute-id="gapIncMarketingFlagsConfig"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
