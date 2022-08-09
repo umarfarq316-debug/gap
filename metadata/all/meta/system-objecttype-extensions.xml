@@ -6445,6 +6445,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="customerServiceAssetName">
+                <display-name xml:lang="x-default">Content Asset Name for Customer Service</display-name>
+                <description xml:lang="x-default">Content Asset Name for Customer Service Page</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6465,6 +6473,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="enablePLPCategoryMarketingBanner"/>
                 <attribute attribute-id="shipmentPreferences"/>
                 <attribute attribute-id="sessionCustomCacheTimeout"/>
+                <attribute attribute-id="customerServiceAssetName"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>

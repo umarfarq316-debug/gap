@@ -1,3 +1,5 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
 <div class="row justify-content-center">
     <div class="col-sm-6">
         <!---Profile--->
@@ -10,17 +12,48 @@
 
         <!---Address Book--->
         <isinclude template="account/addressBookCard"/>
+
+        <!---Payment--->
+        <isinclude template="account/paymentCard"/>
     </div>
     <div class="col-sm-6">
+        <!---Favourites--->
+        <div class="card">
+            <div class="card-header clearfix">
+                <h2 class="pull-left">${Resource.msg('dashboard.favourites.title','account',null)}</h2>
+                <a href="" class="pull-right">${Resource.msg('link.view','account',null)}</a>
+            </div>
+            <div class="card-body">
+                <dl>
+                    <a href="" class="card-link">${Resource.msg('dashboard.favourites.view.link','account',null)}</a>
+                </dl>
+            </div>
+        </div>
+
         <!---Order History--->
         <isif condition="${pdict.account.orderHistory}">
             <isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
             <isinclude template="account/order/orderHistoryCard"/>
         </isif>
-        <!---Payment--->
-        <isinclude template="account/paymentCard"/>
+
+        <!---Returns portal--->
+        <div class="card">
+            <div class="card-header clearfix">
+                <h2 class="pull-left">${Resource.msg('dashboard.returnsportal.title','account',null)}</h2>
+            </div>
+            <div class="card-body">
+                <dt class="dashboard-info"></dt>
+                <dl>
+                    <a href="" class="card-link">${Resource.msg('dashboard.returnportal.view.link','account',null)}</a>
+                </dl>
+            </div>
+        </div>
+
+        <!---Membership marketing banner--->
+        <iscontentasset aid="${pdict.marketingBannerContentName}"/>
     </div>
     <div class="logout-link">
         <a href="${URLUtils.url('Login-Logout')}" title="${Resource.msg('link.header.logout', 'account', null)}">${Resource.msg('link.header.logout', 'account', null)}</a>
     </div>
+
 </div>

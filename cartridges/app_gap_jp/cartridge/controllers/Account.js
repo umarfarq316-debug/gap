@@ -7,6 +7,8 @@
 var server = require("server");
 server.extend(module.superModule);
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
+var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 
 /**
  * Account-Header : The Account-Header endpoint is used as a remote include to include the login/account menu in the header
@@ -26,6 +28,45 @@ server.prepend("Header", function (req, res, next) {
         viewData.mobileMenuContentID = req.currentCustomer.profile ? brandHelper.getContentId("hamburger-menu-registered") : brandHelper.getContentId("hamburger-menu-unregistered");
         res.setViewData(viewData);
     }
+    next();
+});
+
+
+/**
+ * Account-Show : The Account-Show endpoint will render the shopper's account page. Once a shopper logs in they will see is a dashboard that displays profile, address, payment and order information.
+ * @name Account-Show
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - registration - A flag determining whether or not this is a newly registered account
+ * @param {category} - senstive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+    var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+
+    var accountModel = accountHelpers.getAccountModel(req);
+    var marketingBannerContentName = brandHelper.getContentId("membership-marketing-banner");
+
+    var customerServiceAssetName = preferenceHelper.getValue("customerServiceAssetName");
+    var customerServiceUrl = customerServiceAssetName ? URLUtils.url("Page-Show", "cid", customerServiceAssetName).toString() : "";
+
+    res.render("account/accountDashboard", {
+        account: accountModel,
+        accountlanding: true,
+        payment: accountModel.payment,
+        viewSavedPaymentsUrl: URLUtils.url("PaymentInstruments-List").toString(),
+        addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
+        customerServiceUrl: customerServiceUrl,
+        marketingBannerContentName: marketingBannerContentName
+    });
+
     next();
 });
 

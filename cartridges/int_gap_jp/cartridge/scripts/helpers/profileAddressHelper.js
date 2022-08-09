@@ -6,6 +6,7 @@ const Site = require("dw/system/Site").getCurrent();
 // Script module includes
 const JSONHelper = require("*/cartridge/scripts/helpers/json");
 const addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+const sessionHelper = require("*/cartridge/scripts/helpers/sessionHelper");
 const profileAddressServices = require("*/cartridge/scripts/services/ProfileAddressServices");
 const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
@@ -177,11 +178,11 @@ function getSaveAddressObj(addressForm, addressType, customer) {
  * Returns only necessary fields for address list
  *
  * @param {Object} addressList - address list
- * @returns {String}
+ * @returns {Object}
  */
 function getAddressListObj(addressList) {
     if (empty(addressList)) {
-        return "";
+        return {};
     }
 
     addressList = addressList.map(function (address) {
@@ -213,24 +214,11 @@ function getAddressListObj(addressList) {
 function getAddressListForSession(addressList) {
     var addressListArray = getAddressListObj(addressList);
 
-    if (empty(addressListArray)) {
-        return "";
-    }
-
-    // Stringify the address list with current time info
-    var addressListObj = JSONHelper.stringify(
-        {
-            timestamp: Date.now(),
-            addresses: addressListArray
-        }
-    );
-
-    // If character count in object is bigger than 2000, we don't save it in session
-    return addressListObj.length <= 2000 ? addressListObj : "";
+    return sessionHelper.createSessionCustomCacheObj(addressListArray);
 }
 
 /**
- * Checks if address lists session object is expired and returns it if it's not
+ * Checks if address lists session object is expired and returns it
  *
  * @returns {Object}
  */
@@ -238,23 +226,13 @@ function getAddressListFromSession() {
     if (!empty(session.privacy.addressList)) {
         var sessionAddressList = JSONHelper.parse(session.privacy.addressList);
 
-        if (!empty(sessionAddressList.timestamp) && !empty(sessionAddressList.addresses)) {
-            // Check if the necessary data is there and get timeout limit from the preference
-            var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
-            var sessionCustomCacheTimeout = preferenceHelper.getValue("sessionCustomCacheTimeout");
-
-            if (sessionCustomCacheTimeout) {
-                // Check if session is not expired (sessionCustomCacheTimeout * min)
-                var timeoutLimitInMsec = 60000 * parseInt(sessionCustomCacheTimeout, 10);
-
-                if (sessionAddressList.timestamp >= (Date.now() - timeoutLimitInMsec)) {
-                    return {
-                        expired: false,
-                        addresses: sessionAddressList.addresses
-                    };
-                }
+        if (!empty(sessionAddressList.timestamp) && !empty(sessionAddressList.obj)) {
+            if (!sessionHelper.isSessionCustomCacheExpired(sessionAddressList.timestamp)) {
+                return {
+                    expired: false,
+                    addresses: sessionAddressList.obj
+                };
             }
-
         }
     }
 

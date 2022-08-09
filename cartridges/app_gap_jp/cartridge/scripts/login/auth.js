@@ -11,6 +11,7 @@ var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
 //script module includes
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var sessionHelper = require("*/cartridge/scripts/helpers/sessionHelper");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var ApiConstants = require("*/cartridge/scripts/APIConstants");
 var Enums = require("*/cartridge/scripts/helpers/enum");
@@ -45,6 +46,11 @@ module.exports = {
             if (empty(authObject.customerEmail)) {
                 // User info data
                 userInfoResponse = this.obtainUserInfo(authObject.externalCustomerID, response.access_token);
+
+                if (userInfoResponse.userInfo) {
+                    var userInfo = JSONHelper.parse(userInfoResponse.userInfo);
+                    session.privacy.profileInfo = sessionHelper.createSessionCustomCacheObj(userInfo);
+                }
             }
 
             return {

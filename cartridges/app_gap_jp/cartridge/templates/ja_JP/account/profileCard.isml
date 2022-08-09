@@ -1,0 +1,32 @@
+<div class="card">
+    <div class="card-header clearfix">
+        <h4 class="pull-left">${Resource.msg('label.profile','account',null)}</h4>
+        <a href="${URLUtils.url('Account-EditProfile')}" class="pull-right" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
+    </div>
+    <div class="card-body">
+        <isif condition="${empty(pdict.account.profile)}">
+            ${Resource.msg('dashboard.nodata.warning.message','account',null)}
+            <a href="${pdict.customerServiceUrl}">${Resource.msg('page.customer.service','common',null)}</a>
+        <iselse>
+            <dl>
+                <dt>${Resource.msg('label.profile.lastname','account',null)}</dt>
+                <dd>
+                    <isprint value="${pdict.account.profile.lastName}" />
+                    <isprint value="${pdict.account.profile.firstName}" />
+                </dd>
+            </dl>
+            <dl>
+                <dt>${Resource.msg('label.profile.email','account',null)}</dt>
+                <dd>
+                    <isprint value="${pdict.account.profile.email}" />
+                </dd>
+            </dl>
+            <dl>
+                <dt>${Resource.msg('dashboard.profile.field.zipcode','account',null)}</dt>
+                <dd>
+                    <isprint value="${pdict.account.profile.zipCode}" />
+                </dd>
+            </dl>
+        </isif>
+    </div>
+</div>
