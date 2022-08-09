@@ -70,3 +70,20 @@
         }
     }
 }
+
+.account-registration {
+    .customer-register-label,
+    .guest-checkout-label {
+        color: $ivory;
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+    }
+
+    .customer-register-btn,
+    .guest-checkout-btn {
+        font-weight: 600;
+        letter-spacing: rem-calc(1.28);
+        color: $ivory;
+        border-radius: 0;
+    }
+}

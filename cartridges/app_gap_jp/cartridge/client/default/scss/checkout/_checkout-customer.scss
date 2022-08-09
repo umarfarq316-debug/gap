@@ -6,6 +6,11 @@
     .customer-card {
         padding: rem-calc(24 48);
 
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(16 16 24);
+        }
+
+
         .checkout-login-title {
             font-size: 1.6rem;
             line-height: 2.4rem;
@@ -39,6 +44,30 @@
     .guest-checkout-card {
         iframe {
             height: 14.6rem;
+        }
+    }
+}
+
+.account-registration {
+    .customer-register-label,
+    .guest-checkout-label {
+        font-weight: 400;
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+        color: $nero;
+    }
+
+    .customer-register-btn,
+    .guest-checkout-btn {
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        letter-spacing: rem-calc(0.32);
+        color: $nero;
+
+        @include media-breakpoint-down(lg) {
+            width: 100%;
         }
     }
 }
