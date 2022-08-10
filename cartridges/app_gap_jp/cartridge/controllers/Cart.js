@@ -24,8 +24,8 @@ server.append("Show", function (req, res, next) {
     var freeShippingAmount;
 
     if (currentBasket) {
-        if (currentBasket.totalGrossPrice.available) {
-            viewData.totalGrossPrice = parseInt(currentBasket.totalGrossPrice.value, 10);
+        if (currentBasket.merchandizeTotalPrice.available) {
+            viewData.merchandizeTotalPrice = parseInt(currentBasket.merchandizeTotalPrice.value, 10);
             freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
         }
