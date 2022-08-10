@@ -126,6 +126,11 @@
 
             .promos-coupons {
                 border: 0;
+                padding-bottom: 0;
+
+                .coupons-and-promos {
+                    display: none;
+                }
             }
         }
 
@@ -377,6 +382,7 @@
                     color: $nero;
                     font-size: rem-calc(14);
                     line-height: rem-calc(20);
+                    font-weight: 500;
                 }
             }
         }

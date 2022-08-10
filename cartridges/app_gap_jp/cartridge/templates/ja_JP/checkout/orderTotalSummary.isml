@@ -35,7 +35,9 @@
     </div>
     <div class="col-6 end-lines">
         <p class="text-right">
-            <span class="shipping-discount-total">- ${pdict.order.totals.shippingLevelDiscountTotal.formatted}</span>
+            <span class="shipping-discount-total">
+                <isprint value="${pdict.order.totals.shippingLevelDiscountTotal.formatted}" />
+            </span>
         </p>
     </div>
 </div>
