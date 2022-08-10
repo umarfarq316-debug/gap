@@ -1,3 +1,4 @@
+<isset name="addressFields" value="${pdict.forms.shippingForm.shippingAddress.addressFields}" scope="page"/>
 <option value="new"
     data-first-name="" data-last-name=""
     data-address1="" data-address2=""
@@ -43,6 +44,7 @@
 <isif condition="${pdict.addressList.length > 0}">
     <option disabled>${Resource.msg('msg.account.addresses', 'checkout', null)}</option>
     <isloop items="${pdict.addressList}" var="address" >
+        <isset name="stateCode" value="${parseInt(address.state)}" scope="page" />
         <option value="${'ab_'+address.id}"
             ${address.default ? 'selected="selected"' : '' }
             data-first-name="${address.fn||''}" data-last-name="${address.ln||''}"
@@ -51,7 +53,7 @@
             data-country-code="${address.country||''}" data-postal-code="${address.zip||''}"
             data-phone="${address.phone||''}" data-is-gift="${''}" data-gift-message="${''}"
         >
-            ${Resource.msgf('last.first.name.address', 'checkout', null,(address.ln||''),(address.fn||''))} ${Resource.msgf('zip.code.official.sign', 'checkout', null,(address.zip||''))} ${address.state||''} ${address.city || ''} ${address.a1 || ''} ${address.a2 || ''}
+            ${Resource.msgf('last.first.name.address', 'checkout', null,(address.ln||''),(address.fn||''))} ${Resource.msgf('zip.code.official.sign', 'checkout', null,(address.zip||''))} ${addressFields.states.stateCode.options[stateCode].value||''} ${address.city || ''} ${address.a1 || ''} ${address.a2 || ''}
         </option>
     </isloop>
 </isif>
