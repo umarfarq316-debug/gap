@@ -6430,6 +6430,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="imageConfig">
+                <display-name xml:lang="x-default">Image Config</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6485,6 +6491,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>
                 <attribute attribute-id="enableVertexTax"/>
                 <attribute attribute-id="vertexConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="ImageConfig">
+                <display-name xml:lang="x-default">Image Configurations</display-name>
+                <attribute attribute-id="imageConfig"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

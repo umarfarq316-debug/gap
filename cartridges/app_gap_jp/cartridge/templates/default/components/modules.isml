@@ -104,8 +104,8 @@
 </iscomment>
 <ismodule template="util/picture"
     name="picture"
-    attribute="p_desktop_src"
-    attribute="p_mobile_src"
+    attribute="p_src"
+    attribute="p_img_type"
     attribute="p_focal_point_x"
     attribute="p_focal_point_y"
     attribute="p_class"

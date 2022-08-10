@@ -146,6 +146,20 @@
                     }
                 }
             }</preference>
+            <preference preference-id="imageConfig">{
+                "gap": {
+                    "productTile": {
+                        "desktop": {"width": 250},
+                        "mobile": {"width": 124}
+                    }
+                },
+                "br": {
+                    "productTile": {
+                        "desktop": {"width": 386},
+                        "mobile": {"width": 211}
+                    }
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>
