@@ -4,6 +4,7 @@
 const Logger = require("dw/system/Logger");
 
 // Script module includes
+var server = require("server");
 const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
 /**
@@ -38,7 +39,6 @@ function getMandatoryFormFields(mandatoryFields) {
  * @returns
  */
 function getSubmittedForm(formType) {
-    var server = require("server");
 
     // Checks for the formType parameter and returns the relevant dw form
     switch (formType) {
@@ -62,7 +62,6 @@ function getSubmittedForm(formType) {
  * @returns { Number } state code
  */
 function getStateCode(prefectureName) {
-    var server = require("server");
     var billing = server.forms.getForm("billing");
     var stateOption = billing.addressFields.states.stateCode.options.find(function (option) {
         return option.label == prefectureName;
@@ -98,10 +97,26 @@ function getPrefectureCode(addressForm) {
     }
 }
 
+/**
+ * Helper method to get the prefecture name from the state code
+ * @param {*} prefectureCode
+ * @return {*}
+ */
+function getPrefectureName(prefectureCode) {
+    var billing = server.forms.getForm("billing");
+    var prefectures = billing.addressFields.states;
+    var stateOption = prefectures.stateCode.options.find(function (option) {
+        return option.id == prefectureCode;
+    });
+
+    return stateOption && stateOption.value ? stateOption.value : "";
+}
+
 module.exports = {
     validate: validate,
     getMandatoryFormFields: getMandatoryFormFields,
     getSubmittedForm: getSubmittedForm,
     getStateCode: getStateCode,
-    getPrefectureCode: getPrefectureCode
+    getPrefectureCode: getPrefectureCode,
+    getPrefectureName: getPrefectureName
 };

@@ -65,6 +65,11 @@ server.append("SubmitPayment", function (req, res, next) {
         if (req.currentCustomer.raw.authenticated && billingForm.creditCardFields.saveCard && billingForm.creditCardFields.saveCard.checked) {
             creditCardHelper.saveCreditCard(currentBasket, req.currentCustomer, billingForm.addressFields, billingForm.creditCardFields);
         }
+
+        // Update credit card information
+        if (req.form.updatePaymentCard && req.form.addressId) {
+            creditCardHelper.updateCreditCard(req, billingForm.addressFields);
+        }
     });
 
     return next();

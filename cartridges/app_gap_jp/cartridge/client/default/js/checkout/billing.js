@@ -62,6 +62,20 @@ function updateBillingAddressSelector(order, customer) {
                 );
             });
         }
+
+        if (customer.customerPaymentInstruments && customer.customerPaymentInstruments.length) {
+            customer.customerPaymentInstruments.forEach(function (paymentInstrument) {
+                var billingAddress = paymentInstrument.billingAddress;
+                var isSelected = paymentInstrument.isDefaultPayment;
+                // Customer Address option
+                $billingAddressSelector.append(
+                    addressHelpers.methods.optionValueForAddress({
+                        UUID: billingAddress.addressId,
+                        shippingAddress: billingAddress
+                    }, isSelected, order, { type: "billing" })
+                );
+            });
+        }
     }
 
     if (hasSelectedAddress
@@ -210,6 +224,16 @@ function clearCreditCardForm() {
     $("input[name$='_securityCode']").val("");
 }
 
+function updatePaymentCardForm(newCard) {
+    var creditCardFormFields = $("input[name$='_cardNumber'], select[name$='_expirationMonth']," +
+    "select[name$='_expirationYear'], input[name$='_securityCode']");
+    if (newCard) {
+        creditCardFormFields.attr("required", true);
+    } else {
+        creditCardFormFields.removeAttr("required");
+    }
+}
+
 /**
  * Adds the shippent UUID to a button on billing page.
  * This UUID will be used to identify the shipping address in the address dropdown on billing.
@@ -221,6 +245,36 @@ function updateShippingUUID(order) {
     if (shippings.length > 0) {
         $(".back-btn-same-as-shipping", form).attr("shipping-add-uuid", shippings[0].UUID);
     }
+}
+
+/**
+ * Updates the billing address form fields with the selected address
+ * @param {JQuerySelector} form
+ * @param {JQuerySelector} selectedOption
+ */
+function updateSelectedBillingAddress(form, selectedOption) {
+    var optionID = selectedOption[0].value;
+
+    if (optionID === "new") {
+        // Show Address
+        $(form).attr("data-address-mode", "new");
+    } else {
+        // Hide Address
+        $(form).attr("data-address-mode", "shipment");
+    }
+
+    // Copy fields
+    var addressAttrs = selectedOption.data();
+    var element;
+
+    Object.keys(addressAttrs).forEach(function (attr) {
+        element = attr === "countryCode" ? "country" : attr;
+        if (element === "cardNumber") {
+            $(".cardNumber").data("cleave").setRawValue(addressAttrs[attr]);
+        } else {
+            $("[name$=" + element + "]", form).val(addressAttrs[attr]);
+        }
+    });
 }
 
 module.exports = {
@@ -251,31 +305,15 @@ module.exports = {
 
     selectBillingAddress: function () {
         $(".payment-form .addressSelector").on("change", function () {
-            var form = $(this).parents("form")[0];
+            var form = $(this).parents("form");
             var selectedOption = $("option:selected", this);
-            var optionID = selectedOption[0].value;
 
-            if (optionID === "new") {
-                // Show Address
-                $(form).attr("data-address-mode", "new");
-            } else {
-                // Hide Address
-                $(form).attr("data-address-mode", "shipment");
-            }
-
-            // Copy fields
-            var attrs = selectedOption.data();
-            var element;
-
-            Object.keys(attrs).forEach(function (attr) {
-                element = attr === "countryCode" ? "country" : attr;
-                if (element === "cardNumber") {
-                    $(".cardNumber").data("cleave").setRawValue(attrs[attr]);
-                } else {
-                    $("[name$=" + element + "]", form).val(attrs[attr]);
-                }
-            });
+            updateSelectedBillingAddress(form, selectedOption);
         });
+
+        if ($("#billingAddressSelector").find(":selected").length) {
+            $("#billingState").removeAttr("required");
+        }
     },
 
     handleCreditCardNumber: function () {
@@ -312,6 +350,7 @@ module.exports = {
     selectSavedPaymentInstrument: function () {
         $(document).on("click", ".saved-payment-instrument", function (e) {
             e.preventDefault();
+
             $(".saved-payment-security-code").val("");
             $(".saved-payment-instrument").removeClass("selected-payment");
             $(this).addClass("selected-payment");
@@ -321,6 +360,22 @@ module.exports = {
                 " .card-image").addClass("checkout-hidden");
             $(".saved-payment-instrument.selected-payment " +
                 ".security-code-input").removeClass("checkout-hidden");
+            $(".saved-payment-security-code").removeAttr("required");
+            $(this).find(".saved-payment-security-code").attr("required", true);
+            $("#saveCreditCard").removeAttr("checked");
+            $(".payment-information").data("is-new-payment", false);
+            $("#billingAddressSelector option").removeAttr("selected");
+
+            var selectedOption = $("#billingAddressSelector option[value=\"" + $(this).data("address-id") + "\"]");
+            selectedOption.attr("selected", "selected");
+
+            updateSelectedBillingAddress($("#dwfrm_billing"), selectedOption);
+
+            updatePaymentCardForm(false);
+        });
+
+        $(document).on("click", ".saved-payment-security-code", function (e) {
+            e.stopPropagation();
         });
     },
 
@@ -329,6 +384,8 @@ module.exports = {
             e.preventDefault();
             $(".payment-information").data("is-new-payment", true);
             clearCreditCardForm();
+            updatePaymentCardForm(true);
+            $(".saved-payment-security-code").removeAttr("required");
             $(".credit-card-form").removeClass("checkout-hidden");
             $(".user-payment-instruments").addClass("checkout-hidden");
         });

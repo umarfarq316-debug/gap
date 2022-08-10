@@ -139,11 +139,24 @@ function getCreditCardsListObj(creditCardsList) {
                 creditCardHolder: card.billingAddress.firstName + " " + card.billingAddress.lastName,
                 maskedCreditCardNumber: Resource.msgf("credit.card.masked.value", "payment", null, card.lastFourDigits),
                 creditCardType: card.type,
+                creditCardLastFourDigits: card.lastFourDigits,
                 creditCardExpirationMonth: card.expirationMonth,
                 creditCardExpirationYear: card.expirationYear,
-                UUID: card.id
+                UUID: card.id,
+                isDefaultPayment: card.isDefault,
+                billingAddress: getBillingAddressObj(card)
             };
         });
+
+        // Filters the default payment card
+        var defaultPayment = creditCardsList.filter(function (card) {
+            return card.isDefaultPayment;
+        });
+
+        // if no default payment card set, then mark the first paymant card in the list as default.
+        if (creditCardsList.length > 0 && defaultPayment.length == 0) {
+            creditCardsList[0].isDefaultPayment = true;
+        }
     } catch (error) {
         Logger.error("Error occurred while building request body for cancel authorization service. Error {0}, Stack Trace:{1}", error.message, error.stack);
         creditCardsList = [];
@@ -151,7 +164,78 @@ function getCreditCardsListObj(creditCardsList) {
 
     return creditCardsList;
 }
+
+/**
+ * Returns the billing address associated with the GAP credit card response by manipulating attributes to match the SFRA format
+ * @param {Object} card
+ * @returns {Object}
+ */
+function getBillingAddressObj(card) {
+    var billingAddress = null;
+    var billingAddressRaw = card.billingAddress;
+
+    if (billingAddressRaw) {
+        billingAddress = {
+            addressId: billingAddressRaw.addressId,
+            firstName: billingAddressRaw.firstName,
+            lastName: billingAddressRaw.lastName,
+            address1: billingAddressRaw.addressLine1,
+            address2: billingAddressRaw.addressLine2,
+            city: billingAddressRaw.city,
+            stateCode: addressHelper.getPrefectureName(billingAddressRaw.state),
+            countryCode: billingAddressRaw.countryCode,
+            postalCode: billingAddressRaw.zipCode,
+            phone: billingAddressRaw.dayPhone
+        };
+    }
+
+    return billingAddress;
+}
+
+/**
+ * Creates and sends GAP credit card update request
+ * @param {sfraRequest} req
+ * @param {SfraFormAddress} addressFields
+ * @returns {Object}
+ */
+function updateCreditCard(req, addressFields) {
+    var countryCode = addressFields.country.value.toUpperCase() || Site.getCustomPreferenceValue("countryCode").value;
+
+    // Credit card object to send to save credit card service call
+    var creditCardObj = {
+        expirationMonth: req.form.creditCardExpirationMonth || "",
+        expirationYear: req.form.creditCardExpirationYear || "",
+        billingAddress: {
+            firstName: addressFields.firstName.value || "",
+            lastName: addressFields.lastName.value || "",
+            addressLine1: addressFields.address1.value || "",
+            addressLine2: addressFields.address2.value || "",
+            city: addressFields.city.value || "",
+            zipCode: addressFields.postalCode.value || "",
+            state: addressHelper.getPrefectureCode(addressFields),
+            countryCode: countryCode,
+            dayPhone: addressFields.phone.value || "",
+            isGuest: !req.currentCustomer.raw.authenticated
+        }
+    };
+
+    // Response object from update credit card service call
+    var updateResponse = creditCardServices.updateCreditCard(req.form.addressId, creditCardObj, req.form.storedPaymentUUID);
+
+    if (updateResponse.error) {
+        Logger.error(updateResponse.error.message);
+
+        return null;
+    }
+
+    return {
+        valid : true,
+        result: updateResponse.parseJSON()
+    };
+}
+
 module.exports = {
     saveCreditCard: saveCreditCard,
+    updateCreditCard: updateCreditCard,
     getCreditCardsList: getCreditCardsList
 };

@@ -71,7 +71,52 @@ function getCreditCardsList(countryCode) {
     }
 }
 
+/**
+ * Makes a HTTP call to GAP profile credit card service to update a existing credit card info
+ *
+ * @param {String} addressId
+ * @param {Object} creditCardObj
+ * @param {String} creditCardID
+ * @returns
+ */
+function updateCreditCard(addressId, creditCardObj, creditCardID) {
+    // Check the credit card object and prevents the HTTP call if the object is empty
+    if (empty(creditCardObj)) {
+        return { error: true };
+    }
+
+    try {
+        var SEPARATOR = "/";
+        var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
+
+        // HTTP Method Override. Allows POST to be implemented as PATCH.
+        headers["X-HTTP-Method-Override"] = APIConstants.HTTPMethodPATCH;
+
+        if (empty(headers)) {
+            return { error: true };
+        }
+
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+        var path = SEPARATOR + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT
+            + SEPARATOR + creditCardID + APIConstants.ADDRESS_SERVICE_ENDPOINT + SEPARATOR + addressId;
+
+        // HTTP Patch call to GAP profile credit card service
+        return GapServicesManager.post(APIConstants.CC_SAVE_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({ body: creditCardObj });
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
 module.exports = {
     saveCreditCard: saveCreditCard,
+    updateCreditCard: updateCreditCard,
     getCreditCardsList: getCreditCardsList
 };

@@ -31,6 +31,10 @@ module.exports = {
     OAUTH_REFRESH_TOKEN_GRANT_TYPE: "refresh_token",
     OAUTH_TOKEN_APP_NAME: "SFCCGapJP",
 
+    //HTTP Methods
+    HTTPMethodPATCH: "PATCH",
+    HTTPMethodPOST: "POST",
+
     // content-types
     CONTENT_TYPE_URLENCODED: "application/x-www-form-urlencoded",
     CONTENT_TYPE_JSON: "application/json",

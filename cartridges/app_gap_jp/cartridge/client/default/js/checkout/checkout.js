@@ -188,6 +188,12 @@ var scrollAnimate = require("base/components/scrollAnimate");
                                 // enable the next:Payment button here
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
                                 shippingHelpers.methods.shippingFormResponse(defer, data);
+
+                                if (data.customer.paymentCardListError) {
+                                    $(".error-message").show();
+                                    $(".error-message-text").text(data.customer.paymentCardListError);
+                                    scrollAnimate($(".error-message"));
+                                }
                             },
                             error: function (err) {
                                 // enable the next:Payment button here
@@ -253,14 +259,27 @@ var scrollAnimate = require("base/components/scrollAnimate");
                                     return defer;
                                 }
 
-                                var $savedPaymentInstrument = $(".saved-payment-instrument" +
-                                    ".selected-payment"
-                                );
+                                var $savedPaymentInstrument = $(".saved-payment-instrument.selected-payment");
+
+                                // selected credit card data
+                                var ccNumber = $savedPaymentInstrument.data("card-number");
+                                var creditCardType = $savedPaymentInstrument.data("card-type");
+                                var expirationMonth = $savedPaymentInstrument.data("expiry-month");
+                                var expirationYear = $savedPaymentInstrument.data("expiry-year");
+                                var addressID = $savedPaymentInstrument.data("address-id");
+                                var selectedAddressID = $("#billingAddressSelector option:selected").val();
+                                var updatePaymentCard = addressID !== selectedAddressID;
+
+                                // if selected address and payment card address are different, update payment card info
+                                if (updatePaymentCard) {
+                                    paymentForm += "&updatePaymentCard=" + updatePaymentCard + "&addressId=" + addressID;
+                                }
 
                                 paymentForm += "&storedPaymentUUID=" +
                                     $savedPaymentInstrument.data("uuid");
 
-                                paymentForm += "&securityCode=" + cvvCode;
+                                paymentForm += "&securityCode=" + cvvCode + "&creditCardNumber=" + ccNumber + "&creditCardType=" + creditCardType +
+                                            "&creditCardExpirationYear=" + expirationYear + "&creditCardExpirationMonth=" + expirationMonth;
                             }
                         }
                     }

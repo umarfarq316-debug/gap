@@ -112,6 +112,7 @@ module.exports = {
             ".address-selector-block .btn-add-new, .shipping-summary .edit-button",
             function () {
                 displayOrHideCheckoutNextButton(false);
+                $("#billingState").attr("required", "required");
             }
         );
     },

@@ -26,19 +26,7 @@ var Resource = require("dw/web/Resource");
  */
 server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
     var gapCreditCardsList = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
-    var creditCardsList = gapCreditCardsList.creditCardsList;
-
-    // Add card type images
-    if (gapCreditCardsList.valid && creditCardsList && creditCardsList.length > 0) {
-        Object.keys(creditCardsList).forEach(function (key) {
-            creditCardsList[key].cardTypeImage =  {
-                src: URLUtils.staticURL("/images/" +
-                    creditCardsList[key].creditCardType.toLowerCase().replace(/\s/g, "") +
-                    "-dark.svg"),
-                alt: creditCardsList[key].creditCardType
-            };
-        });
-    }
+    var creditCardsList = require("~/cartridge/scripts/helpers/creditCardsHelper").addImagesToCreditCards(gapCreditCardsList.creditCardsList);
 
     res.render("account/payment/payment", {
         error: !gapCreditCardsList.valid,

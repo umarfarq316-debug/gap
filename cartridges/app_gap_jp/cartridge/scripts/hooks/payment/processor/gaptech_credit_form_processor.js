@@ -1,5 +1,10 @@
 "use strict";
 
+//API Includes
+var PaymentInstrument = require("dw/order/PaymentInstrument");
+var PaymentMgr = require("dw/order/PaymentMgr");
+
+// Script modules
 var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 
 /**
@@ -10,7 +15,6 @@ var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
  * @returns {Object} an object that has error information or payment information
  */
 function processForm(req, paymentForm, viewFormData) {
-    var array = require("*/cartridge/scripts/util/array");
 
     var viewData = viewFormData;
     var creditCardErrors = {};
@@ -69,17 +73,23 @@ function processForm(req, paymentForm, viewFormData) {
         && req.currentCustomer.raw.authenticated
         && req.currentCustomer.raw.registered
     ) {
-        var paymentInstruments = req.currentCustomer.wallet.paymentInstruments;
-        var paymentInstrument = array.find(paymentInstruments, function (item) {
-            return viewData.storedPaymentUUID === item.UUID;
+        var paymentMethod = PaymentMgr.getPaymentMethod(PaymentInstrument.METHOD_CREDIT_CARD);
+        var allPaymentCards = paymentMethod ? paymentMethod.getActivePaymentCards().toArray() : [];
+
+        // get the equivalent sfcc payment card type for the the GAP credit card service card type
+        var gapCreditCardType = allPaymentCards.filter(function (paymentCard) {
+            var requestedCardType = req.form.creditCardType;
+            var gapCardType = "gapTechID" in paymentCard.custom && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
+
+            return  requestedCardType == gapCardType || requestedCardType == paymentCard.cardType.toUpperCase();
         });
 
-        viewData.paymentInformation.cardNumber.value = paymentInstrument.creditCardNumber;
-        viewData.paymentInformation.cardType.value = paymentInstrument.creditCardType;
+        viewData.paymentInformation.cardNumber.value = req.form.creditCardNumber;
+        viewData.paymentInformation.cardType.value = gapCreditCardType.length > 0 ? gapCreditCardType[0].cardType : "";
         viewData.paymentInformation.securityCode.value = req.form.securityCode;
-        viewData.paymentInformation.expirationMonth.value = paymentInstrument.creditCardExpirationMonth;
-        viewData.paymentInformation.expirationYear.value = paymentInstrument.creditCardExpirationYear;
-        viewData.paymentInformation.creditCardToken = paymentInstrument.raw.creditCardToken;
+        viewData.paymentInformation.expirationMonth.value = Number(req.form.creditCardExpirationMonth);
+        viewData.paymentInformation.expirationYear.value = Number(req.form.creditCardExpirationYear);
+        viewData.paymentInformation.creditCardToken = req.form.storedPaymentUUID;
     }
 
     return {
