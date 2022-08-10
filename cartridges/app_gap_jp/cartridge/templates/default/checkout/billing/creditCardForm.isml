@@ -109,6 +109,7 @@
                 <isprint value=${creditFields.securityCode.attributes} encoding="off"/>
                 aria-describedby="securityCodeInvalidMessage"
                 data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
+                data-invalid-code="${Resource.msg('error.invalid.security.code','creditCard',null)}"
                 >
 
             <label class="form-control-label" for="securityCode">${Resource.msg('field.credit.card.security.code','creditCard',null)}</label>
