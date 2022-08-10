@@ -4,7 +4,7 @@ var customerHelpers = require("base/checkout/customer");
 var addressHelpers = require("./address");
 var shippingHelpers = require("./shipping");
 var billingHelpers = require("./billing");
-var summaryHelpers = require("base/checkout/summary");
+var summaryHelpers = require("./summary");
 var formHelpers = require("base/checkout/formErrors");
 var scrollAnimate = require("base/components/scrollAnimate");
 
@@ -411,16 +411,34 @@ var scrollAnimate = require("base/components/scrollAnimate");
                     members.nextStage();
                 });
 
+                var checkoutContainerLeft = $(".container-heading, .checkout-container, .simplified-footer");
                 $(document).on("click", ".order-summary-header .toggle-arrow", function () {
                     if ($(this).hasClass("down-arrow")) {
                         $(this).removeClass("down-arrow").addClass("up-arrow");
                         $(".summary").show();
-                        $(".container-heading, .checkout-container").hide();
+                        checkoutContainerLeft.hide();
                     } else {
                         $(this).addClass("down-arrow").removeClass("up-arrow");
                         $(".summary").hide();
-                        $(".container-heading, .checkout-container").show();
+                        checkoutContainerLeft.show();
                     }
+                });
+
+                //Collapse the summary section
+                $("body").on("click", ".continue-checkout-btn", function (e) {
+                    e.preventDefault();
+                    $(".order-summary-header .toggle-arrow").addClass("down-arrow").removeClass("up-arrow");
+                    $(".summary").hide();
+                    checkoutContainerLeft.show();
+                    $("html, body").animate({
+                        scrollTop: $(".simplified-header").offset().top
+                    });
+                });
+
+                //Scrolls the user to focus the promo code input field
+                $("body").on("click", ".order-summary-main .add-promo-code", function (e) {
+                    e.preventDefault();
+                    $(".promo-code-input input").trigger("focus");
                 });
 
                 //

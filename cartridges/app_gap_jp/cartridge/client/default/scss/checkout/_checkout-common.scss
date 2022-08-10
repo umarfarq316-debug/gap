@@ -109,16 +109,22 @@
     }
 
     .summary {
-        border: 0;
-
         @include media-breakpoint-down(lg) {
             display: none;
             padding: 0;
         }
 
         .card {
+            border: 0;
+            box-shadow: rem-calc(0 2 10) $bright-gray;
+
             @include media-breakpoint-down(lg) {
                 margin: 0;
+                border: 0;
+                box-shadow: none;
+            }
+
+            .promos-coupons {
                 border: 0;
             }
         }
@@ -138,7 +144,7 @@
                 width: 90%;
                 background-color: $white;
                 padding: rem-calc(12 30);
-                margin: rem-calc(0 16);
+                margin: rem-calc(0 16 20);
             }            
         }
     }
@@ -191,6 +197,12 @@
                     background-color: $lavender-gray;
                 }
             }
+
+            .product-line-item {
+                &::before {
+                    border-bottom: rem-calc(1) solid $athens-gray;
+                }
+            }
         }
 
         .checkout-coupon-block {
@@ -232,6 +244,10 @@
         }
 
         .product-line-item-details {
+            overflow-y: auto;
+            overflow-x: hidden;
+            min-height: rem-calc(145);
+
             .item-image {
                 margin-right: rem-calc(8);
             }
@@ -240,17 +256,46 @@
                 width: 100%;
 
                 .line-item-name {
+                    color: $nero;
+                    line-height: rem-calc(20);
                     white-space: normal;
                 }
 
                 .attribute-name {
-                    width: rem-calc(46);
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    width: rem-calc(55);
                     display: inline-block;
                     margin-right: rem-calc(4);
                 }
 
+                .attribute-value {
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                }
+
                 .line-item-divider {
-                    margin: rem-calc(8 0 4);
+                    margin: rem-calc(0 0 4);
+                }
+
+                .line-item-quantity {
+                    margin-bottom: rem-calc(4);
+                }
+
+                .promo-text {
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                }
+
+                .call-out-message {
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    width: 65%;
+                    margin-left: rem-calc(25);
                 }
             }
 
@@ -258,11 +303,18 @@
                 display: flex;
 
                 .qty-card-quantity-label {
-                    width: rem-calc(46);
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    width: rem-calc(55);
                     margin-right: rem-calc(8);
+                    text-transform: capitalize;
                 }
 
                 .qty-card-quantity-count {
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
                     font-weight: normal;
                 }
             }
@@ -271,8 +323,29 @@
                 display: flex;
 
                 .line-item-price-info {
-                    width: rem-calc(46);
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    width: rem-calc(55);
                     margin-right: rem-calc(8);
+                }
+
+                .now-label {
+                    margin-left: rem-calc(12);
+
+                    @include media-breakpoint-down(lg) {
+                        margin-left: 0;
+                    }
+                }
+
+                .strike-through {
+                    margin-left: rem-calc(13);
+                    margin-right: 0;
+                    white-space: nowrap;
+
+                    @include media-breakpoint-down(lg) {
+                        margin-left: 0;
+                    }
                 }
             }
 
@@ -285,6 +358,26 @@
             .line-item-total-price {
                 display: flex;
                 justify-content: space-between;
+
+                .line-item-total-text {
+                    color: $davy;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    font-weight: normal;
+                    text-transform: capitalize;
+                }
+
+                .price {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+
+                .pricing {
+                    color: $nero;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                }
             }
         }
     }
@@ -301,6 +394,7 @@
                 font-size: rem-calc(16);
                 line-height: rem-calc(22);
                 font-weight: normal;
+                text-transform: capitalize;
             }
         }
 
@@ -310,6 +404,18 @@
                 line-height: rem-calc(22);
                 font-weight: 600;
             }
+        }
+
+        .grand-total {
+            border-top: rem-calc(1) solid $athens-gray;
+
+            .summary-total {
+                margin-top: rem-calc(16);
+            }
+        }
+
+        .shipping-discount {
+            margin-bottom: rem-calc(14);
         }
     }
 
@@ -442,11 +548,18 @@
 
         .svg-bg-icon-bag {
             @include media-breakpoint-down(lg) {
-                margin-right: rem-calc(10);
+                margin-right: rem-calc(5);
             }
         }
 
-        .card-header-custom,
+        .card-header-custom {
+            @include media-breakpoint-down(lg) {
+                margin-right: rem-calc(3);
+                font-size: rem-calc(16);
+                line-height: rem-calc(22);
+            }
+        }
+        
         .grand-total-label {
             font-size: rem-calc(16);
             line-height: rem-calc(22);

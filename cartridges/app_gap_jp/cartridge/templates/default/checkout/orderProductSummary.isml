@@ -33,11 +33,5 @@
                 </div>
             </isloop>
         </div>
-        <div class="checkout-coupon-block">
-            <isinclude template="cart/cartPromoCode" />
-            <div class="coupons-and-promos">
-                <isinclude template="cart/cartCouponDisplay" />
-            </div>
-        </div>
     </div>
 </div>

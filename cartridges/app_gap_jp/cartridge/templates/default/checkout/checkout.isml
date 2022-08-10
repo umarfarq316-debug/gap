@@ -18,7 +18,7 @@
     </isif>
     <div class="row d-sm-none contain order-summary-header">
         <div class="col-12 order-summary-main">
-            <div class="card-header order-summary-title">
+            <div class="col-6 card-header order-summary-title">
                 <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
                     <isinlinesvg svg_src="icon-bag" svg_width="14" />
                 </span>
@@ -31,7 +31,9 @@
             </div>
             <span class="grand-total-price">
                 <p class="tax-text">${Resource.msg("cart.total.tax", "cart", null)}</p>
-                <isprint value="${pdict.order.totals.subTotal}" />
+                <p class="merchant-total">
+                    <isprint value="${pdict.order.totals.subTotal}" />
+                </p>
                 <p class="add-promo-code">${Resource.msg("cart.add.promo.code", "cart", null)}</p>
                 <div class="svg-icon svg-bg-icon-arrow-black down-arrow toggle-arrow"></div>
             </span>
@@ -172,6 +174,13 @@
                     <hr class="line-item-divider">
 
                     <isinclude template="checkout/orderProductSummary" />
+                    <div class="promos-coupons">
+                        <isinclude template="cart/cartPromoCode" />
+                        <div class="coupons-and-promos">
+                            <isinclude template="cart/cartCouponDisplay" />
+                        </div>
+                    </div>
+                    <hr class="line-item-divider">
                     <div class="card-body order-total-summary">
                         <isinclude template="checkout/orderTotalSummary" />
                     </div>

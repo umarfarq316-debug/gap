@@ -53,6 +53,85 @@
     }
 }
 
+.data-checkout-stage {
+    .order-product-summary {
+        .product-line-item-details {
+            .item-attributes {
+                .line-item-name {
+                    color: $ivory;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 400;
+                }
+
+                .attribute-name,
+                .attribute-value {
+                    color: $warm-gray;
+                }
+
+                .qty-card-quantity-label,
+                .line-item-price-info,
+                .line-item-total-text {
+                    color: $warm-gray;
+                }
+            }
+
+            .line-item-total-price {
+                .pricing {
+                    color: $ivory;
+                }
+            }
+        }
+    }
+
+    .order-summary-heading {
+        .card-header-custom {
+            color: $onyx;
+        }
+    }
+
+    .summary {
+        .continue-checkout-btn {
+            color: $ivory;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+            font-weight: 600;
+        }
+    }
+
+    .order-total-summary {
+        .start-lines {
+            .order-receipt-label {
+                color: $ivory;
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+                font-weight: 700;
+
+                span {
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    margin-left: rem-calc(4);
+                }
+            }
+        }
+
+        .end-lines {
+            .sub-total,
+            .shipping-discount-total {
+                color: $ivory;
+                font-weight: 700;
+            }
+
+            .grand-total-sum {
+                color: $ivory;
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+                font-weight: 700;
+            }
+        }
+    }
+}
+
 .checkout-page {
     .credit-card-form {
         .security-code-field {
