@@ -220,12 +220,19 @@
         padding: rem-calc(8 16);
         display: inline-block;
         width: auto;
+        text-transform: none;
 
         &:hover {
             color: $tundora;
             text-decoration: none;
         }
     }
+    
+    .data-checkout-stage[data-checkout-stage="payment"] [data-address-mode="new"] {
+        .btn-add-new {
+            display: block;
+        }
+    } 
 
     .back-btn-same-as-shipping {
         border: 0;
@@ -448,5 +455,116 @@
         .total-order-review {
             padding-top: rem-calc(16);
         }
+    }
+}
+
+// Styling for saved credit cards section
+.credit-card-selection-new {
+    .saved-credit-card-type {
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .saved-credit-card-number,
+    .saved-credit-card-expiration-date {
+        font-size: rem-calc(12);
+        color: $davy;
+    }
+
+    .card-image {
+        display: inline-block;
+        width: rem-calc(45);
+    }
+
+    .security-code-input {
+        display: none;
+
+        .form-control-label {
+            display: none;
+        }
+    }
+
+    .form-card-number,
+    .saved-payment-security-code {
+        &::placeholder {
+            color: $davy;
+            background-color: transparent;
+            text-indent: rem-calc(10);
+            font-weight: 400;
+        }
+    }
+
+    //reset the 'Enter Security Code' input styling
+    .form-control:not(.addressSelector):not(:invalid) { // stylelint-disable-line
+        background-image: none;
+        border-color: initial;
+        padding: rem-calc(8 8 8 16);
+        color: $davy;
+    }
+
+    .saved-payment-custom-control-label {
+        display: none;
+    }
+
+    .saved-payment-custom-group {
+        position: absolute;
+        display: inline-block;
+        left: rem-calc(25);
+    }
+
+    .saved-payment-information {
+        margin: 0;
+    }
+
+    .btn-choose-saved-cards {
+        margin-left: rem-calc(16);
+
+        @include media-breakpoint-up(md) {
+            margin-left: 0;
+        }
+    }
+}
+
+// Styling for selected credit card
+.saved-payment-instrument {
+    background-color: $white;
+    padding: rem-calc(16 24 16 56);
+    border: 1px solid $lavender-gray;
+    border-radius: rem-calc(4);
+    -moz-border-radius: rem-calc(4);
+    box-shadow: 0 4px 8px $black;
+    margin-bottom: rem-calc(10);
+
+    .saved-payment-custom-input {
+        accent-color: $white;
+    }
+
+    &.selected-payment {
+        border-color: $venice-blue;
+
+        .saved-payment-custom-input {
+            accent-color: $tropaz;
+        }
+
+        .security-code-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .info-icon {
+            display: flex;
+            order: 2;
+            padding-left: rem-calc(15);
+        }
+    }
+}
+
+.saved-payment-security-code {
+    width: 80%;
+    order: 1;
+
+    @include media-breakpoint-up(md) {
+        width: 30%;
     }
 }

@@ -1,5 +1,9 @@
 <isset name="creditFields" value="${pdict.forms.billingForm.creditCardFields}" scope="page"/>
 
+<label class="summary-section-label" for="billingAddressSelector">
+    <isprint value="${Resource.msg('heading.billing.card.details', 'checkout', null)}" encoding="on" />
+</label>
+
 <!--- Hidden input for credit card type --->
 <input type="hidden" class="form-control" id="cardType"
     name="${creditFields.cardType.htmlName}"
@@ -13,7 +17,7 @@
             "
         >
             <div class="card-number-wrapper">
-                <input type="text" class="form-control cardNumber" id="cardNumber"
+                <input type="text" class="form-control cardNumber form-card-number" id="cardNumber"
                     placeholder="${Resource.msg('field.credit.card.number','creditCard',null)}"
                     value="${pdict.order.billing.payment.selectedPaymentInstruments
                         && pdict.order.billing.payment.selectedPaymentInstruments.length > 0
@@ -136,18 +140,16 @@
     </div>
 </div>
 
-<div class="row">
-    <div class="col">
-        <isif condition="${pdict.customer.registeredUser}">
-            <div class="save-credit-card custom-control custom-checkbox mt-2">
-                <input type="checkbox" class="custom-control-input" id="saveCreditCard" name="${creditFields.saveCard.htmlName}" value="true" checked>
-                <label class="custom-control-label" for="saveCreditCard">
-                    ${creditFields.saveCard.label}
-                </label>
-            </div>
-            <button type="btn" class="d-none">
-                <isprint value="${Resource.msg("checkout.billing.choose.saved.card", "checkout", null)}" encoding="on" />
-            </button>
-        </isif>
-    </div>
+<div class="row align-items-center">
+    <isif condition="${pdict.customer.registeredUser}">
+        <div class="col-sm-12 col-md-5 save-credit-card custom-control custom-checkbox mt-2">
+            <input type="checkbox" class="custom-control-input" id="saveCreditCard" name="${creditFields.saveCard.htmlName}" value="true" checked>
+            <label class="custom-control-label" for="saveCreditCard">
+                ${creditFields.saveCard.label}
+            </label>
+        </div>
+        <button type="btn" class="col-sm-12 col-md-3 btn btn-block btn-choose-saved-cards cancel-new-payment btn-add-new btn-outline-primary">
+            <isprint value="${Resource.msg("checkout.billing.choose.saved.card", "checkout", null)}" encoding="on" />
+        </button>
+    </isif>
 </div>

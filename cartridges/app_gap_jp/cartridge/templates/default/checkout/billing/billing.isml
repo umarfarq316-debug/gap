@@ -29,9 +29,6 @@
             <!-------------------------------------------------------------------------->
             <!-- Payment Options                                                      -->
             <!-------------------------------------------------------------------------->
-            <label class="form-control-label summary-section-label" for="billingAddressSelector">
-                <isprint value="${Resource.msg('heading.billing.card.details', 'checkout', null)}" encoding="on" />
-            </label>
             <fieldset>
                 <isinclude template="checkout/billing/paymentOptions" />
             </fieldset>
