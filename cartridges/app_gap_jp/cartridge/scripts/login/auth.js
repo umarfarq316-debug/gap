@@ -15,6 +15,11 @@ var sessionHelper = require("*/cartridge/scripts/helpers/sessionHelper");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var ApiConstants = require("*/cartridge/scripts/APIConstants");
 var Enums = require("*/cartridge/scripts/helpers/enum");
+var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+
+var activeBrandID = BrandHelper.getActiveBrandId();
+var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
+var brandCode = brandCodeMap && brandCodeMap[activeBrandID] ? brandCodeMap[activeBrandID] : Enums.Brand.BRAND_CODE_DEFAULT;
 
 module.exports = {
     /**
@@ -331,7 +336,7 @@ module.exports = {
             "zipCode": registrationFormObj.form.customer.postalCode.value,
             "phoneNumber": "",
             "phoneType": "",
-            "registrationBrand": registrationFormObj.form.customer.brand.value,
+            "registrationBrand": brandCode,
             "marketCode": "JP",
             "accountType": "WEB",
             "locale":"ja_JP",

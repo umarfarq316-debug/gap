@@ -31,6 +31,10 @@ $icon-visa: "data:image/svg+xml,%3Csvg width='40' height='13' viewBox='0 0 40 13
     @extend %svg-icon;
 }
 
+.svg-bg-icon-checkmark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.41 12.71'%3E%3Cpath d='m16.71.71-11 11-5-5' style='fill:none;stroke:%23c5c7d0;stroke-linejoin:round;stroke-width:2px'/%3E%3C/svg%3E");
+}
+
 .svg-bg-icon-close {
     background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 6L6 18' stroke='%23404040' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3Cpath d='M6 6L18 18' stroke='%23404040' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E");
 }

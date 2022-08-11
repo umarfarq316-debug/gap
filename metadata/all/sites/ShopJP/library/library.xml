@@ -12306,4 +12306,23 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="body" xml:lang="x-default">By clicking the "Place Order" button, you confirm that you have read, understand, and accept our &lt;a href=""&gt;Terms of Use&lt;/a&gt;, &lt;a href=""&gt;Terms of Sale&lt;/a&gt; , &lt;a href=""&gt;Privacy Policy&lt;/a&gt; , and &lt;a href=""&gt;Return Policy&lt;/a&gt; .</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="password-guidelines">
+        <display-name xml:lang="x-default">password-guidelines</display-name>
+        <description xml:lang="x-default">Password guidelines</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">
+                &lt;h4&gt;Password must include:&lt;/h4&gt;&#13;
+                    &lt;ul&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;8 to 24 characters&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;A number&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;A lowercase letter&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;An uppercase letter&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;A special character (- “ @ # $ % ^ &amp; * ( ) _ +)&lt;/li&gt;&#13;
+                &lt;/ul&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
 </library>

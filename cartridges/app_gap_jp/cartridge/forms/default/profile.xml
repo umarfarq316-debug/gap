@@ -37,19 +37,6 @@
            range-error="error.message.between5and10"
            missing-error="address.zipcode.missing"
            parse-error="error.message.parse.zip"/>
-
-		<field 
-			formid="brand"
-			label="label.input.brand.profile"
-			mandatory="true"
-			missing-error="error.message.required"
-			parse-error="error.message.parse.brand.profile.form"
-			type="string">
-			<options>
-				<option optionid="GAP" label="label.input.brand.gap.profile" value="GP"/>
-				<option optionid="BR" label="label.input.brand.br.profile" value="BR"/>
-			</options>
-		</field>
 	</group>
 
 	<group formid="login">

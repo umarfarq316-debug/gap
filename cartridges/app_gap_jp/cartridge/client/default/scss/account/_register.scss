@@ -3,6 +3,11 @@
     align-items: center;
     margin-top: rem-calc(24);
 
+
+    @include media-breakpoint-down(lg) {
+        padding-left: rem-calc(16);
+    }
+
     .arrow-link {
         color: $tundora;
         font-size: rem-calc(12);
@@ -16,10 +21,19 @@
 
     .register-form {
         background-color: $white;
-        padding: rem-calc(24 48);
+        padding: rem-calc(16 16 24);
         box-shadow: inset 1px 0 0 $light-bg,
             inset -1px 0 0 $light-bg,
             inset 0 1px 0 $light-bg;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem-calc(24 48);
+        }
+    }
+
+    .back-to-login,
+    .register-form {
+        max-width: calc(100vw - rem-calc(32));
     }
 
     .registration-heading {
@@ -40,10 +54,186 @@
     }
 
     .form-control-label {
+        visibility: hidden;
+    }
+
+    .form-group {
+        margin: rem-calc(8) 0;
+
+        @include media-breakpoint-up(lg) {
+            margin: rem-calc(16) 0;
+        }
+
+        input {
+            &:not(:placeholder-shown),
+            &:focus {
+                ~ .form-control-label {
+                    visibility: visible;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    color: $davy;
+                    top: rem-calc(30);
+                }
+
+                ~ .confirm-pass-label {
+                    top: rem-calc(-8);
+                }
+
+                ~ .form-zip-label {
+                    @include media-breakpoint-down(lg) {
+                        top: rem-calc(46);
+                    }
+                }
+            }
+
+            &:focus {
+                &::placeholder {
+                    visibility: hidden;
+                }
+            }
+
+            &::placeholder {
+                color: $tundora;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .required {
+        label {
+            &::after {
+                content: "*";
+                display: inline-block;
+                width: rem-calc(5);
+            }
+        }
+    }
+
+    .email-form-field {
+        @include media-breakpoint-down(lg) {
+            margin-bottom: rem-calc(32);
+        }
+    }
+
+    .form-control-label-main {
+        position: static;
         font-size: rem-calc(16);
         line-height: rem-calc(24);
         font-weight: 500;
-        position: static;
-        margin: rem-calc(16) 0;
+        padding-bottom: rem-calc(8);
+    }
+
+    .split-fields {
+        input {
+            &:not(:placeholder-shown),
+            &:focus {
+                ~ .form-control-label {
+                    top: rem-calc(-8);
+                    left: rem-calc(40);
+                }
+            }
+        }
+    }
+
+    .zip-form-group,
+    .split-fields {
+        @include media-breakpoint-down(lg) {
+            padding-top: rem-calc(16);
+        }
+    }
+
+    .zip-form-group {
+        @include media-breakpoint-down(lg) {
+            margin-bottom: 0;
+        }
+    }
+
+    .privacy-policy {
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        color: $nero;
+    }
+
+    .btn-primary {
+        background-color: $prussian-blue;
+    }
+
+    .card-summary {
+        background-color: $white;
+        box-shadow: 0 2px 10px $bright-gray;
+        border: 0;
+        margin-top: rem-calc(24);
+    
+        .card-header {
+            padding: rem-calc(16 0);
+            margin: 0 rem-calc(16);
+            background-color: $white;
+            border-bottom: 0;
+            box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+    
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(32 0 24);
+                margin: 0 rem-calc(48);
+            }
+        }
+    }
+
+    .email-card {
+        padding: rem-calc(24 0 32 48);
+    }
+
+    .card-header-custom {
+        font-size: rem-calc(19);
+        line-height: rem-calc(32);
+        color: $tundora;
+    }
+
+    .card-header-custom {
+        display: flex;
+        align-items: center;
+    }
+
+    .svg-icon {
+        margin-right: rem-calc(16);
+    }
+
+    .svg-icon-checkmark-green {
+        height: rem-calc(32);
+        margin-right: rem-calc(11);
+    }
+
+    .link-to-account {
+        width: calc(100% - rem-calc(96));
+        margin: rem-calc(16) auto;
+    }
+
+    .link-continue {
+        width: calc(100% - rem-calc(48));
+    }
+
+}
+
+.password-guidelines {
+    color: $tundora;
+
+    @include media-breakpoint-down(lg) {
+        margin-bottom: rem-calc(16);
+    }
+
+    h4 {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        font-weight: 400;
+        margin: rem-calc(8) 0 rem-calc(4) 0;
+    }
+
+    li {
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        margin-bottom: rem-calc(4);
+        background-repeat: no-repeat;
+        background-position: left;
+        background-size: rem-calc(10);
+        padding-left: rem-calc(20);
     }
 }

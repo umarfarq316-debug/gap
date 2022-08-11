@@ -1,0 +1,25 @@
+.password-guidelines {
+    color: $onyx;
+}
+
+.account-register {
+    .registration {
+        .btn-primary {
+            background-color: $black;
+            border-radius: 0;
+        }
+    }
+
+    .container {
+        .link-to-account {
+            background-color: $black;
+            border-radius: 0;
+        }
+    }
+
+    .link-continue {
+        .btn {
+            border-radius: 0;
+        }
+    }
+}

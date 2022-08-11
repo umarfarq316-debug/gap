@@ -1,131 +1,160 @@
-<a href="${URLUtils.url("Login-Show")}" class="btn btn-outline-primary">
-    <isprint value="${Resource.msg('create.account.back.link', 'account', null)}" encoding="on" />
-</a>
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="container">
+    <div class="row">
+        <div class="back-to-login col-12 col-md-7 mx-auto g-0">
+            <a href="${URLUtils.url("Login-Show")}" class="arrow-link">
+                <isinlinesvg svg_src="icon-left" svg_width="11"/>
+                ${Resource.msg('back.to.login','account',null)}
+            </a>
+        </div>
+        <div class="col-12 col-md-7 mx-auto register-form">
+            <div class="registration-heading bxsh-bottom d-flex align-items-center">
+                <h2>${Resource.msg('page.heading.registration','registration',null)}</h2>
+                <span>${Resource.msg('label.required.fields','forms',null)}</span>
+            </div>
+            <form
+                action="${pdict.createAccountUrl}"
+                class="registration"
+                method="POST"
+                name="${pdict.profileForm.htmlName}"
+                >
+                <div class="form-group email-form-field <isif condition="${!!pdict.profileForm.customer.email.mandatory === true}">required</isif>">
+                    <label class="form-control-label-main" for="registration-form-email">
+                        <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="registration-form-email"
+                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
+                        data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+                        aria-describedby="form-email-error"
+                        placeholder="${Resource.msg('placeholdertext.form.register','forms',null)} <isif condition="${!!pdict.profileForm.customer.email.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                        <isprint value=${pdict.profileForm.customer.email.attributes} encoding="off" />>
+                    <label class="form-control-label" for="registration-form-email">
+                        ${Resource.msg('placeholdertext.form.register','forms',null)}
+                    </label>
+                    <div class="invalid-feedback" id="form-email-error"></div>
+                </div>
 
-<form
-    action="${pdict.createAccountUrl}"
-    class="registration"
-    method="POST"
-    name="${pdict.profileForm.htmlName}"
-    >
-    <div class="form-group <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
-        <label class="form-control-label" for="registration-form-fname">
-            <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
-        </label>
-        <input
-            type="text"
-            class="form-control"
-            id="registration-form-fname"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
-            aria-describedby="form-fname-error"
-            <isprint value=${pdict.profileForm.customer.firstname.attributes} encoding="off" />>
-        <div class="invalid-feedback" id="form-fname-error"></div>
+                <div class="form-group <isif condition="${!!pdict.profileForm.login.password.mandatory === true}">required</isif>">
+                    <label class="form-control-label-main" for="registration-form-password">
+                        <isprint value="${pdict.profileForm.login.password.label}" encoding="htmlcontent" />
+                    </label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="registration-form-password"
+                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
+                        aria-describedby="form-password-error"
+                        autocomplete="off"
+                        placeholder="${Resource.msg('form.placeholdertext.password','forms',null)} <isif condition="${!!pdict.profileForm.login.password.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                        <isprint value=${pdict.profileForm.login.password.attributes} encoding="off" />>
+                    <label class="form-control-label" for="registration-form-password">
+                        ${Resource.msg('form.placeholdertext.password','forms',null)}
+                    </label>
+                    <div class="invalid-feedback" id="form-password-error"></div>
+                </div>
+
+                <div class="password-guidelines">
+                    <iscontentasset aid="password-guidelines" />
+                </div>
+
+                <div class="form-group <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">required</isif>">
+                    <label class="form-control-label-main d-none" for="registration-form-password-confirm">
+                        <isprint value="${pdict.profileForm.login.passwordconfirm.label}" encoding="htmlcontent" />
+                    </label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="registration-form-password-confirm"
+                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
+                        aria-describedby="form-password-confirm-error"
+                        placeholder="${Resource.msg('form.placeholdertext.password.confirm','forms',null)} <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                        autocomplete="off"
+                        <isprint value=${pdict.profileForm.login.passwordconfirm.attributes} encoding="off" />>
+                    <label class="form-control-label confirm-pass-label" for="registration-form-password-confirm">
+                        ${Resource.msg('form.placeholdertext.password.confirm','forms',null)}
+                    </label>
+                    <div class="invalid-feedback" id="form-password-confirm-error"></div>
+                </div>
+
+                <div class="row split-fields <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
+                    <label class="form-control-label-main pb-0 col-12" for="registration-form-fname">
+                        <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="form-group col-12 col-md-6 <isif condition="${!!pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
+                        <label class="form-control-label d-none" for="registration-form-lname">
+                            <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="registration-form-lname"
+                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+                            aria-describedby="form-lname-error"
+                            placeholder="${Resource.msg('form.placeholdertext.last.name','forms',null)} <isif condition="${!!pdict.profileForm.customer.lastname.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                            <isprint value=${pdict.profileForm.customer.lastname.attributes} encoding="off" />>
+                        <label class="form-control-label" for="registration-form-fname">
+                            ${Resource.msg('form.placeholdertext.last.name','forms',null)}
+                        </label>
+                        <div class="invalid-feedback" id="form-lname-error"></div>
+                    </div>
+
+                    <div class="form-group col-12 col-md-6 <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="registration-form-fname"
+                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+                            aria-describedby="form-fname-error"
+                            placeholder="${Resource.msg('form.placeholdertext.first.name','forms',null)} <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                            <isprint value=${pdict.profileForm.customer.firstname.attributes} encoding="off" />>
+                        <label class="form-control-label" for="registration-form-fname">
+                            ${Resource.msg('form.placeholdertext.first.name','forms',null)}
+                        </label>
+                        <div class="invalid-feedback" id="form-fname-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-group zip-form-group mt-0 <isif condition="${!!pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
+                    <label class="form-control-label-main" for="registration-form-postalCode">
+                        <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />
+                    </label>
+                    <input
+                        type="tel"
+                        class="form-control"
+                        id="registration-form-postalCode"
+                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-pattern-mismatch="${Resource.msg('error.message.parse.postalCode.profile.form','forms',null)}"
+                        data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+                        aria-describedby="form-postalCode-error"
+                        <isprint value=${pdict.profileForm.customer.postalCode.attributes} encoding="off" />
+                        placeholder="${Resource.msg('example.postalCode','forms',null)} <isif condition="${!!pdict.profileForm.customer.postalCode.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                        >
+                    <label class="form-control-label form-zip-label" for="registration-form-postalCode">
+                        ${Resource.msg('example.postalCode','forms',null)}
+                    </label>
+                    <div class="invalid-feedback" id="form-postalCode-error"></div>
+                </div>
+
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+                <button type="submit" class="btn btn-block btn-primary w-100 my-4" disabled>
+                    ${Resource.msg('button.createaccount.registration', 'registration', null)}
+                </button>
+                <div class="privacy-policy">
+                    ${Resource.msg('description.privacypolicy.registration', 'registration', null)}
+                    <a href="${'#'}">
+                        ${Resource.msg('link.privacypolicy.registration', 'registration', null)}
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="form-group <isif condition="${!!pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
-        <label class="form-control-label" for="registration-form-lname">
-            <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
-        </label>
-        <input
-            type="text"
-            class="form-control"
-            id="registration-form-lname"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
-            aria-describedby="form-lname-error"
-            <isprint value=${pdict.profileForm.customer.lastname.attributes} encoding="off" />>
-        <div class="invalid-feedback" id="form-lname-error"></div>
-    </div>
-
-    <div class="form-group <isif condition="${!!pdict.profileForm.customer.email.mandatory === true}">required</isif>">
-        <label class="form-control-label" for="registration-form-email">
-            <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
-        </label>
-        <input
-            type="text"
-            class="form-control"
-            id="registration-form-email"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
-            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
-            aria-describedby="form-email-error"
-            <isprint value=${pdict.profileForm.customer.email.attributes} encoding="off" />>
-        <div class="invalid-feedback" id="form-email-error"></div>
-    </div>
-
-    <div class="form-group <isif condition="${!!pdict.profileForm.login.password.mandatory === true}">required</isif>">
-        <label class="form-control-label" for="registration-form-password">
-            <isprint value="${pdict.profileForm.login.password.label}" encoding="htmlcontent" />
-        </label>
-        <input
-            type="password"
-            class="form-control"
-            id="registration-form-password"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
-            aria-describedby="form-password-error"
-            autocomplete="off"
-            <isprint value=${pdict.profileForm.login.password.attributes} encoding="off" />>
-        <div class="invalid-feedback" id="form-password-error"></div>
-    </div>
-
-    <div class="form-group <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">required</isif>">
-        <label class="form-control-label" for="registration-form-password-confirm">
-            <isprint value="${pdict.profileForm.login.passwordconfirm.label}" encoding="htmlcontent" />
-        </label>
-        <input
-            type="password"
-            class="form-control"
-            id="registration-form-password-confirm"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
-            aria-describedby="form-password-confirm-error"
-            autocomplete="off"
-            <isprint value=${pdict.profileForm.login.passwordconfirm.attributes} encoding="off" />>
-        <div class="invalid-feedback" id="form-password-confirm-error"></div>
-    </div>
-
-    <div class="form-group <isif condition="${!!pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
-        <label class="form-control-label" for="registration-form-postalCode">
-            <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />
-        </label>
-        <input
-            type="tel"
-            class="form-control"
-            id="registration-form-postalCode"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-pattern-mismatch="${Resource.msg('error.message.parse.postalCode.profile.form','forms',null)}"
-            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
-            aria-describedby="form-postalCode-error"
-            <isprint value=${pdict.profileForm.customer.postalCode.attributes} encoding="off" />
-            placeholder="${Resource.msg('example.postalCode','forms',null)}">
-        <div class="invalid-feedback" id="form-postalCode-error"></div>
-    </div>
-
-    <div class="form-group custom-control custom-radio">
-        <isloop items=${pdict.profileForm.customer.brand.options} var="option">
-            <input
-                type="radio"
-                class="custom-control-input" id="${option.id}"
-                value="${option.value}"
-                <isprint value=${pdict.profileForm.customer.brand.attributes} encoding="off" />
-            >
-            <label class="custom-control-label" for="${option.id}">
-                <isprint value="${option.label}" encoding="htmlcontent" />
-            </label>
-        </isloop>
-    </div>
-
-    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
-
-    <button type="submit" class="btn btn-block btn-primary">
-        ${Resource.msg('button.createaccount.registration', 'registration', null)}
-    </button>
-    <div class="privacy-policy">
-        ${Resource.msg('description.privacypolicy.registration', 'registration', null)}
-        <a href="${'#'}">
-            ${Resource.msg('link.privacypolicy.registration', 'registration', null)}
-        </a>
-    </div>
-</form>
+</div>

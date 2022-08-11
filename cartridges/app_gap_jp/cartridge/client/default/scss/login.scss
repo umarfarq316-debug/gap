@@ -1,9 +1,12 @@
 @import "variables";
+@import "utilities/unit";
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
 @import "account/register";
 @import "utilities/unit";
+
+@import "account/register";
 
 .login-page {
     margin-top: 1rem;
