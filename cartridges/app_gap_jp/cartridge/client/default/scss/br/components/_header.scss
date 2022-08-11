@@ -286,6 +286,7 @@ header {
 
                 @include media-breakpoint-down(lg) {
                     margin-left: 29%;
+                    margin-top: rem-calc(15);
                 }
                 
                 a {

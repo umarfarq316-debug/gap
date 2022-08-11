@@ -1,7 +1,7 @@
 .suggestions-loader {
     position: relative;
     z-index: 5;
-    width: 800px;
+    width: 955px;
     display: flex;
 
     @include media-breakpoint-down(lg) {
@@ -97,6 +97,8 @@
 
     .loader-container-right {
         padding: rem-calc(24 0);
+        margin-top: rem-calc(10);
+        margin-left: rem-calc(80);
 
         @include media-breakpoint-down(lg) {
             margin-left: rem-calc(15);
