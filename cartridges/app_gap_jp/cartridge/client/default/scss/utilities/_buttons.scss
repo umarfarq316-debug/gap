@@ -59,7 +59,14 @@ button.link {
 .btn {
     &.plus-sign {
         position: relative;
-        padding-right: rem-calc(48) !important;
+        padding: rem-calc(8 48 8 16) !important;
+        background-color: $white;
+        border: 1px solid $lavender-gray;
+        border-radius: rem-calc(100);
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        color: $tundora;
+        text-transform: none;
 
         &::after {
             content: "+";
@@ -71,6 +78,20 @@ button.link {
             align-items: center;
             line-height: rem-calc(24);
             color: $venice-blue;
+        }
+    }
+
+    &.arrow-sign {
+        &::after {
+            content: "";
+            background-image: url($icon-arrow-blue);
+            background-repeat: no-repeat;
+            background-position: right;
+            width: rem-calc(16);
+            height: rem-calc(16);
+            top: 0;
+            bottom: 0;
+            margin: auto;
         }
     }
 }

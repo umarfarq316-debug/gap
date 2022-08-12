@@ -1,0 +1,35 @@
+@import "dashboard-common";
+
+.card-summary {
+    .card-header {
+        .svg-icon {
+            background-color: $ivory;
+        }
+
+        a {
+            color: $ivory;
+        }
+    }
+
+    .btn {
+        &.plus-sign {
+            &::after {
+                color: $ivory;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .profile-label {
+        color: $ivory;
+    }
+}
+
+.account-main-title {
+    font-weight: 400;
+}
+
+.card-header-custom,
+.profile-detail {
+    color: $onyx;
+}

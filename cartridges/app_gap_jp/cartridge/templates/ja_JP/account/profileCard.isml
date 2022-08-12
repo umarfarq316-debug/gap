@@ -1,32 +1,35 @@
-<div class="card">
-    <div class="card-header clearfix">
-        <h4 class="pull-left">${Resource.msg('label.profile','account',null)}</h4>
-        <a href="${URLUtils.url('Account-EditProfile')}" class="pull-right" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
+<div class="card card-summary">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <h2 class="card-header-custom email-title">
+            <isinlinesvg svg_src="icon-user" svg_width="32" />
+            ${Resource.msg('label.profile','account',null)}
+        </h2>
+        <a href="${URLUtils.url('Account-EditProfile')}" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
     </div>
-    <div class="card-body">
+    <div class="card-body email-card">
         <isif condition="${empty(pdict.account.profile)}">
             ${Resource.msg('dashboard.nodata.warning.message','account',null)}
             <a href="${pdict.customerServiceUrl}">${Resource.msg('page.customer.service','common',null)}</a>
         <iselse>
-            <dl>
-                <dt>${Resource.msg('label.profile.lastname','account',null)}</dt>
-                <dd>
+            <div class="profile-detail">
+                <span class="profile-label">${Resource.msg('label.profile.lastname','account',null)}</span>
+                <span>
                     <isprint value="${pdict.account.profile.lastName}" />
                     <isprint value="${pdict.account.profile.firstName}" />
-                </dd>
-            </dl>
-            <dl>
-                <dt>${Resource.msg('label.profile.email','account',null)}</dt>
-                <dd>
+                </span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-label">${Resource.msg('label.profile.email','account',null)}</span>
+                <span>
                     <isprint value="${pdict.account.profile.email}" />
-                </dd>
-            </dl>
-            <dl>
-                <dt>${Resource.msg('dashboard.profile.field.zipcode','account',null)}</dt>
-                <dd>
+                </span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-label">${Resource.msg('dashboard.profile.field.zipcode','account',null)}</span>
+                <span>
                     <isprint value="${pdict.account.profile.zipCode}" />
-                </dd>
-            </dl>
+                </span>
+            </div>
         </isif>
     </div>
 </div>

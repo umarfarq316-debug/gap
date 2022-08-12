@@ -1,14 +1,12 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
 <div class="row justify-content-center">
-    <div class="col-sm-6">
+    <div class="col-sm-6 pe-1 ps-0">
         <!---Profile--->
         <isinclude template="account/profileCard"/>
 
-        <isif condition="${!pdict.account.isExternallyAuthenticated}">
-            <!---Password--->
-            <isinclude template="account/passwordCard"/>
-        </isif>
+        <!---Password--->
+        <isinclude template="account/passwordCard"/>
 
         <!---Address Book--->
         <isinclude template="account/addressBookCard"/>
@@ -16,43 +14,46 @@
         <!---Payment--->
         <isinclude template="account/paymentCard"/>
     </div>
-    <div class="col-sm-6">
+    <div class="col-sm-6 pe-0 ps-1">
         <!---Favourites--->
-        <div class="card">
-            <div class="card-header clearfix">
-                <h2 class="pull-left">${Resource.msg('dashboard.favourites.title','account',null)}</h2>
+        <div class="card card-summary">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h2 class="card-header-custom email-title">
+                    <isinlinesvg svg_src="icon-heart-white" svg_width="32" />
+                    ${Resource.msg('dashboard.favourites.title','account',null)}
+                </h2>
                 <a href="" class="pull-right">${Resource.msg('link.view','account',null)}</a>
             </div>
-            <div class="card-body">
-                <dl>
-                    <a href="" class="card-link">${Resource.msg('dashboard.favourites.view.link','account',null)}</a>
-                </dl>
+            <div class="card-body email-card">
+                <a href="" class="card-link btn plus-sign arrow-sign">${Resource.msg('dashboard.favourites.view.link','account',null)}</a>
             </div>
         </div>
 
         <!---Order History--->
-        <isif condition="${pdict.account.orderHistory}">
-            <isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
-            <isinclude template="account/order/orderHistoryCard"/>
-        </isif>
+        <isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
+        <isinclude template="account/order/orderHistoryCard"/>
 
         <!---Returns portal--->
-        <div class="card">
-            <div class="card-header clearfix">
-                <h2 class="pull-left">${Resource.msg('dashboard.returnsportal.title','account',null)}</h2>
+        <div class="card card-summary mt-2">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h2 class="card-header-custom email-title">
+                    <isinlinesvg svg_src="icon-returns" svg_width="32" />
+                    ${Resource.msg('dashboard.returnsportal.title','account',null)}
+                </h2>
             </div>
-            <div class="card-body">
-                <dt class="dashboard-info"></dt>
-                <dl>
-                    <a href="" class="card-link">${Resource.msg('dashboard.returnportal.view.link','account',null)}</a>
-                </dl>
+            <div class="card-body email-card returns-card">
+                <span class="card-note">${Resource.msg('dashboard.returnportal.note','account',null)}</span>
+                <a href="" class="card-link btn plus-sign arrow-sign">${Resource.msg('dashboard.returnportal.view.link','account',null)}</a>
             </div>
         </div>
 
         <!---Membership marketing banner--->
-        <iscontentasset aid="${pdict.marketingBannerContentName}"/>
+        <div class="card card-summary mt-2">
+            <iscontentasset aid="${pdict.marketingBannerContentName}"/>
+        </div>
     </div>
-    <div class="logout-link">
+
+    <div class="logout-link d-none">
         <a href="${URLUtils.url('Login-Logout')}" title="${Resource.msg('link.header.logout', 'account', null)}">${Resource.msg('link.header.logout', 'account', null)}</a>
     </div>
 

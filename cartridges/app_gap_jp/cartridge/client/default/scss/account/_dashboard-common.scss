@@ -1,0 +1,114 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+
+.contain {
+    max-width: calc(100% - rem-calc(32));
+    margin: 0 rem-calc(16);
+
+    @include media-breakpoint-up(lg) {
+        max-width: rem-calc(1118);
+        margin: 0 auto;
+    }
+}
+
+.account-main-title {
+    font-size: rem-calc(24);
+    line-height: rem-calc(32);
+    padding: rem-calc(16 0 8 0);
+
+    @include media-breakpoint-up(md) {
+        font-size: rem-calc(32);
+        line-height: rem-calc(40);
+        padding: rem-calc(16 0);
+        margin-left: rem-calc(-10);
+    }
+}
+
+.card-summary {
+    background-color: $white;
+    box-shadow: 0 2px 10px $bright-gray;
+    border: 0;
+
+    @include media-breakpoint-down(md) {
+        margin: 0 rem-calc(16 16);
+    }
+
+    .card-header {
+        padding: rem-calc(16 0);
+        margin: 0 rem-calc(16);
+        background-color: $white;
+        border-bottom: 0;
+        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem-calc(24 0 16);
+            margin: 0 rem-calc(24);
+        }
+
+        .svg-icon {
+            background-color: $prussian-blue;
+            height: rem-calc(32);
+            border-radius: 100%;
+            text-align: center;
+            line-height: rem-calc(26);
+            margin-right: rem-calc(16);
+        }
+    }
+}
+
+.email-card {
+    padding: rem-calc(24 0 32 24);
+
+    &.returns-card,
+    &.empty-card {
+        padding-top: rem-calc(16);
+    }
+
+    &.empty-card {
+        padding-bottom: rem-calc(16);
+    }
+}
+
+.card-header-custom {
+    font-size: rem-calc(19);
+    line-height: rem-calc(32);
+    color: $tundora;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.card-header-custom {
+    display: flex;
+    align-items: center;
+}
+
+.profile-detail {
+    margin-bottom: rem-calc(16);
+
+    span {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        display: block;
+    }
+
+    .profile-label {
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+        font-weight: 500;
+        margin-bottom: rem-calc(4);
+    }
+}
+
+.card-note {
+    display: block;
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    font-weight: 500;
+    color: $nero;
+    margin-bottom: rem-calc(10);
+}
