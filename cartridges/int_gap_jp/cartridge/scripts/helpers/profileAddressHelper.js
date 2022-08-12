@@ -198,7 +198,7 @@ function getAddressListObj(addressList) {
             type: address.addressType,
             default: address.isDefaultAddress,
             phone: address.dayPhone,
-            id: address.id
+            id: address.addressId
         };
     });
 

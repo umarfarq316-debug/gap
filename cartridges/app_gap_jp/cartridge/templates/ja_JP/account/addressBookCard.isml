@@ -5,16 +5,16 @@
             <isprint value="${Resource.msg('label.addressbook','account',null)}" />
         </h2>
 
-        <a href="${#}" class="pull-right" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">
+        <a href="${URLUtils.url('Address-GetDefaultAddress')}" class="pull-right" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">
             <isprint value="${Resource.msg('link.view', 'account', null)}" />
         </a>
     </div>
 
     <div class="card-body email-card">
-        <a href="${URLUtils.url('Address-List')}" class="btn plus-sign card-link" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">
+        <a href="${URLUtils.url('Address-List')}" class="btn plus-sign arrow-sign card-link" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">
             <isprint value="${Resource.msg('link.view', 'account', null)}" />
         </a>
-        <a href="${URLUtils.url('Address-AddAddress')}" class="btn plus-sign arrow-sign card-link" aria-label="${Resource.msg('label.addressbook.addnewaddress','account',null)}">
+        <a href="${URLUtils.url('Address-AddAddress')}" class="btn plus-sign card-link" aria-label="${Resource.msg('label.addressbook.addnewaddress','account',null)}">
             <isprint value="${Resource.msg('link.addnew', 'account', null)}" />
         </a>
     </div>

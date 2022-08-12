@@ -20,7 +20,7 @@
             <div class="profile-detail">
                 <span class="profile-label">${Resource.msg('label.profile.email','account',null)}</span>
                 <span>
-                    <isprint value="${pdict.account.profile.email}" />
+                    <isprint value="${pdict.account.profile.emailAddress}" />
                 </span>
             </div>
             <div class="profile-detail">
