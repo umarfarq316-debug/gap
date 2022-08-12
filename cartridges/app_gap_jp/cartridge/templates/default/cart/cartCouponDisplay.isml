@@ -18,8 +18,9 @@
                     </div>
                     <isif condition="${discount.applied}">
                         <ul class="coupon-promotion-relationship">
-                            <isloop items="${discount.relationship}" var="relatedPromotion">
-                                <isif condition="${relatedPromotion.callOutMsg}">
+                            <isloop items="${discount.relationship}" var="relatedPromotion" status="loopStatus">
+                                <iscomment> to show the calloutmsg once for the single coupon </iscomment>
+                                <isif condition="${relatedPromotion.callOutMsg && loopStatus.index == 0 }">
                                     <li>
                                         <isprint value="${relatedPromotion.callOutMsg}" encoding="off"/>
                                     </li>
