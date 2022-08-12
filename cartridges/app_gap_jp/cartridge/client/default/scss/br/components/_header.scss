@@ -8,7 +8,7 @@
             left: 0;
             right: 0;
             top: auto;
-            z-index: 1;
+            z-index: 1011;
 
             .header-logo {
                 img.light {
@@ -38,7 +38,7 @@
         .header-links-left,
         .header-logo,
         .header-links {
-            opacity: 0.3;
+            opacity: 1;
         }
     }
 }
@@ -269,13 +269,13 @@ header {
             .suggestions {
                 width: 955px;
                 padding: rem-calc(32);
-    
+
                 @include media-breakpoint-down(lg) {
                     width: 100%;
                     padding: rem-calc(16);
                     top: rem-calc(2) !important;
                 }
-    
+
                 @include media-breakpoint-between(sm, lg) {
                     flex-direction: column-reverse;
                 }
@@ -288,7 +288,7 @@ header {
                     margin-left: 29%;
                     margin-top: rem-calc(15);
                 }
-                
+
                 a {
                     color: $ivory;
                     letter-spacing: rem-calc(1);
@@ -365,7 +365,7 @@ header {
         .modal-dialog {
             max-width: 100%;
         }
-        
+
         .modal-content {
             border: 0;
         }
@@ -389,7 +389,7 @@ header {
 
             input {
                 @include media-breakpoint-down(lg) {
-                    padding-left: rem-calc(45);                    
+                    padding-left: rem-calc(45);
                 }
 
                 &::placeholder {
