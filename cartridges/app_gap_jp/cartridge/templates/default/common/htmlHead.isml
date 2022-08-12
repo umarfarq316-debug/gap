@@ -36,7 +36,11 @@
 
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
-<link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('/images/favicons/favicon.ico')}" />
+<isif condition="${brandHelper.isGAPBrand()}">
+    <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/GAPfavicon.ico')}" />
+<iselse>
+    <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/BRfavicon.ico')}" />
+</isif>
 <link rel="stylesheet" href="${brandHelper.getBrandStyleSheet()}" />
 <isloop items="${ require('*/cartridge/scripts/assets.js').styles }" var="style">
     <link rel="stylesheet" href="${style.src}" <isif condition="${style.integrity != null}">integrity="${style.integrity}" crossorigin="anonymous"</isif> />
