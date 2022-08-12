@@ -83,6 +83,15 @@ function filterLogMessageByService(msg, serviceName) {
             }
 
             break;
+        case APIConstants.CUSTOMER_POST_SERVICE:
+            // Filters request and response object for save user profile service
+            msgObj = JSONHelper.parse(msg);
+
+            if (!empty(msgObj.firstName)) {
+                return gapServicesManagerHelper.getLogMessageForSaveUserProfileService(msgObj);
+            }
+
+            break;
     }
 
     return msg;

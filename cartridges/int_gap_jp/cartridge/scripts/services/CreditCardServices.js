@@ -24,11 +24,12 @@ function saveCreditCard(creditCardObj, countryCode) {
 
     try {
         var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
-        if (empty(headers)) {
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
         }
 
-        var externalCustomerID = AuthHelper.getExternalCustomerID();
         var path = "/" + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT + "?marketCode=" + countryCode;
 
         // HTTP call to Save Credit Card service
@@ -52,11 +53,12 @@ function saveCreditCard(creditCardObj, countryCode) {
 function getCreditCardsList(countryCode) {
     try {
         var headers = serviceHelper.getServiceHeaders(APIConstants.CUSTOMER_GET_SERVICE);
-        if (empty(headers)) {
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
         }
 
-        var externalCustomerID = AuthHelper.getExternalCustomerID();
         var path = "/" + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT + "?countryCode=" + countryCode;
 
         // HTTP call to Address service
@@ -92,11 +94,12 @@ function updateCreditCard(addressId, creditCardObj, creditCardID) {
         // HTTP Method Override. Allows POST to be implemented as PATCH.
         headers["X-HTTP-Method-Override"] = APIConstants.HTTPMethodPATCH;
 
-        if (empty(headers)) {
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
         }
 
-        var externalCustomerID = AuthHelper.getExternalCustomerID();
         var path = SEPARATOR + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT
             + SEPARATOR + creditCardID + APIConstants.ADDRESS_SERVICE_ENDPOINT + SEPARATOR + addressId;
 

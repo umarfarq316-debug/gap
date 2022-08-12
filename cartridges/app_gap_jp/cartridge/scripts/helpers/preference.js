@@ -66,7 +66,7 @@ function getValue(key) {
 * Returns a brand value from json site preference
 * Otherwise null is returned.
 *
-* @return {String|null}
+* @return {Object}
 */
 function getBrandValueFromJson(preferenceID) {
     var prefValue = preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : null;
@@ -86,11 +86,29 @@ function getBrandValueFromJson(preferenceID) {
     return prefValue;
 }
 
+/**
+* Returns a brand preference value from json site preference
+* Otherwise null is returned.
+*
+* @param {Object} preference - custom preference name
+* @return {Object}
+*/
+function getValueFromBrandSpecificJson(preference) {
+    var brandSpecificPreferences = getBrandValueFromJson("brandSpecificPreferences");
+
+    if (brandSpecificPreferences != null) {
+        return preference in brandSpecificPreferences ? brandSpecificPreferences[preference] : null;
+    }
+
+    return null;
+}
+
 module.exports = {
     isWishlistEnabled: isWishlistEnabled,
     isPopularSearchTermsEnabled: isPopularSearchTermsEnabled,
     getProductCarouselSize: getProductCarouselSize,
     isEnabled: isEnabled,
     getValue: getValue,
-    getBrandValueFromJson: getBrandValueFromJson
+    getBrandValueFromJson: getBrandValueFromJson,
+    getValueFromBrandSpecificJson: getValueFromBrandSpecificJson
 };

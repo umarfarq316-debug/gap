@@ -21,15 +21,19 @@ function getAddressList(addressType, countryCode) {
 
     try {
         var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_POST_SERVICE);
-        if (empty(headers)) {
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
         }
 
-        var externalCustomerID = AuthHelper.getExternalCustomerID();
         var path = "/" + externalCustomerID + APIConstants.ADDRESS_SERVICE_ENDPOINT + "?addressType=" + addressType + "&countryCode=" + countryCode;
 
         // HTTP call to Address service
-        return GapServicesManager.get(APIConstants.ADDRESS_GET_SERVICE).setPath(path).setHeaders(headers).send({});
+        return GapServicesManager.get(APIConstants.ADDRESS_GET_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({});
     } catch (err) {
         Logger.error(err);
 
@@ -59,15 +63,19 @@ function saveAddress(addressObj) {
 
     try {
         var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_POST_SERVICE);
-        if (empty(headers)) {
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
         }
 
-        var externalCustomerID = AuthHelper.getExternalCustomerID();
         var path = "/" + externalCustomerID + APIConstants.ADDRESS_SERVICE_ENDPOINT + "?marketCode=" + addressObj.countryCode;
 
         // HTTP call to Address service
-        return GapServicesManager.post(APIConstants.ADDRESS_POST_SERVICE).setPath(path).setHeaders(headers).send({ body: addressObj });
+        return GapServicesManager.post(APIConstants.ADDRESS_POST_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({ body: addressObj });
     } catch (err) {
         Logger.error(err);
 

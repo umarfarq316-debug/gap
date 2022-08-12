@@ -8,8 +8,7 @@
     </div>
     <div class="card-body email-card">
         <isif condition="${empty(pdict.account.profile)}">
-            ${Resource.msg('dashboard.nodata.warning.message','account',null)}
-            <a href="${pdict.customerServiceUrl}">${Resource.msg('page.customer.service','common',null)}</a>
+            <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
         <iselse>
             <div class="profile-detail">
                 <span class="profile-label">${Resource.msg('label.profile.lastname','account',null)}</span>

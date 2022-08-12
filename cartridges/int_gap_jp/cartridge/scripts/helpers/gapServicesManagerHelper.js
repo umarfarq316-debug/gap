@@ -87,8 +87,44 @@ function getLogMessageForSaveCreditCardService(creditCard) {
     return JSONHelper.stringify({ creditCard: creditCardObj });
 }
 
+/**
+ * Constructs filtered user profile object
+ *
+ * @param {Object} profile
+ * @returns {Object}
+ */
+function getLogMessageForUserProfileObj(profile) {
+    return {
+        externalCustomerId: profile.externalCustomerId,
+        customerAccountId: profile.customerAccountId,
+        zipCode: profile.zipCode,
+        registrationBrand: profile.registrationBrand,
+        marketCode: profile.marketCode,
+        accountType: profile.accountType,
+        isActive: profile.isActive,
+        createdBy: profile.createdBy,
+        creationDate: profile.creationDate,
+        updatedDate: profile.updatedDate,
+        updatedBy: profile.updatedBy,
+        isSpecialCare: profile.isSpecialCare
+    };
+}
+
+/**
+ * Returns stringified user profile object for save user profile service
+ *
+ * @param {Object} profile
+ * @returns {String}
+ */
+function getLogMessageForSaveUserProfileService(profile) {
+    var profileObj = getLogMessageForUserProfileObj(profile);
+
+    return JSONHelper.stringify({ profile: profileObj });
+}
+
 module.exports = {
     getLogMessageForGetAddressService: getLogMessageForGetAddressService,
     getLogMessageForSaveAddressService: getLogMessageForSaveAddressService,
-    getLogMessageForSaveCreditCardService: getLogMessageForSaveCreditCardService
+    getLogMessageForSaveCreditCardService: getLogMessageForSaveCreditCardService,
+    getLogMessageForSaveUserProfileService: getLogMessageForSaveUserProfileService
 };

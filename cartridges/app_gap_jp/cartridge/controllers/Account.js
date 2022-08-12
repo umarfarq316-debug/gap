@@ -49,13 +49,10 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var URLUtils = require("dw/web/URLUtils");
     var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var contentHelper = require("*/cartridge/scripts/helpers/content");
 
     var accountModel = accountHelpers.getAccountModel(req);
     var marketingBannerContentName = brandHelper.getContentId("membership-marketing-banner");
-
-    var customerServiceAssetName = preferenceHelper.getValue("customerServiceAssetName");
-    var customerServiceUrl = customerServiceAssetName ? URLUtils.url("Page-Show", "cid", customerServiceAssetName).toString() : "";
 
     res.render("account/accountDashboard", {
         account: accountModel,
@@ -63,7 +60,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         payment: accountModel.payment,
         viewSavedPaymentsUrl: URLUtils.url("PaymentInstruments-List").toString(),
         addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
-        customerServiceUrl: customerServiceUrl,
+        serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
         marketingBannerContentName: marketingBannerContentName
     });
 
@@ -164,5 +161,159 @@ server.replace(
         return next();
     }
 );
+
+
+/**
+ * Account-EditProfile : The Account-EditProfile endpoint renders the page that allows a shopper to edit their profile.
+ * @name Account-EditProfile
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {middleware} - consentTracking.consent
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.replace(
+    "EditProfile",
+    server.middleware.https,
+    csrfProtection.generateToken,
+    userLoggedIn.validateLoggedIn,
+    consentTracking.consent,
+    function (req, res, next) {
+        var Resource = require("dw/web/Resource");
+        var URLUtils = require("dw/web/URLUtils");
+        var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
+        var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+        var brandHelper = require("*/cartridge/scripts/helpers/brand");
+
+        var accountModel = accountHelpers.getAccountModel(req);
+        var profileForm = server.forms.getForm("profile");
+
+        profileForm.clear();
+        profileForm.customer.firstname.value = accountModel.profile.firstName;
+        profileForm.customer.lastname.value = accountModel.profile.lastName;
+        profileForm.customer.email.value = accountModel.profile.emailAddress;
+        profileForm.customer.postalCode.value = accountModel.profile.zipCode;
+
+        // Get membership link
+        var membershipLink = preferenceHelper.getValueFromBrandSpecificJson("membershipLink");
+        var membershipURL = membershipLink ? membershipLink.url : "";
+        var membershipURLText = (membershipLink && membershipLink.text)
+            ? membershipLink.text
+            : brandHelper.getResourceMsg("edit.profile.membership", "account");
+
+        res.render("account/profile", {
+            profileForm: profileForm,
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.edit", "account", null),
+                    url: URLUtils.url("Account-EditProfile").toString()
+                }
+            ],
+            membershipLink: {
+                url: membershipURL,
+                text: membershipURLText
+            }
+        });
+
+        next();
+    }
+);
+
+/**
+ * Account-SaveProfile : The Account-SaveProfile endpoint is the endpoint that gets hit when a shopper has edited their profile
+ * @name Account-SaveProfile
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.validateAjaxRequest
+ * @param {httpparameter} - dwfrm_profile_customer_firstname - Input field for the shoppers's first name
+ * @param {httpparameter} - dwfrm_profile_customer_lastname - Input field for the shopper's last name
+ * @param {httpparameter} - dwfrm_profile_customer_email - Input field for the shopper's email address
+ * @param {httpparameter} - dwfrm_profile_customer_zipcode  - Input field for the shopper's zip code
+ * @param {httpparameter} - csrf_token - hidden input field CSRF token
+ * @param {category} - sensititve
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.replace(
+    "SaveProfile",
+    server.middleware.https,
+    csrfProtection.validateAjaxRequest,
+    function (req, res, next) {
+        var Transaction = require("dw/system/Transaction");
+        var URLUtils = require("dw/web/URLUtils");
+        var Resource = require("dw/web/Resource");
+        var CustomerMgr = require("dw/customer/CustomerMgr");
+        var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var formErrors = require("*/cartridge/scripts/formErrors");
+        var profileForm = server.forms.getForm("profile");
+
+        var result = {
+            firstName: profileForm.customer.firstname.value,
+            lastName: profileForm.customer.lastname.value,
+            emailAddress: profileForm.customer.email.value,
+            zipCode: profileForm.customer.postalCode.value,
+            profileForm: profileForm
+        };
+
+        if (!profileForm.valid) {
+            res.json({
+                success: false,
+                fields: formErrors.getFormErrors(profileForm)
+            });
+
+            return next();
+        }
+
+        res.setViewData(result);
+        this.on("route:BeforeComplete", function () { // eslint-disable-line no-shadow
+            var formInfo = res.getViewData();
+
+            // Update user profile in GapTech
+            var profileResult = profileHelper.updateUserProfile(formInfo);
+
+            if (!profileResult.valid) {
+                res.json({
+                    success: false,
+                    error: true,
+                    invalidFields : profileResult.invalidFields,
+                    errorMessage: Resource.msg("edit.profile.service.error", "account", null),
+                    serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                });
+            } else {
+                var customer = CustomerMgr.getCustomerByCustomerNumber(
+                    req.currentCustomer.profile.customerNo
+                );
+                var profile = customer.getProfile();
+
+                Transaction.wrap(function () {
+                    profile.firstName = profileResult.profileInfo.firstName || profile.firstName;
+                    profile.lastName = profileResult.profileInfo.lastName || profile.lastName;
+                    profile.email = profileResult.profileInfo.emailAddress || profile.email;
+                });
+
+                res.json({
+                    success: true,
+                    redirectUrl: URLUtils.url("Account-Show").toString()
+                });
+            }
+
+            delete formInfo.profileForm;
+            delete formInfo.emailAddress;
+        });
+
+        return next();
+    }
+);
+
 
 module.exports = server.exports();

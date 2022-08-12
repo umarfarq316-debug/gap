@@ -124,7 +124,7 @@ function saveAddress(req, addressType, customer) {
 function getSaveAddressInvalidFields(errorCode) {
     var invalidFields = [];
 
-    // Checks if save address response and set the invalid fields
+    // Checks save address response error code and set the invalid fields
     switch (errorCode) {
         case "11":
             invalidFields.push(AddressValidatorConfig.SAVE_ADDRESS_MANDATORY_FIELDS.ADDRESS1);

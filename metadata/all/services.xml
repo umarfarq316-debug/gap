@@ -13,7 +13,13 @@
         <password encrypted="true" encryption-type="common.export"></password>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.profile.customers.all.post.credential">
+    <service-credential service-credential-id="gaptech.profile.customers.credential">
+        <url>https://stage.api.gap.com/commerce/customers</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="gaptech.profile.customers.credential">
         <url>https://stage.api.gap.com/commerce/customers</url>
         <user-id/>
         <password/>
@@ -43,7 +49,7 @@
         <password masked="true">********</password>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.address.https.post.credential">
+    <service-credential service-credential-id="gaptech.profile.customers.credential">
         <url>https://stage.api.gap.com/commerce/customers</url>
         <user-id/>
         <password masked="true">********</password>
@@ -67,7 +73,7 @@
         <password encrypted="true" encryption-type="common.export">KrsHiKmCxOFitIbzNDj3ZxuChotg6OqEnx3xaUyFYoU=</password>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.address.https.get.credential">
+    <service-credential service-credential-id="gaptech.profile.customers.credential">
         <url>https://stage.api.gap.com/commerce/customers</url>
         <user-id/>
         <password masked="true">********</password>
@@ -79,7 +85,7 @@
         <password/>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.profile.cards.all.post.credential">
+    <service-credential service-credential-id="gaptech.profile.customers.credential">
         <url>https://stage.api.gap.com/commerce/customers</url>
         <user-id/>
         <password/>
@@ -106,6 +112,16 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.profile.customers.all.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.profile.customers.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -256,7 +272,7 @@
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.address.https.get.profile</profile-id>
-        <credential-id>gaptech.address.https.get.credential</credential-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
     </service>
 
     <service service-id="gaptech.vertex.post.taxes">
@@ -278,7 +294,18 @@
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.customers.all.profile</profile-id>
-        <credential-id>gaptech.profile.customers.all.post.credential</credential-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.profile.customers.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>customers</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.profile.customers.post.profile</profile-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
     </service>
 
     <service service-id="gaptech.orders.https.all">
@@ -333,7 +360,7 @@
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.address.https.post.profile</profile-id>
-        <credential-id>gaptech.address.https.post.credential</credential-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
     </service>
 
     <service service-id="gaptech.cc.fraud.validation.post">
@@ -388,7 +415,7 @@
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.cards.all.post.profile</profile-id>
-        <credential-id>gaptech.profile.cards.all.post.credential</credential-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
     </service>
 
 </services>
