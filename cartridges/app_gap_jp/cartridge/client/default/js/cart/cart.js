@@ -34,16 +34,22 @@ module.exports = function () {
             );
         }
 
-        $(".add-to-cart-messages").append(
-            "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
-            + data.message
-            + "</div>"
-        );
+        if (data.message) {
+            $(".add-to-cart-messages").append(
+                "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
+                + data.message
+                + "</div>"
+            );
+        }
 
         setTimeout(function () {
             $(".add-to-cart-messages").remove();
         }, 5000);
         $.spinner().stop();
+
+        //Update cart quantity
+        var numOfItems = data.numItems;
+        $(".item-quantity").text(numOfItems);
 
         //To handle Free Shipping countdown after user changes quantity
         var subTotal = data.totals ? data.totals.subTotal.substring(1).split(",").join("") : data.basket.totals.subTotal.substring(1).split(",").join("");

@@ -175,7 +175,7 @@
                 display: flex;
                 position: absolute;
                 right: 0;
-                width: 30%;
+                width: 35%;
                 top: 85%;
 
                 @include media-breakpoint-down(lg) {
@@ -204,6 +204,7 @@
 
             .quantity-form {
                 .custom-select {
+                    width: 100%;
                     appearance: auto;
                     background: none;
                     padding: rem-calc(6);
@@ -313,6 +314,7 @@
             color: $tundora;
             font-size: rem-calc(19);
             line-height: rem-calc(24);
+            font-weight: 600;
         }
     }
 
