@@ -54,8 +54,7 @@
                 </div>
                 <div class="saved-credit-card-expiration-date">
                     <span>
-                        <isprint value="${Resource.msg('msg.card.type.ending', 'confirmation', null)}" encoding="off" />
-                        <isprint value="${paymentInstrument.creditCardExpirationMonth}/${paymentInstrument.creditCardExpirationYear}" encoding="off" />
+                        <isprint value="${Resource.msgf('msg.card.type.expiry', 'payment', null, paymentInstrument.creditCardExpirationMonth, paymentInstrument.creditCardExpirationYear)}" encoding="off" />
                     </span>
                 </div>
             </div>
