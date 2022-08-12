@@ -210,3 +210,46 @@
         }
     }
 }
+
+.order-confirm-create-account {
+    .create-account-btn {
+        padding: rem-calc(12 0);
+        background-color: $prussian-blue;
+        height: rem-calc(48);
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        letter-spacing: rem-calc(0.32);
+        color: $white;
+        margin-top: rem-calc(24);
+        border-radius: 0;
+
+        @include media-breakpoint-down(lg) {
+            margin-top: rem-calc(16);
+            border-radius: 0;
+        }
+    }
+
+    .card-header-custom {
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(19);
+        line-height: rem-calc(32);
+        color: $tundora;
+        padding-bottom: rem-calc(24);
+
+        @include media-breakpoint-down(lg) {
+            padding-bottom: rem-calc(16);
+        }
+    }
+}
+
+.order-confirmation-page .confirmation-create-account {
+    padding: rem-calc(32 48 48 48);
+    margin-bottom: rem-calc(16);
+
+    @include media-breakpoint-down(lg) {
+        padding: rem-calc(16 16 24 16);
+    }
+}

@@ -31,7 +31,9 @@
                         data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
                         aria-describedby="form-email-error"
                         placeholder="${Resource.msg('placeholdertext.form.register','forms',null)} <isif condition="${!!pdict.profileForm.customer.email.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
-                        <isprint value=${pdict.profileForm.customer.email.attributes} encoding="off" />>
+                        <isprint value=${pdict.profileForm.customer.email.attributes} encoding="off" />
+                        value="${pdict.profileForm.customer.email.value}"
+                        >
                     <label class="form-control-label" for="registration-form-email">
                         ${Resource.msg('placeholdertext.form.register','forms',null)}
                     </label>
@@ -51,7 +53,8 @@
                         aria-describedby="form-password-error"
                         autocomplete="off"
                         placeholder="${Resource.msg('form.placeholdertext.password','forms',null)} <isif condition="${!!pdict.profileForm.login.password.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
-                        <isprint value=${pdict.profileForm.login.password.attributes} encoding="off" />>
+                        <isprint value=${pdict.profileForm.login.password.attributes} encoding="off" />
+                        >
                     <label class="form-control-label" for="registration-form-password">
                         ${Resource.msg('form.placeholdertext.password','forms',null)}
                     </label>
@@ -75,7 +78,8 @@
                         aria-describedby="form-password-confirm-error"
                         placeholder="${Resource.msg('form.placeholdertext.password.confirm','forms',null)} <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
                         autocomplete="off"
-                        <isprint value=${pdict.profileForm.login.passwordconfirm.attributes} encoding="off" />>
+                        <isprint value=${pdict.profileForm.login.passwordconfirm.attributes} encoding="off" />
+                        >
                     <label class="form-control-label confirm-pass-label" for="registration-form-password-confirm">
                         ${Resource.msg('form.placeholdertext.password.confirm','forms',null)}
                     </label>
@@ -98,7 +102,9 @@
                             data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
                             aria-describedby="form-lname-error"
                             placeholder="${Resource.msg('form.placeholdertext.last.name','forms',null)} <isif condition="${!!pdict.profileForm.customer.lastname.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
-                            <isprint value=${pdict.profileForm.customer.lastname.attributes} encoding="off" />>
+                            <isprint value=${pdict.profileForm.customer.lastname.attributes} encoding="off" />
+                            value="${pdict.profileForm.customer.lastname.value}"
+                            >
                         <label class="form-control-label" for="registration-form-fname">
                             ${Resource.msg('form.placeholdertext.last.name','forms',null)}
                         </label>
@@ -114,7 +120,9 @@
                             data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
                             aria-describedby="form-fname-error"
                             placeholder="${Resource.msg('form.placeholdertext.first.name','forms',null)} <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
-                            <isprint value=${pdict.profileForm.customer.firstname.attributes} encoding="off" />>
+                            <isprint value=${pdict.profileForm.customer.firstname.attributes} encoding="off" />
+                            value="${pdict.profileForm.customer.firstname.value}"
+                            >
                         <label class="form-control-label" for="registration-form-fname">
                             ${Resource.msg('form.placeholdertext.first.name','forms',null)}
                         </label>
@@ -136,6 +144,7 @@
                         aria-describedby="form-postalCode-error"
                         <isprint value=${pdict.profileForm.customer.postalCode.attributes} encoding="off" />
                         placeholder="${Resource.msg('example.postalCode','forms',null)} <isif condition="${!!pdict.profileForm.customer.postalCode.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
+                        value="${pdict.profileForm.customer.postalCode.value}"
                         >
                     <label class="form-control-label form-zip-label" for="registration-form-postalCode">
                         ${Resource.msg('example.postalCode','forms',null)}

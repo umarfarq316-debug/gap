@@ -6,6 +6,7 @@ var base = module.superModule;
  * @returns {Object} an object that contains information about the order
 */
 var Resource = require("dw/web/Resource");
+var Order = require("dw/order/Order");
 
 var RESOURCES = {
     noSelectedPaymentMethod: Resource.msg("error.no.selected.payment.method", "creditCard", null),
@@ -29,4 +30,11 @@ var RESOURCES = {
 module.exports = function OrderModel(lineItemContainer, options) {
     base.call(this, lineItemContainer, options);
     this.resources = RESOURCES;
+
+    // Add order token to the order model
+    // This is used to safe access the order in the order confirmation page and subsequent actions
+    this.secureToken = null;
+    if (lineItemContainer && lineItemContainer instanceof Order) {
+        this.secureToken = lineItemContainer.getOrderToken();
+    }
 };

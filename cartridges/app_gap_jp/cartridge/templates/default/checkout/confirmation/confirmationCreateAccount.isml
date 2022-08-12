@@ -1,0 +1,26 @@
+<div>
+    <div class="order-confirm-create-account">
+        <div class="card-header p-0">
+            <h3 class="card-header-custom bxsh-bottom">
+                <isprint value="${Resource.msg('title.save.customer.information', 'confirmation', null)}" encoding="off" />
+            </h3>
+        </div>
+        <div class="card-body p-0">
+            <form
+                action="${URLUtils.url('Order-CreateAccount', 'ID', pdict.order.orderNumber, "secureToken", pdict.order.secureToken, 'UUID', pdict.orderUUID)}"
+                class="checkout-registration"
+                method="POST"
+                name="checkout-register-form" ${pdict.passwordForm.attributes} novalidate
+                >
+
+                <isinclude template="checkout/confirmation/confirmationCreateAccountExtension">
+
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+                <button class="btn btn-primary btn-block w-100 create-account-btn">
+                    <isprint value="${Resource.msg('button.create.account','confirmation',null)}" encoding="off" />
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

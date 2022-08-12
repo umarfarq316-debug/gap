@@ -1,0 +1,18 @@
+.order-confirm-create-account {
+    .create-account-btn {
+        background-color: $ivory;
+        font-weight: 600;
+        letter-spacing: rem-calc(1.28);
+        font-family: $font-primary;
+    }
+
+    .card-header-custom {
+        font-family: $font-primary;
+        font-weight: 400;
+        color: $tundora;
+
+        @include media-breakpoint-down(lg) {
+            font-weight: 600;
+        }
+    }
+}
