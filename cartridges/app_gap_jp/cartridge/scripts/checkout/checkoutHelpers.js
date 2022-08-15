@@ -18,12 +18,13 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {dw.order.LineItemCtnr} lineItemCtnr
  */
 function updateCustomerEmail(lineItemCtnr) {
+    var emailHelpers = require("*/cartridge/scripts/helpers/emailHelpers.js");
     try {
         var email = lineItemCtnr.getCustomerEmail();
 
         // If the customer email address has not set in the previous stage,
         // try to get it from the customer profile.
-        if (!email) {
+        if (empty(email) || !emailHelpers.validateEmail(email)) {
             var currentCustomer = session.getCustomer();
             var customerProfile = currentCustomer && currentCustomer.externallyAuthenticated ? currentCustomer.profile : null;
             email = customerProfile ? customerProfile.email : "";
