@@ -9,7 +9,6 @@
 
 //API include
 var StringUtils = require("dw/util/StringUtils");
-var Calendar = require("dw/util/Calendar");
 var HashMap = require("dw/util/HashMap");
 var Money = require("dw/value/Money");
 var Promotion = require("dw/campaign/Promotion");
@@ -148,7 +147,7 @@ OrderManager.prototype = {
         try {
             header.orderNumber = this.dwOrder.getOrderNo();
             header.orderType = this.orderAttrs.ORDER_TYPE_SALES;
-            header.orderDate = StringUtils.formatCalendar(new Calendar(this.dwOrder.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
+            header.orderDate = this.dwOrder.getCreationDate().toISOString();
             header.marketCode = this.apiAttributes.marketCode;
             header.brandCode = this.dwOrder.custom.brandCode || this.defaultBrandCode;
             header.channelCode = this.apiAttributes.CHANNEL;
