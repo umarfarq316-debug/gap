@@ -5,8 +5,8 @@
         <client-id>Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</client-id>
         <client-secret>v67iXH0vYAzYPkCK</client-secret>
         <scopes>openid profile</scopes>
-        <authorization-url>https://stage.api.gap.com/commerce/credentials/authorize</authorization-url>
-        <token-url>https://stage.api.gap.co.jp/commerce/credentials/token</token-url>
+        <authorization-url>https://stage.api.gap.co.jp/commerce/credentials/authorize</authorization-url>
+        <token-url>https://stage.api.gap.com/commerce/credentials/token</token-url>
         <user-info-url>https://stage.api.gap.com/commerce/customers</user-info-url>
         <access-token-name>access_token</access-token-name>
         <redirect-pipeline-node>Login-OAuthReentryPost</redirect-pipeline-node>
@@ -17,8 +17,8 @@
         <client-id>zUBiacwqmrC85YwcLyzD55syBxOK9AcO</client-id>
         <client-secret>RAFowAAT8R5OdJYN</client-secret>
         <scopes>openid profile</scopes>
-        <authorization-url>https://stage.api.gap.com/commerce/credentials/authorize</authorization-url>
-        <token-url>https://stage.api.gap.co.jp/commerce/credentials/token</token-url>
+        <authorization-url>https://stage.api.gap.co.jp/commerce/credentials/authorize</authorization-url>
+        <token-url>https://stage.api.gap.com/commerce/credentials/token</token-url>
         <user-info-url>https://stage.api.gap.com/commerce/customers</user-info-url>
         <access-token-name>access_token</access-token-name>
         <redirect-pipeline-node>Login-OAuthGuestReentry</redirect-pipeline-node>
