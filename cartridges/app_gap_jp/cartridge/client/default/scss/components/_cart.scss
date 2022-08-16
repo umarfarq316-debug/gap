@@ -83,7 +83,7 @@
             margin-bottom: rem-calc(4);
 
             .attribute-name {
-                width: rem-calc(55);
+                width: rem-calc(60);
                 display: inline-block;
                 margin-right: rem-calc(16);
             }
@@ -109,6 +109,10 @@
 
                 .price {
                     color: $nero;
+                }
+
+                .price-block {
+                    margin-left: rem-calc(12);
                 }
             }
 
@@ -148,7 +152,7 @@
             }
 
             .call-out-message {
-                margin-left: rem-calc(28);
+                margin-left: rem-calc(35);
                 margin-bottom: rem-calc(4);
 
                 @include media-breakpoint-down(lg) {

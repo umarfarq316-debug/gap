@@ -1,4 +1,4 @@
-<span>
+<span class="price-block">
     <isset name="finalOrigPrice" value="${price}" scope="page" />
     <isset name="temporaryDiscount" value="${lineItem.appliedPromotions}" scope="page" />
     <isif condition="${temporaryDiscount}">
