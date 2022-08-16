@@ -131,18 +131,21 @@ server.replace(
             form: registrationForm
         };
 
-        //Create account in external system
-        var AuthHelper = require("*/cartridge/scripts/login/auth");
-        var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
+        // checks the account registration form is valid and password matches the password constraints
+        // and creates the customer account in GAP external system
+        if (registrationFormObj.validForm) {
+            var AuthHelper = require("*/cartridge/scripts/login/auth");
+            var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
 
-        if (apiResponse.error) {
-            var error = JSON.parse(apiResponse.error.message);
+            if (apiResponse.error) {
+                var error = JSON.parse(apiResponse.error.message);
 
-            if (error.errorCode) {
-                var errorField = AuthHelper.getErrorFieldByCode(error.errorCode);
-                registrationForm.customer[errorField].valid = false;
-                registrationForm.customer[errorField].error = error.userMessage;
-                registrationForm.valid = false;
+                if (error.errorCode) {
+                    var errorField = AuthHelper.getErrorFieldByCode(error.errorCode);
+                    registrationForm.customer[errorField].valid = false;
+                    registrationForm.customer[errorField].error = error.userMessage;
+                    registrationForm.valid = false;
+                }
             }
         }
 
