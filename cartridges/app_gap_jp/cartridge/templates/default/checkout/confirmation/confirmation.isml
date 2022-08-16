@@ -10,18 +10,18 @@
         <isinclude template="reporting/reportingUrls" />
     </isif>
 
-    <div class="container order-confirmation-page">
+    <div class="container order-confirmation-page ${brandHelper.getActiveBrandId()}">
         <div class="row">
             <div class="col-12 col-lg-10 m-auto p-lg-5">
                 <div class="pt-4 pb-3">
                     <h4 class="page-title m-0 p-0 pb-2">${Resource.msg('title.thank.you.page','confirmation',null)}</h4>
                     <div class="order-note">
-                        <p class="order-thank-you-msg">${Resource.msg('msg.placed.order.thank.you','confirmation',null)}</p>
-                        <isif condition="${pdict.order.orderEmail}">
-                            <p class="order-thank-you-email-msg">
+                        <p class="order-thank-you-msg">
+                            ${Resource.msg('msg.placed.order.thank.you','confirmation',null)}
+                            <isif condition="${pdict.order.orderEmail}">
                                 <isprint value="${Resource.msgf('info.receive.email.confirmation', 'confirmation', null, pdict.order.orderEmail)}" encoding="htmlcontent" />
-                            </p>
-                        </isif>
+                            </isif>
+                        </p>
                         <p class="order-no">
                             <span class="order-number-label">
                                 <isprint value="${Resource.msg('label.order.number', 'confirmation', null)}" encoding="on" />

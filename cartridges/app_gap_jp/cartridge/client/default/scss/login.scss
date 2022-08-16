@@ -102,6 +102,7 @@
 
 .equal-height .card {
     width: 100%;
+    height: calc(100% - 1.6rem);
 }
 
 .request-password-title {

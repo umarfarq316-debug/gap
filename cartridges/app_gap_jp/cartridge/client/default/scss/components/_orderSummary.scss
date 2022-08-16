@@ -13,9 +13,18 @@
     .card-header {
         background-color: transparent;
         border: 0;
+
+        .card-header-custom {
+            color: $tundora;
+        }
+    }
+
+    .page-title {
+        color: $tundora;
     }
 
     .order-note {
+        color: $tundora;
         font-size: 1.6rem;
         line-height: 2.4rem;
 
@@ -36,6 +45,8 @@
     .summary-section-label {
         font-size: 1.6rem;
         padding-bottom: 0.8rem;
+        font-weight: 500;
+        margin: 0;
     }
 
     .summary-details {
@@ -102,7 +113,8 @@
             .attribute-name,
             .qty-card-quantity-label,
             .line-item-price-info,
-            .line-item-pricing-info {
+            .line-item-pricing-info,
+            .line-item-total-text {
                 display: inline-block;
                 width: 33%;
             }
@@ -126,14 +138,21 @@
 
         .line-item-attributes,
         .item-options,
-        .product-price {
+        .product-price,
+        .line-item-total-text {
             margin: rem-calc(2 0);
             font-size: 1.2rem;
             line-height: 1.6rem;
+            color: $davy;
+        }
+
+        .product-price {
+            display: none;
         }
 
         .qty-card-quantity-count {
             font-weight: 400;
+            font-size: 1.2rem;
         }
 
         .line-item-total-price-amount {
@@ -143,6 +162,11 @@
         .product-price,
         .line-item-total-price {
             display: flex;
+
+            .price {
+                color: $davy;
+                font-weight: normal;
+            }
 
             p {
                 margin: 0;
@@ -170,10 +194,17 @@
             font-size: 1.9rem !important;
             line-height: 2.4rem;
             margin: rem-calc(10 0 0);
+            font-weight: 700;
+
+            .summary-total {
+                padding: 0;
+            }
 
             .order-receipt-label span {
                 font-size: 1.2rem;
                 line-height: 1.6rem;
+                font-weight: 400;
+                padding-left: 0.4rem;
             }
         }
 
@@ -199,6 +230,14 @@
             &.visa {
                 background-image: url($icon-visa);
             }
+        }
+    }
+
+    &.br {
+        .summary-section-label,
+        .product-line-item .line-item-name,
+        .pricing {
+            font-weight: 400;
         }
     }
 }
