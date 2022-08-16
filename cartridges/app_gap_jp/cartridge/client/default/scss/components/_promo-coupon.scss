@@ -74,7 +74,7 @@
         font-size: rem-calc(14);
         line-height: rem-calc(24);
         color: $tundora;
-        margin-top: rem-calc(8);
+        margin: rem-calc(8 0);
     }
 
     .coupon-code {
@@ -88,7 +88,7 @@
     }
 
     .coupon-promotion-relationship {
-        margin-left: rem-calc(5);
+        margin-left: rem-calc(8);
         font-style: normal;
         font-weight: 500;
         font-size: rem-calc(14);
@@ -96,6 +96,18 @@
         color: $tundora;
     }
 
+    .delete-coupon-confirmation-btn {
+        .svg-bg-icon-cancel {
+            position: relative;
+            margin-right: 0;
+            right: rem-calc(10);
+
+            @include media-breakpoint-down(lg) {
+                left: 40%;
+            }
+        }
+    }
+    
     .applied-coupon-callout {
         display: -webkit-box;
 

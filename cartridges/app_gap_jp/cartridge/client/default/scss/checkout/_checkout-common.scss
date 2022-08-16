@@ -129,7 +129,7 @@
                 padding-bottom: 0;
 
                 .coupons-and-promos {
-                    display: none;
+                    margin-top: rem-calc(16);
                 }
             }
         }
@@ -408,20 +408,38 @@
             .text-right {
                 font-size: rem-calc(16);
                 line-height: rem-calc(22);
-                font-weight: 600;
+                font-weight: 700;
             }
         }
 
+        .total-value {
+            display: flex;
+
+            .total-label {
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+                font-weight: 700;
+            }
+
+            .tax-text {
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                margin: rem-calc(9 0 0 4);
+            }
+        }
+
+        .total-divider {
+            margin: rem-calc(14 0 16 0);
+        }
+
         .grand-total {
-            border-top: rem-calc(1) solid $athens-gray;
+            font-size: rem-calc(19) !important;
+            line-height: rem-calc(24);
+            font-weight: 700;
 
             .summary-total {
                 margin-top: rem-calc(16);
             }
-        }
-
-        .shipping-discount {
-            margin-bottom: rem-calc(14);
         }
     }
 

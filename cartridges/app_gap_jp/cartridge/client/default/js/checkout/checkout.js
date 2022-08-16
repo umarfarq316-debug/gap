@@ -431,15 +431,24 @@ var scrollAnimate = require("base/components/scrollAnimate");
                 });
 
                 var checkoutContainerLeft = $(".container-heading, .checkout-container, .simplified-footer");
-                $(document).on("click", ".order-summary-header .toggle-arrow", function () {
-                    if ($(this).hasClass("down-arrow")) {
-                        $(this).removeClass("down-arrow").addClass("up-arrow");
-                        $(".summary").show();
-                        checkoutContainerLeft.hide();
-                    } else {
-                        $(this).addClass("down-arrow").removeClass("up-arrow");
+                $(document).on("click", ".order-summary-header .toggle-arrow, .order-summary-header .add-promo-code", function (e) {
+                    var isPromoTextEvent = $(e.target).is(".add-promo-code");
+                    var $arrows = $(".order-summary-header .toggle-arrow");
+
+                    // checks if target element is not promo text and summary is expanded, collapse the summary if so
+                    if ($(this).hasClass("expanded") && !isPromoTextEvent) {
+                        $arrows.addClass("down-arrow").removeClass("up-arrow expanded");
                         $(".summary").hide();
                         checkoutContainerLeft.show();
+                    } else {
+                        $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
+                        $(".summary").show();
+                        checkoutContainerLeft.hide();
+
+                        // focus the promotion/coupon form if the target element is promotion text
+                        if (isPromoTextEvent) {
+                            $("#couponCode").trigger("focus");
+                        }
                     }
                 });
 
@@ -452,12 +461,6 @@ var scrollAnimate = require("base/components/scrollAnimate");
                     $("html, body").animate({
                         scrollTop: $(".simplified-header").offset().top
                     });
-                });
-
-                //Scrolls the user to focus the promo code input field
-                $("body").on("click", ".order-summary-main .add-promo-code", function (e) {
-                    e.preventDefault();
-                    $(".promo-code-input input").trigger("focus");
                 });
 
                 //

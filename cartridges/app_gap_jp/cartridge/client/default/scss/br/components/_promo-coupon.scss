@@ -7,6 +7,11 @@
     .coupon-code-field {
         border-radius: 0;
 
+        &:not(:invalid) {
+            border-color: $bright-gray !important;
+            background-image: none !important;
+        }
+
         &:not(:invalid):focus {
             border-color: $ivory;
         }

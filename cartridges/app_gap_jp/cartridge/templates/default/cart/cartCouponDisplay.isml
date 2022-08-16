@@ -38,7 +38,7 @@
                         data-action="${pdict.actionUrls.removeCouponLineItem}"
                         data-uuid="${discount.UUID}"
                         >
-                        <isinlinesvg svg_src="icon-close" svg_width="12" />
+                        <isinlinesvg svg_src="bg-icon-cancel" svg_width="14" />
                     </button>
                 </div>
             </div>

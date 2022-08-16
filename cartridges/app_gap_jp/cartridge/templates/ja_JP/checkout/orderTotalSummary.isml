@@ -7,7 +7,7 @@
     </div>
     <div class="col-6 end-lines">
         <p class="text-right">
-            <span class="sub-total">${pdict.order.items.totalQuantity.toFixed(0)}</span>
+            <span class="item-quantity">${pdict.order.items.totalQuantity.toFixed(0)}</span>
         </p>
     </div>
 </div>
@@ -42,17 +42,16 @@
     </div>
 </div>
 
+<hr class="total-divider">
+
 <!--- Grand Total --->
-<div class="row grand-total leading-lines">
-    <div class="col-6 start-lines summary-total">
-        <p class="order-receipt-label">
-            <isprint value="${Resource.msg('label.order.grand.total','checkout', null)}" encoding="off" />
-        </p>
+<div class="row">
+    <div class="col-7 total-value">
+        <strong class="total-label">${Resource.msg('label.estimatedtotal', 'cart', null)}</strong>
+        <p class="tax-text">${Resource.msg('label.tax.included', 'cart', null)}</p>
     </div>
-    <div class="col-6 end-lines summary-total">
-        <p class="text-right">
-            <span class="grand-total-sum">${pdict.order.totals.grandTotal}</span>
-        </p>
+    <div class="col-5">
+        <p class="text-right label-value grand-total">${pdict.totals.grandTotal}</p>
     </div>
 </div>
 

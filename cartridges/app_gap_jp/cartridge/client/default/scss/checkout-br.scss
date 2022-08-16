@@ -103,15 +103,6 @@
         .start-lines {
             .order-receipt-label {
                 color: $ivory;
-                font-size: rem-calc(19);
-                line-height: rem-calc(24);
-                font-weight: 700;
-
-                span {
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    margin-left: rem-calc(4);
-                }
             }
         }
 
@@ -127,6 +118,13 @@
                 font-size: rem-calc(19);
                 line-height: rem-calc(24);
                 font-weight: 700;
+            }
+        }
+
+        .total-value {
+            .total-label,
+            .tax-text {
+                color: $ivory;
             }
         }
     }
