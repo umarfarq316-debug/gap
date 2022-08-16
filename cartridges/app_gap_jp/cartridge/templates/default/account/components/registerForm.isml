@@ -154,15 +154,16 @@
 
                 <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
 
-                <button type="submit" class="btn btn-block btn-primary w-100 my-4" disabled>
-                    ${Resource.msg('button.createaccount.registration', 'registration', null)}
-                </button>
                 <div class="privacy-policy">
                     ${Resource.msg('description.privacypolicy.registration', 'registration', null)}
                     <a href="${'#'}">
                         ${Resource.msg('link.privacypolicy.registration', 'registration', null)}
                     </a>
                 </div>
+
+                <button type="submit" class="btn btn-block btn-primary w-100 my-4" disabled>
+                    ${Resource.msg('button.createaccount.registration', 'registration', null)}
+                </button>
             </form>
         </div>
     </div>
