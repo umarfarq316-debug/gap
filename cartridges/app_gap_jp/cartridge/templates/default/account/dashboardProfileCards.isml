@@ -48,7 +48,7 @@
         </div>
 
         <!---Membership marketing banner--->
-        <div class="card card-summary mt-2">
+        <div class="mt-2">
             <iscontentasset aid="${pdict.marketingBannerContentName}"/>
         </div>
     </div>
