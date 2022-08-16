@@ -155,10 +155,10 @@
                 <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
 
                 <div class="privacy-policy">
-                    ${Resource.msg('description.privacypolicy.registration', 'registration', null)}
-                    <a href="${'#'}">
-                        ${Resource.msg('link.privacypolicy.registration', 'registration', null)}
-                    </a>
+                    <isset name="brandId" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
+                    <isset name="privacyPolicy" value="${URLUtils.url("Page-Show", "cid", "privacy-policy-" + brandId)}" scope="page" />
+                    <isset name="terms" value="${URLUtils.url("Page-Show", "cid", "terms")}" scope="page" />
+                    <isprint value="${Resource.msgf('description.privacypolicy.registration.' + brandId , 'registration', null, privacyPolicy, terms)}" encoding="off" />
                 </div>
 
                 <button type="submit" class="btn btn-block btn-primary w-100 my-4" disabled>
