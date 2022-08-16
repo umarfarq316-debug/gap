@@ -114,6 +114,13 @@
                 .price-block {
                     margin-left: rem-calc(12);
                 }
+
+                .strike-through {
+                    @include media-breakpoint-down(lg) {
+                        display: block;
+                        margin-left: rem-calc(15);
+                    }
+                }
             }
 
             .discount-price {
@@ -184,7 +191,7 @@
 
                 @include media-breakpoint-down(lg) {
                     right: 0;
-                    width: 60%;
+                    width: 65%;
                 }
 
                 .line-item-price-info {
