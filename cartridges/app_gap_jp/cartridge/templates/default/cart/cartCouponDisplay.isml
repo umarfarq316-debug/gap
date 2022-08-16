@@ -35,7 +35,7 @@
                         aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
                         data-toggle="modal"
                         data-target="#removeCouponModal"
-                        data-action="${pdict.actionUrls.removeCouponLineItem}"
+                        data-action="${pdict.actionUrls.removeCouponLineItem || URLUtils.url("Cart-RemoveCouponLineItem").toString()}"
                         data-uuid="${discount.UUID}"
                         >
                         <isinlinesvg svg_src="bg-icon-cancel" svg_width="14" />
