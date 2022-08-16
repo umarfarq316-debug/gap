@@ -10,7 +10,7 @@
                 </div>
             </isif>
             <div class="row">
-                <div class="col-10 d-flex">
+                <div class="col-10 col-sm-10 col-md-10 applied-coupon-callout">
                     <div class="coupon-code">
                         <span>
                             <isprint value="${discount.couponCode}" encoding="on" /> :
@@ -29,7 +29,7 @@
                         </ul>
                     </isif>
                 </div>
-                <div class="col-2">
+                <div class="col-2 col-sm-2 col-md-2">
                     <button type="button" class="float-right delete-coupon-confirmation-btn"
                         data-code="${discount.couponCode}"
                         aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
