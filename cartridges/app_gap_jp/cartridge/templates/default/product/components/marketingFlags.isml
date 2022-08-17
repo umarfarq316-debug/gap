@@ -1,5 +1,11 @@
 <isloop items="${product.marketingFlags}" var="flag" status="loopstatus" begin="0" end="2">
-    <span class="marketing-flag" style="color: ${flag.color};border: 1px solid ${flag.borderColor};">
-        <isprint value="${flag.value}" encoding="on" />
-    </span>
+    <isif condition="${flag.borderColor!='transparent' && flag.borderColor!='none'}">
+        <span class="marketing-flag" style="color: ${flag.color}; border : 1px solid ${flag.borderColor};">
+            <isprint value="${flag.value}" encoding="on" />
+        </span>
+    <iselse>
+        <span class="marketing-flag flag-no-borders" style="color: ${flag.color};">
+            <isprint value="${flag.value}" encoding="on" />
+        </span>
+    </isif>
 </isloop>
