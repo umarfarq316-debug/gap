@@ -253,6 +253,10 @@ function updateShippingUUID(order) {
  * @param {JQuerySelector} selectedOption
  */
 function updateSelectedBillingAddress(form, selectedOption) {
+    if (!form.length || !selectedOption.length) {
+        return;
+    }
+
     var optionID = selectedOption[0].value;
 
     if (optionID === "new") {

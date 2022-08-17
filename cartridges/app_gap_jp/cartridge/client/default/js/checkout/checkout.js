@@ -201,6 +201,8 @@ var scrollAnimate = require("base/components/scrollAnimate");
                                     $(".btn-choose-saved-cards").addClass("d-none");
                                 }
 
+                                $(".stored-payments .selected-payment").trigger("click");
+
                                 if (data.customer.paymentCardListError) {
                                     $(".error-message").show();
                                     $(".error-message-text").text(data.customer.paymentCardListError);
@@ -290,7 +292,7 @@ var scrollAnimate = require("base/components/scrollAnimate");
                                 paymentForm += "&storedPaymentUUID=" +
                                     $savedPaymentInstrument.data("uuid");
 
-                                paymentForm += "&securityCode=" + cvvCode + "&creditCardNumber=" + ccNumber + "&creditCardType=" + creditCardType +
+                                paymentForm += "&securityCode=" + cvvCode + "&creditCardNumber=" + ccNumber + "&creditCardType=" + creditCardType.toUpperCase() +
                                             "&creditCardExpirationYear=" + expirationYear + "&creditCardExpirationMonth=" + expirationMonth;
                             }
                         }
