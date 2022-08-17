@@ -46,7 +46,7 @@ server.append("SubmitShipping", function (req, res, next) {
     }
 
     if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
-        // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected 
+        // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
         var addressResponse = profileAddressHelper.saveAddress(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING, req.currentCustomer);
         if (!addressResponse.valid) {
             res.json(addressResponse);
@@ -54,8 +54,6 @@ server.append("SubmitShipping", function (req, res, next) {
             return next();
         }
     }
-
-    
 
     var viewData = res.getViewData();
     var address = viewData.address;
@@ -65,6 +63,23 @@ server.append("SubmitShipping", function (req, res, next) {
 
     viewData.address = address;
     res.setViewData(viewData);
+
+    this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
+        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+
+        var _viewData = _res.getViewData();
+        var accountModel = _viewData.customer;
+
+        var renderedStoredPaymentInstrument = COHelpers.getRenderedPaymentInstruments(
+            req,
+            accountModel
+        );
+
+        _viewData.renderedPaymentInstruments = renderedStoredPaymentInstrument;
+        _viewData.customer = accountModel;
+
+        _res.setViewData(_viewData);
+    });
 
     return next();
 });

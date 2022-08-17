@@ -26,7 +26,7 @@ var Resource = require("dw/web/Resource");
  */
 server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
     var gapCreditCardsList = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
-    var creditCardsList = require("~/cartridge/scripts/helpers/creditCardsHelper").addImagesToCreditCards(gapCreditCardsList.creditCardsList);
+    var creditCardsList = gapCreditCardsList.creditCardsList;
 
     res.render("account/payment/payment", {
         error: !gapCreditCardsList.valid,

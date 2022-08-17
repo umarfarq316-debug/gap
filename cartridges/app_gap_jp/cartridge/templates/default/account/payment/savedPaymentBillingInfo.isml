@@ -1,0 +1,23 @@
+<div class="payment-card-billing mt-1">
+    <h6>
+        <isprint value="${Resource.msg('label.card.billing.detail', 'account', null)}" encoding="off" />
+    </h6>
+    <div>
+        <div class="card-holder-name">
+            <isprint value="${billingAddress.lastName}" encoding="off" />
+            <isprint value="${billingAddress.firstName}" encoding="off" />
+        </div>
+        <div class="billing-zip-code">
+            <isprint value="${Resource.msgf('label.zip.with.sign', 'account', null, billingAddress.postalCode)}" encoding="off" />
+        </div>
+        <div class="blling-addres-line">
+            <isprint value="${billingAddress.stateCode}" encoding="off" />
+            <isprint value="${billingAddress.city}" encoding="off" />
+            <isprint value="${billingAddress.address1}" encoding="off" />
+            <isprint value="${billingAddress.address2}" encoding="off" />
+        </div>
+        <div class="billing-phone">
+            <isprint value="${Resource.msgf('label.address.phone', 'account', null, billingAddress.phone)}" encoding="off" />
+        </div>
+    </div>
+</div>

@@ -34,6 +34,7 @@ server.get(
     csrfProtection.generateToken,
     function (req, res, next) {
         var BasketMgr = require("dw/order/BasketMgr");
+        var Resource = require("dw/web/Resource");
         var Transaction = require("dw/system/Transaction");
         var AccountModel = require("*/cartridge/models/account");
         var OrderModel = require("*/cartridge/models/order");
@@ -170,6 +171,13 @@ server.get(
             if (addressListResult.valid) {
                 addressList = addressListResult.addressList;
             }
+        }
+
+        if (currentStage === "payment" && currentCustomer.authenticated) {
+            var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
+
+            accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
+            accountModel.paymentCardListError = creditCardsListObj.error ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
         }
 
         res.render("checkout/checkout", {

@@ -189,6 +189,15 @@ var scrollAnimate = require("base/components/scrollAnimate");
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
                                 shippingHelpers.methods.shippingFormResponse(defer, data);
 
+                                if (data.renderedPaymentInstruments) {
+                                    $(".stored-payments").empty().html(
+                                        data.renderedPaymentInstruments
+                                    );
+
+                                    $(".cancel-new-payment").trigger("click");
+                                    $(".cancel-new-payment").removeClass("checkout-hidden");
+                                }
+
                                 if (data.customer.paymentCardListError) {
                                     $(".error-message").show();
                                     $(".error-message-text").text(data.customer.paymentCardListError);

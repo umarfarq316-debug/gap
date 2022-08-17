@@ -1,0 +1,87 @@
+.card-header-small {
+    margin: rem-calc(16 48 8);
+
+    .card-header-custom {
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        color: $nero;
+    }
+}
+
+.payment-instruments {
+    .card-header {
+        margin: 0 rem-calc(48);
+        padding: rem-calc(16 0);
+
+        @include media-breakpoint-up(md) {
+            padding: rem-calc(32 0 24);
+        }
+    }
+
+    .card-summary {
+        @include media-breakpoint-down(md) {
+            margin: 0 0 rem-calc(16);
+
+            .card-header,
+            .card-body {
+                margin: 0 rem-calc(16);
+            }
+
+            .card-header-small {
+                margin: rem-calc(16 16 8);
+            }
+        }
+    }
+
+    .card-body {
+        padding: 0 0 rem-calc(16);
+        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+        margin: 0 rem-calc(48);
+    }
+
+    .close-sign {
+        margin-top: rem-calc(8);
+    }
+
+    .billing-info-group {
+        margin-top: rem-calc(16);
+
+        h6 {
+            margin-bottom: rem-calc(4);
+        }
+    }
+
+    .credit-card-image {
+        width: rem-calc(39);
+        padding: 0;
+    }
+
+    .add-new-container {
+        padding-top: rem-calc(24);
+        padding-bottom: rem-calc(32);
+    
+        .btn-save {
+            border-radius: 0;
+            border-color: $nero;
+    
+            &::after {
+                display: inline-block;
+                position: static;
+                color: $nero;
+                margin-left: rem-calc(13);
+            }
+        }
+    }
+}
+
+.back-to-account-link {
+    margin-top: rem-calc(14);
+    margin-bottom: rem-calc(56);
+    line-height: rem-calc(24);
+    color: $nero;
+    display: inline-block;
+
+    @include media-breakpoint-up(md) {
+        margin-top: rem-calc(24);
+    }
+}

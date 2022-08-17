@@ -3,6 +3,7 @@
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
 @import "../utilities/unit";
+@import "../utilities/bgSVGs";
 
 .contain {
     max-width: calc(100% - rem-calc(32));
@@ -11,6 +12,35 @@
     @include media-breakpoint-up(lg) {
         max-width: rem-calc(1118);
         margin: 0 auto;
+    }
+}
+
+.account-page {
+    .breadcrumb {
+        border-bottom: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding-left: rem-calc(112);
+        }
+
+        a {
+            text-decoration: none;
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+            color: $tundora;
+        }
+
+        .separator {
+            display: inline-block;
+
+            &:last-of-type {
+                display: none;
+            }
+        }
+    }
+
+    .breadcrumb-item {
+        color: $tundora;
     }
 }
 
@@ -111,4 +141,70 @@
     font-weight: 500;
     color: $nero;
     margin-bottom: rem-calc(10);
+}
+
+.toggle-area {
+    width: 100%;
+    background-image: url($icon-arrow-up-black);
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: rem-calc(16);
+
+    &.collapsed {
+        background-image: url($icon-arrow-down);
+    }
+}
+
+.credit-card-info {
+    font-size: rem-calc(14);
+    line-height: rem-calc(20);
+    margin-bottom: rem-calc(4);
+    color: $nero;
+}
+
+.credit-card-last-digits {
+    display: inline-block;
+    width: auto;
+}
+
+.payment-card {
+    .credit-card-image {
+        width: rem-calc(39);
+        padding: 0;
+    }
+
+    .card-body {
+        @include media-breakpoint-down(md) {
+            flex-wrap: wrap;
+            padding-right: rem-calc(24);
+
+            .add-payment-link {
+                margin-left: 0;
+                margin-top: rem-calc(8);
+            }
+        }
+
+        &.show {
+            ~ .card-buttons {
+                box-shadow: 0 rem-calc(-5 5 -5) $bright-gray;
+                margin-left: rem-calc(24);
+                margin-right: rem-calc(24);
+                padding-left: 0;
+            }
+        }
+    }
+
+    .card-header {
+        padding: 0;
+        box-shadow: none;
+
+        .toggle-area {
+            padding: rem-calc(16) 0;
+            box-shadow: none;
+
+            &.collapsed {
+                box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+            }
+        }
+    }
 }

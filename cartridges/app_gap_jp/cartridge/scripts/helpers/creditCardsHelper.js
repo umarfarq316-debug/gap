@@ -12,9 +12,9 @@ function addImagesToCreditCards(creditCardsList) {
     if (creditCardsList && creditCardsList.length > 0) {
         Object.keys(creditCardsList).forEach(function (key) {
             creditCardsList[key].cardTypeImage =  {
-                src: URLUtils.staticURL("/images/" +
+                src: URLUtils.staticURL("/images/icons/" +
                     creditCardsList[key].creditCardType.toLowerCase().replace(/\s/g, "") +
-                    "-dark.svg"),
+                    ".svg"),
                 alt: creditCardsList[key].creditCardType
             };
         });

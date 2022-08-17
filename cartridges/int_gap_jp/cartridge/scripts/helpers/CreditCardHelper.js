@@ -5,6 +5,7 @@ const Site = require("dw/system/Site").getCurrent();
 const PaymentInstrument = require("dw/order/PaymentInstrument");
 const PaymentMgr = require("dw/order/PaymentMgr");
 var Resource = require("dw/web/Resource");
+var URLUtils = require("dw/web/URLUtils");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 
 // Script module includes
@@ -134,7 +135,12 @@ function getCreditCardsListObj(creditCardsList) {
     }
 
     try {
-        creditCardsList = creditCardsList.map(function (card) {
+        // Sorts the credit cards list by latest/update date
+        var sortedCardList = creditCardsList.sort(function (card1, card2) {
+            return new Date(card2.updateDate) - new Date(card1.updateDate);
+        });
+
+        creditCardsList = sortedCardList.map(function (card) {
             return {
                 creditCardHolder: card.billingAddress.firstName + " " + card.billingAddress.lastName,
                 maskedCreditCardNumber: Resource.msgf("credit.card.masked.value", "payment", null, card.lastFourDigits),
@@ -144,19 +150,29 @@ function getCreditCardsListObj(creditCardsList) {
                 creditCardExpirationYear: card.expirationYear,
                 UUID: card.id,
                 isDefaultPayment: card.isDefault,
-                billingAddress: getBillingAddressObj(card)
+                billingAddress: getBillingAddressObj(card),
+                cardTypeImage: {
+                    src: URLUtils.staticURL("/images/" + card.type.toLowerCase().replace(/\s/g, "") + "-dark.svg"),
+                    alt: card.type
+                }
             };
         });
 
-        // Filters the default payment card
-        var defaultPayment = creditCardsList.filter(function (card) {
+        // finds the position of the default payment card
+        var defaultPaymentCardIndex = creditCardsList.findIndex(function (card) {
             return card.isDefaultPayment;
         });
 
         // if no default payment card set, then mark the first paymant card in the list as default.
-        if (creditCardsList.length > 0 && defaultPayment.length == 0) {
+        if (defaultPaymentCardIndex == -1 || defaultPaymentCardIndex == 0) {
             creditCardsList[0].isDefaultPayment = true;
+        } else {
+            // move the default card to the top of the list
+            var defaultCard = creditCardsList[defaultPaymentCardIndex];
+            creditCardsList.splice(defaultPaymentCardIndex, 1);
+            creditCardsList.unshift(defaultCard);
         }
+
     } catch (error) {
         Logger.error("Error occurred while building request body for cancel authorization service. Error {0}, Stack Trace:{1}", error.message, error.stack);
         creditCardsList = [];

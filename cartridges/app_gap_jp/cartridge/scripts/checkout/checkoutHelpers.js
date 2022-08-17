@@ -10,6 +10,7 @@ var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
+var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
@@ -259,9 +260,39 @@ function placeOrder(order, fraudDetectionStatus) {
     return result;
 }
 
+/**
+ * renders the user's stored payment Instruments
+ * @param {Object} req - The request object
+ * @param {Object} accountModel - The account model for the current customer
+ * @returns {string|null} newly stored payment Instrument
+ */
+function getRenderedPaymentInstruments(req, accountModel) {
+    var result;
+
+    if (req.currentCustomer.raw.authenticated
+        && req.currentCustomer.raw.registered
+    ) {
+        var context;
+        var template = "checkout/billing/storedPaymentInstruments";
+
+        var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
+        accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
+        accountModel.paymentCardListError = creditCardsListObj.error ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
+
+        context = { customer: accountModel };
+        result = renderTemplateHelper.getRenderedHtml(
+            context,
+            template
+        );
+    }
+
+    return result || null;
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
     createOrder: createOrder,
-    placeOrder: placeOrder
+    placeOrder: placeOrder,
+    getRenderedPaymentInstruments: getRenderedPaymentInstruments
 });

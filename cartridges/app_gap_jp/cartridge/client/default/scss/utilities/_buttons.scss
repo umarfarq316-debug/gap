@@ -81,7 +81,16 @@ button.link {
         }
     }
 
-    &.arrow-sign {
+    &.no-sign {
+        padding-right: rem-calc(16) !important;
+
+        &::after {
+            display: none;
+        }
+    }
+
+    &.arrow-sign,
+    &.close-sign {
         &::after {
             content: "";
             background-image: url($icon-arrow-blue);
@@ -92,6 +101,13 @@ button.link {
             top: 0;
             bottom: 0;
             margin: auto;
+        }
+    }
+
+    &.close-sign {
+        &::after {
+            background-image: url($icon-close-black);
+            background-size: rem-calc(12);
         }
     }
 }

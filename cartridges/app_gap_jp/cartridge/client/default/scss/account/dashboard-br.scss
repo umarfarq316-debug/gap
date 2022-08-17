@@ -1,4 +1,5 @@
 @import "dashboard-common";
+@import "payment";
 
 .card-summary {
     .card-header {
@@ -32,4 +33,18 @@
 .card-header-custom,
 .profile-detail {
     color: $onyx;
+}
+
+.account-page {
+    .breadcrumb {
+        margin-top: rem-calc(16);
+    }
+
+    .breadcrumb-item {
+        color: $onyx;
+    }
+}
+
+.back-to-account-link {
+    color: $ivory;
 }

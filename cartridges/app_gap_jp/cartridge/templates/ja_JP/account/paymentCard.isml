@@ -1,32 +1,20 @@
 <div class="card card-summary mt-2">
     <div class="card-header d-flex align-items-center justify-content-start flex-column">
         <h2 class="card-header-custom email-title text-start w-100">
-            <isinlinesvg svg_src="icon-card" svg_width="32" />
-            <a data-bs-toggle="collapse" href="#paymentsCard" role="button" aria-expanded="false" aria-controls="paymentsCard">
+            <a data-bs-toggle="collapse" class="toggle-area collapsed" href="#paymentsCard" role="button" aria-expanded="false" aria-controls="paymentsCard">
+                <isinlinesvg svg_src="icon-card" svg_width="32" />
                 <isprint value="${Resource.msg('label.payment','account',null)}" encoding="off" />
             </a>
         </h2>
     </div>
-    <div class="collapse card-body email-card" id="paymentsCard">
-        <isif condition="${pdict.account.customerPaymentInstruments.length > 0}">
-            <isloop items="${pdict.account.customerPaymentInstruments}" var="paymentInstrument" status="loopstatus">
-                <isif condition="${paymentInstrument.isDefaultPayment}">
-                    <isset name="payment" value="${paymentInstrument}" scope="page">
-                    <isset name="billingAddress" value="${paymentInstrument.billingAddress}" scope="page">
-                    <isinclude template="account/payment/savedPayment"/>
-
-                    <isbreak/>
-                </isif>
-            </isloop>
-        </isif>
-    </div>
-    <div class="d-flex justify-content-start card-body email-card">
-        <isif condition="${pdict.account.customerPaymentInstruments.length > 0}">
-            <a href="${pdict.viewSavedPaymentsUrl}"  class="card-link btn plus-sign" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">
-                <isprint value="${Resource.msg('link.view.payments','account',null)}" encoding="off" />
-            </a>
-        </isif>
-        <a href="${pdict.addPaymentUrl}" class="card-link btn plus-sign" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">
+    <div class="collapse card-body email-card" id="paymentsCard"></div>
+    <div class="d-flex justify-content-start card-body email-card card-buttons">
+        <a href="${pdict.viewSavedPaymentsUrl}"  class="card-link btn plus-sign no-sign view-payments"
+            aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}"
+            >
+            <isprint value="${Resource.msg('link.view.payments','account',null)}" encoding="off" />
+        </a>
+        <a href="${pdict.addPaymentUrl}" class="card-link btn plus-sign add-payment-link" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">
             <isprint value="${Resource.msg('link.add.payments','account',null)}" encoding="off" />
         </a>
     </div>

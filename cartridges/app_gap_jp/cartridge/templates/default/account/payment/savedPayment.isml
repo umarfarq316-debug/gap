@@ -1,0 +1,11 @@
+<div class="credit-card-info">
+    <span class="credit-card-image d-inline-block">
+        <img src="${payment.cardTypeImage.src}" alt="${payment.cardTypeImage.alt}">
+    </span>
+    <span class="credit-card-last-digits">
+        <isprint value="${Resource.msgf('label.payment.lastfourdigits','account',null, payment.creditCardLastFourDigits)}" encoding="off" />
+    </span>
+</div>
+<div class="credit-card-date">
+    <isprint value="${Resource.msgf('label.card.type.ending','account',null, payment.creditCardExpirationMonth, payment.creditCardExpirationYear)}" encoding="off" />
+</div>

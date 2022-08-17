@@ -9,6 +9,7 @@
         var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
 
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
+        assets.addJs("/js/account.js");
     </isscript>
 
     <div class="contain">
