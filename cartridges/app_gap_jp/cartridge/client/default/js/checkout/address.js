@@ -170,7 +170,7 @@ module.exports = {
     },
 
     addNewAddress: function () {
-        $(".btn-add-new").on("click", function () {
+        $(".js-add-new-address").on("click", function () {
             var $el = $(this);
             if ($el.parents("#dwfrm_billing").length > 0) {
                 // Handle billing address case
@@ -192,6 +192,8 @@ module.exports = {
                 $(".addressSelector, .select-address-label, .title-address").hide();
                 $(".shipping-address-block").addClass("new-address-selected");
             }
+
+            $(this).closest("form").trigger("invalid");
         });
     }
 };

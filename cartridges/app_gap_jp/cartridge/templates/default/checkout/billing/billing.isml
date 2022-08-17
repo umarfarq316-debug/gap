@@ -48,7 +48,7 @@
                         <div class="invalid-feedback"></div>
                         <div class="row g-0">
                             <button class="text-center btn-show-details mt-2 d-none" type="button">${Resource.msg('action.update.address', 'checkout', null)}</button>
-                            <button class="text-center mt-2 btn-add-new" type="button">${Resource.msg('action.add.new', 'checkout', null)}</button>
+                            <button class="text-center mt-2 btn-add-new js-add-new-address" type="button">${Resource.msg('action.add.new', 'checkout', null)}</button>
                         </div>
                     </div>
                 </fieldset>
