@@ -32,5 +32,8 @@ module.exports = Object.assign((module.superModule || {}), {
     OAuthProviders: {
         GAP_REG_USER_AUTHENTICATION: "GapRegUserAuthentication",
         GAP_GUEST_USER_AUTHENTICATION: "GapGuestAuthentication"
+    },
+    CreditCard: {
+        ERROR_CODE_CARD_LIST_EMPTY: "41"
     }
 });

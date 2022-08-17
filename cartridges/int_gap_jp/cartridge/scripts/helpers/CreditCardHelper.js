@@ -97,11 +97,17 @@ function getCreditCardsList() {
     var creditCardsListResult = creditCardServices.getCreditCardsList(countryCode);
 
     if (creditCardsListResult.error) {
-        // Invalid API call
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+
+        // Gets the errorCode to determine the error is API internal error or empty card list error
+        var cardListError = JSONHelper.parse(creditCardsListResult.error.message);
+        var errorCode = !empty(cardListError) ? cardListError.errorCode : null;
+
         return {
             valid: false,
+            creditCardsList: creditCardsList,
             error: creditCardsListResult.error.message,
-            creditCardsList: creditCardsList
+            emptyList: errorCode == Enums.CreditCard.ERROR_CODE_CARD_LIST_EMPTY
         };
     }
 

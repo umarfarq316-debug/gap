@@ -177,7 +177,7 @@ server.get(
             var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
 
             accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
-            accountModel.paymentCardListError = creditCardsListObj.error ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
+            accountModel.paymentCardListError = creditCardsListObj && !creditCardsListObj.emptyList ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
         }
 
         res.render("checkout/checkout", {
