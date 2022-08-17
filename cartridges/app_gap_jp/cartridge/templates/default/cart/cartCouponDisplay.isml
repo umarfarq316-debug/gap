@@ -45,7 +45,9 @@
         </div>
     <iselse>
         <isif condition="${loopStatus.index==0}">
-            <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
+            <div class="applied-coupon-heading">
+                <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
+            </div>
         </isif>
         <div class="promotion-information">
             <span class="promotion-name">${discount.lineItemText}</span>

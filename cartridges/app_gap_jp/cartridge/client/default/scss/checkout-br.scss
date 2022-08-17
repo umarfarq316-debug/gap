@@ -97,6 +97,24 @@
             line-height: rem-calc(24);
             font-weight: 600;
         }
+
+        .coupons-and-promos {
+            .promotion-information {
+                .promotion-name {
+                    color: $ivory;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 600;
+                }
+
+                .applied-promotion-discount {
+                    color: $onyx;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 400;
+                }
+            }
+        }
     }
 
     .order-total-summary {

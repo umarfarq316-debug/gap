@@ -20,6 +20,7 @@
 
     .promo-code-input {
         display: flex;
+        position: relative;
 
         .coupon-code-label {
             height: rem-calc(24);
@@ -29,6 +30,13 @@
             line-height: rem-calc(24);
             color: $davy;
             margin-top: rem-calc(-5);
+            margin-left: rem-calc(20);
+        }
+
+        input.is-invalid {
+            + label {
+                top: calc(50% - 0.7rem);
+            }
         }
     }
 
@@ -63,10 +71,17 @@
 
     .coupon-missing-error {
         display: none;
+        padding: 0;
+        margin: rem-calc(8 0 0 20);
+    }
+
+    .coupon-error-message {
+        padding: 0;
+        margin: rem-calc(8 0 0 20);
     }
 }
 
-.coupon-price-adjustment {
+.coupons-and-promos {
     .applied-coupon-heading {
         height: rem-calc(24);
         font-style: normal;
@@ -74,9 +89,26 @@
         font-size: rem-calc(14);
         line-height: rem-calc(24);
         color: $tundora;
-        margin: rem-calc(8 0);
+        margin-bottom: rem-calc(8);
     }
 
+    .promotion-information {
+        .promotion-name {
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            font-weight: 500;
+        }
+
+        .applied-promotion-discount {
+            color: $tundora;
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            font-weight: 500;
+        }
+    }
+}
+
+.coupon-price-adjustment {
     .coupon-code {
         height: rem-calc(20);
         font-style: normal;
@@ -88,7 +120,7 @@
     }
 
     .coupon-promotion-relationship {
-        margin-left: rem-calc(8);
+        margin: 0;
         font-style: normal;
         font-weight: 500;
         font-size: rem-calc(14);
