@@ -125,8 +125,8 @@
                 ${addressFields.address1.mandatory === true ? 'required' : ''}
                 ${addressFields.address1.htmlName}"
                 >
-            <input type="text" class="form-control shippingAddressOne form-field-address" id="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine1"
-                placeholder="${Resource.msg("field.address1.placeholder", "address", "")}" <isprint value="${addressFields.address1.attributes}" encoding="off"/>
+            <input type="text" class="form-control shippingAddressOne form-field-address form-field-address-one" id="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine1"
+                placeholder="${Resource.msg("field.shipping.address.one", "address", "")}" <isprint value="${addressFields.address1.attributes}" encoding="off"/>
                 autocomplete="shipping address-line1">
             <label class="form-control-label form-label-address" for="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.one','address',null)}" />
@@ -147,7 +147,7 @@
             <input type="text" class="form-control shippingAddressTwo form-field-address" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
                 placeholder="${Resource.msg("field.address2.placeholder", "address", "")}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
                 autocomplete="shipping address-line2">
-            <label class="form-control-label form-label-address" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
+            <label class="form-control-label form-label-address form-label-address-second" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.two','address', null)}" />
             </label>
             <div class="invalid-feedback" id="${lineItem ? lineItem.UUID : 'default'}AddressLine2">

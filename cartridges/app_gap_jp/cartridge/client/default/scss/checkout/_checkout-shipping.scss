@@ -235,17 +235,7 @@
 
         .form-address-group.required {
             position: relative;
-
-            &::before {
-                content: "*";
-                color: $dark-red;
-                position: absolute;
-                font-size: rem-calc(16);
-                top: rem-calc(10);
-                left: rem-calc(16);
-            }
         }
-
 
         select {
             width: 100% !important;
@@ -298,7 +288,7 @@
             }
         }
 
-        .form-label-address {
+        .form-label-address-second {
             visibility: hidden;
         }
 
@@ -369,10 +359,14 @@
             @include media-breakpoint-up(lg) {
                 padding-right: rem-calc(45);
             }
+        }
+    }
+}
 
-            &:focus:active {
-                background-image: url($icon-arrow-up-black);
-            }
+.form-group {
+    .custom-select {
+        &.custom-select-open {
+            background-image: url($icon-arrow-up-black);
         }
     }
 }

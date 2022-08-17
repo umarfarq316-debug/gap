@@ -477,6 +477,18 @@ var scrollAnimate = require("base/components/scrollAnimate");
                     });
                 });
 
+                //Scrolls the user to focus the promo code input field
+                $("body").on("click", ".order-summary-main .add-promo-code", function (e) {
+                    e.preventDefault();
+                    $(".promo-code-input input").trigger("focus");
+                });
+
+                //Toggle class on select dropdown
+                $("body").on("click", ".custom-select", function (e) {
+                    e.preventDefault();
+                    $(".custom-select").toggleClass("custom-select-open");
+                });
+
                 //
                 // Handle Payment option selection
                 //
