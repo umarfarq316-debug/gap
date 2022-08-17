@@ -148,7 +148,9 @@
                 ${creditFields.saveCard.label}
             </label>
         </div>
-        <button type="btn" class="col-sm-12 col-md-3 btn btn-block btn-choose-saved-cards cancel-new-payment btn-add-new btn-outline-primary">
+        <button type="btn" class="col-sm-12 col-md-3 btn btn-block btn-choose-saved-cards cancel-new-payment
+                ${pdict.customer.customerPaymentInstruments.length > 0 ? "" : "d-none"} btn-add-new btn-outline-primary"
+                >
             <isprint value="${Resource.msg("checkout.billing.choose.saved.card", "checkout", null)}" encoding="on" />
         </button>
     </isif>
