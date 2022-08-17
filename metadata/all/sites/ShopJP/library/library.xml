@@ -4019,47 +4019,17 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
 
     <content content-id="create-account-benefits">
         <display-name xml:lang="x-default">Account Benefits</display-name>
-        <display-name xml:lang="fr-FR">Avantages d'un compte</display-name>
-        <display-name xml:lang="it-IT">Vantaggi dell'account</display-name>
         <display-name xml:lang="ja-JP">アカウントの利点</display-name>
-        <display-name xml:lang="zh-CN">拥有账户好处</display-name>
         <description xml:lang="x-default">Benefits to creating an account include receiving email updates on special promotions, reviewing information about orders and saving billing and shipping addresses along with a default payment method to aid in faster checkout.</description>
-        <description xml:lang="fr-FR">Les avantages de la création d'un compte sont notamment la réception d'e-mails vous informant de promotions spéciales, la réception d'informations sur vos commandes, l'enregistrement de vos adresses de facturation et de livraison, ainsi que d'un mode de règlement pour faciliter le paiement des achats.</description>
-        <description xml:lang="it-IT">I vantaggi della creazione di un account includono la ricezione di e-mail di aggiornamento con promozioni speciali, la visualizzazione dei dati degli ordini e la memorizzazione degli indirizzi di spedizione e fatturazione oltre al metodo di pagamento predefinito per accelerare il checkout.</description>
         <description xml:lang="ja-JP">アカウントを作成していただいたお客様には、特別プロモーションについてのアップデートを Eメールにてお届けします。また、ご注文に関する情報を確認することができます。さらに、請求先住所と配送先住所にデフォルトの支払方法を設定して保存しておけば、素早く注文手続きを行えます。</description>
-        <description xml:lang="zh-CN">创建账户的好处包括接收与特别促销相关的电子邮件，复查与订单相关的信息，保存账单和送货地址以及默认付款方式以便更快速得结账。</description>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;&lt;span style="font-size: large;"&gt;Benefits of Creating an Account&lt;/span&gt;&lt;/p&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;News and exclusive offers!&lt;/strong&gt;&lt;br/&gt;Sign up to receive email updates on special promotions, new product announcements, gift ideas and more.&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Order History&lt;/strong&gt;&lt;br/&gt;Receive important information about your order. You can even track it up to the minute it arrives.&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Faster Checkout&lt;/strong&gt;&lt;br/&gt;Save your billing and shipping information to make it easier to buy your favorite gear.&lt;br /&gt;&#13;
-(&lt;a href="$url(Page-Show,cid,security-policy)$"&gt;read more about security&lt;/a&gt;)&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="fr-FR">&lt;p&gt;&lt;span style="font-size: large;"&gt;Pourquoi créer un compte ?&lt;/span&gt;&lt;/p&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Actualités et offres exclusives !&lt;/strong&gt;&lt;br/&gt;Inscrivez-vous pour recevoir des informations par e-mail sur des promotions spéciales, être informé de l'arrivée de nouveaux produits, recevoir des idées de cadeaux, etc.&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Historique des commandes&lt;/strong&gt;&lt;br/&gt;Recevez d'importantes informations sur votre commande. Vous pouvez même suivre votre commande jusqu'à sa livraison.&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Règlement plus rapide&lt;/strong&gt;&lt;br/&gt;Enregistrez vos informations de facturation et de livraison pour faciliter l'achat de vos articles préférés.&lt;br /&gt;&#13;
-(&lt;a href="$url(Page-Show,cid,security-policy)$"&gt;Politique de sécurité&lt;/a&gt;)&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="it-IT">&lt;p&gt;&lt;span style="font-size: large;"&gt;Vantaggi della creazione di un account&lt;/span&gt;&lt;/p&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Notizie e offerte esclusive!&lt;/strong&gt;&lt;br/&gt;Registrati per ricevere e-mail di aggiornamento su promozioni speciali, annunci di nuovi prodotti, idee regalo e non solo.&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Cronologia ordini&lt;/strong&gt;&lt;br/&gt;Ricevi informazioni importanti sul tuo ordine. Puoi anche monitorare l'ordine dalla spedizione alla consegna.&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;Checkout rapido&lt;/strong&gt;&lt;br/&gt;Salva i dati di fatturazione e di spedizione per acquistare i tuoi prodotti preferiti più facilmente.&lt;br /&gt;&#13;
-(&lt;a href="$url(Page-Show,cid,security-policy)$"&gt;Informativa sulla sicurezza&lt;/a&gt;)&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p&gt;&lt;span style="font-size: large;"&gt;アカウント作成の利点&lt;/span&gt;&lt;/p&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;ニュースとご優待情報&lt;/strong&gt;&lt;br/&gt;ご登録いただいたお客様には、特別プロモーション、新商品発表、ギフトのアイディアなどの Eメールアップデートをお届けします。&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;注文履歴&lt;/strong&gt;&lt;br/&gt;ご注文についての重要な情報をお送りします。ご注文の配送状況を確認することも可能です。&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;素早く注文手続きへ&lt;/strong&gt;&lt;br/&gt;請求情報と配送情報を保存すれば、お気に入りの商品を素早く購入できます。&lt;br /&gt;&#13;
-(&lt;a href="$url(Page-Show,cid,security-policy)$"&gt;セキュリティについて詳しく読む&lt;/a&gt;)&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="zh-CN">&lt;p&gt;&lt;span style="font-size: large;"&gt;创建账户的好处&lt;/span&gt;&lt;/p&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;新闻和独享优惠！&lt;/strong&gt;&lt;br/&gt;注册以接收电子邮件通知以及时了解特别促销、新产品发布、礼品创意等内容。&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;订单历史记录&lt;/strong&gt;&lt;br/&gt;接收关于订单的重要信息。您甚至可以一直追踪到订单到达的那分钟。&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;&#13;
-&lt;p class="checkmark-grey fl"&gt;&lt;/p&gt;&lt;p class="fl"&gt;&lt;strong&gt;加快结账&lt;/strong&gt;&lt;br/&gt;保存您的账单和送货信息，以便下次购买自己心怡之物时更容易方便。&lt;br /&gt;&#13;
-（&lt;a href="$url(Page-Show,cid,security-policy)$"&gt;进一步了解安全问题&lt;/a&gt;）&lt;/p&gt;&lt;div class="clear"&gt;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Benefits of Creating an Account&lt;/p&gt;&#13;&lt;ul&gt;&#13;&lt;li&gt;ご注文についての重要な情報をお送りします。&lt;/li&gt;&#13;&lt;li&gt;ご注文についての重要な情報をお送りします。&lt;/li&gt;&#13;&lt;li&gt;ご注文についての重要な情報をお送りします。&lt;/li&gt;&#13;&lt;li&gt;ご注文についての重要な情報をお送りします。&lt;/li&gt;&#13;&lt;li&gt;ご注文についての重要な情報をお送りします。&lt;/li&gt;&#13;&lt;li&gt;ご注文についての重要な情報をお送りします。&lt;/li&gt;&#13;&lt;/ul&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p&gt;If you become an Gap member (registration is free), you can collect points for shopping and use various benefits.&lt;/p&gt;&#13;&lt;ul&gt;&#13;	&lt;li&gt;Mock registration benefits&lt;/li&gt;&#13;	&lt;li&gt;Mock registration benefits&lt;/li&gt;&#13;	&lt;li&gt;Mock registration benefits&lt;/li&gt;&#13;	&lt;li&gt;Mock registration benefits&lt;/li&gt;&#13;	&lt;li&gt;Mock registration benefits&lt;/li&gt;&#13;	&lt;li&gt;Mock registration benefits&lt;/li&gt;&#13;&lt;/ul&gt;</custom-attribute>
         </custom-attributes>
         <folder-links>
-            <classification-link folder-id="my-account"/>
+            <classification-link folder-id="my-account" />
         </folder-links>
     </content>
 

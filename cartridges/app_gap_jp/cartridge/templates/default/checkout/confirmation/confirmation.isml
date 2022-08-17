@@ -12,7 +12,7 @@
 
     <div class="container order-confirmation-page ${brandHelper.getActiveBrandId()}">
         <div class="row">
-            <div class="col-12 col-lg-10 m-auto p-lg-5">
+            <div class="col-12 col-lg-10 m-auto px-lg-5">
                 <div class="pt-4 pb-3">
                     <h4 class="page-title m-0 p-0 pb-2">${Resource.msg('title.thank.you.page','confirmation',null)}</h4>
                     <div class="order-note">

@@ -159,7 +159,6 @@
             display: inline-block;
         }
 
-        .product-price,
         .line-item-total-price {
             display: flex;
 
@@ -190,22 +189,20 @@
             margin: 0;
         }
 
+        .tax-text {
+            display: inline-block;
+            font-size: 1.2rem;
+            line-height: 1.6rem;
+            font-weight: 400;
+            padding-left: 0.4rem;
+        }
+
+        .total-value,
         .grand-total {
             font-size: 1.9rem !important;
             line-height: 2.4rem;
             margin: rem-calc(10 0 0);
             font-weight: 700;
-
-            .summary-total {
-                padding: 0;
-            }
-
-            .order-receipt-label span {
-                font-size: 1.2rem;
-                line-height: 1.6rem;
-                font-weight: 400;
-                padding-left: 0.4rem;
-            }
         }
 
         .quantity-item,
@@ -213,6 +210,10 @@
         .order-discount,
         .shipping-item,
         .shipping-discount {
+            display: none;
+        }
+
+        .total-divider {
             display: none;
         }
     }
