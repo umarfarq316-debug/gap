@@ -23,7 +23,38 @@
                         }
                     ]
                 }
+            },
+            {
+                "@type-id": "custom.ExportOrdersToOMS",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "This is a fallback job, that Export orders to GAP systems, if Order Placement API fails during the time of order placement in SFCC",
+                "module": "app_gap_jp/cartridge/scripts/jobs/exportOrdersToOms.js",
+                "function": "exportOrders",
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "orderProcessLimit",
+                            "@type": "long",
+                            "@required": "false",
+                            "@description": "Limit for the number of orders to be processed. Limit should not be more than 1000"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR"
+                        },
+                        {
+                            "@code": "OK"
+                        }
+                    ]
+                }
             }
+
         ]
     }
 }

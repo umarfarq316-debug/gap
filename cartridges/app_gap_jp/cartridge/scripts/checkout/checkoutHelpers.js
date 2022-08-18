@@ -294,5 +294,6 @@ module.exports = Object.assign(module.superModule, {
     copyBillingAddressToBasket: copyBillingAddressToBasket,
     createOrder: createOrder,
     placeOrder: placeOrder,
-    getRenderedPaymentInstruments: getRenderedPaymentInstruments
+    getRenderedPaymentInstruments: getRenderedPaymentInstruments,
+    submitOrder: submitOrder
 });

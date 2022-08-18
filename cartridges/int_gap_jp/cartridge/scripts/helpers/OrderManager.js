@@ -119,7 +119,7 @@ OrderManager.prototype = {
 
         orderData.orderHeader = this.getOrderHeader();
         orderData.customer = {
-            externalCustomerId: (JSONHelper.parse(session.privacy.auth) || {}).externalCustomerID || ""
+            externalCustomerId: paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder)
         };
         orderData.customerTracking = {
             webSessionId: session.getSessionID()

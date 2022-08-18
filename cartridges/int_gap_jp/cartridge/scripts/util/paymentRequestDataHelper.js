@@ -105,14 +105,17 @@ function getExternalCustomerAuth() {
 /**
  * Returns the externalCustomerID mapped to the customer
  * @param {dw.customer.Customer} customer
+ * @param {dw.order.Order} order
  * @returns {String} externalCustomerID
  */
-function getExternalCustomerID(customer) {
+function getExternalCustomerID(customer, order) {
 
     var externalCustomerID = "";
     var customerAuth = getExternalCustomerAuth();
 
-    if (customerAuth) { // for the guest user and loggedin users external ID is stored in session
+    if (order && order.custom.externalCustomerID) {
+        externalCustomerID = order.custom.externalCustomerID;
+    } else if (customerAuth) { // for the guest user and loggedin users external ID is stored in session
         externalCustomerID = customerAuth.externalCustomerID;
     } else if (customer.isExternallyAuthenticated() && customer.getExternalProfiles().length > 0) { // this will be rarely used. but added code anyway because will have external customer for loggedin user.
         externalCustomerID = customer.getExternalProfiles()[0].getExternalID();

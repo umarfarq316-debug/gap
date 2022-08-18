@@ -23,4 +23,37 @@
         </triggers>
     </job>
 
+    <job job-id="EXPORT_ORDERS_TO_OMS_FALLBACK_JP" priority="0">
+        <description>Export orders to GAP systems</description>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="EXPORT_ORDERS_TO_OMS_FALLBACK_JP" type="custom.ExportOrdersToOMS" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="orderProcessLimit"></parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="false">
+                <recurrence>
+                    <date-from>2021-03-09Z</date-from>
+                    <start-time>16:05:00.000Z</start-time>
+                    <interval>5m</interval>
+                    <day-of-week>
+                        <weekday>Sunday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Thursday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
 </jobs>

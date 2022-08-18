@@ -217,12 +217,14 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
 
     //Payment Authorization
     try {
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthHelper = require("*/cartridge/scripts/ccAuth/ccAuthHelper");
+        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var ccAuthRequestBody = ccAuthHelper.getCCAuthRequestBody(order);
         var ccAuthResponse = ccAuthHelper.getCCAuthService().send({"body": ccAuthRequestBody});
         ccAuthResBody = ccAuthResponse.response ? JSON.parse(ccAuthResponse.response) : null;
 
-        setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody);
+        setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody, order, externalCustomerID);
 
         if (ccAuthResponse.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
@@ -270,7 +272,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
  * @param {dw.order.PaymentProcessor} paymentProcessor
  * @param {Object} ccAuthResBody
  */
-function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody) {
+function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody, order, externalCustomerID) {
     try {
         var transactionID = ccAuthResBody && ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].paymentTransactionGUID : "";
         var paymentTransactions = paymentInstrument.paymentTransaction;
@@ -280,6 +282,7 @@ function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBod
             paymentTransactions.setTransactionID(transactionID);
             paymentTransactions.setPaymentProcessor(paymentProcessor);
             paymentTransactions.custom.ccAuthResponse = authResponseString;
+            order.custom.externalCustomerID = externalCustomerID;
         });
 
     } catch (error) {
