@@ -6114,6 +6114,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="efoConfigs">
+                <display-name xml:lang="x-default">EFO Configs for Auto address</display-name>
+                <description xml:lang="x-default">EFO Configs for Auto address</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="slideshoweffect">
                 <display-name xml:lang="x-default">Slide Slow effect</display-name>
                 <description xml:lang="x-default">Please visit http://jquery.malsup.com/cycle/browser.html for complete visual effects</description>
@@ -6489,6 +6496,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>
                 <attribute attribute-id="enableVertexTax"/>
                 <attribute attribute-id="vertexConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="EFO Configs">
+                <display-name xml:lang="x-default">EFO Configs For Auto address</display-name>
+                <attribute attribute-id="efoConfigs"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>

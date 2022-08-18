@@ -88,6 +88,17 @@
                     "countryCode": "JP"
                 }
             }</preference>
+            <preference preference-id="efoConfigs">{
+                "gap": {
+                    "efoScripts": {
+                        "shipping": "//app2.gorilla-efo.com/js/efo.4622_test.js",
+                        "payment": "//app2.gorilla-efo.com/js/efo.4623_test.js"
+                    }
+                },
+                "br": {
+                    "efoScripts": {}
+                }
+            }</preference>
             <preference preference-id="shipmentPreferences">{
                 "standardShipping": {
                     "maxDaysToDeliver": 3,
