@@ -35,4 +35,48 @@ server.append("Show", function (req, res, next) {
     return next();
 });
 
+/**
+ * Cart-AddCoupon : The Cart-AddCoupon endpoint is responsible for adding a coupon to a basket
+ * @name Base/Cart-AddCoupon
+ * @function
+ * @memberof Cart
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+
+server.append("AddCoupon", function (req, res, next) {
+    var Resource = require("dw/web/Resource");
+    var BasketMgr = require("dw/order/BasketMgr");
+    var Transaction = require("dw/system/Transaction");
+
+    var viewData = res.getViewData();
+    var currentBasket = BasketMgr.getCurrentBasket();
+    
+
+    if (!viewData.error) {
+        var error = false ;
+        var errorMessage ;
+        currentBasket.couponLineItems.toArray().forEach(couponLineItem => {
+            if (!couponLineItem.applied) {
+                error = true;
+                errorMessage = Resource.msg("error.unable.to.add.coupon", "cart", null); 
+                Transaction.wrap(function () {
+                    return currentBasket.removeCouponLineItem(couponLineItem);
+                });
+            }
+        });
+    
+        if (error) {
+            res.json({
+                error: error,
+                errorMessage: errorMessage
+            });
+            return next();
+        }
+    }
+
+    return next();
+});
+
 module.exports = server.exports();
