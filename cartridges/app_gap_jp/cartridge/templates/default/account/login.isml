@@ -104,10 +104,11 @@
 </isdecorate>
 <isscript>
     if (session.clickStream && session.clickStream.last) {
-        if (session.clickStream.last.referer && session.clickStream.last.referer.indexOf("Login-Show") < 0) {
-            session.custom.oauthRedirect = session.clickStream.last.referer;
+        var click = session.clickStream.last;
+        if (click.referer.indexOf("Login-Show") >= 0) {
+            session.custom.oauthRedirect = URLUtils.url("Account-Show").toString();
         } else {
-            session.custom.oauthRedirect = "Account-Show";
+            session.custom.oauthRedirect = click.referer;
         }
     }
 </isscript>
