@@ -506,7 +506,7 @@ var scrollAnimate = require("base/components/scrollAnimate");
                 //Toggle class on select dropdown
                 $("body").on("click", ".custom-select", function (e) {
                     e.preventDefault();
-                    $(".custom-select").toggleClass("custom-select-open");
+                    $(e.target).toggleClass("custom-select-open");
                 });
 
                 //
