@@ -205,7 +205,7 @@ function getCreditCardsList() {
             valid: false,
             creditCardsList: creditCardsList,
             error: creditCardsListResult.error.message,
-            emptyList: errorCode == Enums.CreditCard.ERROR_CODE_CARD_LIST_EMPTY
+            noSavedPayments: errorCode == Enums.CreditCard.ERROR_CODE_CARD_LIST_EMPTY
         };
     }
 

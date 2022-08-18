@@ -36,12 +36,22 @@ module.exports = {
                             var billinginfo = defaultPaymentCard.find(".billing-info-group");
 
                             $("#paymentsCard").empty().append(cardInfo).append(billinginfo);
+                        } else {
+                            // determines the error is service error or empty payment list and displays it
+                            var $errorCard= $(res).find(".h3.service-error").length ? $(".service-error-card") : $(".empty-list-card");
+
+                            $errorCard.removeClass("d-none");
+                            $(".view-payments").addClass("d-none");
                         }
 
                         $paymentHeader.data("async", "true");
                         $.spinner().stop();
                     },
                     error: function () {
+                        // displays generic service error
+                        $(".service-error-card").removeClass("d-none");
+                        $(".view-payments").addClass("d-none");
+
                         $paymentHeader.data("async", "true");
                         $.spinner().stop();
                     }

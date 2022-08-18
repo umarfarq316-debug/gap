@@ -7,7 +7,14 @@
             </a>
         </h2>
     </div>
-    <div class="collapse card-body email-card" id="paymentsCard"></div>
+    <div class="collapse card-body email-card" id="paymentsCard">
+        <div class="empty-list-card d-none">
+            <isprint value="${Resource.msg('info.msg.saved.cards.unavailable','payment',null)}" encoding="off" />
+        </div>
+        <div class="service-error-card d-none">
+            <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+        </div>
+    </div>
     <div class="d-flex justify-content-start card-body email-card card-buttons">
         <a href="${pdict.viewSavedPaymentsUrl}"  class="card-link btn plus-sign no-sign view-payments"
             aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}"

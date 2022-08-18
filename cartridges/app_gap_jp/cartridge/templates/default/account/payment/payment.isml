@@ -11,13 +11,13 @@
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
         <isif condition="${pdict.error}">
-            <div class="row justify-content-center h3 error">
+            <div class="row justify-content-center h3 error ${pdict.noSavedPayments ? "" : "service-error"}">
                 <p>
                     <isprint value="${pdict.errorMessage}" encoding="on" />
                 </p>
             </div>
         <iselse>
-            <isif condition="${pdict.noSavedPayments}">
+            <isif condition="${pdict.paymentInstruments.length == 0}">
                 <div class="row justify-content-center h3 no-saved-payments">
                     <p>${Resource.msg('msg.no.saved.payments','payment',null)}</p>
                 </div>

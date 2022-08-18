@@ -100,6 +100,15 @@
     &.empty-card {
         padding-bottom: rem-calc(16);
     }
+
+}
+
+.empty-list-card,
+.service-error-card {
+    font-size: rem-calc(16);
+    line-height: rem-calc(22);
+    font-weight: 500;
+    margin-bottom: rem-calc(4);
 }
 
 .card-header-custom {

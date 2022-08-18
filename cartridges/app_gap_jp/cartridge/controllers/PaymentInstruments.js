@@ -34,7 +34,7 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
         error: !gapCreditCardsList.valid,
         errorMessage : !gapCreditCardsList.valid ? JSONHelper.parse(gapCreditCardsList.error).userMessage : "",
         paymentInstruments: creditCardsList,
-        noSavedPayments: creditCardsList.length === 0,
+        noSavedPayments: gapCreditCardsList.noSavedPayments,
         actionUrl: URLUtils.url("PaymentInstruments-DeletePayment").toString(),
         addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
         breadcrumbs: [

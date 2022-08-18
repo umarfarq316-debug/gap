@@ -277,7 +277,7 @@ function getRenderedPaymentInstruments(req, accountModel) {
 
         var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
         accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
-        accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.emptyList ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
+        accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
 
         context = { customer: accountModel };
         result = renderTemplateHelper.getRenderedHtml(
