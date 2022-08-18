@@ -1,10 +1,18 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+@import "./addPayment";
+
 .card-header-small {
     margin: rem-calc(16 48 8);
 
     .card-header-custom {
+        color: $nero;
         font-size: rem-calc(14);
         line-height: rem-calc(24);
-        color: $nero;
     }
 }
 
@@ -75,13 +83,45 @@
 }
 
 .back-to-account-link {
+    display: inline-block;
     margin-top: rem-calc(14);
     margin-bottom: rem-calc(56);
     line-height: rem-calc(24);
     color: $nero;
-    display: inline-block;
 
     @include media-breakpoint-up(md) {
         margin-top: rem-calc(24);
+    }
+}
+
+.add-payment-page {
+    .payment-form {
+        .tooltip::after {
+            background-image: url("../../images/icons/arrow-up.png");
+        }
+
+        .summary-section-label {
+            margin-bottom: rem-calc(8);
+            margin-top: rem-calc(24);
+        }
+    }
+
+    .custom-control-input {
+        background-size: rem-calc(24 24);
+        width: rem-calc(24);
+        height: rem-calc(24);
+        margin-right: rem-calc(16);
+    }
+
+    .save-credit-card {
+        display: flex;
+        align-items: center;
+
+        .custom-control-label {
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+            color: $nero;
+            top: 0;
+        }
     }
 }

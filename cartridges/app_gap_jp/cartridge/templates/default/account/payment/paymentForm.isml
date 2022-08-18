@@ -1,0 +1,171 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="addressFields" value="${pdict.addressForm}" scope="page"/>
+<form
+    action="${URLUtils.url('PaymentInstruments-SavePayment', 'UUID', pdict.UUID)}"
+    class="payment-form"
+    method="POST"
+    name="payment-form"
+    >
+    <input type="hidden" class="form-control" id="cardType"
+        name="${pdict.paymentForm.cardType.htmlName}" value=""
+        >
+
+    <div class="row g-0 w-100">
+        <div class="col-12 mb-2">
+            <div class="form-group
+                    <isif condition=${pdict.paymentForm.cardNumber.mandatory === true}>required</isif>
+                    ${pdict.paymentForm.cardNumber.htmlName}
+                "
+            >
+                <div class="card-number-wrapper">
+                    <input type="text" class="form-control cardNumber" id="cardNumber"
+                        placeholder="${Resource.msg('field.credit.card.number','creditCard',null)}"
+                        <isprint value=${pdict.paymentForm.cardNumber.attributes} encoding="off"/>
+                        autocomplete="cc-number"
+                        aria-describedby="cardNumberInvalidMessage"
+                        data-missing-error="${Resource.msg('payment.card.number.missing','forms',null)}"
+                        data-invalid-number="${Resource.msg("error.invalid.card.number", "creditCard", null)}"
+                    >
+                    <label class="form-control-label" for="cardNumber">${Resource.msg('field.credit.card.number','creditCard',null)}</label>
+                    <div class="invalid-feedback" id="cardNumberInvalidMessage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row expiration-date g-0">
+        <div class="col-6 ps-0 pe-2">
+            <div class="form-group
+                    <isif condition=${pdict.paymentForm.expirationMonth.mandatory === true}>required</isif>
+                    ${pdict.paymentForm.expirationMonth.htmlName}
+                "
+            >
+                <select class="form-control expirationMonth custom-select" id="expirationMonth"
+                    <isprint value=${pdict.paymentForm.expirationMonth.attributes} encoding="off"/>
+                    autocomplete="cc-exp-month"
+                    aria-describedby="expirationMonthInvalidMessage"
+                    data-missing-error="${Resource.msg('payment.card.month.missing','forms',null)}"
+                >
+                    <isloop items=${pdict.paymentForm.expirationMonth.options} var="month">
+                        <option id="${month.id}" value="${month.htmlValue}">
+                            <isprint value="${month.label}" encoding="off" />
+                        </option>
+                    </isloop>
+                </select>
+                <label class="form-control-label" for="expirationMonth">${Resource.msg('field.credit.card.expiration.month','creditCard',null)}</label>
+                <div class="invalid-feedback" id="expirationMonthInvalidMessage"></div>
+            </div>
+        </div>
+        <div class="col-6 pe-0">
+            <div class="form-group
+                    <isif condition=${pdict.paymentForm.expirationYear.mandatory === true}>required</isif>
+                    ${pdict.paymentForm.expirationYear.htmlName}
+                "
+            >
+                <select class="form-control expirationYear custom-select" id="expirationYear"
+                    <isprint value=${pdict.paymentForm.expirationYear.attributes} encoding="off"/>
+                    autocomplete="cc-exp-year"
+                    aria-describedby="expirationYearInvalidMessage"
+                    data-missing-error="${Resource.msg('payment.card.year.missing','forms',null)}"
+                >
+                    <option value="${pdict.paymentForm.expirationYear.options[0].htmlValue}">
+                        <isprint value="${pdict.paymentForm.expirationYear.options[0].label}" encoding="off" />
+                    </option>
+                    <isloop items=${pdict.expirationYears} var="year">
+                        <option id="${year}" value="${year}">
+                            <isprint value="${year}" formatter="####" />
+                        </option>
+                    </isloop>
+                </select>
+                <label class="form-control-label" for="expirationYear">${Resource.msg('field.credit.card.expiration.year','creditCard',null)}</label>
+                <div class="invalid-feedback" id="expirationYearInvalidMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row security-code-field g-0">
+        <div class="col-11 col-md-6 ps-0 pe-2 mt-2">
+            <div class="form-group
+                    <isif condition=${pdict.paymentForm.securityCode.mandatory === true}>required</isif>
+                    ${pdict.paymentForm.securityCode.htmlName}
+                "
+            >
+                <input type="text" class="form-control securityCode" id="securityCode"
+                    placeholder="${Resource.msg('field.credit.card.security.code','creditCard',null)}"
+                    <isprint value=${pdict.paymentForm.securityCode.attributes} encoding="off"/>
+                    aria-describedby="securityCodeInvalidMessage"
+                    data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
+                    >
+
+                <label class="form-control-label" for="securityCode">${Resource.msg('field.credit.card.security.code','creditCard',null)}</label>
+                <div class="invalid-feedback" id="securityCodeInvalidMessage"></div>
+            </div>
+        </div>
+        <div class="col-1 col-md-6 pe-0 mt-2">
+            <button type="button" class="info-icon">
+                <span class="icon">
+                    <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
+                </span>
+                <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
+                <span class="tooltip d-none">
+                    <span class="tooltip-title">
+                        <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
+                        <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
+                        <isinlinesvg svg_src="icon-close" svg_width="12"/>
+                    </span>
+                    <span class="tooltip-content">
+                        <isprint value="${Resource.msg('tooltip.security.code','creditCard',null)}" encoding="off" />
+                    </span>
+                </span>
+            </button>
+        </div>
+    </div>
+    <label class="summary-section-label">
+        <isprint value="${Resource.msg("heading.billing.address", "checkout", null)}" encoding="off" />
+    </label>
+    <isif condition="${pdict.addressList.length > 0}">
+        <div class="address-list-block">
+            <div class="row g-0 w-100">
+                <div class="customer-payment-address col-12 mb-2">
+                    <select id="paymentAddressSelector" name="addressSelector" class="addressSelector form-control">
+                        <isinclude template="account/components/savedAddressSelector" />
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col mb-2">
+                    <button type="button" class="btn btn-outline-primary rounded-pill js-add-new-address">
+                        <isprint value="${Resource.msg("label.addressbook.addnewaddress", "account", null)}" encoding="off" />
+                    </button>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+
+    <div class="payment-address-block mt-2 ${pdict.addressList.length > 0 ? "d-none" : ""}">
+        <isinclude template="account/payment/paymentAddressForm"/>
+    </div>
+
+    <div class="make-default-payment row align-items-center">
+        <div class="col-sm-12 col-md-5 save-credit-card custom-control custom-checkbox mt-2">
+            <input type="checkbox" class="custom-control-input" id="makeDefaultPayment" name="makeDefaultPayment">
+            <label class="custom-control-label" for="makeDefaultPayment">
+                <isprint value="${Resource.msg('label.payment.checkbox.makedefault', 'payment', null)}" encoding="off" />
+            </label>
+        </div>
+    </div>
+
+    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+    <!-- Cancel and Save Buttons -->
+    <div class="row row g-0 w-100">
+        <div class=" col-12 mb-2 mt-2">
+            <button type="submit" name="save" class="btn btn-save btn-block btn-primary w-100" disabled="disabled" >
+                <isprint value="${Resource.msg('button.save','account',null)}" encoding="off" />
+            </button>
+        </div>
+    </div>
+
+</form>

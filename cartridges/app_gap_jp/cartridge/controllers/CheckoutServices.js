@@ -40,6 +40,7 @@ server.append("SubmitPayment", function (req, res, next) {
     this.on("route:BeforeComplete", function () {
         var BasketMgr = require("dw/order/BasketMgr");
         var Transaction = require("dw/system/Transaction");
+        var PaymentInstrument = require("dw/order/PaymentInstrument");
         var creditCardHelper = require("*/cartridge/scripts/helpers/CreditCardHelper");
 
         // Basket data
@@ -63,7 +64,11 @@ server.append("SubmitPayment", function (req, res, next) {
 
         // Save credit card for registered user
         if (req.currentCustomer.raw.authenticated && billingForm.creditCardFields.saveCard && billingForm.creditCardFields.saveCard.checked) {
-            creditCardHelper.saveCreditCard(currentBasket, req.currentCustomer, billingForm.addressFields, billingForm.creditCardFields);
+            // Getting credit card payment instrument from basket
+            var creditCardPaymentInstruments = currentBasket.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD);
+            var creditCardToken = creditCardPaymentInstruments.length > 0 ? creditCardPaymentInstruments[0].creditCardToken : null;
+
+            creditCardHelper.saveCreditCard(creditCardToken, req.currentCustomer, billingForm.addressFields, billingForm.creditCardFields);
         }
 
         // Update credit card information

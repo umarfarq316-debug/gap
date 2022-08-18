@@ -1,0 +1,17 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+@import "../checkout/payment-form";
+
+.add-payment-page {
+    .summary-section-label,
+    .customer {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 500;
+        color: $nero;
+    }
+}

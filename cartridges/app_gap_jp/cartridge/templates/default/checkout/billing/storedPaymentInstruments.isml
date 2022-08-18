@@ -15,8 +15,8 @@
                     </label>
 
                     <button type="button" class="info-icon">
-                        <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
-                            <isinlinesvg svg_src="icon-info-1" svg_width="20" />
+                        <span class="svg-icon icon svg-wrapper svg-icon-info-3" aria-hidden="true">
+                            <isinlinesvg svg_src="icon-info-3" svg_width="20" />
                         </span>
                         <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                         <span class="tooltip d-none">

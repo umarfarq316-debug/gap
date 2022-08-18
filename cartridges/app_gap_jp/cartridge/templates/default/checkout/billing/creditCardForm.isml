@@ -123,12 +123,12 @@
     <div class="col-1 col-md-6 pe-0 mt-2">
         <button type="button" class="info-icon">
             <span class="icon">
-                <isinlinesvg svg_src="icon-info-1" svg_width="20"/>
+                <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
             </span>
             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
             <span class="tooltip d-none">
                 <span class="tooltip-title">
-                    <isinlinesvg svg_src="icon-info-1" svg_width="20"/>
+                    <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
                     <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
                     <isinlinesvg svg_src="icon-close" svg_width="12"/>
                 </span>

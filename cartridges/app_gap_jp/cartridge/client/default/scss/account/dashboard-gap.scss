@@ -1,2 +1,8 @@
 @import "dashboard-common";
 @import "payment";
+
+.payment-form {
+    .btn-block {
+        background-color: $prussian-blue;
+    }
+}

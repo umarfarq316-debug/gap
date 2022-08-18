@@ -1,0 +1,174 @@
+<isif condition="${pdict.addressList.length > 0}">
+    <a href="#" class="back-to-saved-address d-flex g-0 mb-2">
+        <isinlinesvg svg_src="icon-left" svg_width="16" />
+        <isprint value="${Resource.msg("title.backbtn.saved.address", "payment", null)}" encoding="off" />
+    </a>
+</isif>
+
+<div class="row recipient-block">
+    <h6>
+        <isprint value="${Resource.msg('checkout.shipping.address.recipient','checkout',null)}" encoding="off"/>
+    </h6>
+</div>
+
+<div class="row g-0">
+    <div class="col field-standard mb-2 ps-o pe-2">
+        <div class="form-group
+                ${addressFields.lastName.mandatory === true ? 'required' : ''}
+                ${addressFields.lastName.htmlName}
+            "
+        >
+            <input type="text" class="form-control billingLastName" id="billingLastName"
+                <isprint value=${addressFields.lastName.attributes} encoding="off"/>
+                autocomplete="family-name"
+                placeholder="${Resource.msg('field.billing.address.last.name','address',null)}">
+            <label class="form-control-label" for="billingLastName">${Resource.msg('field.billing.address.last.name','address',null)}</label>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+    <div class="col field-standard mb-2 pe-0">
+        <div class="form-group ${addressFields.firstName.mandatory === true ? 'required' : ''} ${addressFields.firstName.htmlName}">
+            <input autofocus type="text" class="form-control billingFirstName" id="billingFirstName"
+                <isprint value=${addressFields.firstName.attributes} encoding="off"/>
+                autocomplete="given-name"
+                placeholder="${Resource.msg('field.billing.address.first.name','address',null)}" >
+            <label class="form-control-label" for="billingFirstName">${Resource.msg('field.billing.address.first.name','address',null)}</label>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<iscomment> Address Fields Block </iscomment>
+<div class="row shipping-address-block title">
+    <h6>
+        <isprint value="${Resource.msg('checkout.shipping.address.enter','checkout',null)}" encoding="off"/>
+    </h6>
+</div>
+
+<!--- make drop down--->
+<div class="row">
+    <div class="col-sm-6 d-none">
+        <div class="form-group
+                ${addressFields.country.mandatory === true ? 'required' : ''}
+                ${addressFields.country.htmlName}
+            "
+        >
+            <isset name="defaultCountryCode" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("countryCode").value}" scope="page" />
+            <input class="form-control billingCountry form-field-country" id="billingCountry"
+                <isprint value=${addressFields.country.attributes} encoding="off"/>
+                autocomplete="billing country"
+                aria-describedby="Country"
+                readonly
+                value="${defaultCountryCode}"
+                >
+        </div>
+    </div>
+    <div class="col-sm-12 full-input mb-2">
+        <div class="form-group
+                ${addressFields.postalCode.mandatory === true ? 'required' : ''}
+                ${addressFields.postalCode.htmlName}
+            "
+        >
+            <input type="text" class="form-control billingZipCode" id="billingZipCode"
+                <isprint value=${addressFields.postalCode.attributes} encoding="off"/>
+                autocomplete="billing postal-code"
+                placeholder="${Resource.msg('field.billing.address.zip.code','address',null)}">
+            <label class="form-control-label" for="billingZipCode">${Resource.msg('field.billing.address.zip.code','address',null)}</label>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<isset name="stateLabel" value="${Resource.msg('field.billing.address.state','address',null)}'}" />
+<div class="row g-0">
+    <div class="col-sm-12 full-input mb-2">
+        <div class="form-group
+                ${addressFields.states.stateCode.mandatory === true ? 'required' : ''}
+                ${addressFields.states.stateCode.htmlName}
+            "
+        >
+            <select class="form-control billingState custom-select" id="billingState"
+                <isprint value=${addressFields.states.stateCode.attributes} encoding="off"/>
+                autocomplete="billing address-level1"
+                aria-describedby="State"
+            >
+                <isloop items=${addressFields.states.stateCode.options} var="state">
+                    <option id="${state.id}" value="${state.htmlValue}" >
+                        <isprint value="${state.label || Resource.msg('field.shipping.address.prefecture','address',null) }" />
+                    </option>
+                </isloop>
+            </select>
+            <label class="form-control-label" for="billingState">
+                <isprint value="${Resource.msg('field.billing.address.prefecture','address',null)}" />
+            </label>
+            <div class="invalid-feedback" id="State">
+                <isprint value="${addressFields.states.stateCode.error}" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-0">
+    <div class="col-sm-12 full-input mb-2">
+        <div class="form-group
+                ${addressFields.city.mandatory === true ? 'required' : ''}
+                ${addressFields.city.htmlName}
+            "
+        >
+            <input type="text" class="form-control billingAddressCity" id="billingAddressCity"
+                <isprint value=${addressFields.city.attributes} encoding="off"/>
+                placeholder="${Resource.msg('field.billing.address.city','address',null)}"
+                autocomplete="billing address-level2">
+            <label class="form-control-label" for="billingAddressCity">${Resource.msg('field.billing.address.city','address',null)}</label>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-0">
+    <div class="col-sm-12 full-input mb-2">
+        <div class="form-group ${addressFields.address1.mandatory === true ? 'required' : ''} ${addressFields.address1.htmlName}">
+            <input type="text" class="form-control billingAddressOne" id="billingAddressOne"
+                placeholder="${Resource.msg("field.address1.placeholder", "address", "")}"
+                <isprint value=${addressFields.address1.attributes} encoding="off"/>
+                autocomplete="billing address-line1">
+            <label class="form-control-label" for="billingAddressOne">${Resource.msg('field.billing.address.one','address',null)}</label>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-0">
+    <div class="col-sm-12 full-input mb-2">
+        <div class="form-group
+                ${addressFields.address2.mandatory === true ? 'required' : ''}
+                ${addressFields.address2.htmlName}
+            "
+        >
+            <input type="text" class="form-control billingAddressTwo" id="billingAddressTwo"
+                placeholder="${Resource.msg("field.address2.placeholder", "address", "")}"
+                <isprint value=${addressFields.address2.attributes} encoding="off"/>
+                autocomplete="billing address-line2">
+            <label class="form-control-label" for="billingAddressTwo">${Resource.msg('field.billing.address.two','address',null)}</label>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12 mb-2">
+        <div class="form-group
+                <isif condition=${addressFields.phone.mandatory === true}>required</isif>
+                ${addressFields.phone.htmlName}
+            "
+        >
+            <input type="tel" class="form-control phone" id="phoneNumber"
+                <isprint value=${addressFields.phone.attributes} encoding="off"/>
+                aria-describedby="phoneInvalidMessage"
+                placeholder="${Resource.msg('field.customer.phone.number','checkout',null)}" >
+            <label class="form-control-label" for="phoneNumber">${Resource.msg('field.customer.phone.number','checkout',null)}</label>
+            <div class="invalid-feedback" id="phoneInvalidMessage"></div>
+        </div>
+    </div>
+</div>
+

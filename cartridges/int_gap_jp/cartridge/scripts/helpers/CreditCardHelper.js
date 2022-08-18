@@ -4,38 +4,135 @@
 const Site = require("dw/system/Site").getCurrent();
 const PaymentInstrument = require("dw/order/PaymentInstrument");
 const PaymentMgr = require("dw/order/PaymentMgr");
+var PaymentStatusCodes = require("dw/order/PaymentStatusCodes");
 var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 
 // Script module includes
+var preferences = require("*/cartridge/scripts/helpers/preference");
 const JSONHelper = require("*/cartridge/scripts/helpers/json");
 const addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
 const creditCardServices = require("*/cartridge/scripts/services/CreditCardServices");
 
 /**
+ * Checks if a credit card is valid or not
+ * @param {Object} req - request object
+ * @param {Object} form - form object
+ * @returns {boolean} a boolean representing card validation
+ */
+function verifyCard(req, form) {
+    var collections = require("*/cartridge/scripts/util/collections");
+
+    var card = {
+        name: form.cardOwner.value,
+        cardNumber: form.cardNumber.value,
+        cardType: form.cardType.value,
+        expirationMonth: form.expirationMonth.value,
+        expirationYear: form.expirationYear.value
+    };
+
+    var currentCustomer = req.currentCustomer.raw;
+    var countryCode = preferences.getValue("countryCode").value;
+    var creditCardPaymentMethod = PaymentMgr.getPaymentMethod(PaymentInstrument.METHOD_CREDIT_CARD);
+    var paymentCard = PaymentMgr.getPaymentCard(card.cardType);
+    var error = false;
+
+    var applicablePaymentCards = creditCardPaymentMethod.getApplicablePaymentCards(
+        currentCustomer,
+        countryCode,
+        null
+    );
+
+
+    var cardNumber = card.cardNumber;
+    var creditCardStatus;
+    var formCardNumber = form.cardNumber;
+
+    if (paymentCard) {
+        if (applicablePaymentCards.contains(paymentCard)) {
+            creditCardStatus = paymentCard.verify(
+                card.expirationMonth,
+                card.expirationYear,
+                cardNumber
+            );
+        } else {
+            // Invalid Payment Instrument
+            formCardNumber.valid = false;
+            formCardNumber.error = Resource.msg("error.payment.not.valid", "checkout", null);
+            error = true;
+        }
+    } else {
+        formCardNumber.valid = false;
+        formCardNumber.error = Resource.msg("error.message.creditnumber.invalid", "forms", null);
+        error = true;
+    }
+
+    if (creditCardStatus && creditCardStatus.error) {
+        collections.forEach(creditCardStatus.items, function (item) {
+            switch (item.code) {
+                case PaymentStatusCodes.CREDITCARD_INVALID_CARD_NUMBER:
+                    formCardNumber.valid = false;
+                    formCardNumber.error =
+                        Resource.msg("error.message.creditnumber.invalid", "forms", null);
+                    error = true;
+                    break;
+
+                case PaymentStatusCodes.CREDITCARD_INVALID_EXPIRATION_DATE:
+                    var expirationMonth = form.expirationMonth;
+                    var expirationYear = form.expirationYear;
+                    expirationMonth.valid = false;
+                    expirationMonth.error =
+                        Resource.msg("error.message.creditexpiration.expired", "forms", null);
+                    expirationYear.valid = false;
+                    error = true;
+                    break;
+                default:
+                    error = true;
+            }
+        });
+    }
+
+    return error;
+}
+
+/**
+ * Makes a service call to GAP to retrive a Credit Card Token for the CC number sent in the request
+ * @param {Object} paymentInformation - contains information of a Credit Card
+ * @returns {Object} a token service response
+ */
+function createToken(paymentInformation) {
+    var ccTokenHelper = require("*/cartridge/scripts/token/ccTokenHelper");
+    //Makes a call to the Vault service to get our token, if we need to tokenize from the billing page
+    // && only tokenize if we dont have a saved card, which should already have a token attached
+    var tokenService = ccTokenHelper.getTokenService();
+    var ccTokenResponse = tokenService.send({"body": ccTokenHelper.getVaultIDRequestBody(paymentInformation)});
+    ccTokenResponse.response = ccTokenResponse.parseJSON();
+
+    return ccTokenResponse;
+}
+
+/**
  * This method saves the credit card by sending the request to the GAP service.
  *
- * @param {Object} currentBasket - the current shopping basket
+ * @param {String} cardToken - the current shopping basket
  * @param {Object} customer - current customer
  * @param {Object} addressFields - billing address fields
  * @param {Object} creditCardFields - credit card form fields
  * @returns {Object} - save credit card response
  */
-function saveCreditCard(currentBasket, customer, addressFields, creditCardFields) {
-    // Getting credit card payment instrument from basket
-    var paymentInstruments = currentBasket.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD);
+function saveCreditCard(cardToken, customer, addressFields, creditCardFields) {
 
-    if (empty(paymentInstruments)) {
+    if (empty(cardToken)) {
         return { valid: false };
     }
 
     var cardType = creditCardFields.cardType.value;
     var paymentCard = PaymentMgr.getPaymentCard(cardType);
-    var countryCode = addressFields.country.value.toUpperCase() || Site.getCustomPreferenceValue("countryCode").value;
+    var countryCode = addressFields.country.value.toUpperCase() || preferences.getValue("countryCode").value;
 
     // Credit card object to send to save credit card service call
-    var creditCardObj = getSaveCreditCardObj(customer, addressFields, creditCardFields, paymentCard, paymentInstruments[0].creditCardToken, countryCode);
+    var creditCardObj = getSaveCreditCardObj(customer, addressFields, creditCardFields, paymentCard, cardToken, countryCode);
     // Response object from save credit card service call
     var saveCreditCardResult = creditCardServices.saveCreditCard(creditCardObj, countryCode);
 
@@ -71,6 +168,7 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, payment
         type: paymentCard ? paymentCard.custom.gapTechID : "",
         expirationMonth: creditCardFields.expirationMonth.value || "",
         expirationYear: creditCardFields.expirationYear.value || "",
+        isDefault: creditCardFields.defaultPayment || false,
         billingAddress: {
             firstName: addressFields.firstName.value || "",
             lastName: addressFields.lastName.value || "",
@@ -221,7 +319,7 @@ function getBillingAddressObj(card) {
  * @returns {Object}
  */
 function updateCreditCard(req, addressFields) {
-    var countryCode = addressFields.country.value.toUpperCase() || Site.getCustomPreferenceValue("countryCode").value;
+    var countryCode = addressFields.country.value.toUpperCase() || preferences.getValue("countryCode").value;
 
     // Credit card object to send to save credit card service call
     var creditCardObj = {
@@ -257,6 +355,8 @@ function updateCreditCard(req, addressFields) {
 }
 
 module.exports = {
+    verifyCard: verifyCard,
+    createToken: createToken,
     saveCreditCard: saveCreditCard,
     updateCreditCard: updateCreditCard,
     getCreditCardsList: getCreditCardsList
