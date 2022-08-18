@@ -33,24 +33,17 @@
         <isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
         <isinclude template="account/order/orderHistoryCard"/>
 
-        <!---Returns portal--->
-        <div class="card card-summary mt-2">
-            <div class="card-header d-flex align-items-center justify-content-between">
-                <h2 class="card-header-custom email-title">
-                    <isinlinesvg svg_src="icon-returns" svg_width="32" />
-                    ${Resource.msg('dashboard.returnsportal.title','account',null)}
-                </h2>
-            </div>
-            <div class="card-body email-card returns-card">
-                <span class="card-note">${Resource.msg('dashboard.returnportal.note','account',null)}</span>
-                <a href="" class="card-link btn plus-sign arrow-sign">${Resource.msg('dashboard.returnportal.view.link','account',null)}</a>
-            </div>
-        </div>
+        <iscomment> online order return portal </iscomment>
+        <isinclude template="account/onlineOrderReturn" sf-toolkit="on" />
 
         <!---Membership marketing banner--->
         <div class="mt-2">
             <iscontentasset aid="${pdict.marketingBannerContentName}"/>
         </div>
+
+        <!---Payment--->
+        <isinclude template="account/paymentCard"/>
+
     </div>
 
     <div class="logout-link d-none">

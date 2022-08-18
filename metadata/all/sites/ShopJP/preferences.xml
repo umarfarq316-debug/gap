@@ -187,6 +187,7 @@
                     "showOldPrice": true
                 }
             }</preference>
+            <preference preference-id="returnPortalUrl">https://www.return-portal.co.jp/gapinc</preference>
         </development>
         <staging/>
         <production/>

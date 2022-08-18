@@ -208,3 +208,123 @@
         }
     }
 }
+
+.return-portal {
+    padding: rem-calc(24);
+    background-color: $white;
+
+    @include media-breakpoint-down(lg) {
+        padding: rem-calc(16);
+    }
+
+    .returns-label {
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(19);
+        line-height: rem-calc(32);
+        color: $tundora;
+        padding-bottom: rem-calc(16);
+        display: flex;
+
+        .reload-icon-section {
+            background-color: $prussian-blue;
+            border-radius: rem-calc(100);
+            padding: rem-calc(4);
+            width: rem-calc(32);
+            height: rem-calc(32);
+            margin-right: rem-calc(8);
+            -webkit-transform: rotate(260deg);
+
+            .reload {
+                position: relative;
+                border-color: $transparent $white;
+                border-radius: 50%;
+                border-style: solid;
+                height: rem-calc(20);
+                margin: rem-calc(2);
+                width: rem-calc(20);
+
+                &::before,
+                &::after {
+                    border-style: solid;
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 0;
+                    -webkit-transform: rotate(-45deg);
+                    transform: rotate(-45deg);
+                }
+
+                &::after {
+                    border-color: $transparent $transparent $transparent $white;
+                    border-width: rem-calc(5 0 5 5);
+                    top: rem-calc(-5);
+                    left: rem-calc(1);
+                }
+
+                &::before {
+                    border-color: $transparent $white $transparent $transparent;
+                    border-width: rem-calc(5 5 5 0);
+                    bottom: rem-calc(-5);
+                    right: rem-calc(1);
+                }
+            }
+        }
+    }
+
+    .return-static-text {
+        font-weight: 500;
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        color: $nero;
+        padding: rem-calc(16 0 10);
+    }
+
+    .return-item-btn a {
+        padding: rem-calc(8 16);
+        width: rem-calc(147);
+        height: rem-calc(40);
+        background: $white;
+        border: rem-calc(1) solid $lavender-gray;
+        border-radius: rem-calc(100);
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        color: $tundora;
+        text-decoration: none;
+        display: flex;
+
+        .arrow-right {
+            box-sizing: border-box;
+            position: relative;
+            display: block;
+            margin-left: rem-calc(20);
+            height: rem-calc(24);
+        }
+
+        .arrow-right::after,
+        .arrow-right::before {
+            content: "";
+            display: block;
+            box-sizing: border-box;
+            position: absolute;
+            right: rem-calc(-3);
+        }
+
+        .arrow-right::after {
+            width: rem-calc(8);
+            height: rem-calc(8);
+            border-top: rem-calc(2) solid $venice-blue;
+            border-right: rem-calc(2) solid $venice-blue;
+            transform: rotate(45deg);
+            bottom: rem-calc(7);
+        }
+
+        .arrow-right::before {
+            width: rem-calc(15);
+            height: rem-calc(1.5);
+            bottom: rem-calc(10);
+            background: $venice-blue;
+        }
+    }
+}

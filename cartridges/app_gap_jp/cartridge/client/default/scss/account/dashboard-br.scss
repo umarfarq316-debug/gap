@@ -48,3 +48,33 @@
 .back-to-account-link {
     color: $ivory;
 }
+
+.return-portal {
+    .returns-label {
+        font-weight: 600;
+        color: $onyx;
+
+        .reload-icon-section {
+            background-color: $ivory;
+        }
+    }
+
+    .return-static-text {
+        font-weight: 400;
+        color: $ivory;
+    }
+
+    .return-item-btn a {
+        width: rem-calc(154);
+        color: $tundora;
+
+        .arrow-right::after {
+            border-top: rem-calc(2) solid $ivory;
+            border-right: rem-calc(2) solid $ivory;
+        }
+
+        .arrow-right::before {
+            background: $ivory;
+        }
+    }
+}

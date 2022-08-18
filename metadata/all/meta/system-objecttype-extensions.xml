@@ -6442,6 +6442,21 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="customerServiceAssetName">
+                <display-name xml:lang="x-default">Content Asset Name for Customer Service</display-name>
+                <description xml:lang="x-default">Content Asset Name for Customer Service Page</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="returnPortalUrl">
+                <display-name xml:lang="x-default">Return Portal URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="imageConfig">
                 <display-name xml:lang="x-default">Image Config</display-name>
                 <type>text</type>
@@ -6476,6 +6491,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="sessionCustomCacheTimeout"/>
                 <attribute attribute-id="gapIncMarketingFlagsConfig"/>
                 <attribute attribute-id="brandSpecificPreferences"/>
+                <attribute attribute-id="returnPortalUrl"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
