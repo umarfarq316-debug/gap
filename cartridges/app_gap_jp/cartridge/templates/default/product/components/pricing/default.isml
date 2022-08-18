@@ -1,6 +1,6 @@
 <span class="price-block">
     <isset name="finalOrigPrice" value="${price}" scope="page" />
-    <isset name="temporaryDiscount" value="${lineItem.appliedPromotions}" scope="page" />
+    <isset name="temporaryDiscount" value="${price.promotionPriceAvailable}" scope="page" />
     <isif condition="${temporaryDiscount}">
         <span class="text-color-red now-label">
             ${Resource.msg('label.just.price', 'pricing', null)}
@@ -14,14 +14,17 @@
     </span>
     <isif condition="${finalOrigPrice.list !== null}">
         <isif condition="${temporaryDiscount}">
-            <isset name="price" value="${finalOrigPrice.list}" scope="page" />
-            <del>
-                <span class="strike-through list">
-                    <span class="value" content="${price.decimalPrice}">
-                        <isinclude template="/product/components/pricing/formatted" />
+            <iscomment>to display price when is br product and the showOldprice is enabled </iscomment>
+            <isif condition="${!pdict.isBrProduct || (pdict.isBrProduct && pdict.showOldPrice)}">
+                <isset name="price" value="${finalOrigPrice.list}" scope="page" />
+                <del>
+                    <span class="strike-through list">
+                        <span class="value" content="${price.decimalPrice}">
+                            <isinclude template="/product/components/pricing/formatted" />
+                        </span>
                     </span>
-                </span>
-            </del>
+                </del>
+            </isif>
         <iselse>
             <span>
                 ${Resource.msg('label.sale.price', 'pricing', null)}

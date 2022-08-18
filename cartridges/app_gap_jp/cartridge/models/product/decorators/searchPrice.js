@@ -12,6 +12,7 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
             var salePrice = { minPrice: searchHit.minPrice, maxPrice: searchHit.maxPrice };
             var promotions = pricingHelper.getPromotions(searchHit, activePromotions);
             var promotionPriceAvailable = false;
+            // work as promotion when price is coming from promo price book
             if (promotions.getLength() > 0) {
                 var promotionalPrice = pricingHelper.getPromotionPrice(searchHit.firstRepresentedProduct, promotions);
                 if (promotionalPrice && promotionalPrice.available) {

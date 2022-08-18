@@ -183,7 +183,8 @@
                         "url": "https://myrepublic.jp/pc/index.php?cmd=MYP001PC",
                         "text": "My Republic | Banana Republic"
                     },
-                    "customerServiceAssetName": "customer-service-br"
+                    "customerServiceAssetName": "customer-service-br",
+                    "showOldPrice": true
                 }
             }</preference>
         </development>
