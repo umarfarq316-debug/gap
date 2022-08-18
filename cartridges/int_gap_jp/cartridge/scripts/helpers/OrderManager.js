@@ -144,11 +144,13 @@ OrderManager.prototype = {
      */
     getOrderHeader: function () {
         var header = {};
+        var orderDateCal = new Calendar(this.dwOrder.getCreationDate());
+        orderDateCal.setTimeZone(Site.timezone);
 
         try {
             header.orderNumber = this.dwOrder.getOrderNo();
             header.orderType = this.orderAttrs.ORDER_TYPE_SALES;
-            header.orderDate = StringUtils.formatCalendar(new Calendar(this.dwOrder.getCreationDate()), "YYYY-MM-dd'T'HH:mm:ssZZZZ");
+            header.orderDate = StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ");
             header.marketCode = this.apiAttributes.marketCode;
             header.brandCode = this.dwOrder.custom.brandCode || this.defaultBrandCode;
             header.channelCode = this.apiAttributes.CHANNEL;
