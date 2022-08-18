@@ -31,7 +31,19 @@ function getLogMessageForAddressObj(address) {
  * @param {Object} address
  * @returns {String}
  */
-function getLogMessageForGetAddressService(addresses) {
+function getLogMessageForGetAddressService(address) {
+    var addressObj = getLogMessageForAddressObj(address);
+
+    return JSONHelper.stringify({ address: addressObj });
+}
+
+/**
+ * Returns stringified address object for get addresses service
+ *
+ * @param {Object} addresses
+ * @returns {String}
+ */
+function getLogMessageForGetAddressesService(addresses) {
     var addressList = addresses.map(function (address) {
         return getLogMessageForAddressObj(address);
     });
@@ -48,6 +60,18 @@ function getLogMessageForGetAddressService(addresses) {
  * @returns {String}
  */
 function getLogMessageForSaveAddressService(address) {
+    var addressObj = getLogMessageForAddressObj(address);
+
+    return JSONHelper.stringify({ address: addressObj });
+}
+
+/**
+ * Returns stringified address object for update address service
+ *
+ * @param {Object} address
+ * @returns {String}
+ */
+function getLogMessageForUpdateAddressService(address) {
     var addressObj = getLogMessageForAddressObj(address);
 
     return JSONHelper.stringify({ address: addressObj });
@@ -124,7 +148,9 @@ function getLogMessageForSaveUserProfileService(profile) {
 
 module.exports = {
     getLogMessageForGetAddressService: getLogMessageForGetAddressService,
+    getLogMessageForGetAddressesService: getLogMessageForGetAddressesService,
     getLogMessageForSaveAddressService: getLogMessageForSaveAddressService,
+    getLogMessageForUpdateAddressService: getLogMessageForUpdateAddressService,
     getLogMessageForSaveCreditCardService: getLogMessageForSaveCreditCardService,
     getLogMessageForSaveUserProfileService: getLogMessageForSaveUserProfileService
 };

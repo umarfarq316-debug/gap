@@ -59,9 +59,18 @@ function filterLogMessageByService(msg, serviceName) {
             // Filters response object for get address service
             msgObj = JSONHelper.parse(msg);
 
+            if (msgObj.firstName) {
+                return gapServicesManagerHelper.getLogMessageForGetAddressService(msgObj);
+            }
+
+            break;
+        case APIConstants.ADDRESSES_GET_SERVICE:
+            // Filters response object for get addresses service
+            msgObj = JSONHelper.parse(msg);
+
             if (msgObj.addresses) {
                 addresses = msgObj.addresses.length ? msgObj.addresses : [msgObj.addresses];
-                return gapServicesManagerHelper.getLogMessageForGetAddressService(addresses);
+                return gapServicesManagerHelper.getLogMessageForGetAddressesService(addresses);
             }
 
             break;
@@ -71,6 +80,15 @@ function filterLogMessageByService(msg, serviceName) {
 
             if (!empty(msgObj.firstName)) {
                 return gapServicesManagerHelper.getLogMessageForSaveAddressService(msgObj);
+            }
+
+            break;
+        case APIConstants.ADDRESS_UPDATE_SERVICE:
+            // Filters request and response object for update address service
+            msgObj = JSONHelper.parse(msg);
+
+            if (!empty(msgObj.firstName)) {
+                return gapServicesManagerHelper.getLogMessageForUpdateAddressService(msgObj);
             }
 
             break;

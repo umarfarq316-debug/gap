@@ -83,5 +83,10 @@ module.exports = {
             name: "states.stateCode",
             validationError: Resource.msg("error.address.state.invalid", "avs", null)
         }
+    },
+    ADDRESS_SERVICE_ERROR_TYPES: {
+        NO_ADDRESS_FOUND: "NO_ADDRESS_FOUND",
+        NOT_AUTHORIZED: "NOT_AUTHORIZED",
+        SERVICE_ERROR: "SERVICE_ERROR"
     }
 };

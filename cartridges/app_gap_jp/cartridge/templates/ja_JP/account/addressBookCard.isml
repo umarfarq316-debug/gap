@@ -2,20 +2,22 @@
     <div class="card-header d-flex align-items-center justify-content-between">
         <h2 class="card-header-custom email-title">
             <isinlinesvg svg_src="icon-address" svg_width="32" />
-            <isprint value="${Resource.msg('label.addressbook','account',null)}" />
+            <isprint value="${Resource.msg("label.addressbook","account",null)}" />
         </h2>
 
-        <a href="${URLUtils.url('Address-GetDefaultAddress')}" class="pull-right" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">
-            <isprint value="${Resource.msg('link.view', 'account', null)}" />
-        </a>
+        <button class="btn-get-default-address" type="button" data-action="${pdict.getDefaultAddressUrl}">
+            <isprint value="${Resource.msg("link.view", "account", null)}" />
+        </button>
     </div>
 
     <div class="card-body email-card">
-        <a href="${URLUtils.url('Address-List')}" class="btn plus-sign arrow-sign card-link" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">
-            <isprint value="${Resource.msg('link.view', 'account', null)}" />
+        <div class="default-address"></div>
+
+        <a href="${URLUtils.url("Address-List")}" class="btn plus-sign arrow-sign card-link" aria-label="${Resource.msg("label.addressbook.viewaddress","account",null)}">
+            <isprint value="${Resource.msg("link.view", "account", null)}" />
         </a>
-        <a href="${URLUtils.url('Address-AddAddress')}" class="btn plus-sign card-link" aria-label="${Resource.msg('label.addressbook.addnewaddress','account',null)}">
-            <isprint value="${Resource.msg('link.addnew', 'account', null)}" />
+        <a href="${URLUtils.url("Address-AddAddress")}" class="btn plus-sign card-link" aria-label="${Resource.msg("label.addressbook.addnewaddress","account",null)}">
+            <isprint value="${Resource.msg("link.addnew", "account", null)}" />
         </a>
     </div>
 </div>

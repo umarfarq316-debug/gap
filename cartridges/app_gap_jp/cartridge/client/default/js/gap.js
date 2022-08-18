@@ -20,6 +20,8 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./footer/promoDrawer"));
     processInclude(require("./components/carousel"));
     processInclude(require("./components/video"));
+
+    processInclude(require("./components/addressBook"));
 });
 
 require("./thirdParty/bootstrap");

@@ -9,6 +9,50 @@ const addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
 const sessionHelper = require("*/cartridge/scripts/helpers/sessionHelper");
 const profileAddressServices = require("*/cartridge/scripts/services/ProfileAddressServices");
 const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+const arrayUtils = require("*/cartridge/scripts/util/array");
+
+/**
+ * This method get an address of a customer from the GAP service.
+ *
+ * @param {String} addressId - address id
+ * @returns {Object} - get address response
+ */
+function getAddress(addressId) {
+    var addressFromSession = getAddressFromSession(addressId);
+
+    if (!addressFromSession.expired && !empty(addressFromSession.address)) {
+        return {
+            valid: true,
+            address: convertSessionAddressObj(addressFromSession.address)
+        };
+    }
+
+    var address;
+    var addressResult = profileAddressServices.getAddress(addressId);
+
+    if (addressResult.error) {
+        // Invalid API call
+        return {
+            valid: false,
+            address: address
+        };
+    }
+
+    // Gets the address
+    var addressObj = JSONHelper.parse(addressResult.response);
+
+    if (addressObj) {
+        return {
+            valid: true,
+            address: getAddressObj(addressObj)
+        };
+    }
+
+    return {
+        valid: false,
+        address: address
+    };
+}
 
 /**
  * This method get the address list of a customer from the GAP service.
@@ -36,9 +80,17 @@ function getAddressList(addressType) {
         // Clean the session object
         delete session.privacy.addressList;
 
+        // Check if there is any invalid field error in the save address response
+        var errorType;
+        if (addressListResult.error.message) {
+            var errorCode = JSONHelper.parse(addressListResult.error.message).errorCode;
+            errorType = handleAddressServiceErrors(errorCode);
+        }
+
         return {
             valid: false,
-            addressList: addressList
+            errorType: errorType,
+            addressList: addressList,
         };
     }
 
@@ -48,8 +100,22 @@ function getAddressList(addressType) {
     if (addressListObj.addresses) {
         addressList = addressListObj.addresses.length ? addressListObj.addresses : [addressListObj.addresses];
 
-        addressListObj = getAddressListObj(addressList);
-        session.privacy.addressList = getAddressListForSession(addressList);
+        var defaultAddress = arrayUtils.find(addressList, function (address) {
+            return address.isDefaultAddress;
+        });
+
+        if (empty(defaultAddress) && addressList.length > 0) {
+            // Set the first address default if there is no default address
+            var setAddressDefaultResponse = setAddressDefault(addressType, addressList[0]);
+
+            if (setAddressDefaultResponse.valid) {
+                addressListObj = setAddressDefaultResponse.addressList;
+                session.privacy.addressList = sessionHelper.createSessionCustomCacheObj(addressListObj);
+            }
+        } else {
+            addressListObj = getAddressListObj(addressList);
+            session.privacy.addressList = getAddressListForSession(addressList);
+        }
 
         return {
             valid: true,
@@ -106,13 +172,80 @@ function saveAddress(req, addressType, customer) {
 
     // Invalidating session object and getting the address list to save it in the session
     delete session.privacy.addressList;
-    getAddressList(formType);
+    var addressListResponse = getAddressList(formType);
+
+    // Set the address default if there is only one address
+    if (addressListResponse.valid && addressListResponse.addressList.length === 1 &&  !addressListResponse.addressList[0].default) {
+        var address = convertSessionAddressObj(addressListResponse.addressList[0]);
+        setAddressDefault(addressType, address);
+    }
 
     return {
         valid : true,
         originalAddress: addressObj,
         result: saveAddressResult.parseJSON()
     };
+}
+
+/**
+ * This method sets the address as default in the GAP service.
+ *
+ * @param {String} addressType - address form type
+ * @param {Object} address - address object
+ * @returns {Object} - set address default response
+ */
+function setAddressDefault(addressType, address) {
+    addressType = addressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
+
+    address.isDefaultAddress = true;
+    var setAddressDefaultResult = profileAddressServices.setAddressDefault(address);
+
+    if (setAddressDefaultResult.error) {
+        return {
+            valid : false
+        };
+    }
+
+    // Invalidating session object and getting the address list to save it in the session
+    delete session.privacy.addressList;
+
+    var addressList = [];
+    var addressListResult = getAddressList(addressType);
+    if (addressListResult.valid) {
+        addressList = addressListResult.addressList;
+    }
+
+    return {
+        valid : true,
+        result: setAddressDefaultResult.parseJSON(),
+        addressList: addressList
+    };
+
+}
+
+/**
+ * Returns the error type regarding to the address service response
+ *
+ * @param {String} errorCode - service response error code
+ * @returns {String}
+ */
+function handleAddressServiceErrors(errorCode) {
+    var errorType;
+
+    // Checks save address response error code and set the invalid fields
+    switch (errorCode) {
+        case "44":
+            errorType = AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NO_ADDRESS_FOUND;
+            break;
+        case "93":
+            errorType = AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NOT_AUTHORIZED;
+            break;
+        default:
+            errorType = AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.SERVICE_ERROR;
+            break;
+    }
+
+    return errorType;
 }
 
 /**
@@ -206,6 +339,52 @@ function getAddressListObj(addressList) {
 }
 
 /**
+ * Constructs the payload object for address service calls
+ *
+ * @param {Object} address - address
+ * @returns {Object}
+ */
+function getAddressObj(address) {
+    return {
+        firstName: address.firstName,
+        lastName: address.lastName,
+        addressLine1: address.addressLine1,
+        addressLine2: address.addressLine2,
+        city: address.city,
+        state: address.state,
+        countryCode: address.countryCode,
+        zipCode: address.zipCode,
+        addressType: address.addressType,
+        isDefaultAddress: address.isDefaultAddress,
+        dayPhone: address.dayPhone,
+        addressId: address.addressId
+    };
+}
+
+/**
+ * Convert session address object into address object for address service calls
+ *
+ * @param {Object} address - address
+ * @returns {Object}
+ */
+function convertSessionAddressObj(address) {
+    return {
+        firstName: address.fn,
+        lastName: address.ln,
+        addressLine1: address.a1,
+        addressLine2: address.a2,
+        city: address.city,
+        state: address.state,
+        countryCode: address.country,
+        zipCode: address.zip,
+        addressType: address.type,
+        isDefaultAddress: address.default,
+        dayPhone: address.phone,
+        addressId: address.id
+    };
+}
+
+/**
  * Creates stringified address list object to save in session
  *
  * @param {Object} addressList - address list
@@ -241,7 +420,33 @@ function getAddressListFromSession() {
     };
 }
 
+/**
+ * Checks if address lists session object is expired and returns the address
+ *
+ * @returns {Object}
+ */
+function getAddressFromSession(addressId) {
+    if (!empty(addressId)) {
+        var sessionAddressList = getAddressListFromSession();
+
+        if (!sessionAddressList.expired) {
+            return {
+                expired: false,
+                address: arrayUtils.find(sessionAddressList.addresses, function (address) {
+                    return address.id === addressId;
+                })
+            };
+        }
+    }
+
+    return {
+        expired: true
+    };
+}
+
 module.exports = {
+    getAddress: getAddress,
     saveAddress: saveAddress,
-    getAddressList: getAddressList
+    getAddressList: getAddressList,
+    setAddressDefault: setAddressDefault
 };

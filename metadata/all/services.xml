@@ -177,6 +177,19 @@
         </custom-attributes>
     </service-profile>
 
+    <service-profile service-profile-id="gaptech.addresses.https.get.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>10</cb-calls>
+        <cb-millis>20000</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="maxRetryCalls">0</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
     <service-profile service-profile-id="gaptech.cc.auth.post.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -188,6 +201,19 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.address.https.post.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>10</cb-calls>
+        <cb-millis>20000</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="maxRetryCalls">0</custom-attribute>
+        </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.address.https.update.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -272,6 +298,17 @@
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.address.https.get.profile</profile-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.addresses.https.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-address</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.addresses.https.get.profile</profile-id>
         <credential-id>gaptech.profile.customers.credential</credential-id>
     </service>
 
@@ -360,6 +397,17 @@
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.address.https.post.profile</profile-id>
+        <credential-id>gaptech.profile.customers.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.address.https.update">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-address</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.address.https.update.profile</profile-id>
         <credential-id>gaptech.profile.customers.credential</credential-id>
     </service>
 

@@ -60,6 +60,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         payment: accountModel.payment,
         viewSavedPaymentsUrl: URLUtils.url("PaymentInstruments-List").toString(),
         addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
+        getDefaultAddressUrl: URLUtils.url("Address-GetDefaultAddress").toString(),
         serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
         marketingBannerContentName: marketingBannerContentName
     });
