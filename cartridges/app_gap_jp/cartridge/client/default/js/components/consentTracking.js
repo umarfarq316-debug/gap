@@ -1,6 +1,7 @@
 "use strict";
 
 var focusHelper = require("base/components/focus");
+window.jQuery = window.$ = require("jquery");
 
 /**
  * Renders a modal window that will track the users consenting to accepting site tracking policy

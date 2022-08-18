@@ -53,6 +53,7 @@ module.exports = function () {
 
         //To handle Free Shipping countdown after user changes quantity
         var subTotal = data.totals ? data.totals.subTotal.substring(1).split(",").join("") : data.basket.totals.subTotal.substring(1).split(",").join("");
+        var subTotalTrim = subTotal.trim();
         var shippingValue = $(".shipping-qualified").attr("shippingCost");
         var parseShippingValue = parseInt(shippingValue, 10);
         var formatedValue;
@@ -66,7 +67,7 @@ module.exports = function () {
         }
         else {
             $(".result-error-show, .result-error").removeClass("d-none");
-            formatedValue = (parseShippingValue - subTotal).toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            formatedValue = (parseShippingValue - subTotalTrim).toLocaleString();
             $(".result-error").text(formatedValue);
         }
     });
