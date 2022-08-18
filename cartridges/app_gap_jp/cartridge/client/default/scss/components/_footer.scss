@@ -199,7 +199,7 @@ footer {
         line-height: rem-calc(24);
         margin-bottom: rem-calc(16);
     }
-    
+
     .details-content {
         color: $tundora;
         font-weight: 400;
@@ -239,6 +239,26 @@ footer {
     .back-to-top {
         @include media-breakpoint-down(lg) {
             bottom: rem-calc(120);
-        }        
+        }
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .footer-category-links .title {
+        position: relative;
+        margin-bottom: rem-calc(-1);
+    }
+
+    .footer-category-links .title::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 4%;
+        border-bottom: rem-calc(1) solid $bright-gray;
+        width: 92%;
+    }
+
+    footer .footer-newsletter .newsletter-wrapper {
+        align-items: baseline;
     }
 }
