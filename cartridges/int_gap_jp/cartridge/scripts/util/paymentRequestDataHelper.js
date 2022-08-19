@@ -166,9 +166,10 @@ function getHeaders(header, order, paymentApiAttributes) {
  * Builds address object for payment API request body
  * @param {dw.order.OrderAddress} apiAddress
  * @param {String} email
+ * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email) {
+function copyAddressToObject(apiAddress, email, emailKey) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -183,7 +184,13 @@ function copyAddressToObject(apiAddress, email) {
     address.stateProvinceName = apiAddress.stateCode;
 
     if (email) {//these fields are used in fraud validation and order placement services
-        address.emailAddress = email;
+        // Store email dynamically in defined key or use emailAddress as default
+        if (emailKey) {
+            address[emailKey] = email;
+        } else {
+            address.emailAddress = email;
+        }
+
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
         address.phoneNumber = apiAddress.phone;
