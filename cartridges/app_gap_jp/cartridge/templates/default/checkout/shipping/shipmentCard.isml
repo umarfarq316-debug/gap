@@ -15,7 +15,7 @@
 
         <div class="shipping-address ${pdict.order.usingMultiShipping ? 'd-none' : ''}">
             <isif condition="${pdict.customer.registeredUser}">
-                <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || (pdict.customer.addresses && pdict.customer.addresses.length > 0)|| pdict.addressList.length != 0 ? '' : 'd-none'} ">
+                <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
                     <isinclude template="checkout/shipping/shipmentSelector" />
                 </fieldset>
             </isif>
