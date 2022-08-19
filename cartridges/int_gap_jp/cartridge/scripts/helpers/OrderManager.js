@@ -385,7 +385,6 @@ OrderManager.prototype = {
 
             lineCharge.chargeCategory = chargeCategory;
             lineCharge.chargeName = promotion ? promotion.getName() : "";
-            lineCharge.chargeId = priceAdjustment.getPromotionID();
             lineCharge.chargeDesc = promotion && promotion.getCalloutMsg() ? promotion.getCalloutMsg() : "";
             lineCharge.awardId = priceAdjustment.getPromotionID();
             lineCharge.chargePerUnit = formatUtil.formatMoneyValue(priceAdjustment.getBasePrice());
