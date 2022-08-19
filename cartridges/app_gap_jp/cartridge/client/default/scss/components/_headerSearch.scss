@@ -193,6 +193,11 @@
 }
 
 .navbar-header {
+    @include media-breakpoint-down(lg) {
+        display: flex;
+        align-items: center;
+    }
+    
     .search-link {
         .modal-dialog {
             .modal-body-search {
