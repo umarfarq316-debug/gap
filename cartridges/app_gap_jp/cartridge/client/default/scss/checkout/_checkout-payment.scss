@@ -224,6 +224,8 @@
         font-weight: 500;
         display: flex;
         justify-content: space-between;
+        color: $tundora;
+        line-height: rem-calc(20);
     }
 
     .saved-credit-card-number,
@@ -235,6 +237,10 @@
     .card-image {
         display: inline-block;
         width: rem-calc(45);
+
+        &.card-image-mastercard {
+            width: rem-calc(30);  
+        }
     }
 
     .security-code-input {
@@ -256,6 +262,31 @@
     }
 }
 
+.custom-control-input {
+    &.saved-payment-custom-input {
+        /* Add if not using autoprefixer */
+        -webkit-appearance: none;
+        /* Remove most all native input styles */
+        appearance: none;
+        /* For iOS < 15 */
+        background-color: var(--form-background);
+        /* Not removed via appearance */
+        margin: 0;
+        background: none;
+        padding: 0;
+        width: rem-calc(16);
+        height: rem-calc(16);
+        border: rem-calc(1) solid $gray64;
+        border-radius: 50%;
+
+        &:hover,
+        &:focus {
+            background: none;
+            border-color: $gray64;
+        }
+    }
+}
+
 // Styling for selected credit card
 .saved-payment-instrument {
     background-color: $white;
@@ -263,23 +294,36 @@
     border: 1px solid $lavender-gray;
     border-radius: rem-calc(4);
     -moz-border-radius: rem-calc(4);
-    box-shadow: 0 4px 8px $black;
+    box-shadow: rem-calc(0 4 8) rgba(0, 0, 0, 0.101025);
     margin-bottom: rem-calc(10);
-
-    .saved-payment-custom-input {
-        accent-color: $white;
-    }
-
+    
     &.selected-payment {
         border-color: $venice-blue;
 
         .saved-payment-custom-input {
-            accent-color: $tropaz;
-        }
+            border: rem-calc(4) solid $prussian-blue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            &::before {
+                content: "";
+                width: rem-calc(8);
+                height: rem-calc(8);
+                border-radius: 50%;
+                box-shadow: inset 1em 1em $white;
+            }
+        }    
 
         .security-code-input {
             display: flex;
             align-items: center;
+
+            @include media-breakpoint-down(md) {
+                .svg-icon {
+                    margin-right: 0;
+                }
+            }
         }
 
         .info-icon {
@@ -293,8 +337,22 @@
 .saved-payment-security-code {
     width: 80%;
     order: 1;
+    height: rem-calc(40);
 
     @include media-breakpoint-up(md) {
         width: 30%;
+    }
+
+    &.is-invalid {
+        width: 85%;
+
+        @include media-breakpoint-up(md) {
+            width: 35%;
+        }
+    }
+
+    + .invalid-feedback {
+        position: absolute;
+        top: rem-calc(33);
     }
 }

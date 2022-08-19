@@ -256,7 +256,7 @@ function getCreditCardsListObj(creditCardsList) {
                 isDefaultPayment: card.isDefault,
                 billingAddress: getBillingAddressObj(card),
                 cardTypeImage: {
-                    src: URLUtils.staticURL("/images/" + card.type.toLowerCase().replace(/\s/g, "") + "-dark.svg"),
+                    src: URLUtils.staticURL("/images/icons/" + card.type.toLowerCase().replace(/\s/g, "") + ".svg"),
                     alt: card.type
                 }
             };
