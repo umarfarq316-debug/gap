@@ -233,7 +233,6 @@ OrderManager.prototype = {
                 itemStyleNumber: lineStyleNumber,
                 itemSkuNumber: pli.getProductID(),
                 taxCode: pli.getTaxClassID(),
-                madeToOrder: false,
                 itemGiftWrappable: object.getAttributeValue(lineProduct, "gapIncItemGiftWrappable") || false,
                 itemIsHazmat: object.getAttributeValue(lineProduct, "gapIncItemIsHazmat") || false,
                 shippingChargeApplicable: true,
