@@ -351,6 +351,9 @@ OrderManager.prototype = {
             var chargeCategory = "";
             var discountType = "";
             var promotion = priceAdjustment.getPromotion();
+            var promotionID = priceAdjustment.getPromotionID() || "";
+            var promotionName = promotion && promotion.getName() || "";
+            var promotionDescription = promotion && promotion.getCalloutMsg() || "";
 
             // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
             if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
@@ -384,9 +387,10 @@ OrderManager.prototype = {
             }
 
             lineCharge.chargeCategory = chargeCategory;
-            lineCharge.chargeName = promotion ? promotion.getName() : "";
-            lineCharge.chargeDesc = promotion && promotion.getCalloutMsg() ? promotion.getCalloutMsg() : "";
-            lineCharge.awardId = priceAdjustment.getPromotionID();
+            lineCharge.chargeId = promotionID.length > 9 ? promotionID.substring(0, 9) : promotionID;
+            lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+            lineCharge.chargeDesc = promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
+            lineCharge.awardId = promotionID;
             lineCharge.chargePerUnit = formatUtil.formatMoneyValue(priceAdjustment.getBasePrice());
             lineCharge.discountType = discountType;
 
