@@ -37,8 +37,11 @@ server.append("SubmitShipping", function (req, res, next) {
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
 
     var shippingForm = server.forms.getForm("shipping");
+    var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
+    var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
+
     // Validate the address first
-    var avsResponse = addressHelper.validate(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
+    var avsResponse = addressHelper.validate(formType);
     if (!avsResponse.valid) {
         res.json(avsResponse);
 
@@ -47,7 +50,8 @@ server.append("SubmitShipping", function (req, res, next) {
 
     if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
         // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
-        var addressResponse = profileAddressHelper.saveAddress(req, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING, req.currentCustomer);
+        var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
+
         if (!addressResponse.valid) {
             res.json(addressResponse);
 

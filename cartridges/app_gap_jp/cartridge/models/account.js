@@ -19,8 +19,8 @@ function getUserProfile() {
     return null;
 }
 
-module.exports = function account(currentCustomer, addressModel, orderModel)  {
-    base.call(this, currentCustomer, addressModel, orderModel);
+module.exports = function account(currentCustomer)  {
+    base.call(this, currentCustomer);
 
     if (currentCustomer.raw.authenticated) {
         this.profile = getUserProfile();

@@ -303,11 +303,11 @@ server.replace(
             // Update user profile in GapTech
             var profileResult = profileHelper.updateUserProfile(formInfo);
 
-            if (!profileResult.valid) {
+            if (empty(profileResult) || !profileResult.valid) {
                 res.json({
                     success: false,
                     error: true,
-                    invalidFields : profileResult.invalidFields,
+                    invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
                     errorMessage: Resource.msg("edit.profile.service.error", "account", null),
                     serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
                 });

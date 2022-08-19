@@ -58,7 +58,7 @@ module.exports = {
                 data: $form.serializeArray(),
                 success: function (res) {
                     // checks if address is valid and display error if it is not
-                    if (!res.valid && res.invalidFields) {
+                    if (!res.valid && res.invalidFields && res.invalidFields.length > 0) {
                         //remove any previous error messages
                         $form.find(".is-invalid").removeClass("is-invalid");
 
@@ -71,12 +71,18 @@ module.exports = {
 
                         // trigger invalid event to disable continue button
                         $form.trigger("invalid");
+                    } else if (!res.valid && res.serviceErrorMessage) {
+                        $(".save-address-error").html(res.serviceErrorMessage);
                     } else {
-                        // trigger the valid event to enable the continue button if address is valid
-                        $form.find("[name$=\"verified\"]").attr("checked", "checked");
-                        $form.trigger("valid");
-                        $continueBtn.trigger("click");
-                        displayOrHideCheckoutNextButton(true);
+                        if (res.redirectUrl) {
+                            window.location.href = res.redirectUrl;
+                        } else {
+                            // trigger the valid event to enable the continue button if address is valid
+                            $form.find("[name$=\"verified\"]").attr("checked", "checked");
+                            $form.trigger("valid");
+                            $continueBtn.trigger("click");
+                            displayOrHideCheckoutNextButton(true);
+                        }
                     }
 
                     $.spinner().stop();
@@ -109,7 +115,7 @@ module.exports = {
 
         $(document).on(
             "click",
-            ".address-selector-block .btn-add-new, .shipping-summary .edit-button",
+            ".address-selector-block, .js-add-new-address, .shipping-summary, .edit-button",
             function () {
                 displayOrHideCheckoutNextButton(false);
                 $("#billingState").attr("required", "required");

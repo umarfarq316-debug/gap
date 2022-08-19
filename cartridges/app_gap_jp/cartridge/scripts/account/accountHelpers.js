@@ -7,25 +7,12 @@
  */
 function getAccountModel(req) {
     var AccountModel = require("*/cartridge/models/account");
-    var AddressModel = require("*/cartridge/models/address");
-    // var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
-
-    var preferredAddressModel;
 
     if (!req.currentCustomer.profile) {
         return null;
     }
 
-    var orderModel;
-    // var orderModel = orderHelpers.getLastOrder(req);
-
-    if (req.currentCustomer.addressBook.preferredAddress) {
-        preferredAddressModel = new AddressModel(req.currentCustomer.addressBook.preferredAddress);
-    } else {
-        preferredAddressModel = null;
-    }
-
-    return new AccountModel(req.currentCustomer, preferredAddressModel, orderModel);
+    return new AccountModel(req.currentCustomer);
 }
 
 module.exports = {

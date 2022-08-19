@@ -135,13 +135,14 @@ function getAddressList(addressType) {
 /**
  * This method saves the address by sending the address fields to the GAP service.
  *
- * @param {Object} req - sfra request object
- * @param {String} addressType - address form type
+ * @param {String} formType - address form type
+ * @param {String} saveAddressType - save address type
  * @param {Object} customer - current customer
+ * @param {String} addressVerifiedStatus - address verification status
  * @returns {Object} - save address response
  */
-function saveAddress(req, addressType, customer) {
-    var formType = addressType || req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
+function saveAddress(formType, saveAddressType, customer, addressVerifiedStatus) {
+    formType = formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
     var addressForm = addressHelper.getSubmittedForm(formType);
 
     // Checks if the form is valid
@@ -150,7 +151,8 @@ function saveAddress(req, addressType, customer) {
     }
 
     // Address object to send to save address service call
-    var addressObj = getSaveAddressObj(addressForm, formType, customer);
+    saveAddressType = saveAddressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
+    var addressObj = getSaveAddressObj(addressForm, saveAddressType, customer, addressVerifiedStatus);
     // Response object from save address service call
     var saveAddressResult = profileAddressServices.saveAddress(addressObj);
 
@@ -172,12 +174,12 @@ function saveAddress(req, addressType, customer) {
 
     // Invalidating session object and getting the address list to save it in the session
     delete session.privacy.addressList;
-    var addressListResponse = getAddressList(formType);
+    var addressListResponse = getAddressList(saveAddressType);
 
     // Set the address default if there is only one address
     if (addressListResponse.valid && addressListResponse.addressList.length === 1 &&  !addressListResponse.addressList[0].default) {
         var address = convertSessionAddressObj(addressListResponse.addressList[0]);
-        setAddressDefault(addressType, address);
+        setAddressDefault(saveAddressType, address);
     }
 
     return {
@@ -288,9 +290,12 @@ function getSaveAddressInvalidFields(errorCode) {
  * @param {Object} addressForm
  * @param {String} addressType - address form type
  * @param {Object} customer - current customer
+ * @param {String} addressVerifiedStatus - address verification status
  * @returns {Object}
  */
-function getSaveAddressObj(addressForm, addressType, customer) {
+function getSaveAddressObj(addressForm, addressType, customer, addressVerifiedStatus) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+
     return !empty(addressForm) ? {
         firstName: addressForm.firstName.value || "",
         lastName: addressForm.lastName.value || "",
@@ -303,7 +308,9 @@ function getSaveAddressObj(addressForm, addressType, customer) {
             || Site.getCustomPreferenceValue("countryCode").value,
         addressType: addressType,
         dayPhone: addressForm.phone.value || "",
-        isGuest: !customer.raw.authenticated
+        isGuest: !customer.raw.authenticated,
+        isDefaultAddress: addressForm.isDefaultAddress.value || false,
+        addressVerifiedStatus: addressVerifiedStatus || Enums.AVS_STATUS.NotVerified
     } : {};
 }
 

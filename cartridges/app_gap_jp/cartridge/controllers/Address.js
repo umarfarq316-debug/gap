@@ -11,6 +11,7 @@ var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 
 /**
  * Address-Validate : This endpoint is used to verify the customer input address.
@@ -23,8 +24,10 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
  */
 server.post("Validate", function (req, res, next) {
     var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+    var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+    var formType = req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
 
-    var avsResponse = addressHelper.validate(req);
+    var avsResponse = addressHelper.validate(formType);
     res.json(avsResponse);
 
     next();
@@ -52,7 +55,7 @@ server.get("GetDefaultAddress", userLoggedIn.validateLoggedIn, consentTracking.c
     var serviceErrorMessage = "";
     var defaultAddress;
 
-    if (addressListResult.valid) {
+    if (!empty(addressListResult) && addressListResult.valid) {
         var addressList = addressListResult.addressList;
 
         defaultAddress = arrayUtils.find(addressList, function (address) {
@@ -60,8 +63,8 @@ server.get("GetDefaultAddress", userLoggedIn.validateLoggedIn, consentTracking.c
         }) || addressList[0];
     }
 
-    if (!addressListResult.valid || empty(defaultAddress)) {
-        serviceErrorMessage = addressListResult.errorType === AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NO_ADDRESS_FOUND
+    if (empty(addressListResult) || !addressListResult.valid || empty(defaultAddress)) {
+        serviceErrorMessage = (addressListResult && addressListResult.errorType === AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NO_ADDRESS_FOUND)
             ? Resource.msg("address.service.noaddress.error", "address", null)
             : contentHelper.getUnavailableServiceErrorMessage();
     }
@@ -94,10 +97,10 @@ server.replace("SetDefault", userLoggedIn.validateLoggedIn, function (req, res, 
         var addressId = req.querystring.addressId;
         var getAddressResponse = profileAddressHelper.getAddress(addressId);
 
-        if (getAddressResponse.valid) {
+        if (!empty(getAddressResponse) && getAddressResponse.valid) {
             var setAddressDefaultResponse = profileAddressHelper.setAddressDefault(AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING, getAddressResponse.address);
 
-            if (setAddressDefaultResponse.valid) {
+            if (!empty(setAddressDefaultResponse) && setAddressDefaultResponse.valid) {
                 res.json({
                     success: true,
                     redirectUrl: URLUtils.url("Address-List").toString()
@@ -141,7 +144,7 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
     var addressListResult = profileAddressHelper.getAddressList(AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
     var serviceErrorMessage = "";
 
-    if (addressListResult.valid) {
+    if (!empty(addressListResult) && addressListResult.valid) {
         var addresses = addressListResult.addressList;
 
         // Move the default address to the beginning
@@ -150,8 +153,8 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
         });
     }
 
-    if (!addressListResult.valid || empty(addressList)) {
-        serviceErrorMessage = addressListResult.errorType === AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NO_ADDRESS_FOUND
+    if (empty(addressListResult) || !addressListResult.valid || empty(addressList)) {
+        serviceErrorMessage = (addressListResult && addressListResult.errorType === AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NO_ADDRESS_FOUND)
             ? Resource.msg("address.service.noaddress.error", "address", null)
             : contentHelper.getUnavailableServiceErrorMessage();
     }
@@ -172,6 +175,109 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
         serviceErrorMessage: serviceErrorMessage
     });
     next();
+});
+
+/**
+ * Address-AddAddress : A link to a page to create a new address
+ * @name Address-AddAddress
+ * @function
+ * @memberof Address
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {middleware} - consentTracking.consent
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.replace("AddAddress", csrfProtection.generateToken, consentTracking.consent, userLoggedIn.validateLoggedIn, function (req, res, next) {
+    var addressForm = server.forms.getForm("address");
+    addressForm.clear();
+
+    res.render("account/editAddAddress", {
+        addressForm: addressForm,
+        saveAddressUrl: URLUtils.url("Address-SaveAddress").toString(),
+        breadcrumbs: [
+            {
+                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            },
+            {
+                htmlValue: Resource.msg("label.addressbook.addnewaddress", "account", null),
+                url: URLUtils.url("Address-AddAddress").toString()
+            }
+        ]
+    });
+
+    next();
+});
+
+/**
+ * Address-SaveAddress : Save a new or existing address
+ * @name Address-SaveAddress
+ * @function
+ * @memberof Address
+ * @param {middleware} - csrfProtection.validateAjaxRequest
+ * @param {querystringparameter} - addressId - a string used to identify the address record
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req, res, next) {
+    var Transaction = require("dw/system/Transaction");
+    var formErrors = require("*/cartridge/scripts/formErrors");
+    var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+    var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+    var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+    var contentHelper = require("*/cartridge/scripts/helpers/content");
+
+    var formType = req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.CUSTOMER;
+    var saveAddressType = req.querystring.saveAddressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
+
+    var addressForm = server.forms.getForm("address");
+    var addressFormObj = addressForm.toObject();
+    addressFormObj.addressForm = addressForm;
+
+    if (addressForm.valid) {
+        res.setViewData(addressFormObj);
+
+        this.on("route:BeforeComplete", function () { // eslint-disable-line no-shadow
+            var formInfo = res.getViewData();
+
+            Transaction.wrap(function () {
+                // Validate the address first
+                var avsResponse = addressHelper.validate(formType);
+
+                if (empty(avsResponse) || !avsResponse.valid) {
+                    avsResponse = avsResponse || {};
+                    avsResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
+                    res.json(avsResponse);
+                } else {
+                    formInfo.verified = true;
+
+                    // Save the address by calling GAP service API
+                    var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
+
+                    if (empty(addressResponse) || !addressResponse.valid) {
+                        addressResponse = addressResponse || {};
+                        addressResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
+                        res.json(addressResponse);
+                    } else {
+                        res.json({
+                            success: true,
+                            redirectUrl: URLUtils.url("Address-List").toString()
+                        });
+                    }
+                }
+            });
+        });
+    } else {
+        res.json({
+            success: false,
+            fields: formErrors.getFormErrors(addressForm)
+        });
+    }
+
+    return next();
 });
 
 module.exports = server.exports();

@@ -10,14 +10,13 @@ const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConf
 /**
  * Validates the customer input address
  *
- * @param {Object} req - sfra request object
  * @param {String} formType - address form type
  * @returns {Object} - validation response
  */
-function validate(req, formType) {
+function validate(formType) {
     var addressValidationHelper = require("*/cartridge/scripts/helpers/addressValidationHelper");
 
-    return addressValidationHelper.validateAddress(req, formType);
+    return addressValidationHelper.validateAddress(formType);
 }
 
 /**

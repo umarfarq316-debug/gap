@@ -10,19 +10,18 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var APIConstants = require("*/cartridge/scripts/APIConstants");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
-var { ADDRESS_FORM_TYPE, AVS_MATCH_ACCURACY, AVS_MANDATORY_FIELDS } = require("../AddressValidatorConfig");
-
+var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
 module.exports = {
     /**
      * This method validates the address by sending the address fields to the AVS service.
      *
-     * @param {Object} req - sfra request object
-     * @param {String} addressType - address form type
+     * @param {String} formType - address form typ
      * @returns {Object} - validation response
      */
-    validateAddress: function (req, addressType) {
-        var formType = addressType || req.querystring.formType || ADDRESS_FORM_TYPE.ALL;
+    validateAddress: function (formType) {
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+
         var addressForm = addressHelper.getSubmittedForm(formType);
 
         // Checks if the form is valid
@@ -41,24 +40,22 @@ module.exports = {
 
         // checks for the address match accuracy, and returns the appropriate response
         switch (matchAccuracy) {
-            case AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
-            case AVS_MATCH_ACCURACY.ADDRESS_LINE_SUGGESTIONS_FOUND:
-            case AVS_MATCH_ACCURACY.LAST_LINE_SUGGESTIONS_FOUND:
-            case AVS_MATCH_ACCURACY.NO_MATCH_FOUND:
+            case AddressValidatorConfig.AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
+            case AddressValidatorConfig.AVS_MATCH_ACCURACY.ADDRESS_LINE_SUGGESTIONS_FOUND:
+            case AddressValidatorConfig.AVS_MATCH_ACCURACY.LAST_LINE_SUGGESTIONS_FOUND:
+            case AddressValidatorConfig.AVS_MATCH_ACCURACY.NO_MATCH_FOUND:
                 return this.getAddressChangeResponse(addressObj, resultObj);
-            case AVS_MATCH_ACCURACY.MATCH_FOUND:
+            case AddressValidatorConfig.AVS_MATCH_ACCURACY.MATCH_FOUND:
                 // exact match
                 return {
                     valid : true,
                     originalAddress: addressObj
                 };
             default:
-                // set all the mandatory fields are invalid
-                // if match accuracy not found, or in-case of service failure
                 return {
                     valid : false,
-                    invalidFields: addressHelper.getMandatoryFormFields(AVS_MANDATORY_FIELDS),
-                    originalAddress: addressObj
+                    originalAddress: addressObj,
+                    addressVerifiedStatus: !empty(resultObj) && !empty(resultObj.normalizedAddress) ? resultObj.normalizedAddress.verificationStatus : Enums.AVS_STATUS.NotVerified
                 };
         }
     },
@@ -79,24 +76,24 @@ module.exports = {
             var addrChangeStatus = resultObj.addressChangeStatus;
 
             if (addrChangeStatus.addressLineChanged) {
-                invalidFields.push(AVS_MANDATORY_FIELDS.ADDRESS1);
+                invalidFields.push(AddressValidatorConfig.AVS_MANDATORY_FIELDS.ADDRESS1);
             }
 
             if (addrChangeStatus.cityNameChanged) {
-                invalidFields.push(AVS_MANDATORY_FIELDS.CITY);
+                invalidFields.push(AddressValidatorConfig.AVS_MANDATORY_FIELDS.CITY);
             }
 
             if (addrChangeStatus.postalCodeChanged) {
-                invalidFields.push(AVS_MANDATORY_FIELDS.POSTAL);
+                invalidFields.push(AddressValidatorConfig.AVS_MANDATORY_FIELDS.POSTAL);
             }
 
             if (addrChangeStatus.stateCodeChanged) {
-                invalidFields.push(AVS_MANDATORY_FIELDS.STATE);
+                invalidFields.push(AddressValidatorConfig.AVS_MANDATORY_FIELDS.STATE);
             }
         }
 
         // if no field change status found, then assume all the mandatory fields need to be fixed
-        invalidFields = invalidFields.length > 0 ? invalidFields : addressHelper.getMandatoryFormFields(AVS_MANDATORY_FIELDS);
+        invalidFields = invalidFields.length > 0 ? invalidFields : addressHelper.getMandatoryFormFields(AddressValidatorConfig.AVS_MANDATORY_FIELDS);
         return {
             valid : false,
             invalidFields : invalidFields,
