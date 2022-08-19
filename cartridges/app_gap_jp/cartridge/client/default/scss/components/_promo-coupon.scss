@@ -116,7 +116,8 @@
         font-size: rem-calc(14);
         line-height: rem-calc(20);
         color: $nero;
-        width: rem-calc(70);
+        white-space: nowrap;
+        padding-right: rem-calc(5);
     }
 
     .coupon-promotion-relationship {
@@ -139,7 +140,7 @@
             }
         }
     }
-    
+
     .applied-coupon-callout {
         display: -webkit-box;
 
