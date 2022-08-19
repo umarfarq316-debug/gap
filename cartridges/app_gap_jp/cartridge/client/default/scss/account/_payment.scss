@@ -101,7 +101,7 @@
         }
 
         .summary-section-label {
-            margin-bottom: rem-calc(8);
+            margin-bottom: rem-calc(16);
             margin-top: rem-calc(24);
         }
     }
@@ -122,6 +122,24 @@
             line-height: rem-calc(22);
             color: $nero;
             top: 0;
+        }
+    }
+
+    .btn-add-new {
+        background-color: transparent;
+        border: 1px solid $bright-gray !important;
+        border-radius: rem-calc(20);
+        color: $tundora;
+        font-size: rem-calc(14);
+        line-height: rem-calc(24);
+        padding: rem-calc(8 16);
+        display: inline-block;
+        width: auto;
+        text-transform: capitalize;
+
+        &:hover {
+            color: $tundora;
+            text-decoration: none;
         }
     }
 }

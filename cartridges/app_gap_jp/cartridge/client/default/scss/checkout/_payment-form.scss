@@ -270,3 +270,53 @@
         }
     }
 }
+
+.add-payment-page {
+    .form-group {
+        &.required {
+            .form-control-label {
+                &::after {
+                    content: "*";
+                    color: $davy;
+                    display: inline-block;
+                    margin-left: 3px;
+                    position: relative;
+                    top: -2px;
+                    visibility: visible;
+                }
+            }
+        }
+    }
+
+    form {
+        select {
+            width: 100% !important;
+            background-repeat: no-repeat;
+            background-position: 95%;
+            background-size: rem-calc(15);
+            font-weight: 400;
+        }
+    }
+}
+
+.address-list-block {
+    .form-group {
+        select {
+            background-position: 97%;
+            padding-right: rem-calc(35);
+
+            @include media-breakpoint-up(lg) {
+                padding-right: rem-calc(45);
+            }
+        }
+    }
+}
+
+.payment-form-button-wrapper {
+    .btn-block {
+        &:disabled {
+            background-color: $bright-gray;
+            color: $gray42;
+        }
+    }
+}

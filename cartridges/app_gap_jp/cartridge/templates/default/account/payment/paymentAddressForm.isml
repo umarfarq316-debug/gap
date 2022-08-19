@@ -1,18 +1,20 @@
 <isif condition="${pdict.addressList.length > 0}">
-    <a href="#" class="back-to-saved-address d-flex g-0 mb-2">
+    <a href="#" class="back-to-saved-address text-decoration-none d-inline-block g-0 mb-2">
         <isinlinesvg svg_src="icon-left" svg_width="16" />
-        <isprint value="${Resource.msg("title.backbtn.saved.address", "payment", null)}" encoding="off" />
+        <span class="ms-1">
+            <isprint value="${Resource.msg("title.backbtn.saved.address", "payment", null)}" encoding="off" />
+        </span>
     </a>
 </isif>
 
 <div class="row recipient-block">
-    <h6>
+    <h6 class="mb-2">
         <isprint value="${Resource.msg('checkout.shipping.address.recipient','checkout',null)}" encoding="off"/>
     </h6>
 </div>
 
 <div class="row g-0">
-    <div class="col field-standard mb-2 ps-o pe-2">
+    <div class="col-12 field-standard mb-2 ps-o pe-0">
         <div class="form-group
                 ${addressFields.lastName.mandatory === true ? 'required' : ''}
                 ${addressFields.lastName.htmlName}
@@ -26,7 +28,7 @@
             <div class="invalid-feedback"></div>
         </div>
     </div>
-    <div class="col field-standard mb-2 pe-0">
+    <div class="col-12 field-standard mb-2 pe-0">
         <div class="form-group ${addressFields.firstName.mandatory === true ? 'required' : ''} ${addressFields.firstName.htmlName}">
             <input autofocus type="text" class="form-control billingFirstName" id="billingFirstName"
                 <isprint value=${addressFields.firstName.attributes} encoding="off"/>
@@ -40,7 +42,7 @@
 
 <iscomment> Address Fields Block </iscomment>
 <div class="row shipping-address-block title">
-    <h6>
+    <h6 class="mb-2">
         <isprint value="${Resource.msg('checkout.shipping.address.enter','checkout',null)}" encoding="off"/>
     </h6>
 </div>
@@ -87,7 +89,7 @@
                 ${addressFields.states.stateCode.htmlName}
             "
         >
-            <select class="form-control billingState custom-select" id="billingState"
+            <select class="form-control billingState custom-select svg-bg-icon-arrow-down" id="billingState"
                 <isprint value=${addressFields.states.stateCode.attributes} encoding="off"/>
                 autocomplete="billing address-level1"
                 aria-describedby="State"
