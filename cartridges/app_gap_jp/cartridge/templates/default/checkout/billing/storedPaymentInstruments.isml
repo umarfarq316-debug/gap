@@ -44,7 +44,7 @@
                         <isprint value="${Resource.msg('msg.payment.type.credit', 'confirmation', null)}" encoding="off" />
                         <isprint value="${paymentInstrument.creditCardType}" encoding="off" />
                     </span>
-                    <img class="card-image card-image-${paymentInstrument.cardTypeImage.alt.toLowerCase()}${loopState.first ? 'checkout-hidden' : ''}"
+                    <img class="card-image card-image-${paymentInstrument.cardTypeImage.alt.toLowerCase()} ${loopState.first ? 'checkout-hidden' : ''}"
                         src="${paymentInstrument.cardTypeImage.src}"
                         alt="${paymentInstrument.cardTypeImage.alt}"
                     >

@@ -56,12 +56,14 @@
 
         h6 {
             margin-bottom: rem-calc(4);
+            line-height: rem-calc(20);
         }
     }
 
     .credit-card-image {
         width: rem-calc(39);
         padding: 0;
+        margin-right: rem-calc(10);
     }
 
     .add-new-container {
