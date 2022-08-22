@@ -190,6 +190,57 @@ function saveAddress(formType, saveAddressType, customer, addressVerifiedStatus)
 }
 
 /**
+ * This method update the address by sending the address fields to the GAP service.
+ *
+ * @param {String} formType - address form type
+ * @param {String} updateAddressType - update address type
+ * @param {Object} customer - current customer
+ * @param {String} addressVerifiedStatus - address verification status
+ * @returns {Object} - save address response
+ */
+function updateAddress(formType, updateAddressType, customer, addressVerifiedStatus) {
+    formType = formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
+    var addressForm = addressHelper.getSubmittedForm(formType);
+
+    // Checks if the form is valid
+    if (!addressForm.valid) {
+        return { valid: false };
+    }
+
+    // Address object to send to update address service call
+    updateAddressType = updateAddressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
+    var addressObj = getSaveAddressObj(addressForm, updateAddressType, customer, addressVerifiedStatus);
+    // Response object from update address service call
+    var updateAddressResult = profileAddressServices.updateAddress(addressObj);
+
+    if (updateAddressResult.error) {
+        var invalidFields = [];
+
+        // Check if there is any invalid field error in the update address response
+        if (updateAddressResult.error.message) {
+            var errorCode = JSONHelper.parse(updateAddressResult.error.message).errorCode;
+            invalidFields = getSaveAddressInvalidFields(errorCode);
+        }
+
+        return {
+            valid : false,
+            invalidFields : invalidFields,
+            originalAddress : addressObj
+        };
+    }
+
+    // Invalidating session object and getting the address list to save it in the session
+    delete session.privacy.addressList;
+    getAddressList(updateAddressType);
+
+    return {
+        valid : true,
+        originalAddress: addressObj,
+        result: updateAddressResult.parseJSON()
+    };
+}
+
+/**
  * This method sets the address as default in the GAP service.
  *
  * @param {String} addressType - address form type
@@ -200,7 +251,7 @@ function setAddressDefault(addressType, address) {
     addressType = addressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
 
     address.isDefaultAddress = true;
-    var setAddressDefaultResult = profileAddressServices.setAddressDefault(address);
+    var setAddressDefaultResult = profileAddressServices.updateAddress(address);
 
     if (setAddressDefaultResult.error) {
         return {
@@ -310,7 +361,8 @@ function getSaveAddressObj(addressForm, addressType, customer, addressVerifiedSt
         dayPhone: addressForm.phone.value || "",
         isGuest: !customer.raw.authenticated,
         isDefaultAddress: addressForm.isDefaultAddress.value || false,
-        addressVerifiedStatus: addressVerifiedStatus || Enums.AVS_STATUS.NotVerified
+        addressVerifiedStatus: addressVerifiedStatus || Enums.AVS_STATUS.NotVerified,
+        addressId: addressForm.addressId.value || ""
     } : {};
 }
 
@@ -453,7 +505,8 @@ function getAddressFromSession(addressId) {
 
 module.exports = {
     getAddress: getAddress,
-    saveAddress: saveAddress,
     getAddressList: getAddressList,
-    setAddressDefault: setAddressDefault
+    setAddressDefault: setAddressDefault,
+    saveAddress: saveAddress,
+    updateAddress: updateAddress
 };

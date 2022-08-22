@@ -28,6 +28,12 @@
                         <isinclude template="account/addressForm"/>
                     </div>
                 </div>
+
+                <div class="col text-center">
+                    <a href="${URLUtils.url("Account-Show")}" class="normal" aria-label="${Resource.msg("label.addressbook.myaccount","account",null)}">
+                        <isprint value="${Resource.msg("link.profile.backtomyaccount","account",null)}" />
+                    </a>
+                </div>
             </div>
         </div>
     </div>

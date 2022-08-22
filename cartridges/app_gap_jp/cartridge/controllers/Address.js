@@ -212,6 +212,61 @@ server.replace("AddAddress", csrfProtection.generateToken, consentTracking.conse
 });
 
 /**
+ * Address-EditAddress : A link to edit and existing address
+ * @name Address-EditAddress
+ * @function
+ * @memberof Address
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - addressId - a string used to identify the address record
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.replace("EditAddress", csrfProtection.generateToken, userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
+    var addressId = req.querystring.addressId;
+    var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+    var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+    var contentHelper = require("*/cartridge/scripts/helpers/content");
+
+    var serviceErrorMessage;
+    var isDefaultAddress = false;
+    var addressForm = server.forms.getForm("address");
+    addressForm.clear();
+
+    var getAddressResponse = profileAddressHelper.getAddress(addressId);
+
+    if (empty(getAddressResponse) || !getAddressResponse.valid) {
+        serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
+    } else {
+        var address = addressHelper.getEditAddressObject(addressForm, getAddressResponse.address);
+        addressForm.copyFrom(address);
+        isDefaultAddress = address.isDefaultAddress;
+    }
+
+    res.render("account/editAddAddress", {
+        addressForm: addressForm,
+        saveAddressUrl: URLUtils.url("Address-SaveAddress", "addressId", addressId),
+        addressId: addressId,
+        isDefaultAddress: isDefaultAddress,
+        breadcrumbs: [
+            {
+                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            },
+            {
+                htmlValue: Resource.msg("label.addressbook.editaddress", "account", null),
+                url: URLUtils.url("Address-EditAddress").toString()
+            }
+        ],
+        serviceErrorMessage: serviceErrorMessage
+    });
+
+    next();
+});
+
+/**
  * Address-SaveAddress : Save a new or existing address
  * @name Address-SaveAddress
  * @function
@@ -254,8 +309,16 @@ server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req,
                 } else {
                     formInfo.verified = true;
 
-                    // Save the address by calling GAP service API
-                    var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
+                    var addressId = req.querystring.addressId;
+                    var addressResponse;
+
+                    if (addressId) {
+                        // Update the address by calling GAP service API
+                        addressResponse = profileAddressHelper.updateAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
+                    } else {
+                        // Save the address by calling GAP service API
+                        addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
+                    }
 
                     if (empty(addressResponse) || !addressResponse.valid) {
                         addressResponse = addressResponse || {};

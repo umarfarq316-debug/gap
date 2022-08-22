@@ -111,11 +111,37 @@ function getPrefectureName(prefectureCode) {
     return stateOption && stateOption.value ? stateOption.value : "";
 }
 
+/**
+ * Helper method to get edit address form
+ * @param {Object} addressForm
+ * @param {Object} address
+ * @return {Object}
+ */
+function getEditAddressObject(addressForm, address) {
+    var stateCodes = addressForm.states.stateCode.options;
+    var stateCode = stateCodes[address.state] ? stateCodes[address.state].value : "";
+
+    return {
+        addressId: address.addressId,
+        address1: address.addressLine1,
+        address2: address.addressLine2,
+        city: address.city,
+        firstName: address.firstName,
+        lastName: address.lastName,
+        phone: address.dayPhone,
+        postalCode: address.zipCode,
+        stateCode: stateCode,
+        isDefaultAddress: address.isDefaultAddress,
+        country: address.countryCode
+    };
+}
+
 module.exports = {
     validate: validate,
     getMandatoryFormFields: getMandatoryFormFields,
     getSubmittedForm: getSubmittedForm,
     getStateCode: getStateCode,
     getPrefectureCode: getPrefectureCode,
-    getPrefectureName: getPrefectureName
+    getPrefectureName: getPrefectureName,
+    getEditAddressObject: getEditAddressObject
 };

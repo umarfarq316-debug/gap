@@ -126,12 +126,12 @@ function saveAddress(addressObj) {
 }
 
 /**
- * This method builds the HTTP call to set address default service
+ * This method builds the HTTP call to update address service and post the address
  *
- * @param {Object} addressObj - address object to be sent to save address service
+ * @param {Object} addressObj - address object to be sent to update address service
  * @returns {Object}
  */
-function setAddressDefault(addressObj) {
+function updateAddress(addressObj) {
     var AuthHelper = require("*/cartridge/scripts/login/auth");
     var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
 
@@ -173,7 +173,7 @@ function setAddressDefault(addressObj) {
 
 module.exports = {
     getAddress: getAddress,
-    saveAddress: saveAddress,
     getAddressList: getAddressList,
-    setAddressDefault: setAddressDefault
+    updateAddress: updateAddress,
+    saveAddress: saveAddress
 };
