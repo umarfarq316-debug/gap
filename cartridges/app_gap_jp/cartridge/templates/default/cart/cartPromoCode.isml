@@ -18,8 +18,6 @@
                             ${Resource.msg('button.submit.promo.code','cart',null)}
                         </button>
                     </div>
-                    <span class="coupon-missing-error" id="missingCouponCode" role="alert">${Resource.msg('error.missing.coupon.code', 'cart', null)}</span>
-                    <span class="coupon-error-message" id="invalidCouponCode" role="alert"></span>
                     <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
                 </div>
             </div>

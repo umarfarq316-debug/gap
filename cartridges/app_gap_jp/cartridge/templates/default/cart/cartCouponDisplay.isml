@@ -1,4 +1,8 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<span class="coupon-missing-error" id="missingCouponCode" role="alert">
+    <isprint value="${Resource.msg('error.missing.coupon.code', 'cart', null)}"/>
+</span>
+<span class="coupon-error-message" id="invalidCouponCode" role="alert"></span>
 <isloop items="${pdict.totals.discounts}" var="discount" status="loopStatus">
     <isif condition="${discount.applied}">
         <isif condition="${discount.type === 'coupon'}">
