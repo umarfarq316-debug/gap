@@ -43,6 +43,10 @@ footer {
             .form-container {
                 display: flex;
                 vertical-align: middle;
+
+                @include media-breakpoint-down(lg) {
+                    width: 100%;
+                }
             }
 
             .message h3 {
@@ -58,6 +62,7 @@ footer {
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
+                width: 100%;
 
                 @include media-breakpoint-up(lg) {
                     width: rem-calc(357);
