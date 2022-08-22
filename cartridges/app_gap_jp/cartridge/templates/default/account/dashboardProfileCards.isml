@@ -40,10 +40,6 @@
         <div class="mt-2">
             <iscontentasset aid="${pdict.marketingBannerContentName}"/>
         </div>
-
-        <!---Payment--->
-        <isinclude template="account/paymentCard"/>
-
     </div>
 
     <div class="logout-link d-none">
