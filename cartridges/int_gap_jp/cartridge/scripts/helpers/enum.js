@@ -37,7 +37,8 @@ module.exports = {
     PaymentStatus: {
         AUTHORIZED: "AUTHORIZATION",
         DECLINED: "SOFT_DECLINED",
-        NOT_ATTEMPTED: "NOT_ATTEMPTED"
+        NOT_ATTEMPTED: "NOT_ATTEMPTED",
+        ERROR: "ERROR"
     },
     Brand: {
         BRAND_CODE_DEFAULT: "GP"

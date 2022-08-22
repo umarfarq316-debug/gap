@@ -35,9 +35,9 @@ var formatUtil = require("*/cartridge/scripts/util/formatting");
 function getAuthValidationCode(paymentAuthorization) {
     var validationCodeKey = Object.keys(paymentAuthorization.details).filter(function (key) {
         return key.toLowerCase().indexOf("validationcode") > -1;
-    })[0];
+    });
 
-    return paymentAuthorization.details[validationCodeKey];
+    return validationCodeKey.length ? paymentAuthorization.details[validationCodeKey[0]] : "";
 }
 
 /**
@@ -609,12 +609,12 @@ OrderManager.prototype = {
             for (var currentPaymentInstrument of ccPaymentInstruments) {
                 var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                 var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
-                if (empty(paymentGatewayResponse)) {
+                if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.authorizations)) {
                     continue;
                 }
 
                 var paymentAuthorization = paymentGatewayResponse.authorizations[0];
-                var paymentStatus = paymentAuthorization.status;
+                var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                 var transactionGuid = paymentAuthorization.paymentTransactionGUID;
 
                 // payment card/payment instrument details
@@ -627,48 +627,98 @@ OrderManager.prototype = {
                     cardType: paymentAuthorization.cardType,
                     displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
                     paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
-                    creditCardAuthorization: []
+                    creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization)
                 };
-
-                if (creditcard.paymentStatus == this.paymentStatus.AUTHORIZED) {
-
-                    // payment authorization details
-                    var ccAuthorization = {
-                        authorizationStatusCode: paymentAuthorization.details.responseCode,
-                        authorizationId: paymentAuthorization.details.authorizationCode,
-                        avsResponse: paymentAuthorization.details.addressVerificationResultCode,
-                        authExpirationDate: paymentAuthorization.details.authorizationExpiryDate,
-                        authDateTime: paymentAuthorization.details.transactionDateTime,
-                        cvvResponse: paymentAuthorization.details.cvvResponseCode,
-                        requestedAmount: paymentAuthorization.authAmount,
-                        processedAmount: paymentAuthorization.authAmount,
-                        serviceCode: paymentAuthorization.details.aci,
-                        transactionId: paymentAuthorization.details.transactionNumber,
-                        validationCode: getAuthValidationCode(paymentAuthorization),
-                        transactionGUID: transactionGuid
-                    };
-
-                    creditcard.creditCardAuthorization.push(ccAuthorization);
-                }
 
                 creditcards.push(creditcard);
 
-                transactions.push({
-                    id: transactionGuid,
-                    status: paymentStatus
-                });
+                if (!empty(transactionGuid)) {
+                    var transaction = {};
+                    transaction.id = transactionGuid;
+                    transaction.status = paymentStatus;
+
+                    transactions.push(transaction);
+                }
             }
 
             paymentInfo.creditCards = creditcards;
 
             // paymemnt transactions info
-            paymentInfo.transactions = transactions;
+            if (transactions.length > 0) {
+                paymentInfo.transactions = transactions;
+            }
 
         } catch (error) {
             this.logger.error(error.message + " : " + error.stack);
         }
 
         return paymentInfo;
+    },
+
+    // get credit card payment authorization details
+    // @param {Object} paymentAuthorization - payment authorization object
+    // @return {Object} - payment authorization details
+    getCreditCardAuthorization: function (paymentAuthorization) {
+        var authorizations = [];
+        var ccAuth = {};
+
+        try {
+            if (!empty(paymentAuthorization)) {
+                var transactionGuid = paymentAuthorization.paymentTransactionGUID;
+                var transactionDetails = paymentAuthorization.details || {};
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.responseCode)) {
+                    ccAuth.authorizationStatusCode = transactionDetails.responseCode;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.authorizationCode)) {
+                    ccAuth.authorizationId = transactionDetails.authorizationCode;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.addressVerificationResultCode)) {
+                    ccAuth.avsResponse = transactionDetails.addressVerificationResultCode;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.authorizationExpiryDate)) {
+                    ccAuth.authExpirationDate = transactionDetails.authorizationExpiryDate;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.transactionDateTime)) {
+                    ccAuth.authDateTime = transactionDetails.transactionDateTime;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.cvvResponseCode)) {
+                    ccAuth.cvvResponse = transactionDetails.cvvResponseCode;
+                }
+
+                if (!empty(paymentAuthorization.authAmount)) {
+                    ccAuth.requestedAmount = paymentAuthorization.authAmount;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.aci)) {
+                    ccAuth.serviceCode = transactionDetails.aci;
+                }
+
+                if (!empty(transactionDetails) && !empty(transactionDetails.transactionNumber)) {
+                    ccAuth.transactionId = transactionDetails.transactionNumber;
+                }
+
+                if (!empty(transactionDetails)) {
+                    var validationCode = getAuthValidationCode(paymentAuthorization);
+                    ccAuth.validationCode = validationCode;
+                }
+
+                if (!empty(transactionGuid)) {
+                    ccAuth.transactionGUID = transactionGuid;
+                }
+            }
+        } catch (error) {
+            this.logger.error(error.message + " : " + error.stack);
+        }
+
+        authorizations.push(ccAuth);
+
+        return authorizations;
     }
 
 };
