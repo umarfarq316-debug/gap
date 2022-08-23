@@ -1,8 +1,13 @@
 "use strict";
 
+// API includes
 var Site = require("dw/system/Site");
-var BrandHelper = require("*/cartridge/scripts/helpers/brand");
 var Logger = require("dw/system/Logger");
+var Cache = require("dw/system/Cache");
+var CacheMgr = require("dw/system/CacheMgr");
+
+// script modules
+var BrandHelper = require("*/cartridge/scripts/helpers/brand");
 
 /**
 * Check if wishlist is enabled in site preference
@@ -48,7 +53,9 @@ function getProductCarouselSize() {
 * @return {Boolean}
 */
 function isEnabled(preferenceID) {
-    return preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : false;
+    var preferenceValue = getValue(preferenceID);
+
+    return !empty(preferenceValue) && preferenceValue instanceof Boolean ? preferenceValue : false;
 }
 
 /**
@@ -59,7 +66,29 @@ function isEnabled(preferenceID) {
 * @return {String|null} Returned value for the given custom preference key.
 */
 function getValue(key) {
-    return key in Site.current.preferences.custom ? Site.current.preferences.custom[key] : null;
+    try {
+        // site preference cache instance
+        var cache = CacheMgr.getCache("SitePreferences");
+
+        // site preference cache key
+        var prefKey = key + "_" + Site.getCurrent().getID();
+
+        // get value from cache if exists
+        var prefValue = cache instanceof Cache ? cache.get(prefKey) : null;
+
+        // get value from site preference if the value does not exists in cache and store the value in cache
+        if (prefValue == null) {
+            prefValue = Site.getCurrent().getCustomPreferenceValue(key);
+            cache.put(prefKey, prefValue);
+        }
+
+        return prefValue;
+
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+
+        return Site.getCurrent().getCustomPreferenceValue(key);
+    }
 }
 
 /**
@@ -69,7 +98,7 @@ function getValue(key) {
 * @return {Object}
 */
 function getBrandValueFromJson(preferenceID) {
-    var prefValue = preferenceID in Site.current.preferences.custom ? Site.current.preferences.custom[preferenceID] : null;
+    var prefValue = getValue(preferenceID);
 
     if (prefValue != null && typeof prefValue !== "undefined") {
         // checking if prefValue is not null and undefined
