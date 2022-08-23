@@ -188,6 +188,7 @@
                 <div class="form-group">
                     <div class="custom-control custom-checkbox">
                         <input class="custom-control-input is-default-address" type="checkbox" id="is-default-address"
+                            <isif condition="${pdict.isDefaultAddress}">checked</isif>
                             <isprint value="${pdict.addressForm.isDefaultAddress.attributes}" encoding="off" />
                         >
                         <label for="is-default-address" class="custom-control-label checkout-checkbox ms-0">
