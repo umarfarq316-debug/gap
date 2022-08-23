@@ -78,3 +78,64 @@
         }
     }
 }
+
+.edit-profile {
+    .breadcrumb {
+        border: 0;
+        margin: 1.6rem 0;
+
+        a {
+            text-decoration: none;
+        }
+    }
+}
+
+.profile-card {
+    .card-header {
+        @include media-breakpoint-up(lg) {
+            margin: 0 4.8rem;
+            padding: 3.2rem 0 2.4rem;
+        }
+    }
+
+    .card-body {
+        padding: 1.6rem;
+
+        @include media-breakpoint-up(lg) {
+            padding: 1.6rem 4.8rem 4.8rem;
+        }
+    }
+
+    .form-group {
+        &.required .form-control-label {
+            &::before {
+                content: "";
+            }
+
+            &::after {
+                content: "*";
+            }
+        }
+    }
+
+    legend {
+        font-weight: 500;
+        font-size: 1.6rem;
+        line-height: 2.4rem;
+        margin-bottom: 1.6rem;
+    }
+
+    .field-group {
+        margin-bottom: 2.4rem;
+
+        .fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row;
+            }
+        }
+    }
+}

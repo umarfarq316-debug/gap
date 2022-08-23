@@ -1,36 +1,38 @@
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
         assets.addCss("/css/account/profile.css");
         assets.addJs("/js/profile.js");
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
-    <div class="hero slant-down account-image">
-        <h1 class="page-title">
-            <isprint value="${Resource.msg("label.profile", "account", null)}" encoding="on" />
-        </h1>
-    </div>
-    <div class="container">
+    <div class="container g-0 edit-profile">
         <!---Breadcrumbs--->
-        <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
-        <div class="row justify-content-center">
-            <div class="col-sm-8 col-md-6">
-                <div class="card">
-                    <div class="card-header">
-                        <h2>
-                            <isprint value="${Resource.msg("label.profile.edit", "account", null)}" encoding="on" />
-                        </h2>
-                    </div>
-                    <div class="card-body">
-                        <isinclude template="account/editProfileForm"/>
-                    </div>
+        <div class="d-none d-lg-block">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
+        </div>
+        <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
+            <div class="card card-summary mt-1 profile-card">
+                <div class="card-header d-flex align-items-center justify-content-start flex-column">
+                    <h2 class="card-header-custom email-title text-start w-100">
+                        <isinlinesvg svg_src="icon-user" svg_width="32" />
+                        <isprint value="${Resource.msg("label.profile.edit", "account", null)}" encoding="on" />
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <isinclude template="account/editProfileForm"/>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col text-center">
-                <a href="${URLUtils.url('Account-Show')}" class="profile-back-to-account-link">
-                    <isprint value="${Resource.msg("link.profile.backtomyaccount", "account", null)}" encoding="on" />
-                </a>
+            <div class="row justify-content-center">
+                <div class="col-6">
+                    <div class="row">
+                        <div class="col text-center">
+                            <a href="${URLUtils.url('Account-Show')}" class="text-center back-to-account-link" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
+                                <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="off" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
