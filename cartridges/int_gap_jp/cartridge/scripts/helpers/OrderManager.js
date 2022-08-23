@@ -480,8 +480,10 @@ OrderManager.prototype = {
                 }
             }
 
-            for (let i = 0; i < promotionMap.length; i++) {
-                headerPromotions.push(promotionMap[i]);
+            var promotionList = promotionMap.values();
+
+            for (let i = 0; i < promotionList.length; i++) {
+                headerPromotions.push(promotionList[i]);
             }
 
         } catch (error) {
