@@ -340,15 +340,11 @@
     height: rem-calc(40);
 
     @include media-breakpoint-up(md) {
-        width: 30%;
+        width: 35%;
     }
 
     &.is-invalid {
         width: 85%;
-
-        @include media-breakpoint-up(md) {
-            width: 35%;
-        }
     }
 
     + .invalid-feedback {
