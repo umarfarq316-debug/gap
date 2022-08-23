@@ -1,6 +1,7 @@
 @import "dashboard-common";
 @import "payment";
 @import "address";
+@import "../checkout/checkout-shipping";
 
 .card-summary {
     .card-header {
