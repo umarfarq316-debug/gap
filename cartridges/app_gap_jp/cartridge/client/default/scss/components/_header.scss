@@ -124,3 +124,27 @@ header {
         }
     }
 }
+
+.announcement-overlay-heading {
+    font-style: normal;
+    font-weight: 700;
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    color: $cyprus;
+    margin: rem-calc(16);
+}
+
+.announcement-overlay-container {
+    font-style: normal;
+    font-weight: 400;
+    font-size: rem-calc(12);
+    line-height: rem-calc(16);
+    color: $tundora;
+    margin: rem-calc(0 16);
+
+    li {
+        list-style: inside;
+        padding-left: rem-calc(10);
+        padding-bottom: rem-calc(10);
+    }
+}
