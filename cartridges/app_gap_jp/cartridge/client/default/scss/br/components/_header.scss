@@ -273,7 +273,8 @@ header {
             }
         }
 
-        .suggestions-wrapper {
+        .suggestions-wrapper,
+        .suggestions-wrapper-static {
             top: rem-calc(36);
             margin-right: rem-calc(-100);
 

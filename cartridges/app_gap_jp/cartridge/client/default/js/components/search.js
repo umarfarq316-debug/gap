@@ -133,7 +133,7 @@ function processResponse(response) {
     suggestionsLoader($suggestionsWrapper).stop();
 
     if (typeof (response) !== "object") {
-        $suggestionsWrapper.append(response).show();
+        $suggestionsWrapper.append(response).removeClass("d-none");
         $(this).siblings(".reset-button").addClass("d-sm-block");
         positionSuggestions(this);
 
@@ -150,7 +150,7 @@ function processResponse(response) {
             $("input.search-field").removeAttr("aria-describedby");
         }
     } else {
-        $suggestionsWrapper.hide();
+        $suggestionsWrapper.addClass("d-none");
     }
 }
 
@@ -161,6 +161,7 @@ function processResponse(response) {
  */
 function getSuggestions(scope) {
     if ($(scope).val().length >= minChars) {
+        $(".suggestions-wrapper-static").addClass("d-none");
         var $suggestionsWrapper = getSuggestionsWrapper(scope);
         var mobileSearch = isMobileSearch(scope);
         var searchURL = endpoint + encodeURIComponent($(scope).val()) + "&mobile=" + mobileSearch;
@@ -180,6 +181,9 @@ function getSuggestions(scope) {
         $(scope).siblings(".reset-button").removeClass("d-sm-block");
         clearModals();
         getSuggestionsWrapper(scope).empty();
+        if ($(scope).val().length == 0) {
+            $(".suggestions-wrapper-static").removeClass("d-none");
+        }
     }
 }
 
@@ -232,17 +236,18 @@ module.exports = function () {
         }
     }).on("focus", ".header-search-input", function () {
         // show default suggestions on focus of search field
-        $(".suggestions-wrapper").removeClass("d-none");
+        $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
     $("body").on("click", function (e) {
         // hide default suggestions on click outside the search div
-        if ($(e.target).is(".suggestions-wrapper")
+        if ($(e.target).is("form[name=\"simpleSearch\"]")
+            || $(e.target).is(".suggestions-wrapper-static")
             || $(e.target).is(".header-search-input")
             || $(e.target).is(".backspace")) {
             return;
         }
-        $(".suggestions-wrapper").addClass("d-none");
+        $(".suggestions-wrapper-static").addClass("d-none");
     });
 
     var searchInput = $(".modal-search.header-search-input");

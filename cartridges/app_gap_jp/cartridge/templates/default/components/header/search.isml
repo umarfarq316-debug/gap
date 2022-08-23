@@ -24,7 +24,8 @@
             autocomplete="off" />
         <button type="reset" name="reset-button" class="fa fa-times reset-button d-none" aria-label="${Resource.msg('label.header.search.clear', 'common', null)}"></button>
         <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
-        <div class="suggestions-wrapper d-none" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}">
+        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
+        <div class="suggestions-wrapper-static d-none">
             <isinclude template="/components/header/defaultSuggestions" />
         </div>
         <input type="hidden" value="${pdict.locale}" name="lang">
@@ -59,7 +60,8 @@
                             aria-label="${Resource.msg('label.header.search.go', 'common', null)}"
                             >
                         </button>
-                        <div class="suggestions-wrapper d-none" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}">
+                        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
+                        <div class="suggestions-wrapper-static d-none">
                             <isinclude template="/components/header/defaultSuggestions" />
                         </div>
                         <input type="hidden" value="${pdict.locale}" name="lang">

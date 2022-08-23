@@ -41,7 +41,8 @@
     }
 }
 
-.suggestions-wrapper {
+.suggestions-wrapper,
+.suggestions-wrapper-static {
     position: absolute;
     background-color: $white;
     right: 0;
@@ -104,6 +105,10 @@
         margin-bottom: rem-calc(40);
         margin-top: rem-calc(10);
         margin-left: 20%;
+
+        @include media-breakpoint-down(lg) {
+            margin-left: 12%;
+        }
 
         @include media-breakpoint-between(sm, lg) {
             margin-left: 0;
