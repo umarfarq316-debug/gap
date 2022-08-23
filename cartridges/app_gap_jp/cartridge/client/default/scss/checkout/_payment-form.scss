@@ -304,6 +304,8 @@
         select {
             background-position: 97%;
             padding-right: rem-calc(35);
+            color: $nero;
+            border-color: $nero;
 
             @include media-breakpoint-up(lg) {
                 padding-right: rem-calc(45);
@@ -319,4 +321,8 @@
             color: $gray42;
         }
     }
+}
+
+.saved-payment-title {
+    font-size: rem-calc(16);
 }

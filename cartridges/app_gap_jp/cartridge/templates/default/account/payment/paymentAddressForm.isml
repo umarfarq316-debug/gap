@@ -8,7 +8,7 @@
 </isif>
 
 <div class="row recipient-block">
-    <h6 class="mb-2">
+    <h6 class="mb-2 saved-payment-title">
         <isprint value="${Resource.msg('checkout.shipping.address.recipient','checkout',null)}" encoding="off"/>
     </h6>
 </div>
@@ -42,7 +42,7 @@
 
 <iscomment> Address Fields Block </iscomment>
 <div class="row shipping-address-block title">
-    <h6 class="mb-2">
+    <h6 class="mb-2 saved-payment-title">
         <isprint value="${Resource.msg('checkout.shipping.address.enter','checkout',null)}" encoding="off"/>
     </h6>
 </div>
