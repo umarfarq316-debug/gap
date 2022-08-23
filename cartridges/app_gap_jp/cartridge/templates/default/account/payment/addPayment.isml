@@ -11,7 +11,7 @@
     <div class="container g-0">
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
-        <div class="col-sm-12 col-md-7 mx-auto add-payment-page">
+        <div class="col-sm-12 col-md-7 mx-auto add-payment-page account-detail-page">
             <div class="card card-summary mt-2">
                 <div class="card-header d-flex align-items-center justify-content-start flex-column">
                     <isif condition="${pdict.UUID}">

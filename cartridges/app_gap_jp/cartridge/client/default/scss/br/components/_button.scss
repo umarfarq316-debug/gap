@@ -100,7 +100,8 @@
     }
 
     &.arrow-sign,
-    &.close-sign {
+    &.close-sign,
+    &.edit-sign {
         &::after {
             content: "";
             background-image: url($icon-arrow-black-right);
@@ -115,9 +116,24 @@
     }
 
     &.close-sign {
+        padding-right: rem-calc(34) !important;
+
         &::after {
             background-image: url($icon-close-black);
             background-size: rem-calc(12);
+            right: rem-calc(16);
+        }
+    }
+
+    &.edit-sign {
+        padding-right: rem-calc(34) !important;
+
+        &::after {
+            background-image: url($icon-edit-black);
+            width: rem-calc(14);
+            height: rem-calc(14);
+            background-size: rem-calc(14);
+            right: rem-calc(14);
         }
     }
 }

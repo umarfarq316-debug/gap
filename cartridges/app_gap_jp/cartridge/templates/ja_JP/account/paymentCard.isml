@@ -1,5 +1,5 @@
 <div class="card card-summary mt-2 payment-card">
-    <div class="card-header payments-header d-flex align-items-center justify-content-start flex-column">
+    <div class="card-header payments-header d-flex align-items-center justify-content-start flex-column no-border py-0 toggled-card">
         <h2 class="card-header-custom email-title text-start w-100">
             <a data-bs-toggle="collapse" class="toggle-area collapsed" href="#paymentsCard" role="button" aria-expanded="false" aria-controls="paymentsCard">
                 <isinlinesvg svg_src="icon-card" svg_width="32" />

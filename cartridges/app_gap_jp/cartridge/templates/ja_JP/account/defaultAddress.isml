@@ -1,23 +1,24 @@
 <isif condition="${!empty(pdict.address)}">
     <div class="card-body">
-        <div>
-            <div>
+        <ul class="address-info">
+            <li>
                 <isprint value="${pdict.address.ln}" />
                 <isprint value="${pdict.address.fn}" />
-            </div>
-            <div>
+            </li>
+            <li>
                 <isprint value="${pdict.address.zip}" />
-            </div>
-            <div>
+            </li>
+            <li>
                 <isprint value="${pdict.address.state}" />
                 <isprint value="${pdict.address.city}" />
                 <isprint value="${pdict.address.a1}" />
                 <isprint value="${pdict.address.a2}" />
-            </div>
-            <div>
-                <isprint value="${Resource.msg('label.profile.phone','account',null)}" />: <isprint value="${pdict.address.phone}" />
-            </div>
-        </div>
+            </li>
+            <li>
+                <isprint value="${Resource.msg('label.profile.phone','account',null)}" />
+                <isprint value="${pdict.address.phone}" />
+            </li>
+        </ul>
     </div>
 <iselse>
     <isprint value="${pdict.serviceErrorMessage}" encoding="off" />

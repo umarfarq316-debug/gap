@@ -31,7 +31,10 @@
             margin: 0 auto;
         }
     }
+}
 
+.checkout-page,
+.address-form-container {
     .card-header-custom,
     .checkout-step-mark {
         font-size: rem-calc(19);
@@ -382,7 +385,8 @@
     }
 }
 
-.shipping-address-block {
+.shipping-address-block,
+.address-form-container {
     .custom-checkbox {
         display: flex;
         align-items: center;

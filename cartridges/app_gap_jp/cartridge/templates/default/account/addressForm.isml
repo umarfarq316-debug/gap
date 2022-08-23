@@ -11,54 +11,71 @@
 
         <div class="save-address-error"></div>
 
+        <iscomment> Recipient Name Block </iscomment>
+        <div class="row recipient-block">
+            <h6>
+                <isprint value="${Resource.msg('checkout.shipping.address.recipient','checkout',null)}" encoding="off"/>
+            </h6>
+        </div>
+
         <!-- Name -->
-        <div class="row">
+        <div class="row g-0">
             <!-- Last Name -->
-            <div class="col-6">
+            <div class="col field-standard">
                 <div class="form-group
                         ${pdict.addressForm.lastName.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.lastName.htmlName}"
                         >
+                    <input type="text" class="form-control" id="lastName"
+                        <isprint value="${pdict.addressForm.lastName.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.lastName.label}"
+                        autocomplete="family-name">
                     <label class="form-control-label" for="lastName">
                         <isprint value="${pdict.addressForm.lastName.label}" encoding="off" />
                     </label>
-                    <input type="text" class="form-control" id="lastName"
-                        <isprint value="${pdict.addressForm.lastName.attributes}" encoding="off" />
-                        autocomplete="family-name">
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
 
             <!-- First Name -->
-            <div class="col-6">
+            <div class="col field-standard">
                 <div class="form-group
                         ${pdict.addressForm.firstName.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.firstName.htmlName}"
                         >
+                    <input type="text" class="form-control" id="firstName"
+                        <isprint value="${pdict.addressForm.firstName.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.firstName.label}"
+                        autocomplete="given-name">
                     <label class="form-control-label" for="firstName">
                         <isprint value="${pdict.addressForm.firstName.label}" encoding="off" />
                     </label>
-                    <input type="text" class="form-control" id="firstName"
-                        <isprint value="${pdict.addressForm.firstName.attributes}" encoding="off" />
-                        autocomplete="given-name">
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
         </div>
 
+        <iscomment> Address Fields Block </iscomment>
+        <div class="row shipping-address-block title">
+            <h6>
+                <isprint value="${Resource.msg('checkout.shipping.address.enter','checkout',null)}" encoding="off"/>
+            </h6>
+        </div>
+
         <!-- ZIP Code -->
         <div class="row">
-            <div class="col-6">
+            <div class="col-sm-12 full-input">
                 <div class="form-group
                         ${pdict.addressForm.postalCode.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.postalCode.htmlName}"
                         >
+                    <input type="text" class="form-control" id="zipCode"
+                        <isprint value="${pdict.addressForm.postalCode.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.postalCode.label}"
+                        autocomplete="postal-code">
                     <label class="form-control-label" for="zipCode">
                         <isprint value="${pdict.addressForm.postalCode.label}" encoding="off" />
                     </label>
-                    <input type="text" class="form-control" id="zipCode"
-                        <isprint value="${pdict.addressForm.postalCode.attributes}" encoding="off" />
-                        autocomplete="postal-code">
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
@@ -66,15 +83,12 @@
 
         <!-- State -->
         <div class="row">
-            <div class="col-6">
+            <div class="col-sm-12 full-input">
                 <div class="form-group
                         ${pdict.addressForm.states.stateCode.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.states.stateCode.htmlName}"
                         >
-                    <label class="form-control-label" for="state">
-                        <isprint value="${pdict.addressForm.states.stateCode.label}" encoding="off" />
-                    </label>
-                    <select class="form-control" id="state"
+                    <select class="form-control custom-select svg-bg-icon-arrow-down" id="state"
                         <isprint value="${pdict.addressForm.states.stateCode.attributes}" encoding="off" />
                         autocomplete="region"
                         >
@@ -84,6 +98,9 @@
                             </option>
                         </isloop>
                     </select>
+                    <label class="form-control-label" for="state">
+                        <isprint value="${pdict.addressForm.states.stateCode.label}" encoding="off" />
+                    </label>
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
@@ -91,62 +108,78 @@
 
         <!-- City -->
         <div class="row">
-            <div class="col-6">
+            <div class="col-sm-12 full-input">
                 <div class="form-group
                         ${pdict.addressForm.city.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.city.htmlName}"
                         >
+                    <input type="text" class="form-control" id="city"
+                        <isprint value="${pdict.addressForm.city.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.city.label}"
+                        autocomplete="locality">
                     <label class="form-control-label" for="city">
                         <isprint value="${pdict.addressForm.city.label}" encoding="off" />
                     </label>
-                    <input type="text" class="form-control" id="city"
-                        <isprint value="${pdict.addressForm.city.attributes}" encoding="off" />
-                        autocomplete="locality">
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
         </div>
 
         <!-- Address 1 -->
-        <div class="form-group
-                ${pdict.addressForm.address1.mandatory === true ? "required" : ""}
-                ${pdict.addressForm.address1.htmlName}"
-                >
-            <label class="form-control-label" for="address1">
-                <isprint value="${pdict.addressForm.address1.label}" encoding="off" />
-            </label>
-            <input type="text" class="form-control" id="address1"
-                <isprint value="${pdict.addressForm.address1.attributes}" encoding="off" />
-                autocomplete="address-line1">
-            <div class="invalid-feedback"></div>
+        <div class="row">
+            <div class="col-sm-12 full-input">
+                <div class="form-group form-address-group
+                        ${pdict.addressForm.address1.mandatory === true ? "required" : ""}
+                        ${pdict.addressForm.address1.htmlName}"
+                        >
+                    <input type="text" class="form-control" id="address1"
+                        <isprint value="${pdict.addressForm.address1.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.address1.label}"
+                        autocomplete="address-line1">
+                    <label class="form-control-label" for="address1">
+                        <isprint value="${pdict.addressForm.address1.label}" encoding="off" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
         </div>
 
         <!-- Address 2 -->
-        <div class="form-group
-                ${pdict.addressForm.address2.mandatory === true ? "required" : ""}
-                ${pdict.addressForm.address2.htmlName}"
-                >
-            <label class="form-control-label" for="address2">
-                <isprint value="${pdict.addressForm.address2.label}" encoding="off" />
-            </label>
-            <input type="text" class="form-control" id="address2"
-                <isprint value="${pdict.addressForm.address2.attributes}" encoding="off" />
-                autocomplete="billing address-line2">
-            <div class="invalid-feedback"></div>
+        <div class="row">
+            <div class="col-sm-12 full-input">
+                <div class="form-group form-address-group
+                        ${pdict.addressForm.address2.mandatory === true ? "required" : ""}
+                        ${pdict.addressForm.address2.htmlName}"
+                        >
+                    <input type="text" class="form-control" id="address2"
+                        <isprint value="${pdict.addressForm.address2.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.address2.label}"
+                        autocomplete="billing address-line2">
+                    <label class="form-control-label" for="address2">
+                        <isprint value="${pdict.addressForm.address2.label}" encoding="off" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
         </div>
 
         <!-- Phone Number -->
-        <div class="form-group
-                ${pdict.addressForm.phone.mandatory === true ? "required" : ""}
-                ${pdict.addressForm.phone.htmlName}"
-                >
-            <label class="form-control-label" for="phone">
-                <isprint value="${pdict.addressForm.phone.label}" encoding="off" />
-            </label>
-            <input type="text" class="form-control" id="phone"
-                <isprint value="${pdict.addressForm.phone.attributes}" encoding="off" />
-                autocomplete="tel">
-            <div class="invalid-feedback"></div>
+        <div class="row">
+            <div class="col-sm-12 full-input">
+                <div class="form-group
+                        ${pdict.addressForm.phone.mandatory === true ? "required" : ""}
+                        ${pdict.addressForm.phone.htmlName}"
+                        >
+                    <input type="text" class="form-control" id="phone"
+                        <isprint value="${pdict.addressForm.phone.attributes}" encoding="off" />
+                        placeholder="${pdict.addressForm.phone.label}"
+                        autocomplete="tel">
+                    <label class="form-control-label" for="phone">
+                        <isprint value="${pdict.addressForm.phone.label}" encoding="off" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
         </div>
 
         <!-- default address flag checkbox -->
@@ -157,9 +190,10 @@
                         <input class="custom-control-input is-default-address" type="checkbox" id="is-default-address"
                             <isprint value="${pdict.addressForm.isDefaultAddress.attributes}" encoding="off" />
                         >
-                        <label for="is-default-address" class="custom-control-label checkout-checkbox">
+                        <label for="is-default-address" class="custom-control-label checkout-checkbox ms-0">
                             <isprint value="${Resource.msg("field.shipping.address.default","address",null) }" />
                         </label>
+                        <div class="invalid-feedback"></div>
                     </div>
                 </div>
             </div>
@@ -194,8 +228,8 @@
 
         <!-- Save Button -->
         <div class="row">
-            <div class="col-6 js-address-validate">
-                <button type="submit" name="save" class="btn btn-save btn-block btn-primary"
+            <div class="col-sm-12 full-input address-save-button js-address-validate">
+                <button type="submit" name="save" class="btn btn-save btn-block btn-primary w-100"
                     data-href="${pdict.saveAddressUrl}"
                     data-form-id="${pdict.addressForm.htmlName}"
                 >
@@ -207,5 +241,4 @@
         <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
 
     </form>
-
 </isif>

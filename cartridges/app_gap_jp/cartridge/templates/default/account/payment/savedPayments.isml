@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
-<div class="paymentInstruments payment-instruments">
+<div class="paymentInstruments payment-instruments saved-instruments">
     <isset name="addresHelper" value="${require("*/cartridge/scripts/helpers/addressHelper")}" scope="page" />
     <div class="col-sm-12 col-md-7 mx-auto">
         <div class="card card-summary mt-2">
@@ -19,7 +19,7 @@
                         </h2>
                     </div>
                     <div class="card-body email-card">
-                        <div class="credit-card-info">
+                        <div class="credit-card-info instrument-info">
                             <div class="card-info-group ">
                                 <isset name="payment" value="${paymentInstrument}" scope="page">
                                 <isinclude template="account/payment/savedPayment"/>

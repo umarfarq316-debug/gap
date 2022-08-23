@@ -1,0 +1,63 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+
+.address-buttons-group {
+    flex-wrap: wrap;
+
+    .card-link {
+        margin: rem-calc(8 8) 0 0;
+    }
+}
+
+.saved-addresses-list {
+    .card-header-small {
+        .card-header-custom {
+            line-height: rem-calc(20);
+        }
+    }
+
+    .plus-sign {
+        border-color: $bright-gray;
+    }
+}
+
+.address-info {
+    line-height: rem-calc(20);
+    color: $nero;
+}
+
+.address-block-container {
+    .other-address-title {
+        display: none;
+    }
+
+    div:nth-child(3) {
+        .other-address-title {
+            display: flex;
+        }
+    }
+}
+
+.account-page {
+    .address-form-container {
+        background-color: $white;
+    }
+
+    .shipping-address-block {
+        margin-top: rem-calc(12);
+    }
+
+    .address-save-button {
+        margin-top: rem-calc(25);
+    }
+
+    .account-address-form {
+        @include media-breakpoint-down(lg) {
+            margin: 0;
+        }
+    }
+}
