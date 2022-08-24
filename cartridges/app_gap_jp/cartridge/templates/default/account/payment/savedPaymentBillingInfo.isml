@@ -1,4 +1,6 @@
 <div class="payment-card-billing mt-2">
+    <input type="hidden" name="billing-address" value="${JSON.stringify(billingAddress)}">
+
     <h6>
         <isprint value="${Resource.msg('label.card.billing.detail', 'account', null)}" encoding="off" />
     </h6>

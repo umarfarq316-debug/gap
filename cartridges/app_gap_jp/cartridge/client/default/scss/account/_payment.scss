@@ -47,7 +47,8 @@
         margin: 0 rem-calc(48);
     }
 
-    .close-sign {
+    .close-sign,
+    .make-default {
         margin-top: rem-calc(8);
     }
 
@@ -69,11 +70,11 @@
     .add-new-container {
         padding-top: rem-calc(24);
         padding-bottom: rem-calc(32);
-    
+
         .btn-save {
             border-radius: 0;
             border-color: $nero;
-    
+
             &::after {
                 display: inline-block;
                 position: static;

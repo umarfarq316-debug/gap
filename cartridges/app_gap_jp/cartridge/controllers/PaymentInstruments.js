@@ -9,6 +9,7 @@ server.extend(module.superModule);
 
 var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
+var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "Payment");
 
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
@@ -35,8 +36,9 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
         errorMessage : !gapCreditCardsList.valid ? JSONHelper.parse(gapCreditCardsList.error).userMessage : "",
         paymentInstruments: creditCardsList,
         noSavedPayments: gapCreditCardsList.noSavedPayments,
-        actionUrl: URLUtils.url("PaymentInstruments-DeletePayment").toString(),
+        deleteUrl: URLUtils.url("PaymentInstruments-DeletePayment").toString(),
         addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
+        editUrl: URLUtils.url("PaymentInstruments-EditPayment").toString(),
         breadcrumbs: [
             {
                 htmlValue: Resource.msg("global.home", "common", null),
@@ -48,6 +50,7 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
             }
         ]
     });
+
     next();
 });
 
@@ -131,6 +134,11 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
                 error = !saveResponse.valid;
             }
 
+            // clear form data after successful card registration
+            if (!error) {
+                paymentForm.clear();
+                addressForm.clear();
+            }
 
             res.json({
                 success: !error,
@@ -143,6 +151,102 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
             fields: formErrors.getFormErrors(paymentForm)
         });
     }
+
+    return next();
+});
+
+/**
+ * PaymentInstruments-DeletePayment : The PaymentInstruments-DeletePayment is the endpoint responsible for deleting a shopper's saved payment instrument from their account
+ * @name Base/PaymentInstruments-DeletePayment
+ * @function
+ * @memberof PaymentInstruments
+ * @param {middleware} - userLoggedIn.validateLoggedInAjax
+ * @param {querystringparameter} - UUID - the universally unique identifier of the payment instrument to be removed from the shopper's account
+ * @param {querystringparameter} - addressID - the universally unique identifier of the billing address associated with payment card
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.replace("DeletePayment", userLoggedIn.validateLoggedInAjax, function (req, res, next) {
+    var data = res.getViewData();
+    var UUID = req.querystring.UUID;
+    var addressID = req.querystring.addressID;
+
+    if (data && data.loggedin && !empty(UUID) && !empty(addressID)) {
+        var result = require("*/cartridge/scripts/helpers/CreditCardHelper").removeCreditCard(UUID, addressID);
+
+        // if payment method removed succesfully, then refresh the page with updated payment methods, else display error.
+        if (!result.error) {
+            res.redirect(URLUtils.url("PaymentInstruments-List").toString());
+
+            return next();
+        }
+    }
+
+    res.json({
+        error: true,
+        message: Resource.msg("error.creditcard.remove", "payment", null)
+    });
+
+    return next();
+});
+
+/**
+ * PaymentInstruments-EditPayment : The PaymentInstruments-EditPayment is the endpoint responsible for Updating shopper's saved payment instrument from their account
+ * @name Base/PaymentInstruments-EditPayment
+ * @function
+ * @memberof PaymentInstruments
+ * @param {middleware} - userLoggedIn.validateLoggedInAjax
+ * @param {querystringparameter} - UUID - the universally unique identifier of the payment instrument to be updated from the shopper's account
+ * @param {querystringparameter} - addressID - the universally unique identifier of the billing address associated with payment card
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.post("EditPayment", userLoggedIn.validateLoggedInAjax, function (req, res, next) {
+    var addressFields = {};
+    var data = res.getViewData();
+
+    // prepare the billing address object from the request.
+    try {
+        if (req.form && !empty(req.form.billingAddress)) {
+            var billingAddressObj = JSON.parse(req.form.billingAddress);
+
+            Object.keys(billingAddressObj).map(function (key) {
+                var formValue = {
+                    value: billingAddressObj[key]
+                };
+
+                if (key == "stateCode") {
+                    return addressFields["states"] = { stateCode: formValue };
+                } else if (key == "countryCode") {
+                    return addressFields["country"] = formValue;
+                }
+
+                return addressFields[key] = formValue;
+            });
+        }
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+
+    // checks the user is logged in and billing address address info ias available
+    // if both conditions satisfied, then update the payment instrument.
+    if ((data && data.loggedin) && !empty(addressFields)) {
+        var result = require("*/cartridge/scripts/helpers/CreditCardHelper").updateCreditCard(req, addressFields);
+
+        // if payment method updated successfully, then refresh the page with updated payment methods, else display error.
+        if (result) {
+            res.redirect(URLUtils.url("PaymentInstruments-List").toString());
+
+            return next();
+        }
+    }
+
+    res.json({
+        error: true,
+        message: Resource.msg("error.creditcard.update", "payment", null)
+    });
 
     return next();
 });

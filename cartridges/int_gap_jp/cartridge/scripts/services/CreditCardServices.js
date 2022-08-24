@@ -104,10 +104,54 @@ function updateCreditCard(addressId, creditCardObj, creditCardID) {
             + SEPARATOR + creditCardID + APIConstants.ADDRESS_SERVICE_ENDPOINT + SEPARATOR + addressId;
 
         // HTTP Patch call to GAP profile credit card service
-        return GapServicesManager.post(APIConstants.CC_SAVE_SERVICE)
+        var httpResponse = GapServicesManager.post(APIConstants.CC_SAVE_SERVICE)
             .setPath(path)
             .setHeaders(headers)
             .send({ body: creditCardObj });
+
+        return httpResponse;
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
+/**
+ * Makes HTTP delete request to GAPTECH profile services to delete a saved credit card
+ * @param {String} uuid
+ * @param {String} addressId
+ */
+function removeCreditCard(uuid, addressId) {
+    try {
+        var SEPARATOR = "/";
+        var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        // Check if any of below info missing or not valid and prevents the HTTP call to GAP profile credit card service.
+        //  1. HTTP headers
+        //  2. externalCustomerID
+        //  3. credit card uuid
+        //  4. billing address ID
+        if (empty(headers) || empty(externalCustomerID) || empty(uuid) || empty(addressId)) {
+            return { error: true };
+        }
+
+        // HTTP URI path to be appended to the base URL
+        var path = SEPARATOR + externalCustomerID + APIConstants.CREDIT_CARDS_SERVICE_ENDPOINT
+            + SEPARATOR + uuid + APIConstants.ADDRESS_SERVICE_ENDPOINT
+            + SEPARATOR + addressId;
+
+        // HTTP delete call to GAP profile credit card service
+        var httpResponse =  GapServicesManager.delete(APIConstants.CC_SAVE_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({});
+
+        return httpResponse;
     } catch (err) {
         Logger.error(err.message + " : " + err.stack);
 
@@ -121,5 +165,6 @@ function updateCreditCard(addressId, creditCardObj, creditCardID) {
 module.exports = {
     saveCreditCard: saveCreditCard,
     updateCreditCard: updateCreditCard,
+    removeCreditCard: removeCreditCard,
     getCreditCardsList: getCreditCardsList
 };

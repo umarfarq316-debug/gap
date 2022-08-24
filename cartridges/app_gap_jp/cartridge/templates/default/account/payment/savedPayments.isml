@@ -12,7 +12,7 @@
             </div>
             <!-- Rows for Credit Cards -->
             <isloop items="${pdict.paymentInstruments}" var="paymentInstrument" status="paymentLoop">
-                <div class="justify-content-center ${paymentInstrument.isDefaultPayment ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
+                <div class="payment-method justify-content-center ${paymentInstrument.isDefaultPayment ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
                     <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
                         <h2 class="card-header-custom email-title text-start w-100">
                             <isprint value="${Resource.msgf('label.card.index', 'account', null, paymentLoop.index + 1)}" encoding="off" />
@@ -28,18 +28,34 @@
                                 <isset name="billingAddress" value="${paymentInstrument.billingAddress}" scope="page">
                                 <isinclude template="account/payment/savedPaymentBillingInfo"/>
                             </div>
+                        </div>
+                        <div class="flex">
                             <button
                                 type="button"
                                 class="remove-btn remove-payment card-link btn plus-sign close-sign"
-                                data-toggle="modal"
-                                data-target="#deletePaymentModal"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deletePaymentModal"
                                 data-id="${paymentInstrument.UUID}"
                                 data-card="${paymentInstrument.maskedCreditCardNumber}"
-                                data-url="${pdict.actionUrl}"
-                                aria-label="${Resource.msg('label.payment.deletepayment','payment',null)}"
+                                data-url="${pdict.deleteUrl}"
+                                data-address-id="${billingAddress.addressId}"
+                                aria-label="${Resource.msg("label.payment.deletepayment","payment",null)}"
                                 >
-                                <isprint value="${Resource.msg('link.button.delete.card','account',null)}" encoding="off" />
+                                <isprint value="${Resource.msg("link.button.delete.card","account",null)}" encoding="off" />
                             </button>
+                            <isif condition="${!paymentInstrument.isDefaultPayment}">
+                                <button
+                                    type="button"
+                                    class="make-default card-link btn plus-sign no-sign"
+                                    data-url="${pdict.editUrl}"
+                                    data-id="${paymentInstrument.UUID}"
+                                    data-address-id="${billingAddress.addressId}"
+                                    data-expiry-month="${paymentInstrument.creditCardExpirationMonth}"
+                                    data-expiry-year="${paymentInstrument.creditCardExpirationYear}"
+                                    >
+                                    <isprint value="${Resource.msg("link.button.default.card","account",null)}" encoding="off" />
+                                </button>
+                            </isif>
                         </div>
                     </div>
                 </div>

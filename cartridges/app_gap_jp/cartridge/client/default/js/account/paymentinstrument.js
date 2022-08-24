@@ -2,36 +2,72 @@
 
 var formValidation = require("base/components/formValidation");
 var cleave = require("../components/cleave");
+var scrollAnimate = require("base/components/scrollAnimate");
+var utils = require("../utils");
 
 var url;
 
+/**
+ * handles the ajax error
+ * @param {String} message
+ */
+function handleError(message) {
+    $(".alert-danger").remove();
+
+    var errorContent = "<div class=\"alert alert-danger alert-dismissible fade show\" role=\"alert\">" +
+        "<button type=\"button\" class=\"close\" data-bs-dismiss=\"alert\" aria-label=\"Close\">" +
+        "<span aria-hidden=\"true\">&times;</span>" +
+        "</button>" +
+        "<strong>Error!</strong> " + message +
+        "</div>";
+
+    $(".paymentInstruments").prepend(errorContent);
+    scrollAnimate($(".alert-danger"));
+}
+
 module.exports = {
     removePayment: function () {
-        $(".remove-payment").on("click", function (e) {
+        $(document).on("click", ".remove-payment", function (e) {
             e.preventDefault();
-            url = $(this).data("url") + "?UUID=" + $(this).data("id");
-            $(".payment-to-remove").empty().append($(this).data("card"));
 
-            $(".delete-confirmation-btn").click(function (f) {
+            var $paymentMethod = $(this).parents(".payment-method");
+            var cardInfo = $paymentMethod.find(".card-info-group");
+            var addressInfo = $paymentMethod.find(".billing-info-group");
+
+            if (cardInfo.length && addressInfo.length) {
+                $(".payment-to-remove").empty().addClass("payment-card")
+                    .append(cardInfo.html())
+                    .append(addressInfo.html());
+            }
+
+            url = utils.appendParamsToUrl($(this).data("url"), {
+                UUID: $(this).data("id"),
+                addressID: $(this).data("addressId")
+            });
+
+            $(".delete-confirmation-btn").on("click", function (f) {
                 f.preventDefault();
+
+                $.spinner().start();
                 $(".remove-payment").trigger("payment:remove", f);
+
+                // make a ajax call to delete the payment instrument
+                // if payment removed successfully, the page gets re-rendered with updated payment list
+                // else display the error message.
                 $.ajax({
                     url: url,
                     type: "get",
-                    dataType: "json",
                     success: function (data) {
-                        $("#uuid-" + data.UUID).remove();
-                        if (data.message) {
-                            var toInsert = "<div class=\"row justify-content-center h3 no-saved-payments\"><p>" +
-                            data.message +
-                            "</p></div>";
-                            $(".paymentInstruments").empty().append(toInsert);
+                        if (data.error) {
+                            handleError(data.message);
+                        } else {
+                            $(".paymentInstruments").empty().html($(data).find(".paymentInstruments").html());
                         }
+
+                        $.spinner().stop();
                     },
                     error: function (err) {
-                        if (err.responseJSON.redirectUrl) {
-                            window.location.href = err.responseJSON.redirectUrl;
-                        }
+                        handleError(err.message);
                         $.spinner().stop();
                     }
                 });
@@ -77,6 +113,48 @@ module.exports = {
         if ($("#cardNumber").length && $("#cardType").length) {
             cleave.handleCreditCardNumber("#cardNumber", "#cardType");
         }
+    },
+
+    makeDefault: function () {
+        $(document). on("click", ".make-default", function (e) {
+            e.preventDefault();
+
+            $.spinner().start();
+            var $paymentMethod = $(this).parents(".payment-method");
+            var billingAddress = $paymentMethod.find("[name=\"billing-address\"]");
+            url = $(this).data("url");
+
+            // request data
+            var data = {
+                defaultPayment: true,
+                storedPaymentUUID: $(this).data("id"),
+                addressId: $(this).data("addressId"),
+                creditCardExpirationMonth: $(this).data("expiryMonth"),
+                creditCardExpirationYear:$(this).data("expiryYear"),
+                billingAddress: billingAddress.val()
+            };
+
+            // makes ajax request to set the selected credit card as default payment method
+            // if successful, re-renders the payment list with updated default payment method at the top
+            $.ajax({
+                url: url,
+                type: "post",
+                data: data,
+                success: function (res) {
+                    if (res.error) {
+                        handleError(res.message);
+                    } else {
+                        $(".paymentInstruments").empty().html($(res).find(".paymentInstruments").html());
+                    }
+
+                    $.spinner().stop();
+                },
+                error: function (err) {
+                    handleError(err.message);
+                    $.spinner().stop();
+                }
+            });
+        });
     },
 
     selectAddress: function () {

@@ -319,38 +319,96 @@ function getBillingAddressObj(card) {
  * @returns {Object}
  */
 function updateCreditCard(req, addressFields) {
-    var countryCode = addressFields.country.value.toUpperCase() || preferences.getValue("countryCode").value;
+    var error = "";
+    var result = null;
 
-    // Credit card object to send to save credit card service call
-    var creditCardObj = {
-        expirationMonth: req.form.creditCardExpirationMonth || "",
-        expirationYear: req.form.creditCardExpirationYear || "",
-        billingAddress: {
-            firstName: addressFields.firstName.value || "",
-            lastName: addressFields.lastName.value || "",
-            addressLine1: addressFields.address1.value || "",
-            addressLine2: addressFields.address2.value || "",
-            city: addressFields.city.value || "",
-            zipCode: addressFields.postalCode.value || "",
-            state: addressHelper.getPrefectureCode(addressFields),
-            countryCode: countryCode,
-            dayPhone: addressFields.phone.value || "",
-            isGuest: !req.currentCustomer.raw.authenticated
+    try {
+        var countryCode = addressFields.country.value.toUpperCase() || preferences.getValue("countryCode").value;
+        var expirationMonth = req.form.creditCardExpirationMonth || "";
+        var expirationYear = req.form.creditCardExpirationYear || "";
+        var addressID = req.form.addressId;
+        var UUID = req.form.storedPaymentUUID;
+
+        // checks if sufficient payment card info available and bypass the API call if any of the below info is missing
+        //  1. Country code
+        //  2. Expiration month
+        //  3. Expiration year
+        //  4. Address ID
+        //  5. UUID
+        if (countryCode && !empty(expirationMonth) && !empty(expirationYear)
+            && !empty(addressID) && !empty(UUID)) {
+            // Credit card object to send to save credit card service call
+            var creditCardObj = {
+                isDefault: req.form.defaultPayment == "true" || false,
+                expirationMonth: expirationMonth,
+                expirationYear: expirationYear,
+                billingAddress: {
+                    firstName: addressFields.firstName.value || "",
+                    lastName: addressFields.lastName.value || "",
+                    addressLine1: addressFields.address1.value || "",
+                    addressLine2: addressFields.address2.value || "",
+                    city: addressFields.city.value || "",
+                    zipCode: addressFields.postalCode.value || "",
+                    state: addressHelper.getStateCode(addressFields.states.stateCode.value),
+                    countryCode: countryCode,
+                    dayPhone: addressFields.phone.value || session.forms.billing.contactInfoFields.phone.value,
+                    isGuest: !req.currentCustomer.raw.authenticated
+                }
+            };
+
+            // Response object from update credit card service call
+            var updateResponse = creditCardServices.updateCreditCard(addressID, creditCardObj, UUID);
+
+            if (updateResponse.error) {
+                Logger.error(updateResponse.error.message);
+
+                error = updateResponse.error.message;
+            }
+
+            result = updateResponse.parseJSON();
+
+        } else {
+            error = Resource.msg("error.msg.creditcards.info.insufficient", "payment", null);
+
+            Logger.error(error);
         }
-    };
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
 
-    // Response object from update credit card service call
-    var updateResponse = creditCardServices.updateCreditCard(req.form.addressId, creditCardObj, req.form.storedPaymentUUID);
-
-    if (updateResponse.error) {
-        Logger.error(updateResponse.error.message);
-
-        return null;
+        error = err.messsage;
     }
 
     return {
-        valid : true,
-        result: updateResponse.parseJSON()
+        valid : empty(error),
+        result: result
+    };
+}
+
+/**
+ * Creates a DELETE request to remove a credit card
+ * @param {String} uuid
+ * @param {String} addressid
+ * @return {Object}
+ */
+function removeCreditCard(uuid, addressid) {
+    var errorMessage = null;
+    try {
+        // credit card delete request
+        var deleteResponse = creditCardServices.removeCreditCard(uuid, addressid);
+
+        if (deleteResponse.error) {
+            errorMessage = deleteResponse.error.message;
+
+            Logger.error(deleteResponse.error.message);
+        }
+    } catch (err) {
+        errorMessage = err.message;
+
+        Logger.error(err.message + " : " + err.stack);
+    }
+
+    return {
+        error: errorMessage
     };
 }
 
@@ -359,5 +417,6 @@ module.exports = {
     createToken: createToken,
     saveCreditCard: saveCreditCard,
     updateCreditCard: updateCreditCard,
+    removeCreditCard: removeCreditCard,
     getCreditCardsList: getCreditCardsList
 };

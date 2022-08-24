@@ -146,11 +146,68 @@ function getLogMessageForSaveUserProfileService(profile) {
     return JSONHelper.stringify({ profile: profileObj });
 }
 
+/**
+ * Filters the log messages to prevent to log sensitive data
+ *
+ * @param {String} msg
+ * @param {String} serviceName
+ * @returns {String}
+ */
+function filterLogMessageByService(msg, serviceName) {
+    var APIConstants = require("*/cartridge/scripts/APIConstants");
+    var addresses;
+
+    var msgObj = JSONHelper.parse(msg);
+
+    switch (serviceName) {
+        case APIConstants.ADDRESS_GET_SERVICE:
+            // Filters response object for get address service
+            if (msgObj && msgObj.firstName) {
+                return getLogMessageForGetAddressService(msgObj);
+            }
+
+            break;
+        case APIConstants.ADDRESSES_GET_SERVICE:
+            // Filters response object for get addresses service
+            if (msgObj && msgObj.addresses) {
+                addresses = msgObj.addresses.length ? msgObj.addresses : [msgObj.addresses];
+                return getLogMessageForGetAddressesService(addresses);
+            }
+
+            break;
+        case APIConstants.ADDRESS_POST_SERVICE:
+            // Filters request and response object for save address service
+            if (msgObj && !empty(msgObj.firstName)) {
+                return getLogMessageForSaveAddressService(msgObj);
+            }
+
+            break;
+        case APIConstants.ADDRESS_UPDATE_SERVICE:
+            // Filters request and response object for update address service
+            if (msgObj && !empty(msgObj.firstName)) {
+                return getLogMessageForUpdateAddressService(msgObj);
+            }
+
+            break;
+        case APIConstants.CC_SAVE_SERVICE:
+            // Filters request and response object for save credit card service
+            if (msgObj && !empty(msgObj.lastFourDigits)) {
+                return getLogMessageForSaveCreditCardService(msgObj);
+            }
+
+            break;
+        case APIConstants.CUSTOMER_POST_SERVICE:
+            // Filters request and response object for save user profile service
+            if (msgObj && !empty(msgObj.firstName)) {
+                return getLogMessageForSaveUserProfileService(msgObj);
+            }
+
+            break;
+    }
+
+    return msg;
+}
+
 module.exports = {
-    getLogMessageForGetAddressService: getLogMessageForGetAddressService,
-    getLogMessageForGetAddressesService: getLogMessageForGetAddressesService,
-    getLogMessageForSaveAddressService: getLogMessageForSaveAddressService,
-    getLogMessageForUpdateAddressService: getLogMessageForUpdateAddressService,
-    getLogMessageForSaveCreditCardService: getLogMessageForSaveCreditCardService,
-    getLogMessageForSaveUserProfileService: getLogMessageForSaveUserProfileService
+    filterLogMessageByService: filterLogMessageByService
 };
