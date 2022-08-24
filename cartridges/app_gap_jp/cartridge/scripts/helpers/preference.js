@@ -55,7 +55,13 @@ function getProductCarouselSize() {
 function isEnabled(preferenceID) {
     var preferenceValue = getValue(preferenceID);
 
-    return !empty(preferenceValue) && preferenceValue instanceof Boolean ? preferenceValue : false;
+    if (typeof preferenceValue === "boolean") {
+        return preferenceValue;
+    } else if (typeof preferenceValue === "string") {
+        return preferenceValue.toLowerCase() == "true";
+    }
+
+    return false;
 }
 
 /**
