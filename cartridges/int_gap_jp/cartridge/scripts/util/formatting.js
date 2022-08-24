@@ -7,11 +7,11 @@ var Money = require("dw/value/Money");
  *
  * @description Helper function to format money value by rounds the number by 2 decimal places
  * @param {Object} money
- * @returns {String}
+ * @returns {Decimal}
  */
 function formatMoneyValue(money) {
     if (money instanceof Money) {
-        return money == Money.NOT_AVAILABLE ? "0.00" : money.value.toFixed(2);
+        return money == Money.NOT_AVAILABLE ? 0.00 : money.decimalValue.get();
     }
 
     return money;

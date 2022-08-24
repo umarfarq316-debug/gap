@@ -391,7 +391,7 @@ OrderManager.prototype = {
             lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
             lineCharge.chargeDesc = promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
             lineCharge.awardId = promotionID;
-            lineCharge.chargePerUnit = formatUtil.formatMoneyValue(priceAdjustment.getBasePrice());
+            lineCharge.chargePerUnit = Math.abs(priceAdjustment.getPriceValue());
             lineCharge.discountType = discountType;
 
             lineCharges.push(lineCharge);
@@ -511,7 +511,7 @@ OrderManager.prototype = {
                 var currentTotal = new Money(promo.awards[0].awardAmount, currencyCode);
                 var paPrice = new Money(Math.abs(priceAdjustment.price.value), currencyCode);
                 var newTotal = currentTotal.add(paPrice);
-                promo.awards[0].awardAmount = formatUtil.formatMoneyValue(newTotal);
+                promo.awards[0].awardAmount = Math.abs(newTotal.value);
 
             } else {
                 var awardType = "";
@@ -551,7 +551,7 @@ OrderManager.prototype = {
                     awardId : priceAdjustment.getPromotionID(),
                     awardType : awardType,
                     awardDescription : callOutMessage ? callOutMessage.toString() : "",
-                    awardAmount : formatUtil.formatMoneyValue(priceAdjustment.getPrice()),
+                    awardAmount : Math.abs(priceAdjustment.getPriceValue()),
                     awardApplied: priceAdjustment.getAppliedDiscount() != null
                 }];
 
@@ -618,6 +618,7 @@ OrderManager.prototype = {
                 var paymentAuthorization = paymentGatewayResponse.authorizations[0];
                 var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                 var transactionGuid = paymentAuthorization.paymentTransactionGUID;
+                var requestedAmount = paymentTransaction.amount.value;
 
                 // payment card/payment instrument details
                 var creditcard = {
@@ -629,7 +630,7 @@ OrderManager.prototype = {
                     cardType: paymentAuthorization.cardType,
                     displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
                     paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
-                    creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization)
+                    creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
                 };
 
                 creditcards.push(creditcard);
@@ -660,7 +661,7 @@ OrderManager.prototype = {
     // get credit card payment authorization details
     // @param {Object} paymentAuthorization - payment authorization object
     // @return {Object} - payment authorization details
-    getCreditCardAuthorization: function (paymentAuthorization) {
+    getCreditCardAuthorization: function (paymentAuthorization, requestedAmount) {
         var authorizations = [];
         var ccAuth = {};
 
@@ -693,8 +694,12 @@ OrderManager.prototype = {
                     ccAuth.cvvResponse = transactionDetails.cvvResponseCode;
                 }
 
+                if (!empty(requestedAmount)) {
+                    ccAuth.requestedAmount = requestedAmount.toString();
+                }
+
                 if (!empty(paymentAuthorization.authAmount)) {
-                    ccAuth.requestedAmount = paymentAuthorization.authAmount;
+                    ccAuth.processedAmount = paymentAuthorization.authAmount;
                 }
 
                 if (!empty(transactionDetails) && !empty(transactionDetails.aci)) {
