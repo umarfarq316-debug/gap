@@ -1,4 +1,6 @@
 <form action="${URLUtils.url('Account-SaveProfile')}" class="edit-profile-form" method="POST" <isprint value="${pdict.profileForm.attributes}" encoding="off" />>
+    <div class="save-profile-error">
+    </div>
     <div class="field-group">
         <legend>
             <isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" encoding="on" />
@@ -56,7 +58,9 @@
 
     <div class="row">
         <div class="col">
-            <button type="submit" name="save" class="w-100 btn btn-save btn-block btn-primary">${Resource.msg('button.save','account',null)}</button>
+            <button type="submit" name="save" class="w-100 btn btn-save btn-block btn-primary">
+                <isprint value="${Resource.msg("button.save","account",null)}" />
+            </button>
         </div>
     </div>
 
@@ -64,7 +68,7 @@
         <div class="row">
             <div class="col mt-2 text-center">
                 <a href="${pdict.membershipLink.url}">
-                    ${pdict.membershipLink.text}
+                    <isprint value="${pdict.membershipLink.text}" />
                 </a>
             </div>
         </div>

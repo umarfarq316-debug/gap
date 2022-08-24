@@ -23,6 +23,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
 
     processInclude(require("./components/addressBook"));
     processInclude(require("./components/address"));
+    processInclude(require("./components/profile"));
 });
 
 require("./thirdParty/bootstrap");
