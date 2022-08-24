@@ -271,6 +271,16 @@
     }
 }
 
+.stored-payments {
+    .saved-payment-instrument {
+        .tooltip {
+            @include media-breakpoint-up(lg) {
+                margin: rem-calc(20) auto 0 rem-calc(23);
+            }
+        }
+    }
+}
+
 .add-payment-page {
     .form-group {
         &.required {

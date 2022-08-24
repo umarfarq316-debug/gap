@@ -10,19 +10,25 @@ function closeTooltip() {
     });
 }
 
-module.exports = function () {
-    $(".info-icon").on("mouseenter focusin", function () {
+function toolTipOpen() {
+    var $tooltipBtn = $(".info-icon");
+
+    $tooltipBtn.on("mouseenter focusin", function () {
         $(this).find(".tooltip").removeClass("d-none");
     });
 
-    $(".info-icon").on("mouseleave focusout", function () {
+    $tooltipBtn.on("mouseleave focusout", function () {
         $(this).find(".tooltip").addClass("d-none");
-        $(this).blur();
+        $(".info-icon:focus").blur();
     });
 
-    $(".info-icon").on("touchstart", function () {
+    $tooltipBtn.on("touchstart", function () {
         $(this).find(".tooltip").toggleClass("d-none");
     });
 
     closeTooltip();
+}
+
+module.exports = {
+    tooltipFunctionality: toolTipOpen
 };

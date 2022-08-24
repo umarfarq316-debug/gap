@@ -12,7 +12,6 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/miniCart"));
     processInclude(require("base/components/collapsibleItem"));
     processInclude(require("base/components/countrySelector"));
-    processInclude(require("./components/toolTip"));
 
     processInclude(require("./components/header"));
     processInclude(require("./components/footer"));

@@ -7,6 +7,7 @@ var billingHelpers = require("./billing");
 var summaryHelpers = require("./summary");
 var formHelpers = require("base/checkout/formErrors");
 var scrollAnimate = require("base/components/scrollAnimate");
+var toolTip = require("../components/toolTip");
 
 
 /**
@@ -228,6 +229,8 @@ var scrollAnimate = require("base/components/scrollAnimate");
                                     $(".error-message-text").text(data.customer.paymentCardListError);
                                     scrollAnimate($(".error-message"));
                                 }
+
+                                toolTip.tooltipFunctionality();
                             },
                             error: function (err) {
                                 // enable the next:Payment button here
@@ -666,6 +669,7 @@ var scrollAnimate = require("base/components/scrollAnimate");
 var exports = {
     initialize: function () {
         $("#checkout-main").checkout();
+        toolTip.tooltipFunctionality();
     },
 
     updateCheckoutView: function () {
@@ -706,8 +710,6 @@ var exports = {
             $(button).prop("disabled", false);
         });
     }
-
-
 };
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {

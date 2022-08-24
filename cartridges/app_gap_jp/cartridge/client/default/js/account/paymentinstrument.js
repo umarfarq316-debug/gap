@@ -2,6 +2,7 @@
 
 var formValidation = require("base/components/formValidation");
 var cleave = require("../components/cleave");
+var toolTip = require("../components/toolTip");
 var scrollAnimate = require("base/components/scrollAnimate");
 var utils = require("../utils");
 
@@ -197,5 +198,9 @@ module.exports = {
 
             $(this).closest("form").trigger("valid");
         });
+    },
+
+    initialize: function () {
+        toolTip.tooltipFunctionality();
     }
 };
