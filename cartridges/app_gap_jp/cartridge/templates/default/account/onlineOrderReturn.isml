@@ -9,9 +9,8 @@
         <isprint value="${Resource.msg('return.static.text','account',null)}" encoding="on" />
     </div>
     <div class="return-item-btn">
-        <a href="${pdict.returnLink}">
+        <a href="${pdict.returnLink}" class="card-link btn plus-sign arrow-sign">
             <isprint value="${Resource.msg('return.item.button','account',null)}" encoding="on"/>
-            <i class="arrow-right"></i>
         </a>
     </div>
 </div>

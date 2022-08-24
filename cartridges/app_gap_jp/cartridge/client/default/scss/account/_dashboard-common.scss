@@ -339,7 +339,6 @@
 
     .return-item-btn a {
         padding: rem-calc(8 16);
-        width: rem-calc(147);
         height: rem-calc(40);
         background: $white;
         border: rem-calc(1) solid $lavender-gray;
@@ -349,7 +348,7 @@
         line-height: rem-calc(24);
         color: $tundora;
         text-decoration: none;
-        display: flex;
+        display: inline-block;
 
         .arrow-right {
             box-sizing: border-box;
