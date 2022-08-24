@@ -9,17 +9,6 @@
     }
 }
 
-.edit-profile {
-    .breadcrumb {
-        border: 0;
-        margin: 1.6rem 0;
-
-        a {
-            text-decoration: none;
-        }
-    }
-}
-
 .profile-card {
     .card-header {
         @include media-breakpoint-up(lg) {

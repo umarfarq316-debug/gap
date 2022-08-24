@@ -6,7 +6,7 @@
         assets.addJs("/js/profile.js");
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
-    <div class="container g-0 edit-profile">
+    <div class="container g-0 edit-profile account-page">
         <!---Breadcrumbs--->
         <div class="d-none d-lg-block">
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
