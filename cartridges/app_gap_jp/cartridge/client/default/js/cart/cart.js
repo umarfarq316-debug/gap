@@ -48,8 +48,20 @@ module.exports = function () {
         $.spinner().stop();
 
         //Update cart quantity
-        var numOfItems = data.numItems;
+        var numOfItems = data.numItems || data.basket.numItems;
         $(".item-quantity").text(numOfItems);
+
+        //update shippingCost and FREE if available
+        $(".free-shipping-qualified").addClass("d-none");
+        $(".shipping-discount-total, .info").empty();
+        var shippingCost = data.totals ? data.totals.totalShippingCost : data.basket.totals.totalShippingCost;
+        var parseShippingCost = parseInt(shippingCost.substring(1).split(",").join("").trim(), 10);
+
+        if (parseShippingCost !== 0) {
+            $(".shipping-discount-total").text(shippingCost);
+        } else {
+            $(".free-shipping-qualified").removeClass("d-none");
+        }
 
         //To handle Free Shipping countdown after user changes quantity
         var subTotal = data.totals ? data.totals.subTotal.substring(1).split(",").join("") : data.basket.totals.subTotal.substring(1).split(",").join("");

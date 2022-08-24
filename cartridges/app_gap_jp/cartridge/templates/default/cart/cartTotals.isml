@@ -23,7 +23,22 @@
             <p class="label-name">${Resource.msg('label.shipping.discount', 'cart', null)}</p>
         </div>
         <div class="col-4">
-            <p class="text-right label-value shipping-discount-total">- ${pdict.totals.shippingLevelDiscountTotal.formatted}</p>
+            <p class="text-right label-value shipping-discount-total">
+                <p class="text-right label-value free-shipping-qualified d-none">
+                    <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/>
+                </p>
+                <div class="info">
+                    <isif condition="${pdict.shippingPrice !== 0}">
+                        <p class="text-right label-value">
+                            <isprint value="${pdict.totals.totalShippingCost}" encoding="off" />
+                        </p>
+                    <iselse>
+                        <p class="text-right label-value">
+                            <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/>
+                        </p>
+                    </isif>
+                </div>
+            </p>
         </div>
     </div>
 
