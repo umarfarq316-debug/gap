@@ -252,6 +252,13 @@
         }
     }
 
+    .credit-card-date,
+    .payment-card-billing {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        color: $nero;
+    }
+
     .card-header {
         padding: 0;
         box-shadow: none;
@@ -263,6 +270,7 @@
 
     h6 {
         line-height: rem-calc(20);
+        color: $nero;
     }
 }
 

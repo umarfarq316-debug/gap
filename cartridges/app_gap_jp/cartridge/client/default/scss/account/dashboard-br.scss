@@ -130,3 +130,19 @@
         }
     }
 }
+
+.credit-card-info {
+    color: $ivory;
+}
+
+.payment-card {
+    .credit-card-date,
+    .payment-card-billing,
+    h6 {
+        color: $ivory;
+    }
+
+    h6 {
+        font-weight: 600;
+    }
+}

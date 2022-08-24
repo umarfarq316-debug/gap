@@ -1,4 +1,4 @@
-<div class="payment-card-billing mt-1">
+<div class="payment-card-billing mt-2">
     <h6>
         <isprint value="${Resource.msg('label.card.billing.detail', 'account', null)}" encoding="off" />
     </h6>
