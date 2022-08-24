@@ -10,6 +10,7 @@
 <div class="row recipient-block">
     <h6 class="mb-2 saved-payment-title">
         <isprint value="${Resource.msg('checkout.shipping.address.recipient','checkout',null)}" encoding="off"/>
+        <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
     </h6>
 </div>
 
@@ -44,6 +45,7 @@
 <div class="row shipping-address-block title">
     <h6 class="mb-2 saved-payment-title">
         <isprint value="${Resource.msg('checkout.shipping.address.enter','checkout',null)}" encoding="off"/>
+        <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
     </h6>
 </div>
 
