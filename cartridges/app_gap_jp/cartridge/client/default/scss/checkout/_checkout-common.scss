@@ -151,7 +151,7 @@
                 background-color: $white;
                 padding: rem-calc(12 30);
                 margin: rem-calc(0 16 20);
-            }            
+            }
         }
     }
 
@@ -196,7 +196,7 @@
                 &::-webkit-scrollbar {
                     width: rem-calc(4);
                 }
-                    
+
                 &::-webkit-scrollbar-thumb {
                     border-radius: rem-calc(10);
                     height: 176px;
@@ -526,6 +526,7 @@
             align-items: center;
             justify-content: space-between;
             margin-top: rem-calc(8);
+            box-shadow: rem-calc(0 4 4) rgb(0 0 0 / 5%), inset rem-calc(0 -1 0) $bright-gray;
         }
 
         .grand-total-price {
@@ -562,6 +563,10 @@
                 line-height: rem-calc(20);
                 font-weight: 400;
             }
+
+            .merchant-total {
+                margin-bottom: rem-calc(4);
+            }
         }
     }
 
@@ -584,12 +589,12 @@
                 line-height: rem-calc(22);
             }
         }
-        
+
         .grand-total-label {
             font-size: rem-calc(16);
             line-height: rem-calc(22);
         }
-    }    
+    }
 }
 
 .address-selector-block {

@@ -23,11 +23,8 @@
                     <isinlinesvg svg_src="icon-bag" svg_width="14" />
                 </span>
                 <h2 class="card-header-custom">
-                    <isprint value="${Resource.msg("heading.order.summary", "checkout", null)}" />
+                    <isprint value="${Resource.msgf("heading.order.summary.mobile", "checkout", null, pdict.order.items.totalQuantity)}" />
                 </h2>
-                <span class="grand-total-label">
-                    <isprint value="${Resource.msgf("label.number.items.in.cart","cart", null, pdict.order.items.totalQuantity)}" />
-                </span>
             </div>
             <span class="grand-total-price">
                 <p class="tax-text">${Resource.msg("cart.total.tax", "cart", null)}</p>
