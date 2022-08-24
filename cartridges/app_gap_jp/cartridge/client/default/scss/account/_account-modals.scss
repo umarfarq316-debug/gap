@@ -76,5 +76,13 @@
                 width: calc(50% - 8px);
             }
         }
+
+        &.modal-position-mobile {
+            @include media-breakpoint-down(md) {
+                align-items: flex-end;
+                margin: 0;
+                --bs-modal-margin: 0px; // stylelint-disable-line
+            }
+        }
     }
 }

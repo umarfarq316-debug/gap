@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" />
 <div class="modal fade" id="deleteAddressModal" tabindex="-1" role="dialog" aria-labelledby="deleteAddressModalTitle">
-    <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-dialog modal-dialog-centered modal-position-mobile" role="document">
         <div class="modal-content">
             <div class="modal-header delete-confirmation-header">
                 <h4 class="modal-title" id="deleteAddressModalTitle" aria-label="${Resource.msg('aria.delete.address.dialog.title','address',null)}">

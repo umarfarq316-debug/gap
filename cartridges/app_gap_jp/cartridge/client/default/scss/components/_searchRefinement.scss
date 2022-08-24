@@ -237,8 +237,10 @@
         float: right;
     }
 
-    .svg-icon-close g {
-        display: none;
+    .filter-header {
+        .svg-icon-close g {
+            display: none;
+        }
     }
 
     .header-bar {
