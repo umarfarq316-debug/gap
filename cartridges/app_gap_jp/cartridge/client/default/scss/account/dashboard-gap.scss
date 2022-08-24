@@ -2,6 +2,7 @@
 @import "payment";
 @import "address";
 @import "../checkout/checkout-shipping";
+@import "account-modals";
 
 .payment-form {
     .btn-block {
@@ -56,5 +57,11 @@
                 flex-direction: row;
             }
         }
+    }
+}
+
+.buttons-address {
+    .address-delete-confirmation-btn {
+        background-color: $prussian-blue;
     }
 }

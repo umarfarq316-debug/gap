@@ -1,0 +1,80 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+
+.account-page {
+    .modal-dialog {
+        max-width: 100%;
+
+        @include media-breakpoint-up(md) {
+            max-width: rem-calc(435);
+        }
+
+        .modal-header,
+        .modal-footer {
+            background-color: $white;
+        }
+
+        .modal-header {
+            padding: rem-calc(16 0 8);
+            margin: rem-calc(0 16);
+        }
+
+        .modal-title {
+            font-size: rem-calc(19);
+            line-height: rem-calc(32);
+            color: $nero;
+            margin-right: rem-calc(24);
+        }
+
+        .modal-body {
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            color: $nero;
+            padding: rem-calc(16) 0;
+            margin: 0 rem-calc(16 16);
+            box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+        }
+
+        .modal-footer {
+            justify-content: center;
+            flex-wrap: nowrap;
+            border: 0;
+            padding-top: 0;
+        }
+
+        .payment-to-remove,
+        .address-to-remove {
+            display: inline-block;
+            margin-top: rem-calc(18);
+            margin-bottom: 0;
+
+            .credit-card-last-digits {
+                margin-left: rem-calc(14);
+            }
+
+            h6 {
+                margin-top: rem-calc(16);
+            }
+
+            ul {
+                list-style: none;
+            }
+        }
+
+        .billing-details-title {
+            padding-top: rem-calc(2);
+        }
+
+        .buttons-address {
+            justify-content: space-between;
+
+            .btn {
+                width: calc(50% - 8px);
+            }
+        }
+    }
+}

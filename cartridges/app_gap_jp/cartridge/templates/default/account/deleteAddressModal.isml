@@ -1,0 +1,31 @@
+<isinclude template="/components/modules" />
+<div class="modal fade" id="deleteAddressModal" tabindex="-1" role="dialog" aria-labelledby="deleteAddressModalTitle">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header delete-confirmation-header">
+                <h4 class="modal-title" id="deleteAddressModalTitle" aria-label="${Resource.msg('aria.delete.address.dialog.title','address',null)}">
+                    <isprint value="${Resource.msg('heading.delete.address.confirmation.modal','address',null)}" />
+                </h4>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="${Resource.msg("label.close.dialog.button","common",null)}">
+                    <span aria-hidden="true">
+                        <isinlinesvg svg_src="icon-close" svg_width="12" />
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body delete-confirmation-body">
+                <p class="m-0 billing-details-title">
+                    <isprint value="${Resource.msg('msg.delete.address.confirmation.modal','address',null)}" />
+                </p>
+                <ul class="address-to-remove"></ul>
+            </div>
+            <div class="modal-footer buttons-address row g-0">
+                <button type="button" class="btn btn-outline-primary col-6" data-bs-dismiss="modal">
+                    <isprint value="${Resource.msg('button.cancel','address',null)}" />
+                </button>
+                <button type="button" class="btn btn-primary col-6 address-delete-confirmation-btn" data-bs-dismiss="modal" data-id="">
+                    <isprint value="${Resource.msg('button.confirm','address',null)}" />
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

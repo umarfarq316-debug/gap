@@ -7,8 +7,8 @@
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
 
-    <isinclude template="account/deleteAddressModal"/>
     <div class="container account-page">
+        <isinclude template="account/deleteAddressModal"/>
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
         <div class="saved-addresses-list saved-instruments">
@@ -34,7 +34,7 @@
 
                     <!-- Rows for addresses in the Address Book -->
                     <isloop items="${pdict.addressBook}" var="address">
-                        <div class="justify-content-center mb-2" id="uuid-${address.id}">
+                        <div class="justify-content-center mb-2 address-info-card" id="uuid-${address.id}">
                             <isif condition="${address.default}">
                                 <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
                                     <h2 class="card-header-custom email-title text-start w-100">
@@ -78,20 +78,19 @@
                                         <isprint value="${Resource.msg("link.edit","account",null)}" />
                                     </a>
 
-                                    <button
-                                        type="button"
-                                        class="remove-btn remove-address card-link btn plus-sign close-sign"
-                                        data-toggle="modal"
-                                        data-target="#deleteAddressModal"
-                                        data-id="${address.id}"
-                                        data-url="${pdict.actionUrls.deleteActionUrl}"
-                                        aria-label="${Resource.msg("label.addressbook.deleteaddress","account",null)}"
-                                        <isprint value="${ address.default ? "data-default='true'" : "" }" encoding="off" />
-                                    >
-                                        <isprint value="${Resource.msg("label.addressbook.deleteaddress.btn","account",null)}" />
-                                    </button>
-
                                     <isif condition="${!address.default}">
+                                        <button
+                                            type="button"
+                                            class="remove-btn remove-address card-link btn plus-sign close-sign"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#deleteAddressModal"
+                                            data-id="${address.id}"
+                                            data-url="${pdict.actionUrls.deleteActionUrl}"
+                                            aria-label="${Resource.msg("label.addressbook.deleteaddress","account",null)}"
+                                            <isprint value="${ address.default ? "data-default='true'" : "" }" encoding="off" />
+                                        >
+                                            <isprint value="${Resource.msg("label.addressbook.deleteaddress.btn","account",null)}" />
+                                        </button>
                                         <div class="card-make-default-link">
                                             <button class="btn-set-default-address card-link btn plus-sign no-sign" type="button" data-action="${URLUtils.url("Address-SetDefault", "addressId", address.id)}">
                                                 <isprint value="${Resource.msg("link.addressbook.makedefault","account",null)}" />

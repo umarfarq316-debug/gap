@@ -343,4 +343,56 @@ server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req,
     return next();
 });
 
+/**
+ * Address-DeleteAddress : Delete an existing address
+ * @name Address-DeleteAddress
+ * @function
+ * @memberof Address
+ * @param {middleware} - userLoggedIn.validateLoggedInAjax
+ * @param {querystringparameter} - addressId - a string used to identify the address record
+ * @param {querystringparameter} - isDefault - true if this is the default address. false otherwise
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.replace("DeleteAddress", userLoggedIn.validateLoggedInAjax, function (req, res, next) {
+    var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+    var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+    var contentHelper = require("*/cartridge/scripts/helpers/content");
+
+    var data = res.getViewData();
+
+    if (data && !data.loggedin) {
+        res.json();
+
+        return next();
+    }
+
+    this.on("route:BeforeComplete", function () { // eslint-disable-line no-shadow
+        var addressId = req.querystring.addressId;
+
+        if (!empty(addressId)) {
+            var deleteAddressResponse = profileAddressHelper.deleteAddress(addressId, AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
+
+            if (empty(deleteAddressResponse) || !deleteAddressResponse.valid) {
+                deleteAddressResponse = deleteAddressResponse || {};
+                deleteAddressResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
+                res.json(deleteAddressResponse);
+            } else {
+                res.json({
+                    success: true,
+                    redirectUrl: URLUtils.url("Address-List").toString()
+                });
+            }
+        }
+    });
+
+    res.json({
+        error: true,
+        serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+    });
+
+    return next();
+});
+
 module.exports = server.exports();

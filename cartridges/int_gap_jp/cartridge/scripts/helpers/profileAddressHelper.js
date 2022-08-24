@@ -190,7 +190,7 @@ function saveAddress(formType, saveAddressType, customer, addressVerifiedStatus)
 }
 
 /**
- * This method update the address by sending the address fields to the GAP service.
+ * This method updates the address by sending the address fields to the GAP service.
  *
  * @param {String} formType - address form type
  * @param {String} updateAddressType - update address type
@@ -237,6 +237,40 @@ function updateAddress(formType, updateAddressType, customer, addressVerifiedSta
         valid : true,
         originalAddress: addressObj,
         result: updateAddressResult.parseJSON()
+    };
+}
+
+/**
+ * This method deletes the address in the GAP service.
+ *
+ * @param {String} addressId - address id
+ * @param {String} addressType - address type
+ * @returns {Object} - save address response
+ */
+function deleteAddress(addressId, addressType) {
+    // Checks if the request is valid
+    if (empty(addressId)) {
+        return { valid: false };
+    }
+
+    // Response object from delete address service call
+    var deleteAddressResult = profileAddressServices.deleteAddress(addressId);
+
+    if (deleteAddressResult.error) {
+        return {
+            valid : false,
+            addressId : addressId
+        };
+    }
+
+    // Invalidating session object and getting the address list to save it in the session
+    delete session.privacy.addressList;
+    getAddressList(addressType);
+
+    return {
+        valid : true,
+        addressId : addressId,
+        result: deleteAddressResult.parseJSON()
     };
 }
 
@@ -508,5 +542,6 @@ module.exports = {
     getAddressList: getAddressList,
     setAddressDefault: setAddressDefault,
     saveAddress: saveAddress,
-    updateAddress: updateAddress
+    updateAddress: updateAddress,
+    deleteAddress: deleteAddress
 };

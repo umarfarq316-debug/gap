@@ -12,6 +12,7 @@ module.exports = {
     ADDRESSES_GET_SERVICE: "gaptech.addresses.https.get",
     ADDRESS_POST_SERVICE: "gaptech.address.https.post",
     ADDRESS_UPDATE_SERVICE: "gaptech.address.https.update",
+    ADDRESS_DELETE_SERVICE: "gaptech.address.https.delete",
     CC_FRAUD_CHECK_SERVICE: "gaptech.cc.fraud.validation.post",
     GET_CUSTOMER_FRAUD_STATUS_SERVICE: "gaptech.customer.fraud.status.get",
     VERTEX_SERVICE: "gaptech.vertex.post.taxes",
@@ -37,6 +38,7 @@ module.exports = {
     //HTTP Methods
     HTTPMethodPATCH: "PATCH",
     HTTPMethodPOST: "POST",
+    HTTPMethodDELETE: "DELETE",
 
     // content-types
     CONTENT_TYPE_URLENCODED: "application/x-www-form-urlencoded",

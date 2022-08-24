@@ -171,9 +171,53 @@ function updateAddress(addressObj) {
     }
 }
 
+/**
+ * This method builds the HTTP call to delete address service
+ *
+ * @param {String} addressId - address id
+ * @returns {Object}
+ */
+function deleteAddress(addressId) {
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
+
+    // Checks the address object and prevents the HTTP call if address fields are empty
+    if (empty(addressId)) {
+        Logger.error(Resource.msg("error.address.not.found", "avs", null));
+
+        return { error: true };
+    }
+
+    try {
+        var SEPARATOR = "/";
+        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_DELETE_SERVICE);
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
+            return { error: true };
+        }
+
+        var path = SEPARATOR + externalCustomerID + APIConstants.ADDRESS_SERVICE_ENDPOINT + SEPARATOR + addressId;
+
+        // HTTP call to Address service
+        return GapServicesManager.delete(APIConstants.ADDRESS_DELETE_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({});
+    } catch (err) {
+        Logger.error(err);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
 module.exports = {
     getAddress: getAddress,
     getAddressList: getAddressList,
+    saveAddress: saveAddress,
     updateAddress: updateAddress,
-    saveAddress: saveAddress
+    deleteAddress: deleteAddress
 };
