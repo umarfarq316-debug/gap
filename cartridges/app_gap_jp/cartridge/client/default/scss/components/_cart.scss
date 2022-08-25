@@ -191,13 +191,17 @@
 
                 @include media-breakpoint-down(lg) {
                     right: 0;
-                    width: 65%;
+                    width: 70%;
                 }
 
                 .line-item-price-info {
                     font-size: rem-calc(16);
                     line-height: rem-calc(22);
                     margin-right: rem-calc(35);
+
+                    @include media-breakpoint-down(lg) {
+                        font-size: rem-calc(9);
+                    }
                 }
 
                 .line-item-total-price-amount {
