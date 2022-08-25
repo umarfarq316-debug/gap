@@ -180,6 +180,8 @@ server.get(
             accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
         }
 
+        var totalShippingCost = parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10);
+
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
@@ -197,7 +199,8 @@ server.get(
                 submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString()
             },
             totals: totalsModel,
-            addressList: addressList
+            addressList: addressList,
+            totalShippingCost: totalShippingCost
         });
 
         return next();

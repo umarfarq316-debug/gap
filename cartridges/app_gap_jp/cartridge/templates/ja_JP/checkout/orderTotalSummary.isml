@@ -34,11 +34,15 @@
         </p>
     </div>
     <div class="col-6 end-lines">
-        <p class="text-right">
-            <span class="shipping-discount-total">
-                <isprint value="${pdict.order.totals.shippingLevelDiscountTotal.formatted}" />
-            </span>
-        </p>
+        <isif condition="${pdict.totalShippingCost != 0}">
+            <p class="text-right label-value">
+                <isprint value="${pdict.totals.totalShippingCost}" encoding="off" />
+            </p>
+        <iselse>
+            <p class="text-right label-value">
+                <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}" />
+            </p>
+        </isif>
     </div>
 </div>
 
