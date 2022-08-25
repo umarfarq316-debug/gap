@@ -42,6 +42,40 @@
         }
     }
 
+    .product-carousel {
+        .carousel-heading {
+            .carousel-title {
+                @include media-breakpoint-down(lg) {
+                    margin: rem-calc(0 0 8);
+                }
+
+                .title {
+                    margin-left: 0;
+                }
+            }
+        }
+        
+        .einstein-carousel {
+            .pdp-link {
+                .link {
+                    color: $nero;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    font-weight: 400;
+                }
+            }
+
+            .price {
+                .sales {
+                    color: $nero;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+
     .summary-section-label {
         font-size: 1.6rem;
         padding-bottom: 0.8rem;
@@ -64,6 +98,14 @@
 
         .card-body {
             padding: 0;
+        }
+
+        .product-summary-block {
+            .item-image {
+                .product-image {
+                    height: rem-calc(116);
+                }
+            }
         }
     }
 

@@ -17,12 +17,12 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/footer"));
     processInclude(require("./components/heroBanner"));
     processInclude(require("./footer/promoDrawer"));
-    processInclude(require("./components/carousel"));
     processInclude(require("./components/video"));
 
     processInclude(require("./components/addressBook"));
     processInclude(require("./components/address"));
     processInclude(require("./components/profile"));
+    processInclude(require("./components/carousel"));
 });
 
 require("./thirdParty/bootstrap");

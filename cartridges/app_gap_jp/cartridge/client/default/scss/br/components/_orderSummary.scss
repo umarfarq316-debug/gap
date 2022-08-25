@@ -16,3 +16,24 @@
         }
     }
 }
+
+.order-confirmation-page {
+    .product-carousel {
+        .einstein-carousel {
+            .pdp-link {
+                .link {
+                    color: $ivory;
+                }
+            }
+
+            .price {
+                .sales {
+                    color: $ivory;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
