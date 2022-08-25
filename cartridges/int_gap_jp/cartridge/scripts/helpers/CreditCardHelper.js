@@ -267,11 +267,8 @@ function getCreditCardsListObj(creditCardsList) {
             return card.isDefaultPayment;
         });
 
-        // if no default payment card set, then mark the first paymant card in the list as default.
-        if (defaultPaymentCardIndex == -1 || defaultPaymentCardIndex == 0) {
-            creditCardsList[0].isDefaultPayment = true;
-        } else {
-            // move the default card to the top of the list
+        // move the default card to be the first card in the list
+        if (defaultPaymentCardIndex > 0) {
             var defaultCard = creditCardsList[defaultPaymentCardIndex];
             creditCardsList.splice(defaultPaymentCardIndex, 1);
             creditCardsList.unshift(defaultCard);

@@ -13,12 +13,14 @@
             <!-- Rows for Credit Cards -->
             <isloop items="${pdict.paymentInstruments}" var="paymentInstrument" status="paymentLoop">
                 <div class="payment-method justify-content-center ${paymentInstrument.isDefaultPayment ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
-                    <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
-                        <h2 class="card-header-custom email-title text-start w-100">
-                            <isprint value="${Resource.msgf('label.card.index', 'account', null, paymentLoop.index + 1)}" encoding="off" />
-                        </h2>
-                    </div>
-                    <div class="card-body email-card">
+                    <isif condition="${paymentInstrument.isDefaultPayment}">
+                        <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
+                            <h2 class="card-header-custom email-title text-start w-100">
+                                <isprint value="${Resource.msgf('label.card.title.default', 'account', null)}" encoding="off" />
+                            </h2>
+                        </div>
+                    </isif>
+                    <div class="card-body email-card pt-1">
                         <div class="credit-card-info instrument-info">
                             <div class="card-info-group ">
                                 <isset name="payment" value="${paymentInstrument}" scope="page">
