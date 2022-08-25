@@ -19,12 +19,6 @@
         <password/>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.profile.customers.credential">
-        <url>https://stage.api.gap.com/commerce/customers</url>
-        <user-id/>
-        <password/>
-    </service-credential>
-
     <service-credential service-credential-id="gaptech.orders.https.all.credential">
         <url>https://stage.api.gap.com/commerce/draft-orders</url>
         <user-id/>
@@ -49,12 +43,6 @@
         <password masked="true">********</password>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.profile.customers.credential">
-        <url>https://stage.api.gap.com/commerce/customers</url>
-        <user-id/>
-        <password masked="true">********</password>
-    </service-credential>
-
     <service-credential service-credential-id="gaptech.cc.fraud.validation.post.credential">
         <url>https://stage.api.gap.com/commerce/payments/payer-validations/v2/fraud-validations</url>
         <user-id/>
@@ -73,20 +61,8 @@
         <password encrypted="true" encryption-type="common.export">KrsHiKmCxOFitIbzNDj3ZxuChotg6OqEnx3xaUyFYoU=</password>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.profile.customers.credential">
-        <url>https://stage.api.gap.com/commerce/customers</url>
-        <user-id/>
-        <password masked="true">********</password>
-    </service-credential>
-
     <service-credential service-credential-id="gaptech.cc.cancel.auth.post.credentials">
         <url>https://stage.api.gap.com/commerce/payments/authorizations/card-authorizations/cancel</url>
-        <user-id/>
-        <password/>
-    </service-credential>
-
-    <service-credential service-credential-id="gaptech.profile.customers.credential">
-        <url>https://stage.api.gap.com/commerce/customers</url>
         <user-id/>
         <password/>
     </service-credential>

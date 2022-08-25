@@ -61,6 +61,10 @@
                 "shippingMethod": "Standard Shipping",
                 "specialCareFlag": "N"
             }</preference>
+            <preference preference-id="profileServiceHeaders">{
+                "appName": "SFCCGapJP",
+                "apiVersion": "v2"
+            }</preference>
             <preference preference-id="plpRefinementSortOrder">{
                 "gap": ["部門", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
                 "br": ["部門", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"]

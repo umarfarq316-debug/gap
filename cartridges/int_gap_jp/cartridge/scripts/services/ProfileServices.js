@@ -43,7 +43,7 @@ function updateUserProfile(profileObj) {
     var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 
     try {
-        var headers = serviceHelper.getServiceHeaders(APIConstants.CUSTOMER_POST_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CUSTOMER_POST_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {

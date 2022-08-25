@@ -23,7 +23,7 @@ function saveCreditCard(creditCardObj, countryCode) {
     }
 
     try {
-        var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CC_SAVE_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {
@@ -52,7 +52,7 @@ function saveCreditCard(creditCardObj, countryCode) {
  */
 function getCreditCardsList(countryCode) {
     try {
-        var headers = serviceHelper.getServiceHeaders(APIConstants.CUSTOMER_GET_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CUSTOMER_GET_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {
@@ -89,7 +89,7 @@ function updateCreditCard(addressId, creditCardObj, creditCardID) {
 
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CC_SAVE_SERVICE);
 
         // HTTP Method Override. Allows POST to be implemented as PATCH.
         headers["X-HTTP-Method-Override"] = APIConstants.HTTPMethodPATCH;

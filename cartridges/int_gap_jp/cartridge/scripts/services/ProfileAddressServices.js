@@ -21,7 +21,7 @@ function getAddress(addressId) {
 
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_GET_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.ADDRESS_GET_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {
@@ -58,7 +58,7 @@ function getAddressList(addressType, countryCode) {
 
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_GET_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.ADDRESSES_GET_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {
@@ -101,7 +101,7 @@ function saveAddress(addressObj) {
 
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_POST_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.ADDRESS_POST_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {
@@ -144,7 +144,7 @@ function updateAddress(addressObj) {
 
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_UPDATE_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.ADDRESS_UPDATE_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         if (empty(headers) || empty(externalCustomerID)) {

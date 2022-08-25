@@ -140,12 +140,24 @@ module.exports = {
      */
     obtainUserInfo: function (externalCustomerID, accessToken) {
         try {
+            var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
+
+            var headers = {
+                "Authorization": "Bearer " + accessToken,
+                "Content-Type": ApiConstants.CONTENT_TYPE_JSON
+            };
+
+            if (profileServiceHeaders && profileServiceHeaders.appName) {
+                headers["X-App-Name"] = profileServiceHeaders.appName;
+            }
+
+            if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
+                headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+            }
+
             var service = GapServicesManager.get(ApiConstants.OAUTH_USER_INFO_SERVICE)
                 .setPath("/" + externalCustomerID)
-                .setHeaders({
-                    "Authorization": "Bearer " + accessToken,
-                    "Content-Type": ApiConstants.CONTENT_TYPE_JSON
-                })
+                .setHeaders(headers)
                 .send({});
 
             return {
@@ -302,15 +314,25 @@ module.exports = {
 
     /**
      * Create customer account in GapTech system
-     * 
+     *
      * @returns {Object} The api response
      */
     createCustomerAccount: function (registrationFormObj) {
+        var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
+
         var headers = {
             "Content-Type": ApiConstants.CONTENT_TYPE_JSON,
             "Accept": ApiConstants.CONTENT_TYPE_JSON,
             "ApiKey": preferences.getValue("gapApigeeApiKey")
         };
+
+        if (profileServiceHeaders && profileServiceHeaders.appName) {
+            headers["X-App-Name"] = profileServiceHeaders.appName;
+        }
+
+        if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
+            headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+        }
 
         var accountData = this.createAccountRequestObject(registrationFormObj);
         var response = GapServicesManager.post(ApiConstants.OAUTH_USER_INFO_SERVICE)
@@ -321,7 +343,7 @@ module.exports = {
     },
     /**
      * Create Request data for account creation api call
-     * @param {object} registrationFormObj 
+     * @param {object} registrationFormObj
      * @returns {object}
      */
     createAccountRequestObject: function (registrationFormObj) {
@@ -348,7 +370,7 @@ module.exports = {
     },
     /**
      * Get error field id from error code
-     * @param {string} code 
+     * @param {string} code
      * @returns {string}
      */
     getErrorFieldByCode: function (code) {

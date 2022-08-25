@@ -11,6 +11,7 @@ var APIConstants = require("*/cartridge/scripts/APIConstants");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
 var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 module.exports = {
     /**
@@ -117,14 +118,25 @@ module.exports = {
         try {
             // preferences
             var apiKey = preferences.getValue("gapApigeeApiKey");
+            var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
+
+            var headers = {
+                "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+                "ApiKey": apiKey
+            };
+
+            if (profileServiceHeaders && profileServiceHeaders.appName) {
+                headers["X-App-Name"] = profileServiceHeaders.appName;
+            }
+
+            if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
+                headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+            }
 
             // HTTP call to AVS service
             return GapServicesManager.post(APIConstants.AVS_SERVICE)
                 .setPath(APIConstants.AVS_SERVICE_ENDPOINT)
-                .setHeaders({
-                    "Content-Type": APIConstants.CONTENT_TYPE_JSON,
-                    "ApiKey": apiKey
-                })
+                .setHeaders(headers)
                 .send({ body: { address: addressObj } });
         } catch (err) {
             Logger.error(err);
