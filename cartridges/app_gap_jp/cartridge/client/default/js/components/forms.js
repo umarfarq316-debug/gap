@@ -1,5 +1,15 @@
 "use strict";
 
+function toggleDropdownClass() {
+    //Toggle class on select dropdown
+    var $customSelect = $(".custom-select:not(.custom-select-open)");
+
+    $customSelect.on("click", function (e) {
+        e.preventDefault();
+        $(e.target).toggleClass("custom-select-open");
+    });
+}
+
 module.exports = {
     /**
      * adds display message under input type
@@ -36,5 +46,6 @@ module.exports = {
                 button.removeAttr("disabled");
             }, 5000);
         }
-    }
+    },
+    dropdownToggleFunctionality: toggleDropdownClass
 };

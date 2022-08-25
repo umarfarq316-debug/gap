@@ -60,4 +60,14 @@
             margin: 0;
         }
     }
+
+    .custom-select {
+        &:focus {
+            ~ .form-control-label {
+                top: rem-calc(-8);
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+            }
+        }
+    }
 }

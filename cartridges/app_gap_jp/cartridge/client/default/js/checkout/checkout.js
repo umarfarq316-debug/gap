@@ -7,7 +7,9 @@ var billingHelpers = require("./billing");
 var summaryHelpers = require("./summary");
 var formHelpers = require("base/checkout/formErrors");
 var scrollAnimate = require("base/components/scrollAnimate");
+var forms = require("../components/forms");
 var toolTip = require("../components/toolTip");
+
 
 
 /**
@@ -506,12 +508,6 @@ var toolTip = require("../components/toolTip");
                     $(".promo-code-input input").trigger("focus");
                 });
 
-                //Toggle class on select dropdown
-                $("body").on("click", ".custom-select", function (e) {
-                    e.preventDefault();
-                    $(e.target).toggleClass("custom-select-open");
-                });
-
                 //
                 // Handle Payment option selection
                 //
@@ -669,6 +665,7 @@ var toolTip = require("../components/toolTip");
 var exports = {
     initialize: function () {
         $("#checkout-main").checkout();
+        forms.dropdownToggleFunctionality();
         toolTip.tooltipFunctionality();
     },
 

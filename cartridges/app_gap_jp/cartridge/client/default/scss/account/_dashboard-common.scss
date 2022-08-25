@@ -392,3 +392,11 @@
         }
     }
 }
+
+.form-group {
+    .custom-select {
+        &.custom-select-open {
+            background-image: url($icon-arrow-up-black);
+        }
+    }
+}

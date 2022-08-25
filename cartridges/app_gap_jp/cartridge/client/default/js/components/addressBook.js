@@ -3,6 +3,7 @@
 require("base/components/spinner");
 
 var url;
+var forms = require("../components/forms");
 
 module.exports = {
     getDefaultAddress: function () {
@@ -83,5 +84,9 @@ module.exports = {
                 }
             });
         });
+    },
+
+    initialize: function () {
+        forms.dropdownToggleFunctionality();
     }
 };
