@@ -13,7 +13,6 @@ $(document).ready(function () {
 
     // checkout main includes
     processInclude(require("./components/inputFields"));
-    processInclude(require("./components/address"));
     processInclude(require("./checkout/checkout"));
     processInclude(require("./checkout/address"));
     processInclude(require("./checkout/customer"));

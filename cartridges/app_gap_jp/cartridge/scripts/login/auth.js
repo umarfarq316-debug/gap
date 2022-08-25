@@ -48,7 +48,7 @@ module.exports = {
             response.customerEmail = authObject.customerEmail;
 
             var userInfoResponse = {};
-            if (empty(authObject.customerEmail)) {
+            if (empty(authObject.customerEmail) || oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION) {
                 // User info data
                 userInfoResponse = this.obtainUserInfo(authObject.externalCustomerID, response.access_token);
 

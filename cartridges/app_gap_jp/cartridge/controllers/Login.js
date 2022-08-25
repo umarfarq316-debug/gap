@@ -123,6 +123,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var Transaction = require("dw/system/Transaction");
     var Resource = require("dw/web/Resource");
     var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
+    var oAuthRedirectEndpoints = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
 
     // script modules
     var AuthHelper = require("*/cartridge/scripts/login/auth");
@@ -130,6 +131,13 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
     var destination = session.custom.oauthRedirect;
+
+    Object.keys(oAuthRedirectEndpoints).forEach(function (id) {
+        if (destination == oAuthRedirectEndpoints[id]) {
+            destination = URLUtils.url(destination).toString();
+        }
+    });
+
     var userInfo, oauthProviderID, externalProfile, userID;
     var oauthProvider = Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION;
 
