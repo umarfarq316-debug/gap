@@ -390,7 +390,7 @@ OrderManager.prototype = {
             lineCharge.chargeId = promotionID.length > 9 ? promotionID.substring(0, 9) : promotionID;
             lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
             lineCharge.chargeDesc = promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
-            lineCharge.awardId = promotionID;
+            lineCharge.awardId = "awardID" in promotion.custom && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
             lineCharge.chargePerUnit = Math.abs(priceAdjustment.getPriceValue());
             lineCharge.discountType = discountType;
 
@@ -503,6 +503,7 @@ OrderManager.prototype = {
     getPromotionData: function (priceAdjustment, promotionMap) {
         try {
             var promoID = priceAdjustment.promotionID;
+            var promotion = priceAdjustment.getPromotion();
 
             // checks if the promotion already in the map, if so then increment award amount
             if (promotionMap.containsKey(promoID)) {
@@ -544,11 +545,11 @@ OrderManager.prototype = {
                     }
                 }
 
-                var callOutMessage = priceAdjustment.getPromotion() ? priceAdjustment.getPromotion().getCalloutMsg() : "";
+                var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
 
                 // Awards/Discounts applied
                 var awards = [{
-                    awardId : priceAdjustment.getPromotionID(),
+                    awardId : "awardID" in promotion.custom && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promoID,
                     awardType : awardType,
                     awardDescription : callOutMessage ? callOutMessage.toString() : "",
                     awardAmount : Math.abs(priceAdjustment.getPriceValue()),
