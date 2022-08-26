@@ -18,13 +18,13 @@ params:
 <isset name="p_data_attrs" value="${pdict.p_data_attrs || ''}" scope="page"/>
 
 <picture class="picture ${!empty(pdict.p_class) && pdict.p_class ? pdict.p_class : ''}">
-    <source srcset="${image.desktop || ''}" media="(min-width: 1280px)"/>
-    <source srcset="${image.tablet || ''}" media="(min-width: 767px)"/>
-    <source srcset="${image.mobile || ''}" media="(min-width: 320px)"/>
+    <source data-srcset="${image.desktop || ''}" media="(min-width: 1280px)"/>
+    <source data-srcset="${image.tablet || ''}" media="(min-width: 767px)"/>
+    <source data-srcset="${image.mobile || ''}" media="(min-width: 320px)"/>
     <img
         data-gtm="${!empty(pdict.p_gtm) && pdict.p_gtm ? pdict.p_gtm : ''}"
-        class="picture-img ${!empty(pdict.p_img_class) && pdict.p_img_class ? pdict.p_img_class : ''}"
-        src="${image.desktop || ''}"
+        class="lazy picture-img ${!empty(pdict.p_img_class) && pdict.p_img_class ? pdict.p_img_class : ''}"
+        data-src="${image.desktop || ''}"
         alt="${pdict.p_alt}"
         title="${!empty(pdict.p_title) ? pdict.p_title : pdict.p_alt}"
         style="${pdict.p_focal_point_x ? '--focal-point-x:' + pdict.p_focal_point_x + ';' : ''}${pdict.p_focal_point_y ? '--focal-point-y:' + pdict.p_focal_point_y + ';' : ''}"

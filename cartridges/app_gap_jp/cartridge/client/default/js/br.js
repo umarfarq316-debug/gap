@@ -12,16 +12,15 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/miniCart"));
     processInclude(require("base/components/collapsibleItem"));
     processInclude(require("base/components/countrySelector"));
-
     processInclude(require("./components/header"));
     processInclude(require("./components/footer"));
     processInclude(require("./components/heroBanner"));
     processInclude(require("./footer/promoDrawer"));
     processInclude(require("./components/video"));
-
     processInclude(require("./components/addressBook"));
     processInclude(require("./components/address"));
     processInclude(require("./components/profile"));
+    processInclude(require("./components/lazyload"));
     processInclude(require("./components/carousel"));
 });
 
