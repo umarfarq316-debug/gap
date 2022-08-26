@@ -18,6 +18,40 @@
 }
 
 .order-confirmation-page {
+    .order-note {
+        .order-no {
+            font-weight: 400;
+        }
+    }
+    
+    .card-header {
+        .card-header-custom {
+            font-weight: 400;
+        }
+    }
+
+    .product-summary-block {
+        .title {
+            font-weight: 400;
+        }
+    }
+
+    .order-status {
+        .text-right {
+            font-weight: 400;
+        }
+    }
+
+    .order-total-summary {
+        .total-label {
+            font-weight: 400;
+        }
+
+        .grand-total {
+            font-weight: 400;
+        }
+    }
+
     .product-carousel {
         .einstein-carousel {
             .pdp-link {

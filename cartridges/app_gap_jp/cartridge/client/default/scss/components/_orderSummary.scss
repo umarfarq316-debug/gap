@@ -16,11 +16,19 @@
 
         .card-header-custom {
             color: $tundora;
+            font-size: rem-calc(19);
         }
     }
 
     .page-title {
         color: $tundora;
+        font-weight: 400;
+    }
+
+    .order-status {
+        .text-right {
+            font-weight: 700;
+        }
     }
 
     .order-note {
@@ -74,12 +82,25 @@
                 }
             }
         }
+
+        .carousel-inner {
+            .glide-slide {
+                .tile-body {
+                    padding-bottom: rem-calc(10);
+                }
+
+                .ratings {
+                    padding-bottom: 0;
+                }
+            }
+        }
     }
 
     .summary-section-label {
         font-size: 1.6rem;
         padding-bottom: 0.8rem;
         font-weight: 500;
+        line-height: rem-calc(24);
         margin: 0;
     }
 
@@ -117,6 +138,7 @@
         margin: 0;
 
         .title {
+            color: $tundora;
             font-size: 1.6rem;
             line-height: 2.2rem;
             font-weight: 500;
@@ -141,8 +163,17 @@
             }
         }
 
+        .product-line-item-details {
+            overflow-y: hidden;
+        }
+
         .item-attributes {
-            max-width: 65%;
+            max-width: 100%;
+            min-width: 70%;
+
+            @include media-breakpoint-down(lg) {
+                min-width: 60%;
+            }
 
             @include media-breakpoint-up(lg) {
                 max-width: auto;
@@ -198,7 +229,9 @@
         }
 
         .line-item-total-price-amount {
+            color: $nero;
             display: inline-block;
+            font-weight: 500;
         }
 
         .line-item-total-price {
@@ -244,6 +277,10 @@
             font-size: 1.9rem !important;
             line-height: 2.4rem;
             margin: rem-calc(10 0 0);
+            font-weight: 700;
+        }
+
+        .total-label {
             font-weight: 700;
         }
 

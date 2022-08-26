@@ -5,7 +5,7 @@
         <!--- individual bundled line items --->
         <isinclude template="cart/productCard/cartProductCardBundledItems" />
     <iselse>
-        <div class="product-line-item-details d-flex flex-row">
+        <div class="product-line-item-details w-100 d-flex flex-row">
             <div class="item-image">
                 <img class="product-image"
                     src="${lineItem.images['hi-res'][0].url}"

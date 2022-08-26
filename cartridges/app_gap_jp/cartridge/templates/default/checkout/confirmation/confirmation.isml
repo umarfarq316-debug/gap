@@ -57,9 +57,7 @@
                                             <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
                                         </div>
                                         <div class="col-6 text-right">
-                                            <b>
-                                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
-                                            </b>
+                                            <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
                                         </div>
                                     </div>
                                 </div>
