@@ -131,7 +131,7 @@ function getEditAddressObject(addressForm, address) {
         phone: address.dayPhone,
         postalCode: address.zipCode,
         stateCode: stateCode,
-        isDefaultAddress: address.isDefaultAddress,
+        defaultAddress: address.defaultAddress,
         country: address.countryCode
     };
 }

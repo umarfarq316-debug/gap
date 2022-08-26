@@ -231,7 +231,7 @@ server.replace("EditAddress", csrfProtection.generateToken, userLoggedIn.validat
     var contentHelper = require("*/cartridge/scripts/helpers/content");
 
     var serviceErrorMessage;
-    var isDefaultAddress = false;
+    var defaultAddress = false;
     var addressForm = server.forms.getForm("address");
     addressForm.clear();
 
@@ -242,14 +242,14 @@ server.replace("EditAddress", csrfProtection.generateToken, userLoggedIn.validat
     } else {
         var address = addressHelper.getEditAddressObject(addressForm, getAddressResponse.address);
         addressForm.copyFrom(address);
-        isDefaultAddress = address.isDefaultAddress;
+        defaultAddress = address.defaultAddress;
     }
 
     res.render("account/editAddAddress", {
         addressForm: addressForm,
         saveAddressUrl: URLUtils.url("Address-SaveAddress", "addressId", addressId),
         addressId: addressId,
-        isDefaultAddress: isDefaultAddress,
+        defaultAddress: defaultAddress,
         breadcrumbs: [
             {
                 htmlValue: Resource.msg("page.title.myaccount", "account", null),

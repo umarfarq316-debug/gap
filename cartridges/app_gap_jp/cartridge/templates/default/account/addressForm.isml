@@ -185,13 +185,13 @@
         </div>
 
         <!-- default address flag checkbox -->
-        <div class="row <isif condition="${pdict.isDefaultAddress}">d-none</isif>">
+        <div class="row <isif condition="${pdict.defaultAddress}">d-none</isif>">
             <div class="col-12">
                 <div class="form-group">
                     <div class="custom-control custom-checkbox">
                         <input class="custom-control-input is-default-address" type="checkbox" id="is-default-address"
-                            <isif condition="${pdict.isDefaultAddress}">checked</isif>
-                            <isprint value="${pdict.addressForm.isDefaultAddress.attributes}" encoding="off" />
+                            <isif condition="${pdict.defaultAddress}">checked</isif>
+                            <isprint value="${pdict.addressForm.defaultAddress.attributes}" encoding="off" />
                         >
                         <label for="is-default-address" class="custom-control-label checkout-checkbox ms-0">
                             <isprint value="${Resource.msg("field.shipping.address.default","address",null) }" />

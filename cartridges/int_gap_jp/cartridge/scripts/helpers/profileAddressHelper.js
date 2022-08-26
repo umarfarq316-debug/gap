@@ -97,11 +97,11 @@ function getAddressList(addressType) {
     // Gets the addressList
     // API returns an object if there is only one address, otherwise an array
     var addressListObj = JSONHelper.parse(addressListResult.response);
-    if (addressListObj.addresses) {
-        addressList = addressListObj.addresses.length ? addressListObj.addresses : [addressListObj.addresses];
+    if (addressListObj.length) {
+        addressList = addressListObj;
 
         var defaultAddress = arrayUtils.find(addressList, function (address) {
-            return address.isDefaultAddress;
+            return address.defaultAddress;
         });
 
         if (empty(defaultAddress) && addressList.length > 0) {
@@ -284,7 +284,7 @@ function deleteAddress(addressId, addressType) {
 function setAddressDefault(addressType, address) {
     addressType = addressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
 
-    address.isDefaultAddress = true;
+    address.defaultAddress = true;
     var setAddressDefaultResult = profileAddressServices.updateAddress(address);
 
     if (setAddressDefaultResult.error) {
@@ -320,8 +320,8 @@ function handleAddressServiceErrors(errorCode) {
     var errorType;
 
     // Checks save address response error code and set the invalid fields
-    switch (errorCode) {
-        case "44":
+    switch (errorCode.toString()) {
+        case "13":
             errorType = AddressValidatorConfig.ADDRESS_SERVICE_ERROR_TYPES.NO_ADDRESS_FOUND;
             break;
         case "93":
@@ -345,7 +345,7 @@ function getSaveAddressInvalidFields(errorCode) {
     var invalidFields = [];
 
     // Checks save address response error code and set the invalid fields
-    switch (errorCode) {
+    switch (errorCode.toString()) {
         case "11":
             invalidFields.push(AddressValidatorConfig.SAVE_ADDRESS_MANDATORY_FIELDS.ADDRESS1);
             break;
@@ -358,10 +358,10 @@ function getSaveAddressInvalidFields(errorCode) {
         case "50":
             invalidFields.push(AddressValidatorConfig.SAVE_ADDRESS_MANDATORY_FIELDS.LAST_NAME);
             break;
-        case "82":
+        case "56":
             invalidFields.push(AddressValidatorConfig.SAVE_ADDRESS_MANDATORY_FIELDS.POSTAL);
             break;
-        case "83":
+        case "57":
             invalidFields.push(AddressValidatorConfig.SAVE_ADDRESS_MANDATORY_FIELDS.PHONE);
             break;
     }
@@ -394,7 +394,7 @@ function getSaveAddressObj(addressForm, addressType, customer, addressVerifiedSt
         addressType: addressType,
         dayPhone: addressForm.phone.value || "",
         isGuest: !customer.raw.authenticated,
-        isDefaultAddress: addressForm.isDefaultAddress.value || false,
+        defaultAddress: addressForm.defaultAddress.value || false,
         addressVerifiedStatus: addressVerifiedStatus || Enums.AVS_STATUS.NotVerified,
         addressId: addressForm.addressId.value || ""
     } : {};
@@ -422,7 +422,7 @@ function getAddressListObj(addressList) {
             country: address.countryCode,
             zip: address.zipCode,
             type: address.addressType,
-            default: address.isDefaultAddress,
+            default: address.defaultAddress,
             phone: address.dayPhone,
             id: address.addressId
         };
@@ -448,7 +448,7 @@ function getAddressObj(address) {
         countryCode: address.countryCode,
         zipCode: address.zipCode,
         addressType: address.addressType,
-        isDefaultAddress: address.isDefaultAddress,
+        defaultAddress: address.defaultAddress,
         dayPhone: address.dayPhone,
         addressId: address.addressId
     };
@@ -471,7 +471,7 @@ function convertSessionAddressObj(address) {
         countryCode: address.country,
         zipCode: address.zip,
         addressType: address.type,
-        isDefaultAddress: address.default,
+        defaultAddress: address.default,
         dayPhone: address.phone,
         addressId: address.id
     };

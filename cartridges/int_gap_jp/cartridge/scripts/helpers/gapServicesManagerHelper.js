@@ -17,7 +17,7 @@ function getLogMessageForAddressObj(address) {
         countryCode: address.countryCode,
         zipCode: address.zipCode,
         addressType: address.addressType,
-        isDefaultAddress: address.isDefaultAddress,
+        defaultAddress: address.defaultAddress,
         isGuest: address.isGuest,
         avsCode: address.avsCode,
         creationDate: address.creationDate,

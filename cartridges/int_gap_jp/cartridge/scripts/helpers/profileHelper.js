@@ -80,24 +80,13 @@ function updateUserProfile(profile) {
         };
     }
 
-    // Getting the profile object to save it in the session
-    var updateProfileObj = JSONHelper.parse(updateProfileResult.response);
-
-    if (updateProfileObj) {
-        updateProfileObj = getProfileInfoObj(updateProfileObj);
-        session.privacy.profileInfo = getProfileInfoForSession(updateProfileObj);
-
-        return {
-            valid: true,
-            profileInfo : updateProfileObj
-        };
-    }
-
     // Clean the session object
     delete session.privacy.profileInfo;
+    // Getting the profile object to save it in the session
+    getUserProfile();
 
     return {
-        valid : false,
+        valid : true,
         profileInfo : profileObj
     };
 }
@@ -114,7 +103,7 @@ function getUpdateProfileInvalidFields(errorCode) {
     var invalidFields = [];
 
     // Checks update profile response error code and set the invalid fields
-    switch (errorCode) {
+    switch (errorCode.toString()) {
         case "49":
             invalidFields.push(ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.FIRST_NAME);
             break;

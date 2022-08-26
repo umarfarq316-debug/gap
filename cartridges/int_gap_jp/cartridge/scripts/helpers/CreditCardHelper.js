@@ -8,6 +8,7 @@ var PaymentStatusCodes = require("dw/order/PaymentStatusCodes");
 var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
+var StringUtils = require("dw/util/StringUtils");
 
 // Script module includes
 var preferences = require("*/cartridge/scripts/helpers/preference");
@@ -166,7 +167,7 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, payment
         idType: "VAULT",
         lastFourDigits: creditCardFields.cardNumber.value ? creditCardFields.cardNumber.value.substr(creditCardFields.cardNumber.value.length - 4) : "",
         type: paymentCard ? paymentCard.custom.gapTechID : "",
-        expirationMonth: creditCardFields.expirationMonth.value || "",
+        expirationMonth: StringUtils.formatNumber(creditCardFields.expirationMonth.value, "00"),
         expirationYear: creditCardFields.expirationYear.value || "",
         isDefault: creditCardFields.defaultPayment || false,
         billingAddress: {
