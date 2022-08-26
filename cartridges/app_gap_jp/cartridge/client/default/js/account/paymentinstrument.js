@@ -1,6 +1,6 @@
 "use strict";
 
-var formValidation = require("base/components/formValidation");
+var formValidation = require("../components/formValidation");
 var cleave = require("../components/cleave");
 var toolTip = require("../components/toolTip");
 var scrollAnimate = require("base/components/scrollAnimate");
@@ -85,6 +85,12 @@ module.exports = {
             $("form.payment-form").trigger("payment:submit", e);
 
             var formData = cleave.serializeData($form);
+
+            // checks if address is selected from the address book and add addressID to the form data
+            // the address fields will be validated only if the address is not selected from the address book
+            if (!$("#paymentAddressSelector option:selected").is(":disabled")) {
+                formData+= "&addressId=" + $("#paymentAddressSelector").val().replace("ab_", "");
+            }
 
             $.ajax({
                 url: url,
@@ -185,6 +191,7 @@ module.exports = {
             $(".payment-address-block select option").removeAttr("selected");
             $(".payment-address-block").removeClass("d-none");
             $(".address-list-block").addClass("d-none");
+            $("#paymentAddressSelector option:selected").prop("disabled", true);
 
             $(this).closest("form").trigger("invalid");
         });
@@ -194,6 +201,7 @@ module.exports = {
 
             $(".payment-address-block").addClass("d-none");
             $(".address-list-block").removeClass("d-none");
+            $("#paymentAddressSelector option:selected").prop("disabled", false);
             $("#paymentAddressSelector").trigger("change");
 
             $(this).closest("form").trigger("valid");

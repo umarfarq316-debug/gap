@@ -116,13 +116,32 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
 
     if (paymentForm.valid && !creditCardHelpers.verifyCard(req, paymentForm)) {
         res.setViewData({
-            paymentForm: paymentForm
+            paymentForm: paymentForm,
+            addressID: req.form.addressId
         });
 
         this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
             var addressForm = server.forms.getForm("address");
 
             var viewData = _res.getViewData();
+
+            if (empty(viewData.addressID)) {
+                var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+                var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+                var formType = _req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.CUSTOMER;
+
+                var avsResponse = addressHelper.validate(formType);
+
+                if (!avsResponse.valid || (!empty(avsResponse.validForm) && !avsResponse.validForm)) {
+                    res.json({
+                        success: false,
+                        invalidFields: avsResponse.invalidFields
+                    });
+
+                    return;
+                }
+            }
+
             var paymentInfoForm = viewData.paymentForm;
             var tokenResponse = creditCardHelpers.createToken(paymentInfoForm);
             var error = tokenResponse.error;

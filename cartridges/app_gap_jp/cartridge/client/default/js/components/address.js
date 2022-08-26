@@ -7,6 +7,7 @@
  * @requires jquery.spinner
  */
 
+var formValidation = require("../components/formValidation");
 
 /**
  * @function displayOrHideCheckoutNextButton
@@ -59,18 +60,7 @@ module.exports = {
                 success: function (res) {
                     // checks if address is valid and display error if it is not
                     if (!res.valid && res.invalidFields && res.invalidFields.length > 0) {
-                        //remove any previous error messages
-                        $form.find(".is-invalid").removeClass("is-invalid");
-
-                        // sets custom validity and error messages for each fields to be fixed
-                        for (var field of res.invalidFields) {
-                            var $field = $form.find("[name$=\""+ field.name.replace(/\./g, "_") +"\"]");
-                            $field[0].setCustomValidity(field.validationError);
-                            $field[0].reportValidity();
-                        }
-
-                        // trigger invalid event to disable continue button
-                        $form.trigger("invalid");
+                        formValidation($form, res);
                     } else if (!res.valid && res.serviceErrorMessage) {
                         $(".save-address-error").html(res.serviceErrorMessage);
                     } else {

@@ -139,7 +139,7 @@
                 </div>
                 <div class="col-12 js-address-validate next-step-second validate-billing-address d-none">
                     <button class="btn btn-primary btn-block submit-payment w-100 d-block" type="submit" name="submit" value="submit-payment"
-                        disabled data-href="${URLUtils.url("Address-Validate", "formType", "billing")}"
+                        disabled data-href="${URLUtils.url("Address-Validate", "formType", "BILLING")}"
                         data-form-id="${pdict.CurrentForms.billing.htmlName}"
                         >
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />

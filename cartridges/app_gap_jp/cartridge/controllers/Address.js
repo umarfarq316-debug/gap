@@ -278,7 +278,6 @@ server.replace("EditAddress", csrfProtection.generateToken, userLoggedIn.validat
  * @param {serverfunction} - post
  */
 server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req, res, next) {
-    var Transaction = require("dw/system/Transaction");
     var formErrors = require("*/cartridge/scripts/formErrors");
     var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
     var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
@@ -298,40 +297,38 @@ server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req,
         this.on("route:BeforeComplete", function () { // eslint-disable-line no-shadow
             var formInfo = res.getViewData();
 
-            Transaction.wrap(function () {
-                // Validate the address first
-                var avsResponse = addressHelper.validate(formType);
+            // Validate the address first
+            var avsResponse = addressHelper.validate(formType);
 
-                if (empty(avsResponse) || !avsResponse.valid) {
-                    avsResponse = avsResponse || {};
-                    avsResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
-                    res.json(avsResponse);
+            if (empty(avsResponse) || !avsResponse.valid) {
+                avsResponse = avsResponse || {};
+                avsResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
+                res.json(avsResponse);
+            } else {
+                formInfo.verified = true;
+
+                var addressId = req.querystring.addressId;
+                var addressResponse;
+
+                if (addressId) {
+                    // Update the address by calling GAP service API
+                    addressResponse = profileAddressHelper.updateAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
                 } else {
-                    formInfo.verified = true;
-
-                    var addressId = req.querystring.addressId;
-                    var addressResponse;
-
-                    if (addressId) {
-                        // Update the address by calling GAP service API
-                        addressResponse = profileAddressHelper.updateAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
-                    } else {
-                        // Save the address by calling GAP service API
-                        addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
-                    }
-
-                    if (empty(addressResponse) || !addressResponse.valid) {
-                        addressResponse = addressResponse || {};
-                        addressResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
-                        res.json(addressResponse);
-                    } else {
-                        res.json({
-                            success: true,
-                            redirectUrl: URLUtils.url("Address-List").toString()
-                        });
-                    }
+                    // Save the address by calling GAP service API
+                    addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
                 }
-            });
+
+                if (empty(addressResponse) || !addressResponse.valid) {
+                    addressResponse = addressResponse || {};
+                    addressResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
+                    res.json(addressResponse);
+                } else {
+                    res.json({
+                        success: true,
+                        redirectUrl: URLUtils.url("Address-List").toString()
+                    });
+                }
+            }
         });
     } else {
         res.json({

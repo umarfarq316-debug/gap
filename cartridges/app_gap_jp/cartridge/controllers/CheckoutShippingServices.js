@@ -33,24 +33,20 @@ server.extend(module.superModule);
  */
 server.append("SubmitShipping", function (req, res, next) {
     var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
-    var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+    var Enums = require("*/cartridge/scripts/helpers/enum");
 
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
-
-    // Validate the address first
-    var avsResponse = addressHelper.validate(formType);
-    if (!avsResponse.valid) {
-        res.json(avsResponse);
-
-        return next();
-    }
+    var addressFields = shippingForm.shippingAddress.addressFields;
 
     if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
+        var addressVerifiedStatus = addressFields.verified
+            && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+
         // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
-        var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, avsResponse.addressVerifiedStatus);
+        var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
 
         if (!addressResponse.valid) {
             res.json(addressResponse);
@@ -63,7 +59,7 @@ server.append("SubmitShipping", function (req, res, next) {
     var address = viewData.address;
 
     // set address verification status
-    address.verified = shippingForm.shippingAddress.addressFields.verified.checked;
+    address.verified = addressFields.verified && addressFields.verified.checked;
 
     viewData.address = address;
     res.setViewData(viewData);
