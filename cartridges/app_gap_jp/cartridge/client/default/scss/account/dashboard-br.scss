@@ -12,6 +12,7 @@
 
         a {
             color: $ivory;
+            font-weight: 600;
         }
     }
 
@@ -147,12 +148,20 @@
     }
 }
 
-.address-block-container {
+.address-block-container,
+.payment-instruments,
+.card-summary {
     .card-header-custom {
         font-weight: 600;
     }
 
     .card-link {
         font-weight: 400;
+    }
+}
+
+.payment-instruments {
+    .make-default {
+        margin-top: rem-calc(8);
     }
 }
