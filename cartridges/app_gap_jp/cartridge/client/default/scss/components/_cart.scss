@@ -30,16 +30,21 @@
     }
 }
 
-.add-to-cart-messages {
+.add-to-cart-messages,
+.remove-coupon-toast-message {
     top: 35%;
 
-    .alert-remove {        
+    .alert-remove {
         color: $white;
         background: $prussian-blue;
         font-size: rem-calc(16);
         line-height: rem-calc(24);
         padding: rem-calc(8 16);
     }
+}
+
+.remove-coupon-toast-message {
+    @include toast-message();
 }
 
 .cart-page {
@@ -62,7 +67,7 @@
         .product-container {
             padding-right: 0;
         }
-        
+
         .line-item-name {
             @extend %ellipsis;
             -webkit-line-clamp: 2;
@@ -304,7 +309,7 @@
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
             }
-        }        
+        }
     }
 
     .continue-shopping-main {
@@ -338,7 +343,7 @@
             display: flex;
             flex-direction: column;
         }
-        
+
         .card {
             margin: 0;
             border: 0;
@@ -353,7 +358,7 @@
 
                 @include media-breakpoint-down(lg) {
                     order: 2;
-                }                
+                }
             }
 
             .shipping-indicator {
@@ -395,7 +400,7 @@
                 padding: 0;
                 border: rem-calc(1) solid $bright-gray;
                 margin: rem-calc(0 0 16);
-                
+
                 @include media-breakpoint-down(lg) {
                     order: 1;
                 }
@@ -586,23 +591,23 @@
         box-shadow: inset rem-calc(0 -1 0) $bright-gray;
         padding: rem-calc(0 0 8);
         border-bottom: 0;
-    
+
         .modal-title {
             color: $nero;
             font-weight: 500;
             font-size: rem-calc(19);
             line-height: rem-calc(32);
         }
-    
+
         .btn-close {
             color: $nero;
             opacity: 1;
         }
     }
-    
+
     .modal-body-remove {
         padding: rem-calc(18 0 16);
-    
+
         .remove-product-text {
             color: $nero;
             font-size: rem-calc(14);

@@ -24,6 +24,30 @@ module.exports = function () {
         $(".promo-code-input input").trigger("focus");
     });
 
+    //show toast message after promo code is removed
+    $("body").off("promotion:success").on("promotion:success", function (e, data) {
+        e.preventDefault();
+
+        if ($(".remove-coupon-toast-message").length === 0) {
+            $("body").append(
+                "<div class='remove-coupon-toast-message'></div>"
+            );
+        }
+
+        if (data.toastMessage) {
+            $(".remove-coupon-toast-message").append(
+                "<div class='alert alert-remove add-to-basket-alert text-center' role='alert'>"
+                + data.toastMessage
+                + "</div>"
+            );
+        }
+
+        setTimeout(function () {
+            $(".remove-coupon-toast-message").remove();
+        }, 5000);
+        $.spinner().stop();
+    });
+
     //show toast message after product is removed
     $("body").off("cart:update").on("cart:update", function (e, data) {
         e.preventDefault();

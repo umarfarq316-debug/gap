@@ -80,4 +80,16 @@ server.append("AddCoupon", function (req, res, next) {
     return next();
 });
 
+server.append("RemoveCouponLineItem", function (req, res, next) {
+    var Resource = require("dw/web/Resource");
+    var toastMessage = Resource.msg("remove.coupon.toast", "cart", null);
+    var viewData = res.getViewData();
+
+    if (!viewData.error && !viewData.errorMessage) {
+        viewData.toastMessage = toastMessage;
+    }
+
+    return next();
+});
+
 module.exports = server.exports();
