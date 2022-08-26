@@ -190,6 +190,7 @@ OrderManager.prototype = {
             var productLine = {};
             productLine.lineNumber = lineNumber;
             productLine.orderedQuantity = pli.quantityValue;
+            productLine.intentionalBackorder = false; // true for backorder. Setting it to default for OMS API
             productLine.eligibleReturnLocationCode = this.orderAttrs.ELIGIBLE_RETURN_LOCATION;
             productLine.parentLine = false;
 
