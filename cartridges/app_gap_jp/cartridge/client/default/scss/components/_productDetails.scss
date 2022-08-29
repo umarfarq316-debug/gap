@@ -1,0 +1,58 @@
+.social-container {
+    .share-on-title {
+        margin: rem-calc(16 0 8 0);
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        text-align: center;
+        color: $nero;
+    }
+
+    .social-icons {
+        margin-bottom: rem-calc(16);
+
+        li a {
+            display: block;
+            width: 4rem;
+            height: 4rem;
+            padding: 0.3rem;
+            margin: 0.4rem;
+            border-radius: 50%;
+            border: rem-calc(1) solid $bright-gray;
+
+            @include media-breakpoint-down(lg) {
+                padding: 0.8rem;
+            }
+
+            .svg-bg-icon-link {
+                width: 4.4rem;
+                height: 4.4rem;
+
+                @include media-breakpoint-down(lg) {
+                    width: 3.4rem;
+                    height: 3.4rem;
+                }
+            }
+        }
+    }
+
+    .copy-link-message {
+        display: inline-block;
+        margin-bottom: rem-calc(16);
+
+        .copied-message {
+            padding: rem-calc(8 16);
+            width: rem-calc(144);
+            height: rem-calc(40);
+            background: $prussian-blue;
+            box-shadow: rem-calc(0 8 16) rgba(0, 0, 0, 0.166242);
+            border-radius: rem-calc(4);
+            font-style: normal;
+            font-weight: 500;
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+            color: $white;
+        }
+    }
+}

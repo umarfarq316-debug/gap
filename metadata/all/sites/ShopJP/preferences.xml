@@ -111,6 +111,39 @@
                     "withinCutoff": false
                 }
             }</preference>
+            <preference preference-id="productSharingConfigs">{
+                "gap":{
+                    "facebook": {
+                        "enabled": true,
+                        "baseUrl": "https://www.facebook.com/"
+                        },
+                    "twitter": {
+                        "enabled": true,
+                        "baseUrl": "https://twitter.com/"
+                    },
+                    "line": {
+                        "enabled": true,
+                        "baseUrl": "https://social-plugins.line.me/"
+                    },
+                    "enableSocialSharing":true
+                },
+                "br":{
+                    "facebook": {
+                        "enabled": true,
+                        "baseUrl": "https://www.facebook.com/"
+                    },
+                    "twitter": {
+                        "enabled": true,
+                        "baseUrl": "https://twitter.com/"
+                    },
+                    "line": {
+                        "enabled": true,
+                        "baseUrl": "https://social-plugins.line.me/"
+                    },
+                    "enableSocialSharing":false
+                }
+                }
+                </preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
             <preference preference-id="listPriceDefault">{
                 "gap": "jp-gap-standard-yen",

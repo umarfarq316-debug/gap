@@ -6270,6 +6270,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="productSharingConfigs">
+                <display-name xml:lang="x-default">Product sharing configs</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="storeLookupMaxDistance">
                 <display-name xml:lang="x-default">Store Lookup Max Distance</display-name>
                 <description xml:lang="x-default">Store Lookup Max Distance</description>
@@ -6513,6 +6519,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncMarketingFlagsConfig"/>
                 <attribute attribute-id="brandSpecificPreferences"/>
                 <attribute attribute-id="returnPortalUrl"/>
+                <attribute attribute-id="productSharingConfigs"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
