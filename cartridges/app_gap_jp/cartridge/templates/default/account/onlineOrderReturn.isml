@@ -1,7 +1,7 @@
 <div class="card return-portal mt-2 mb-2 card-summary">
     <div class="returns-label bxsh-bottom">
         <div class="reload-icon-section">
-            <div class="reload"></div>
+            <i class="svg-icon svg-bg-icon-refresh"></i>
         </div>
         <isprint value="${Resource.msg('label.returns','account',null)}" encoding="on" />
     </div>

@@ -294,11 +294,17 @@
         .reload-icon-section {
             background-color: $prussian-blue;
             border-radius: rem-calc(100);
-            padding: rem-calc(4);
+            padding-top: rem-calc(6);
+            padding-left: rem-calc(5);
             width: rem-calc(32);
             height: rem-calc(32);
             margin-right: rem-calc(8);
             -webkit-transform: rotate(260deg);
+            transform: scaleX(-1);
+
+            .svg-bg-icon-refresh {
+                width: rem-calc(26);
+            }
 
             .reload {
                 position: relative;
