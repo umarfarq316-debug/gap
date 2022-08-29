@@ -90,7 +90,7 @@ module.exports = {
 
             // checks if address is selected from the address book and add addressID to the form data
             // the address fields will be validated only if the address is not selected from the address book
-            if (!$("#paymentAddressSelector option:selected").is(":disabled")) {
+            if (!$("#paymentAddressSelector option:selected").is(":disabled") && $("#paymentAddressSelector").val()) {
                 formData+= "&addressId=" + $("#paymentAddressSelector").val().replace("ab_", "");
             }
 

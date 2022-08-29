@@ -12,7 +12,7 @@
             </div>
             <!-- Rows for Credit Cards -->
             <isloop items="${pdict.paymentInstruments}" var="paymentInstrument" status="paymentLoop">
-                <div class="payment-method justify-content-center ${paymentInstrument.isDefaultPayment ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
+                <div class="payment-method justify-content-center ${paymentLoop.first ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
                     <isif condition="${paymentInstrument.isDefaultPayment}">
                         <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
                             <h2 class="card-header-custom email-title text-start w-100">

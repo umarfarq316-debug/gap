@@ -169,7 +169,7 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, payment
         type: paymentCard ? paymentCard.custom.gapTechID : "",
         expirationMonth: StringUtils.formatNumber(creditCardFields.expirationMonth.value, "00"),
         expirationYear: creditCardFields.expirationYear.value || "",
-        isDefault: creditCardFields.defaultPayment || false,
+        default: creditCardFields.defaultPayment || false,
         billingAddress: {
             firstName: addressFields.firstName.value || "",
             lastName: addressFields.lastName.value || "",
@@ -180,7 +180,7 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, payment
             state: addressHelper.getPrefectureCode(addressFields),
             countryCode: countryCode,
             dayPhone: addressFields.phone.value || "",
-            isGuest: !customer.raw.authenticated
+            guest: !customer.raw.authenticated
         }
     } : {};
 }
@@ -254,7 +254,7 @@ function getCreditCardsListObj(creditCardsList) {
                 creditCardExpirationMonth: card.expirationMonth,
                 creditCardExpirationYear: card.expirationYear,
                 UUID: card.id,
-                isDefaultPayment: card.isDefault,
+                isDefaultPayment: card.default,
                 billingAddress: getBillingAddressObj(card),
                 cardTypeImage: {
                     src: URLUtils.staticURL("/images/icons/" + card.type.toLowerCase().replace(/\s/g, "") + ".svg"),
@@ -337,8 +337,8 @@ function updateCreditCard(req, addressFields) {
             && !empty(addressID) && !empty(UUID)) {
             // Credit card object to send to save credit card service call
             var creditCardObj = {
-                isDefault: req.form.defaultPayment == "true" || false,
-                expirationMonth: expirationMonth,
+                default: req.form.defaultPayment == "true" || false,
+                expirationMonth: StringUtils.formatNumber(expirationMonth, "00"),
                 expirationYear: expirationYear,
                 billingAddress: {
                     firstName: addressFields.firstName.value || "",
@@ -350,7 +350,7 @@ function updateCreditCard(req, addressFields) {
                     state: addressHelper.getStateCode(addressFields.states.stateCode.value),
                     countryCode: countryCode,
                     dayPhone: addressFields.phone.value || session.forms.billing.contactInfoFields.phone.value,
-                    isGuest: !req.currentCustomer.raw.authenticated
+                    guest: !req.currentCustomer.raw.authenticated
                 }
             };
 
