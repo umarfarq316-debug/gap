@@ -1,5 +1,5 @@
 "use strict";
-var focusHelper = require("../components/focus");
+var focusHelper = require("base/components/focus");
 
 /**
  * Retrieves the relevant pid value

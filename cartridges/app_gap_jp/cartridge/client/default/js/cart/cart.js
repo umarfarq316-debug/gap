@@ -3,6 +3,7 @@
  * @module cart.js
  * module contains UI logic for cart pages
  */
+var base = require("../product/base");
 var toggleElement = require("../components/toggleElement");
 
 module.exports = function () {
@@ -107,4 +108,15 @@ module.exports = function () {
             $(".result-error").text(formatedValue);
         }
     });
+
+    base.selectAttribute();
+    base.colorAttribute();
+    base.removeBonusProduct();
+    base.selectBonusProduct();
+    base.enableBonusProductSelection();
+    base.showMoreBonusProducts();
+    base.addBonusProductsToCart();
+    base.focusChooseBonusProductModal();
+    base.trapChooseBonusProductModalFocus();
+    base.onClosingChooseBonusProductModal();
 };
