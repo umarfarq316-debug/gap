@@ -1,0 +1,36 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+
+.product-detail {
+    .product-carousel {
+        border: 0;
+        margin-bottom: rem-calc(24);
+        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+        padding-top: rem-calc(8);
+
+        .slick-list {
+            padding-left: 0;
+        }
+    }
+
+    .recommendations-title {
+        color: $nero;
+        font-size: rem-calc(23);
+        line-height: rem-calc(32);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem-calc(32);
+            line-height: rem-calc(40);
+        }
+    }
+
+    .recommendations {
+        &:nth-child(2) {
+            box-shadow: none;
+        }
+    }
+}

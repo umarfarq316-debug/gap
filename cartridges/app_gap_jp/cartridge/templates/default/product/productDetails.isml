@@ -1,16 +1,20 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+
 <isdecorate template="common/layout/page">
 
     <isscript>
         var assets = require("*/cartridge/scripts/assets");
+        var brandID = brandHelper.getActiveBrandId();
+
         assets.addJs("/js/productDetail.js");
-        assets.addCss("/css/product/detail.css");
+        assets.addCss("/css/product/pdp-" + brandID + ".css");
     </isscript>
 
     <isset name="product" value="${pdict.product}" scope="page" />
     <isset name="isQuickView" value="${false}" scope="page" />
     <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
     <isobject object="${product.raw}" view="detail">
-        <div class="container product-detail product-wrapper" data-pid="${product.id}">
+        <div class="container product-detail product-wrapper g-0" data-pid="${product.id}">
             <div class="row">
                 <div class="col-12">
                     <!--Breadcrumbs-->
@@ -136,15 +140,17 @@
                 <isinclude template="product/components/socialIcons" />
             </div>
 
-            <div>
-                <isslot id="cts-recommendations-m" description="Complete the set products" context="global" context-object="${pdict.product.raw}" />
-            </div>
-
             <isset name="loopState" value="${{count: 1}}" scope="page" />
             <isinclude template="product/components/descriptionAndDetails" />
 
             <div class="recommendations">
-                <isslot id="product-recommendations-m" description="Recommended products" context="global" context-object="${pdict.product.raw}" />
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
+                    <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
+                <iselse>
+                    <isslot id="product-recommendations-recently-viewed-br" context="global" description="Recently viewed products for BR PDP" context-object="${pdict.product.raw}" />
+                    <isslot id="product-recommendations-liked-br" context="global" description="Liked products for BR PDP" context-object="${pdict.product.raw}" />
+                </isif>
             </div>
         </div>
     </isobject>

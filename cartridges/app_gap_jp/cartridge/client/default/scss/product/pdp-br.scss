@@ -1,0 +1,14 @@
+@import "pdp-common";
+@import "~base/product/detail";
+@import "../br/variables";
+
+.product-detail {
+    .product-carousel {
+        box-shadow: none;
+
+        .recommendations-title {
+            font-family: $font-primary;
+            color: $ivory;
+        }
+    }
+}

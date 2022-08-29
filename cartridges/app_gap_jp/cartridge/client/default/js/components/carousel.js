@@ -38,7 +38,7 @@ function watchEinsteinRecommendations() {
 function glideSlider() {
     $(".glide-slides").each(function () {
         var slideContainer = $(this).closest(".product-carousel");
-        $(this).slick({
+        $(this).not(".slick-initialized").slick({
             infinite: false,
             mobileFirst: true,
             dots: slideContainer.data("dots") != undefined,
