@@ -14,13 +14,15 @@
                 <isif condition="${pdict.categories}">
                     <isloop items="${pdict.categories}" var="category">
                         <isif condition="${category.subCategories}">
-                            <li class="nav-item dropdown main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
-                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                            <li class="nav-item d-flex justify-content-between dropdown main-nav-link ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" role="button"  aria-haspopup="true" aria-expanded="false" tabindex="0">
                                     <span>
                                         <isprint value="${category.name}" />
                                     </span>
-                                    <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
                                 </a>
+                                <span class="dropdown-toggle" data-toggle="dropdown">
+                                    <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
+                                </span>
                                 <isset name="menuItem" value="${category}" scope="page" />
                                 <isinclude template="components/header/menuItem" />
                             </li>
