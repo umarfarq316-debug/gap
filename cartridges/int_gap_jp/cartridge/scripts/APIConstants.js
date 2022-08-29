@@ -21,6 +21,7 @@ module.exports = {
     PLACE_ORDER_SERVICE: "gaptech.place.order.post",
     CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
     CC_SAVE_SERVICE: "gaptech.profile.cards.all.post",
+    CUSTOMER_CREDENTIALS: "gaptech.profile.customer.credentials",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",

@@ -67,6 +67,12 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.profile.customer.credentials">
+        <url>https://stage.api.gap.com/commerce/customer-credentials/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.credentials.https.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -268,6 +274,16 @@
         </custom-attributes>
     </service-profile>
 
+    <service-profile service-profile-id="gaptech.profile.customer.credentials.profile">
+        <timeout-millis>7000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>3</cb-calls>
+        <cb-millis>10000</cb-millis>
+    </service-profile>
+
     <service service-id="gaptech.credentials.https.post">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
@@ -464,6 +480,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.cards.all.post.profile</profile-id>
         <credential-id>gaptech.profile.customers.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.profile.customer.credentials">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>customer-credentials</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.profile.customer.credentials.profile</profile-id>
+        <credential-id>gaptech.profile.customer.credentials</credential-id>
     </service>
 
 </services>

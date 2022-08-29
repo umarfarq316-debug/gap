@@ -1,6 +1,7 @@
 "use strict";
 
 var forms = require("./forms");
+var account = require("../account/account");
 
 /**
  * Validate whole form. Requires `this` to be set to form object
@@ -100,6 +101,10 @@ module.exports = {
                     var form = $(this).closest("form");
                     forms.displayMessage(form, false, validationMessage, form.find("button"));
                 }
+                if (account && $(this).hasClass("has-password-rules")) {
+
+                    account.validatePasswordRules(this);
+                }
                 $(this).parents(".form-group").find(".invalid-feedback").text(validationMessage);
             }
         });
@@ -110,6 +115,10 @@ module.exports = {
             if (this.validity.valid) {
                 $(this).removeClass("is-invalid");
                 $(this).parents(".form-group").find(".invalid-feedback").text("");
+            }
+            if (account && $(this).hasClass("has-password-rules")) {
+
+                account.validatePasswordRules(this);
             }
         });
     },

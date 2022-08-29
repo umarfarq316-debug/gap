@@ -15,6 +15,51 @@ function getAttributeValue(obj, attribute) {
     return null;
 }
 
+/**
+ * Search recursively in object based on keys
+ *
+ * @param obj {Object}
+ * @param key {String} String of several keys separated with dot
+ * @return {Object} Object or string in obj
+ *
+ * Example :
+ *      obj = {
+ *          "a" : {
+ *              "b" : 12
+ *          }
+ *      }
+ *      key = "a.b"
+ *      return 12
+ */
+function safeGet(obj, key) {
+    function safeGetRec(_obj, _keys) {
+        if (!_keys || _keys.length == 0 || !_obj) {
+            return typeof _obj == "function" ? _obj() : _obj;
+        } else {
+            if (_keys[0] in _obj) {
+                var parent = _obj;
+                _obj = _obj[_keys[0]];
+            } else {
+                return undefined;
+            }
+            return safeGetRec(
+                typeof _obj == "function" ? _obj.call(parent) : _obj, _keys.slice(1)
+            );
+        }
+    }
+
+    if (!obj || !key) {
+        return undefined;
+    }
+
+    var keys = key.split(/[.[]()]+/i);
+    keys = keys.filter(function (_key) {
+        return _key.length > 0 ;
+    });
+    return safeGetRec(obj, keys);
+}
+
 module.exports = Object.assign((module.superModule || {}), {
-    getAttributeValue: getAttributeValue
+    getAttributeValue: getAttributeValue,
+    safeGet: safeGet
 });

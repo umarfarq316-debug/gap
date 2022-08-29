@@ -5,6 +5,9 @@ const Logger = require("dw/system/Logger");
 
 // Script module includes
 const APIConstants = require("*/cartridge/scripts/APIConstants");
+const brandHelper = require("*/cartridge/scripts/helpers/brand");
+const preferences = require("*/cartridge/scripts/helpers/preference");
+const JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 /**
  * This method builds the HTTP call to get profile service and returns the user profile
@@ -70,7 +73,48 @@ function updateUserProfile(profileObj) {
     }
 }
 
+/**
+ * This method builds the HTTP call to update password service
+ *
+ * @param {Object} result - This object contains old and new passwords
+ * @returns {Object}
+ */
+function updateUserPassword(result) {
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+    var activeBrandID = brandHelper.getActiveBrandId();
+    var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
+    var locale = require("dw/system/Site").getCurrent().defaultLocale;
+
+    try {
+        // HTTP service call
+        return GapServicesManager.post(APIConstants.CUSTOMER_CREDENTIALS)
+            .setPath(AuthHelper.getExternalCustomerID())
+            .setHeaders({
+                "X-HTTP-Method-Override": APIConstants.HTTPMethodPATCH,
+                "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+                "Authorization": "Bearer " + AuthHelper.getOAuthAccessToken()
+            })
+            .send({
+                body: {
+                    oldPassword: result.currentPassword,
+                    newPassword: result.newPassword,
+                    brandCode: brandCodeMap[activeBrandID],
+                    locale: locale
+                }
+            });
+    } catch (err) {
+        Logger.error(err);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
 module.exports = {
     getUserProfile: getUserProfile,
-    updateUserProfile: updateUserProfile
+    updateUserProfile: updateUserProfile,
+    updateUserPassword: updateUserPassword
 };

@@ -336,6 +336,113 @@ server.replace(
         return next();
     }
 );
+/**
+ * Account-SavePassword : The Account-SavePassword endpoint is the endpoit that handles changing the shopper's password
+ * @name Base/Account-SavePassword
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.validateAjaxRequest
+ * @param {httpparameter} - dwfrm_profile_login_currentpassword - Input field for the shopper's current password
+ * @param {httpparameter} - dwfrm_profile_login_newpasswords_newpassword - Input field for the shopper's new password
+ * @param {httpparameter} - dwfrm_profile_login_newpasswords_newpasswordconfirm - Input field for the shopper to confirm their new password
+ * @param {httpparameter} - csrf_token - hidden input field CSRF token
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.replace(
+    "SavePassword",
+    server.middleware.https,
+    csrfProtection.validateAjaxRequest,
+    function (req, res, next) {
+        var Resource = require("dw/web/Resource");
+        var URLUtils = require("dw/web/URLUtils");
 
+        var formErrors = require("*/cartridge/scripts/formErrors");
+
+        var profileForm = server.forms.getForm("profile");
+        var newPasswords = profileForm.login.newpasswords;
+
+        // form validation
+        if (newPasswords.newpassword.value !== newPasswords.newpasswordconfirm.value) {
+            profileForm.valid = false;
+            newPasswords.newpassword.valid = false;
+            newPasswords.newpasswordconfirm.valid = false;
+            newPasswords.newpasswordconfirm.error =
+                Resource.msg("error.message.mismatch.newpassword", "forms", null);
+        }
+
+        var result = {
+            currentPassword: profileForm.login.currentpassword.value,
+            newPassword: newPasswords.newpassword.value,
+            newPasswordConfirm: newPasswords.newpasswordconfirm.value,
+            profileForm: profileForm
+        };
+
+        if (profileForm.valid) {
+            res.setViewData(result);
+            this.on("route:BeforeComplete", function () {
+
+                var profileServices = require("*/cartridge/scripts/services/ProfileServices");
+                var formInfo = res.getViewData();
+                var status = profileServices.updateUserPassword(result);
+
+                if (status.error) {
+                    var object = require("*/cartridge/scripts/util/object");
+                    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+                    var errorObj = object.safeGet(status.error, "message");
+                    formInfo.profileForm.login.currentpassword.valid = false;
+                    formInfo.profileForm.login.currentpassword.error =
+                        JSONHelper.parse(errorObj).userMessage || Resource.msg("error.message.currentpasswordnomatch", "forms", null);
+
+                    delete formInfo.currentPassword;
+                    delete formInfo.newPassword;
+                    delete formInfo.newPasswordConfirm;
+                    delete formInfo.profileForm;
+
+                    res.json({
+                        success: false,
+                        fields: formErrors.getFormErrors(profileForm)
+                    });
+                } else {
+                    delete formInfo.currentPassword;
+                    delete formInfo.newPassword;
+                    delete formInfo.newPasswordConfirm;
+                    delete formInfo.profileForm;
+
+                    res.json({
+                        success: true,
+                        redirectUrl: URLUtils.url("Account-ShowPasswordSuccess").toString()
+                    });
+                }
+            });
+        } else {
+            res.json({
+                success: false,
+                fields: formErrors.getFormErrors(profileForm)
+            });
+        }
+        return next();
+    }
+);
+
+/**
+ * Account-ShowPasswordSuccess : The Account-ShowPasswordSuccess GET endpoint displays success message on password reset
+ * @name Base/Account-ShowPasswordSuccess
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - Token - SFRA utilizes this token to retrieve the shopper
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get("ShowPasswordSuccess", server.middleware.https, consentTracking.consent, function (req, res, next) {
+    res.render("account/passwordSuccessPage");
+
+    next();
+});
 
 module.exports = server.exports();

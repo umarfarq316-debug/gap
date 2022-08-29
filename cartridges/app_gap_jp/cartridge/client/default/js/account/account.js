@@ -58,5 +58,27 @@ module.exports = {
                 });
             }
         });
+    },
+    /**
+     * @method validatePasswordRules
+     * @description This method validate password rules
+     * @param {Object} $ - jQuery
+     */
+    validatePasswordRules: function (thisElement) {
+        var $pwdRuleContainer = $(".pwd-rule-container");
+        if ($pwdRuleContainer.length) {
+            var pwd = thisElement.value;
+            $pwdRuleContainer.find("span").removeClass("show-warning");
+            //8 to 24 characters
+            (pwd.length >= 8 && pwd.length <= 24) ? $pwdRuleContainer.find(".pwd-rule-length").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-length").addClass("show-warning");
+            //A number
+            pwd.match("[0-9]") ? $pwdRuleContainer.find(".pwd-rule-number").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-number").addClass("show-warning");
+            //A lowercase letter
+            pwd.match("[a-z]") ? $pwdRuleContainer.find(".pwd-rule-lower").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-lower").addClass("show-warning");
+            //An uppercase letter
+            pwd.match("[A-Z]") ? $pwdRuleContainer.find(".pwd-rule-upper").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-upper").addClass("show-warning");
+            //A special character
+            pwd.match("[#?!@$%^*-]") ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
+        }
     }
 };

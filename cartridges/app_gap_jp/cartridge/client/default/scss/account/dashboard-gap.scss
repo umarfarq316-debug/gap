@@ -1,7 +1,9 @@
 @import "dashboard-common";
 @import "payment";
+@import "password";
 @import "address";
 @import "../checkout/checkout-shipping";
+@import "register";
 @import "account-modals";
 
 .payment-form {

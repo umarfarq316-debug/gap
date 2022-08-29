@@ -187,9 +187,13 @@
     }
 
     .card-header-custom {
-        font-size: rem-calc(19);
+        font-size: rem-calc(16);
         line-height: rem-calc(32);
         color: $tundora;
+
+        @include media-breakpoint-up(md) {
+            font-size: rem-calc(19);
+        }
     }
 
     .card-header-custom {
