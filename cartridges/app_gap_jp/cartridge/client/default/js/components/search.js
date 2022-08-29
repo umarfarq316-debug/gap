@@ -260,6 +260,14 @@ module.exports = function () {
         }
     });
 
+    //Display default suggestions on cancel icon click
+    $(".header-search-input").on("click input", function () {
+        if (!$(this).val()) {
+            $(".suggestions-wrapper-static").removeClass("d-none");
+            $(".suggestions-wrapper").empty();
+        }
+    });
+
     $(".svg-icon-search").on("click", function (e) {
         // submit the search form on click of search icon
         e.preventDefault();
