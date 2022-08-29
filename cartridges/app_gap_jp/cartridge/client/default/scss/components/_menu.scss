@@ -27,6 +27,14 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
                 ~ .btn-close-placeholder {
                     display: flex;
+                    background-color: $nero;
+                    height: rem-calc(50);
+                    top: 0;
+
+                    .svg-icon-close {
+                        position: absolute;
+                        top: rem-calc(13);
+                    }
                 }
             }
         }
@@ -335,6 +343,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     .svg-icon-close {
         path {
             stroke: $white;
+        }
+
+        g {
+            display: inline-block;
         }
     }
 }
