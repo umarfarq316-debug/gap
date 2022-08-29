@@ -29,15 +29,15 @@ var formatUtil = require("*/cartridge/scripts/util/formatting");
  * @function getAuthValidationCode
  *
  * @description Returns the validation code from the given payment authorization object.
- * @param {Object} paymentAuthorization
+ * @param {Object} transactionDetails
  * @returns
  */
-function getAuthValidationCode(paymentAuthorization) {
-    var validationCodeKey = Object.keys(paymentAuthorization.details).filter(function (key) {
+function getAuthValidationCode(transactionDetails) {
+    var validationCodeKey = Object.keys(transactionDetails).filter(function (key) {
         return key.toLowerCase().indexOf("validationcode") > -1;
     });
 
-    return validationCodeKey.length ? paymentAuthorization.details[validationCodeKey[0]] : "";
+    return validationCodeKey.length ? transactionDetails[validationCodeKey[0]] : "";
 }
 
 /**
@@ -49,6 +49,7 @@ function getAuthValidationCode(paymentAuthorization) {
  * @returns {OrderManager}
  */
 function OrderManager(order) {
+    var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
@@ -79,7 +80,12 @@ function OrderManager(order) {
     this.brandCodes = JSONHelper.parse(brandCodeMap);
     this.defaultBrandCode = Enums.Brand.BRAND_CODE_DEFAULT;
     this.fraudValidation = Enums.CC_FRAUD_VALIDATION_CODE;
-    this.logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
+    this.logger = {
+        error: function (err) {
+            Logger.error("\rError while submitting order ({0}) to OMS" +
+                         "\r{1} : {2}", order.orderNo, err.message, err.stack);
+        }
+    };
 
     return this;
 }
@@ -100,7 +106,7 @@ OrderManager.prototype = {
 
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
 
             return {
                 error: error
@@ -169,7 +175,7 @@ OrderManager.prototype = {
                 ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
 
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
         }
 
         return header;
@@ -250,7 +256,7 @@ OrderManager.prototype = {
             };
 
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
 
             return {};
         }
@@ -330,7 +336,7 @@ OrderManager.prototype = {
             };
 
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
 
             return {};
         }
@@ -390,8 +396,10 @@ OrderManager.prototype = {
             lineCharge.chargeCategory = chargeCategory;
             lineCharge.chargeId = promotionID.length > 9 ? promotionID.substring(0, 9) : promotionID;
             lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-            lineCharge.chargeDesc = promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
-            lineCharge.awardId = "awardID" in promotion.custom && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+            lineCharge.chargeDesc = !empty(promotionDescription) && !empty(promotionDescription.markup)
+                            && promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
+            lineCharge.awardId = !empty(promotion) && "awardID" in promotion.custom
+                            && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
             lineCharge.chargePerUnit = Math.abs(priceAdjustment.getPriceValue());
             lineCharge.discountType = discountType;
 
@@ -442,7 +450,7 @@ OrderManager.prototype = {
             headerPrice.headerTaxes = headerTaxes;
 
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
         }
 
         return headerPrice;
@@ -488,7 +496,7 @@ OrderManager.prototype = {
             }
 
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
         }
 
         return headerPromotions;
@@ -550,7 +558,8 @@ OrderManager.prototype = {
 
                 // Awards/Discounts applied
                 var awards = [{
-                    awardId : "awardID" in promotion.custom && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promoID,
+                    awardId :  !empty(promotion) && "awardID" in promotion.custom
+                                && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promoID,
                     awardType : awardType,
                     awardDescription : callOutMessage ? callOutMessage.toString() : "",
                     awardAmount : Math.abs(priceAdjustment.getPriceValue()),
@@ -574,7 +583,7 @@ OrderManager.prototype = {
             }
 
         } catch (error) {
-            this.logger.error(error.message + ":" + error.stack);
+            this.logger.error(error);
         }
     },
 
@@ -654,7 +663,7 @@ OrderManager.prototype = {
             }
 
         } catch (error) {
-            this.logger.error(error.message + " : " + error.stack);
+            this.logger.error(error);
         }
 
         return paymentInfo;
@@ -713,7 +722,7 @@ OrderManager.prototype = {
                 }
 
                 if (!empty(transactionDetails)) {
-                    var validationCode = getAuthValidationCode(paymentAuthorization);
+                    var validationCode = getAuthValidationCode(transactionDetails);
                     ccAuth.validationCode = validationCode;
                 }
 
@@ -722,7 +731,7 @@ OrderManager.prototype = {
                 }
             }
         } catch (error) {
-            this.logger.error(error.message + " : " + error.stack);
+            this.logger.error(error);
         }
 
         authorizations.push(ccAuth);

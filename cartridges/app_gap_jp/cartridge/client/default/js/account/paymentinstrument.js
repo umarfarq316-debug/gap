@@ -46,33 +46,35 @@ module.exports = {
                 addressID: $(this).data("addressId")
             });
 
-            $(".delete-confirmation-btn").on("click", function (f) {
-                f.preventDefault();
+            $(".delete-confirmation-btn")
+                .off("click") // remove event handlers if any, that were attached previously.
+                .on("click", function (f) {
+                    f.preventDefault();
 
-                $.spinner().start();
-                $(".remove-payment").trigger("payment:remove", f);
+                    $.spinner().start();
+                    $(".remove-payment").trigger("payment:remove", f);
 
-                // make a ajax call to delete the payment instrument
-                // if payment removed successfully, the page gets re-rendered with updated payment list
-                // else display the error message.
-                $.ajax({
-                    url: url,
-                    type: "get",
-                    success: function (data) {
-                        if (data.error) {
-                            handleError(data.message);
-                        } else {
-                            $(".paymentInstruments").empty().html($(data).find(".paymentInstruments").html());
+                    // make a ajax call to delete the payment instrument
+                    // if payment removed successfully, the page gets re-rendered with updated payment list
+                    // else display the error message.
+                    $.ajax({
+                        url: url,
+                        type: "get",
+                        success: function (data) {
+                            if (data.error) {
+                                handleError(data.message);
+                            } else {
+                                $(".paymentInstruments").empty().html($(data).find(".paymentInstruments").html());
+                            }
+
+                            $.spinner().stop();
+                        },
+                        error: function (err) {
+                            handleError(err.message);
+                            $.spinner().stop();
                         }
-
-                        $.spinner().stop();
-                    },
-                    error: function (err) {
-                        handleError(err.message);
-                        $.spinner().stop();
-                    }
+                    });
                 });
-            });
         });
     },
 
