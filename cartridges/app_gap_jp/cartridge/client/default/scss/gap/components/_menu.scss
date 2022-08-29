@@ -42,14 +42,9 @@
             .nav-link {
                 color: $tundora;
                 font-weight: 400;
-                width: 100%;
 
                 @include media-breakpoint-up(lg) {
                     color: $nero;
-        
-                    ~ .dropdown-toggle {
-                        display: none;
-                    }
                 }
             }
         }
