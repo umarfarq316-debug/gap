@@ -50,7 +50,8 @@ module.exports = {
                 // exact match
                 return {
                     valid : true,
-                    originalAddress: addressObj
+                    originalAddress: addressObj,
+                    addressVerifiedStatus: !empty(resultObj) && !empty(resultObj.normalizedAddress) ? resultObj.normalizedAddress.verificationStatus : Enums.AVS_STATUS.NotVerified
                 };
             default:
                 return {

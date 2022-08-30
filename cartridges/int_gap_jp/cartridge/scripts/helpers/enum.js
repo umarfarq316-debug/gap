@@ -56,6 +56,9 @@ module.exports = {
     },
     AVS_STATUS: {
         Verified: "VERIFIED",
-        NotVerified: "NOT_VERIFIED"
+        NotVerified: "NOT_VERIFIED",
+        UserVerified: "USER_VERIFIED",
+        AvsVerified: "AVS_VERIFIED",
+        AvsServiceDown: "AVS_SERVICE_DOWN"
     }
 };

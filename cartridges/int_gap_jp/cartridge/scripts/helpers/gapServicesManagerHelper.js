@@ -155,7 +155,6 @@ function getLogMessageForSaveUserProfileService(profile) {
  */
 function filterLogMessageByService(msg, serviceName) {
     var APIConstants = require("*/cartridge/scripts/APIConstants");
-    var addresses;
 
     var msgObj = JSONHelper.parse(msg);
 
@@ -169,9 +168,8 @@ function filterLogMessageByService(msg, serviceName) {
             break;
         case APIConstants.ADDRESSES_GET_SERVICE:
             // Filters response object for get addresses service
-            if (msgObj && msgObj.addresses) {
-                addresses = msgObj.addresses.length ? msgObj.addresses : [msgObj.addresses];
-                return getLogMessageForGetAddressesService(addresses);
+            if (msgObj.length > 0 && msgObj[0].firstName) {
+                return getLogMessageForGetAddressesService(msgObj);
             }
 
             break;

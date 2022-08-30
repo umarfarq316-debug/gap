@@ -381,6 +381,13 @@ function getSaveAddressInvalidFields(errorCode) {
 function getSaveAddressObj(addressForm, addressType, customer, addressVerifiedStatus) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
+    if (addressVerifiedStatus) {
+        // Address Verification service returns VERIFIED value but Save Address service accepts USER_VERIFIED value
+        addressVerifiedStatus = addressVerifiedStatus === Enums.AVS_STATUS.Verified ? Enums.AVS_STATUS.UserVerified : addressVerifiedStatus;
+    } else {
+        addressVerifiedStatus = Enums.AVS_STATUS.NotVerified;
+    }
+
     return !empty(addressForm) ? {
         firstName: addressForm.firstName.value || "",
         lastName: addressForm.lastName.value || "",
@@ -395,7 +402,7 @@ function getSaveAddressObj(addressForm, addressType, customer, addressVerifiedSt
         dayPhone: addressForm.phone.value || "",
         isGuest: !customer.raw.authenticated,
         defaultAddress: addressForm.defaultAddress.value || false,
-        addressVerifiedStatus: addressVerifiedStatus || Enums.AVS_STATUS.NotVerified,
+        addressVerifiedStatus: addressVerifiedStatus,
         addressId: addressForm.addressId.value || ""
     } : {};
 }
