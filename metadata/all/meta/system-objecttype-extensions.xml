@@ -3240,9 +3240,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="fit">
                 <display-name xml:lang="x-default">Fit</display-name>
-                <display-name xml:lang="ja-JP">フィット</display-name>
                 <type>string</type>
-                <localizable-flag>true</localizable-flag>
+                <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>true</visible-flag>
@@ -3330,6 +3329,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncBoutiqueTags">
+                <display-name xml:lang="x-default">gapIncBoutiqueTags</display-name>
+                <description xml:lang="x-default">gapIncBoutiqueTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncCare">
                 <display-name xml:lang="x-default">Care instructions</display-name>
                 <description xml:lang="x-default">Displayed at PDP Materials &amp; Care Tab Details Tab</description>
@@ -3338,6 +3349,30 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncCategoryGroupTags">
+                <display-name xml:lang="x-default">gapIncCategoryGroupTags</display-name>
+                <description xml:lang="x-default">gapIncCategoryGroupTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncCategoryTags">
+                <display-name xml:lang="x-default">gapIncCategoryTags</display-name>
+                <description xml:lang="x-default">gapIncCategoryTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
@@ -3427,6 +3462,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="gapIncItemGiftWrappable">
                 <display-name xml:lang="x-default">gapIncItemGiftWrappable</display-name>
                 <description xml:lang="x-default">gapIncItemGiftWrappable</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncItemIsHazmat">
+                <display-name xml:lang="x-default">gapIncItemIsHazmat</display-name>
+                <description xml:lang="x-default">gapIncItemIsHazmat</description>
                 <type>boolean</type>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -3557,6 +3603,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncProductTypeTags">
+                <display-name xml:lang="x-default">gapIncProductTypeTags</display-name>
+                <description xml:lang="x-default">gapIncProductTypeTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncSEOPageTitle">
                 <display-name xml:lang="x-default">gapIncSEOPageTitle</display-name>
                 <description xml:lang="x-default">gapIncSEOPageTitle</description>
@@ -3606,6 +3664,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncStyleTags">
+                <display-name xml:lang="x-default">gapIncStyleTags</display-name>
+                <description xml:lang="x-default">gapIncStyleTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncVideoThumbnail">
                 <display-name xml:lang="x-default">Video Thumbnail</display-name>
                 <description xml:lang="x-default">Used for PDP alternate view video thumbnail</description>
@@ -3631,6 +3701,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapInccollarTags">
+                <display-name xml:lang="x-default">gapInccollarTags</display-name>
+                <description xml:lang="x-default">gapInccollarTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncfitTags">
                 <display-name xml:lang="x-default">gapIncfitTags</display-name>
@@ -3690,6 +3772,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncperformanceTags">
+                <display-name xml:lang="x-default">gapIncperformanceTags</display-name>
+                <description xml:lang="x-default">gapIncperformanceTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncreturntypecode">
                 <display-name xml:lang="x-default">return type code</display-name>
                 <description xml:lang="x-default">return type code</description>
@@ -3702,6 +3796,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncriseTags">
+                <display-name xml:lang="x-default">gapIncriseTags</display-name>
+                <description xml:lang="x-default">gapIncriseTags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncsleeve">
                 <display-name xml:lang="x-default">Sleeve</display-name>
@@ -3931,18 +4037,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="isNewtest">
                 <display-name xml:lang="x-default">New Arrival?</display-name>
-                <description xml:lang="x-default">This indicates if the product is a new arrival.</description>
-                <type>boolean</type>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="isOnlineExclusive">
-                <display-name xml:lang="x-default">Online Exclusive</display-name>
-                <description xml:lang="x-default">This indicates if the product is an Online Exclusive. Search Refinement attributes</description>
+                <description xml:lang="x-default">This indiciates if the product is a new arrival.</description>
                 <type>boolean</type>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -4580,50 +4675,11 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="size1">
-                <display-name xml:lang="x-default">size1</display-name>
-                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size1 for men, women and kids products.</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="size1Value">
-                <display-name xml:lang="x-default">size1Value</display-name>
-                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size1Value for men, women and kids products.</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="size2">
                 <display-name xml:lang="x-default">size2</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size2 for men, women and kids products.</description>
                 <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="size2Value">
-                <display-name xml:lang="x-default">size2Value</display-name>
-                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size2Value for men, women and kids products.</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
+                <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -4982,12 +5038,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
                 <display-name xml:lang="ja-JP">ギャップ属性</display-name>
                 <attribute attribute-id="asSeenOnSNS"/>
-                <attribute attribute-id="fit"/>
                 <attribute attribute-id="gapIncBaseColor"/>
                 <attribute attribute-id="gapIncColorMarketingFlag"/>
                 <attribute attribute-id="gapIncLegacyStyleColor"/>
                 <attribute attribute-id="gapIncSizeFacetValues"/>
-                <attribute attribute-id="isOnlineExclusive"/>
                 <attribute attribute-id="isSale"/>
                 <attribute attribute-id="isUnisex"/>
                 <attribute attribute-id="lengthTags"/>
@@ -4996,10 +5050,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="neck"/>
                 <attribute attribute-id="necklineTags"/>
                 <attribute attribute-id="primaryCategoryId"/>
-                <attribute attribute-id="size1"/>
-                <attribute attribute-id="size1Value"/>
-                <attribute attribute-id="size2"/>
-                <attribute attribute-id="size2Value"/>
                 <attribute attribute-id="sizeChartDesc"/>
                 <attribute attribute-id="sizeChartID"/>
                 <attribute attribute-id="sizeValue"/>
@@ -5035,6 +5085,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncItemType"/>
                 <attribute attribute-id="gapIncSEOPageTitle"/>
                 <attribute attribute-id="gapIncSEOProductname"/>
+                <attribute attribute-id="onlineExclusive"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -6379,12 +6430,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="productSharingConfigs">
-                <display-name xml:lang="x-default">Product sharing configs</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="storeLookupMaxDistance">
                 <display-name xml:lang="x-default">Store Lookup Max Distance</display-name>
                 <description xml:lang="x-default">Store Lookup Max Distance</description>
@@ -6628,7 +6673,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncMarketingFlagsConfig"/>
                 <attribute attribute-id="brandSpecificPreferences"/>
                 <attribute attribute-id="returnPortalUrl"/>
-                <attribute attribute-id="productSharingConfigs"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
