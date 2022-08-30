@@ -1,6 +1,6 @@
 <isif condition="${slotcontent.content.length > 0}">
     <isset name="slotCustomAttributes" value="${slotcontent.custom}" scope="page" />
-    <div class="product-carousel recommendations recently-viewed"
+    <div class="product-carousel recommendations recently-viewed d-none"
         data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile.toFixed() : '2'}"
         data-lg-slides="${"carouselSizeDesktop" in slotCustomAttributes ? slotCustomAttributes.carouselSizeDesktop.toFixed() : '4'}"
         data-dots= "true"

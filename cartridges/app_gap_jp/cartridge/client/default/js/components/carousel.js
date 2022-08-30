@@ -53,6 +53,7 @@ function glideSlider() {
                 }
             ]
         });
+        slideContainer.removeClass("d-none");
     });
 }
 
