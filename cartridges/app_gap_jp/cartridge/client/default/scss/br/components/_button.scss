@@ -99,6 +99,10 @@
         }
     }
 
+    &.no-radius {
+        border-radius: none;
+    }
+
     &.arrow-sign,
     &.close-sign,
     &.edit-sign {

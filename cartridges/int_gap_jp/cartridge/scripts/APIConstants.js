@@ -22,6 +22,7 @@ module.exports = {
     CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
     CC_SAVE_SERVICE: "gaptech.profile.cards.all.post",
     CUSTOMER_CREDENTIALS: "gaptech.profile.customer.credentials",
+    ORDER_HISTORY_SERVICE: "gaptech.order.history.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",

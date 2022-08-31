@@ -1,0 +1,52 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+        assets.addJs("/js/orderHistory.js");
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+
+    <div class="container account-page">
+        <!---Breadcrumbs--->
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="col-sm-12 col-md-7 mx-auto">
+            <div class="order-history-head">
+                <h2 class="account-main-title">
+                    <isprint value="${Resource.msg('label.orderhistory','account',null)}" />
+                </h2>
+            </div>
+
+            <isif condition="${!pdict.errorMsg}">
+                <!---Filter Code here--->
+            </isif>
+
+            <div class="row justify-content-center">
+                <div class="api-error-message">
+                    <isif condition="${pdict.errorMsg}">
+                        <isprint value="${pdict.errorMsg}" encoding="on" />
+                    </isif>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="container order-list-container">
+                    <isinclude template="account/order/orderList"/>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <isif condition="${pdict.orders.length > 0 && pdict.hasNextPage && pdict.nextPageLink}">
+                    <div class="col-sm-8 col-md-12 text-center mb-3 mt-2">
+                        <a href="" class="normal next-page-link no-underline text-uppercase btn btn-outline-primary no-radius">
+                            <isprint value="${Resource.msg('link.load.more','account',null)}" encoding="on" />
+                        </a>
+                    </div>
+                </isif>
+
+                <div class="col-sm-8 col-md-12 text-center">
+                    <a href="${URLUtils.url('Account-Show')}" class="normal">
+                        <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="on" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

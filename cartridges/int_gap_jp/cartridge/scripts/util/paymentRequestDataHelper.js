@@ -117,7 +117,7 @@ function getExternalCustomerID(customer, order) {
         externalCustomerID = order.custom.externalCustomerID;
     } else if (customerAuth) { // for the guest user and loggedin users external ID is stored in session
         externalCustomerID = customerAuth.externalCustomerID;
-    } else if (customer.isExternallyAuthenticated() && customer.getExternalProfiles().length > 0) { // this will be rarely used. but added code anyway because will have external customer for loggedin user.
+    } else if (customer && customer.isExternallyAuthenticated() && customer.getExternalProfiles().length > 0) { // this will be rarely used. but added code anyway because will have external customer for loggedin user.
         externalCustomerID = customer.getExternalProfiles()[0].getExternalID();
     } else {
         Logger.error("externalCustomerID not found during payment processing API calls");

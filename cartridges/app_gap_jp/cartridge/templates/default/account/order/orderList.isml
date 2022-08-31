@@ -1,0 +1,14 @@
+<isif condition="${pdict.orders.length > 0}">
+    <isloop items="${pdict.orders}" var="order">
+        <div class="row">
+            <div class="col-xs-12">
+                <isinclude template="account/order/orderHistoryCard"/>
+            </div>
+        </div>
+    </isloop>
+    <div class="d-none order-attributes" data-hasnextpage="${pdict.hasNextPage}" data-nextpagelink = "${pdict.nextPageLink}" data-api-error-message="${pdict.errorMsg}"/>
+<iselse>
+    <div class="row justify-content-center col-xs-12">
+        <isprint value="${Resource.msg("order.history.no.orders.found", "order", "")}" encoding="on" />
+    </div>
+</isif>

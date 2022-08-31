@@ -11,6 +11,8 @@ server.extend(module.superModule);
 var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 
 /**
  * Order-CreateAccount : This endpoint is invoked when a shopper has already placed an Order as a guest and then tries to create an account
@@ -68,4 +70,88 @@ server.replace(
     }
 );
 
+/**
+ * Order-History : This endpoint is invoked to get Order History for the logged in shopper
+ * @name Base/Order-History
+ * @function
+ * @memberof Order
+ * @param {middleware} - consentTracking.consent
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {serverfunction} - get
+ */
+server.replace(
+    "History",
+    consentTracking.consent,
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var OrderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var ordersResult = OrderHelpers.getOrders(
+            req.currentCustomer,
+            req.querystring,
+            req.locale.id
+        );
+
+        var breadcrumbs = [
+            {
+                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            },
+            {
+                htmlValue: Resource.msg("link.header.order.history", "account", null),
+                url: ""
+            }
+        ];
+
+        res.render("account/order/history", {
+            orders: ordersResult.orders,
+            filterValues: ordersResult.filterValues,
+            orderFilter: req.querystring.orderFilter,
+            accountlanding: false,
+            breadcrumbs: breadcrumbs,
+            errorMsg: ordersResult.errorMsg,
+            hasNextPage: ordersResult.hasNextPage,
+            nextPageLink: ordersResult.nextPageLink
+        });
+        next();
+    }
+);
+
+
+/**
+ * Order-Load : This endpoint is invoked to get Order History for the logged in shopper on click for load more button
+ * @name Base/Order-Load
+ * @function
+ * @memberof Order
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {serverfunction} - get
+ */
+server.get(
+    "Load",
+    server.middleware.https,
+    userLoggedIn.validateLoggedInAjax,
+    function (req, res, next) {
+        var OrderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var ordersResult = OrderHelpers.getOrders(
+            req.currentCustomer,
+            req.querystring,
+            req.locale.id
+        );
+
+        res.render("account/order/orderList", {
+            orders: ordersResult.orders,
+            filterValues: ordersResult.filterValues,
+            orderFilter: req.querystring.orderFilter,
+            accountlanding: false,
+            errorMsg: ordersResult.errorMsg,
+            hasNextPage: ordersResult.hasNextPage,
+            nextPageLink: ordersResult.nextPageLink
+        });
+        next();
+    }
+);
 module.exports = server.exports();

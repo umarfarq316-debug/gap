@@ -1,0 +1,3 @@
+<p class="card-info-text m-0">
+    <isprint value="${Resource.msgf('label.orderhistory.shippedto','account', null, order.shippedToFirstName, order.shippedToLastName)}" />
+</p>

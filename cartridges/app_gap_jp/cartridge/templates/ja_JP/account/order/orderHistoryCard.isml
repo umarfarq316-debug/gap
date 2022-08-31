@@ -7,49 +7,84 @@
             </h2>
             <a href="${URLUtils.url('Order-History')}" class="pull-right"  aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">${Resource.msg('link.view','account',null)}</a>
         </div>
-    <iselse>
-        <div class="card-header clearfix">
-            <h3 class="pull-left">${Resource.msg('label.orderhistory.orderno','account',null)} ${order.orderNumber}</h3>
-            <a href="${URLUtils.url('Order-Details', 'orderID', order.orderNumber, 'orderFilter', pdict.orderFilter)}" class="pull-right" aria-label="${Resource.msgf('label.orderhistory.vieworderdetails', 'account', null, order.orderNumber)}">${Resource.msg('link.view','account',null)}</a>
+        <div class="card-body email-card empty-card">
+            <a href="${URLUtils.url('Order-History')}" class="card-link btn plus-sign">
+                <isprint value="${Resource.msg('dashboard.orders.view.link','account',null)}" encoding="on" />
+            </a>
         </div>
-    </isif>
-    <div class="card-body email-card empty-card">
-        <isif condition="${pdict.accountlanding}">
-            <a href="${URLUtils.url('Order-History')}" class="card-link btn plus-sign arrow-sign">${Resource.msg('dashboard.orders.view.link','account',null)}</a>
-        </isif>
-        <isif condition="${!pdict.accountlanding}">
-            <div class="col-4 hidden-xs-down">
-                <img class="img-fluid" src="${order.firstLineItem.imageURL}" alt="${order.firstLineItem.alt}" title="${order.firstLineItem.title}">
+    <iselse>
+        <div class="card-body order-history-card-body pt-0">
+            <div class="card-header card-order-number">
+                <div class="row">
+                    <div class="col-sm-8 col-12">
+                        <p class="card-note m-0">
+                            <isprint value="${Resource.msg('label.orderhistory.orderno','account',null)}" encoding="on" />
+                            <isprint value="${order.orderNo}" encoding="on" />
+                        </p>
+                    </div>
+                </div>
             </div>
-            <div class="col-sm-8 col-12">
-                <p>
-                    ${Resource.msg('label.orderhistory.dateordered','account',null)}
-                    <isprint value="${order.creationDate}"/>
-                </p>
-                <p>
-                    ${Resource.msg('label.orderhistory.orderstatus','account',null)}
-                    <span class="dashboard-order-card-status">${order.orderStatus}</span>
-                </p>
-                <isinclude template="account/order/shippingTitle"/>
+            <div class="card-header card-info-group pt-2">
+                <div class="row">
+                    <div class="col-sm-8 col-12">
+                        <p class="card-info-text m-0">
+                            <isprint value="${Resource.msg('label.orderhistory.dateordered','account',null)}" encoding="on" />
+                            <isprint value="${order.orderDate}"/>
+                        </p>
+                        <isinclude template="account/order/shippingTitle"/>
+                        <p class="card-info-text m-0">
+                            <isprint value="${Resource.msg('label.orderhistory.purchased','account',null)}" encoding="on" />
+                            <isprint value="${order.purchaseMode}" encoding="on" />
+                        </p>
+                    </div>
+                </div>
             </div>
-        </isif>
-    </div>
-    <isif condition="${!pdict.accountlanding}">
-        <div class="card-footer">
-            <div class="row">
+
+            <div class="card-header card-items-quantity pt-2">
                 <div class="col-7 dashboard-order-card-footer-columns card-info-group">
-                    <p>${Resource.msg('label.orderhistory.totalitems','account',null)}</p>
-                    <p class="dashboard-order-card-footer-value">
-                        <isprint value="${order.productQuantityTotal}" formatter="#"/>
+                    <p class="card-note m-0">
+                        <isprint value="${Resource.msg('label.orderhistory.totalitems','account',null)}" encoding="on" />
                     </p>
-                </div>
-                <div class="col-5 dashboard-order-card-footer-columns card-info-group">
-                    <p>${Resource.msg('label.orderhistory.ordertotal','account',null)} </p>
-                    <p class="dashboard-order-card-footer-value">
-                        ${order.priceTotal}
+                    <p class="card-info-text m-0 dashboard-order-card-footer-value">
+                        <isprint value="${order.itemQty}" formatter="#"/>
+                        <isprint value="${Resource.msg('label.orderhistory.items','account',null)}" encoding="on" />
                     </p>
                 </div>
             </div>
+
+            <div class="card-header card-track-parcel pt-2">
+                <div class="tracking-links">
+                    <p class="card-note m-0">
+                        <isprint value="${Resource.msg('label.track.parcel','account',null)}" encoding="on" />
+                    </p>
+                    <isloop items="${order.trackingNumberMap}" var="trackingObj" status="loopstatus">
+                        <a class="card-info-text d-block" href="${trackingObj.link}">
+                            <isprint value="${trackingObj.trackingNumber}" encoding="on" />
+                        </a>
+                    </isloop>
+                </div>
+            </div>
+
+            <div class="card-header pt-2">
+                <div class="row dashboard-order-card-footer-columns card-info-group">
+                    <p class="col-8 card-total-title d-flex align-items-center m-0">
+                        <span class="card-note text-uppercase mb-0 me-1">
+                            <isprint value="${Resource.msg('label.orderhistory.ordertotal','account',null)}" encoding="on" />
+                        </span>
+                        <span>
+                            <isprint value="${Resource.msg('label.orderhistory.ordertotal.tax','account',null)}" encoding="on" />
+                        </span>
+                    </p>
+                    <p class="col-4 text-right card-note m-0 dashboard-order-card-footer-value">
+                        <isprint value="${order.totalOrderValue}" encoding="on" />
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row view-full-order justify-content-center mt-1 mb-4 mx-0">
+            <a href="${URLUtils.https('Order-Details', 'orderID', order.orderNo)}" class="col-10 col-md-11 no-underline text-uppercase btn btn-outline-primary plus-sign arrow-sign no-radius">
+                <isprint value="${Resource.msgf('label.orderhistory.viewfullorder', 'account', null)}" encoding="on" />
+            </a>
         </div>
     </isif>
 </div>

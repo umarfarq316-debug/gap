@@ -1,0 +1,37 @@
+.order-history-card-body {
+    .card-note {
+        font-size: rem-calc(19);
+        line-height: rem-calc(32);
+    }
+
+    .card-info-text {
+        line-height: rem-calc(20);
+    }
+}
+
+.view-full-order {
+    .btn {
+        border-radius: 0;
+        border-color: $nero;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &::after {
+            display: inline-block;
+            position: static;
+            color: $nero;
+            margin-left: rem-calc(13);
+            margin-right: 0;
+            background-image: url($icon-arrow-black-right);
+        }
+    }
+}
+
+.card-items-quantity,
+.card-track-parcel {
+    .card-note {
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+    }
+}

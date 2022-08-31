@@ -68,7 +68,12 @@
     </service-credential>
 
     <service-credential service-credential-id="gaptech.profile.customer.credentials">
-        <url>https://stage.api.gap.com/commerce/customer-credentials/</url>
+        <url>https://stage.api.gap.com/commerce/customer-credentials/</url><user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="gaptech.order.history.post.credentials">
+        <url>https://stage.api.gap.com/commerce/orders-lifecycle/olga/olga-aggregation-service/graphql</url>
         <user-id/>
         <password/>
     </service-credential>
@@ -253,6 +258,16 @@
 
     <service-profile service-profile-id="gaptech.cc.cancel.auth.post.profile">
         <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.order.history.post.profile">
+        <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
         <rate-limit-millis>0</rate-limit-millis>
@@ -469,6 +484,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.cc.cancel.auth.post.profile</profile-id>
         <credential-id>gaptech.cc.cancel.auth.post.credentials</credential-id>
+    </service>
+
+    <service service-id="gaptech.order.history.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>geptech_order_history</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.order.history.post.profile</profile-id>
+        <credential-id>gaptech.order.history.post.credentials</credential-id>
     </service>
 
     <service service-id="gaptech.profile.cards.all.post">
