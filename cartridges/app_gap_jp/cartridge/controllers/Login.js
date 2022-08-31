@@ -10,6 +10,7 @@ server.extend(module.superModule);
 
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var AuthHelper = require("*/cartridge/scripts/login/auth");
 
 /**
  * Login-Show : This endpoint is called to load the login page
@@ -81,16 +82,15 @@ server.replace(
  * @param {serverfunction} - get
  */
 server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent, function (req, res, next) {
-    var oauthLoginFlowMgr = require("dw/customer/oauth/OAuthLoginFlowMgr");
     var Resource = require("dw/web/Resource");
     var oauthProvider = req.querystring.oauthProvider;
 
     if (!empty(oauthProvider)) {
         req.session.privacyCache.set("oauthProvider", oauthProvider); // sets the OAuth provider ID to session.
-        var result = oauthLoginFlowMgr.initiateOAuthLogin(oauthProvider); // builds the external OAuth login url
+        var result = AuthHelper.initiateOAuthLogin(oauthProvider); // builds the external OAuth login url
 
         if (result) { // checks if external login iframe url available and renders iframe.
-            res.redirect(result.location + "&response_mode=form_post");
+            res.redirect(result.location);
 
             return next();
         }
@@ -126,7 +126,6 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var oAuthRedirectEndpoints = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
 
     // script modules
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
@@ -263,7 +262,6 @@ server.post("OAuthGuestReentry", function (req, res, next) {
     var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
 
     // script modules
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
     // Guest OAuth Provider

@@ -60,5 +60,11 @@ module.exports = {
         UserVerified: "USER_VERIFIED",
         AvsVerified: "AVS_VERIFIED",
         AvsServiceDown: "AVS_SERVICE_DOWN"
+    },
+    Customer: {
+        ACCOUNT_TYPE_GUEST: "GUEST",
+        ACCOUNT_TYPE_WEB: "WEB",
+        PROFILE_TYPE_ECOM:"ECOM",
+        ERROR_CODE_PROFILE_EXISTS: 7
     }
 };

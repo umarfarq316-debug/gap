@@ -6650,6 +6650,20 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="removeClientIDFromGuestOauthURL">
+                <display-name xml:lang="x-default">Remove Client ID from Guest Login Iframe URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="removeClientIDFromOauthURL">
+                <display-name xml:lang="x-default">Remove Client ID from Login Iframe URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6702,6 +6716,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapApigeeGuestApiSecret"/>
                 <attribute attribute-id="paymentApiAttributes"/>
                 <attribute attribute-id="profileServiceHeaders"/>
+                <attribute attribute-id="removeClientIDFromGuestOauthURL"/>
+                <attribute attribute-id="removeClientIDFromOauthURL"/>
             </attribute-group>
             <attribute-group group-id="GapVertex">
                 <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>

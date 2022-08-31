@@ -18,10 +18,47 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
 var BrandHelper = require("*/cartridge/scripts/helpers/brand");
 
 var activeBrandID = BrandHelper.getActiveBrandId();
+var marketCode = preferences.getValue("countryCode").value;
 var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
 var brandCode = brandCodeMap && brandCodeMap[activeBrandID] ? brandCodeMap[activeBrandID] : Enums.Brand.BRAND_CODE_DEFAULT;
 
 module.exports = {
+    /**
+     * Creates iframe url and manipulates it by appending standard query string and remove the client id based on the site config
+     * @param {String} oauthProvider
+     * @returns {Object}
+     */
+    initiateOAuthLogin:function (oauthProvider) {
+        try {
+            var oauthLoginFlowMgr = require("dw/customer/oauth/OAuthLoginFlowMgr");
+
+            var result = oauthLoginFlowMgr.initiateOAuthLogin(oauthProvider);
+
+            if (result && result.location) {
+                var newLocation = result.location;
+
+                if (preferences.getValue("removeClientIDFromOauthURL")
+                    && oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION) {
+                    newLocation = newLocation.replace("client_id=" + preferences.getValue("gapApigeeApiKey"), "");
+                }
+
+                if (preferences.getValue("removeClientIDFromGuestOauthURL")
+                    && oauthProvider == Enums.OAuthProviders.GAP_GUEST_USER_AUTHENTICATION) {
+                    newLocation = newLocation.replace("client_id=" + preferences.getValue("gapApigeeGuestApiKey"), "");
+                }
+
+                return {
+                    location: newLocation + "&response_mode=form_post"
+                };
+            }
+
+            return null;
+        } catch (error) {
+            Logger.error(error);
+
+            return null;
+        }
+    },
     /**
      *  This method calls the token service with the authentication code and gets the access token and refresh token.
      *  the refresh token will be stored in session and later will be used to access Customer Profile API.
@@ -318,6 +355,37 @@ module.exports = {
      * @returns {Object} The api response
      */
     createCustomerAccount: function (registrationFormObj) {
+        var accountData = this.createAccountRequestObject(registrationFormObj);
+
+        return this.createProfile(accountData);
+    },
+
+    /**
+     * Create guest account
+     *
+     * @returns {Object} The api response
+     */
+    createGuestAccount: function (basket) {
+        var billingAddress = basket.getBillingAddress();
+        var guestInfo = {
+            emailAddress: basket.getCustomerEmail(),
+            firstName: billingAddress.firstName,
+            lastName: billingAddress.lastName,
+            nickname: "",
+            registrationBrand: brandCode,
+            marketCode: marketCode,
+            accountType: Enums.Customer.ACCOUNT_TYPE_GUEST
+        };
+
+        return this.createProfile(guestInfo);
+    },
+
+    /**
+     *
+     * @param {*} profileData
+     * @returns
+     */
+    createProfile: function (profileData) {
         var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
 
         var headers = {
@@ -334,13 +402,13 @@ module.exports = {
             headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
         }
 
-        var accountData = this.createAccountRequestObject(registrationFormObj);
         var response = GapServicesManager.post(ApiConstants.OAUTH_USER_INFO_SERVICE)
             .setHeaders(headers)
-            .send({ body: accountData });
+            .send({ body: profileData });
 
         return response;
     },
+
     /**
      * Create Request data for account creation api call
      * @param {object} registrationFormObj
@@ -359,11 +427,13 @@ module.exports = {
             "phoneNumber": "",
             "phoneType": "",
             "registrationBrand": brandCode,
-            "marketCode": "JP",
-            "accountType": "WEB",
-            "locale":"ja_JP",
+            "marketCode": marketCode,
+            "accountType": Enums.Customer.ACCOUNT_TYPE_WEB,
+            "locale": request.locale,
             "active": true,
-            "customerProfile": [],
+            "customerProfile": [
+                Enums.Customer.PROFILE_TYPE_ECOM
+            ],
             "acquiredBy": [],
             "specialCare": false
         };

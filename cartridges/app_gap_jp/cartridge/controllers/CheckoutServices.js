@@ -75,6 +75,32 @@ server.append("SubmitPayment", function (req, res, next) {
         if (req.form.updatePaymentCard && req.form.addressId) {
             creditCardHelper.updateCreditCard(req, billingForm.addressFields);
         }
+
+        // Create GUEST User
+        if (!req.currentCustomer.raw.authenticated) {
+            var AuthHelper = require("*/cartridge/scripts/login/auth");
+            var httpResponse = AuthHelper.createGuestAccount(currentBasket);
+
+            if (httpResponse.error) {
+                var JSONHelper = require("*/cartridge/scripts/helpers/json");
+                var Enums = require("*/cartridge/scripts/helpers/enum");
+                var errorJSON = JSONHelper.parse(httpResponse.error.message);
+
+                // checks if profile already exists based on error code and continue checkout, else return error
+                if (!empty(errorJSON) && errorJSON.errorCode != Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+
+                    var contentHelper = require("*/cartridge/scripts/helpers/content");
+                    res.json({
+                        error: true,
+                        cartError: false,
+                        fieldErrors: [],
+                        serverErrors: [contentHelper.getUnavailableServiceErrorMessage()]
+                    });
+
+                    return;
+                }
+            }
+        }
     });
 
     return next();
