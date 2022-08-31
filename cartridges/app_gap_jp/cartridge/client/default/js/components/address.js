@@ -130,6 +130,7 @@ module.exports = {
     },
 
     /**
+     *
      * @method triggerFormPopulate
      * @memberof module:components/address
      *
@@ -143,5 +144,32 @@ module.exports = {
         $(document).ready(function () {
             $(select_arr.join(",")).trigger("change");
         });
+    },
+
+    /**
+     * @method loadEFOScripts
+     * @memberof module:components/address
+     *
+     * Load EFO script based on sections, sections can be passed as string
+     * These sections to be configured in site custom prefs, under EFO Configs For Auto address population
+     * @param {string} section- The current stage/page, where efo script to be loaded
+     */
+    loadEFOScripts: function (section) {
+        var efoHiddenElement = $("input[name=efoScripts]");
+        var efoScriptsConfigs = efoHiddenElement.val();
+        if (efoHiddenElement && efoScriptsConfigs && efoScriptsConfigs != "null") {
+            //If section is not passed, then get from data attribute
+            if (!section) {
+                section = efoHiddenElement.data("address-form-origin");
+            }
+            var scriptForCurrentSection = JSON.parse(efoScriptsConfigs).efoScripts[section];
+
+            if (scriptForCurrentSection) {
+                var scriptElement = document.createElement("script");
+                scriptElement.type = "application/javascript";
+                scriptElement.src = scriptForCurrentSection;
+                document.body.appendChild(scriptElement);
+            }
+        }
     }
 };

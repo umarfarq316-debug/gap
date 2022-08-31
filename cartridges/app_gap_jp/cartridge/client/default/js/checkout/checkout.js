@@ -8,7 +8,7 @@ var summaryHelpers = require("./summary");
 var formHelpers = require("base/checkout/formErrors");
 var scrollAnimate = require("base/components/scrollAnimate");
 var toolTip = require("../components/toolTip");
-
+var address = require("../components/address");
 
 
 /**
@@ -73,25 +73,7 @@ var toolTip = require("../components/toolTip");
                 + checkoutStages[currentStage]
             );
             // Load EFO script(auto address population) based on current checkout step
-            loadEFOScripts(checkoutStages[currentStage]);
-        }
-
-        /**
-         * Load EFO script based on checkout steps.
-         * @param {string} currentStage - The current stage the user is currently on in the checkout
-         */
-        function loadEFOScripts(stage) {
-            var efoScriptsConfigs = $("input[name=efoScripts]").val();
-            if (efoScriptsConfigs && efoScriptsConfigs != "null") {
-                var scriptForCurrentStep = JSON.parse(efoScriptsConfigs).efoScripts[stage];
-
-                if (scriptForCurrentStep) {
-                    var scriptElement = document.createElement("script");
-                    scriptElement.type = "application/javascript";
-                    scriptElement.src = scriptForCurrentStep;
-                    document.body.appendChild(scriptElement);
-                }
-            }
+            address.loadEFOScripts(checkoutStages[currentStage]);
         }
 
         //

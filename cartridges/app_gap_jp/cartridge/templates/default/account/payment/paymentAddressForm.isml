@@ -91,7 +91,7 @@
                 ${addressFields.states.stateCode.htmlName}
             "
         >
-            <select class="form-control billingState custom-select svg-bg-icon-arrow-down" id="billingState"
+            <select class="form-control billingState custom-select svg-bg-icon-arrow-down addressSelector" id="billingState"
                 <isprint value=${addressFields.states.stateCode.attributes} encoding="off"/>
                 autocomplete="billing address-level1"
                 aria-describedby="State"

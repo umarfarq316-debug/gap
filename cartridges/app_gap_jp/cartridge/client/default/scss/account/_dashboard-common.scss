@@ -407,3 +407,15 @@
         }
     }
 }
+
+.select-state {
+    &:valid:not(:focus) {
+        ~ label {
+            top: rem-calc(-8);
+            visibility: visible;
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+            color: $davy;
+        }
+    }
+}

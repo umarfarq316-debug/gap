@@ -90,7 +90,7 @@
                         ${pdict.addressForm.states.stateCode.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.states.stateCode.htmlName}"
                         >
-                    <select class="form-control custom-select svg-bg-icon-arrow-down" id="state"
+                    <select class="form-control custom-select svg-bg-icon-arrow-down select-state addressSelector" id="state"
                         <isprint value="${pdict.addressForm.states.stateCode.attributes}" encoding="off" />
                         autocomplete="region"
                         >

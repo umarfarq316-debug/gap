@@ -171,4 +171,12 @@
         </div>
     </div>
 
+    <!---EFO scripts--->
+    <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+    <isif condition="${!!preferences.getValue('efoConfigs')}">
+        <isset name="JSONHelper" value="${require("*/cartridge/scripts/helpers/json")}" scope="page"/>
+        <input type="hidden" name="efoScripts" value="${JSONHelper.stringify(preferences.getBrandValueFromJson("efoConfigs"))}"
+            data-address-form-origin="${"profile_payment_address"}"/>
+    </isif>
+
 </form>

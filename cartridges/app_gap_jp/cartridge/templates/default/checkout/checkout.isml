@@ -44,10 +44,11 @@
     <div id="checkout-main" class="container contain g-0 data-checkout-stage <isif condition="${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1}">multi-ship</isif>" data-customer-type="${pdict.customer.registeredUser ? "registered" : "guest"}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https("CheckoutServices-Get")}">
         <div class="row container-main">
             <div class="col-sm-8 g-0 checkout-container">
-                <isset name="currentSite" value="${require('dw/system/Site').current}" scope="page" />
-                <isif condition="${'efoConfigs' in currentSite.preferences.custom && currentSite.preferences.custom.efoConfigs!=''}">
+                <!---EFO scripts--->
+                <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+                <isif condition="${!!preferences.getValue('efoConfigs')}">
                     <isset name="JSONHelper" value="${require("*/cartridge/scripts/helpers/json")}" scope="page"/>
-                    <input type="hidden" name="efoScripts" value="${JSONHelper.stringify(require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("efoConfigs"))}"/>
+                    <input type="hidden" name="efoScripts" value="${JSONHelper.stringify(preferences.getBrandValueFromJson("efoConfigs"))}" />
                 </isif>
                 <!----------------------------------------------------------------------------------->
                 <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
