@@ -34,3 +34,9 @@
         }
     }
 }
+
+.product-breadcrumb {
+    .breadcrumb .separator:last-of-type {
+        display: none;
+    }
+}

@@ -8,11 +8,12 @@
 
 window.jQuery = window.$ = require("jquery");
 var processInclude = require("base/util");
+require("base/components/spinner");
 
 $(document).ready(function () {
     //bootstrap modules
     require("bootstrap/js/src/carousel.js");
 
     //PDP client script includes
-    processInclude(require("base/product/detail"));
+    processInclude(require("./product/detail"));
 });

@@ -1,2 +1,81 @@
 @import "pdp-common";
 @import "~base/product/detail";
+@import "../variables";
+
+.pdp-carousels {
+    gap: 3.2rem;
+    justify-content: space-between;
+
+    .thumbnails {
+        @include media-breakpoint-up(lg) {
+            max-width: 105px;
+        }
+
+        ol {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            position: relative;
+
+            li {
+                padding: 0.8rem 0.4rem 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 0 0.8rem;
+                }
+            }
+
+            &::after {
+                @include media-breakpoint-up(lg) {
+                    content: "";
+                    display: block;
+                    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, $white 83.85%);
+                    position: absolute;
+                    bottom: 0;
+                    height: 5rem;
+                    width: 100%;
+                    left: 0;
+                }
+            }
+        }
+
+        .slick-active.slick-center img {
+            border: 0.1rem solid $tundora;
+        }
+
+        .slick-arrow {
+            border-radius: 0;
+            box-shadow: none;
+            height: 2.4rem;
+            padding: 0;
+            width: 2.4rem;
+
+            @include media-breakpoint-up(lg) {
+                top: 100%;
+                transform: rotate(90deg);
+                left: 50%;
+
+                &.slick-prev {
+                    left: calc(50% - 2.4rem);
+                }
+            }
+
+            &.slick-disabled {
+                display: inline-block !important;
+                opacity: 0.3;
+            }
+        }
+    }
+
+    .pdp-main-carousel {
+        .slick-arrow {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+    }
+}
+
+.product-breadcrumb {
+    .breadcrumb {
+        margin-left: 0;
+    }
+}

@@ -18,7 +18,7 @@
             <div class="row">
                 <div class="col-12">
                     <!--Breadcrumbs-->
-                    <div class="product-breadcrumb d-md-none">
+                    <div class="product-breadcrumb">
                         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
                     </div>
 
@@ -38,13 +38,6 @@
                 <isinclude template="product/components/imageCarousel" />
 
                 <div class="col-12 col-sm-6">
-                    <!--Breadcrumbs-->
-                    <div class="row">
-                        <div class="product-breadcrumb col hidden-sm-down">
-                            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
-                        </div>
-                    </div>
-
                     <!-- Product Name -->
                     <div class="row">
                         <div class="col">

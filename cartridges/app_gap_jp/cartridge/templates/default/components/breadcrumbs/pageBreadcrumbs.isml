@@ -1,0 +1,23 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="row d-none d-md-block">
+    <div class="col breadcrumbs" role="navigation" aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+            <isloop items="${pdict.breadcrumbs}" var="breadcrumbValue" status="loopState">
+                <li class="breadcrumb-item">
+                    <isif condition="${loopState.last}">
+                        <a href="${breadcrumbValue.url}" aria-current="page">
+                            ${breadcrumbValue.htmlValue}
+                        </a>
+                    <iselse>
+                        <a href="${breadcrumbValue.url}">
+                            ${breadcrumbValue.htmlValue}
+                        </a>
+                    </isif>
+                </li>
+                <div class="separator mx-1">
+                    <isinlinesvg svg_src="icon-right-simple" svg_width="5">
+                </div>
+            </isloop>
+        </ol>
+    </div>
+</div>

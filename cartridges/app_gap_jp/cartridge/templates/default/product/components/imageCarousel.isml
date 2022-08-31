@@ -1,30 +1,52 @@
-<div class="primary-images col-12 col-sm-6">
-    <div id="pdpCarousel-${product.id}" class="carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
-        <isif condition="${product.images['hi-res'].length > 1}">
-            <ol class="carousel-indicators" aria-hidden="true">
-                <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
-                    <li data-target="${"#"}pdpCarousel-${product.id}" data-slide-to="${loopStatus.index}" class='<isif condition="${loopStatus.index == 0}">active</isif>'>
-                    </li>
-                </isloop>
-            </ol>
-        </isif>
-
-        <div class="carousel-inner" role="listbox">
-            <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
-                <div class='carousel-item <isif condition="${loopStatus.index == 0}">active</isif>'>
-                    <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="col-12 col-sm-6">
+    <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <div class="row g-0">
+                <div class="thumbnails order-2 order-lg-1 col-12 col-lg-2 ${product.images['hi-res'].length == 1 ? 'd-none': ''}">
+                    <ol class="carousel-indicators" aria-hidden="true">
+                        <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
+                            <li data-target="${"#"}pdpCarousel-${product.id}" data-slide-to="${loopStatus.index}" class='<isif condition="${loopStatus.index == 0}">active</isif>'>
+                                <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                            </li>
+                        </isloop>
+                    </ol>
                 </div>
-            </isloop>
-        </div>
-        <isif condition="${product.images['hi-res'].length > 1}">
-            <a class="carousel-control-prev" href="${"#"}pdpCarousel-${product.id}" role="button" data-slide="prev">
-                <span class="fa icon-prev" aria-hidden="true"></span>
-                <span class="sr-only">${Resource.msg('button.previous', 'common', null)}</span>
-            </a>
-            <a class="carousel-control-next" href="${"#"}pdpCarousel-${product.id}" role="button" data-slide="next">
-                <span class="fa icon-next" aria-hidden="true"></span>
-                <span class="sr-only">${Resource.msg('button.next', 'common', null)}</span>
-            </a>
+
+                <div class="main-images order-1 order-lg-2 col-12 ps-lg-4 ${product.images['hi-res'].length > 1 ? 'col-lg-10' : ''}">
+                    <div class="carousel-inner pdp-main-carousel" role="listbox">
+                        <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
+                            <div class='carousel-item <isif condition="${loopStatus.index == 0}">active</isif>'>
+                                <ispicture
+                                    p_img_class="${'d-block img-fluid'}"
+                                    p_src="${image.url}"
+                                    p_alt="${image.alt + 'image number' + image.index}"
+                                    p_img_type="${product.images['hi-res'].length > 1 ? 'pdpMain' : ''}"
+                                    p_data_attrs="${'ref=' + image.url}"
+                                />
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        <iselse>
+            <div class="pdp-images row">
+                <isif condition="${product.images['hi-res'].length > 1}">
+                    <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
+                        <div class="product-image col-12 col-lg-6" id="img-container">
+                            <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                        </div>
+                    </isloop>
+                <iselse>
+                    <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
+                        <div class="product-image col-12" id="img-container">
+                            <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                        </div>
+                    </isloop>
+                </isif>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
         </isif>
     </div>
 </div>

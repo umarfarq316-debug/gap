@@ -1,5 +1,8 @@
 "use strict";
 var focusHelper = require("base/components/focus");
+require("slick-carousel/slick/slick");
+require("../thirdParty/moo-zoom");
+var breakpointUtil = require("../util/breakpoints");
 
 /**
  * Retrieves the relevant pid value
@@ -229,21 +232,102 @@ function updateOptions(optionsHtml, $productContainer) {
  * @param {jQuery} $productContainer - DOM element for a given product
  */
 function createCarousel(imgs, $productContainer) {
-    var carousel = $productContainer.find(".carousel");
-    $(carousel).carousel("dispose");
-    var carouselId = $(carousel).attr("id");
-    $(carousel).empty().append("<ol class=\"carousel-indicators\"></ol><div class=\"carousel-inner\" role=\"listbox\"></div><a class=\"carousel-control-prev\" href=\"#" + carouselId + "\" role=\"button\" data-slide=\"prev\"><span class=\"fa icon-prev\" aria-hidden=\"true\"></span><span class=\"sr-only\">" + $(carousel).data("prev") + "</span></a><a class=\"carousel-control-next\" href=\"#" + carouselId + "\" role=\"button\" data-slide=\"next\"><span class=\"fa icon-next\" aria-hidden=\"true\"></span><span class=\"sr-only\">" + $(carousel).data("next") + "</span></a>");
+    var thumbnails = $productContainer.find(".thumbnails");
+    var mainImages = $productContainer.find(".main-images");
+    var pdpImages = $productContainer.find(".pdp-images");
+
+    thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
+    mainImages.empty().append("<div class=\"carousel-inner pdp-main-carousel\"></div>");
+    pdpImages.empty();
+
     for (var i = 0; i < imgs.length; i++) {
-        $("<div class=\"carousel-item\"><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>").appendTo($(carousel).find(".carousel-inner"));
-        $("<li data-target=\"#" + carouselId + "\" data-slide-to=\"" + i + "\" class=\"\"></li>").appendTo($(carousel).find(".carousel-indicators"));
+        thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
+        mainImages.find(".pdp-main-carousel").append("<div class=\"carousel-item\"><img src=\"" + imgs[i].url + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+        pdpImages.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
     }
-    $($(carousel).find(".carousel-item")).first().addClass("active");
-    $($(carousel).find(".carousel-indicators > li")).first().addClass("active");
-    if (imgs.length === 1) {
-        $($(carousel).find(".carousel-indicators, a[class^=\"carousel-control-\"]")).detach();
+
+    if (imgs.length > 1) {
+        thumbnails.show();
+        mainImages.addClass("col-lg-10");
+        pdpImages.find(".product-image").addClass("col-lg-6");
+    } else {
+        thumbnails.hide();
+        mainImages.removeClass("col-lg-10");
+        pdpImages.find(".product-image").removeClass("col-lg-6");
     }
-    $(carousel).carousel();
-    $($(carousel).find(".carousel-indicators")).attr("aria-hidden", true);
+
+    if ($(".pdp-carousels").length) {
+        $(".pdp-main-carousel").on("init", function () {
+            var options = {
+                zoom: {
+                    width: 235,
+                    height: 340,
+                    zIndex: 0
+                },
+                overlay: {
+                    opacity: 0.65,
+                    zIndex: 0,
+                    backgroundColor: "transparent",
+                    fade: true
+                },
+                detail: {
+                    zIndex: 600,
+                    margin: {
+                        top: 0,
+                        left: 10
+                    },
+                    fade: true
+                }
+            };
+            $(".pdp-main-carousel .carousel-item img").mooZoom(options);
+        });
+
+        $(".pdp-main-carousel").slick({
+            infinite: false,
+            asNavFor: ".carousel-indicators"
+        });
+
+        $(".pdp-carousels .carousel-indicators").slick({
+            infinite: false,
+            slidesToShow: 5.2,
+            dots: false,
+            asNavFor: ".pdp-main-carousel",
+            vertical: true,
+            focusOnSelect: true,
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 6.5,
+                        vertical: false
+                    }
+                }
+            ]
+        });
+
+        var $slider = $(".pdp-images");
+        var $progressBar = $(".progress");
+        $slider.slick("unslick");
+        $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
+            var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+        $slider.on("init", function (event, slick) {
+            var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+        $slider.slick({
+            infinite: false,
+            mobileFirst: true,
+            slidesToShow: 1,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: "unslick"
+                }
+            ]
+        });
+    }
 }
 
 /**

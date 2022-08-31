@@ -1,6 +1,7 @@
 "use strict";
 
 require("slick-carousel/slick/slick");
+require("../thirdParty/moo-zoom");
 var breakpointUtil = require("../util/breakpoints");
 
 const observerConfig = {
@@ -82,7 +83,77 @@ module.exports = function () {
         });
     });
 
+    if ($(".pdp-carousels").length) {
+        $(".pdp-main-carousel").on("init", function () {
+            var options = {
+                zoom: {
+                    width: 235,
+                    height: 340,
+                    zIndex: 0
+                },
+                overlay: {
+                    opacity: 0.65,
+                    zIndex: 0,
+                    backgroundColor: "transparent",
+                    fade: true
+                },
+                detail: {
+                    zIndex: 600,
+                    margin: {
+                        top: 0,
+                        left: 10
+                    },
+                    fade: true
+                }
+            };
+            $(".pdp-main-carousel .carousel-item img").mooZoom(options);
+        });
 
+        $(".pdp-main-carousel").slick({
+            infinite: false,
+            asNavFor: ".carousel-indicators"
+        });
+
+        $(".pdp-carousels .carousel-indicators").slick({
+            infinite: false,
+            slidesToShow: 5.2,
+            dots: false,
+            asNavFor: ".pdp-main-carousel",
+            vertical: true,
+            focusOnSelect: true,
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 6.5,
+                        vertical: false
+                    }
+                }
+            ]
+        });
+
+        var $slider = $(".pdp-images");
+        var $progressBar = $(".progress");
+        $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
+            var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+        $slider.on("init", function (event, slick) {
+            var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+        $slider.slick({
+            infinite: false,
+            mobileFirst: true,
+            slidesToShow: 1,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: "unslick"
+                }
+            ]
+        });
+    }
 
     $(".product-carousel [id^=cq_recomm_slot-]").each(function () {
         $(this).slick({
