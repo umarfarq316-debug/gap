@@ -6928,6 +6928,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <field-length>0</field-length>
             </attribute-definition>
+            <attribute-definition attribute-id="brand">
+                <display-name xml:lang="x-default">brand</display-name>
+                <description xml:lang="x-default">brand</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="countryCodeValue">
                 <display-name xml:lang="x-default">Country Code Value</display-name>
                 <description xml:lang="x-default">Country Code Value - for the form values</description>
@@ -6945,6 +6954,21 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="store-specialty">
+                <display-name xml:lang="x-default">store-specialty</display-name>
+                <description xml:lang="x-default">store-specialty</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="storecloseflag">
+                <display-name xml:lang="x-default">storecloseflag</display-name>
+                <description xml:lang="x-default">storecloseflag</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -6983,6 +7007,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-group group-id="Inventory">
                 <display-name xml:lang="x-default">Inventory</display-name>
                 <attribute attribute-id="inventoryListId"/>
+            </attribute-group>
+            <attribute-group group-id="GapCustomAttributes">
+                <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
+                <attribute attribute-id="brand"/>
+                <attribute attribute-id="storecloseflag"/>
+                <attribute attribute-id="store-specialty"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
