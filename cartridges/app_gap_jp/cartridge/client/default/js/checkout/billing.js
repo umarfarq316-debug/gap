@@ -13,7 +13,7 @@ function updateBillingAddressSelector(order, customer) {
     var shippings = order.shipping;
 
     var form = $("form[name$=billing]")[0];
-    var $billingAddressSelector = $(".addressSelector", form);
+    var $billingAddressSelector = $("#billingAddressSelector", form);
     var hasSelectedAddress = false;
 
     if ($billingAddressSelector && $billingAddressSelector.length === 1) {
