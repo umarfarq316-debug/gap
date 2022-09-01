@@ -201,7 +201,7 @@
                     <parameter name="KeyAlias">sftp.gap.com</parameter>
                     <parameter name="FilePattern">Product_Catalog_DL_SKU_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="SourceFolder">/outbound/Catalog_Updates</parameter>
-                    <parameter name="TargetFolder">mport/catalogs</parameter>
+                    <parameter name="TargetFolder">import/catalogs</parameter>
                     <parameter name="Recursive">false</parameter>
                     <parameter name="DeleteRemoteFiles">true</parameter>
                     <parameter name="NoFileFoundStatus">OK</parameter>
