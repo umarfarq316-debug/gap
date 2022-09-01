@@ -83,6 +83,7 @@ server.replace(
  */
 server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent, function (req, res, next) {
     var Resource = require("dw/web/Resource");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var oauthProvider = req.querystring.oauthProvider;
 
     if (!empty(oauthProvider)) {
@@ -90,6 +91,9 @@ server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent
         var result = AuthHelper.initiateOAuthLogin(oauthProvider); // builds the external OAuth login url
 
         if (result) { // checks if external login iframe url available and renders iframe.
+            var activeBrandID = brandHelper.getActiveBrandId() || Resource.msg("global.brand.gap", "common", null);
+
+            result.location = result.location + "&brand=" + activeBrandID;
             res.redirect(result.location);
 
             return next();
