@@ -1,24 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
     <job job-id="Import_Pricing_Updates" priority="0">
-        <description>GAP JP - Import Pricing Updates</description>
+        <description>GAP JP - Import Pricebooks Updates</description>
         <parameters>
             <parameter name="SiteScope"/>
         </parameters>
         <flow>
             <context site-id="Sites"/>
-            <step step-id="DownloadPricingChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
-                <description>Download the latest GAP Master Pricing changes from gaptech sftp location with a private key</description>
+            <step step-id="DownloadRegularPricebookChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Regular Pricebook Changes changes from the gaptech sftp location with a private key</description>
                 <parameters>
                     <parameter name="ServiceID">gaptech.sftp</parameter>
                     <parameter name="KeyAlias">sftp.gap.com</parameter>
-                    <parameter name="FilePattern">Pricebook_*</parameter>
+                    <parameter name="FilePattern">Pricebook_Regular_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="SourceFolder">/outbound/Pricing_Updates</parameter>
                     <parameter name="TargetFolder">import/pricebooks</parameter>
                     <parameter name="Recursive">false</parameter>
-                    <parameter name="DeleteRemoteFiles">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
                     <parameter name="NoFileFoundStatus">OK</parameter>
                     <parameter name="IsDisabled">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="DownloadMarkdownPricebookChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Markdown Pricebook changes from the gaptech sftp location with a private key</description>
+                <parameters>
+                    <parameter name="ServiceID">gaptech.sftp</parameter>
+                    <parameter name="KeyAlias">sftp.gap.com</parameter>
+                    <parameter name="FilePattern">Pricebook_Markdown_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="SourceFolder">/outbound/Pricing_Updates</parameter>
+                    <parameter name="TargetFolder">import/pricebooks</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                </parameters>
+            </step>
+            <step step-id="DownloadPromoPricebookChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Promo Pricebook changes from the gaptech sftp location with a private key</description>
+                <parameters>
+                    <parameter name="ServiceID">gaptech.sftp</parameter>
+                    <parameter name="KeyAlias">sftp.gap.com</parameter>
+                    <parameter name="FilePattern">Pricebook_Promo_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="SourceFolder">/outbound/Pricing_Updates</parameter>
+                    <parameter name="TargetFolder">import/pricebooks</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
                 </parameters>
             </step>
             <step step-id="UnzipPricingArchives" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
@@ -32,10 +58,11 @@
                     <parameter name="NoFileFoundStatus">OK</parameter>
                 </parameters>
             </step>
-            <step step-id="ImportPricingChanges" type="ImportPriceBook" enforce-restart="false">
-                <description>Import Pricebook Changes</description>
+            <step step-id="ImportRegularPricebookChanges" type="ImportPriceBook" enforce-restart="false">
+                <description>Import Regular Pricebook Changes</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/pricebooks</parameter>
+                    <parameter name="FilePattern">Pricebook_Regular_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -43,57 +70,28 @@
                     <parameter name="ArchiveFolder">archive/pricebooks</parameter>
                 </parameters>
             </step>
-        </flow>
-        <rules/>
-        <triggers>
-            <run-once enabled="false">
-                <date>2022-08-16Z</date>
-                <time>01:32:01.000Z</time>
-            </run-once>
-        </triggers>
-    </job>
-
-    <job job-id="Import_Store_Updates" priority="0">
-        <description>GAP JP - Import Store Updates</description>
-        <parameters>
-            <parameter name="SiteScope"/>
-        </parameters>
-        <flow>
-            <context site-id="Sites"/>
-            <step step-id="DownloadStoreChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
-                <description>Download the latest GAP Store changes from gaptech sftp location with a private key</description>
+            <step step-id="ImportMarkdownPricebookChanges" type="ImportPriceBook" enforce-restart="false">
+                <description>Import Markdown Pricebook Changes</description>
                 <parameters>
-                    <parameter name="ServiceID">gaptech.sftp</parameter>
-                    <parameter name="KeyAlias">sftp.gap.com</parameter>
-                    <parameter name="FilePattern">Stores*</parameter>
-                    <parameter name="SourceFolder">/outbound/Store_Updates</parameter>
-                    <parameter name="TargetFolder">import/stores</parameter>
-                    <parameter name="Recursive">false</parameter>
-                    <parameter name="DeleteRemoteFiles">false</parameter>
-                    <parameter name="NoFileFoundStatus">OK</parameter>
-                    <parameter name="IsDisabled">false</parameter>
-                </parameters>
-            </step>
-            <step step-id="UnzipStoresArchives" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
-                <description>Unzip Compressed Archives</description>
-                <parameters>
-                    <parameter name="SourceFolder">import/stores</parameter>
-                    <parameter name="FilePattern">.*\.zip</parameter>
-                    <parameter name="TargetFolder">import/stores</parameter>
-                    <parameter name="RemoveArchivesAfterCompletion">true</parameter>
-                    <parameter name="UseArchiveNameAsFolder">true</parameter>
-                    <parameter name="NoFileFoundStatus">OK</parameter>
-                </parameters>
-            </step>
-            <step step-id="ImportStoresChanges" type="ImportCatalog" enforce-restart="false">
-                <description>Import latest stores changes</description>
-                <parameters>
-                    <parameter name="WorkingFolder">import/stores</parameter>
+                    <parameter name="WorkingFolder">import/pricebooks</parameter>
+                    <parameter name="FilePattern">Pricebook_Markdown_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
                     <parameter name="AfterImportFileHandling">Archive</parameter>
-                    <parameter name="ArchiveFolder">archive/stores</parameter>
+                    <parameter name="ArchiveFolder">archive/pricebooks</parameter>
+                </parameters>
+            </step>
+            <step step-id="ImportPromoPricebookChanges" type="ImportPriceBook" enforce-restart="false">
+                <description>Import Promo Pricebook Changes</description>
+                <parameters>
+                    <parameter name="WorkingFolder">import/pricebooks</parameter>
+                    <parameter name="FilePattern">Pricebook_Promo_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/pricebooks</parameter>
                 </parameters>
             </step>
         </flow>
@@ -162,25 +160,51 @@
         </triggers>
     </job>
 
-    <job job-id="Import_Catalog_Updates" priority="0">
-        <description>GAP JP - Import Catalog Updates</description>
+    <job job-id="Import_Master_Catalog_Updates" priority="0">
+        <description>GAP JP - Import Master Catalog Updates</description>
         <parameters>
             <parameter name="SiteScope"/>
         </parameters>
         <flow>
             <context site-id="Sites"/>
-            <step step-id="DownloadCatalogChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
-                <description>Download the latest GAP Master Catalog changes from gaptech sftp location with a private key</description>
+            <step step-id="DownloadStyleUpdates" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Master Catalog style updates from the gaptech sftp location with a private key</description>
                 <parameters>
                     <parameter name="ServiceID">gaptech.sftp</parameter>
                     <parameter name="KeyAlias">sftp.gap.com</parameter>
-                    <parameter name="FilePattern">Product_Catalog_DL_*</parameter>
+                    <parameter name="FilePattern">Product_Catalog_DL_Style_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="SourceFolder">/outbound/Catalog_Updates</parameter>
                     <parameter name="TargetFolder">import/catalogs</parameter>
                     <parameter name="Recursive">false</parameter>
-                    <parameter name="DeleteRemoteFiles">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
                     <parameter name="NoFileFoundStatus">OK</parameter>
                     <parameter name="IsDisabled">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="DownloadColorUpdates" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Master Catalog Color Updates from the gaptech sftp location with a private key</description>
+                <parameters>
+                    <parameter name="ServiceID">gaptech.sftp</parameter>
+                    <parameter name="KeyAlias">sftp.gap.com</parameter>
+                    <parameter name="FilePattern">Product_Catalog_DL_CC_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="SourceFolder">/outbound/Catalog_Updates</parameter>
+                    <parameter name="TargetFolder">import/catalogs</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                </parameters>
+            </step>
+            <step step-id="DownloadSKUUpdates" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Master Catalog SKU changes from the gaptech sftp location with a private key</description>
+                <parameters>
+                    <parameter name="ServiceID">gaptech.sftp</parameter>
+                    <parameter name="KeyAlias">sftp.gap.com</parameter>
+                    <parameter name="FilePattern">Product_Catalog_DL_SKU_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="SourceFolder">/outbound/Catalog_Updates</parameter>
+                    <parameter name="TargetFolder">mport/catalogs</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
                 </parameters>
             </step>
             <step step-id="UnzipCatalogArchives" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
@@ -194,10 +218,35 @@
                     <parameter name="NoFileFoundStatus">OK</parameter>
                 </parameters>
             </step>
-            <step step-id="ImportCatalogChanges" type="ImportCatalog" enforce-restart="false">
-                <description>Import latest catalog changes</description>
+            <step step-id="ImportStyleUpdates" type="ImportCatalog" enforce-restart="false">
+                <description>Import latest catalog style updates</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/catalogs</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_Style_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/catalogs</parameter>
+                </parameters>
+            </step>
+            <step step-id="ImportColorUpdates" type="ImportCatalog" enforce-restart="false">
+                <description>Import latest catalog color updates</description>
+                <parameters>
+                    <parameter name="WorkingFolder">import/catalogs</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_CC_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/catalogs</parameter>
+                </parameters>
+            </step>
+            <step step-id="ImportSKUUpdates" type="ImportCatalog" enforce-restart="false">
+                <description>Import latest catalog SKU updates</description>
+                <parameters>
+                    <parameter name="WorkingFolder">import/catalogs</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_SKU_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -215,23 +264,23 @@
         </triggers>
     </job>
 
-    <job job-id="Import_Category_Updates" priority="0">
-        <description>GAP JP - Import Category Updates</description>
+    <job job-id="Import_Storefront_Catalog_Updates" priority="0">
+        <description>GAP JP - Import Storefront Catalog Updates</description>
         <parameters>
             <parameter name="SiteScope"/>
         </parameters>
         <flow>
             <context site-id="Sites"/>
             <step step-id="DownloadCategoryChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
-                <description>Download the latest GAP Master Catalog Category changes from gaptech sftp location with a private key</description>
+                <description>Download the latest GAP Storefront Catalog Category changes from gaptech sftp location with a private key</description>
                 <parameters>
                     <parameter name="ServiceID">gaptech.sftp</parameter>
                     <parameter name="KeyAlias">sftp.gap.com</parameter>
-                    <parameter name="FilePattern">Product_Catalog_DL_*</parameter>
+                    <parameter name="FilePattern">Product_Category_DL_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="SourceFolder">/outbound/Category_Updates</parameter>
                     <parameter name="TargetFolder">import/category</parameter>
                     <parameter name="Recursive">false</parameter>
-                    <parameter name="DeleteRemoteFiles">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
                     <parameter name="NoFileFoundStatus">OK</parameter>
                     <parameter name="IsDisabled">false</parameter>
                 </parameters>
@@ -280,11 +329,11 @@
                 <parameters>
                     <parameter name="ServiceID">gaptech.sftp</parameter>
                     <parameter name="KeyAlias">sftp.gap.com</parameter>
-                    <parameter name="FilePattern">Inventory_DL_*</parameter>
+                    <parameter name="FilePattern">Inventory_DL_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
                     <parameter name="SourceFolder">/outbound/Inventory_Updates</parameter>
                     <parameter name="TargetFolder">import/inventory</parameter>
                     <parameter name="Recursive">false</parameter>
-                    <parameter name="DeleteRemoteFiles">false</parameter>
+                    <parameter name="DeleteRemoteFiles">true</parameter>
                     <parameter name="NoFileFoundStatus">OK</parameter>
                     <parameter name="IsDisabled">false</parameter>
                 </parameters>
