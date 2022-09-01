@@ -86,8 +86,15 @@
 
 .gap-oauth-iframe,
 .gap-oauth-iframe-guest {
-    height: 25rem;
-    width: 100%;
+    width: calc(100% - 1px);
+}
+
+.gap-oauth-iframe {
+    height: 24rem;
+}
+
+.gap-oauth-iframe-guest {
+    height: 14.6rem;
 }
 
 .data-checkout-stage {
