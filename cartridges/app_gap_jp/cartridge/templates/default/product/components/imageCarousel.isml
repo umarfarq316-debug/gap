@@ -14,7 +14,7 @@
                     </ol>
                 </div>
 
-                <div class="main-images order-1 order-lg-2 col-12 ps-lg-4 ${product.images['hi-res'].length > 1 ? 'col-lg-10' : ''}">
+                <div class="main-images order-1 order-lg-2 col-12 ${product.images['hi-res'].length > 1 ? 'col-lg-10 ps-lg-4' : ''}">
                     <div class="carousel-inner pdp-main-carousel" role="listbox">
                         <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
                             <div class='carousel-item <isif condition="${loopStatus.index == 0}">active</isif>'>
