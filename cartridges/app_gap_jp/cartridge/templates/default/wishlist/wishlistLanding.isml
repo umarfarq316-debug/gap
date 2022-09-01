@@ -1,0 +1,19 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+
+        assets.addJs("/js/wishlist.js");
+        assets.addJs("/js/login.js");
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+    <div class="container account-page ${pdict.loggedIn ? '' : 'login-page'}">
+        <!---Breadcrumbs--->
+        <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
+        <isif condition="${pdict.loggedIn}">
+            <isinclude template="wishlist/components/wishlist" />
+        <iselse>
+            <isinclude template="wishlist/components/login" />
+        </isif>
+    </div>
+</isdecorate>

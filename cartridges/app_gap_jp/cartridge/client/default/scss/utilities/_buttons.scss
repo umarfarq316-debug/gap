@@ -50,6 +50,11 @@ button.link {
     line-height: normal;
     padding: unset;
     text-transform: unset;
+
+    &:hover,
+    &:focus {
+        background-color: transparent;
+    }
 }
 
 .input-group .btn {

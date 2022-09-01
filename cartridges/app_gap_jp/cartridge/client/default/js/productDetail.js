@@ -16,4 +16,6 @@ $(document).ready(function () {
 
     //PDP client script includes
     processInclude(require("./product/detail"));
+    processInclude(require("./product/wishlist"));
+    processInclude(require("./wishlist/wishlist"));
 });

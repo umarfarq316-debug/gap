@@ -4,4 +4,6 @@
 /cartridges/bm_app_storefront_base/
 /cartridges/bm_tools/
 /cartridges/modules/
+/cartridges/plugin_wishlists/
+/cartridges/lib_productlist/
 /**/static/**

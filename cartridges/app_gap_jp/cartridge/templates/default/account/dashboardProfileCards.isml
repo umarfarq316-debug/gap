@@ -19,13 +19,30 @@
         <div class="card card-summary">
             <div class="card-header d-flex align-items-center justify-content-between">
                 <h2 class="card-header-custom email-title">
-                    <isinlinesvg svg_src="icon-heart-white" svg_width="32" />
-                    ${Resource.msg('dashboard.favourites.title','account',null)}
+                    <isif condition="${pdict.wishlistCount}">
+                        <isinlinesvg svg_src="icon-heart-white" svg_width="32" />
+                        <isprint value="${Resource.msgf('dashboard.favourites.count.title','account',null, pdict.wishlistCount)}" encoding="off"/>
+                    <iselse>
+                        <isinlinesvg svg_src="icon-heart-white" svg_width="32" />
+                        <isprint value="${Resource.msg('dashboard.favourites.title','account',null)}" encoding="off"/>
+                    </isif>
                 </h2>
-                <a href="" class="pull-right">${Resource.msg('link.view','account',null)}</a>
+                <isif condition="${pdict.wishlistCount}">
+                    <a href="${URLUtils.url('Wishlist-Show')}" class="pull-right">
+                        <isprint value="${Resource.msg('link.view','account',null)}" encoding="off"/>
+                    </a>
+                </isif>
             </div>
             <div class="card-body email-card">
-                <a href="" class="card-link btn plus-sign arrow-sign">${Resource.msg('dashboard.favourites.view.link','account',null)}</a>
+                <isif condition="${pdict.wishlistCount}" >
+                    <a href="${URLUtils.url('Wishlist-Show')}" class="card-link btn plus-sign arrow-sign">
+                        <isprint value="${Resource.msg('dashboard.favourites.view.link','account',null)}" encoding="off"/>
+                    </a>
+                <iselse>
+                    <span class="card-note">
+                        <isprint value="${Resource.msg('wishlist.empty.text','wishlist',null)}" encoding="off"/>
+                    </span>
+                </isif>
             </div>
         </div>
 

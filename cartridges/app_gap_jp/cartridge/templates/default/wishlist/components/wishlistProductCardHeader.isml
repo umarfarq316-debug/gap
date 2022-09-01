@@ -1,0 +1,16 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<div class="line-item-header">
+    <isif condition=${!pdict.wishlist.publicView}>
+        <!--- remove wishlist icon--->
+        <button type="button" class="remove-btn remove-from-wishlist btn btn-light"
+            data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', item.pid)}"
+        <isif condition="${item.variantAttributes}">
+            aria-label="${Resource.msgf('wishlist.remove.item.variant', 'wishlist', null, item.name, item.variantAttributes)}">
+        <iselse>
+            aria-label="${Resource.msgf('wishlist.remove.item', 'wishlist', null, item.name)}">
+        </isif>
+            <isinlinesvg svg_src="icon-close" svg_width="12" />
+        </button>
+    </isif>
+</div>

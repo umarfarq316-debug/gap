@@ -9,6 +9,30 @@ function updateAddToCartEnableDisableOtherElements(enableOrDisable) {
     $("button.add-to-cart-global").attr("disabled", enableOrDisable);
 }
 
+function updateWishlistIcon(response) {
+    var url = $(".add-to-wishlist-icon").attr("data-url");
+    var pid = response.data.product.id;
+
+    $.spinner().start();
+    $.ajax({
+        url: url,
+        type: "get",
+        dataType: "html",
+        data: {
+            pid: pid,
+            isPDP:true
+        },
+        success: function (data) {
+            $(".add-to-wishlist-icon").empty();
+            $(".add-to-wishlist-icon").append(data);
+            $.spinner().stop();
+        },
+        error: function () {
+            $.spinner().stop();
+        }
+    });
+}
+
 module.exports = {
     methods: {
         updateAddToCartEnableDisableOtherElements: updateAddToCartEnableDisableOtherElements
@@ -64,6 +88,9 @@ module.exports = {
                 $(".product-id").text(response.data.product.id);
                 $(".product-detail:not('.bundle-item')").data("pid", response.data.product.id);
             }
+
+            // update wishlist icon on attribute update
+            updateWishlistIcon(response);
         });
     },
     updateAddToCart: function () {

@@ -58,6 +58,10 @@
         line-height: normal;
         padding: unset;
         text-transform: unset;
+
+        &:hover {
+            background-color: transparent;
+        }
     }
 }
 

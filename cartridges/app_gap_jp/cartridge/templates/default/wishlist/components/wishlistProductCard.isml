@@ -1,0 +1,68 @@
+<div class="card card-summary wishlist-product-card product-info uuid-${item.UUID} pid-${item.pid}">
+    <isinclude template="wishlist/components/wishlistProductCardHeader">
+    <!--- image, attributes, availability --->
+    <div class="row d-flex flex-row pb-2 g-0">
+        <div class="item-image-wishlist col">
+            <img class="product-image" src="${item.imageObj.small[0].url}" alt="${item.imageObj.small[0].alt}" title="${item.imageObj.small[0].title}">
+        </div>
+
+        <div class="product-details-block col-9 d-flex flex-column">
+            <!--- product name--->
+            <div class="line-item-name">
+                ${item.name}
+            </div>
+
+            <isset name="isSizeAvailable" value="${item.variationAttributes.some(el=>el.displayName==="Size")}" scope="page" />
+            <div class="item-attributes d-flex flex-column">
+                <isloop items="${item.variationAttributes}" var="attribute">
+                    <isloop items="${attribute.values}" var="eachValue">
+                        <isif condition="${(attribute.displayName == "Color" ||  attribute.displayName == "Size") && !!eachValue.selected}" />
+                            <p class="line-item-attributes">
+                                <span class="line-item-label">
+                                    <isprint value="${attribute.displayName}" encoding="off"/>
+                                </span>
+                                <span class="line-item-value">
+                                    <isprint value="${eachValue.displayValue}" encoding="off"/>
+                                </span>
+                            </p>
+                        </isif>
+                    </isloop>
+                </isloop>
+                <isif condition="${!isSizeAvailable}">
+                    <p class="line-item-attributes">
+                        <span class="line-item-label">
+                            <isprint value="${Resource.msg('label.item.size','cart',null) : Resource.msg('wishlist.attributes.empty','wishlist',null)}" encoding="off"/>
+                        </span>
+                    </p>
+                </isif>
+                <isif condition="${item.options}" />
+                    <isloop items="${item.options}" var="option">
+                        <isif condition="${!!option}" />
+                            <p class="line-item-attributes">
+                                <span class="line-item-label">
+                                    <isprint value="${option.displayName}" encoding="off"/>
+                                </span>
+                                <span class="line-item-value">
+                                    <isprint value="${option.displayValue}" encoding="off"/>
+                                </span>
+                            </p>
+                        </isif>
+                    </isloop>
+                </isif>
+
+                <isinclude template="wishlist/components/wishlistProductCardAvailability" />
+
+                <!---unit price and quantity --->
+                <isinclude template="wishlist/components/productListItemProductPrice" />
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons-block-wishlist">
+        <isinclude template="wishlist/components/makePublicCheckbox">
+        <isif condition="${!item.master}">
+            <!-- add to Cart from Wishlist -->
+            <isinclude template="wishlist/components/addToCartButton" />
+        </isif>
+    </div>
+</div>

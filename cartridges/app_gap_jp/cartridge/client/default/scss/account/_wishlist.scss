@@ -1,0 +1,148 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+
+.wishlist-hide {
+    display: none;
+}
+
+.wishlist-product-card {
+    position: relative;
+    margin: rem-calc(16) 0 0;
+    padding: rem-calc(16) 0 0;
+
+    @include media-breakpoint-up(md) {
+        padding: rem-calc(16 16) 0;
+    }
+
+    .line-item-header {
+        justify-content: flex-end;
+    }
+    
+    .remove-from-wishlist {
+        background-color: transparent;
+        border: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+
+    .quantity.custom-select:not(:invalid) {
+        border-color: $lavender-gray;
+        background-image: none;
+    }
+
+    .quantity {
+        width: rem-calc(100);
+    }
+
+    .item-image-wishlist {
+        width: rem-calc(80);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+
+        @include media-breakpoint-up(lg) {
+            width: rem-calc(150);
+            max-height: rem-calc(184);
+        }
+
+        .product-image {
+            width: auto;
+            max-height: rem-calc(116);
+
+            @include media-breakpoint-up(lg) {
+                max-height: rem-calc(184);
+            }
+        }
+    }
+
+    .line-item-name {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        font-weight: 700;
+        color: $nero;
+        margin-bottom: rem-calc(8);
+    }
+
+    .line-item-attributes,
+    .line-item-price-info {
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        color: $tundora;
+    }
+
+    .price {
+        display: inline-block;
+    }
+
+    .sales {
+        ~ span {
+            display: none;
+        }
+    }
+
+    .price-block {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        font-weight: 500;
+        color: $nero;
+
+        .sales {
+            color: $nero;
+        }
+    }
+
+    .line-item-label,
+    .line-item-price-info,
+    .quantity-label {
+        display: inline-block;
+        width: rem-calc(43);
+
+        &::after {
+            content: ":";
+        }
+    }
+
+    .quantity-form-wishlist {
+        display: flex;
+        align-items: center;
+    }
+
+    .buttons-block-wishlist {
+        padding: rem-calc(16) 0;
+        margin: 0 rem-calc(16);
+        box-shadow: inset 0 0.1rem 0 $bright-gray;
+        display: flex;
+        justify-content: center;
+
+        @include media-breakpoint-up(md) {
+            padding: rem-calc(16 0 24);
+        }
+
+        .add-to-cart {
+            width: 100%;
+
+            @include media-breakpoint-up(md) {
+                width: rem-calc(373);
+            }
+        }
+    }
+
+    .add-to-cart-wishlist {
+        width: 100%;
+        text-align: center;
+    }
+
+    .wl-social-sharing-text {
+        display: none;
+    }
+
+    .product-details-block {
+        margin-left: rem-calc(8);
+        justify-content: flex-start;
+    }
+}

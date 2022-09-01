@@ -1,0 +1,14 @@
+<!-- Availability -->
+<div class="availability row product-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+    <isinclude template="product/components/availability" />
+</div>
+
+<div class="row">
+    <div class="col">
+        <isif condition=${!!!isQuickView}>
+            <span class="add-to-wishlist-icon" data-url="${URLUtils.url('Wishlist-AddToWislistIcon')}">
+                <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true)}">
+            </span>
+        </isif>
+    </div>
+</div>

@@ -27,7 +27,8 @@
     ],
     "aliasJS": {
         "base": "cartridges/app_storefront_base/cartridge/client/default/js",
-        "gap": "cartridges/app_gap_jp/cartridge/client/default/js"
+        "gap": "cartridges/app_gap_jp/cartridge/client/default/js",
+        "wishlist" : "cartridges/plugin_wishlists/cartridge/client/default/js"
     },
     "aliasCSS": {
         "base": "cartridges/app_storefront_base/cartridge/client/default/scss",

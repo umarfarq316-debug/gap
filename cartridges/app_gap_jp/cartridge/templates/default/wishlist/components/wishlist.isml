@@ -1,0 +1,27 @@
+<div class="row justify-content-center ">
+    <div class="col-12 col-md-7">
+        <h2 class="account-main-title m-0">
+            <isprint value="${Resource.msgf('wishlist.hero.image.header', 'wishlist', null)}" encoding="off" />
+        </h2>
+        <isif condition=${!pdict.wishlist.publicView}>
+            <div class="row">
+                <div class="col-6">
+                    <div class="custom-control custom-checkbox wishlist-hide">
+                        <input ${!pdict.wishlist.publicList ? 'checked="checked"' : ''} class="custom-control-input" type="checkbox" value="" id="isPublicList" name="isPublicList" data-id="${pdict.wishlist.UUID}" data-url="${URLUtils.url('ProductList-TogglePublic', 'type', 10)}">
+                        <label for="isPublicList" class="custom-control-label wishlist-checkbox">
+                            <isprint value="${Resource.msg('checkbox.makePublic', 'wishlist', null)}" encoding="off" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </isif>
+        <isinclude template="wishlist/components/list">
+        <isif condition=${!pdict.wishlist.publicView}>
+            <div class="my-account text-center col-12">
+                <a href="${URLUtils.url('Account-Show')}" title="${Resource.msgf('link.wishlist.myaccount', 'wishlist', null)}" class="back-to-account-link mb-0">
+                    <isprint value="${Resource.msgf('link.wishlist.myaccount', 'wishlist', null)}" encoding="off" />
+                </a>
+            </div>
+        </isif>
+    </div>
+</div>

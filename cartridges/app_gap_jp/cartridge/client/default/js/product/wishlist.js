@@ -1,0 +1,85 @@
+"use strict";
+
+/**
+ * @param {string} data - data returned from the server's ajax call
+ * @param {Object} button - button that was clicked to add a product to the wishlist
+ */
+function displayMessage(data, button) {
+    $.spinner().stop();
+    var status;
+
+    if (data.success) {
+        status = "alert-success";
+    } else {
+        status = "alert-danger";
+    }
+
+    // To display the notification message
+    if ($(".add-to-wishlist-messages").length === 0) {
+        $("body").append(
+            "<div class='add-to-wishlist-messages'></div>"
+        );
+    }
+
+    $(".add-to-wishlist-messages")
+        .append("<div class='add-to-wishlist-alert text-center " + status + "'>" + data.msg + "</div>");
+
+    setTimeout(function () {
+        $(".add-to-wishlist-messages").remove();
+        button.removeAttr("disabled");
+    }, 1500);
+}
+
+/**
+ * To update the wishlist icon on the pdp page
+ * @param {string} url - url for the ajax call
+ * @param {Object} pid - product id 
+ */
+function updateWishlistIcon(url, pid) {
+    $(".wishlist-add-icon").attr("hidden", true);
+    $(".wishlist-remove-icon").removeAttr("hidden");
+    $(".wishlist-button").find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
+    $(".wishlist-button").find(".pdp-wishlist-add-remove").removeClass("add-to-wish-list");
+    var removeURL = url.replace("AddProduct", "RemoveProduct") + "?pid=" +pid;
+    $(".wishlist-button").find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
+}
+
+module.exports = {
+    addToWishlist: function () {
+        $("body").on("click", ".add-to-wish-list", function (e) {
+            e.preventDefault();
+            var url = $(this).attr("data-href");
+
+            var button = $(this);
+            var pid = $(this).closest(".product-detail").find(".product-id").text();
+            var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
+            var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
+            optionId = optionId || null;
+            optionVal = optionVal || null;
+
+            if (!url) {
+                return;
+            }
+
+            $.spinner().start();
+            $(this).attr("disabled", true);
+            $.ajax({
+                url: url,
+                type: "post",
+                dataType: "json",
+                data: {
+                    pid: pid,
+                    optionId: optionId,
+                    optionVal: optionVal
+                },
+                success: function (data) {
+                    displayMessage(data, button);
+                    updateWishlistIcon(url, pid);
+                },
+                error: function (err) {
+                    displayMessage(err, button);
+                }
+            });
+        });
+    }
+};

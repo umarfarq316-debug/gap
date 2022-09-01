@@ -20,10 +20,11 @@
             <isinclude template="product/productTileFooter" />
         </isif>
 
-        <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
-            <a href="#" class="wishlist-link">
-                <isinlinesvg svg_src="icon-heart" svg_width="16"/>
-            </a>
+        <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+        <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled() && IsGAPBrand}">
+            <div class="wishlist-link">
+                <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', false)}">
+            </div>
         </isif>
     </div>
     <!-- END_dwmarker -->
