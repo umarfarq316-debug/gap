@@ -8,7 +8,7 @@
     </isloop>
     <div class="d-none order-attributes" data-hasnextpage="${pdict.hasNextPage}" data-nextpagelink = "${pdict.nextPageLink}" data-api-error-message="${pdict.errorMsg}"/>
 <iselse>
-    <div class="row justify-content-center col-xs-12">
+    <div class="row justify-content-center col-xs-12 card-header-custom text-center font-primary-bold">
         <isprint value="${Resource.msg("order.history.no.orders.found", "order", "")}" encoding="on" />
     </div>
 </isif>

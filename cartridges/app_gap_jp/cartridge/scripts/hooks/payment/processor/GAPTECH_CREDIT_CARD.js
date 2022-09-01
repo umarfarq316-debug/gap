@@ -261,7 +261,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     }
 
     //set fraud status code
-    setFraudStatusCode(paymentInstrument, fraudValidationCode);
+    setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
     return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error };
 }
@@ -295,10 +295,18 @@ function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBod
  * @param {dw.order.OrderPaymentInstrument} paymentInstrument
  * @param {String} fraudValidationCode
  */
-function setFraudStatusCode(paymentInstrument, fraudValidationCode) {
+function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var Order = require("dw/order/Order");
+
     try {
         Transaction.wrap(function () {
             paymentInstrument.paymentTransaction.custom.fraudValidationCode = fraudValidationCode;
+            //when fraud validation code is ACCEPT that mean, CC Auth is SUCCESS. Because fraud call is made only when CC Auth is success.
+            //So when Auth is SUCCESS and Fraud validation status is ACCEPT, we set the payment status to paid
+            if (fraudValidationCode && fraudValidationCode == Enums.CC_FRAUD_VALIDATION_CODE.Accept) {
+                order.setPaymentStatus(Order.PAYMENT_STATUS_PAID);
+            }
         });
     } catch (error) {
         Logger.error(error);

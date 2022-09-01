@@ -119,7 +119,6 @@ server.replace(
     }
 );
 
-
 /**
  * Order-Load : This endpoint is invoked to get Order History for the logged in shopper on click for load more button
  * @name Base/Order-Load
@@ -154,4 +153,54 @@ server.get(
         next();
     }
 );
+
+/**
+ * Order-Details : This endpoint is called to get Order Details
+ * @name Base/Order-Details
+ * @function
+ * @memberof Order
+ * @param {middleware} - consentTracking.consent
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {querystringparameter} - orderID - Order ID
+ * @param {querystringparameter} - orderFilter - Order Filter ID
+ * @param {category} - sensitive
+ * @param {serverfunction} - get
+ */
+server.replace(
+    "Details",
+    consentTracking.consent,
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var breadcrumbs = [
+            {
+                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            },
+            {
+                htmlValue: Resource.msg("link.header.order.history", "account", null),
+                url: URLUtils.url("Order-History").toString()
+            },
+            {
+                htmlValue: Resource.msg("page.title.order", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            }
+        ];
+
+        if (req.querystring.orderID) {
+            var orderModel = orderHelpers.getOrderDetails(req);
+
+            res.render("account/orderDetails", {
+                order: orderModel,
+                breadcrumbs: breadcrumbs
+            });
+        } else {
+            res.redirect(URLUtils.url("Account-Show"));
+        }
+        next();
+    }
+);
+
 module.exports = server.exports();

@@ -3,6 +3,13 @@
 //API Includes
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 
+/**
+ * Creates the GraphQL query for Order List API
+ * @param {String} inputDeclarations
+ * @param {String} responseFields
+ * @param {Object} inputVariables
+ * @returns returns the GraphQL query
+ */
 function createOrderListPayload(inputDeclarations, responseFields, inputVariables) {
     var queryOrderList = "{\r\n orderList (" + inputDeclarations + ") {" + responseFields + "\r\n}";
     var reqObject = {
@@ -12,6 +19,7 @@ function createOrderListPayload(inputDeclarations, responseFields, inputVariable
 
     return reqObject;
 }
+
 module.exports = {
     /**
      * Returns the payload for the Order History API

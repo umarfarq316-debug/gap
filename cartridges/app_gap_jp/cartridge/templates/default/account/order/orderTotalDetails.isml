@@ -1,0 +1,47 @@
+<div class="card-section card-section-order-details">
+    <div class="pb-1 d-flex justify-content-between">
+        <span class="">
+            <isprint value="${Resource.msg("order.items.total.qty", "order", null)}" encoding="on" />
+        </span>
+        <span class="font-primary-bold">
+            <isprint value="${pdict.order.qty}" encoding="off" />
+        </span>
+    </div>
+    <div class="pb-1 d-flex justify-content-between">
+        <span class="">
+            <isprint value="${Resource.msg("order.item.total.amount", "order", null)}" encoding="on" />
+        </span>
+        <span class="font-primary-bold">
+            <isprint value="${pdict.order.itemTotal}" encoding="off" />
+        </span>
+    </div>
+    <isif condition="${pdict.order.totalSavings !== ""}">
+        <div class="pb-1 d-flex justify-content-between">
+            <span class="">
+                <isprint value="${Resource.msg("order.total.savings", "order", null)}" encoding="on" />
+            </span>
+            <span class="font-primary-bold savings-cost">
+                <isprint value="${pdict.order.totalSavings}" encoding="off" />
+            </span>
+        </div>
+    </isif>
+
+    <div class="pb-1 d-flex justify-content-between">
+        <span class="">
+            <isprint value="${Resource.msg("order.shipping.total.amount", "order", null)}" encoding="on" />
+        </span>
+        <span class="font-primary-bold">
+            <isprint value="${pdict.order.shippingAmount}" encoding="off" />
+        </span>
+    </div>
+</div>
+<div class="card-section order-details-paid-amount">
+    <div class="pb-1 d-flex justify-content-between">
+        <span class="text-uppercase">
+            <isprint value="${Resource.msg("order.total.amount", "order", null)}" encoding="on" />
+        </span>
+        <span class="font-primary-bold">
+            <isprint value="${pdict.order.totalAmount}" encoding="off" />
+        </span>
+    </div>
+</div>

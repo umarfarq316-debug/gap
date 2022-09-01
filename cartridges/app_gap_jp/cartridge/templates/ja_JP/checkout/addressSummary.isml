@@ -10,7 +10,7 @@
     <div>
         <span class="postalCode">
             <isif condition="${address && address.postalCode}">
-                <isprint value="${Resource.msg("zip.code.official.sign","checkout", null)}" />${address.postalCode}
+                <isprint value="${Resource.msgf("zip.code.official.sign","checkout", null, address.postalCode)}" />
             </isif>
         </span>
         <div class="address">

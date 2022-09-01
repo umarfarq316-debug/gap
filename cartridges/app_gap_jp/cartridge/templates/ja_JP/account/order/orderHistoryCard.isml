@@ -39,7 +39,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="card-header card-items-quantity pt-2">
                 <div class="col-7 dashboard-order-card-footer-columns card-info-group">
                     <p class="card-note m-0">
@@ -51,7 +50,6 @@
                     </p>
                 </div>
             </div>
-
             <div class="card-header card-track-parcel pt-2">
                 <div class="tracking-links">
                     <p class="card-note m-0">
@@ -64,7 +62,6 @@
                     </isloop>
                 </div>
             </div>
-
             <div class="card-header pt-2">
                 <div class="row dashboard-order-card-footer-columns card-info-group">
                     <p class="col-8 card-total-title d-flex align-items-center m-0">

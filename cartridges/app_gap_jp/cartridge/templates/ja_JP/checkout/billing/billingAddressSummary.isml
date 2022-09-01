@@ -12,7 +12,7 @@
         </span>
         <span class="postalCode postal-code d-block">
             <isif condition="${address && address.postalCode}">
-                <isprint value="${Resource.msgf("zip.code.official.sign","checkout", null,address.postalCode)}" />
+                <isprint value="${Resource.msgf("zip.code.official.sign","checkout", null, address.postalCode)}" />
             </isif>
         </span>
         <span class="stateCode state-code">

@@ -55,6 +55,7 @@ module.exports = function () {
                         $apiErrorMessage.append($orderDataContainer.data("api-error-message"));
                         scrollAnimate($(".order-history-head"));//scroll up to show error message
                     }
+
                     $.spinner().stop();
                 },
                 error: function (err) {
@@ -62,6 +63,7 @@ module.exports = function () {
                     if (err.responseJSON.redirectUrl) {
                         window.location.href = err.responseJSON.redirectUrl;
                     }
+
                     $.spinner().stop();
                 }
             });

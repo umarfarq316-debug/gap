@@ -1,1 +1,5 @@
-<p>${Resource.msg('label.orderhistory.shippedto','account',null)} ${order.shippedToFirstName} ${order.shippedToLastName}</p>
+<isif condition="${order.shippedToFirstName && order.shippedToLastName}">
+    <p class="card-info-text m-0">
+        <isprint value="${Resource.msg('label.orderhistory.shippedto','account',null)} ${order.shippedToFirstName} ${order.shippedToLastName}" />
+    </p>
+</isif>

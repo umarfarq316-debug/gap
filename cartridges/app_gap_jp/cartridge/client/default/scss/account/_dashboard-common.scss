@@ -70,7 +70,8 @@
         margin: 0 rem-calc(16 16);
     }
 
-    .card-header {
+    .card-header,
+    .card-section {
         padding: rem-calc(16 0);
         margin: 0 rem-calc(16);
         background-color: $white;

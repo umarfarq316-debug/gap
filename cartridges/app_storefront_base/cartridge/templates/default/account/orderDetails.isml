@@ -5,22 +5,31 @@
         assets.addCss('/css/account/profile.css');
     </isscript>
 
-    <!--- Replace image once UX has given images --->
-    <div class="hero slant-down account-image">
-        <h1 class="page-title">${Resource.msg('heading.order.details','order',null)}</h1>
-    </div>
-    <div class="container receipt <isif condition="${pdict.order.shipping.length > 1}">multi-ship</isif>">
+    <div class="container receipt ${pdict.order.shipping && pdict.order.shipping.length > 1 ? 'multi-ship' : ''}">
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="heading">
+            <h1 class="page-heading">
+                <isprint value="${Resource.msg('heading.online.order.details','order',null)}" encoding="on" />
+            </h1>
+        </div>
         <div class="row justify-content-center">
-            <div class="col-sm-8 col-md-6">
-                <isinclude template="checkout/confirmation/confirmationDetails" />
-                <div class="my-account">
-                    <a href="${pdict.exitLinkUrl}" title="${Resource.msg('link.orderdetails.myaccount','account',null)}" aria-label="${Resource.msg('link.orderdetails.myaccount','account',null)}">
-                        ${pdict.exitLinkText}
-                    </a>
+            <isif condition="${pdict.order.errorMsg}">
+                <div class="error-message">
+                    <isprint value="${pdict.order.errorMsg}" encoding="on" />
                 </div>
-            </div>
+            <iselse>
+                <div class="col-sm-8 col-md-6">
+                    <isinclude template="checkout/confirmation/confirmationDetails" />
+                    <isinclude template="account/order/orderProductDetails" />
+                    <isinclude template="account/order/orderTotalDetails" />
+                    <div class="order-return">
+                        <a href="${pdict.order.returnURL}" title="${Resource.msg('link.order.return','order',null)}" aria-label="${Resource.msg('link.order.return','order',null)}">
+                            <isprint value="${Resource.msg('link.order.return','order',null)}" encoding="on" />
+                        </a>
+                    </div>
+                </div>
+            </isif>
         </div>
     </div>
 </isdecorate>

@@ -13,6 +13,11 @@ function getFormattedPrice(priceValue) {
     var Money = require("dw/value/Money");
     var StringUtils = require("dw/util/StringUtils");
     var price = priceValue;
+
+    if (!price || price == "") {
+        return "";
+    }
+
     try {
         price = new Money(price, session.currency.currencyCode);
         price = StringUtils.formatMoney(price).replace(" ", "");
@@ -26,10 +31,9 @@ function getFormattedPrice(priceValue) {
 /**
  * prepares the order model for order history page
  * @param {Object} orderResponse
- * @param {Object} currentCustomer
  * @returns {Object} order model
  */
-function prepareOrderModel(orderResponse, currentCustomer) {
+function prepareOrderModel(orderResponse) {
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
     var order = {};
@@ -41,8 +45,6 @@ function prepareOrderModel(orderResponse, currentCustomer) {
         );
         order.purchaseMode = Resource.msg("order.history.purchase.mode", "order", "Online");
         order.totalItems = orderResponse.itemDetails.length;
-        order.shippedToFirstName = currentCustomer.profile.firstName || ""; //TODO we not getting first name. We have to request OLGA team to send this value. Temporarily we are getting it from profile.
-        order.shippedToLastName = currentCustomer.profile.lastName || ""; //TODO we not getting last name. We have to request OLGA team to send this value.Temporarily we are getting it from profile.
         order.totalOrderValue = getFormattedPrice(orderResponse.totalOrderValue);
         order.trackingNumberMap = [];
         var trackingNumber = "";
@@ -117,7 +119,7 @@ function getOrders(currentCustomer, querystring) {
             edge =  edges[i];
 
             if (edge.node) {
-                orders.push(prepareOrderModel(edge.node, currentCustomer));
+                orders.push(prepareOrderModel(edge.node));
             }
         }
 
@@ -137,7 +139,221 @@ function getOrders(currentCustomer, querystring) {
     };
 }
 
+/**
+ * Returns the address model object
+ * @param {Object} addressDetails - object contains the address info
+ * @returns {Object} Returns the address model object
+ */
+function populateAddress(addressDetails) {
+    var person = addressDetails ? addressDetails.person : {};
+    var address = addressDetails ? addressDetails.address : {};
+    var addressModel = {};
+
+    addressModel.firstName = person.firstName || "";
+    addressModel.lastName = person.lastName || "";
+    addressModel.city = address.cityName || "";
+    addressModel.stateCode = address.stateProvinceName || "";
+    addressModel.address1 = address.addressLine1 || "";
+    addressModel.address2 = address.addressLine2 || "";
+    addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
+    addressModel.postalCode = address.postalCode || "";
+    addressModel.country = address.countryName || "";
+
+    return addressModel;
+}
+
+/**
+ * Returns the description/value for the provided attribute object
+ * @param {Array} itemDescription - localized item/product attribute(name/size/color) description object
+ * @returns {String} Returns the description/value for the provided attribute object
+ */
+function getProductAttributeDescription(itemDescription) {
+    var description = null;
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var SiteDefaultLocale = preferenceHelper.getValue("SiteDefaultLocale") || "ja_JP";
+
+    for (var i=0; i<itemDescription.length; i++) {
+        var itemDesc = itemDescription[i];
+
+        if (itemDesc.localCode == SiteDefaultLocale) {
+            description = itemDesc.description;
+        }
+    }
+
+    if (description == null && itemDescription.length > 0) {
+        description = itemDescription[0].description;
+    }
+
+    return description;
+}
+
+/**
+ * Returns the image model object.
+ * @param {Object} productInfo - product information object retrieved from the order details API response
+ * @returns {Object} Returns the image model object.
+ */
+function getProductImage(productInfo) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var product = ProductMgr.getProduct(productInfo.skuNumber);
+    var imageModel = {"hi-res": []};
+
+    if (product) {
+        var ImageModel = require("*/cartridge/models/product/productImages");
+        var config = {
+            types: ["large", "small", "hi-res"],
+            quantity: "all"
+        };
+        imageModel = new ImageModel(product, config);
+    }
+
+    //if their is no product found or no image mage found for the product, show default product image that is specific to brand
+    if (!product || !imageModel["hi-res"] || imageModel["hi-res"].length == 0) {
+        var productName = getProductAttributeDescription(productInfo.itemDescription);
+        imageModel["hi-res"] = [];
+        imageModel["hi-res"][0] = {
+            url: URLUtils.staticURL("/images/product/" + (productInfo.skuBrand || "GP") + ".svg"),
+            alt: productName,
+            title: productName
+        };
+    }
+
+    return imageModel;
+}
+
+/**
+ * Returns package/item level info
+ * @param {Object} itemDetail - object contains shipment related information
+ * @returns {Object} package/item level info
+ */
+function preparePackage(itemDetail) {
+    var packageObj = {};
+    var promotion;
+    packageObj.items = [];
+    var item = {};
+    item.images = getProductImage(itemDetail.product);
+    item.name = getProductAttributeDescription(itemDetail.product.itemDescription);
+    item.color = getProductAttributeDescription(itemDetail.product.itemColorDescription);
+    item.size = getProductAttributeDescription(itemDetail.product.itemSizeDescription);
+    item.qty = itemDetail.unitStatuses[0].quantity;
+    item.price = getFormattedPrice(itemDetail.product.pricing.paidPrice);
+    item.promotions = [];
+    item.total = getFormattedPrice(itemDetail.product.pricing.paidPrice);
+
+    for (var i=0; i < itemDetail.promotions.length; i++) {
+        promotion = itemDetail.promotions[i];
+
+        if (promotion.description) {
+            item.promotions.push(promotion.description);
+        }
+    }
+
+    packageObj.items.push(item);
+    packageObj.trackingNumberMap = {};
+
+    var unitStatus = itemDetail.unitStatuses[0];
+    packageObj.status = unitStatus.statusDescription || "";
+    var trackingNumber = unitStatus.shipments ? unitStatus.shipments.trackingNumber : "";
+
+    if (trackingNumber) {
+
+        packageObj.trackingNumberMap = {
+            trackingNumber: trackingNumber,
+            link: Resource.msgf("package.tracking.url", "account", null, trackingNumber)
+        };
+    }
+
+    return packageObj;
+}
+
+/**
+ * Returns the payment info
+ * @param {Object} payment - payment instrument related info
+ * @returns {Object} Returns the payment info
+ */
+function getPaymentInfo(payment) {
+    var paymentInfo = {};
+
+    paymentInfo.paymentMethod = payment.paymentType == "Credit Card" ? "CREDIT_CARD" : payment.paymentType;
+    paymentInfo.type = "";
+    paymentInfo.expirationMonth = "";
+    paymentInfo.expirationYear = "";
+    paymentInfo.lastFour = "";
+
+    return paymentInfo;
+}
+
+/**
+ * Make a service call to OMS order details API and prepares the order model object with the response from the API
+ * @param {Object} req - request object
+ * @returns {Object} Returns the order model object
+ */
+function getOrderDetails(req) {
+    //API includes
+    var Calendar = require("dw/util/Calendar");
+    var StringUtils = require("dw/util/StringUtils");
+
+    var orderModel = {
+        isOrderDetailsPage: true
+    };
+
+    try {
+        // get order
+        var orderDetailsApi = require("*/cartridge/scripts/helpers/orderDetailsApi");
+        var result = orderDetailsApi.getOrderDetails(req);
+
+        if (result.error || !result.data.orderDetails) {
+            var brandHelper = require("*/cartridge/scripts/helpers/brand");
+            var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString();
+            orderModel.errorMsg = Resource.msgf("error.order.history.api", "account", "", customerServiceLink);
+
+            return orderModel;
+        }
+
+        var orderDetails = result.data && result.data.orderDetails ? result.data.orderDetails : {};
+
+        orderModel.orderNo = orderDetails.orderNumber || "";
+        orderModel.orderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
+            new Calendar(new Date(orderDetails.orderDate)), "MM/dd/YY"
+        ) : "";
+        orderModel.shipping = [];
+        var shippingModel = {};
+        shippingModel.UUID = "";
+        shippingModel.shippingAddress = populateAddress(orderDetails.shippingAddress || {});
+
+        //billing
+        orderModel.billing = {};
+        orderModel.billing.payment = {};
+        orderModel.billing.payment.selectedPaymentInstruments = [];
+
+        var payment = orderDetails.payments && orderDetails.payments.length > 0 ? orderDetails.payments[0] : {};
+        var paymentInfo = getPaymentInfo(payment);
+        orderModel.billing.payment.selectedPaymentInstruments.push(paymentInfo);
+        orderModel.billing.billingAddress = {};
+        orderModel.billing.billingAddress.address = populateAddress(payment.billingAddress || {});
+        shippingModel.packages = [];
+
+        for (var i=0; i< orderDetails.itemDetails.length; i++) {
+            var itemDetail =  orderDetails.itemDetails[i];
+            shippingModel.packages.push(preparePackage(itemDetail));
+        }
+
+        orderModel.shipping.push(shippingModel);
+        var summaryOfCharges = orderDetails.summaryOfCharges || {};
+        orderModel.qty = summaryOfCharges.chargedQty || "";
+        orderModel.itemTotal = getFormattedPrice(summaryOfCharges.subTotal);
+        orderModel.totalSavings = getFormattedPrice(summaryOfCharges.promotion);
+        orderModel.shippingAmount = getFormattedPrice(summaryOfCharges.shippingAndHandling);
+        orderModel.totalAmount = getFormattedPrice(summaryOfCharges.total);
+        orderModel.returnURL = Resource.msg("order.return.url", "order", "");
+
+    } catch (error) {
+        Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
+    }
+
+    return orderModel;
+}
 
 module.exports = Object.assign(module.superModule, {
-    getOrders: getOrders
+    getOrders: getOrders,
+    getOrderDetails: getOrderDetails
 });
