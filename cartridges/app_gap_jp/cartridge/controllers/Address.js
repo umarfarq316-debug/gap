@@ -69,8 +69,11 @@ server.get("GetDefaultAddress", userLoggedIn.validateLoggedIn, consentTracking.c
             : contentHelper.getUnavailableServiceErrorMessage();
     }
 
+    var shippingForm = server.forms.getForm("shipping");
+
     res.render("account/defaultAddress", {
         address: defaultAddress,
+        shippingForm: shippingForm,
         serviceErrorMessage: serviceErrorMessage
     });
 
@@ -159,6 +162,8 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
             : contentHelper.getUnavailableServiceErrorMessage();
     }
 
+    var shippingForm = server.forms.getForm("shipping");
+
     res.render("account/addressBook", {
         addressBook: addressList,
         actionUrls: actionUrls,
@@ -172,6 +177,7 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
                 url: URLUtils.url("Address-List").toString()
             }
         ],
+        shippingForm: shippingForm,
         serviceErrorMessage: serviceErrorMessage
     });
     next();

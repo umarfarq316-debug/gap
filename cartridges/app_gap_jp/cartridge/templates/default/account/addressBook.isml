@@ -33,6 +33,9 @@
 
                         <!-- Rows for addresses in the Address Book -->
                         <isloop items="${pdict.addressBook}" var="address">
+                            <isset name="addressFields" value="${pdict.shippingForm.shippingAddress.addressFields}" scope="page"/>
+                            <isset name="stateCode" value="${parseInt(address.state)}" scope="page" />
+
                             <div class="justify-content-center mb-2 address-info-card" id="uuid-${address.id}">
                                 <isif condition="${address.default}">
                                     <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
@@ -58,7 +61,7 @@
                                             <isprint value="${address.zip}" />
                                         </li>
                                         <li>
-                                            <isprint value="${address.state}" />
+                                            <isprint value="${addressFields.states.stateCode.options[stateCode].value || ''}" encoding="off" />
                                             <isprint value="${address.city}" />
                                             <isprint value="${address.a1}" />
                                             <isprint value="${address.a2}" />

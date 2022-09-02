@@ -1,3 +1,5 @@
+<isset name="addressFields" value="${pdict.shippingForm.shippingAddress.addressFields}" scope="page"/>
+
 <isif condition="${!empty(pdict.address)}">
     <div class="card-body">
         <ul class="address-info">
@@ -9,7 +11,7 @@
                 <isprint value="${pdict.address.zip}" />
             </li>
             <li>
-                <isprint value="${pdict.address.state}" />
+                <isprint value="${addressFields.states.stateCode.options[pdict.address.state].value || ''}" encoding="off" />
                 <isprint value="${pdict.address.city}" />
                 <isprint value="${pdict.address.a1}" />
                 <isprint value="${pdict.address.a2}" />
