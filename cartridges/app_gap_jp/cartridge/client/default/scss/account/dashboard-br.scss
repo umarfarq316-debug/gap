@@ -169,3 +169,13 @@
         margin-top: rem-calc(8);
     }
 }
+
+.wishlist-product-card {
+    .buttons-block-wishlist {
+        .add-to-cart {
+            border-radius: 0;
+            padding: rem-calc(8 16);
+            letter-spacing: 8%;
+        }
+    }
+}

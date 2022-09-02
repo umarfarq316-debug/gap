@@ -42,7 +42,7 @@ input,
 }
 
 input,
-.form-control:not(.addressSelector) { // stylelint-disable-line
+.form-control:not(.addressSelector, .quantity) { // stylelint-disable-line
     &:not(:invalid),
     &:not(:invalid):focus {
         background-image: url($icon-tick);
@@ -87,6 +87,17 @@ input,
             + label {
                 top: rem-calc(-8);
             }
+        }
+    }
+
+    .custom-select.svg-bg-icon-arrow-down {
+        background-repeat: no-repeat;
+        background-position: 90%;
+        background-size: rem-calc(15);
+        font-weight: 400;
+        
+        &.custom-select-open {
+            background-image: url($icon-arrow-up-black);
         }
     }
 }
