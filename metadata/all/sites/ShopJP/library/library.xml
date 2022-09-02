@@ -5019,7 +5019,21 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="announcement-overlay-container"&gt;For any purchase of 500 or more, delivery of such purchase will be free to an address within our delivery area (for more information see shipping &amp;amp; handling in customer service). Eligible customers must select this option during checkout in order to receive free standard delivery. Offer cannot be combined with any other free or reduced cost delivery offer and applies to shipping charges for initial delivery only. Not valid for cash or cash equivalent. No adjustments on previous purchases. Gap retains the right to update or withdraw this offer at any time. &lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="announcement-overlay-container"&gt;&#13;
+                &lt;p class="announcement-overlay-heading"&gt;Free shipping for orders over 5,000 yen, arrival the next day at the earliest&lt;/li&gt;&#13;
+                &lt;li&gt;The item will be delivered within 2-3 days from the date of order. (Arrival the next day at the earliest)&lt;/li&gt;&#13;
+                &lt;p&gt;* Depending on the order and delivery status, it may take some time to deliver.&lt;/p&gt;&#13;
+                &lt;p&gt;* If the total amount of your order is less than 5,000 yen, a shipping fee of 525 yen (nationwide) will be charged.&lt;/p&gt;&#13;
+                &lt;p class="announcement-overlay-heading"&gt;Free returns at the "Easy Return Acceptance Site" or at your local Gap store&lt;/p&gt;&#13;
+                &lt;li&gt;We also accept returns and exchanges due to customer's convenience, such as the size does not fit or the image is different. See "Returns and Exchanges" for more information.&lt;/li&gt;&#13;
+                &lt;li&gt;All you have to do is enter the required information on the "Easy Return Acceptance Site"! You can select from "Bring to Yamato Transport Office, FamilyMart, etc." or "Yamato Transport Pickup" .&lt;/li&gt;&#13;
+                &lt;p&gt;* A return shipping fee of 525 yen will be charged for returns due to customer's convenience.&lt;/p&gt;&#13;
+                &lt;p&gt;* Gap and BANANA REPUBLIC products can be returned together.&lt;/p&gt;&#13;
+                &lt;p&gt;* We also accept returns of maternity products and online store limited products.&lt;/p&gt;&#13;
+                &lt;li&gt;You can also return Gap products at your local Gap store (free of charge).&lt;/li&gt;&#13;
+                &lt;p&gt;* Some stores, such as babyGap only stores and limited-time stores, do not accept returns or exchanges. Please confirm by phone that the store can be returned or exchanged before coming to the store. &gt;&gt; Gap store search&lt;/p&gt;&#13;
+                &lt;/div&gt;
+            </custom-attribute>
         </custom-attributes>
     </content>
 
@@ -5028,7 +5042,21 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="announcement-overlay-container"&gt;For any purchase of 500 or more, delivery of such purchase will be free to an address within our delivery area (for more information see shipping &amp;amp; handling in customer service). Eligible customers must select this option during checkout in order to receive free standard delivery. Offer cannot be combined with any other free or reduced cost delivery offer and applies to shipping charges for initial delivery only. Not valid for cash or cash equivalent. No adjustments on previous purchases. Gap retains the right to update or withdraw this offer at any time. &lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="announcement-overlay-container"&gt;&#13;
+                &lt;p class="announcement-overlay-heading"&gt;Free shipping for orders over 5,000 yen, arrival the next day at the earliest&lt;/li&gt;&#13;
+                &lt;li&gt;The item will be delivered within 2-3 days from the date of order. (Arrival the next day at the earliest)&lt;/li&gt;&#13;
+                &lt;p&gt;* Depending on the order and delivery status, it may take some time to deliver.&lt;/p&gt;&#13;
+                &lt;p&gt;* If the total amount of your order is less than 5,000 yen, a shipping fee of 525 yen (nationwide) will be charged.&lt;/p&gt;&#13;
+                &lt;p class="announcement-overlay-heading"&gt;Free returns at the "Easy Return Acceptance Site" or at your local Gap store&lt;/p&gt;&#13;
+                &lt;li&gt;We also accept returns and exchanges due to customer's convenience, such as the size does not fit or the image is different. See "Returns and Exchanges" for more information.&lt;/li&gt;&#13;
+                &lt;li&gt;All you have to do is enter the required information on the "Easy Return Acceptance Site"! You can select from "Bring to Yamato Transport Office, FamilyMart, etc." or "Yamato Transport Pickup" .&lt;/li&gt;&#13;
+                &lt;p&gt;* A return shipping fee of 525 yen will be charged for returns due to customer's convenience.&lt;/p&gt;&#13;
+                &lt;p&gt;* Gap and BANANA REPUBLIC products can be returned together.&lt;/p&gt;&#13;
+                &lt;p&gt;* We also accept returns of maternity products and online store limited products.&lt;/p&gt;&#13;
+                &lt;li&gt;You can also return Gap products at your local Gap store (free of charge).&lt;/li&gt;&#13;
+                &lt;p&gt;* Some stores, such as babyGap only stores and limited-time stores, do not accept returns or exchanges. Please confirm by phone that the store can be returned or exchanged before coming to the store. &gt;&gt; Gap store search&lt;/p&gt;&#13;
+                &lt;/div&gt;
+            </custom-attribute>
         </custom-attributes>
     </content>
 
