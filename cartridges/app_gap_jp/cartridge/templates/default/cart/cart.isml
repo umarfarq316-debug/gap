@@ -3,7 +3,6 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addCss("/css/cart.css");
-        assets.addJs("/js/cart.js");
     </isscript>
 
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
