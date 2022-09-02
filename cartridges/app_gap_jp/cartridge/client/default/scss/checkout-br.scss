@@ -33,6 +33,14 @@
 }
 
 .checkout-page {
+    .customer-card {
+        color: $ivory;
+
+        .forgot-password-link {
+            color: $nero;
+        }
+    }
+
     .checkout-step-mark {
         background-color: $ivory;
 
