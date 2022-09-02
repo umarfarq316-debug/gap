@@ -1,6 +1,6 @@
 <div class="credit-card-general-info d-flex">
     <span class="credit-card-image d-inline-block">
-        <img class="card-image card-image-${payment.cardTypeImage.alt.toLowerCase()}" src="https://demo-ap01-gap.demandware.net/on/demandware.static/Sites-ShopJP-Site/-/default/dw310274d1/images/icons/visa.svg" alt="${payment.cardTypeImage.alt}">
+        <img class="card-image card-image-${payment.cardTypeImage.alt.toLowerCase()}" src="${payment.cardTypeImage.src}" alt="${payment.cardTypeImage.alt}">
     </span>
     <div class="credit-card-number mx-2">
         <span class="d-inline-block ${payment.type.toLowerCase()} card-type"></span>
@@ -13,6 +13,6 @@
 <div class="credit-card-expiration-date mt-1">
     <span id="expirationDate">
         <isprint value="${Resource.msg('msg.card.type.ending', 'confirmation', null)}" encoding="on" />
-        <isprint value="${Resource.msg('msg.credit.card.expiry', 'confirmation', null, payment.expirationMonth, payment.expirationYear)}" encoding="on" />
+        <isprint value="${Resource.msgf('msg.credit.card.expiry', 'confirmation', null, payment.expirationMonth, payment.expirationYear)}" encoding="on" />
     </span>
 </div>

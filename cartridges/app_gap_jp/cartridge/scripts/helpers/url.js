@@ -78,5 +78,22 @@ module.exports = {
     getQueryVal:  function (url, key) {
         var query = this.parseQuery(url);
         return query[key];
+    },
+
+    /**
+     * Returns url string with the given params appended as querystring
+     * @param {String} url
+     * @param {Object} params
+     * @returns {String}
+     */
+    appendParams: function (url, params) {
+        if (!empty(params)) {
+            Object.keys(params).forEach(function (key) {
+                url += url.indexOf("?") === -1 ? "?" : "&";
+                url += key + "=" + encodeURIComponent(params[key]);
+            });
+        }
+
+        return url;
     }
 };

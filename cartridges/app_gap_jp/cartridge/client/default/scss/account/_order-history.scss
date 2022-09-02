@@ -110,7 +110,10 @@
     }
 
     .card-items-billing {
-        display: none;
+        .credit-card-image {
+            width: rem-calc(39);
+            padding: 0;
+        }
     }
 
     .card-body {

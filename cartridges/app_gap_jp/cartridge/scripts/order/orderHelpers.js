@@ -2,6 +2,7 @@
 
 var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
+var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 
 /**
@@ -266,20 +267,52 @@ function preparePackage(itemDetail) {
 }
 
 /**
- * Returns the payment info
- * @param {Object} payment - payment instrument related info
- * @returns {Object} Returns the payment info
+ * Returns the payment card details for the order
+ * @param {Object} order - order detail
+ * @returns {Object []}
  */
-function getPaymentInfo(payment) {
-    var paymentInfo = {};
+function getOrderPaymentDetails(order) {
+    var paymentCards = [];
 
-    paymentInfo.paymentMethod = payment.paymentType == "Credit Card" ? "CREDIT_CARD" : payment.paymentType;
-    paymentInfo.type = "";
-    paymentInfo.expirationMonth = "";
-    paymentInfo.expirationYear = "";
-    paymentInfo.lastFour = "";
+    try {
+        if (!empty(order.payments) && order.payments.length > 0) {
+            var CreditCardHelper = require("*/cartridge/scripts/helpers/CreditCardHelper");
 
-    return paymentInfo;
+            for (var i = 0; i < order.payments.length; i++) {
+                var paymentInfo = {};
+                var payment = order.payments[i];
+
+                // payment transactions API Response
+                var paymentsSearchResult = CreditCardHelper.searchOrderPaymentTransactions(payment.transactionId, order.orderNumber);
+
+                if (!paymentsSearchResult.error) {
+                    var transaction = paymentsSearchResult.paymentTransactions[0];
+                    var expiration = !empty(transaction) && !empty(transaction.cardExpiryDate) ? transaction.cardExpiryDate : null;
+
+                    paymentInfo.paymentMethod = payment.paymentType == "Credit Card" ? PaymentInstrument.METHOD_CREDIT_CARD : payment.paymentType;
+                    paymentInfo.expirationYear = !empty(expiration) ? expiration.substring(0, 4) : "";
+                    paymentInfo.expirationMonth = !empty(expiration) ? expiration.substring(4, 6) : "";
+                    paymentInfo.lastFour = !empty(transaction) && !empty(transaction.last4) ? transaction.last4 : "";
+                    paymentInfo.type = !empty(transaction) && !empty(transaction.cardType) ? transaction.cardType : "";
+                    paymentInfo.cardTypeImage = !empty(paymentInfo.type) ? {
+                        src: URLUtils.staticURL("/images/icons/" + paymentInfo.type.toLowerCase().replace(/\s/g, "") + ".svg"),
+                        alt: paymentInfo.type
+                    } : {
+                        src: "",
+                        alt: ""
+                    };
+                } else {
+                    paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
+                }
+
+                paymentCards.push(paymentInfo);
+            }
+        }
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+
+    return paymentCards;
 }
 
 /**
@@ -323,11 +356,9 @@ function getOrderDetails(req) {
         //billing
         orderModel.billing = {};
         orderModel.billing.payment = {};
-        orderModel.billing.payment.selectedPaymentInstruments = [];
 
         var payment = orderDetails.payments && orderDetails.payments.length > 0 ? orderDetails.payments[0] : {};
-        var paymentInfo = getPaymentInfo(payment);
-        orderModel.billing.payment.selectedPaymentInstruments.push(paymentInfo);
+        orderModel.billing.payment.selectedPaymentInstruments = getOrderPaymentDetails(orderDetails);
         orderModel.billing.billingAddress = {};
         orderModel.billing.billingAddress.address = populateAddress(payment.billingAddress || {});
         shippingModel.packages = [];

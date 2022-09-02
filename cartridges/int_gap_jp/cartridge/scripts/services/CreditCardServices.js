@@ -162,9 +162,53 @@ function removeCreditCard(uuid, addressId) {
     }
 }
 
+/**
+ * Makes HTTP get request to GAPTECH payment transactions service to get the payment ifo for the transaction id or order ID
+ * @param {Object} params - request parameters
+ * @param {string} params.transactionID - transaction ID
+ * @param {string} params.orderID - order ID
+ */
+function searchOrderPaymentTransactions(params) {
+    var UrlsHelper = require("*/cartridge/scripts/helpers/url.js");
+
+    try {
+        var SEPARATOR = "/";
+        var headers = serviceHelper.getServiceHeaders(APIConstants.PAYMENT_TRANSACTIONS_SERVICE);
+
+        // Check if any of below info missing or not valid and prevents the HTTP call
+        //  1. HTTP headers
+        //  2. transactionID
+        //  3. orderID
+        if (empty(headers) || empty(params) || empty(params.transactionID) && empty(params.orderID)) {
+            return { error: true };
+        }
+
+        // HTTP URI path to be appended to the base URL
+        var endpoint = SEPARATOR + APIConstants.PAYMENT_TRANSACTION_SEARCH_ENDPOINT;
+        var queryParams = !empty(params.transactionID) ? { byAuthTxnId: params.transactionID } : { byOrderNumber: params.orderID };
+        var path = UrlsHelper.appendParams(endpoint, queryParams);
+
+        // HTTP get call to GAP payment transactions service
+        var httpResponse =  GapServicesManager.get(APIConstants.PAYMENT_TRANSACTIONS_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({});
+
+        return httpResponse;
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
 module.exports = {
     saveCreditCard: saveCreditCard,
     updateCreditCard: updateCreditCard,
     removeCreditCard: removeCreditCard,
-    getCreditCardsList: getCreditCardsList
+    getCreditCardsList: getCreditCardsList,
+    searchOrderPaymentTransactions: searchOrderPaymentTransactions
 };

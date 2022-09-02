@@ -410,11 +410,47 @@ function removeCreditCard(uuid, addressid) {
     };
 }
 
+/**
+ * Search for payment transactions information associated with the order or the transaction ID
+ * @param {String} transactionID
+ * @param {String} orderID
+ * @returns
+ */
+function searchOrderPaymentTransactions(transactionID, orderID) {
+    var contentHelper = require("*/cartridge/scripts/helpers/content");
+    var error = false;
+    var paymentTransactions = [];
+
+    try {
+        var searchResult = creditCardServices.searchOrderPaymentTransactions({
+            transactionID: transactionID,
+            orderID: orderID
+        });
+
+        if (searchResult.error) {
+            error = true;
+        }
+
+        paymentTransactions = searchResult.parseJSON();
+    } catch (err) {
+        error = true;
+
+        Logger.error(err.message + " : " + err.stack);
+    }
+
+    return {
+        error: error,
+        errorMessage: error ? contentHelper.getUnavailableServiceErrorMessage() : "",
+        paymentTransactions: paymentTransactions
+    };
+}
+
 module.exports = {
     verifyCard: verifyCard,
     createToken: createToken,
     saveCreditCard: saveCreditCard,
     updateCreditCard: updateCreditCard,
     removeCreditCard: removeCreditCard,
-    getCreditCardsList: getCreditCardsList
+    getCreditCardsList: getCreditCardsList,
+    searchOrderPaymentTransactions: searchOrderPaymentTransactions
 };

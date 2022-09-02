@@ -24,6 +24,7 @@ module.exports = {
     CUSTOMER_CREDENTIALS: "gaptech.profile.customer.credentials",
     ORDER_HISTORY_SERVICE: "gaptech.order.history.post",
     ORDER_DETAILS_SERVICE: "gaptech.order.details.post",
+    PAYMENT_TRANSACTIONS_SERVICE: "gaptech.payment.transactions.all",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -32,6 +33,7 @@ module.exports = {
     ADDRESS_SERVICE_ENDPOINT: "/addresses",
     CUSTOMER_FRAUD_ENDPOINT: "/fraud-status",
     CREDIT_CARDS_SERVICE_ENDPOINT: "/credit-cards",
+    PAYMENT_TRANSACTION_SEARCH_ENDPOINT: "auth/search",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
