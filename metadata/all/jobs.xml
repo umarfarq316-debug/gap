@@ -62,7 +62,7 @@
                 <description>Import Regular Pricebook Changes</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/pricebooks</parameter>
-                    <parameter name="FilePattern">Pricebook_Regular_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="FileNamePattern">Pricebook_Regular_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -74,7 +74,7 @@
                 <description>Import Markdown Pricebook Changes</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/pricebooks</parameter>
-                    <parameter name="FilePattern">Pricebook_Markdown_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="FileNamePattern">Pricebook_Markdown_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -86,7 +86,7 @@
                 <description>Import Promo Pricebook Changes</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/pricebooks</parameter>
-                    <parameter name="FilePattern">Pricebook_Promo_Prod_([0-9]+(-[0-9]+)+)\.xml\.zip</parameter>
+                    <parameter name="FileNamePattern">Pricebook_Promo_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -300,6 +300,7 @@
                 <description>Import latest catalog category changes</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/category</parameter>
+                    <parameter name="FileNamePattern">Product_Category_DL_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -353,6 +354,7 @@
                 <description>Import Inventory Changes</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/inventory</parameter>
+                    <parameter name="FileNamePattern">Inventory_DL_Prod_([0-9]+(-[0-9]+)+)\.xml</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
