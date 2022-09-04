@@ -33,6 +33,14 @@
             box-shadow: none;
         }
     }
+
+    .product-tile {
+        .image-container {
+            .tile-image {
+                width: auto;
+            }
+        }
+    }
 }
 
 .product-breadcrumb {
