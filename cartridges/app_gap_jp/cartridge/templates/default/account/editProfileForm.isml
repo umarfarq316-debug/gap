@@ -58,7 +58,7 @@
 
     <div class="row">
         <div class="col">
-            <button type="submit" name="save" class="w-100 btn btn-save btn-block btn-primary">
+            <button type="submit" name="save" class="w-100 btn btn-save btn-block btn-secondary">
                 <isprint value="${Resource.msg("button.save","account",null)}" />
             </button>
         </div>
