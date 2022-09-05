@@ -50,18 +50,20 @@
                     </p>
                 </div>
             </div>
-            <div class="card-header card-track-parcel pt-2">
-                <div class="tracking-links">
-                    <p class="card-note m-0">
-                        <isprint value="${Resource.msg('label.track.parcel','account',null)}" encoding="on" />
-                    </p>
-                    <isloop items="${order.trackingNumberMap}" var="trackingObj" status="loopstatus">
-                        <a class="card-info-text d-block" href="${trackingObj.link}">
-                            <isprint value="${trackingObj.trackingNumber}" encoding="on" />
-                        </a>
-                    </isloop>
+            <isif condition="${order.trackingNumberMap.length > 0}">
+                <div class="card-header card-track-parcel pt-2">
+                    <div class="tracking-links">
+                        <p class="card-note m-0">
+                            <isprint value="${Resource.msg('label.track.parcel','account',null)}" encoding="on" />
+                        </p>
+                        <isloop items="${order.trackingNumberMap}" var="trackingObj" status="loopstatus">
+                            <a class="card-info-text d-block" href="${trackingObj.link}">
+                                <isprint value="${trackingObj.trackingNumber}" encoding="on" />
+                            </a>
+                        </isloop>
+                    </div>
                 </div>
-            </div>
+            </isif>
             <div class="card-header pt-2">
                 <div class="row dashboard-order-card-footer-columns card-info-group">
                     <p class="col-8 card-total-title d-flex align-items-center m-0">
