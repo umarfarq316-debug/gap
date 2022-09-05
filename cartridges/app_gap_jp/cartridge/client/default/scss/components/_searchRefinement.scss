@@ -74,6 +74,16 @@
             }
         }
     }
+
+    .active .title {
+        .down-arrow {
+            display: none;
+        }
+
+        .up-arrow {
+            display: block;
+        }
+    }
 }
 
 .search-applied-container {
