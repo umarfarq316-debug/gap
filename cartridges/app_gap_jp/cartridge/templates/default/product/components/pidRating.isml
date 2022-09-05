@@ -1,0 +1,9 @@
+<div class="product-number-rating clearfix">
+    <!-- Product Rating -->
+    <div class="ratings pull-right">
+        <span class="sr-only">
+            <isprint value="${Resource.msgf('label.product.ratings', 'common', null, product.rating)}" encoding="on" />
+        </span>
+        <isinclude template="product/components/productRating" />
+    </div>
+</div>

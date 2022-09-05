@@ -1,4 +1,5 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
 
 <isdecorate template="common/layout/page">
 
@@ -24,7 +25,7 @@
 
                     <!-- Product Name -->
                     <div class="row">
-                        <div class="d-md-none col-sm-12">
+                        <div class="d-none d-lg-block col-sm-12">
                             <h1 class="product-name">
                                 <isprint value="${product.productName}" />
                             </h1>
@@ -33,25 +34,31 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row product-details-section">
                 <!-- Product Images Carousel -->
                 <isinclude template="product/components/imageCarousel" />
 
-                <div class="col-12 col-sm-6">
+                <div class="col-12 col-lg product-details-block">
                     <!-- Product Name -->
-                    <div class="row">
-                        <div class="col">
-                            <h1 class="product-name hidden-sm-down">
-                                <isprint value="${product.productName}" />
-                            </h1>
+                    <div class="product-name-container">
+                        <h1 class="product-name mobile-product-name">
+                            <isprint value="${product.productName}" />
+                        </h1>
+                    </div>
+
+                    <div class="pricing-ratining-container">
+                        <!-- Prices -->
+                        <div class="prices">
+                            <isset name="price" value="${product.price}" scope="page" />
+                            <isinclude template="product/components/pricing/main" />
+                        </div>
+                        <div class="review-section">
+                            <isinclude template="product/components/pidRating" />
                         </div>
                     </div>
 
-
-                    <div class="row">
-                        <div class="col">
-                            <isinclude template="product/components/pidRating" />
-                        </div>
+                    <div class="d-flex flex-wrap marketing-flags">
+                        <isinclude template="product/components/marketingFlags" />
                     </div>
 
                     <div class="attributes">
@@ -61,67 +68,36 @@
                         <isset name="isBundle" value="${false}" scope="page" />
                         <isset name="loopState" value="${{count: 1}}" scope="page" />
                         <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
-                            <div class="row" data-attr="${attr.id}">
-                                <div class="col-8">
-                                    <isinclude template="product/components/variationAttribute" />
-                                </div>
-
-                                <isif condition="${attributeStatus.last && !isBundle}">
-                                    <!-- Quantity Drop Down Menu -->
-                                    <div class="attribute quantity col-4">
-                                        <isinclude template="product/components/quantity" />
-                                    </div>
-                                </isif>
+                            <div class="${attr.id}-block" data-attr="${attr.id}">
+                                <isinclude template="product/components/variationAttribute" />
                             </div>
                         </isloop>
 
-                        <isif condition="${!product.variationAttributes}">
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="simple-quantity">
-                                        <isinclude template="product/components/quantity" />
-                                    </div>
-                                </div>
-                            </div>
-                        </isif>
-
-                        <div class="product-options">
-                            <isif condition="${product.options && product.options.length > 0}">
-                                <isinclude template="product/components/options" />
-                            </isif>
-                        </div>
-
                         <!-- Size Chart -->
                         <isif condition="${product.variationAttributes && product.sizeChartId}">
-                            <div class="row">
-                                <div class="size-chart col-12">
-                                    <isinclude template="product/components/sizeChart" />
-                                </div>
+                            <div class="size-chart">
+                                <isinclude template="product/components/sizeChart" />
                             </div>
                         </isif>
 
-                        <!-- Product Availability -->
-                        <isinclude template="product/components/productAvailability" />
-
-                        <!-- Applicable Promotions -->
-                        <div class="row">
-                            <div class="col-12 promotions">
-                                <isinclude template="product/components/promotions" />
+                        <div class="qty-message-container">
+                            <div class="simple-quantity form-group">
+                                <isinclude template="product/components/quantity" />
+                            </div>
+                            <!-- Product Availability -->
+                            <div class="availability-message-container">
+                                <isinclude template="product/components/productAvailability" />
                             </div>
                         </div>
 
-                        <div class="prices-add-to-cart-actions">
-                            <div class="row">
-                                <div class="col-12">
-                                    <!-- Prices -->
-                                    <div class="prices">
-                                        <isset name="price" value="${product.price}" scope="page" />
-                                        <isinclude template="product/components/pricing/main" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Cart and [Optionally] Apple Pay -->
+                        <div class="prices-add-to-cart-actions ${customer.authenticated ? 'wishlist-icon-on' : 'no-wishlist'}">
+                            <isif condition="${customer.authenticated}">
+                                <isif condition=${!!!isQuickView}>
+                                    <span class="add-to-wishlist-icon" data-url="${URLUtils.url('Wishlist-AddToWislistIcon')}">
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true)}">
+                                    </span>
+                                </isif>
+                            </isif>
                             <isinclude template="product/components/addToCartProduct" />
                         </div>
                     </div>

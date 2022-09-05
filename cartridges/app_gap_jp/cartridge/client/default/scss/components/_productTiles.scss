@@ -160,7 +160,10 @@
             right: 0.8rem;
         }
     }
+}
 
+.product-details-block,
+.product-tile {
     .marketing-flag {
         @extend %micro9;
         padding: 0.4rem 0.8rem;

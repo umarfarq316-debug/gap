@@ -39,14 +39,8 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.options(product, options.optionModel, options.variables, options.quantity);
     decorators.quantitySelector(product, apiProduct.stepQuantity.value, options.variables, options.options);
 
-    var category = apiProduct.getPrimaryCategory();
-
-    if (!category && (options.productType === "variant" || options.productType === "variationGroup")) {
-        category = apiProduct.getMasterProduct().getPrimaryCategory();
-    }
-
-    if (category && "sizeChartID" in category.custom) {
-        decorators.sizeChart(product, category.custom.sizeChartID);
+    if (apiProduct && "sizeChartNumID" in apiProduct.custom) {
+        decorators.sizeChart(product, apiProduct.custom.sizeChartNumID);
     }
 
     decorators.currentUrl(product, options.variationModel, options.optionModel, "Product-Show", apiProduct.ID, options.quantity);
@@ -55,6 +49,7 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.raw(product, apiProduct);
     decorators.pageMetaData(product, apiProduct);
     decorators.template(product, apiProduct);
+    decorators.flags(product, apiProduct);
 
     return product;
 };

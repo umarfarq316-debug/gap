@@ -1,0 +1,198 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../utilities/unit";
+@import "../utilities/bgSVGs";
+
+.product-detail {
+    .product-details-block {
+        max-width: 100vw;
+        padding: 0;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 rem-calc(52 0 31.5);
+            max-width: rem-calc(515);
+        }
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(16);
+        }
+    }
+
+    .pricing-ratining-container,
+    .qty-message-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .product-name {
+        color: $tundora;
+        font-size: rem-calc(19);
+        font-weight: 700;
+        line-height: rem-calc(24);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem-calc(19);
+            line-height: rem-calc(32);
+        }
+    }
+
+    .product-details-section {
+        @include media-breakpoint-down(lg) {
+            margin: 0;
+        }
+    }
+
+    .prices {
+        text-align: left;
+
+        .price-value {
+            color: $nero;
+            font-size: rem-calc(23);
+            font-weight: 500;
+            line-height: rem-calc(32);
+        }
+
+        .text-color-red {
+            .price-value {
+                color: $dark-red;
+            }
+        }
+    }
+
+    .review-section {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .size-block {
+        .attribute-selector-button {
+            background-color: transparent;
+            border: 1px solid $bright-gray;
+            border-radius: rem-calc(100);
+            line-height: rem-calc(24);
+            padding: rem-calc(8 16);
+
+            &.selected {
+                background-color: $prussian-blue;
+                color: $white;
+            }
+        }
+    }
+
+    .simple-quantity,
+    .size-block {
+        label,
+        .attribute-selector-button {
+            color: $tundora;
+            font-size: rem-calc(14);
+            font-weight: 400;
+            line-height: rem-calc(20);
+            margin-bottom: rem-calc(4);
+        }
+    }
+    
+    .simple-quantity {
+        .quantity-select {
+            width: rem-calc(96);
+            box-shadow: inset rem-calc(1) 0 0 $bright-gray,
+                inset rem-calc(-1) 0 0 $bright-gray,
+                inset 0 rem-calc(-1) 0 $bright-gray,
+                inset 0 rem-calc(1) 0 $bright-gray;
+        }
+
+        label {
+            position: static;
+        }
+    }
+
+    .prices-add-to-cart-actions {
+        border: 0;
+        box-shadow: none;
+        margin-top: rem-calc(16);
+        display: flex;
+        align-items: center;
+        position: static;
+
+        .add-to-cart {
+            width: 100%;
+            background-color: $prussian-blue;
+            margin: 0;
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(12 16);
+            }
+        }
+
+        &.no-wishlist {
+            padding: 0;
+            justify-content: center;
+
+            .cart-and-ipay {
+                width: 100%;
+            }
+        }
+
+        &.wishlist-icon-on {
+            justify-content: space-between;
+            padding: 0;
+
+            .cart-and-ipay {
+                width: 88%;
+
+                @include media-breakpoint-down(lg) {
+                    width: 82%;
+                    padding-bottom: 0;
+                }
+            }
+        }
+
+        .add-to-wishlist-icon {
+            .add-to-wish-list {
+                line-height: rem-calc(24);
+                border: rem-calc(1) solid $bright-gray;
+                border-radius: 100%;
+                width: rem-calc(48);
+                height: rem-calc(48);
+            }
+
+            .svg-icon-heart {
+                width: rem-calc(20) !important;
+            }
+        }
+    }
+}
+
+.product-details-block {
+    .marketing-flag {
+        margin: rem-calc(4 4 4 0);
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+    }
+
+    .availability-message-container {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    .product-availability {
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        color: $tundora;
+    }
+
+    .cart-and-ipay {
+        > div {
+            padding: 0;
+        }
+    }
+
+    .row {
+        --bs-gutter-y: 0 !important;
+        --bs-gutter-x: 0 !important;
+    }
+}

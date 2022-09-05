@@ -123,6 +123,12 @@ function processNonSwatchValues(attr, $productContainer) {
         if (!attrValue.selectable) {
             $attrValue.attr("disabled", true);
         }
+
+        $attrValue.removeClass("selected");
+
+        if (attrValue.selected) {
+            $attrValue.addClass("selected");
+        }
     });
 }
 
@@ -678,7 +684,7 @@ module.exports = {
     },
 
     selectAttribute: function () {
-        $(document).on("change", "select[class*=\"select-\"], .options-select", function (e) {
+        $(document).on("click", ".js-attribute-selector", function (e) {
             e.preventDefault();
 
             var $productContainer = $(this).closest(".set-item");

@@ -42,7 +42,7 @@ input,
 }
 
 input,
-.form-control:not(.addressSelector, .quantity) { // stylelint-disable-line
+.form-control:not(.addressSelector, .quantity, .quantity-select) { // stylelint-disable-line
     &:not(:invalid),
     &:not(:invalid):focus {
         background-image: url($icon-tick);

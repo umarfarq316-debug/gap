@@ -1,0 +1,16 @@
+
+<ul class="list-unstyled availability-msg">
+    <li>
+        <isif condition="${!product.readyToOrder}">
+            <div>
+                <isprint value="${Resource.msg('info.selectforstock', 'product', 'Select Styles for Availability')}" encoding="off" />
+            </div>
+        <iselse>
+            <isloop items="${product.availability.messages}" var="message">
+                <div>
+                    <isprint value="${message}" encoding="off" />
+                </div>
+            </isloop>
+        </isif>
+    </li>
+</ul>
