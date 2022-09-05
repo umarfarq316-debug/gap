@@ -514,7 +514,7 @@
 
     <service service-id="gaptech.customer.fraud.status.get">
         <service-type>HTTP</service-type>
-        <enabled>true</enabled>
+        <enabled>false</enabled>
         <log-prefix>get-customer-fraud-status</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
