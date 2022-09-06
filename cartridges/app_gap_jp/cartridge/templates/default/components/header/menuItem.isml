@@ -1,27 +1,29 @@
-<ul class="dropdown-menu" role="menu" aria-hidden="true" aria-label="${category.id}">
-    <span class="js-mobile-back-btn back-button-placeholder d-lg-none">
-        <span class="d-lg-none">
-            <isinlinesvg svg_src="icon-arrow-left" svg_width="8"/>
+<div class="dropdown-menu" role="menu" aria-hidden="true" aria-label="${category.id}">
+    <ul class="dropdown-menu-inner">
+        <span class="js-mobile-back-btn back-button-placeholder d-lg-none">
+            <span class="d-lg-none">
+                <isinlinesvg svg_src="icon-arrow-left" svg_width="8"/>
+            </span>
+            <isprint value="${category.name}" />
         </span>
-        <isprint value="${category.name}" />
-    </span>
-    <isloop items="${menuItem.subCategories}" var="category">
-        <isif condition="${category.subCategories}">
-            <li class="dropdown-item dropdown collapsed ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
-                <a href="${category.url}" id="${category.id}" class="dropdown-link dropdown-collapse d-flex ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" aria-expanded="false" tabindex="0">
-                    <isprint value="${category.name}" encoding="on" />
-                    <isinlinesvg svg_src="icon-arrow-down" svg_width="15"/>
-                    <isinlinesvg svg_src="icon-arrow-up" svg_width="15"/>
-                </a>
-                <isset name="menuItem" value="${category}" scope="page" />
-                <isinclude template="components/header/menuItemInner" />
-            </li>
-        <iselse>
-            <li class="dropdown-item ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
-                <a href="${category.url}" id="${category.id}" role="menuitem" class="dropdown-link ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" tabindex="0">
-                    <isprint value="${category.name}" encoding="on" />
-                </a>
-            </li>
-        </isif>
-    </isloop>
-</ul>
+        <isloop items="${menuItem.subCategories}" var="category">
+            <isif condition="${category.subCategories}">
+                <li class="dropdown-item dropdown collapsed ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                    <a href="${category.url}" id="${category.id}" class="dropdown-link dropdown-collapse d-flex ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" aria-expanded="false" tabindex="0">
+                        <isprint value="${category.name}" encoding="on" />
+                        <isinlinesvg svg_src="icon-arrow-down" svg_width="15"/>
+                        <isinlinesvg svg_src="icon-arrow-up" svg_width="15"/>
+                    </a>
+                    <isset name="menuItem" value="${category}" scope="page" />
+                    <isinclude template="components/header/menuItemInner" />
+                </li>
+            <iselse>
+                <li class="dropdown-item ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                    <a href="${category.url}" id="${category.id}" role="menuitem" class="dropdown-link ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" tabindex="0">
+                        <isprint value="${category.name}" encoding="on" />
+                    </a>
+                </li>
+            </isif>
+        </isloop>
+    </ul>
+</div>

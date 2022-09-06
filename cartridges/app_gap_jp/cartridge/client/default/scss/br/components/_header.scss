@@ -238,7 +238,7 @@ header {
                 font-size: rem-calc(16);
 
                 @include media-breakpoint-down(lg) {
-                    padding: 12px 0 12px 15px;
+                    padding: rem-calc(12) 0 rem-calc(12);
                 }
             }
         }

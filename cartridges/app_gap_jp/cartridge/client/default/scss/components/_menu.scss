@@ -58,6 +58,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     }
 }
 
+.navbar-header {
+    position: relative;
+}
+
 .navbar-expand-md .navbar-nav.nav-center {
     justify-content: center;
 }
@@ -125,6 +129,12 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
                 .non-clickable-category {
                     pointer-events: auto;
+                }
+
+                &.main-nav-link {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
                 }
             }
 
@@ -212,21 +222,20 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
         border-radius: 0;
 
         @include media-breakpoint-up(lg) {
-            height: 448px;
             left: 0;
             right: 0;
             top: 60px;
 
             &:not(.dropdown-menu-last) {
-                margin: 0 24px;
+                margin: 0 24px 0 0;
+                width: 100vw;
             }
         }
 
-        @include media-breakpoint-up($next-breakpoint) {
-            box-shadow: 0 3px 5px rgba(43, 36, 25, 0.4);
-        }
-
         &.dropdown-menu-last {
+            position: static !important;
+            display: block;
+
             .dropdown-item:not(:last-of-type) {
                 box-shadow: none;
             }
@@ -516,7 +525,7 @@ header {
 
 @include media-breakpoint-up(lg) {
     .main-menu-container {
-        position: relative;
+        position: static !important;
 
         .dropdown-menu-last {
             box-shadow: none;
@@ -557,12 +566,15 @@ header {
             }
         }
 
-        .dropdown-menu.show {
+        .dropdown-menu.show > .dropdown-menu-inner {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             flex-wrap: wrap;
-            align-content: center;
+            align-content: flex-start;
             padding-top: 20px;
+            max-width: rem-calc(1440);
+            margin: 0 auto;
+            min-height: rem-calc(448);
         }
 
         .main-nav-link {

@@ -43,7 +43,15 @@
 .main-menu-container {
     .dropdown-menu.show {
         @include media-breakpoint-up(lg) {
-            top: 117px;
+            top: rem-calc(142);
+        }
+    }
+
+    .wishlist-link {
+        .svg-icon-heart {
+            path {
+                stroke: $white;
+            }
         }
     }
 
@@ -96,6 +104,10 @@
 .no-scroll {
     .navbar-header {
         z-index: auto;
+    }
+
+    .minicart {
+        visibility: hidden;
     }
 }
 
