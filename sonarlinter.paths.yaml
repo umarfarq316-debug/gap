@@ -4,5 +4,6 @@
 - "!cartridges/bm_app_storefront_base/**"
 - "!cartridges/plugin_wishlists/**"
 - "!cartridges/lib_productlist/**"
+- "!cartridges/bm_catalogreducer/**"
 - "!cartridges/bm_tools/**"
 - "!cartridges/modules/**"
