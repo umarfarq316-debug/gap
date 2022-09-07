@@ -11,6 +11,7 @@ module.exports = {
             var url = $form.attr("action");
             $form.spinner().start();
             $("form.edit-profile-form").trigger("profile:edit", e);
+            var $errorEl = $(this).find(".save-profile-error");
 
             $.ajax({
                 url: url,
@@ -20,10 +21,10 @@ module.exports = {
                 success: function (data) {
                     $form.spinner().stop();
 
-                    if (!data.success) {
-                        formValidation($form, data);
-                    } else {
-                        location.href = data.redirectUrl;
+                    if (data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                    } else if (data.error) {
+                        $errorEl.html(data.serviceErrorMessage);
                     }
                 },
                 error: function (err) {
