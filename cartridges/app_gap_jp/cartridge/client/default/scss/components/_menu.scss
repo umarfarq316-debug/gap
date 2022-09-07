@@ -239,6 +239,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
             .dropdown-item:not(:last-of-type) {
                 box-shadow: none;
+                font-size: rem-calc(14);
             }
         }
     }
@@ -258,6 +259,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     .dropdown-item {
         .dropdown-link {
             display: block;
+            color: $menu-gray;
         }
 
         &.top-category {
@@ -563,7 +565,7 @@ header {
 
         .dropdown-link {
             .icon {
-                display: none;  
+                display: none;
             }
         }
 

@@ -71,7 +71,7 @@ footer {
             }
 
         }
-        
+
         .promotion-tiles-drawer {
             display: flex;
             justify-content: center;
@@ -442,3 +442,14 @@ footer {
         }
     }
 }
+
+.returns,
+.free-shipping,
+.live-chat-right {
+    .sub-text {
+        font-family: $font-primary;
+        font-size: rem-calc(12);
+        font-weight: 400;
+    }
+}
+

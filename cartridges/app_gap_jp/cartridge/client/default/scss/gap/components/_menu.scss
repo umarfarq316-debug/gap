@@ -6,7 +6,12 @@
 
     .dropdown-menu:not(.dropdown-menu-last) {
         .dropdown-link {
-            color: $menu-gray;
+            color: $tundora;
+            font-size: rem-calc(14);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem-calc(12);
+            }
         }
     }
 }
@@ -90,7 +95,7 @@
         &:first-of-type {
             padding-left: 0;
         }
-        
+
         &::after {
             content: "";
             display: block;

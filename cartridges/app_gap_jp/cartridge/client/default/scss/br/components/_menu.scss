@@ -22,6 +22,7 @@
             font-family: $font-secondary;
             text-transform: uppercase;
             line-height: rem-calc(22);
+            color: $ivory;
         }
     }
 
@@ -36,6 +37,12 @@
     .dropdown-menu:not(.dropdown-menu-last) {
         .dropdown-link {
             font-weight: 400;
+            font-size: rem-calc(14);
+            color: $onyx;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem-calc(12);
+            }
         }
     }
 }
@@ -127,7 +134,7 @@
     .nav-link {
         font-size: rem-calc(14);
         margin-left: 0;
-        color: $onyx;
+        color: $ivory;
     }
 
     .dropdown-item,
