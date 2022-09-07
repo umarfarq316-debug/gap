@@ -70,6 +70,25 @@
     }
 }
 
+.homepage-gap {
+    .brand-points {
+        .way-finder-block-1 {
+            padding: rem-calc(32 0);
+
+            .buttons {
+                padding-top: rem-calc(24);
+            }
+        }
+
+        .way-finder-block-3,
+        .way-finder-block-4 {
+            .photo-tile {
+                padding: rem-calc(32);
+            }
+        }
+    }
+}
+
 .way-finder-block-2 {
     .right {
         .text-content {

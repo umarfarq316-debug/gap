@@ -1,4 +1,4 @@
-<div class="photo-tile-container way-finder-block-1 border-top border-bottom pb-3 py-lg-4">
+<div class="photo-tile-container way-finder-block-1 border-top border-bottom">
     <div class="container">
         <div class="row">
             <div class="col-12 px-0 px-lg-3 text-center">
@@ -18,7 +18,7 @@
             </div>
         </div>
         <isif condition="${pdict.text}">
-            <div class="buttons text-center pt-3">
+            <div class="buttons text-center">
                 <div class="btn-list">
                     <a class="btn btn-primary d-block d-lg-inline-block"
                         onmouseover="

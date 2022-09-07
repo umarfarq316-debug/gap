@@ -43,7 +43,7 @@
         </div>
     </div>
 
-    <div class="video-tile-button py-3">
+    <div class="video-tile-button">
         <isif condition="${pdict.CTALink1 && pdict.CTAText1}">
             <a href="${pdict.CTALink1}" class="btn btn-secondary" style="background-color:${pdict.CTABackgroundColor} ; color: ${pdict.CTATextColor}">
                 <isprint value="${pdict.CTAText1}" encoding="on" />

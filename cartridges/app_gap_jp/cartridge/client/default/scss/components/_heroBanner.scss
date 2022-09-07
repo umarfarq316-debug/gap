@@ -38,10 +38,6 @@
     }
 }
 
-.simple-carousel {
-    margin-top: rem-calc(30);
-}
-
 @include media-breakpoint-up(lg) {
     .banner-title-description {
         position: absolute;

@@ -2,7 +2,7 @@
 <div class="photo-tile-container  way-finder-block-3 border-top border-bottom" style="background:${pdict.backGroundColor}">
     <div class="container">
         <div class="row">
-            <div class="col-12 col-lg-8 p-4 border-end">
+            <div class="col-12 col-lg-8 border-end photo-tile">
                 <figure class="photo-tile-figure m-0">
                     <picture>
                         <source srcset="${pdict.primaryImage.src.mobile}" media="(min-width: 300px)"/>
@@ -31,7 +31,7 @@
                     </a>
                 </div>
             </div>
-            <div class="col-12 col-lg-4 p-4">
+            <div class="col-12 col-lg-4 photo-tile">
                 <figure class="photo-tile-figure m-0">
                     <picture>
                         <source srcset="${pdict.secondaryImage.src.mobile}" media="(min-width: 300px)"/>

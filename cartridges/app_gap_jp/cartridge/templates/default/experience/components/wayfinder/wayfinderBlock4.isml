@@ -2,7 +2,7 @@
 <div class="photo-tile-container way-finder-block-4 border-top border-bottom">
     <div class="container">
         <div class="row">
-            <div class="col-12 col-lg-4 p-4 border-end">
+            <div class="col-12 col-lg-4 border-end photo-tile">
                 <figure class="photo-tile-figure">
                     <picture>
                         <source srcset="${pdict.firstImage.src.mobile}" media="(min-width: 300px)"/>
@@ -46,7 +46,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-lg-4 p-4 border-end">
+            <div class="col-12 col-lg-4 border-end photo-tile">
                 <figure class="photo-tile-figure">
                     <picture>
                         <source srcset="${pdict.secondImage.src.mobile}" media="(min-width: 300px)"/>
@@ -90,7 +90,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-lg-4 p-4">
+            <div class="col-12 col-lg-4 photo-tile">
                 <figure class="photo-tile-figure">
                     <picture>
                         <source srcset="${pdict.thirdImage.src.mobile}" media="(min-width: 300px)"/>
