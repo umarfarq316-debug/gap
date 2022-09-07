@@ -229,6 +229,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             &:not(.dropdown-menu-last) {
                 margin: 0 24px 0 0;
                 width: 100vw;
+                box-shadow: 0 rem-calc(2 10) $bright-gray;
             }
         }
 
