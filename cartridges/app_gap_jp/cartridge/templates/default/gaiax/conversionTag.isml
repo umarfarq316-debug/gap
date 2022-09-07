@@ -1,0 +1,7 @@
+<isset name="gaiaxOrderData" value="${pdict.gaiaxOrderData}" scope="page"/>
+
+<script>
+    window.snapboard_itemData = window.snapboard_itemData || {};
+    window.snapboard_itemData = '${gaiaxOrderData}';
+</script>
+<script id="sb-conversion-tracker" type="text/javascript" src="${gaiaxConfiguration.conversionScriptUrl}" async="true"></script>

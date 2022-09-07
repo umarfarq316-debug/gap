@@ -1,4 +1,6 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
+
 <footer id="footercontent">
     <isif condition="${IsGAPBrand}">
         <div class="footer-category-links">
@@ -6,6 +8,10 @@
                 <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('footer-navigation')}"/>
             </div>
         </div>
+    </isif>
+
+    <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable && pdict.isHome}">
+        <isinclude template="gaiax/gaiax"/>
     </isif>
 
     <div class="footer-newsletter">

@@ -288,6 +288,34 @@ function getRenderedPaymentInstruments(req, accountModel) {
 
     return result || null;
 }
+/**
+ * Get Order line item details for Gaiax
+ * @param {Object} orderModel - Order Model
+ * @returns {Object} Order line item details
+ */
+function getGaiaxOrderData(orderModel) {
+    var gaiaxConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration");
+
+    if (gaiaxConfiguration && gaiaxConfiguration.enable) {
+        var lineItems = [];
+
+        orderModel.items.items.forEach(function (lineItem) {
+            var lineItemData = {
+                id: lineItem.id,
+                quantity: lineItem.quantity,
+                price:lineItem.priceTotal.unitPrice
+            };
+            lineItems.push(lineItemData);
+        });
+
+        var gaiaxOrderData = {
+            order_id : orderModel.orderNumber,
+            item : lineItems
+        };
+
+        return gaiaxOrderData;
+    }
+}
 
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
@@ -295,5 +323,6 @@ module.exports = Object.assign(module.superModule, {
     createOrder: createOrder,
     placeOrder: placeOrder,
     getRenderedPaymentInstruments: getRenderedPaymentInstruments,
-    submitOrder: submitOrder
+    submitOrder: submitOrder,
+    getGaiaxOrderData:getGaiaxOrderData
 });

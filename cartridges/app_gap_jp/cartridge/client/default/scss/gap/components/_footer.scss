@@ -120,6 +120,40 @@ footer {
             }
         }
     }
+
+    .gaiax-container {
+        padding: rem-calc(0 72);
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(0 48);
+        }
+
+        .gaiax-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0;
+
+            .text-left {
+                color: $nero;
+                font-size: rem-calc(32);
+                line-height: rem-calc(40);
+
+                @include media-breakpoint-down(lg) {
+                    font-size: rem-calc(23);
+                }
+            }
+
+            .text-right {
+                color: $nero;
+                background: $white;
+                font-size: rem-calc(19);
+                line-height: rem-calc(32);
+                font-weight: 500;
+                padding: rem-calc(0 16);
+            }
+        }
+    }
 }
 
 .footer-category-links {

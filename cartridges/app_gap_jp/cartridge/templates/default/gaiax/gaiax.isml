@@ -1,0 +1,14 @@
+<div class="gaiax-container container">
+    <isif condition="${pdict.isHome}">
+        <div class="gaiax-header">
+            <p class="text-left">
+                <isprint value="${Resource.msg("homepage.gaiax.carousel.title","homePage",null)}" />
+            </p>
+            <button class="text-right" href="${URLUtils.url('StaffStyling-GaiaxShowAll', "brand", "gap")}">
+                <isprint value="${Resource.msg("homepage.gaiax.viewall","homePage",null)}" />
+            </button>
+        </div>
+    </isif>
+    <div id="__nuxt"></div>
+    <isprint value="${gaiaxConfiguration.script}" encoding="off"/>
+</div>

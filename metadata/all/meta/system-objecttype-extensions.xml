@@ -6570,6 +6570,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gaiaxConfiguration">
+                <display-name xml:lang="x-default">Gaiax Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <!-- APIGEE SERVICE -->
             <attribute-definition attribute-id="gapApigeeApiKey">
                 <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
@@ -6731,6 +6737,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
                 <attribute attribute-id="imageConfig"/>
+            </attribute-group>
+            <attribute-group group-id="Gaiax">
+                <display-name xml:lang="x-default">Gaiax Configurations</display-name>
+                <attribute attribute-id="gaiaxConfiguration"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

@@ -1,0 +1,11 @@
+<isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
+
+<isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
+    <isdecorate template="common/layout/page">
+        <div class="gaiax-container container px-lg-6">
+            <div id="__nuxt"></div>
+            <isprint value="${gaiaxConfiguration.script}" encoding="off"/>
+        </div>
+    </isdecorate>
+</isif>
+

@@ -203,4 +203,27 @@ server.replace(
     }
 );
 
+/**
+ * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
+ * @name Base/Order-Confirm
+ * @function
+ * @memberof Order
+ * @param {middleware} - consentTracking.consent
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {querystringparameter} - ID - Order ID
+ * @param {querystringparameter} - token - token associated with the order
+ * @param {category} - sensitive
+ * @param {serverfunction} - get
+ */
+server.append("Confirm", function (req, res, next) {
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+
+    var viewData = res.getViewData();
+    viewData.gaiaxOrderData = COHelpers.getGaiaxOrderData(viewData.order);
+    res.setViewData(viewData);
+
+    next();
+});
+
 module.exports = server.exports();
