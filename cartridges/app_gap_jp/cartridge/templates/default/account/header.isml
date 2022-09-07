@@ -1,11 +1,33 @@
 <div class="user d-lg-flex">
     <isif condition="${pdict.name === null}">
-        <a href="${URLUtils.https('Login-Show')}" role="button" aria-label="${Resource.msg('label.header.loginbutton', 'account', null)}" title="${Resource.msg('link.header.login', 'account', null)}">
+        <a class="account-btn" href="${URLUtils.https('Login-Show')}" role="button"
+            aria-label="${Resource.msg('label.header.loginbutton', 'account', null)}"
+            title="${Resource.msg('link.header.login', 'account', null)}"
+        >
             <span class="user-message">${Resource.msg('link.header.login', 'account', null)}</span>
         </a>
     <iselse>
-        <a href="${URLUtils.https('Account-Show')}" class="my-account-btn" role="button" aria-label="${Resource.msg('link.header.myaccount', 'account', null)}" title="${Resource.msg('link.header.myaccount', 'account', null)}">
-            <span class="user-message">${Resource.msg('link.header.myaccount', 'account', null)}</span>
-        </a>
+        <button class="btn dropdown-toggle d-lg-none" type="button">
+            <a class="account-heading" href="${URLUtils.https('Account-Show')}">
+                <isprint value="${Resource.msg('link.header.myaccount', 'account', null)}" encoding="on" />
+            </a>
+        </button>
+        <div class="dropdown">
+            <button class="btn dropdown-toggle d-none d-lg-block" type="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                <isprint value="${Resource.msg('link.header.myaccount', 'account', null)}" encoding="on" />
+            </button>
+
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                <a class="dropdown-item" href="${URLUtils.https('Account-Show')}">
+                    <isprint value="${Resource.msg('label.account.dashboard', 'account', null)}" encoding="on" />
+                </a>
+                <a class="dropdown-item" href="${URLUtils.https('Order-History')}">
+                    <isprint value="${Resource.msg('label.account.order.history', 'account', null)}" encoding="on" />
+                </a>
+                <a class="dropdown-item" href="${URLUtils.https('Login-Logout')}">
+                    <isprint value="${Resource.msg('label.account.logout', 'account', null)}" encoding="on" />
+                </a>
+            </div>
+        </div>
     </isif>
 </div>

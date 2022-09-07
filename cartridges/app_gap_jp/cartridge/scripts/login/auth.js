@@ -458,5 +458,24 @@ module.exports = {
         };
 
         return errorCodes[code];
+    },
+
+    //Invalidates the Access Token
+    revokeAccessToken: function () {
+        var apiKey = preferences.getValue("gapApigeeApiKey");
+        var apiSecret = preferences.getValue("gapApigeeApiSecret");
+        var clientCredential = new Bytes(apiKey + ":" + apiSecret);
+        var accessToken = this.getOAuthAccessToken();
+
+        return GapServicesManager.post(ApiConstants.OAUTH_TOKEN_SERVICE)
+            .setPath(ApiConstants.REVOKE_TOKEN_SERVICE_ENDPOINT)
+            .setHeaders({
+                "Authorization": "Basic " + Encoding.toBase64(clientCredential),
+                "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+                "X-commerce-app": ApiConstants.OAUTH_TOKEN_APP_NAME
+            })
+            .send({
+                body: { "token": accessToken }
+            });
     }
 };

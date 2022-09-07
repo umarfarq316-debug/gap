@@ -84,15 +84,58 @@ header {
                 line-height: rem-calc(16);
                 text-align: center;
                 width: rem-calc(120);
-                padding: rem-calc(4 8);
+                padding: 0;
                 font-family: $font-lynstone;
 
                 a {
                     text-decoration: none;
                 }
 
-                .my-account-btn {
+                .account-btn {
+                    padding: rem-calc(3 35);
+                }
+
+                .dropdown-menu {
+                    padding: 0;
+                    inset: unset !important;
+                    right: 0 !important;
+                    top: rem-calc(5) !important;
+                    border-radius: 0;
+                    box-shadow: inset rem-calc(0 -1 0) $bright-gray;
+                    z-index: 1021;
+                }
+
+                .dropdown-item {
+                    color: $nero;
+                    font-size: rem-calc(12);
                     line-height: rem-calc(16);
+                    padding: rem-calc(8 32);
+                    text-decoration: none;
+                    font-weight: 400;
+                    text-align: center;
+
+                    &:hover {
+                        background: $white;
+                    }
+                }
+
+                .dropdown-toggle {
+                    background: $nero;
+                    padding: rem-calc(3 14 3 18);
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+
+                    &:hover,
+                    &:active,
+                    &:focus {
+                        background: $nero;
+                        border-color: $nero;
+                        box-shadow: none;
+                    }
+
+                    &::after {
+                        display: none;
+                    }
                 }
             }
         }

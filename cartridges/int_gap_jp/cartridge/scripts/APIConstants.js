@@ -34,6 +34,7 @@ module.exports = {
     CUSTOMER_FRAUD_ENDPOINT: "/fraud-status",
     CREDIT_CARDS_SERVICE_ENDPOINT: "/credit-cards",
     PAYMENT_TRANSACTION_SEARCH_ENDPOINT: "auth/search",
+    REVOKE_TOKEN_SERVICE_ENDPOINT: "/revoke_token",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

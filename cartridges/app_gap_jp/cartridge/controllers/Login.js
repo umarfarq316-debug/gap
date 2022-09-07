@@ -319,5 +319,27 @@ server.post("OAuthGuestReentry", function (req, res, next) {
     return next();
 });
 
+/**
+ * Login-Logout : This endpoint is called by the GAP Login Provider to Logout (ping)
+ * @name Base/Login-Logout
+ * @function
+ * If the user try to logout then its access token is revoked and logged out successfully
+ * @memberof Login
+ * @param {serverfunction} - post
+ */
+server.replace("Logout", function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+    var CustomerMgr = require("dw/customer/CustomerMgr");
+    var auth = require("*/cartridge/scripts/login/auth");
+
+    //Post request is send to invalidate/expire the access token
+    auth.revokeAccessToken();
+    CustomerMgr.logoutCustomer(false);
+
+    res.redirect(URLUtils.url("Home-Show"));
+
+    return next();
+});
+
 
 module.exports = server.exports();

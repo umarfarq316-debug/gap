@@ -126,6 +126,16 @@ header {
             }
         }
     }
+
+    .header-banner {
+        .header-banner-links {
+            .user {
+                .dropdown-item {
+                    color: $ivory;
+                }
+            }
+        }
+    }
 }
 
 .page[data-action="Search-Show"],
