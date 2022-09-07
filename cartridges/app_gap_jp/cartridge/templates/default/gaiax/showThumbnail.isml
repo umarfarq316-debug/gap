@@ -4,7 +4,7 @@
     <isdecorate template="common/layout/page">
         <div class="gaiax-container container px-lg-6">
             <div id="__nuxt"></div>
-            <isprint value="${gaiaxConfiguration.script}" encoding="off"/>
+            <isinclude template="gaiax/gaiaxScript"/>
         </div>
     </isdecorate>
 </isif>

@@ -1,0 +1,3 @@
+<isloop items=${gaiaxConfiguration.scripts} var="script">
+    <script src=${script}></script>
+</isloop>

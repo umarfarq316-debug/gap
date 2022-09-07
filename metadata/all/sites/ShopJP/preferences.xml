@@ -239,7 +239,12 @@
                     "gap": {
                         "enable": true,
                         "conversionScriptUrl": "https://admin.snapboard.jp/js/ec_conversions.js",
-                        "script": "<script src=https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/0cce9a7e6e0fec76d954.js></script><script src=https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/694fbe6c1b6046a11608.js></script><script src=https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/867ae43d6db30debc804.js></script><script src=https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/e8868410841e670f6e11.js></script>"
+                        "scripts": [
+                            "https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/0cce9a7e6e0fec76d954.js",
+                            "https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/694fbe6c1b6046a11608.js",
+                            "https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/867ae43d6db30debc804.js",
+                            "https://d9h11wq8gr0oq.cloudfront.net/v0.9.2/e8868410841e670f6e11.js"
+                        ]
                     }
                 }
             </preference>

@@ -10,5 +10,5 @@
         </div>
     </isif>
     <div id="__nuxt"></div>
-    <isprint value="${gaiaxConfiguration.script}" encoding="off"/>
+    <isinclude template="gaiax/gaiaxScript"/>
 </div>
