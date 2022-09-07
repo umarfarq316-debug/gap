@@ -74,6 +74,50 @@ function updateUserProfile(profileObj) {
 }
 
 /**
+ * This method builds the HTTP call to update email service
+ *
+ * @param {Object} emailAddress - New email address
+ * @returns {Object}
+ */
+function updateEmailAddress(emailAddress) {
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
+    var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+    var activeBrandID = brandHelper.getActiveBrandId();
+    var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
+
+    try {
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CUSTOMER_POST_SERVICE);
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+
+        if (empty(headers) || empty(externalCustomerID)) {
+            return { error: true };
+        }
+
+        var path = externalCustomerID;
+        headers["X-HTTP-Method-Override"] = APIConstants.HTTPMethodPATCH;
+
+        // HTTP call to Profile service
+        return GapServicesManager.post(APIConstants.CUSTOMER_CREDENTIALS)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({
+                body: {
+                    newEmailAddress: emailAddress,
+                    brandCode: brandCodeMap[activeBrandID]
+                }
+            });
+    } catch (err) {
+        Logger.error(err);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
+/**
  * This method builds the HTTP call to update password service
  *
  * @param {Object} result - This object contains old and new passwords
@@ -116,5 +160,6 @@ function updateUserPassword(result) {
 module.exports = {
     getUserProfile: getUserProfile,
     updateUserProfile: updateUserProfile,
+    updateEmailAddress: updateEmailAddress,
     updateUserPassword: updateUserPassword
 };

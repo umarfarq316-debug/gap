@@ -12,6 +12,10 @@ module.exports = {
         LAST_NAME: {
             name: "lastName",
             validationError: Resource.msg("edit.profile.lastname.invalid", "account", null)
+        },
+        EMAIL: {
+            name: "email",
+            validationError: Resource.msg("edit.profile.email.invalid", "account", null)
         }
     }
 };

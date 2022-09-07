@@ -83,11 +83,42 @@ function updateUserProfile(profile) {
     // Clean the session object
     delete session.privacy.profileInfo;
     // Getting the profile object to save it in the session
-    getUserProfile();
+    var userProfile = getUserProfile();
 
     return {
         valid : true,
-        profileInfo : profileObj
+        profileInfo : userProfile.profileInfo
+    };
+}
+
+/**
+ * This method updates the user email address in the GAP service.
+ *
+ * @param {Object} emailAddress - customer email address
+ * @returns {Object} - update email address response
+ */
+function updateEmailAddress(emailAddress) {
+    var ProfileValidatorConfig = require("*/cartridge/scripts/ProfileValidatorConfig");
+
+    // Response object from update email address service call
+    var updateEmailResult = profileServices.updateEmailAddress(emailAddress);
+
+    if (updateEmailResult.error) {
+        return {
+            valid : false,
+            invalidFields: [ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.EMAIL],
+            emailAddress: emailAddress
+        };
+    }
+
+    // Clean the session object
+    delete session.privacy.profileInfo;
+    // Getting the profile object to save it in the session
+    var userProfile = getUserProfile();
+
+    return {
+        valid : true,
+        profileInfo : userProfile.profileInfo
     };
 }
 
@@ -167,5 +198,6 @@ function getProfileInfoFromSession() {
 
 module.exports = {
     getUserProfile: getUserProfile,
-    updateUserProfile: updateUserProfile
+    updateUserProfile: updateUserProfile,
+    updateEmailAddress: updateEmailAddress
 };

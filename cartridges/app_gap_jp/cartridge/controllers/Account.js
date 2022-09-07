@@ -320,18 +320,34 @@ server.replace(
                 var customer = CustomerMgr.getCustomerByCustomerNumber(
                     req.currentCustomer.profile.customerNo
                 );
+
                 var profile = customer.getProfile();
 
-                Transaction.wrap(function () {
-                    profile.firstName = profileResult.profileInfo.firstName || profile.firstName;
-                    profile.lastName = profileResult.profileInfo.lastName || profile.lastName;
-                    profile.email = profileResult.profileInfo.emailAddress || profile.email;
-                });
+                if (formInfo.emailAddress !== profile.email) {
+                    // Update user email address in GapTech
+                    profileResult = profileHelper.updateEmailAddress(formInfo.emailAddress);
+                }
 
-                res.json({
-                    success: true,
-                    redirectUrl: URLUtils.url("Account-Show").toString()
-                });
+                if (empty(profileResult) || !profileResult.valid) {
+                    res.json({
+                        success: false,
+                        error: true,
+                        invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
+                        errorMessage: Resource.msg("edit.profile.service.error", "account", null),
+                        serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                    });
+                } else {
+                    Transaction.wrap(function () {
+                        profile.firstName = profileResult.profileInfo.firstName || profile.firstName;
+                        profile.lastName = profileResult.profileInfo.lastName || profile.lastName;
+                        profile.email = profileResult.profileInfo.emailAddress || profile.email;
+                    });
+
+                    res.json({
+                        success: true,
+                        redirectUrl: URLUtils.url("Account-Show").toString()
+                    });
+                }
             }
 
             delete formInfo.profileForm;
