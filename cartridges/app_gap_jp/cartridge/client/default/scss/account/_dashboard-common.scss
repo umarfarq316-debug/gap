@@ -109,6 +109,10 @@
 .email-card {
     padding: rem-calc(24 0 32 24);
 
+    @include media-breakpoint-down(md) {
+        padding-left: rem-calc(16);
+    }
+
     &.returns-card,
     &.empty-card {
         padding-top: rem-calc(16);
@@ -249,7 +253,6 @@
             .add-payment-link {
                 margin-left: 0;
                 margin-top: rem-calc(8);
-                display: block;
             }
         }
     }
