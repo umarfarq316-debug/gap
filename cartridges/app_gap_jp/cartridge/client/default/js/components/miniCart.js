@@ -37,6 +37,7 @@ module.exports = function () {
                 $(".minicart .popover").append(data);
                 updateMiniCart = false;
                 $.spinner().stop();
+                $("body").trigger("minicart:updated");
             });
         }
     });

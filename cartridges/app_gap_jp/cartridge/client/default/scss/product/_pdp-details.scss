@@ -6,6 +6,12 @@
 @import "../utilities/bgSVGs";
 
 .product-detail {
+    .main-images {
+        img {
+            cursor: zoom-in;
+        }
+    }
+
     .product-details-block {
         max-width: 100vw;
         padding: 0;
@@ -100,7 +106,7 @@
             margin-bottom: rem-calc(4);
         }
     }
-    
+
     .simple-quantity {
         .quantity-select {
             width: rem-calc(96);

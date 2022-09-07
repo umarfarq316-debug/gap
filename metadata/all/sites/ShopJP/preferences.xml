@@ -207,12 +207,44 @@
                     "productTile": {
                         "desktop": {"width": 250},
                         "mobile": {"width": 124}
+                    },
+                    "pdpMain": {
+                        "desktop": {"width": 655},
+                        "mobile": {"width": 375}
+                    },
+                    "pdpThumbnail": {
+                        "desktop": {"width": 105},
+                        "mobile": {"width": 48}
+                    },
+                    "minicart": {
+                        "desktop": {"width": 116}
+                    },
+                    "cart": {
+                        "desktop": {"width": 150},
+                        "mobile": {"width": 116}
+                    },
+                    "summary": {
+                        "desktop": {"width": 80}
                     }
                 },
                 "br": {
                     "productTile": {
                         "desktop": {"width": 386},
                         "mobile": {"width": 211}
+                    },
+                    "pdpMain": {
+                        "desktop": {"width": 395},
+                        "mobile": {"width": 375}
+                    },
+                    "minicart": {
+                        "desktop": {"width": 116}
+                    },
+                    "cart": {
+                        "desktop": {"width": 150},
+                        "mobile": {"width": 116}
+                    },
+                    "summary": {
+                        "desktop": {"width": 80}
                     }
                 }
             }</preference>

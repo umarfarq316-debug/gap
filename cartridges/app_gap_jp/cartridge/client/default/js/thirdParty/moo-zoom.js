@@ -92,13 +92,16 @@
                         $(window).unbind("mousemove");
                     }
                 });
+
+                self.onMouseMove(new Event("mousemove"), el);
             };
         },
         onMouseMove: function (e, el) {
             var overlay = $(".mooZoom-detail");
             var detail = $(".mooZoom-big-detail");
             if ($(overlay).length === 0) {
-                $("<div class='mooZoom-detail'><i class='svg-icon svg-bg-icon-zoom'></i></div>").appendTo("body");
+                $("<div class='mooZoom-detail'></div>").appendTo("body");
+                overlay = $(".mooZoom-detail");
             }
 
             if ($(detail).length === 0) {
@@ -131,17 +134,18 @@
             $(detail).css("background-position", posBig);
             $(overlay).css({
                 position: "absolute",
-                top: top.top,
-                left: left.left,
+                top: top.top ? top.top : $(el).offset().top,
+                left: left.left ? left.left : $(el).offset().left,
                 width: this.options.zoom.width + "px",
                 height: this.options.zoom.height + "px",
                 zIndex: this.options.zoom.zIndex,
                 backgroundImage: "url(" + $(el).attr("ref") + "?q=h&w=" + el.width + ")",
                 backgroundColor: "rgba(0, 0, 0, 0.02)",
-                border: "2px solid #fff",
+                border: "1px solid #fff",
                 display: "flex",
                 "align-items": "center",
-                "justify-content": "center"
+                "justify-content": "center",
+                "cursor": "zoom-out"
             });
             $(overlay).css("background-position", pos);
         },

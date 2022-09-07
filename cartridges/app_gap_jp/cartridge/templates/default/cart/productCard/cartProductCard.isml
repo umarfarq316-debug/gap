@@ -1,3 +1,4 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="hasEmbeddedBonusProducts" value="${lineItem.bonusProductLineItemUUID === 'bonus'}"  scope="page"/>
 <isset name="bonusproductlineitem" value="${hasEmbeddedBonusProducts ? 'bonus-product-line-item' : ''}" scope="page"/>
 <isset name="bonuslineitemrow" value="${hasEmbeddedBonusProducts ? 'bonus-line-item-row' : ''}" scope="page"/>
@@ -10,7 +11,13 @@
             <div class="row">
                 <div class="col-lg-12 d-flex flex-row product-container">
                     <div class="item-image">
-                        <img class="product-image" src="${lineItem.images['hi-res'][0].url}" alt="${lineItem.images['hi-res'][0].alt}" title="${lineItem.images['hi-res'][0].title}">
+                        <ispicture
+                            p_img_class="${'product-image'}"
+                            p_src="${lineItem.images['hi-res'][0].url}"
+                            p_alt="${lineItem.images['hi-res'][0].alt}"
+                            p_title="${lineItem.images['hi-res'][0].title}"
+                            p_img_type="${'cart'}"
+                        />
                     </div>
                     <div class="item-attributes d-flex flex-column">
                         <p class="line-item-name">

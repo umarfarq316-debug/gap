@@ -1,5 +1,6 @@
 "use strict";
 var base = require("./base");
+require("../thirdParty/moo-zoom");
 
 /**
  * Enable/disable UI elements
@@ -171,5 +172,40 @@ module.exports = {
         });
     },
 
-    focusChooseBonusProductModal: base.focusChooseBonusProductModal()
+    focusChooseBonusProductModal: base.focusChooseBonusProductModal(),
+
+    zoom: function () {
+        var options = {
+            zoom: {
+                width: 235,
+                height: 340,
+                zIndex: 0
+            },
+            overlay: {
+                opacity: 0.65,
+                zIndex: 0,
+                backgroundColor: "transparent",
+                fade: true
+            },
+            detail: {
+                zIndex: 600,
+                margin: {
+                    top: 0,
+                    left: 10
+                },
+                fade: true
+            }
+        };
+
+        $(".main-images").on("click", "img", function () {
+            $(this).addClass("moo-zoom").mooZoom(options).trigger("mouseenter");
+        });
+
+        $("body").on("click", ".mooZoom-detail", function () {
+            $("img.moo-zoom").off("mouseenter").removeClass("moo-zoom");
+            $(window).off("mousemove");
+            $(this).remove();
+            $(".mooZoom-big-detail, .mooZoom-overlay").remove();
+        });
+    }
 };

@@ -3,7 +3,11 @@
 var LazyLoad = require("vanilla-lazyload");
 
 module.exports = function () {
-    new LazyLoad({
+    var lazyInstance = new LazyLoad({
         use_native: true
+    });
+
+    $("body").on("minicart:updated", function () {
+        lazyInstance.update();
     });
 };

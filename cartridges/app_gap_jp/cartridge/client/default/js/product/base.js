@@ -1,7 +1,6 @@
 "use strict";
 var focusHelper = require("base/components/focus");
 require("slick-carousel/slick/slick");
-require("../thirdParty/moo-zoom");
 var breakpointUtil = require("../util/breakpoints");
 
 /**
@@ -263,31 +262,6 @@ function createCarousel(imgs, $productContainer) {
     }
 
     if ($(".pdp-carousels").length) {
-        $(".pdp-main-carousel").on("init", function () {
-            var options = {
-                zoom: {
-                    width: 235,
-                    height: 340,
-                    zIndex: 0
-                },
-                overlay: {
-                    opacity: 0.65,
-                    zIndex: 0,
-                    backgroundColor: "transparent",
-                    fade: true
-                },
-                detail: {
-                    zIndex: 600,
-                    margin: {
-                        top: 0,
-                        left: 10
-                    },
-                    fade: true
-                }
-            };
-            $(".pdp-main-carousel .carousel-item img").mooZoom(options);
-        });
-
         $(".pdp-main-carousel").slick({
             infinite: false,
             asNavFor: ".carousel-indicators"

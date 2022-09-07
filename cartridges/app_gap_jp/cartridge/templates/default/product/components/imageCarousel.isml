@@ -8,7 +8,12 @@
                     <ol class="carousel-indicators" aria-hidden="true">
                         <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
                             <li data-target="${"#"}pdpCarousel-${product.id}" data-slide-to="${loopStatus.index}" class='<isif condition="${loopStatus.index == 0}">active</isif>'>
-                                <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                                <ispicture
+                                    p_img_class="${'d-block img-fluid'}"
+                                    p_src="${image.url}"
+                                    p_alt="${image.alt + 'image number' + image.index}"
+                                    p_img_type="${'pdpThumbnail'}"
+                                />
                             </li>
                         </isloop>
                     </ol>
@@ -31,20 +36,18 @@
                 </div>
             </div>
         <iselse>
-            <div class="pdp-images row">
-                <isif condition="${product.images['hi-res'].length > 1}">
-                    <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
-                        <div class="product-image col-12 col-lg-6" id="img-container">
-                            <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
-                        </div>
-                    </isloop>
-                <iselse>
-                    <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
-                        <div class="product-image col-12" id="img-container">
-                            <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
-                        </div>
-                    </isloop>
-                </isif>
+            <div class="main-images pdp-images row">
+                <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
+                    <div class="product-image col-12 ${product.images['hi-res'].length > 1 ? 'col-lg-6' : ''}" id="img-container">
+                        <ispicture
+                            p_img_class="${'d-block img-fluid'}"
+                            p_src="${image.url}"
+                            p_alt="${image.alt + 'image number' + image.index}"
+                            p_img_type="${product.images['hi-res'].length > 1 ? 'pdpMain' : ''}"
+                            p_data_attrs="${'ref=' + image.url}"
+                        />
+                    </div>
+                </isloop>
             </div>
             <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
         </isif>
