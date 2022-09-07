@@ -6970,6 +6970,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="storespecialhrs">
+                <display-name xml:lang="x-default">Store Special Hours</display-name>
+                <description xml:lang="x-default">Store Special Hours</description>
+                <type>html</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Basic">
