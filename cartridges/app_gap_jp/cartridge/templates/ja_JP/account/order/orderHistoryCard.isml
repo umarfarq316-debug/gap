@@ -8,7 +8,7 @@
             <a href="${URLUtils.url('Order-History')}" class="pull-right"  aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">${Resource.msg('link.view','account',null)}</a>
         </div>
         <div class="card-body email-card empty-card">
-            <a href="${URLUtils.url('Order-History')}" class="card-link btn plus-sign">
+            <a href="${URLUtils.url('Order-History')}" class="card-link btn plus-sign arrow-sign">
                 <isprint value="${Resource.msg('dashboard.orders.view.link','account',null)}" encoding="on" />
             </a>
         </div>
