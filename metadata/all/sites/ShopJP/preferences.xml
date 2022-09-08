@@ -15,7 +15,7 @@
             <preference preference-id="SiteInventoryList">inventory_jp</preference>
             <preference preference-id="SiteLibrary">ShopJP</preference>
             <preference preference-id="SiteLocales">ja_JP:default</preference>
-            <preference preference-id="SitePriceBooks">jp-sales-yen:jp-standard-yen</preference>
+            <preference preference-id="SitePriceBooks">jp-sales-yen:jp-standard-yen:jp-br-sales-yen:jp-br-standard-yen:jp-gap-sales-yen:jp-gap-standard-yen</preference>
             <preference preference-id="SiteTimezone">Japan</preference>
             <preference preference-id="StorefrontOrderAccess">customer_or_session_match</preference>
             <preference preference-id="StorefrontOrderFiltering">true</preference>
