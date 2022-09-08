@@ -82,7 +82,7 @@
                                 <span class="card-info-text card-info-title">
                                     <isprint value="${Resource.msg("package.shipping.status", "order", null)}" encoding="on" />
                                 </span>
-                                <span class="">
+                                <span class="card-info-text">
                                     <isprint value="${package.status}" encoding="off" />
                                 </span>
                             </div>

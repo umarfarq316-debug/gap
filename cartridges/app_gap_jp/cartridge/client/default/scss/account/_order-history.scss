@@ -73,6 +73,28 @@
             box-shadow: none;
             color: $davy;
         }
+
+        .product-price {
+            font-weight: 500;
+        }
+    }
+
+    .order-status {
+        .card-info-text {
+            color: $nero;
+        }
+    }    
+
+    .item-attributes {
+        .product-price {
+            font-weight: 500;
+        }
+    }
+
+    .product-color,
+    .product-quantity,
+    .product-price {
+        padding-bottom: rem-calc(4);
     }
 
     .product-name,
@@ -98,6 +120,7 @@
     .card-section-order-details {
         font-size: rem-calc(16);
         line-height: rem-calc(22);
+        padding: rem-calc(16 0);
     }
 
     .savings-cost {
@@ -121,6 +144,17 @@
     }
 }
 
+.order-details-content {
+    .item-image {
+        width: rem-calc(80);
+        height: rem-calc(116);
+        
+        .product-image {
+            max-height: rem-calc(116);
+        }
+    }
+}
+
 .order-footer-cta-wrapper {
     padding-top: rem-calc(56);
 
@@ -132,5 +166,9 @@
 .order-history-page {
     .breadcrumbs {
         margin-bottom: 0;
+    }
+
+    .account-main-title {
+        padding-bottom: 0;
     }
 }

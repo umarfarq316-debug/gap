@@ -37,7 +37,7 @@
 </div>
 <div class="card-section order-details-paid-amount">
     <div class="pb-1 d-flex justify-content-between">
-        <span class="text-uppercase">
+        <span class="text-uppercase fw-bold">
             <isprint value="${Resource.msg("order.total.amount", "order", null)}" encoding="on" />
         </span>
         <span class="font-primary-bold">
