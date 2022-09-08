@@ -44,7 +44,12 @@
 }
 
 .product-breadcrumb {
-    .breadcrumb .separator:last-of-type {
-        display: none;
+    .breadcrumb {
+        border: 0;
+        margin: 0;
+
+        .separator:last-of-type {
+            display: none;
+        }
     }
 }
