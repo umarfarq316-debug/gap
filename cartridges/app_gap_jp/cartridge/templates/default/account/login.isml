@@ -94,7 +94,7 @@
                     </div>
                 </div>
                 <div class="col-12 col-lg-7 text-center mx-auto">
-                    <a class="btn btn-primary link-to-account" href="${URLUtils.url("Login-Show")}">
+                    <a class="btn btn-primary link-to-account" href="${pdict.continueLoginUrl}">
                         <isprint value="${Resource.msg('link.sucess.account.creation', 'account', null)}" encoding="on" />
                     </a>
                 </div>

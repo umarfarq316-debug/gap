@@ -156,10 +156,11 @@ server.replace(
         }
 
         if (registrationForm.valid) {
+            var target = req.querystring.rurl || 1;
             res.json({
                 success: true,
                 apiResponse: apiResponse,
-                redirectUrl: URLUtils.url("Login-Show", "action", "success").toString()
+                redirectUrl: URLUtils.url("Login-Show", "action", "success", "rurl", target).toString()
             });
         } else {
             res.json({

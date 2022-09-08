@@ -34,12 +34,14 @@ server.replace(
     function (req, res, next) {
         var URLUtils = require("dw/web/URLUtils");
         var Resource = require("dw/web/Resource");
+        var reentryRedirectUrls = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
 
         var target = req.querystring.rurl || 1;
 
         var userName = "";
         var actionUrl = URLUtils.url("Account-Login", "rurl", target);
         var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target).relative().toString();
+        var continueLoginUrl = !empty(reentryRedirectUrls[target]) ? reentryRedirectUrls[target] : "Login-Show";
         var navTabValue = req.querystring.action;
 
         if (req.currentCustomer.credentials) {
@@ -62,6 +64,7 @@ server.replace(
             profileForm: profileForm,
             breadcrumbs: breadcrumbs,
             oAuthReentryEndpoint: 1,
+            continueLoginUrl: URLUtils.https(continueLoginUrl),
             createAccountUrl: createAccountUrl
         });
 

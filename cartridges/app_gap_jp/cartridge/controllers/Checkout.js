@@ -159,6 +159,8 @@ server.get(
                 // Email address has already collected so fast forward to shipping stage
                 currentStage = "shipping";
             }
+
+            session.custom.oauthRedirect = URLUtils.httpsContinue().toString();
         }
 
         var totalsModel = new TotalsModel(currentBasket);
