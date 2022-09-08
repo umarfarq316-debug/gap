@@ -142,3 +142,34 @@ h5,
     text-transform: uppercase;
     font-weight: 700;
 }
+
+.japanese-fallback-light {
+    font-family: "heisei-kaku-gothic-std";
+    font-weight: 300;
+    font-style: normal;
+}
+
+.japanese-fallback-regular {
+    font-family: "heisei-kaku-gothic-std";
+    font-weight: 500;
+    font-style: normal;
+}
+
+.japanese-fallback-medium {
+    font-family: "heisei-kaku-gothic-std";
+    font-weight: 700;
+    font-style: normal;
+}
+
+.japanese-fallback-bold {
+    font-family: "heisei-kaku-gothic-std";
+    font-weight: 900;
+    font-style: normal;
+}
+
+body {
+    font-family: $font-primary;
+    font-weight: 300;
+    font-weight: 400;
+    font-style: normal;
+}

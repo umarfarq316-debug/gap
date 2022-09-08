@@ -150,3 +150,21 @@ h5,
     text-transform: uppercase;
     font-weight: 700;
 }
+
+.japanese-fallback-regular {
+    font-family: "kozuka-gothic-pro";
+    font-weight: 400;
+    font-style: normal;
+}
+
+.japanese-fallback-bold {
+    font-family: "kozuka-gothic-pro";
+    font-weight: 700;
+    font-style: normal;
+}
+
+body {
+    font-family: $font-primary;
+    font-weight: 400;
+    font-style: normal;
+}

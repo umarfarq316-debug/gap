@@ -248,6 +248,7 @@
                     }
                 }
             }</preference>
+            <preference preference-id="includeAdobeFonts">cej0eao</preference>
             <preference preference-id="brandSpecificPreferences">{
                 "gap": {
                     "membershipLink": {
