@@ -120,3 +120,17 @@
         box-shadow: none;
     }
 }
+
+.order-footer-cta-wrapper {
+    padding-top: rem-calc(56);
+
+    @include media-breakpoint-up(md) {
+        padding-top: rem-calc(24);
+    }
+}
+
+.order-history-page {
+    .breadcrumbs {
+        margin-bottom: 0;
+    }
+}

@@ -6,7 +6,7 @@
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
 
-    <div class="container account-page">
+    <div class="container account-page order-history-page">
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
         <div class="col-sm-12 col-md-7 mx-auto">
@@ -32,7 +32,7 @@
                     <isinclude template="account/order/orderList"/>
                 </div>
             </div>
-            <div class="row justify-content-center">
+            <div class="row justify-content-center order-footer-cta-wrapper">
                 <isif condition="${pdict.orders.length > 0 && pdict.hasNextPage && pdict.nextPageLink}">
                     <div class="col-sm-8 col-md-12 text-center mb-3 mt-2">
                         <a href="" class="normal next-page-link no-underline text-uppercase btn btn-outline-primary no-radius">
