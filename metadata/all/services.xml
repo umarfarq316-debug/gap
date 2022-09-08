@@ -362,7 +362,7 @@
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix>access_token</log-prefix>
-        <comm-log-enabled>false</comm-log-enabled>
+        <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.credentials.https.post.profile</profile-id>
@@ -406,7 +406,7 @@
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix>customers</log-prefix>
-        <comm-log-enabled>false</comm-log-enabled>
+        <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.customers.all.profile</profile-id>
@@ -417,7 +417,7 @@
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix>customers</log-prefix>
-        <comm-log-enabled>false</comm-log-enabled>
+        <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.customers.post.profile</profile-id>
@@ -428,7 +428,7 @@
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix>order</log-prefix>
-        <comm-log-enabled>false</comm-log-enabled>
+        <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.orders.https.all.profile</profile-id>
