@@ -98,15 +98,21 @@ function updateUserProfile(profile) {
  * @returns {Object} - update email address response
  */
 function updateEmailAddress(emailAddress) {
-    var ProfileValidatorConfig = require("*/cartridge/scripts/ProfileValidatorConfig");
-
     // Response object from update email address service call
     var updateEmailResult = profileServices.updateEmailAddress(emailAddress);
 
     if (updateEmailResult.error) {
+        var invalidFields = [];
+
+        // Check if there is any invalid field error in the update email response
+        if (updateEmailResult.error.message) {
+            var errorCode = JSONHelper.parse(updateEmailResult.error.message).errorCode;
+            invalidFields = getUpdateEmailAddressErrors(errorCode);
+        }
+
         return {
             valid : false,
-            invalidFields: [ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.EMAIL],
+            invalidFields: invalidFields,
             emailAddress: emailAddress
         };
     }
@@ -140,6 +146,34 @@ function getUpdateProfileInvalidFields(errorCode) {
             break;
         case "50":
             invalidFields.push(ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.LAST_NAME);
+            break;
+    }
+
+    return invalidFields;
+}
+
+
+/**
+ * Returns the invalid field regarding to the update email address response
+ *
+ * @param {String} errorCode - service response error code
+ * @returns {Object}
+ */
+function getUpdateEmailAddressErrors(errorCode) {
+    var ProfileValidatorConfig = require("*/cartridge/scripts/ProfileValidatorConfig");
+
+    var invalidFields = [];
+
+    // Checks update email address response error code and set the field as invalid
+    switch (errorCode.toString()) {
+        case "5":
+            invalidFields.push(ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.EMAIL_INVALID);
+            break;
+        case "112":
+            invalidFields.push(ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.EMAIL_EXISTS);
+            break;
+        default:
+            invalidFields.push(ProfileValidatorConfig.UPDATE_PROFILE_MANDATORY_FIELDS.EMAIL_INVALID);
             break;
     }
 

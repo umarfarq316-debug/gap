@@ -312,7 +312,6 @@ server.replace(
             if (empty(profileResult) || !profileResult.valid) {
                 res.json({
                     success: false,
-                    error: true,
                     invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
                     errorMessage: Resource.msg("edit.profile.service.error", "account", null),
                     serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
@@ -332,7 +331,6 @@ server.replace(
                 if (empty(profileResult) || !profileResult.valid) {
                     res.json({
                         success: false,
-                        error: true,
                         invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
                         errorMessage: Resource.msg("edit.profile.service.error", "account", null),
                         serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()

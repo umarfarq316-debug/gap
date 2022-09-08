@@ -1,6 +1,6 @@
 "use strict";
 
-var formValidation = require("base/components/formValidation");
+var formValidation = require("../components/formValidation");
 
 module.exports = {
     submitProfile: function () {
@@ -21,10 +21,12 @@ module.exports = {
                 success: function (data) {
                     $form.spinner().stop();
 
-                    if (data.redirectUrl) {
-                        window.location.href = data.redirectUrl;
-                    } else if (data.error) {
+                    if (!data.success && data.invalidFields && data.invalidFields.length > 0) {
+                        formValidation($form, data);
+                    } else if (!data.success && data.serviceErrorMessage) {
                         $errorEl.html(data.serviceErrorMessage);
+                    } else if (data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
                     }
                 },
                 error: function (err) {
