@@ -83,7 +83,8 @@ function getAddressList(addressType) {
         // Check if there is any invalid field error in the save address response
         var errorType;
         if (addressListResult.error.message) {
-            var errorCode = JSONHelper.parse(addressListResult.error.message).errorCode;
+            var errorMessage = JSONHelper.parse(addressListResult.error.message);
+            var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
             errorType = handleAddressServiceErrors(errorCode);
         }
 
@@ -161,7 +162,8 @@ function saveAddress(formType, saveAddressType, customer, addressVerifiedStatus)
 
         // Check if there is any invalid field error in the save address response
         if (saveAddressResult.error.message) {
-            var errorCode = JSONHelper.parse(saveAddressResult.error.message).errorCode;
+            var errorMessage = JSONHelper.parse(saveAddressResult.error.message);
+            var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
             invalidFields = getSaveAddressInvalidFields(errorCode);
         }
 
@@ -218,7 +220,8 @@ function updateAddress(formType, updateAddressType, customer, addressVerifiedSta
 
         // Check if there is any invalid field error in the update address response
         if (updateAddressResult.error.message) {
-            var errorCode = JSONHelper.parse(updateAddressResult.error.message).errorCode;
+            var errorMessage = JSONHelper.parse(updateAddressResult.error.message);
+            var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
             invalidFields = getSaveAddressInvalidFields(errorCode);
         }
 

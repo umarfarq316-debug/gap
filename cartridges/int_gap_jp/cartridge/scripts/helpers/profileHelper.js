@@ -69,7 +69,8 @@ function updateUserProfile(profile) {
 
         // Check if there is any invalid field error in the update profile response
         if (updateProfileResult.error.message) {
-            var errorCode = JSONHelper.parse(updateProfileResult.error.message).errorCode;
+            var errorMessage = JSONHelper.parse(updateProfileResult.error.message);
+            var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
             invalidFields = getUpdateProfileInvalidFields(errorCode);
         }
 
