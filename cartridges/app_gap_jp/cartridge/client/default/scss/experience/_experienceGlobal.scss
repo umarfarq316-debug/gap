@@ -235,8 +235,8 @@
 
                 &.play-video,
                 &.pause-video {
-                    top: 1.6rem;
-                    left: 1.6rem;
+                    bottom: rem-calc(16);
+                    right: rem-calc(16);
                 }
 
                 &.mute-video,
