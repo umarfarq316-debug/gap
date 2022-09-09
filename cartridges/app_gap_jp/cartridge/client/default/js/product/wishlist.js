@@ -51,7 +51,7 @@ module.exports = {
             var url = $(this).attr("data-href");
 
             var button = $(this);
-            var pid = $(this).closest(".product-detail").find(".product-id").text();
+            var pid = $(".product-detail:not('.bundle-item')").data("pid");
             var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
             var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
             optionId = optionId || null;
