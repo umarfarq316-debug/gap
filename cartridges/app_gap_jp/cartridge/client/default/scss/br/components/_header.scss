@@ -130,6 +130,10 @@ header {
     .header-banner {
         .header-banner-links {
             .user {
+                .dropdown-toggle {
+                    font-weight: 400;
+                }
+
                 .dropdown-item {
                     color: $ivory;
                 }

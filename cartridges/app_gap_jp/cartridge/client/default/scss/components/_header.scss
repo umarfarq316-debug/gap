@@ -92,10 +92,11 @@ header {
                 }
 
                 .account-btn {
-                    padding: rem-calc(3 35);
+                    padding: rem-calc(3 8);
                 }
 
                 .dropdown-menu {
+                    width: rem-calc(185);
                     padding: 0;
                     inset: unset !important;
                     right: 0 !important;
@@ -107,6 +108,7 @@ header {
 
                 .dropdown-item {
                     color: $nero;
+                    font-family: $font-primary;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
                     padding: rem-calc(8 32);
@@ -120,6 +122,7 @@ header {
                 }
 
                 .dropdown-toggle {
+                    font-family: $font-primary;
                     background: $nero;
                     padding: rem-calc(3 14 3 18);
                     font-size: rem-calc(12);
