@@ -2,14 +2,10 @@ footer {
     color: $tundora;
     font-weight: 400;
 
-    .footer-bottom {
-        .promo-drawer-slot {
-            z-index: 999;
-
-            .drawer-collapse {
-                width: inherit;
-                background-color: $white;
-            }
+    .footer-bottom { 
+        .drawer-collapse {
+            width: inherit;
+            background-color: $white;
         }
 
         .promotion-lid {

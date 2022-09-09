@@ -117,6 +117,34 @@ footer {
         a {
             color: inherit;
         }
+
+        .promo-drawer-slot {
+            width: auto !important;
+            left: 50%;
+            margin-left: rem-calc(-179);
+            z-index: 999;
+
+            @include media-breakpoint-down(lg) {
+                width: 100% !important;
+                left: auto;
+                margin-left: auto;
+            }
+
+            .promo-drawer-asset {
+                @include media-breakpoint-down(lg) {
+                    width: 100%;
+                }
+            }
+
+            &.state-expanded {
+                left: auto;
+                margin-left: auto;
+                
+                .promo-drawer-asset {
+                    width: 100vw;
+                }
+            }
+        }
     }
 
     .footer-brand-switcher {

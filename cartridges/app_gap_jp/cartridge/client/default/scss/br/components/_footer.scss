@@ -6,13 +6,9 @@ footer {
     }
 
     .footer-bottom {
-        .promo-drawer-slot {
-            z-index: 999;
-
-            .drawer-collapse {
-                width: inherit;
-                background-color: $white;
-            }
+        .drawer-collapse {
+            width: inherit;
+            background-color: $white;
         }
 
         .promotion-lid {

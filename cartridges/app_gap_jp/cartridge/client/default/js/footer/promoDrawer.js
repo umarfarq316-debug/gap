@@ -19,6 +19,7 @@ function expandOrCollapseDrawer(expand) {
     var action = expand ? "addClass" : "removeClass";
     promotionLid.attr("aria-expanded", expand);
     drawerContent[action]("show");
+    $(".promo-drawer-slot")[action]("state-expanded");
     updateOverlay(expand);
 }
 
@@ -61,6 +62,17 @@ module.exports = function () {
             var drawerState = expanded ? "up" : "down";
             updateOverlay(expanded);
             window.localStorage.setItem("drawerPosition", drawerState);
+        });
+        
+        var collapsiblePromo = document.querySelector("#promoDrawerContent");
+        //Remove class on promo closed state
+        collapsiblePromo.addEventListener("hidden.bs.collapse", function () {
+            $(".promo-drawer-slot").removeClass("state-expanded");
+        });
+
+        //Adding class when promo drawer is opened
+        collapsiblePromo.addEventListener("show.bs.collapse", function () {
+            $(".promo-drawer-slot").addClass("state-expanded");
         });
 
         $(document).on("click", ".promo-overlay", function (event) {

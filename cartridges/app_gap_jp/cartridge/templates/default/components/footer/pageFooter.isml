@@ -39,7 +39,7 @@
             <div class="footer-wrapper">
                 <isinclude template="/components/footer/brandSwitchFooter" />
             </div>
-            <div class="promo-drawer-slot w-100 d-flex justify-content-center position-fixed bottom-0" >
+            <div class="promo-drawer-slot d-flex justify-content-center position-fixed bottom-0" >
                 <isif condition="${IsGAPBrand}">
                     <isslot id="footer-promo-drawer-gap" context="global" description="GAP promo drawer slot" context-object="" preview-url="" />
                 <iselse>
