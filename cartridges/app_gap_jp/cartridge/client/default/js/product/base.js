@@ -92,6 +92,12 @@ function processSwatchValues(attr, $productContainer, msgs) {
         $attrValue.removeClass("selectable unselectable");
 
         $attrValue.addClass(attrValue.selectable ? "selectable" : "unselectable");
+
+        // Disable if selected
+        if (attrValue.selected) {
+            $attrValue.removeClass("selectable");
+            $attrValue.addClass("unselectable");
+        }
     });
 }
 
@@ -370,6 +376,10 @@ function handleVariantResponse(response, $productContainer) {
     // Update attributes
     $productContainer.find(".main-attributes").empty()
         .html(getAttributesHtml(response.product.attributes));
+
+    // Update marketing flags
+    $productContainer.find(".marketing-flags").empty()
+        .html(response.product.marketingFlagsHtml);
 }
 
 /**
@@ -398,6 +408,17 @@ function updateQuantities(quantities, $productContainer) {
 }
 
 /**
+ * Updates the color swatches DOM elements post Ajax call
+ * @param {Object} selectedColor - selected color
+ * @param {jQuery} $productContainer - DOM container for a given product
+ */
+function updateColorSwatches(selectedColor, $productContainer) {
+    if (selectedColor) {
+        $productContainer.find(".selected-color").empty().html(selectedColor.displayValue);
+    }
+}
+
+/**
  * updates the product view when a product attribute is selected or deselected or when
  *         changing quantity
  * @param {string} selectedValueUrl - the Url for the selected variation value
@@ -415,6 +436,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
                 updateQuantities(data.product.quantities, $productContainer);
+                updateColorSwatches(data.product.selectedColor, $productContainer);
+
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
                 $.spinner().stop();

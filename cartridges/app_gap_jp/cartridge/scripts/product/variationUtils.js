@@ -1,0 +1,104 @@
+"use strict";
+
+/**
+ * Returns color attribute price groups by price
+ *
+ * @param {Object} product
+ * @return {Object}
+ */
+function getColorAttrGroupsByPrice(product) {
+    var HashMap = require("dw/util/HashMap");
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var collections = require("*/cartridge/scripts/util/collections");
+    var ProductFactory = require("*/cartridge/scripts/factories/product");
+
+    var priceGroups = [];
+    product = product ? ProductMgr.getProduct(product.id) : null;
+
+    if (empty(product)) {
+        return priceGroups;
+    }
+
+    var variationMaster = product.master ? product.getVariationModel() : product.masterProduct.getVariationModel();
+    var variationAttrs = variationMaster.getProductVariationAttributes();
+
+    // Group the color variants by prices
+    collections.forEach(variationAttrs, function (variationAttr) {
+        if (variationAttr.getAttributeID() !== "color") {
+            return;
+        }
+
+        var attrValues = variationMaster.getAllValues(variationAttr);
+
+        // Loop through all color variations
+        collections.forEach(attrValues, function (attrValue) {
+            // exclude OOS variants
+            if (!variationMaster.hasOrderableVariants(variationAttr, attrValue)) {
+                return;
+            }
+
+            var filterMap = new HashMap();
+            filterMap.put("color", attrValue.ID);
+
+            // Get the related variants for this color
+            var variants = variationMaster.getVariants(filterMap);
+
+            if (!empty(variants)) {
+                // Get the first available variant
+                var variantProduct = collections.find(variants, function (variant) {
+                    variant = ProductFactory.get({ pid: variant.ID });
+                    return variant.available;
+                });
+
+                variantProduct = variantProduct ? ProductFactory.get({ pid: variantProduct.ID }) : null;
+
+                if (!variantProduct) {
+                    return;
+                }
+
+                var listPrice = variantProduct.price.list;
+                var salePrice = variantProduct.price.sales;
+
+                // Check if list price is available
+                // If yes, set it to variationColor object and set sale price if it's less than list price
+                // If no, leave list price empty and set sale price to show it in the storefront
+                var variationColor = {
+                    colors: [attrValue.ID],
+                    listPrice: listPrice ? listPrice.formatted : null,
+                    listValue: listPrice ? listPrice.decimalPrice : null,
+                    salePrice: (!listPrice || (salePrice.value < listPrice.value)) ? salePrice.formatted : null,
+                    saleValue: (!listPrice || (salePrice.value < listPrice.value)) ? salePrice.decimalPrice : null
+                };
+
+                // Check the existing groups and add the color to the one of the groups if their prices match
+                var foundExistingGroup = false;
+
+                priceGroups.forEach(function (element) {
+                    var group = element;
+
+                    if (group.listValue === variationColor.listValue && group.saleValue === variationColor.saleValue) {
+                        group.colors.push(attrValue.ID);
+                        foundExistingGroup = true;
+                    }
+                });
+
+                if (!foundExistingGroup) {
+                    variationColor.ID = attrValue.ID + "Group";
+                    variationColor.promotionPriceAvailable = variantProduct.price.promotionPriceAvailable;
+                    priceGroups.push(variationColor);
+                }
+            }
+        });
+
+        // Sort priceGroups by pricing
+        priceGroups = priceGroups.sort(function (a, b) {
+            return (b.saleValue || b.listValue) - (a.saleValue || a.listValue);
+        });
+    });
+
+    return priceGroups;
+}
+
+module.exports = {
+    getColorAttrGroupsByPrice: getColorAttrGroupsByPrice
+};

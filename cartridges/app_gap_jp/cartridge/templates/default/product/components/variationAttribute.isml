@@ -1,64 +1,90 @@
-<iscomment>
-
-Template Notes:
-
-- This template is intended to be referenced from an <isinclude> tag within an <isloop> in another
-  source template.  The <isloop> is expected to have a "status" attribute, named "attributeStatus".
-- ${attributeStatus.last} is checked to see whether a particular attribute row should include the
-  Quantity drop-down menu
-
-</iscomment>
-
 <div class="attribute">
     <isif condition="${attr.swatchable}">
-
         <!-- Select <Attribute> Label -->
         <span class="${attr.id} non-input-label">
-            <isprint value="${Resource.msg('label.select', 'common', null)}" encoding="off" />
-            <isprint value="${attr.displayName}" encoding="off" />
+            <isif condition="${attr.id === 'color'}">
+                <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0 && pdict.colorSwatches.selectedColor}">
+                    <div class="selected-color-name">
+                        <isprint value="${Resource.msg("label.color", "common", null)}" />
+                        <span class="selected-color">
+                            <isprint value="${pdict.colorSwatches.selectedColor.displayValue}" />
+                        </span>
+                    </div>
+                </isif>
+            <iselse>
+                <isprint value="${Resource.msg("label.select", "common", null)}" encoding="off" />
+                <isprint value="${attr.displayName}" encoding="off" />
+            </isif>
         </span>
 
-        <!-- Circular Swatch Image Attribute Values -->
-        <isloop items="${attr.values}" var="attrValue">
-            <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected) }">
-                <button class="color-attribute"
-                    aria-label="${Resource.msg('label.select', 'common', null)} ${attr.displayName} ${attrValue.displayValue}"
-                    aria-describedby="${attrValue.id}"
-                    data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
-                >
-                    <span data-attr-value="${attrValue.value}"
-                        class="
-                            ${attr.id}-value
-                            swatch-circle
-                            swatch-value
-                            ${attrValue.selected ? 'selected' : ''}
-                            ${attrValue.selectable ? 'selectable' : 'unselectable'}
-                        "
-                        style="background-image: url(${attrValue.images['swatch'].length > 0 ? attrValue.images['swatch'][0].url : ''})"
-                    >
-                    </span>
-                    <span id="${attrValue.id}" class="sr-only selected-assistive-text">
-                        <isprint value="${attrValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}" encoding="off" />
-                    </span>
-                </button>
-            </isif>
-        </isloop>
+        <isloop items="${pdict.colorSwatches.groups}" var="colorAttrGroup" >
+            <li class="swatches-group">
+                <isif condition="${pdict.colorSwatches.groups.length > 1}">
+                    <div class="swatches-pricing">
+                        <isif condition="${colorAttrGroup.salePrice}" >
+                            <div class="swatches-pricing-sale ${colorAttrGroup.listPrice ? "sale-price" : ""}">
+                                <isprint value="${colorAttrGroup.salePrice}" />
+                            </div>
+                        </isif>
+                        <isif condition="${colorAttrGroup.listPrice}" >
+                            <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
+                                <isprint value="${colorAttrGroup.listPrice}" />
+                            </div>
+                        </isif>
+                    </div>
+                </isif>
+                <div class="swatches__scroll pdp-color-swatches">
+                    <ul class="swatches-group-items">
+                        <isloop items="${colorAttrGroup.colors}" var="color" >
+                            <isloop items="${attr.values}" var="attrValue">
+                                <isif condition="${color === attrValue.id}">
+                                    <li class="swatches__${attr.attributeId.toLowerCase()}">
+                                        <isif condition="${!(isBundle && product.productType === "variant" && !attrValue.selected) }">
+                                            <button class="color-attribute"
+                                                aria-label="${Resource.msg("label.select", "common", null)} ${attr.displayName} ${attrValue.displayValue}"
+                                                aria-describedby="${attrValue.id}"
+                                                data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
+                                            >
+                                                <div data-attr-value="${attrValue.value}"
+                                                    class="
+                                                        ${attr.id}-value
+                                                        swatch-circle
+                                                        swatch-value
+                                                        ${attrValue.selected ? "selected" : ""}
+                                                        ${attrValue.selectable ? "selectable" : "unselectable"}"
+                                                        >
+                                                    <div class="slash-line ${attrValue.selectable ? "d-none" : ""}"></div>
+                                                    <img class="swatch-circle swatch-value" src="${attrValue.images["swatch"].length > 0 ? attrValue.images["swatch"][0].url : ""}" alt="">
 
+                                                </div>
+                                                <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                                                    <isprint value="${attrValue.selected ? Resource.msg("msg.assistive.selected.text", "common", null) : ""}" encoding="off" />
+                                                </span>
+                                            </button>
+                                        </isif>
+                                    </li>
+
+                                </isif>
+                            </isloop>
+                        </isloop>
+                    </ul>
+                </div>
+            </li>
+        </isloop>
     <iselse>
         <!-- Select <Attribute> Label -->
-        <label class="${attr.id}" for="${attr.id}-${loopState && loopState.count ? loopState.count : '1' }">
+        <label class="${attr.id}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
             <isprint value="${attr.displayName}" encoding="off" />
         </label>
 
         <!-- Attribute Values Drop Down Menu -->
         <isloop items="${attr.values}" var="attrValue">
             <button type="button" value="${attrValue.url}" data-attr-value="${attrValue.value}"
-                ${!attrValue.selectable ? 'disabled' : ''}
-                class="js-attribute-selector attribute-selector-button ${attrValue.selected ? 'selected' : ''}"
+                ${!attrValue.selectable ? "disabled" : ""}
+                class="js-attribute-selector attribute-selector-button ${attrValue.selected ? "selected" : ""}"
             >
                 <isprint value="${attrValue.displayValue}" encoding="off" />
             </button>
         </isloop>
-
     </isif>
 </div>

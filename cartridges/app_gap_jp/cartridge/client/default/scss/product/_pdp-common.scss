@@ -53,3 +53,103 @@
         }
     }
 }
+
+.pdp-color-swatches {
+    .swatches-group-items {
+        display: flex;
+    }
+
+    .color-attribute {
+        height: rem-calc(38);
+        width: rem-calc(38);
+        border-radius: 50%;
+        padding: rem-calc(0);
+        background-color: $white;
+        border: 0;
+        margin-right: rem-calc(4);
+        margin-top: 0;
+
+        .unselectable {
+            &:not(.selected) {
+                background-color: $bright-gray;
+
+                img {
+                    display: none;
+                }
+            }
+        }
+
+        .swatch-circle {
+            position: relative;
+            height: rem-calc(38);
+            width: rem-calc(38);
+
+            &.selected {
+                border: rem-calc(1) solid $black;
+                height: rem-calc(38);
+                width: rem-calc(38);
+                padding: rem-calc(2);
+            }
+
+            .slash-line {
+                position: absolute;
+                width: rem-calc(53.65);
+                height: rem-calc(2.71);
+                left: rem-calc(-5);
+                top: rem-calc(18);
+                background: $white;
+                border: rem-calc(1) solid $tundora;
+                border-radius: rem-calc(2);
+                transform: rotate(-45deg);
+
+            }
+        }
+    }
+}
+
+.attribute {
+    .swatches-group {
+        list-style: none;
+        margin-bottom: rem-calc(16);
+
+        .swatches-pricing {
+            display: flex;
+
+            .swatches-pricing-sale {
+                font-weight: 500;
+                font-size: rem-calc(19);
+                line-height: rem-calc(24);
+                color: $nero;
+                margin-bottom: rem-calc(8);
+
+                &.sale-price {
+                    color: $dark-red;
+                }
+            }
+
+            .swatches-pricing-list {
+                margin: rem-calc(6 0 0 4);
+                font-weight: 400;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                text-decoration-line: line-through;
+                color: $nero;
+            }
+        }
+    }
+
+    .selected-color-name {
+        font-style: normal;
+        font-weight: 400;
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        color: $tundora;
+        margin-bottom: rem-calc(8);
+
+        .selected-color {
+            font-weight: 600;
+        }
+    }
+}
+
+

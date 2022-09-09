@@ -47,3 +47,20 @@
     }
 }
 
+.attribute {
+    .swatches-group {
+        list-style: none;
+        margin-bottom: rem-calc(16);
+
+        .swatches-pricing {
+            .swatches-pricing-sale {
+                font-weight: 600;
+                font-family: $font-primary;
+            }
+        }
+    }
+
+    .selected-color-name {
+        color: $onyx;
+    }
+}
