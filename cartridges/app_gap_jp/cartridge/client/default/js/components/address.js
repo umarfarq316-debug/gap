@@ -165,6 +165,23 @@ module.exports = {
             var scriptForCurrentSection = JSON.parse(efoScriptsConfigs).efoScripts[section];
 
             if (scriptForCurrentSection) {
+
+                //Below work around is to stop event-bubbling in efo scripts, for zipcode element.
+                switch (section) {
+                    case "shipping":
+                        var zipShippingClone = $("#shippingZipCodedefault").clone();
+                        $("#shippingZipCodedefault").remove();
+                        $(".shipping-address-block .dwfrm_shipping_shippingAddress_addressFields_postalCode").prepend(zipShippingClone);
+                        break;
+                    case "payment":
+                        var zipBillingClone = $("#billingZipCode").clone();
+                        $("#billingZipCode").remove();
+                        $(".billing-address-block .dwfrm_billing_addressFields_postalCode").prepend(zipBillingClone);
+                        break;
+                }
+
+                var inputFields = require("../components/inputFields");
+                inputFields.formatPostalCode();
                 var scriptElement = document.createElement("script");
                 scriptElement.type = "application/javascript";
                 scriptElement.src = scriptForCurrentSection;
