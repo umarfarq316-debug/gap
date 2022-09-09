@@ -12,6 +12,7 @@
                 <h2>${Resource.msg('page.heading.registration','registration',null)}</h2>
                 <span>${Resource.msg('label.required.fields','forms',null)}</span>
             </div>
+            <div class="service-error"></div>
             <form
                 action="${pdict.createAccountUrl}"
                 class="registration"

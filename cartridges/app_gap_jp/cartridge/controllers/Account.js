@@ -146,12 +146,12 @@ server.replace(
             if (apiResponse.error) {
                 var error = JSON.parse(apiResponse.error.message);
 
-                if (error.errorCode) {
-                    var errorField = AuthHelper.getErrorFieldByCode(error.errorCode);
+                var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
+                if (error.errorCode && registrationForm.customer[errorField]) {
                     registrationForm.customer[errorField].valid = false;
                     registrationForm.customer[errorField].error = error.userMessage;
-                    registrationForm.valid = false;
                 }
+                registrationForm.valid = false;
             }
         }
 
@@ -163,8 +163,10 @@ server.replace(
                 redirectUrl: URLUtils.url("Login-Show", "action", "success", "rurl", target).toString()
             });
         } else {
+            var contentHelper = require("*/cartridge/scripts/helpers/content");
             res.json({
-                fields: formErrors.getFormErrors(registrationForm)
+                fields: formErrors.getFormErrors(registrationForm),
+                serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
             });
         }
 

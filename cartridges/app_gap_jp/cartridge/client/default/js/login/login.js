@@ -2,6 +2,7 @@
 
 var formValidation = require("base/components/formValidation");
 var createErrorNotification = require("base/components/errorNotification");
+var scrollAnimate = require("base/components/scrollAnimate");
 
 module.exports = {
     login: function () {
@@ -72,6 +73,18 @@ module.exports = {
                 }
             });
             return false;
+        }).on("login:register:error", function(e, data) { // eslint-disable-line
+            var serviceError = $(".service-error");
+            serviceError.empty();
+
+            if (data && !Object.keys(data.fields).length) {
+                var errorHtml = "<div class=\"alert alert-danger alert-dismissible " +
+                    "fade show\" role=\"alert\">" +
+                    "</button>" + data.serviceErrorMessage + "</div>";
+
+                serviceError.append(errorHtml);
+                scrollAnimate($(".account-register"));
+            }
         });
     },
 
