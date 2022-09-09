@@ -44,6 +44,10 @@
         background-repeat: no-repeat;
         background-size: 0 100%;
         transition: background-size 0.4s ease-in-out;
+
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
     }
 }
 

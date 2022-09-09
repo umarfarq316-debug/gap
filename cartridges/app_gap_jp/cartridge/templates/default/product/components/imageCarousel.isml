@@ -19,7 +19,7 @@
                     </ol>
                 </div>
 
-                <div class="main-images order-1 order-lg-2 col-12 ${product.images['hi-res'].length > 1 ? 'col-lg-10 ps-lg-4' : ''}">
+                <div class="gap-carousel main-images order-1 order-lg-2 col-12 ${product.images['hi-res'].length > 1 ? 'col-lg-10 ps-lg-4' : ''}">
                     <div class="carousel-inner pdp-main-carousel" role="listbox">
                         <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
                             <div class='carousel-item <isif condition="${loopStatus.index == 0}">active</isif>'>
@@ -36,7 +36,7 @@
                 </div>
             </div>
         <iselse>
-            <div class="main-images pdp-images row">
+            <div class="br-carousel main-images pdp-images row">
                 <isloop items="${product.images['hi-res']}" var="image" status="loopStatus">
                     <div class="product-image col-12 ${product.images['hi-res'].length > 1 ? 'col-lg-6' : ''}" id="img-container">
                         <ispicture

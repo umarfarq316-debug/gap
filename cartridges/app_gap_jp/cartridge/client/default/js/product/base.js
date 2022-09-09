@@ -244,27 +244,27 @@ function updateOptions(optionsHtml, $productContainer) {
  */
 function createCarousel(imgs, $productContainer) {
     var thumbnails = $productContainer.find(".thumbnails");
-    var mainImages = $productContainer.find(".main-images");
-    var pdpImages = $productContainer.find(".pdp-images");
+    var gapCarousel = $productContainer.find(".gap-carousel");
+    var brCarousel = $productContainer.find(".br-carousel");
 
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
-    mainImages.empty().append("<div class=\"carousel-inner pdp-main-carousel\"></div>");
-    pdpImages.empty();
+    gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel\"></div>");
+    brCarousel.empty();
 
     for (var i = 0; i < imgs.length; i++) {
         thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
-        mainImages.find(".pdp-main-carousel").append("<div class=\"carousel-item\"><img src=\"" + imgs[i].url + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-        pdpImages.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+        gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item\"><img src=\"" + imgs[i].url + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+        brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
     }
 
     if (imgs.length > 1) {
         thumbnails.show();
-        mainImages.addClass("col-lg-10");
-        pdpImages.find(".product-image").addClass("col-lg-6");
+        gapCarousel.addClass("col-lg-10");
+        brCarousel.find(".product-image").addClass("col-lg-6");
     } else {
         thumbnails.hide();
-        mainImages.removeClass("col-lg-10");
-        pdpImages.find(".product-image").removeClass("col-lg-6");
+        gapCarousel.removeClass("col-lg-10");
+        brCarousel.find(".product-image").removeClass("col-lg-6");
     }
 
     if ($(".pdp-carousels").length) {
@@ -291,7 +291,7 @@ function createCarousel(imgs, $productContainer) {
             ]
         });
 
-        var $slider = $(".pdp-images");
+        var $slider = $(".br-carousel");
         var $progressBar = $(".progress");
         $slider.slick("unslick");
         $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
