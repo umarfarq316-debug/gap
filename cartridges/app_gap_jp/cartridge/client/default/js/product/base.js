@@ -668,7 +668,7 @@ module.exports = {
         $(document).on("click", "[data-attr=\"color\"] button", function (e) {
             e.preventDefault();
 
-            if ($(this).attr("disabled")) {
+            if ($(this).attr("disabled") || $(this).find(".swatch-circle").hasClass("unselectable")) {
                 return;
             }
             var $productContainer = $(this).closest(".set-item");
