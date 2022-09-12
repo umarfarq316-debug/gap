@@ -144,7 +144,7 @@
                 ${addressFields.address2.mandatory === true ? 'required' : ''}
                 ${addressFields.address2.htmlName}"
                 >
-            <input type="text" class="form-control shippingAddressTwo form-field-address" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
+            <input type="text" class="form-control shippingAddressTwo shipping-address-two form-field-address" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
                 placeholder="${Resource.msg("field.address2.placeholder", "address", "")}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
                 autocomplete="shipping address-line2">
             <label class="form-control-label form-label-address form-label-address-second" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">

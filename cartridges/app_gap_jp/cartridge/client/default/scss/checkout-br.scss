@@ -59,6 +59,13 @@
             border-radius: 0;
         }
     }
+
+    .form-control {
+        &.shipping-address-two {
+            background-image: none !important;
+            border-color: $lavender-gray !important;
+        }
+    }
 }
 
 .data-checkout-stage {
