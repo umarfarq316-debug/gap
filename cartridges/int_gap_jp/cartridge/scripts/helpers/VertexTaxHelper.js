@@ -173,7 +173,7 @@ function getLineItems(lineItemCtnr) {
             item.skuNumber = productLineItem.productID;
             item.quantity = productLineItem.quantityValue;
             item.taxCode = productLineItem.product.taxClassID;
-            item.price = productLineItem.price.value;
+            item.price = productLineItem.getProratedPrice().value;
 
             itemsJson.push(item);
         }
