@@ -9591,7 +9591,6 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="promotionLid">promotion-lid</custom-attribute>
             <custom-attribute attribute-id="promotionLidHeading">複数購入特典 【表示価格より最大30% OFF】</custom-attribute>
             <custom-attribute attribute-id="promotionLidSubheading">会員限定クーポン ☆ 10% OFF</custom-attribute>
             <custom-attribute attribute-id="promotionTiles">
@@ -9612,7 +9611,6 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="promotionLid">promotion-lid</custom-attribute>
             <custom-attribute attribute-id="promotionLidHeading">スペシャルオファー</custom-attribute>
             <custom-attribute attribute-id="promotionLidSubheading">3つの利用可能なオファー</custom-attribute>
             <custom-attribute attribute-id="promotionTiles">
@@ -12231,7 +12229,6 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
-            <custom-attribute attribute-id="bannerLinkUrl">https://dev05-ap01-gap.demandware.net/s/GAP_JP/</custom-attribute>
             <custom-attribute attribute-id="body" xml:lang="x-default">Content Body</custom-attribute>
             <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
             <custom-attribute attribute-id="countDownEventType">1</custom-attribute>
