@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="http://www.demandware.com/xml/impex/catalog/2006-10-31" catalog-id="gap-storefront-catalog-jp">
+    <header>
+        <image-settings>
+            <internal-location base-path="/"/>
+            <view-types>
+                <view-type>large</view-type>
+                <view-type>medium</view-type>
+                <view-type>small</view-type>
+                <view-type>swatch</view-type>
+            </view-types>
+            <alt-pattern>${productname}</alt-pattern>
+            <title-pattern>${productname}</title-pattern>
+        </image-settings>
+    </header>
+
+    <category category-id="root">
+        <display-name xml:lang="x-default">JP Storefront Catalog</display-name>
+        <display-name xml:lang="ja-JP">JPストアフロントカタログ</display-name>
+        <online-flag>true</online-flag>
+        <template/>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="enableCompare">false</custom-attribute>
+            <custom-attribute attribute-id="showInMenu">false</custom-attribute>
+        </custom-attributes>
+        <refinement-definitions>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncDepartmentTags" system="false">
+                <display-name xml:lang="x-default">Department</display-name>
+                <display-name xml:lang="ja-JP">部門</display-name>
+                <value-set>refinement-category</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="primaryCategoryId" system="false">
+                <display-name xml:lang="x-default">Category</display-name>
+                <display-name xml:lang="ja-JP">カテゴリー</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncSizeFacetValues" system="false">
+                <display-name xml:lang="x-default">Size</display-name>
+                <display-name xml:lang="ja-JP">サイズ</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncBaseColor" system="false">
+                <display-name xml:lang="x-default">Colour</display-name>
+                <display-name xml:lang="ja-JP">色</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="price" bucket-type="none">
+                <display-name xml:lang="x-default">Price</display-name>
+                <display-name xml:lang="ja-JP">価格</display-name>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>0</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncFabricBullets" system="false">
+                <display-name xml:lang="x-default">Fabric</display-name>
+                <display-name xml:lang="ja-JP">布地</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncwashTags" system="false">
+                <display-name xml:lang="x-default">Wash</display-name>
+                <display-name xml:lang="ja-JP">ウォッシュ</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="fit" system="false">
+                <display-name xml:lang="x-default">Fit Camp</display-name>
+                <display-name xml:lang="ja-JP">フィットキャンプ</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapInclengthTags" system="false">
+                <display-name xml:lang="x-default">Length</display-name>
+                <display-name xml:lang="ja-JP">丈</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncsleeve" system="false">
+                <display-name xml:lang="x-default">Sleeve</display-name>
+                <display-name xml:lang="ja-JP">袖長さ</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncnecklineTags" system="false">
+                <display-name xml:lang="x-default">NeckLine</display-name>
+                <display-name xml:lang="ja-JP">ネックライン</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="onlineExclusive" system="false">
+                <display-name xml:lang="x-default">Online Exclusive</display-name>
+                <display-name xml:lang="ja-JP">オンラインストア限定</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="asSeenOnSNS" system="false">
+                <display-name xml:lang="x-default">As seen on SNS</display-name>
+                <display-name xml:lang="ja-JP">SNSで見た</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncsustainabilityTags" system="false">
+                <display-name xml:lang="x-default">Sustainability</display-name>
+                <display-name xml:lang="ja-JP">持続可能性</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="isUnisex" system="false">
+                <display-name xml:lang="x-default">Unisex</display-name>
+                <display-name xml:lang="ja-JP">ユニセックス</display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncSizeFacetIds" system="false">
+                <display-name xml:lang="x-default"></display-name>
+                <value-set>search-result</value-set>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+        </refinement-definitions>
+    </category>
+
+</catalog>

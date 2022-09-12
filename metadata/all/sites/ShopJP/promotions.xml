@@ -31,12 +31,12 @@
             <discounted-products>
                 <included-products>
                     <condition-group>
-                        <category-condition catalog-id="storefront-catalog-jp" operator="is equal">
-                            <category-id>newarrivals</category-id>
-                            <category-id>womens</category-id>
-                            <category-id>mens</category-id>
-                            <category-id>gift-certificates</category-id>
-                            <category-id>top-seller</category-id>
+                        <category-condition catalog-id="gap-storefront-catalog-jp" operator="is equal">
+                            <category-id>new-in</category-id>
+                            <category-id>womens-gloves</category-id>
+                            <category-id>58064</category-id>
+                            <category-id>1046766</category-id>
+                            <category-id>marketingflag-bestseller</category-id>
                         </category-condition>
                     </condition-group>
                 </included-products>
