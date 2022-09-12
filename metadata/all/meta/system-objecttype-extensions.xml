@@ -2865,135 +2865,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="batteryLife">
-                <display-name xml:lang="x-default">Battery Life</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="batteryType">
-                <display-name xml:lang="x-default">Battery Type</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="bootType">
-                <display-name xml:lang="x-default">Boot Type</display-name>
-                <description xml:lang="x-default">Type of Boot for search refinement.</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Winter</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Waterproof</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Classic</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Ankle &amp; Mid</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Tall</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">6"</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Casual</display>
-                        <value>0070</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="bottomType">
-                <display-name xml:lang="x-default">Bottom Type</display-name>
-                <description xml:lang="x-default">Bottom type for search refinement</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Khakis</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Denim</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Dress</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Casual</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Shorts</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Work</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Cargo</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Fleece</display>
-                        <value>0080</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
             <attribute-definition attribute-id="color">
                 <display-name xml:lang="x-default">Color</display-name>
                 <description xml:lang="x-default">Product color used for variation attribute</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="consoleWarranty">
-                <display-name xml:lang="x-default">Extended Warranty</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -3016,296 +2890,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="digitalCameraFeatures">
-                <display-name xml:lang="x-default">Digital Camera Features</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Built In Flash</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">HD Video</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">GPS Geo Tagging</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Variable Self Timer</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Image Optimizer</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Stop Motion Video</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Self Cleaning</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Pro Performance</display>
-                        <value>0080</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">51 Area Autofocus</display>
-                        <value>0090</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Super Fast Startup</display>
-                        <value>0100</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Easy to Learn</display>
-                        <value>0110</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Wide Angle Optical Zoom</display>
-                        <value>0120</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Manual Controls</display>
-                        <value>0130</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Wired LAN</display>
-                        <value>0140</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">GPS Enabled</display>
-                        <value>0150</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">In Camera Red Eye Reduction</display>
-                        <value>0160</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Large LCD</display>
-                        <value>0170</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Optical Zoom</display>
-                        <value>0180</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Anti-Shake</display>
-                        <value>0190</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Touch Screen</display>
-                        <value>0200</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Image Stabilization</display>
-                        <value>0210</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Fast Shutter</display>
-                        <value>0220</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Slim</display>
-                        <value>0230</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">35mm Full Frame Sensor</display>
-                        <value>0240</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Wide Angle|Continuous Shooting</display>
-                        <value>0250</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Continuous Shooting</display>
-                        <value>0260</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">ISO 1600</display>
-                        <value>0270</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Red Eye Reduction</display>
-                        <value>0280</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="digitalCameraPixels">
-                <display-name xml:lang="x-default">Digital Camera Pixels</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="digitalCameraType">
-                <display-name xml:lang="x-default">Digital Camera Type</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="digitalCameraWarranty">
-                <display-name xml:lang="x-default">Extended Warranty</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="dimDepth">
-                <display-name xml:lang="x-default">Depth</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="dimHeight">
-                <display-name xml:lang="x-default">Height</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="dimWeight">
-                <display-name xml:lang="x-default">Weight</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="dimWidth">
-                <display-name xml:lang="x-default">Width</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="displaySize">
-                <display-name xml:lang="x-default">Display Size</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="fit">
                 <display-name xml:lang="x-default">Fit</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gameGenre">
-                <display-name xml:lang="x-default">Genre</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Action</display>
-                        <value>Action</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Educational</display>
-                        <value>Educational</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Kids</display>
-                        <value>Kids</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Racing</display>
-                        <value>Racing</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Role-Playing</display>
-                        <value>Role-Playing</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Sports</display>
-                        <value>Sports</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Strategy</display>
-                        <value>Strategy</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="gameRating">
-                <display-name xml:lang="x-default">Game Rating</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gameSystemType">
-                <display-name xml:lang="x-default">Gaming System</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -3391,6 +2977,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncDepartmentTags">
                 <display-name xml:lang="x-default">Inc Department Tags</display-name>
+                <display-name xml:lang="ja-JP">株式会社部門タグ</display-name>
                 <type>set-of-string</type>
                 <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -3432,6 +3019,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncFitCopy">
+                <display-name xml:lang="x-default">gapIncFitCopy</display-name>
+                <description xml:lang="x-default">gapIncFitCopy</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
@@ -3569,11 +3168,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncMarketingFlags">
                 <display-name xml:lang="x-default">Marketing Flags</display-name>
-                <type>text</type>
+                <description xml:lang="x-default">Marketing Flags</description>
+                <type>set-of-string</type>
                 <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
+                <visible-flag>true</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
@@ -3586,6 +3186,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncOverviewCopy">
+                <display-name xml:lang="x-default">gapIncOverviewCopy</display-name>
+                <description xml:lang="x-default">gapIncOverviewCopy</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
@@ -3858,186 +3470,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="gpsFeatures">
-                <display-name xml:lang="x-default">GPS Features</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Preloaded</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Voice Prompts</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">3D</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Touch Screen</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">FM Traffic</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">MSN Direct</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">MP3 Player</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Picture Viewer</display>
-                        <value>0080</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Bluetooth®</display>
-                        <value>0090</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Speech Recognition</display>
-                        <value>0100</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">XM Navtraffic</display>
-                        <value>0110</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Waterproof</display>
-                        <value>0120</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Motorcycle Ready</display>
-                        <value>0130</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Lunar Tracking</display>
-                        <value>0140</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Wrist Wear</display>
-                        <value>0150</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Barometer</display>
-                        <value>0160</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Compass</display>
-                        <value>0170</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Geocaching</display>
-                        <value>0180</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Jeppesen Enabled</display>
-                        <value>0190</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Built-in HIS</display>
-                        <value>0200</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Auto Logbook</display>
-                        <value>0210</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Automotive Friendly</display>
-                        <value>0230</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="gpsType">
-                <display-name xml:lang="x-default">GPS Type</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Automotive</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Personal</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Outdoor</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Aviation</display>
-                        <value>0040</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="gpsWarranty">
-                <display-name xml:lang="x-default">Extended Warranty</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="imageAspectRatio">
-                <display-name xml:lang="x-default">Image Aspect Ratio</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="isBackorderable">
                 <display-name xml:lang="x-default">is Backorderable</display-name>
                 <description xml:lang="x-default">is Backorderable</description>
-                <type>boolean</type>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="isNew">
-                <display-name xml:lang="x-default">New Arrival?</display-name>
-                <type>boolean</type>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="isNewtest">
-                <display-name xml:lang="x-default">New Arrival?</display-name>
-                <description xml:lang="x-default">This indiciates if the product is a new arrival.</description>
                 <type>boolean</type>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -4068,300 +3503,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="kidsAge">
-                <display-name xml:lang="x-default">Age</display-name>
-                <description xml:lang="x-default">Kids Age used for search refinements</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <value-definitions>
-                    <value-definition default="true">
-                        <display xml:lang="x-default">Infant (0-1 yr)</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Toddler (1-5 yrs)</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Youth (5-9 yrs)</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Junior (9-12 yrs)</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Newborn (1-6 mths)</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Infant (9 mnths - 3 yrs)</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Junior (4-12 yrs)</display>
-                        <value>0070</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="length">
-                <display-name xml:lang="x-default">Length</display-name>
-                <description xml:lang="x-default">This attribute is used for mens and womens pants lengths.</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="lengthTags">
-                <display-name xml:lang="x-default">Length Tags</display-name>
-                <description xml:lang="x-default">This attribute is used for mens and womens pants lengths tags</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="lensAperture">
-                <display-name xml:lang="x-default">Lens Aperture</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="marketingFlagColors">
-                <display-name xml:lang="x-default">Marketing Flag Text Colors</display-name>
-                <type>set-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="marketingFlags">
-                <display-name xml:lang="x-default">Marketing Flags</display-name>
-                <type>set-of-string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="marketingFlagsPosition">
-                <display-name xml:lang="x-default">Marketing Flags Display Position</display-name>
-                <type>set-of-int</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <max-value>3.0</max-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="materialTest">
-                <display-name xml:lang="x-default">Material</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Cotton</display>
-                        <value>cotton</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Wool</display>
-                        <value>wool</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Polyester</display>
-                        <value>polyester</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="mediaFormat">
-                <display-name xml:lang="x-default">Media Format</display-name>
-                <description xml:lang="x-default">Media Format</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">MP3</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">WMA</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">JPEG</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">WAV</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">FM Tuner</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">AAC</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">WMP</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">MPEG4</display>
-                        <value>0080</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">AVC</display>
-                        <value>0090</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">ASP</display>
-                        <value>0100</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="memorySize">
-                <display-name xml:lang="x-default">Memory Size</display-name>
-                <description xml:lang="x-default">Memory Size</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="memoryType">
-                <display-name xml:lang="x-default">Memory Type</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">SD</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Memory Stick Pro DUO</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Compact Flash</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">MMC</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">SDHC</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">CF Card</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">External Media</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Micro SD</display>
-                        <value>0080</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Garmin Data Card</display>
-                        <value>0090</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="musicStorage">
-                <display-name xml:lang="x-default">Music Storage</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="neck">
-                <display-name xml:lang="x-default">Neck</display-name>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="necklineTags">
-                <display-name xml:lang="x-default">Neckline Tags</display-name>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="onlineExclusive">
                 <display-name xml:lang="x-default">onlineExclusive</display-name>
                 <description xml:lang="x-default">onlineExclusive</description>
@@ -4372,90 +3513,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="opticalZoom">
-                <display-name xml:lang="x-default">Optical Zoom</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="outerwearType">
-                <display-name xml:lang="x-default">Outerwear Type</display-name>
-                <description xml:lang="x-default">Type of Outerwear for search refinement</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Waterproof</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Jackets</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Vest</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Pants</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Casual</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Sweater</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Outdoor</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Fleece</display>
-                        <value>0080</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="portableAudioType">
-                <display-name xml:lang="x-default">Portable Audio Type</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Audio</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Video</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Internet</display>
-                        <value>0030</value>
-                    </value-definition>
-                </value-definitions>
             </attribute-definition>
             <attribute-definition attribute-id="primaryCategoryId">
                 <display-name xml:lang="x-default">Primary Category Id</display-name>
@@ -4539,129 +3596,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="resolution">
-                <display-name xml:lang="x-default">Resolution</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="sandalType">
-                <display-name xml:lang="x-default">Sandal Type</display-name>
-                <description xml:lang="x-default">Type of Sandal for search refinement</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <value-definitions>
-                    <value-definition default="true">
-                        <display xml:lang="x-default">Sport</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Casual</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Thong</display>
-                        <value>0030</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="sheets">
-                <display-name xml:lang="x-default">Sheets</display-name>
-                <description xml:lang="x-default">test attribute</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Value 1</display>
-                        <value>value1</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Value 2</display>
-                        <value>value2</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Value 3</display>
-                        <value>value3</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="shoeType">
-                <display-name xml:lang="x-default">Shoe Type</display-name>
-                <description xml:lang="x-default">Type of Shoe for search refinements</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Chukka</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Lace Up</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Slip On</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Clog</display>
-                        <value>0040</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Boat</display>
-                        <value>0050</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Oxford</display>
-                        <value>0060</value>
-                    </value-definition>
-                    <value-definition default="true">
-                        <display xml:lang="x-default">Loafer</display>
-                        <value>0070</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Waterproof</display>
-                        <value>0080</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Flats</display>
-                        <value>0090</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Ballerina</display>
-                        <value>0100</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Heeled</display>
-                        <value>0110</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
             <attribute-definition attribute-id="size">
                 <display-name xml:lang="x-default">Size</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizing for men, women and kids products.</description>
@@ -4701,19 +3635,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="sizeChartID">
-                <display-name xml:lang="x-default">sizeChartID</display-name>
-                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeChartID for men, women and kids products.</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="sizeChartNumID">
                 <display-name xml:lang="x-default">Size Chart ID</display-name>
                 <description xml:lang="x-default">Used to retrieve size guide data</description>
@@ -4725,74 +3646,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="sizeValue">
-                <display-name xml:lang="x-default">sizeValue</display-name>
-                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeValue for men, women and kids products.</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="skinConcern">
-                <display-name xml:lang="x-default">Skin Concern</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <select-multiple-flag>true</select-multiple-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Dry, Tight Skin</display>
-                        <display xml:lang="ja-JP">Dry, Tight Skin</display>
-                        <value>dryTight</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Comprehensive Protection</display>
-                        <display xml:lang="ja-JP">Comprehensive Protection</display>
-                        <value>comprehensive</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Lifting &amp; Loss of Firmness</display>
-                        <display xml:lang="ja-JP">Lifting &amp; Loss of Firmness</display>
-                        <value>liftingLossFirm</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="sleeve">
-                <display-name xml:lang="x-default">sleeve</display-name>
-                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sleeve for men, women and kids products.</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="styleNumber">
-                <display-name xml:lang="x-default">Style Number</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-                <unit xml:lang="x-default">10</unit>
             </attribute-definition>
             <attribute-definition attribute-id="tabDescription">
                 <display-name xml:lang="x-default">Description</display-name>
@@ -4815,133 +3668,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="test">
-                <display-name xml:lang="x-default">test</display-name>
-                <type>html</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>true</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <field-length>0</field-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="topType">
-                <display-name xml:lang="x-default">Top Type</display-name>
-                <description xml:lang="x-default">Type of tops in clothing</description>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="tvSignalFormat">
-                <display-name xml:lang="x-default">TV Signal Format</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="tvSize">
-                <display-name xml:lang="x-default">Size</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="tvType">
-                <display-name xml:lang="x-default">TV Type</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Plasma</display>
-                        <value>0010</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">LCD</display>
-                        <value>0020</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">DLP</display>
-                        <value>0030</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Projection</display>
-                        <value>0040</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="tvWarranty">
-                <display-name xml:lang="x-default">Extended Warranty</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="videoStorage">
-                <display-name xml:lang="x-default">Video Storage</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="waist">
-                <display-name xml:lang="x-default">Waist</display-name>
-                <description xml:lang="x-default">Attribute used for apparel waist sizing.</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="width">
-                <display-name xml:lang="x-default">Width</display-name>
-                <description xml:lang="x-default">This attribute is used for shoe widths for mens, womens and kids.</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="xtmAlwaysTranslate">
                 <display-name xml:lang="x-default">xtmAlwaysTranslate</display-name>
@@ -5029,9 +3755,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-group>
             <attribute-group group-id="searchRefinements">
                 <display-name xml:lang="x-default">Search Refinements</display-name>
-                <attribute attribute-id="skinConcern"/>
-                <attribute attribute-id="isNewtest"/>
-                <attribute attribute-id="sheets"/>
                 <attribute attribute-id="isSale"/>
             </attribute-group>
             <attribute-group group-id="GAPCustomAttributes">
@@ -5044,18 +3767,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncSizeFacetValues"/>
                 <attribute attribute-id="isSale"/>
                 <attribute attribute-id="isUnisex"/>
-                <attribute attribute-id="lengthTags"/>
-                <attribute attribute-id="lensAperture"/>
                 <attribute attribute-id="gapIncMarketingFlags"/>
-                <attribute attribute-id="neck"/>
-                <attribute attribute-id="necklineTags"/>
                 <attribute attribute-id="primaryCategoryId"/>
                 <attribute attribute-id="sizeChartDesc"/>
-                <attribute attribute-id="sizeChartID"/>
-                <attribute attribute-id="sizeValue"/>
-                <attribute attribute-id="skinConcern"/>
-                <attribute attribute-id="sleeve"/>
-                <attribute attribute-id="styleNumber"/>
                 <attribute attribute-id="tabDescription"/>
                 <attribute attribute-id="gapIncFabricCopy"/>
                 <attribute attribute-id="gapIncOverviewBullets"/>
