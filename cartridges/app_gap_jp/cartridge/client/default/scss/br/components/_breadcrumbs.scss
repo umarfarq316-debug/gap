@@ -17,4 +17,19 @@
             width: 100%;
         }
     }
+
+    .breadcrumb {
+        .breadcrumb-item {
+            a {
+                color: $scorpion;
+        
+            }
+        
+            &:last-of-type {
+                a {
+                    color: $warm-gray;
+                }
+            }
+        }
+    }
 }

@@ -14,7 +14,7 @@
                         </a>
                     </isif>
                 </li>
-                <div class="separator mx-1">
+                <div class="separator">
                     <isinlinesvg svg_src="icon-right-simple" svg_width="5">
                 </div>
             </isloop>
