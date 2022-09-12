@@ -25,6 +25,19 @@ function displayOrHideCheckoutNextButton(show) {
     }
 }
 
+/**
+ * @function rebindEventsForZipcode
+ *
+ * This function is to re-bind the events for zipcode.
+ */
+function rebindEventsForZipcode() {
+    var inputFields = require("../components/inputFields");
+    var clientSideValidation = require("../components/clientSideValidation");
+    inputFields.formatPostalCode();
+    clientSideValidation.blur();
+    clientSideValidation.invalid();
+}
+
 module.exports = {
     /**
      * @method validate
@@ -179,9 +192,7 @@ module.exports = {
                         $(".billing-address-block .dwfrm_billing_addressFields_postalCode").prepend(zipBillingClone);
                         break;
                 }
-
-                var inputFields = require("../components/inputFields");
-                inputFields.formatPostalCode();
+                rebindEventsForZipcode();
                 var scriptElement = document.createElement("script");
                 scriptElement.type = "application/javascript";
                 scriptElement.src = scriptForCurrentSection;
