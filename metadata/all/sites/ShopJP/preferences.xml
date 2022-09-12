@@ -61,6 +61,14 @@
                 "shippingMethod": "Standard Shipping",
                 "specialCareFlag": "N"
             }</preference>
+            <preference preference-id="pixleeConfiguration">{
+                "br": {
+                    "enable": true,
+                    "apiKey": "Ccj9ULReyJr51ojSnaYu",
+                    "homepagePixleeWidgetId": "4324215",
+                    "scriptUrl":"https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js"
+                }
+            }</preference>
             <preference preference-id="profileServiceHeaders">{
                 "appName": "SFCCGapJP",
                 "apiVersion": "v3"

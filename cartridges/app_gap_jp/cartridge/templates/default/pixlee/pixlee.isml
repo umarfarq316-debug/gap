@@ -1,0 +1,7 @@
+<div id="pixlee_container"></div>
+<script type="text/javascript">
+    window.PixleeAsyncInit = function() {
+        Pixlee.init({apiKey:'${pixleeConfiguration.apiKey}'});
+        Pixlee.addSimpleWidget({widgetId: ${pixleeConfiguration.homepagePixleeWidgetId}});};
+</script>
+<script src="${pixleeConfiguration.scriptUrl}"></script>

@@ -1,5 +1,6 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
+<isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 
 <footer id="footercontent">
     <isif condition="${IsGAPBrand}">
@@ -12,6 +13,11 @@
 
     <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable && pdict.isHome}">
         <isinclude template="gaiax/gaiax"/>
+    </isif>
+
+    <isif condition="${pixleeConfiguration && pixleeConfiguration.enable && pdict.isHome}">
+        <isinclude template="pixlee/pixlee"/>
+        <iscontentasset aid="pixlee-cta" />
     </isif>
 
     <div class="footer-newsletter">

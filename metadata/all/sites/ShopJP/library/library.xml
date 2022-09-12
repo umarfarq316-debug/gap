@@ -9576,6 +9576,39 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         </folder-links>
     </content>
 
+    <content content-id="pixlee-cta">
+        <display-name xml:lang="x-default">Pixlee CTA</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$link-page:cid=pixlee-gallery-br$" &gt; &#13;
+&lt;style&gt;&#13;
+    @media screen and (min-width: 992px) {&#13;
+        .image-content {height: 200px;}&#13;
+       .image-content .banner-image {height: 100%;}&#13;
+    }&#13;
+&lt;/style&gt;&#13;
+&lt;div class="image-content"&gt;&#13;
+&lt;picture class="w-100 h-100"&gt;&#13;
+   &lt;source media="(min-width: 992px)" srcset="images/homepage/Pixlee_CTA_TXT_XL.svg?$staticlink$" /&gt;&#13;
+   &lt;source media="(max-width: 991px)" srcset="images/homepage/Pixlee_CTA_TXT_SM.svg?$staticlink$" /&gt;&#13;
+   &lt;img class="min-w-100 min-h-100 banner-image" src="images/homepage/Pixlee_CTA_TXT_SM.svg?$staticlink$" width="100%" /&gt;&#13;
+&lt;/picture&gt;&#13;
+&lt;/div&gt;&#13;
+&lt;/a&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="pixlee-gallery-br">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div id="pixlee_container"&gt;&lt;/div&gt;&lt;script type="text/javascript"&gt;window.PixleeAsyncInit = function() {Pixlee.init({apiKey:'Ccj9ULReyJr51ojSnaYu'});Pixlee.addSimpleWidget({widgetId:2864917});};&lt;/script&gt;&lt;script src="https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js"&gt;&lt;/script&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="promotion-drawer-br">
         <display-name xml:lang="x-default">promotion Drawer for BR</display-name>
         <description xml:lang="x-default">This is for the configuration of the promotion drawer for the brand BR</description>
