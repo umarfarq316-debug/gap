@@ -3169,7 +3169,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="gapIncMarketingFlags">
                 <display-name xml:lang="x-default">Marketing Flags</display-name>
                 <description xml:lang="x-default">Marketing Flags</description>
-                <type>set-of-string</type>
+                <type>text</type>
                 <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
