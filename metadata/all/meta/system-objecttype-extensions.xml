@@ -5296,6 +5296,28 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enableNGCCChat">
+                <display-name xml:lang="x-default">Enable/disable NGCC chat</display-name>
+                <description xml:lang="x-default">Control triggering the NGCC script on the page</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="scriptUrlNGCC">
+                <display-name xml:lang="x-default">NGCC script Url</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="applicableBusinessHoursForNGCCChat">
+                <display-name xml:lang="x-default">Applicable Business Hours For NGCC Chat</display-name>
+                <description xml:lang="x-default">Control the business hours where NGCC chat can be initiated</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <!-- APIGEE SERVICE -->
             <attribute-definition attribute-id="gapApigeeApiKey">
                 <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
@@ -5490,6 +5512,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-group group-id="Pixlee">
                 <display-name xml:lang="x-default">Pixlee Configurations</display-name>
                 <attribute attribute-id="pixleeConfiguration"/>
+            </attribute-group>
+            <attribute-group group-id="NGCC">
+                <display-name xml:lang="x-default">NGCC Configurations</display-name>
+                <attribute attribute-id="enableNGCCChat"/>
+                <attribute attribute-id="applicableBusinessHoursForNGCCChat"/>
+                <attribute attribute-id="scriptUrlNGCC"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

@@ -289,6 +289,40 @@
                     }
                 }
             </preference>
+            <preference preference-id="enableNGCCChat">true</preference>
+            <preference preference-id="scriptUrlNGCC">https://ngccuat-athletaclienteling.cs125.force.com/liveagent/resource/PS_EmbeddedChat</preference>
+            <preference preference-id="applicableBusinessHoursForNGCCChat">
+                {
+                    "sunday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "monday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "tuesday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "wednesday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "thursday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "friday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "saturday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    }
+                }
+            </preference>
         </development>
         <staging/>
         <production/>

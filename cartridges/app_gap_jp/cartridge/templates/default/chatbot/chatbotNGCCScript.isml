@@ -1,0 +1,25 @@
+<isset name="NGCCConfig" value="${require('*/cartridge/scripts/helpers/chatbotNGCCHelper').getNGCCConfigData()}" scope="page" />
+
+<script >
+    // Loads a javascript file with a callback
+    // loadScript function is already present on the website
+
+         // Loads chat internal service scripts and calls window.embedded_svc.init()
+        window.PS_EmbeddedChat.load(
+            {
+                // Parameter controls chat tab visibility on the page
+                // - true, the chat tab is visible (user can initiate a new chat session and continue existing session)
+                // - false, the chat tab is hidden (user cannot initiate a new chat session)
+                // and chat window appears only if there is active chat session
+                chatEnabled: ${NGCCConfig.chatEnabled}
+            },
+            {
+                brand:'${NGCCConfig.brand}',
+                email:'${NGCCConfig.email}',
+                firstname: '${NGCCConfig.firstname}',
+                lastname:'${NGCCConfig.lastname}',
+                signedin: ${NGCCConfig.signedin},
+                pagetype: '${NGCCConfig.pagetype}'
+            }
+        )
+</script>

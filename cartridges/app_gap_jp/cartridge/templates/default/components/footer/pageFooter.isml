@@ -1,6 +1,7 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
+<isset name="isNGCCChatEnabled" value="${require("*/cartridge/scripts/helpers/preference").getValue('enableNGCCChat')}" scope="page" />
 
 <footer id="footercontent">
     <isif condition="${IsGAPBrand}">
@@ -31,6 +32,12 @@
             <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
         </div>
     </div>
+
+    <isif condition="${isNGCCChatEnabled}">
+        <isset name="scriptUrlNGCC" value="${require("*/cartridge/scripts/helpers/preference").getValue('scriptUrlNGCC')}" scope="page" />
+        <script type="text/javascript" src="${scriptUrlNGCC}"></script>
+        <isinclude template="chatbot/chatbotNGCCScript.isml"/>
+    </isif>
 
     <isif condition="${IsGAPBrand}">
         <div class="footer-social-section">
