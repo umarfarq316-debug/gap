@@ -319,15 +319,7 @@
         </content>
     </slot-configuration>
 
-    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="New Slot Configuration - 2022-05-23 12:46:23" campaign-id="TEST CAMPAIGN 2"/>
-
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="New Slot Configuration - 2022-05-20 16:58:43" campaign-id="TEST CAMPAIGN 2"/>
-
-    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 10:45:34" campaign-id="TEST CAMPAIGN 2"/>
-
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 11:12:39" campaign-id="TEST CAMPAIGN 2"/>
-
-    <slot-configuration slot-id="order-confirmation-recommendation-gap" context="global" configuration-id="order-confirmation-recommendation-gap" default="true" assigned-to-site="true">
+        <slot-configuration slot-id="order-confirmation-recommendation-gap" context="global" configuration-id="order-confirmation-recommendation-gap" default="true" assigned-to-site="true">
         <template>slots/product/recommendation.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
@@ -374,5 +366,13 @@
             <custom-attribute attribute-id="viewAllLink">View More</custom-attribute>
         </custom-attributes>
     </slot-configuration>
+
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="New Slot Configuration - 2022-05-23 12:46:23" campaign-id="TEST CAMPAIGN 2"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="New Slot Configuration - 2022-05-20 16:58:43" campaign-id="TEST CAMPAIGN 2"/>
+
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 10:45:34" campaign-id="TEST CAMPAIGN 2"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="New Slot Configuration - 2022-05-24 11:12:39" campaign-id="TEST CAMPAIGN 2"/>
 
 </slot-configurations>
