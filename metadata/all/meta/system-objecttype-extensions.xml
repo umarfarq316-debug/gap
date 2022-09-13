@@ -5594,8 +5594,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
         <custom-attribute-definitions>
             <attribute-definition attribute-id="ctaAsLink">
                 <display-name xml:lang="x-default">Display CTA as a link</display-name>
-                <mandatory-flag>false</mandatory-flag>
                 <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="textHeading">
