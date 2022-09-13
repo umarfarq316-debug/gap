@@ -34,7 +34,7 @@ function categoryToObject(category) {
     if (subCategories) {
         collections.forEach(subCategories, function (subcategory) {
             var converted = null;
-            if (subcategory.hasOnlineSubCategories() || subcategory.hasOnlineProducts()) {
+            if (subcategory.hasOnlineProducts() || subcategory.hasOnlineSubCategories()) {
                 converted = categoryToObject(subcategory);
             }
             if (converted) {

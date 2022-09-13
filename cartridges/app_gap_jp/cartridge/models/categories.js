@@ -68,7 +68,7 @@ function categories(items) {
     this.categories = [];
     collections.forEach(items, function (item) {
         if (item.custom && item.custom.showInMenu &&
-                (item.hasOnlineProducts() || item.hasOnlineSubCategories())) {
+                (item.hasOnlineSubCategories() || item.hasOnlineProducts())) {
             this.categories.push(categoryToObject(item));
         }
     }, this);
