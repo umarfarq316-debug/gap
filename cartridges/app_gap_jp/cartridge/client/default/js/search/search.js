@@ -3,6 +3,10 @@
 var search = require("base/search/search");
 var breakpointUtil = require("../util/breakpoints");
 var utils = require("../utils");
+var LazyLoad = require("vanilla-lazyload");
+var lazyInstance = new LazyLoad({
+    use_native: true
+});
 
 /**
  * Update DOM elements with Ajax results
@@ -134,6 +138,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly) {
             if (updateRefinementBarOnly) {
                 $(".apply-filter-button").removeAttr("disabled");
             }
+            lazyInstance.update();
         },
         error: function () {
             $.spinner().stop();
@@ -303,6 +308,30 @@ Object.assign(search, {
         // Initializes the slider for price filter
         initPriceFilterSlider();
     },
+
+    sort: function () {
+        // Handle sort order menu selection
+        $(".container").on("change", "[name=sort-order]", function (e) {
+            e.preventDefault();
+
+            $.spinner().start();
+            $(this).trigger("search:sort", this.value);
+            $.ajax({
+                url: this.value,
+                data: { selectedUrl: this.value },
+                method: "GET",
+                success: function (response) {
+                    $(".product-grid").empty().html(response);
+                    $.spinner().stop();
+                    lazyInstance.update();
+                },
+                error: function () {
+                    $.spinner().stop();
+                }
+            });
+        });
+    },
+
     showMore: function () {
         // Show more products
         $(".container").on("click", ".show-more button", function (e) {
@@ -321,6 +350,7 @@ Object.assign(search, {
                     containerRef.replaceWith(response);
                     updateSortOptions(response);
                     $.spinner().stop();
+                    lazyInstance.update();
                 },
                 error: function () {
                     $.spinner().stop();
