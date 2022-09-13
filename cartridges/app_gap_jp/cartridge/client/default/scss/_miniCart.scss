@@ -234,6 +234,12 @@
     .promo-list {
         color: $tundora;
     }
+
+    .card {
+        .btn-cart-save-later {
+            width: rem-calc(110);
+        }
+    }
 }
 
 .hide-link-med {

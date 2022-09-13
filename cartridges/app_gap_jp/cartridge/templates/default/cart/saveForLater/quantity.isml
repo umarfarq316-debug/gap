@@ -1,0 +1,12 @@
+<span class="attribute-name">
+    <isprint value="${Resource.msg('label.total.quantity', 'cart', null)}" />
+</span>
+
+<select class="attribute-value d-inline no-border p-0 quantity-select form-control" id="quantity-${loopstatus && loopstatus.count ? loopstatus.count : '1' }">
+    <option value="${saveLaterObject.qty.value}"
+        <isif condition="${product.productType !== 'bundle'}">data-url="${saveLaterObject.qty.url}"</isif>
+        ${saveLaterObject.qty.selected ? 'selected' : ''}
+    >
+        ${saveLaterObject.qty.value}
+    </option>
+</select>

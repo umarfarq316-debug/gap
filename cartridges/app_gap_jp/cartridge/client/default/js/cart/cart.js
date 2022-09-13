@@ -6,7 +6,6 @@
 var base = require("../product/base");
 var focusHelper = require("base/components/focus");
 var toggleElement = require("../components/toggleElement");
-
 /**
  * appends params to a url
  * @param {string} url - Original url
@@ -15,13 +14,13 @@ var toggleElement = require("../components/toggleElement");
  */
 function appendToUrl(url, params) {
     var newUrl = url;
+
     newUrl += (newUrl.indexOf("?") !== -1 ? "&" : "?") + Object.keys(params).map(function (key) {
         return key + "=" + encodeURIComponent(params[key]);
     }).join("&");
 
     return newUrl;
 }
-
 /**
  * Checks whether the basket is valid. if invalid displays error message and disables
  * checkout button
@@ -35,7 +34,6 @@ function validateBasket(data) {
                 "<button type='button' class='close' data-dismiss='alert' aria-label='Close'>" +
                 "<span aria-hidden='true'>&times;</span>" +
                 "</button>" + data.valid.message + "</div>";
-
             $(".cart-error").append(errorHtml);
         } else {
             $(".cart").empty().append("<div class='row'> " +
@@ -808,10 +806,17 @@ module.exports = function () {
             );
         }
 
-        if (data.message) {
+        if (data.message && data.isSaveLater != "true") {
             $(".add-to-cart-messages").append(
                 "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
                 + data.message
+                + "</div>"
+            );
+        }
+        else if (data.saveLaterToast && data.isSaveLater == "true") {
+            $(".add-to-cart-messages").append(
+                "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
+                + data.saveLaterToast
                 + "</div>"
             );
         }
@@ -858,6 +863,50 @@ module.exports = function () {
         }
     });
 
+    // remove save later item
+    $("body").on("click", ".savelater-delete-item", function (e) {
+        e.preventDefault();
+        var pid =  $(this).data("pid");
+        var form = {pid : pid};
+        var url = $(this).data("url");
+        if (pid) {
+            $.ajax({
+                url: url,
+                method: "POST",
+                context: this,
+                data: form,
+                dataType: "json",
+                success: function (data) {
+                    if (data.toastMessage) {
+                        $(".add-to-cart-messages").append(
+                            "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
+                            + data.toastMessage
+                            + "</div>"
+                        );
+                    }
+
+                    setTimeout(function () {
+                        $(".add-to-cart-messages").remove();
+                    }, 5000);
+                    $(".save-for-later").empty().append(data.saveLaterHtml);
+                },
+                error: function (data) {
+                    if (data.toastMessage) {
+                        $(".add-to-cart-messages").append(
+                            "<div class=\"alert " + "alert-remove" + " add-to-basket-alert text-center\" role=\"alert\">"
+                            + data.toastMessage
+                            + "</div>"
+                        );
+                    }
+
+                    setTimeout(function () {
+                        $(".add-to-cart-messages").remove();
+                    }, 5000);
+                }
+            });
+        }
+    });
+
     base.selectAttribute();
     base.colorAttribute();
     base.removeBonusProduct();
@@ -868,4 +917,84 @@ module.exports = function () {
     base.focusChooseBonusProductModal();
     base.trapChooseBonusProductModalFocus();
     base.onClosingChooseBonusProductModal();
+
+
+    $("body").off("click", ".cart-delete-confirmation-btn").on("click", ".cart-delete-confirmation-btn", function (e) {
+        e.preventDefault();
+
+        var productID = $(this).data("pid");
+        var url = $(this).data("action");
+        var uuid = $(this).data("uuid");
+
+        var urlParams = {
+            pid: productID,
+            uuid: uuid
+        };
+
+        if ($(this).data("savelater") != undefined) {
+            var isSaveLater = $(this).data("savelater");
+            urlParams.isSaveLater = isSaveLater;
+        }
+
+        url = appendToUrl(url, urlParams);
+        $("body > .modal-backdrop").remove();
+        $.spinner().start();
+        $("body").trigger("cart:beforeUpdate");
+
+        $.ajax({
+            url: url,
+            type: "get",
+            dataType: "json",
+            success: function (data) {
+                if (data.basket.items.length === 0) {
+                    $(".cart").empty().append("<div class='row'> " +
+                        "<div class='col-12 text-center'> " +
+                        "<h1>" + data.basket.resources.emptyCartMsg + "</h1> " +
+                        "</div> " +
+                        "</div>"
+                    );
+                    $(".number-of-items").empty().append(data.basket.resources.numberOfItems);
+                    $(".minicart-quantity").empty().append(data.basket.numItems);
+                    $(".minicart-link").attr({
+                        "aria-label": data.basket.resources.minicartCountOfItems,
+                        title: data.basket.resources.minicartCountOfItems
+                    });
+                    $(".minicart .popover").empty();
+                    $(".minicart .popover").removeClass("show");
+                    $("body").removeClass("modal-open");
+                    $("html").removeClass("veiled");
+                } else {
+                    if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
+                        for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
+                            $(".uuid-" + data.toBeDeletedUUIDs[i]).remove();
+                        }
+                    }
+                    $(".uuid-" + uuid).remove();
+                    if (!data.basket.hasBonusProduct) {
+                        $(".bonus-product").remove();
+                    }
+                    $(".coupons-and-promos").empty().append(data.basket.totals.discountsHtml);
+                    updateCartTotals(data.basket);
+                    updateApproachingDiscounts(data.basket.approachingDiscounts);
+                    $("body").trigger("setShippingMethodSelection", data.basket);
+                    validateBasket(data.basket);
+
+                    if (isSaveLater) {
+                        $(".save-for-later").empty().append(data.saveLaterHtml);
+                    }
+                }
+                $("body").trigger("cart:update", data);
+
+                $.spinner().stop();
+            },
+            error: function (err) {
+                if (err.responseJSON.redirectUrl) {
+                    window.location.href = err.responseJSON.redirectUrl;
+                } else {
+                    createErrorNotification(err.responseJSON.errorMessage);
+                    $.spinner().stop();
+                }
+            }
+        });
+    });
 };

@@ -1,6 +1,8 @@
 "use strict";
 var base = require("./base");
+
 require("../thirdParty/moo-zoom");
+
 
 /**
  * Enable/disable UI elements
@@ -9,6 +11,7 @@ require("../thirdParty/moo-zoom");
 function updateAddToCartEnableDisableOtherElements(enableOrDisable) {
     $("button.add-to-cart-global").attr("disabled", enableOrDisable);
 }
+
 
 function updateWishlistIcon(response) {
     var url = $(".add-to-wishlist-icon").attr("data-url");
@@ -102,9 +105,9 @@ module.exports = {
                 $(".product-id").text(response.data.product.id);
                 $(".product-detail:not('.bundle-item')").data("pid", response.data.product.id);
             }
-
             // update wishlist icon on attribute update
             updateWishlistIcon(response);
+
         });
     },
     updateAddToCart: function () {
@@ -184,6 +187,7 @@ module.exports = {
             }, 3000);
         });
     },
+
 
     focusChooseBonusProductModal: base.focusChooseBonusProductModal(),
 

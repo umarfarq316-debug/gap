@@ -4194,6 +4194,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="saveLaterList">
+                <display-name xml:lang="x-default">Save Later Items List</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Standard">
@@ -4217,6 +4224,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="phoneBusiness" system="true"/>
                 <attribute attribute-id="phoneMobile" system="true"/>
                 <attribute attribute-id="fax" system="true"/>
+            </attribute-group>
+            <attribute-group group-id="custom">
+                <display-name xml:lang="x-default">custom</display-name>
+                <attribute attribute-id="saveLaterList"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -5406,6 +5417,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+
+            <attribute-definition attribute-id="saveLaterListLength">
+                <display-name xml:lang="x-default">Size of Save Later List</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>10.0</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="removeClientIDFromGuestOauthURL">
                 <display-name xml:lang="x-default">Remove Client ID from Guest Login Iframe URL</display-name>
                 <type>boolean</type>
@@ -5457,6 +5476,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncMarketingFlagsConfig"/>
                 <attribute attribute-id="brandSpecificPreferences"/>
                 <attribute attribute-id="returnPortalUrl"/>
+                <attribute attribute-id="productSharingConfigs"/>
+                <attribute attribute-id="saveLaterListLength"/>
                 <attribute attribute-id="includeAdobeFonts"/>
                 <attribute attribute-id="productSharingConfigs"/>
                 <attribute attribute-id="akamaiPrefix"/>

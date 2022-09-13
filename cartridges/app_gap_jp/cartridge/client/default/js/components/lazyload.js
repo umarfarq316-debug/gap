@@ -10,4 +10,9 @@ module.exports = function () {
     $("body").on("minicart:updated", function () {
         lazyInstance.update();
     });
+
+    $("body").on("product:afterAddToCart", function () {
+        lazyInstance.update();
+    });
 };
+

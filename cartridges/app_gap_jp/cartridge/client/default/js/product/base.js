@@ -746,14 +746,15 @@ module.exports = {
             if (!$productContainer.length) {
                 $productContainer = $(this).closest(".quick-view-dialog").find(".product-detail");
             }
-
+            var isSaveLater = $(this).data("savelater") ? $(this).data("savelater") : false;
             addToCartUrl = getAddToCartUrl();
 
             var form = {
                 pid: pid,
                 pidsObj: pidsObj,
                 childProducts: getChildProducts(),
-                quantity: getQuantitySelected($(this))
+                quantity: getQuantitySelected($(this)),
+                isSaveLater : isSaveLater
             };
 
             if (!$(".bundle-item").length) {
@@ -771,6 +772,12 @@ module.exports = {
                         $("body").trigger("product:afterAddToCart", data);
                         $.spinner().stop();
                         miniCartReportingUrl(data.reportingURL);
+
+                        if (isSaveLater) {
+                            $(".save-for-later").empty().append(data.saveLaterHtml);
+                            $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                            $("body").trigger("product:afterAddToCart", data);
+                        }
                     },
                     error: function () {
                         $.spinner().stop();

@@ -1,0 +1,19 @@
+<isif condition="${attr.id == "size"}">
+    <p class="line-item-attributes ${attr.displayName}">
+        <span class="attribute-name">
+            <isprint value="${Resource.msgf("display.name.attribute","cart",null,attr.displayName)}" />
+        </span>
+        <span class="attribute-value">
+            <isprint value="${product.sizeWithLengthAttribute}"  />
+        </span>
+    </p>
+<iselse>
+    <p class="line-item-attributes ${attr.displayName}">
+        <span class="attribute-name">
+            <isprint value="${Resource.msgf("display.name.attribute","cart",null,attr.displayName)}" />
+        </span>
+        <span class="attribute-value">
+            <isprint value="${attr.displayValue}"/>
+        </span>
+    </p>
+</isif>

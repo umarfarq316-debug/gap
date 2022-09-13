@@ -4,12 +4,28 @@ var server = require("server");
 
 server.extend(module.superModule);
 
+/**
+ * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
+ * @name Base/Cart-RemoveProductLineItem
+ * @function
+ * @memberof Cart
+ * @param {querystringparameter} - pid - the product id
+ * @param {querystringparameter} - uuid - the universally unique identifier of the product object
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+
 server.append("RemoveProductLineItem", function (req, res, next) {
     var Resource = require("dw/web/Resource");
+    var isSaveLater = req.querystring.isSaveLater;
     var toastMessage = Resource.msg("product.removed.toast", "cart", null);
+    var saveLaterToast = Resource.msg("add.to.save.later.list", "cart", null);
 
     res.json({
         message:toastMessage,
+        isSaveLater : isSaveLater,
+        saveLaterToast : saveLaterToast,
         success: true
     });
 
@@ -18,10 +34,20 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 
 server.append("Show", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
+    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
+    var URLUtils = require("dw/web/URLUtils");
+    var ShippingMgr = require("dw/order/ShippingMgr");
+
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
-    var ShippingMgr = require("dw/order/ShippingMgr");
+    var addToCartUrl = URLUtils.url("Cart-AddProduct");
+    var removeSaveLaterUrl = URLUtils.url("Cart-RemoveSaveLater");
     var freeShippingAmount;
+    var saveLaterObjects = saveLaterHelper.getSaveLaterObject(req);
+
+    viewData.saveLaterObjects = saveLaterObjects ;
+    viewData.addToCartUrl = addToCartUrl;
+    viewData.removeSaveLaterUrl = removeSaveLaterUrl;
 
     if (currentBasket) {
         if (currentBasket.merchandizeTotalPrice.available) {
@@ -53,7 +79,7 @@ server.append("AddCoupon", function (req, res, next) {
 
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
-    
+
 
     if (!viewData.error) {
         var error = false ;
@@ -61,13 +87,13 @@ server.append("AddCoupon", function (req, res, next) {
         currentBasket.couponLineItems.toArray().forEach(couponLineItem => {
             if (!couponLineItem.applied) {
                 error = true;
-                errorMessage = Resource.msg("error.unable.to.add.coupon", "cart", null); 
+                errorMessage = Resource.msg("error.unable.to.add.coupon", "cart", null);
                 Transaction.wrap(function () {
                     return currentBasket.removeCouponLineItem(couponLineItem);
                 });
             }
         });
-    
+
         if (error) {
             res.json({
                 error: error,
@@ -80,6 +106,7 @@ server.append("AddCoupon", function (req, res, next) {
     return next();
 });
 
+
 server.append("RemoveCouponLineItem", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var toastMessage = Resource.msg("remove.coupon.toast", "cart", null);
@@ -88,6 +115,108 @@ server.append("RemoveCouponLineItem", function (req, res, next) {
     if (!viewData.error && !viewData.errorMessage) {
         viewData.toastMessage = toastMessage;
     }
+
+    return next();
+});
+/**
+ * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
+ * @name Base/Cart-RemoveProductLineItem
+ * @function
+ * @memberof Cart
+ * @param {querystringparameter} - pid - the product id
+ * @param {querystringparameter} - uuid - the universally unique identifier of the product object
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.prepend("RemoveProductLineItem", function (req, res, next) {
+    var BasketMgr = require("dw/order/BasketMgr");
+    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
+    var isSaveLater = req.querystring.isSaveLater|| null ;
+
+    if (isSaveLater) {
+        var currentBasket = BasketMgr.getCurrentBasket();
+        if (req.querystring.pid && req.querystring.uuid) {
+            var productLineItems = currentBasket.getAllProductLineItems(req.querystring.pid);
+            for (var i = 0; i < productLineItems.length; i++) {
+                var item = productLineItems[i];
+                var quantity = item.quantityValue;
+                var pid = item.productID;
+                var updatedSaveLaterList = saveLaterHelper.updateSaveLaterList(pid, quantity, req);
+            }
+        }
+        res.json({saveLaterHtml : saveLaterHelper.getsaveLaterHtml(updatedSaveLaterList)});
+    }
+
+    return next();
+});
+
+/**
+ * Cart-AddProduct : The Cart-MiniCart endpoint is responsible for displaying the cart icon in the header with the number of items in the current basket
+ * @name Base/Cart-AddProduct
+ * @function
+ * @memberof Cart
+ * @param {httpparameter} - pid - product ID
+ * @param {httpparameter} - quantity - quantity of product
+ * @param {httpparameter} - options - list of product options
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.append("AddProduct", function (req, res, next) {
+    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
+    var isSaveLater = req.form.isSaveLater ;
+
+    if (isSaveLater == "true") {
+        var saveLaterList = saveLaterHelper.deleteProduct(req.form.pid, req);
+        var saveLaterHtml = saveLaterHelper.getsaveLaterHtml(saveLaterList);
+
+        res.json({
+            productLineItemHtml : saveLaterHelper.getCartLineItemHtml(),
+            saveLaterHtml : saveLaterHtml
+        });
+    }
+
+    return next();
+});
+
+
+/**
+ * Cart-RemoveSaveLater : to remove the save later item from the the list
+ * @name Base/Cart-RemoveSaveLater
+ * @function
+ * @memberof Cart
+ * @param {httpparameter} - pid - product ID
+ * @param {httpparameter} - quantity - quantity of product
+ * @param {httpparameter} - options - list of product options
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.post("RemoveSaveLater", function (req, res, next) {
+    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
+    var Resource = require("dw/web/Resource");
+
+    var pid = req.form.pid  ;
+    var toastMessage = Resource.msg("item.removed.toast", "cart", null);
+    var saveLaterList = saveLaterHelper.deleteProduct(pid, req);
+    var saveLaterHtml = saveLaterHelper.getsaveLaterHtml(saveLaterList);
+    var errorToast = Resource.msg("remove.items.error", "cart", null);
+
+    if (saveLaterList && saveLaterHtml) {
+        res.json({
+            success:true,
+            toastMessage:toastMessage,
+            saveLaterHtml : saveLaterHtml,
+            errorToast : errorToast
+        });
+    } else {
+        res.json({
+            success: false,
+            errorToast : errorToast
+        });
+    }
+
 
     return next();
 });
