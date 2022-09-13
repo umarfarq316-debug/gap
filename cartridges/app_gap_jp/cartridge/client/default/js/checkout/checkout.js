@@ -617,6 +617,11 @@ var address = require("../components/address");
                     // move state back
                     members.currentStage--;
                     updateUrl(members.currentStage);
+
+                    if (checkoutStages[members.currentStage] === "shipping" && $(".shipping-address-block") && !$(".shipping-address-block").hasClass("d-none")) {
+                        $(".js-address-validate").removeClass("d-none");
+                        $(".next-step-button").addClass("d-none");
+                    }
                 }
 
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
