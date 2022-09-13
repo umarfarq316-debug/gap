@@ -9,6 +9,52 @@ base.getCustomAttribute = function (product, attr) {
     }
     return null;
 };
+// to get the carouselObject when if we have the video custom attribute or else it will be images 
+base.getCarouselObject = function (req) {
+    var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var Site = require("dw/system/Site");
+    var ProductMgr = require("dw/catalog/ProductMgr");
+
+    var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+    var params = req.querystring;
+    var apiProduct = ProductMgr.getProduct(params.pid);
+    var product = ProductFactory.get(params);
+    var images = product.images["hi-res"];
+
+    var carouselObjectList= [];
+    if (apiProduct && apiProduct.custom.gapIncVideoURL) {
+        var videoUrl =  urlPrefix + apiProduct.custom.gapIncVideoURL;
+        var carouselObject ={};
+
+        for (let i = 0; i < images.length+1; i++) {
+            if (i == 0) {
+                carouselObject = images[i];
+                carouselObject.isVideo = false ;
+                carouselObjectList.push(images[i]);
+            } else if (i == 1) {
+                carouselObject = {
+                    absUrl: videoUrl,
+                    alt: apiProduct.name,
+                    index: i.toString(),
+                    title: apiProduct.name,
+                    url: videoUrl,
+                    isVideo: true
+                };
+                carouselObjectList.push(carouselObject);
+            } else {
+                carouselObject = images[i-1];
+                var index = parseInt(carouselObject.index, 10) + 1;
+                carouselObject.index = index.toString();
+                carouselObject.isVideo = false;
+                carouselObjectList.push(carouselObject);
+            }
+        }
+    } else {
+        carouselObjectList = images ;
+    }
+
+    return carouselObjectList;
+};
 
 base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var URLUtils = require("dw/web/URLUtils");

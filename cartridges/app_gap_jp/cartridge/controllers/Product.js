@@ -17,8 +17,10 @@ server.extend(module.superModule);
  * @memberof Product
  */
 server.append("Show", function (req, res, next) {
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
+    viewData.carouselObjects = productHelper.getCarouselObject(req);
     viewData.socialIcons = socialPreferences;
 
     viewData.colorSwatches = {
@@ -41,10 +43,14 @@ server.append("Show", function (req, res, next) {
  * @function
  * @memberof Product
  */
+
 server.append("Variation", function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var carouselObjects = productHelper.getCarouselObject(req);
 
     var viewData = res.getViewData();
+    viewData.product.carouselObjects = carouselObjects;
 
     viewData.product.selectedColor = viewData.product.variationAttributes.find(function (attr) {
         return attr.values.find(function (value) {

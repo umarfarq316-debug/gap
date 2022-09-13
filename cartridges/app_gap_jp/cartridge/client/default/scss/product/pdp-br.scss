@@ -68,3 +68,26 @@
         color: $onyx;
     }
 }
+
+.product-image {
+    .video-play-button {
+        left: 34%;
+        top: 8%;
+
+        @include media-breakpoint-down(lg) {
+            left: 36%;
+            top: 47%;
+        }
+
+        .video-play-icon {
+            width: rem-calc(58);
+            height: rem-calc(55);
+            padding: rem-calc(16);
+
+            .svg-bg-icon-play {
+                width: 5.4rem;
+                height: 3.4rem;
+            }
+        }
+    }
+}

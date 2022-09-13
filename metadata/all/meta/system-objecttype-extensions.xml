@@ -5404,6 +5404,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="akamaiPrefix">
+                <display-name xml:lang="x-default">Akamai URL Prefix</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://www2.assets-gap.com/</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -5429,6 +5437,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="returnPortalUrl"/>
                 <attribute attribute-id="includeAdobeFonts"/>
                 <attribute attribute-id="productSharingConfigs"/>
+                <attribute attribute-id="akamaiPrefix"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
