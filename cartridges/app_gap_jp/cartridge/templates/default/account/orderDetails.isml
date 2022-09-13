@@ -7,7 +7,7 @@
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
 
-    <div class="container account-page receipt order-history-page ${pdict.order.shipping && pdict.order.shipping.length > 1 ? 'multi-ship' : ''}">
+    <div class="container account-page receipt order-details-page ${pdict.order.shipping && pdict.order.shipping.length > 1 ? 'multi-ship' : ''}">
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
         <div class="col-sm-12 col-md-7 mx-auto">
@@ -31,10 +31,10 @@
                             </a>
                         </div>
                         <div class="row justify-content-center">
-                            <div class="col-6">
+                            <div class="col-12 col-lg-6">
                                 <div class="row">
                                     <div class="col text-center">
-                                        <a href="${URLUtils.url('Order-History')}" class="btn btn-outline-primary mt-3" aria-label="${Resource.msg('link.orderdetails.orderhistory','account',null)}">
+                                        <a href="${URLUtils.url('Order-History')}" class="w-100 btn btn-outline-primary mt-3" aria-label="${Resource.msg('link.orderdetails.orderhistory','account',null)}">
                                             <isprint value="${Resource.msg('link.orderdetails.orderhistory','account',null)}" encoding="off" />
                                         </a>
                                     </div>

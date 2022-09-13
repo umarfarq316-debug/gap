@@ -183,3 +183,30 @@
 .required-fields {
     color: $warm-gray;
 }
+
+.order-history-page {
+    .order-history-card-body {
+        .card-note {
+            font-weight: 600;
+        }
+    }
+
+    .total-info-footer {
+        font-weight: 700;
+
+        .card-note {
+            font-weight: 700;
+        }
+    }
+
+    .card-tax-included {
+        color: $ivory;
+    }
+
+    .tracking-links {
+        .card-info-text {
+            font-weight: 400;
+            padding-top: rem-calc(4);
+        }
+    }
+}

@@ -65,12 +65,12 @@
                 </div>
             </isif>
             <div class="card-header pt-2">
-                <div class="row dashboard-order-card-footer-columns card-info-group">
+                <div class="row total-info-footer dashboard-order-card-footer-columns card-info-group">
                     <p class="col-8 card-total-title d-flex align-items-center m-0">
                         <span class="card-note text-uppercase mb-0 me-1">
                             <isprint value="${Resource.msg('label.orderhistory.ordertotal','account',null)}" encoding="on" />
                         </span>
-                        <span>
+                        <span class="card-tax-included">
                             <isprint value="${Resource.msg('label.orderhistory.ordertotal.tax','account',null)}" encoding="on" />
                         </span>
                     </p>

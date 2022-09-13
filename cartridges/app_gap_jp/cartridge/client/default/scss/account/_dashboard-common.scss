@@ -56,7 +56,7 @@
     font-size: rem-calc(24);
     line-height: rem-calc(32);
     padding: rem-calc(16 0 8 0);
-    font-weight: rem-calc(400);
+    font-weight: 400;
 
     @include media-breakpoint-up(md) {
         font-size: rem-calc(32);

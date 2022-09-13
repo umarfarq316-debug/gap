@@ -60,14 +60,19 @@
         box-shadow: none;
     }
 
-    .product-container,
+    .item-attributes,
     .card-body {
         box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
     }
 
+    .item-attributes {
+        width: 100%;
+    }
+
     .order-details-section {
-        padding-left: rem-calc(80);
-        margin: 0;
+        margin-left: rem-calc(90);
+        margin-right: 0;
+        padding: 0;
 
         &.order-status {
             box-shadow: none;
@@ -76,6 +81,12 @@
 
         .product-price {
             font-weight: 500;
+        }
+
+        &.product-container {
+            @include media-breakpoint-down(md) {
+                margin-left: 0;
+            }
         }
     }
 
@@ -138,10 +149,6 @@
             padding: 0;
         }
     }
-
-    .card-body {
-        box-shadow: none;
-    }
 }
 
 .order-details-content {
@@ -163,12 +170,49 @@
     }
 }
 
-.order-history-page {
+.order-history-page,
+.order-details-page {
     .breadcrumbs {
         margin-bottom: 0;
     }
 
     .account-main-title {
         padding-bottom: 0;
+        margin-left: 0;
+    }
+}
+
+.order-history-page {
+    .card-body {
+        box-shadow: none;
+    }
+}
+
+.order-history-page {
+    .card-info-text {
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+    }
+
+    .card-total-title {
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        font-weight: 400;
+
+        .card-note {
+            font-size: rem-calc(19);
+            line-height: rem-calc(24);
+            font-weight: 700;
+        }
+    }
+
+    .total-info-footer {
+        font-weight: 700;
+        font-size: rem-calc(19);
+        line-height: rem-calc(24);
+
+        .card-note {
+            font-weight: 700;
+        }
     }
 }
