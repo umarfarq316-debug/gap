@@ -2,6 +2,25 @@
 
 var base = module.superModule;
 
+// Range price calculation for variation products
+function getRangePrice(product) {
+    var RangePrice = require("*/cartridge/models/price/range");
+    var rangePrice;
+    var priceModel;
+
+    if (product.master || product.variationGroup) {
+        priceModel = product.getPriceModel();
+    } else if (product.variant) {
+        priceModel = product.masterProduct.getPriceModel();
+    }
+
+    if (priceModel && priceModel.priceRange) {
+        rangePrice = new RangePrice(priceModel.minPrice, priceModel.maxPrice);
+    }
+
+    return rangePrice;
+}
+
 base.getCustomAttribute = function (product, attr) {
 
     if (!empty(product.custom) && product.custom.hasOwnProperty(attr)) { //eslint-disable-line
@@ -58,11 +77,28 @@ base.getCarouselObject = function (req) {
 
 base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var URLUtils = require("dw/web/URLUtils");
+    var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
 
     var params = querystring;
-    var product = ProductFactory.get(params);
+    var product = ProductMgr.getProduct(params.pid);
+    var rangePrice = getRangePrice(product);
+
+    if (product && product.variationModel) {
+        let selectedVariant = product.variationModel.getSelectedVariant() || product.variationModel.getDefaultVariant();
+
+        if (selectedVariant) {
+            params.pid = selectedVariant.ID;
+        }
+    }
+
+    product = ProductFactory.get(params);
+
+    if (rangePrice) {
+        product.rangePrice = rangePrice;
+    }
+
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
     var canonicalUrl = URLUtils.url("Product-Show", "pid", product.id);
     var breadcrumbs = this.getAllBreadcrumbs(null, product.id, []).reverse();

@@ -360,14 +360,6 @@ function handleVariantResponse(response, $productContainer) {
     var primaryImageUrls = response.product.carouselObjects;
     createCarousel(primaryImageUrls, $productContainer);
 
-    // Update pricing
-    if (!isChoiceOfBonusProducts) {
-        var $priceSelector = $(".prices .price", $productContainer).length
-            ? $(".prices .price", $productContainer)
-            : $(".prices .price");
-        $priceSelector.replaceWith(response.product.price.html);
-    }
-
     // Update promotions
     $productContainer.find(".promotions").empty().html(response.product.promotionsHtml);
 
