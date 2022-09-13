@@ -66,7 +66,7 @@ function getSaveLaterList(req) {
     var maxListSize = Site.getCurrent().getCustomPreferenceValue("saveLaterListLength")||10;
     var customer = req.currentCustomer ? req.currentCustomer : null ;
     var profileSaveLaterString = customer && customer.raw.profile ? customer.raw.profile.getCustom().saveLaterList : [] ;
-    var profileSaveLaterList = profileSaveLaterString.includes(",") ? profileSaveLaterString.split(",") : [profileSaveLaterString];
+    var profileSaveLaterList = profileSaveLaterString && profileSaveLaterString.includes(",") ? profileSaveLaterString.split(",") : [profileSaveLaterString];
     var cookieSaveLaterString = cookieUtils.getCookieSaveLaterList() || null ;
     var cookieSaveLaterList = [];
 
