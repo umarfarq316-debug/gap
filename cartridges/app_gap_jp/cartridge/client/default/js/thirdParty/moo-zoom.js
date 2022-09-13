@@ -105,7 +105,7 @@
             }
 
             if ($(detail).length === 0) {
-                $("<div class='mooZoom-big-detail'></div>").appendTo($(el).closest(".pdp-main-carousel"));
+                $("<div class='mooZoom-big-detail'></div>").appendTo($(el).closest(".pdp-main-carousel, .product-image"));
                 $(".mooZoom-big-detail").css({
                     position: "absolute",
                     top: (parseInt(this._relTop, 10) + parseInt(this.options.detail.margin.top, 10)) + "px",

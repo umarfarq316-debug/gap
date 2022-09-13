@@ -261,7 +261,7 @@ function createCarousel(imgs, $productContainer) {
         else {
             thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
             gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item\"><img src=\"" + imgs[i].url + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-            brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
         }
     }
 
@@ -301,7 +301,11 @@ function createCarousel(imgs, $productContainer) {
 
         var $slider = $(".br-carousel");
         var $progressBar = $(".progress");
-        $slider.slick("unslick");
+        
+        if ($slider.hasClass("slick-initialized")) {
+            $slider.unslick();
+        }
+
         $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
             var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
             $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
