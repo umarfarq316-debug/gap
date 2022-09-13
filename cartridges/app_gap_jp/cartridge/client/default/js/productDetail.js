@@ -6,7 +6,6 @@
  * This module contains the client logic for the product detail page.
  */
 
-window.jQuery = window.$ = require("jquery");
 var processInclude = require("base/util");
 require("base/components/spinner");
 
@@ -18,4 +17,5 @@ $(document).ready(function () {
     processInclude(require("./product/detail"));
     processInclude(require("./product/wishlist"));
     processInclude(require("./wishlist/wishlist"));
+    processInclude(require("./product/product"));
 });

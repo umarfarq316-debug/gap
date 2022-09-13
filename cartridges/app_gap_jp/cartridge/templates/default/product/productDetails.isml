@@ -92,6 +92,13 @@
                             </isif>
                             <isinclude template="product/components/addToCartProduct" />
                         </div>
+                        <isif condition="${!brandHelper.isGAPBrand()}">
+                            <div class="row">
+                                <div class="col-12 pdp-attributes-section">
+                                    <isinclude template="product/components/descriptionAndDetails" />
+                                </div>
+                            </div>
+                        </isif>
                     </div>
                 </div>
             </div>
@@ -102,7 +109,13 @@
             </div>
 
             <isset name="loopState" value="${{count: 1}}" scope="page" />
-            <isinclude template="product/components/descriptionAndDetails" />
+            <isif condition="${brandHelper.isGAPBrand()}">
+                <div class="row">
+                    <div class="col-12 col-lg-7 pdp-attributes-section">
+                        <isinclude template="product/components/descriptionAndDetails" />
+                    </div>
+                </div>
+            </isif>
 
             <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
                 <isinclude template="gaiax/gaiax"/>

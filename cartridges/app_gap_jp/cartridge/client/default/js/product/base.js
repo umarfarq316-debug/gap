@@ -198,7 +198,7 @@ function getAttributesHtml(attributes) {
 
     var html = "";
 
-    attributes.forEach(function (attributeGroup) {
+    Array.from(attributes).forEach(function (attributeGroup) {
         if (attributeGroup.ID === "mainAttributes") {
             attributeGroup.attributes.forEach(function (attribute) {
                 html += "<div class=\"attribute-values\">" + attribute.label + ": "

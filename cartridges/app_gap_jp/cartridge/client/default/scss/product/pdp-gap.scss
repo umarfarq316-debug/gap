@@ -1,4 +1,6 @@
 @import "pdp-common";
+@import "pdp-attributes";
+@import "~base/product/detail";
 @import "pdp-details";
 @import "../variables";
 
@@ -71,5 +73,15 @@
         .slick-arrow {
             background-color: rgba(255, 255, 255, 0.5);
         }
+    }
+}
+
+.product-breadcrumb {
+    .breadcrumb {
+        margin-left: 0;
+    }
+
+    .tabcontent {
+        display: none;
     }
 }

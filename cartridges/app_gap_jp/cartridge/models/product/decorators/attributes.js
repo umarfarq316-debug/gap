@@ -1,0 +1,47 @@
+"use strict";
+
+/**
+ * @module attribute.js
+ * @description This module contains the attribute decorator for the product model.
+ * */
+
+//API includes
+var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
+var ProductMgr = require("dw/catalog/ProductMgr");
+var Resource = require("dw/web/Resource");
+
+// Helper function to get the product attributes and its values
+function getAttributes(product) {
+    var attributes = {};
+    var itemDetails = [];
+    var size = [];
+    var materialsAndCare = [];
+
+    product = ProductMgr.getProduct(product.id);
+    var FitAndSizeCopy = productHelpers.getCustomAttribute(product, "gapIncFitCopy") || null;
+    var FitAndSizeBullets = productHelpers.getCustomAttribute(product, "gapIncFitBullets") || null;
+    var fabricCopy = productHelpers.getCustomAttribute(product, "gapIncFabricCopy") || null;
+    var fabricBullets = productHelpers.getCustomAttribute(product, "gapIncFabricBullets") || null;
+    var careInstructions = productHelpers.getCustomAttribute(product, "gapIncCare") || null;
+    var flammabilityWarning = productHelpers.getCustomAttribute(product, "gapIncFlammabilityWarning") || null;
+    var waterResistant = productHelpers.getCustomAttribute(product, "gapIncisWaterResistant") ? Resource.msg("product.water.resistant", "product", null) : null;
+    var overviewCopy = productHelpers.getCustomAttribute(product, "gapIncOverviewCopy") || null;
+    var overviewBullets = productHelpers.getCustomAttribute(product, "gapIncOverviewBullets") || null;
+
+    size.push(FitAndSizeCopy, FitAndSizeBullets);
+    itemDetails.push(overviewCopy, overviewBullets);
+    materialsAndCare.push(fabricCopy, fabricBullets, careInstructions, flammabilityWarning, waterResistant);
+
+    attributes.size = size;
+    attributes.itemDetails = itemDetails;
+    attributes.materialsAndCare = materialsAndCare;
+
+    return attributes;
+}
+
+module.exports = function (object) {
+    Object.defineProperty(object, "attributes", {
+        enumerable: true,
+        value: getAttributes(object)
+    });
+};
