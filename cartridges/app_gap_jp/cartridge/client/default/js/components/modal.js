@@ -4,12 +4,12 @@ module.exports = {
     addContainer: function (id) {
         if ($("#" + id).length === 0) {
             var htmlString = "<!-- Modal-->" +
-            "<div class='modal modal-popup' id='"+ id +"' aria-modal='true' role='dialog'>" +
+            "<div class='modal modal-popup "+ id +"' id='"+ id +"' aria-modal='true' role='dialog'>" +
             "   <div class='modal-dialog'>" +
             "       <div class='modal-content'>" +
             "           <div class='modal-header'>" +
             "               <button type='button' class='close pull-right' data-bs-dismiss='modal'>" +
-            "                   <i class='svg-icon svg-icon-close'></i>" +
+            "                   <i class='svg-icon svg-bg-icon-close'></i>" +
             "               </button>" +
             "           </div>" +
             "           <div class='modal-body'></div>" +

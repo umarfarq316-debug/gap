@@ -180,6 +180,26 @@ header {
     margin: rem-calc(16 0);
 }
 
+.announcement-overlay .modal-content {
+    width: rem-calc(660);
+    left: 50%;
+    margin-left: rem-calc(-330);
+
+    @include media-breakpoint-down(lg) {
+        width: rem-calc(343);
+        left: 0;
+        margin-left: rem-calc(0);
+    }
+
+    .modal-header {
+        padding: rem-calc(14 22 14);
+
+        button {
+            height: rem-calc(25);
+        }
+    }
+}
+
 .announcement-overlay-container {
     font-style: normal;
     font-weight: 400;
