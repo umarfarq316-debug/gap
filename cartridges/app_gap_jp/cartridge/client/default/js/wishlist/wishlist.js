@@ -66,7 +66,7 @@ function updateWishlistIcon(url, className) {
     $(className).find(".pdp-wishlist-add-remove").removeClass("remove-from-wishlist");
     $(className).find(".pdp-wishlist-add-remove").addClass("add-to-wish-list");
     var addURL = url.replace("RemoveProduct", "AddProduct");
-    $(className).find(".pdp-wishlist-add-remove").attr("data-url", addURL);
+    $(className).find(".pdp-wishlist-add-remove").attr("data-href", addURL);
     $(className).find(".wishlist-remove-icon").attr("hidden", true);
     $(className).find(".wishlist-add-icon").removeAttr("hidden");
 }

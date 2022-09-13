@@ -47,7 +47,7 @@ module.exports = {
     addToWishlist: function () {
         $("body").on("click", ".add-to-wish-list", function (e) {
             e.preventDefault();
-            var url = $(this).data("href");
+            var url = $(this).data("href").split("?")[0];
             var pid = $(this).closest(".product").data("pid");
             var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
             var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");

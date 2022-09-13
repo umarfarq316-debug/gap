@@ -35,23 +35,30 @@ function displayMessage(data, button) {
  * @param {string} url - url for the ajax call
  * @param {Object} pid - product id 
  */
-function updateWishlistIcon(url, pid) {
-    $(".wishlist-add-icon").attr("hidden", true);
-    $(".wishlist-remove-icon").removeAttr("hidden");
-    $(".wishlist-button").find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
-    $(".wishlist-button").find(".pdp-wishlist-add-remove").removeClass("add-to-wish-list");
+function updateWishlistIcon(url, className, pid) {
+    $(className).find(".wishlist-add-icon").attr("hidden", true);
+    $(className).find(".wishlist-remove-icon").removeAttr("hidden");
+    $(className).find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
+    $(className).find(".pdp-wishlist-add-remove").removeClass("add-to-wish-list");
     var removeURL = url.replace("AddProduct", "RemoveProduct") + "?pid=" +pid;
-    $(".wishlist-button").find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
+    $(className).find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
 }
 
 module.exports = {
     addToWishlist: function () {
         $("body").on("click", ".add-to-wish-list", function (e) {
             e.preventDefault();
-            var url = $(this).attr("data-href");
+            var url = $(this).attr("data-href").split("?")[0];
+            var isPDP = $(this).data("is-pdp");
+            var pid;
+
+            if (isPDP) {
+                pid = $(".product-detail:not('.bundle-item')").data("pid");
+            } else {
+                pid = $(this).closest(".product").data("pid");
+            }
 
             var button = $(this);
-            var pid = $(".product-detail:not('.bundle-item')").data("pid");
             var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
             var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
             optionId = optionId || null;
@@ -74,7 +81,8 @@ module.exports = {
                 },
                 success: function (data) {
                     displayMessage(data, button);
-                    updateWishlistIcon(url, pid);
+                    var className = ".wishlist-button.product-id-" + data.pid;
+                    updateWishlistIcon(url, className, data.pid);
                 },
                 error: function (err) {
                     displayMessage(err, button);
