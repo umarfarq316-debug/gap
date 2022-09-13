@@ -99,28 +99,27 @@ server.replace(
     server.middleware.include,
     cache.applyDefaultCache,
     function (req, res, next) {
+        var Site = require("dw/system/Site");
         var catalogMgr = require("dw/catalog/CatalogMgr");
         var Resource = require("dw/web/Resource");
-        var collections = require("*/cartridge/scripts/util/collections");
         var Categories = require("*/cartridge/models/categories");
-        var siteCategories = catalogMgr.getSiteCatalog().getRoot().getOnlineSubCategories();
         var siteRootCategory = null;
-        var defaultCategory = null; //gap is default category
         var viewData = res.getViewData();
-        collections.forEach(siteCategories, function (cat) {
-            if (cat.getID() == Resource.msg("global.brand.gap", "common", null)) {//get the gap categroy in case barnd is not available on session custom attribute
-                defaultCategory = cat;
-            } else if (session.custom.brand && cat.getID() == session.custom.brand) {
-                siteRootCategory = cat;
-            }
-        });
+        var brHostName = Site.current.preferences.custom.brHostName;
+        var gapBrandName = Resource.msg("global.brand.gap", "common", null);
+        var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
 
-        if (!siteRootCategory) {
-            siteRootCategory = defaultCategory;
+        if (session.custom.brand) {
+            siteRootCategory = catalogMgr.getCategory(session.custom.brand);
+        } else if (!empty(brHostName) && req.host == brHostName) {
+            siteRootCategory = catalogMgr.getCategory(brBrandName);
+        } else {
+            siteRootCategory = catalogMgr.getCategory(gapBrandName);
         }
 
         var topLevelCategories = siteRootCategory.hasOnlineSubCategories() ?
             siteRootCategory.getOnlineSubCategories() : null;
+
         viewData.mobileHeader = req.querystring.mobileHeader;
         res.setViewData(viewData);
 
