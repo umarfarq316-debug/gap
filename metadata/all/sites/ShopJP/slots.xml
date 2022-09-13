@@ -319,7 +319,7 @@
         </content>
     </slot-configuration>
 
-        <slot-configuration slot-id="order-confirmation-recommendation-gap" context="global" configuration-id="order-confirmation-recommendation-gap" default="true" assigned-to-site="true">
+    <slot-configuration slot-id="order-confirmation-recommendation-gap" context="global" configuration-id="order-confirmation-recommendation-gap" default="true" assigned-to-site="true">
         <template>slots/product/recommendation.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
