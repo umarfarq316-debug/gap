@@ -1,9 +1,8 @@
 <div class="credit-card-general-info d-flex">
     <span class="credit-card-image d-inline-block">
-        <img class="card-image card-image-${payment.cardTypeImage.alt.toLowerCase()}" src="${payment.cardTypeImage.src}" alt="${payment.cardTypeImage.alt}">
     </span>
     <div class="credit-card-number mx-2">
-        <span class="d-inline-block ${payment.type.toLowerCase()} card-type"></span>
+        <span class="d-inline-block card-type ${payment.type.toLowerCase()} "></span>
         <span id="cardNumber">
             <isprint value="${Resource.msg('payment.card.last.four.digit', 'confirmation', null)}" encoding="on" />
             <isprint value="${payment.lastFour}" encoding="on" />
