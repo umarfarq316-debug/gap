@@ -869,6 +869,13 @@ module.exports = function () {
         var pid =  $(this).data("pid");
         var form = {pid : pid};
         var url = $(this).data("url");
+
+        if ($(".add-to-cart-messages").length === 0) {
+            $("body").append(
+                "<div class=\"add-to-cart-messages\"></div>"
+            );
+        }
+
         if (pid) {
             $.ajax({
                 url: url,
