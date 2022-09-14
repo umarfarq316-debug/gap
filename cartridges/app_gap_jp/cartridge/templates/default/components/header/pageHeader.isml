@@ -51,7 +51,7 @@
                         <isinlinesvg svg_src="icon-menu" svg_width="24" />
                     </button>
                     <isif condition="${IsWishlistEnabled}">
-                        <a class="wishlist-link" href="${URLUtils.url('Home-Show')}">
+                        <a class="wishlist-link" href="${URLUtils.url('Wishlist-Show')}">
                             <isinlinesvg svg_src="icon-heart" svg_width="24" />
                         </a>
                     </isif>
@@ -71,7 +71,7 @@
                     <div class="header-links">
                         <isif condition="${IsWishlistEnabled}">
                             <div class="wishlist d-none d-lg-block">
-                                <a class="wishlist-link" href="${URLUtils.https('Cart-Show')}" title="${Resource.msg('wishlist','common',null)}" aria-label="${Resource.msg('wishlist','common',null)}" aria-haspopup="true">
+                                <a class="wishlist-link" href="${URLUtils.https('Wishlist-Show')}" title="${Resource.msg('wishlist','common',null)}" aria-label="${Resource.msg('wishlist','common',null)}" aria-haspopup="true">
                                     <isinlinesvg svg_src="icon-heart" svg_width="24" />
                                 </a>
                             </div>

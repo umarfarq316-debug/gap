@@ -13,7 +13,7 @@
         <isif condition="${pdict.loggedIn}">
             <isinclude template="wishlist/components/wishlist" />
         <iselse>
-            <isinclude template="wishlist/components/login" />
+            <isredirect location="${URLUtils.url("Login-Show", "action", "login")}">
         </isif>
     </div>
 </isdecorate>
