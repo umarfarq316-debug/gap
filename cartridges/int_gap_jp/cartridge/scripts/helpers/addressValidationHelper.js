@@ -41,11 +41,11 @@ module.exports = {
 
         // checks for the address match accuracy, and returns the appropriate response
         switch (matchAccuracy) {
-            case AddressValidatorConfig.AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
             case AddressValidatorConfig.AVS_MATCH_ACCURACY.ADDRESS_LINE_SUGGESTIONS_FOUND:
             case AddressValidatorConfig.AVS_MATCH_ACCURACY.LAST_LINE_SUGGESTIONS_FOUND:
             case AddressValidatorConfig.AVS_MATCH_ACCURACY.NO_MATCH_FOUND:
                 return this.getAddressChangeResponse(addressObj, resultObj);
+            case AddressValidatorConfig.AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
             case AddressValidatorConfig.AVS_MATCH_ACCURACY.MATCH_FOUND:
                 // exact match
                 return {
