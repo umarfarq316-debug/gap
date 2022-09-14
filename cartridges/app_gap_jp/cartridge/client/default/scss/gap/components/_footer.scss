@@ -143,6 +143,8 @@ footer {
             .text-right {
                 color: $nero;
                 background: $white;
+                text-decoration: none;
+                border: rem-calc(2) solid $gray64;
                 font-size: rem-calc(19);
                 line-height: rem-calc(32);
                 font-weight: 500;

@@ -4,9 +4,9 @@
             <p class="text-left">
                 <isprint value="${Resource.msg("homepage.gaiax.carousel.title","homePage",null)}" />
             </p>
-            <button class="text-right" href="${URLUtils.url('StaffStyling-GaiaxShowAll', "brand", "gap")}">
+            <a class="text-right" href="${URLUtils.url('StaffStyling-GaiaxShowAll', "brand", "gap")}">
                 <isprint value="${Resource.msg("homepage.gaiax.viewall","homePage",null)}" />
-            </button>
+            </a>
         </div>
     </isif>
     <div id="__nuxt"></div>
