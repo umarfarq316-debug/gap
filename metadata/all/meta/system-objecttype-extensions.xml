@@ -5453,6 +5453,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
                 <default-value>https://www2.assets-gap.com/</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="defaultVariationValues">
+                <display-name xml:lang="x-default">Default Variation Values</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -5481,6 +5487,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="includeAdobeFonts"/>
                 <attribute attribute-id="productSharingConfigs"/>
                 <attribute attribute-id="akamaiPrefix"/>
+                <attribute attribute-id="defaultVariationValues"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>

@@ -1,7 +1,7 @@
 <div class="attribute">
     <isif condition="${attr.swatchable}">
         <!-- Select <Attribute> Label -->
-        <span class="${attr.id} non-input-label">
+        <span class="${attr.id} non-input-label ${attr.hideAttribute ? "d-none": ""}">
             <isif condition="${attr.id === 'color'}">
                 <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0 && pdict.colorSwatches.selectedColor}">
                     <div class="selected-color-name">
@@ -73,7 +73,7 @@
         </isloop>
     <iselse>
         <!-- Select <Attribute> Label -->
-        <label class="${attr.id}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
+        <label class="${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
             <isprint value="${attr.displayName}" encoding="off" />
         </label>
 
@@ -81,7 +81,7 @@
         <isloop items="${attr.values}" var="attrValue">
             <button type="button" value="${attrValue.url}" data-attr-value="${attrValue.value}"
                 ${!attrValue.selectable ? "disabled" : ""}
-                class="js-attribute-selector attribute-selector-button ${attrValue.selected ? "selected" : ""}"
+                class="js-attribute-selector attribute-selector-button ${attr.hideAttribute ? "d-none": ""} ${attrValue.selected ? "selected" : ""}"
             >
                 <isprint value="${attrValue.displayValue}" encoding="off" />
             </button>

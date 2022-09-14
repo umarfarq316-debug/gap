@@ -3,6 +3,8 @@
 var collections = require("*/cartridge/scripts/util/collections");
 var urlHelper = require("*/cartridge/scripts/helpers/urlHelpers");
 var ImageModel = require("*/cartridge/models/product/productImages");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 /**
  * Determines whether a product attribute has image swatches.  Currently, the only attribute that
@@ -131,6 +133,17 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
             selectedOptionsQueryParams, quantity);
         var resetUrl = getAttrResetUrl(values, attr.ID);
 
+        var hideAttribute = false;
+        if (values.length == 1) {
+            var defaultVariationPref = preferences.getValue("defaultVariationValues");
+            var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
+            if (!empty(defaultVariationValues) && !empty(defaultVariationValues[attr.attributeID])) {
+                var attrValues = defaultVariationValues[attr.attributeID];
+                hideAttribute = attrValues.indexOf(values[0].value) !== -1;
+                values[0].selected = values[0].selectable && hideAttribute; // mark as selected if it is the only selectable value
+            }
+        }
+
         if ((Array.isArray(attrConfig.attributes)
             && attrConfig.attributes.indexOf(attr.attributeID) > -1)
             || attrConfig.attributes === "*") {
@@ -141,14 +154,16 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
                 swatchable: isSwatchable(attr.attributeID),
                 displayValue: selectedValue && selectedValue.displayValue ? selectedValue.displayValue : "",
                 values: values,
-                resetUrl: resetUrl
+                resetUrl: resetUrl,
+                hideAttribute: hideAttribute
             });
         } else if (attrConfig.attributes === "selected") {
             result.push({
                 displayName: attr.displayName,
                 displayValue: selectedValue && selectedValue.displayValue ? selectedValue.displayValue : "",
                 attributeId: attr.attributeID,
-                id: attr.ID
+                id: attr.ID,
+                hideAttribute: hideAttribute
             });
         }
     });
