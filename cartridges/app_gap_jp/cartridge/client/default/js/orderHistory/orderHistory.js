@@ -46,6 +46,7 @@ module.exports = function () {
                 success: function (data) {
                     $orderDataContainer.remove();
                     $ordersContainer.append(data);
+                    $orderDataContainer = $(".order-attributes");
 
                     if (!$orderDataContainer.data("hasnextpage")) {
                         $(".next-page-link").remove();
