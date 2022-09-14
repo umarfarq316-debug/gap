@@ -1,11 +1,11 @@
-<div class="card confirm-details card-summary mx-0 mt-2 mb-2">
-    <div class="card-body order-history-card-body pt-0">
+<div class="card confirm-details card-summary mb-2">
+    <div class="card-body order-history-card-body">
         <div class="card-header card-order-number">
             <h5 class="card-header-custom">${Resource.msg('title.receipt', 'confirmation', null)}</h5>
         </div>
 
-        <div class="card-section card-info-group pt-2">
-            <isif condition="${pdict.order.isOrderDetailsPage}">
+        <isif condition="${pdict.order.isOrderDetailsPage}">
+            <div class="card-section card-info-group pt-2">
                 <div class="order-number card-info-text m-0">
                     <span class="card-info-text card-info-title">
                         <isprint value="${Resource.msg("order.details.order.number", "order", null)}" encoding="off" />
@@ -22,8 +22,8 @@
                         <isprint value="${Resource.msg(pdict.order.orderDate)}" encoding="on" />
                     </span>
                 </div>
-            </isif>
-        </div>
+            </div>
+        </isif>
 
         <isinclude template="checkout/shipping/shippingSummary" />
         <isinclude template="checkout/billing/billingSummary" />

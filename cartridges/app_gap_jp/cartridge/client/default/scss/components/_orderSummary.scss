@@ -4,9 +4,28 @@
         border: 0;
     }
 
-    .confirm-details {
-        .card-body {
-            padding: 0;
+    .order-history-card-body {
+        padding: 1.6rem;
+
+        @include media-breakpoint-up(lg) {
+            padding: 3.2rem 4.8rem 2.4rem;
+        }
+
+        .card-header {
+            padding: 0 0 1.6rem;
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 0 2.4rem;
+            }
+        }
+
+        .card-section {
+            box-shadow: inset rem-calc(0 1 0) $bright-gray;
+            padding: 1.6rem 0 !important;
+
+            @include media-breakpoint-up(lg) {
+                padding: 2.4rem 0 !important;
+            }
         }
     }
 
@@ -299,7 +318,7 @@
 
     .payment-details {
         display: flex;
-        gap: 1rem;
+        gap: 1.6rem;
 
         .card-type {
             width: 4rem;
@@ -310,6 +329,11 @@
             &.visa {
                 background-image: url($icon-visa);
             }
+        }
+
+        .credit-card-general-info {
+            align-items: center;
+            gap: 1.6rem;
         }
     }
 

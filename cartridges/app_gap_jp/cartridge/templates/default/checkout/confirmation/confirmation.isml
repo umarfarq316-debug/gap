@@ -42,7 +42,7 @@
                 <div class="row g-1">
                     <div class="col-lg-8 px-lg-1">
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
-                            <div class="card confirmation-create-account">
+                            <div class="card confirmation-create-account mb-2">
                                 <isinclude template="checkout/confirmation/confirmationCreateAccount" />
                             </div>
                         </isif>
