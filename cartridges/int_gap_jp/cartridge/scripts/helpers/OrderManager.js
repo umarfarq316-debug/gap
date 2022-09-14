@@ -228,7 +228,7 @@ OrderManager.prototype = {
 
             // Get color value from variation attribute if availabe or fall backs to custom attribute value
             var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;
-            var colorValue = colorAttr ? colorAttr.value : (object.getAttributeValue(lineProduct, "color") || "");
+            var colorValue = colorAttr ? colorAttr.displayValue : (object.getAttributeValue(lineProduct, "color") || "");
 
             var itemDesc = object.getAttributeValue(lineProduct, "gapIncItemSizeDescription") || "";
 
@@ -271,6 +271,7 @@ OrderManager.prototype = {
      */
     getLinePriceInfo: function (pli) {
         try {
+            var currencyCode = this.dwOrder.getCurrencyCode();
             var applicablePriceBooks = PriceBookMgr.getApplicablePriceBooks();
             var salePricebook = {}, listPricebook = {};
 
@@ -318,9 +319,11 @@ OrderManager.prototype = {
             }
 
             var lineCharge = this.getLineCharge(pli);
+            var currentPriceValue = Math.floor(pli.price.decimalValue.multiply(100) / pli.quantityValue) / 100;
+            var currentPrice = new Money(currentPriceValue, currencyCode);
 
             return {
-                currentPrice: formatUtil.formatMoneyValue(pli.getBasePrice()),
+                currentPrice: formatUtil.formatMoneyValue(currentPrice),
                 retailPrice: unitSalePrice ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
                 currentPriceType: priceType,
                 lineCharge: lineCharge,
@@ -351,59 +354,98 @@ OrderManager.prototype = {
      */
     getLineCharge: function (lineItem) {
         var lineCharges = [];
-        var priceAdjustments = lineItem.getPriceAdjustments().toArray();
+        var currencyCode = this.dwOrder.getCurrencyCode();
+        var quantity = lineItem.quantityValue;
 
-        for (var priceAdjustment of priceAdjustments) {
-            var lineCharge = {};
-            var chargeCategory = "";
-            var discountType = "";
-            var promotion = priceAdjustment.getPromotion();
-            var promotionID = priceAdjustment.getPromotionID() || "";
-            var promotionName = promotion && promotion.getName() || "";
-            var promotionDescription = promotion && promotion.getCalloutMsg() || "";
+        var proratedPriceAdjustmentPrices = lineItem.getProratedPriceAdjustmentPrices();
+        var discountPortionsMap = new HashMap();
+        var discountPortionsIncrMap = new HashMap();
 
-            // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
-            if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
-                chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
-            } else {
-                chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
+        if (proratedPriceAdjustmentPrices != null && proratedPriceAdjustmentPrices.length > 0) {
+
+            var adjustedDiscountAmount, adjustedDiscount, adjustedDiscountIncr, discountIncr;
+            var proratedPriceAdjustments = proratedPriceAdjustmentPrices.keySet().toArray();
+
+            for (var pa of proratedPriceAdjustments) {
+                //get the individual promotion's adjustment amount
+                adjustedDiscountAmount = proratedPriceAdjustmentPrices.get(pa);
+
+                //get the line level and the incremental amounts for this discount
+                adjustedDiscount = new Money(Math.floor(adjustedDiscountAmount * 100 / quantity) / 100, currencyCode);
+                adjustedDiscountIncr = new Money(adjustedDiscountAmount - adjustedDiscount * quantity, currencyCode);
+
+                //update the maps
+                discountPortionsMap.put(pa, adjustedDiscount);
+                discountPortionsIncrMap.put(pa, adjustedDiscountIncr);
             }
+        }
 
-            if (priceAdjustment.appliedDiscount) {
+        // Determines unit price adjustment price
+        for (var j = 0; j < quantity; j++) {
+            var priceAdjustments = discountPortionsMap.keySet().toArray();
 
-                //Determines the applied discount type
-                switch (priceAdjustment.appliedDiscount.getType()) {
-                    case Discount.TYPE_PERCENTAGE:
-                    case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
-                    case Discount.TYPE_FREE:
-                        discountType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
-                        break;
-                    case Discount.TYPE_AMOUNT:
-                    case Discount.TYPE_TOTAL_FIXED_PRICE:
-                        discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
-                        break;
-                    case Discount.TYPE_FIXED_PRICE:
-                    case Discount.TYPE_PRICEBOOK_PRICE:
-                    case Discount.TYPE_FREE_SHIPPING:
-                    case Discount.TYPE_FIXED_PRICE_SHIPPING:
-                    case Discount.TYPE_BONUS:
-                    case Discount.TYPE_BONUS_CHOICE:
-                        discountType = this.promotionsAttr.DISCOUNT_TYPE_MUPS;
-                        break;
+            for (var priceAdjustment of priceAdjustments) {
+
+                var discount = discountPortionsMap.get(priceAdjustment);
+                var lineChargePerUnit = discount.value;
+
+                // if it's the last item, handle the extra rounding.
+                if (j == quantity - 1) {
+                    discountIncr = discountPortionsIncrMap.get(priceAdjustment);
+                    lineChargePerUnit = new Money(lineChargePerUnit + discountIncr.value, currencyCode);
+
+                    var lineCharge = {};
+                    var chargeCategory = "";
+                    var discountType = "";
+                    var promotion = priceAdjustment.getPromotion();
+                    var promotionID = priceAdjustment.getPromotionID() || "";
+                    var promotionName = promotion && promotion.getName() || "";
+                    var promotionDescription = promotion && promotion.getCalloutMsg() || "";
+
+                    // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
+                    if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
+                        chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
+                    } else {
+                        chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
+                    }
+
+                    if (priceAdjustment.appliedDiscount) {
+
+                        //Determines the applied discount type
+                        switch (priceAdjustment.appliedDiscount.getType()) {
+                            case Discount.TYPE_PERCENTAGE:
+                            case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                            case Discount.TYPE_FREE:
+                            case Discount.TYPE_FREE_SHIPPING:
+                                discountType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
+                                break;
+                            case Discount.TYPE_AMOUNT:
+                            case Discount.TYPE_TOTAL_FIXED_PRICE:
+                            case Discount.TYPE_FIXED_PRICE:
+                            case Discount.TYPE_PRICEBOOK_PRICE:
+                            case Discount.TYPE_FIXED_PRICE_SHIPPING:
+                                discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
+                                break;
+                            case Discount.TYPE_BONUS:
+                            case Discount.TYPE_BONUS_CHOICE:
+                                discountType = this.promotionsAttr.DISCOUNT_TYPE_MUPS;
+                                break;
+                        }
+                    }
+
+                    lineCharge.chargeCategory = chargeCategory;
+                    lineCharge.chargeId = promotionID.length > 9 ? promotionID.substring(0, 9) : promotionID;
+                    lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                    lineCharge.chargeDesc = !empty(promotionDescription) && !empty(promotionDescription.markup)
+                                    && promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
+                    lineCharge.awardId = !empty(promotion) && "awardID" in promotion.custom
+                                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+                    lineCharge.chargePerUnit = Math.abs(lineChargePerUnit.value);
+                    lineCharge.discountType = discountType;
+
+                    lineCharges.push(lineCharge);
                 }
             }
-
-            lineCharge.chargeCategory = chargeCategory;
-            lineCharge.chargeId = promotionID.length > 9 ? promotionID.substring(0, 9) : promotionID;
-            lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-            lineCharge.chargeDesc = !empty(promotionDescription) && !empty(promotionDescription.markup)
-                            && promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
-            lineCharge.awardId = !empty(promotion) && "awardID" in promotion.custom
-                            && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
-            lineCharge.chargePerUnit = Math.abs(priceAdjustment.getPriceValue());
-            lineCharge.discountType = discountType;
-
-            lineCharges.push(lineCharge);
         }
 
         return lineCharges;
