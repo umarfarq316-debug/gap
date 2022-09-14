@@ -372,4 +372,61 @@
         </triggers>
     </job>
 
+    <job job-id="Import_Stores_Updates" priority="0">
+        <description>GAP JP - Import Stores Updates</description>
+        <parameters>
+            <parameter name="SiteScope"/>
+        </parameters>
+        <split sequential="false">
+            <contexts template-ref="template_208">
+                <all-storefront-sites/>
+            </contexts>
+            <flow-template template-id="template_208">
+                <step step-id="DownloadStoresChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                    <description>Download the latest Stores changes from gaptech sftp location with a private key</description>
+                    <parameters>
+                        <parameter name="ServiceID">gaptech.sftp</parameter>
+                        <parameter name="KeyAlias">sftp.gap.com</parameter>
+                        <parameter name="FilePattern">Store_Updates_Prod_([a-zA-Z]+(-[a-zA-Z]+)+)_([a-zA-Z]+(-[a-zA-Z]+)+)\.xml\.zip</parameter>
+                        <parameter name="SourceFolder">/outbound/Store_Updates</parameter>
+                        <parameter name="TargetFolder">import/stores</parameter>
+                        <parameter name="Recursive">false</parameter>
+                        <parameter name="DeleteRemoteFiles">true</parameter>
+                        <parameter name="NoFileFoundStatus">OK</parameter>
+                        <parameter name="IsDisabled">false</parameter>
+                    </parameters>
+                </step>
+                <step step-id="UnzipStoresArchives" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
+                    <description>Unzip Compressed Archives</description>
+                    <parameters>
+                        <parameter name="SourceFolder">import/stores</parameter>
+                        <parameter name="FilePattern">.*\.zip</parameter>
+                        <parameter name="TargetFolder">import/stores</parameter>
+                        <parameter name="RemoveArchivesAfterCompletion">true</parameter>
+                        <parameter name="UseArchiveNameAsFolder">true</parameter>
+                        <parameter name="NoFileFoundStatus">OK</parameter>
+                    </parameters>
+                </step>
+                <step step-id="ImportStoresUpdates" type="ImportStores" enforce-restart="false">
+                    <description>Import Stores Changes</description>
+                    <parameters>
+                        <parameter name="WorkingFolder">import/stores</parameter>
+                        <parameter name="FileNamePattern">Store_Updates_Prod_([a-zA-Z]+(-[a-zA-Z]+)+)_([a-zA-Z]+(-[a-zA-Z]+)+)\.xml</parameter>
+                        <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                        <parameter name="ImportFailedHandling">WARN</parameter>
+                        <parameter name="AfterImportFileHandling">Archive</parameter>
+                        <parameter name="ArchiveFolder">archive</parameter>
+                        <parameter name="ImportMode">Merge</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-08-16Z</date>
+                <time>01:32:01.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
 </jobs>
