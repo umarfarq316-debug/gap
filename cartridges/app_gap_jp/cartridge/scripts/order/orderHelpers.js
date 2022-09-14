@@ -373,7 +373,7 @@ function getOrderDetails(req) {
         orderModel.qty = summaryOfCharges.chargedQty || "";
         orderModel.itemTotal = getFormattedPrice(summaryOfCharges.subTotal);
         orderModel.totalSavings = getFormattedPrice(summaryOfCharges.promotion);
-        orderModel.shippingAmount = getFormattedPrice(summaryOfCharges.shippingAndHandling);
+        orderModel.shippingAmount = summaryOfCharges.shippingAndHandling ? getFormattedPrice(summaryOfCharges.shippingAndHandling) : Resource.msg("order.free.shipping", "order", "");
         orderModel.totalAmount = getFormattedPrice(summaryOfCharges.total);
         orderModel.returnURL = Resource.msg("order.return.url", "order", "");
 
