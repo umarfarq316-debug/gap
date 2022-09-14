@@ -1,6 +1,9 @@
-<div class="card ghost shipping">
+<div class="card ghost-state shipping">
     <div class="card-header">
         <h2 class="card-header-custom">
+            <span class="checkout-step-mark disabled-state">
+                <isprint value="${Resource.msg('checkout.shipping.mark', 'checkout', null)}" encoding="on" />
+            </span>
             <isprint value="${Resource.msg('checkout.shipping.title', 'checkout', null)}" />
         </h2>
     </div>
