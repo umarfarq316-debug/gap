@@ -185,14 +185,15 @@ module.exports = {
                         var zipShippingClone = $("#shippingZipCodedefault").clone();
                         $("#shippingZipCodedefault").remove();
                         $(".shipping-address-block .dwfrm_shipping_shippingAddress_addressFields_postalCode").prepend(zipShippingClone);
+                        rebindEventsForZipcode();
                         break;
                     case "payment":
                         var zipBillingClone = $("#billingZipCode").clone();
                         $("#billingZipCode").remove();
                         $(".billing-address-block .dwfrm_billing_addressFields_postalCode").prepend(zipBillingClone);
+                        rebindEventsForZipcode();
                         break;
                 }
-                rebindEventsForZipcode();
                 var scriptElement = document.createElement("script");
                 scriptElement.type = "application/javascript";
                 scriptElement.src = scriptForCurrentSection;
