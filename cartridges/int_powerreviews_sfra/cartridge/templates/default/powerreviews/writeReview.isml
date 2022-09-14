@@ -1,0 +1,30 @@
+<isdecorate template="common/layout/page">
+    <isset name="assets" value="${require("*/cartridge/scripts/assets")}" scope="page"/>
+    <isset name="PowerReviews" value="${require('*/cartridge/scripts/lib/libPowerReviews')}" scope="page"/>
+    <isset name="libraryPowerReviews" value="${PowerReviews(request.locale)}" scope="page"/>
+    <isset name="productId" value="${require("pdict.Product.ID")}" scope="page"/>
+    <div class="row pr-displaywrite">
+        <div class="col-sm-12">
+            <div id="pr-write"></div>
+        </div>
+    </div>
+
+    <script src="${URLUtils.httpsStatic('/js/powerreviews/js/loader.js')}"></script>
+
+    <script>
+    window.PWR_INCLUDE = true;
+    POWERREVIEWS.display.render({
+      api_key: "${libraryPowerReviews.getApiKey()}",
+      locale:"${pdict.CurrentRequest.locale}",
+      merchant_group_id: "${libraryPowerReviews.getGroupId()}",
+      merchant_id: "${libraryPowerReviews.getMerchantId()}",
+      page_id: "${productId}",
+      structured_data_product_id: "${productId}",
+      style_sheet: '${URLUtils.staticURL('/css/powerreviews.css')}',
+      components: {
+        Write: 'pr-write'
+      }
+    });
+    </script>
+
+</isdecorate>

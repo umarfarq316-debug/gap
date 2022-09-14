@@ -1,0 +1,3 @@
+<div id="${require("dw/util/UUIDUtils").createUUID()}" data-pwr-itemid="${pdict.product.id}"></div>
+<script>if(typeof PWR_RENDER === 'function')PWR_RENDER()</script>
+

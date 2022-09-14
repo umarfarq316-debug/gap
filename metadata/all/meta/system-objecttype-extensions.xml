@@ -5459,6 +5459,124 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <!-- Power review configs -->
+            <attribute-definition attribute-id="PR_Online_Status">
+                <display-name xml:lang="x-default">PowerReviews Online Status</display-name>
+                <description xml:lang="x-default">Turn on/off integration</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRApiKey">
+                <display-name xml:lang="x-default">API Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRID">
+                <display-name xml:lang="x-default">PowerReviews GroupID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PROrderFeedFileName">
+                <display-name xml:lang="x-default">PowerReviews Order Feed File Name</display-name>
+                <description xml:lang="x-default">Use orderFeed as the base of the name, followed by an underscore and then your business name. If you have multiple Sites, please append an underscore and the Site Name to the file name. Example: orderFeed_MySite_SiteGenesis</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>orderFeed</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRProductFeedFileName">
+                <display-name xml:lang="x-default">PowerReviews Product Feed File Name</display-name>
+                <description xml:lang="x-default">Use productFeed as the base of the name, followed by an underscore and then your business name. If you have multiple Sites, please append an underscore and the Site Name to the file name. Example: productFeed_MySite_SiteGenesis</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
+                <default-value>productFeed</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PR_Sign_In">
+                <display-name xml:lang="x-default">PowerReviews Sign In Requirement</display-name>
+                <description xml:lang="x-default">Require registered customer to write reviews</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="defaultCatalogId">
+                <display-name xml:lang="x-default">Default Catalog ID For the site</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRLocalesConfigs">
+                <display-name xml:lang="x-default">PowerReviews Locale Configs</display-name>
+                <type>text</type>
+                <mandatory-flag>true</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRDefaultLocale">
+                <display-name xml:lang="x-default">PowerReviews Default Locale</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
+                <default-value>en_US</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingType">
+                <display-name xml:lang="x-default">Seller Rating Widget Type</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                <value-definition>
+                    <display xml:lang="x-default">mini</display>
+                    <value>mini</value>
+                </value-definition>
+                <value-definition>
+                    <display xml:lang="x-default">short</display>
+                    <value>short</value>
+                </value-definition>
+                <value-definition>
+                    <display xml:lang="x-default">long</display>
+                    <value>long</value>
+                </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingApiKey">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Api Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingLocalesConfig">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Locale Configs</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingMerchantGroupId">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Merchant GroupId</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingPageId">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Page Id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -5546,6 +5664,23 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="enableNGCCChat"/>
                 <attribute attribute-id="applicableBusinessHoursForNGCCChat"/>
                 <attribute attribute-id="scriptUrlNGCC"/>
+            </attribute-group>
+            <attribute-group group-id="PowerReviews">
+                <display-name xml:lang="x-default">Power Reviews</display-name>
+                <attribute attribute-id="PR_Online_Status"/>
+                <attribute attribute-id="PRApiKey"/>
+                <attribute attribute-id="PRID"/>
+                <attribute attribute-id="PRLocalesConfigs"/>
+                <attribute attribute-id="PRDefaultLocale"/>
+                <attribute attribute-id="PR_Sign_In"/>
+                <attribute attribute-id="defaultCatalogId"/>
+                <attribute attribute-id="PROrderFeedFileName"/>
+                <attribute attribute-id="PRProductFeedFileName"/>
+                <attribute attribute-id="PRSellerRatingType"/>
+                <attribute attribute-id="PRSellerRatingLocalesConfig"/>
+                <attribute attribute-id="PRSellerRatingApiKey"/>
+                <attribute attribute-id="PRSellerRatingMerchantGroupId"/>
+                <attribute attribute-id="PRSellerRatingPageId"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

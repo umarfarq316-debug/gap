@@ -1,0 +1,25 @@
+<isset name="PowerReviews" value="${require('*/cartridge/scripts/lib/libPowerReviews')}" scope="page"/>
+<isset name="libraryPowerReviews" value="${PowerReviews(request.locale)}" scope="page"/>
+<isset name="orderNo" value="${pdict.order.orderNumber}" scope="page"/>
+
+<isif condition="${libraryPowerReviews.getOnlineStatus() && !empty(libraryPowerReviews.getSellerRatingWidgetType())}">
+    <div id="pr-srw"></div>
+
+    <script src="${URLUtils.httpsStatic('/js/powerreviews/js/loader.js')}"></script>
+
+    <script type="text/javascript">
+        window.PWR_INCLUDE = true;
+        POWERREVIEWS.display.render({
+            merchant_group_id: "${libraryPowerReviews.getSellerRatingGroupId()}",
+            merchant_id: "${libraryPowerReviews.getSellerMerchantId()}",
+            page_id: "${libraryPowerReviews.getSellerRatingPageId()}",
+            locale: "${pdict.CurrentRequest.locale}",
+            srwVariant: "${libraryPowerReviews.getSellerRatingWidgetType()}",
+            api_key: "${libraryPowerReviews.getSellerRatingApiKey()}",
+            style_sheet: '${URLUtils.staticURL('/css/powerreviews.css')}',
+            components: {
+                SellerRatings: 'pr-srw'
+            }
+        });
+    </script>
+</isif>
