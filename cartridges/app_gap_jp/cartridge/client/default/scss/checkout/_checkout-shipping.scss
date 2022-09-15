@@ -152,11 +152,7 @@
         position: static;
 
         @include media-breakpoint-up(lg) {
-            padding: rem-calc(16 48 0);
-        }
-
-        .btn {
-            margin-bottom: 4.8rem;
+            padding: rem-calc(16 48 48);
         }
 
         .btn-block {
@@ -313,11 +309,20 @@
     }
 }
 
+.next-step-button-payment {
+    display: none;
+}
 
 .data-checkout-stage {
     &[data-checkout-stage="shipping"] {
         .next-step-second {
             display: none;
+        }
+
+        .ghost-state {
+            &.shipping {
+                display: none;
+            }
         }
     }
 
@@ -331,6 +336,10 @@
                 margin-top: rem-calc(16);
             }
         }
+
+        .next-step-button-payment {
+            display: block;
+        }
     }
 
     &[data-checkout-stage="placeOrder"] {
@@ -339,6 +348,10 @@
             &.order-review-step {
                 display: none;
             }
+        }
+
+        .next-step-button-payment {
+            display: block;
         }
     }
 
