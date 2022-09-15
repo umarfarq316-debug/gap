@@ -37,7 +37,7 @@ function updateWishlistIcon(response) {
     });
 }
 
-$(".gap-carousel").on("click", ".product-video, .video-play-button", function (e) {
+$(".gap-carousel, .br-carousel").on("click", ".product-video, .video-play-button", function (e) {
     e.preventDefault();
     var video = $(".product-video");
 

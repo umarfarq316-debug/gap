@@ -36,8 +36,8 @@ base.getCarouselObject = function (req) {
 
     var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
     var params = req.querystring;
-    var apiProduct = ProductMgr.getProduct(params.pid);
     var product = ProductFactory.get(params);
+    var apiProduct = ProductMgr.getProduct(product.id);
     var images = product.images["hi-res"];
 
     var carouselObjectList= [];

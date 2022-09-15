@@ -89,12 +89,12 @@
 
 .product-image {
     .video-play-button {
-        left: 34%;
-        top: 8%;
+        top: 45%;
+        left: 53%;
 
         @include media-breakpoint-down(lg) {
-            left: 36%;
-            top: 47%;
+            left: 53%;
+            top: 45%;
         }
 
         .video-play-icon {
@@ -108,4 +108,8 @@
             }
         }
     }
+}
+
+.br-carousel .product-video {
+    width: 100%;
 }

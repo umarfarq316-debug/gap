@@ -106,7 +106,8 @@
     }
 }
 
-.pdp-main-carousel {
+.pdp-main-carousel,
+.br-carousel {
     .image-video-section {
         position: relative;
     }
@@ -199,7 +200,8 @@
         top: 34%;
 
         @include media-breakpoint-down(lg) {
-            left: 31%;
+            left: 22%;
+            top: 30%;
         }
 
         .thumbnail-video-play-icon {
@@ -216,4 +218,8 @@
             }
         }
     }
+}
+
+.pdp-carousels .carousel-item {
+    position: relative;
 }
