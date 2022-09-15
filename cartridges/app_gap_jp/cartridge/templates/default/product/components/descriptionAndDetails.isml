@@ -1,3 +1,7 @@
+<hr class="hidden-sm-up">
+
+<isinclude template="product/components/reviews" />
+
 <ul id="tabs" class="nav ${brandHelper.isGAPBrand() ? 'nav-tabs product-attribute-tabs' : 'd-none'}" role="tablist">
     <li class="nav-item">
         <a id="tab-details" data-bs-target="#pane-details" aria-controls="pane-details" class="tablinks link nav-link active" role="tab" data-bs-toggle="tab" aria-selected="true">
