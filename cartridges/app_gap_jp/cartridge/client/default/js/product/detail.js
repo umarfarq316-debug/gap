@@ -57,8 +57,6 @@ module.exports = {
 
     availability: base.availability,
 
-    addToCart: base.addToCart,
-
     updateAttributesAndDetails: function () {
         $("body").on("product:statusUpdate", function (e, data) {
             var $productContainer = $(".product-detail[data-pid='" + data.id + "']");

@@ -8,12 +8,18 @@ function updateSaveLaterList(pid, qty, req) {
     var Transaction = require("dw/system/Transaction");
     var maxListSize = Site.getCurrent().getCustomPreferenceValue("saveLaterListLength");
     var cookieSaveLaterString = getSaveLaterList(req);
-    var customer = req.currentCustomer;
+    var customer = req.currentCustomer || null;
     var cookieSaveLaterList = [] ;
 
     if (empty(cookieSaveLaterString)) {
         var list = pid+"|"+qty;
-        cookieUtils.setSaveLaterList(list);
+        if (customer != null && customer.raw.externallyAuthenticated) {
+            Transaction.wrap(function () {
+                customer.raw.profile.getCustom().saveLaterList = list ;
+            });
+        } else {
+            cookieUtils.setSaveLaterList(list);
+        }
         return list;
     } else {
         var saveLaterList =[];
@@ -45,17 +51,15 @@ function updateSaveLaterList(pid, qty, req) {
             saveLaterList.push(pid+"|"+qty);
         }
 
-        if (customer.raw.externallyAuthenticated) {
+        if (customer != null && customer.raw.externallyAuthenticated) {
             Transaction.wrap(function () {
                 customer.raw.profile.getCustom().saveLaterList = saveLaterList.toString() ;
             });
-            return customer.raw.profile.getCustom().saveLaterList;
         }
         else {
             cookieUtils.setSaveLaterList(saveLaterList);
-
-            return saveLaterList.toString();
         }
+        return saveLaterList.toString();
     }
 }
 
@@ -188,13 +192,12 @@ function deleteProduct(pid, req) {
         Transaction.wrap(function () {
             customer.raw.profile.getCustom().saveLaterList = saveLaterList.toString() ;
         });
-
-        return customer.raw.profile.getCustom().saveLaterList;
+    } else {
+        cookieUtils.setSaveLaterList(saveLaterList);
     }
 
-    cookieUtils.setSaveLaterList(saveLaterList);
-
     return saveLaterList.toString();
+
 }
 
 // get the product line items html

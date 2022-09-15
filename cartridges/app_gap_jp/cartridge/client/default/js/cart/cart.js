@@ -925,7 +925,6 @@ module.exports = function () {
     base.trapChooseBonusProductModalFocus();
     base.onClosingChooseBonusProductModal();
 
-
     $("body").off("click", ".cart-delete-confirmation-btn").on("click", ".cart-delete-confirmation-btn", function (e) {
         e.preventDefault();
 
@@ -1004,4 +1003,6 @@ module.exports = function () {
             }
         });
     });
+
+    base.addToCart();
 };

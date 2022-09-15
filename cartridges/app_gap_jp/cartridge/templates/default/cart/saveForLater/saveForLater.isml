@@ -1,15 +1,17 @@
-<div class="carousel-heading">
-    <div class="carousel-title d-flex justify-content-between align-items-center">
-        <div class="col-12 position-relative text-left">
-            <h4 class="title recommendations-title">
-                <isprint value="${Resource.msg('saved.for.later', 'cart', null)}" />
-                <span class="saved-later-items-count">
-                    <isprint value="${pdict.saveLaterObjects.length}" />
-                </span>
-            </h4>
+<isif condition="${pdict.saveLaterObjects.length >= 1 }">
+    <div class="carousel-heading">
+        <div class="carousel-title d-flex justify-content-between align-items-center">
+            <div class="col-12 position-relative text-left">
+                <h4 class="title recommendations-title">
+                    <isprint value="${Resource.msg('saved.for.later', 'cart', null)}" />
+                    <span class="saved-later-items-count">
+                        <isprint value="${pdict.saveLaterObjects.length}" />
+                    </span>
+                </h4>
+            </div>
         </div>
     </div>
-</div>
+</isif>
 
 <isloop items="${pdict.saveLaterObjects}" var="saveLaterObject" status="loopstatus">
     <isinclude template="cart/saveForLater/saveLaterProductDetails" />
