@@ -34,14 +34,14 @@
             </div>
             <div class="row justify-content-center order-footer-cta-wrapper">
                 <isif condition="${pdict.orders.length > 0 && pdict.hasNextPage && pdict.nextPageLink}">
-                    <div class="col-sm-8 col-md-12 text-center mb-3 mt-2">
+                    <div class="col-sm-8 col-md-12 text-center load-more-wrapper">
                         <a href="" class="normal next-page-link no-underline text-uppercase btn btn-outline-primary no-radius">
                             <isprint value="${Resource.msg('link.load.more','account',null)}" encoding="on" />
                         </a>
                     </div>
                 </isif>
 
-                <div class="col-sm-8 col-md-12 text-center">
+                <div class="col-sm-8 col-md-12 text-center back-to-account-wrapper">
                     <a href="${URLUtils.url('Account-Show')}" class="normal">
                         <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="on" />
                     </a>

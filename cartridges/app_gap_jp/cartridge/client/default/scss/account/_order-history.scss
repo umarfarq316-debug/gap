@@ -163,21 +163,33 @@
 }
 
 .order-footer-cta-wrapper {
-    padding-top: rem-calc(56);
+    padding-top: rem-calc(8);
 
     @include media-breakpoint-up(md) {
         padding-top: rem-calc(24);
+    }
+
+    .load-more-wrapper {
+        margin-bottom: rem-calc(24);
     }
 }
 
 .order-history-page,
 .order-details-page {
-    .breadcrumbs {
+    .breadcrumbs,
+    .breadcrumb {
         margin-bottom: 0;
     }
 
     .account-main-title {
-        padding-bottom: 0;
+        padding-bottom: rem-calc(4);
+        margin-left: 0;
+        margin-top: rem-calc(16);
+        margin-bottom: rem-calc(16);
+    }
+
+    .card-summary {
+        margin-right: 0;
         margin-left: 0;
     }
 }
@@ -216,3 +228,4 @@
         }
     }
 }
+
