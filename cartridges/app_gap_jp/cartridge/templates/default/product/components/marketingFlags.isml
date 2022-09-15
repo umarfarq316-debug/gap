@@ -1,8 +1,9 @@
+<isset name="isGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="product" value="${typeof product === 'undefined' || empty(product) ? pdict.product : product}" scope="page" />
 
 <isloop items="${product.marketingFlags}" var="flag" status="loopstatus" begin="0" end="2">
     <isif condition="${flag.borderColor!='transparent' && flag.borderColor!='none'}">
-        <span class="marketing-flag" style="color: ${flag.color}; border : 1px solid ${flag.borderColor};">
+        <span class="marketing-flag ${isGAPBrand ? '' : 'flag-no-borders'}" <isif condition="${isGAPBrand}">style="color: ${flag.color}; border : 1px solid ${flag.borderColor};"</isif>>
             <isprint value="${flag.value}" encoding="on" />
         </span>
     <iselse>
