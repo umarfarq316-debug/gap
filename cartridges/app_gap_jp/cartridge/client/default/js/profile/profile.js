@@ -24,7 +24,11 @@ module.exports = {
                     if (!data.success && data.invalidFields && data.invalidFields.length > 0) {
                         formValidation($form, data);
                     } else if (!data.success && data.serviceErrorMessage) {
-                        $errorEl.html(data.serviceErrorMessage);
+                        var errorHtml = "<div class=\"alert alert-danger alert-dismissible " +
+                            "fade show\" role=\"alert\">" +
+                            "</button>" + data.serviceErrorMessage + "</div>";
+
+                        $errorEl.empty().append(errorHtml);
                     } else if (data.redirectUrl) {
                         window.location.href = data.redirectUrl;
                     }
