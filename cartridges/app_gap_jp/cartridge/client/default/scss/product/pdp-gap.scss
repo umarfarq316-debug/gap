@@ -79,6 +79,10 @@
 .product-breadcrumb {
     .breadcrumb {
         margin-left: 0;
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(16 16 0 16);
+        }
     }
 
     .tabcontent {

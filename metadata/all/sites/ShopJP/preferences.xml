@@ -333,6 +333,7 @@
                 }
             </preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
+            <preference preference-id="maxAlternateImagesPDP">7.0</preference>
         </development>
         <staging/>
         <production/>

@@ -3,7 +3,7 @@
 <div class="col-12 col-lg px-0">
     <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
         <isif condition="${brandHelper.isGAPBrand()}">
-            <div class="row g-0">
+            <div class="row product-image-container g-0">
                 <div class="thumbnails order-2 order-lg-1 col-12 col-lg-2 ${pdict.carouselObjects.length == 1 ? 'd-none': ''}">
                     <ol class="carousel-indicators" aria-hidden="true">
                         <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">

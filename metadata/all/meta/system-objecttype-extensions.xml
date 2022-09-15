@@ -5577,6 +5577,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="maxAlternateImagesPDP">
+                <display-name xml:lang="x-default">Max Alternate Images PDP</display-name>
+                <description xml:lang="x-default">Max Alternate Images PDP</description>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>7.0</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -5650,6 +5658,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
                 <attribute attribute-id="imageConfig"/>
+                <attribute attribute-id="maxAlternateImagesPDP"/>
             </attribute-group>
             <attribute-group group-id="Gaiax">
                 <display-name xml:lang="x-default">Gaiax Configurations</display-name>
