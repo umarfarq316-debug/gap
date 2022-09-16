@@ -55,7 +55,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
     // plpSubCategoryModel while showing plpProductTiles
     if (!viewData.query && result.apiProductSearch) {
-        var plpProductSearch = searchHelper.getPlpProductSearch(result.apiProductSearch);
+        var plpProductSearch = searchHelper.getPlpProductSearch(result.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
     }
@@ -85,7 +85,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     viewData.query = req.querystring.q || null;
     // plpSubCategoryModel while showing plpProductTiles
     if (!viewData.query && viewData.apiProductSearch) {
-        var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch);
+        var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
     }
