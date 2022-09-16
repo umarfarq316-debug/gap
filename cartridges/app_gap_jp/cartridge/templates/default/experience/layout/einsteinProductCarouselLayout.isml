@@ -2,20 +2,20 @@
     <isif condition="${pdict.title || (pdict.ctaText && pdict.ctaLink)}">
         <div class="container px-2 px-lg-6">
             <div class="carousel-title d-flex justify-content-between align-items-center">
-                <isif condition="${pdict.title}">
-                    <div class="col-8 col-md-6 col-lg-6">
-                        <h4>
+                <div class="col-12 col-md-12 col-lg-12 position-relative">
+                    <isif condition="${pdict.title}">
+                        <h4 class="explore-heading">
                             <isprint value="${pdict.title}" encoding="on" />
                         </h4>
-                    </div>
-                </isif>
-                <isif condition="${pdict.ctaText && pdict.ctaLink}">
-                    <div class="${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
-                        <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
-                            <isprint value="${pdict.ctaText}" encoding="on" />
-                        </a>
-                    </div>
-                </isif>
+                    </isif>
+                    <isif condition="${pdict.ctaText && pdict.ctaLink}">
+                        <div class="explore-btn ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
+                            <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                                <isprint value="${pdict.ctaText}" encoding="on" />
+                            </a>
+                        </div>
+                    </isif>
+                </div>
             </div>
         </div>
     </isif>
