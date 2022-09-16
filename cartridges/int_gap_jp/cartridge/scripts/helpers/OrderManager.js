@@ -668,8 +668,10 @@ OrderManager.prototype = {
                     continue;
                 }
 
+                var authHeader = paymentGatewayResponse.header;
                 var paymentAuthorization = paymentGatewayResponse.authorizations[0];
-                var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
+                var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
+                    ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
                 var transactionGuid = paymentAuthorization.paymentTransactionGUID;
                 var requestedAmount = paymentTransaction.amount.value;
 
