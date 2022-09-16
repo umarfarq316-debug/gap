@@ -26,6 +26,17 @@
         }
     }
 
+    .pdp-attributes-section {
+        .size-chart {
+            a {
+                color: $tundora;
+                font-size: rem-calc(14);
+                line-height: rem-calc(24);
+                font-weight: 700;
+            }
+        }
+    }
+
     .pricing-ratining-container,
     .qty-message-container {
         display: flex;

@@ -1,12 +1,12 @@
 <ul id="tabs" class="nav ${brandHelper.isGAPBrand() ? 'nav-tabs product-attribute-tabs' : 'd-none'}" role="tablist">
     <li class="nav-item">
-        <a id="tab-details" data-bs-target="#pane-details" aria-controls="pane-details" class="tablinks link nav-link active" role="tab" data-bs-toggle="tab" aria-selected="true">
-            <isprint value="${Resource.msg('label.item.details', 'product', null)}" />
+        <a id="tab-size" data-bs-target="#pane-size" aria-controls="pane-size" class="tablinks link nav-link" role="tab" data-bs-toggle="tab" aria-selected="false">
+            <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
         </a>
     </li>
     <li class="nav-item">
-        <a id="tab-size" data-bs-target="#pane-size" aria-controls="pane-size" class="tablinks link nav-link" role="tab" data-bs-toggle="tab" aria-selected="false">
-            <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
+        <a id="tab-details" data-bs-target="#pane-details" aria-controls="pane-details" class="tablinks link nav-link active" role="tab" data-bs-toggle="tab" aria-selected="true">
+            <isprint value="${Resource.msg('label.item.details', 'product', null)}" />
         </a>
     </li>
     <li class="nav-item">
@@ -83,6 +83,12 @@
                     </isif>
                 </isloop>
             </ul>
+            <!-- Size Chart -->
+            <isif condition="${product.variationAttributes && product.sizeChartId}">
+                <div class="size-chart">
+                    <isinclude template="product/components/sizeChart" />
+                </div>
+            </isif>
         </div>
     </div>
 

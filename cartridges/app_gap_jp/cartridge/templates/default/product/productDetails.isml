@@ -103,11 +103,6 @@
                 </div>
             </div>
 
-            <!-- Social Sharing Icons -->
-            <div class="row">
-                <isinclude template="product/components/socialIcons" />
-            </div>
-
             <isset name="loopState" value="${{count: 1}}" scope="page" />
             <isif condition="${brandHelper.isGAPBrand()}">
                 <div class="row">
@@ -116,6 +111,11 @@
                     </div>
                 </div>
             </isif>
+
+            <!-- Social Sharing Icons -->
+            <div class="row">
+                <isinclude template="product/components/socialIcons" />
+            </div>
 
             <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
                 <isinclude template="gaiax/gaiax"/>
