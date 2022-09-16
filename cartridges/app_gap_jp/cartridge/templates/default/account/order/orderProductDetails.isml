@@ -78,7 +78,7 @@
                                     </span>
                                 </div>
                             </isloop>
-                            <div class="order-status col-lg-12 product-container order-details-section pt-1">
+                            <div class="order-status col-lg-12 product-container order-details-section">
                                 <div class="package-shipping-status">
                                     <span class="card-info-text card-info-title">
                                         <isprint value="${Resource.msg("package.shipping.status", "order", null)}" encoding="on" />

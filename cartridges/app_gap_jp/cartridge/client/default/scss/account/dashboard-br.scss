@@ -210,3 +210,45 @@
         }
     }
 }
+
+.order-details-page {
+    .order-details-section {    
+        &.order-status {
+            .card-info-text {
+                font-weight: 400;
+                font-size: rem-calc(14);
+            }
+
+            .card-info-title {
+                font-weight: 600;
+                font-size: rem-calc(16);
+            }
+        }
+    }
+
+    .order-list-container {
+        .product-price {
+            font-weight: 600;
+        }
+    }
+
+    .card-header-custom {
+        font-weight: 400;
+    }
+
+    .card-info-group {
+        .card-info-title {
+            font-weight: 400;
+        }
+    }
+
+    .summary-section-label {
+        font-weight: 600;
+    }
+
+    .card-items-billing-address {
+        .summary-section-label {
+            font-weight: 400;
+        }
+    }
+}

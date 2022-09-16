@@ -77,6 +77,10 @@
         &.order-status {
             box-shadow: none;
             color: $davy;
+
+            @include media-breakpoint-up(md) {
+                padding-top: rem-calc(8);
+            }
         }
 
         .product-price {
@@ -103,7 +107,7 @@
     }
 
     .product-color,
-    .product-quantity,
+    .product-size,
     .product-price {
         padding-bottom: rem-calc(4);
     }
@@ -123,6 +127,12 @@
         line-height: rem-calc(16);
     }
 
+    .total-container {
+        @include media-breakpoint-down(md) {
+            box-shadow: none;
+        }
+    }
+
     .tracking-link {
         font-size: rem-calc(14);
         line-height: rem-calc(24);
@@ -140,7 +150,8 @@
 
     .order-details-paid-amount {
         font-size: rem-calc(19);
-        font-weight: rem-calc(24);
+        line-height: rem-calc(24);
+        padding-top: rem-calc(10);
     }
 
     .card-items-billing {
@@ -159,6 +170,15 @@
         .product-image {
             max-height: rem-calc(116);
         }
+    }
+
+    .attribute-name {
+        width: rem-calc(46);
+        display: inline-block;
+    }
+
+    .product-price-wrapper {
+        padding-bottom: rem-calc(8);
     }
 }
 
@@ -189,8 +209,7 @@
     }
 
     .card-summary {
-        margin-right: 0;
-        margin-left: 0;
+        margin: rem-calc(16 0);
     }
 }
 
@@ -225,6 +244,16 @@
 
         .card-note {
             font-weight: 700;
+        }
+    }
+    
+    .view-full-order {
+        .btn {
+            padding: rem-calc(12 0 8 0) !important;
+
+            &::after {
+                margin-top: rem-calc(2);
+            }
         }
     }
 }
