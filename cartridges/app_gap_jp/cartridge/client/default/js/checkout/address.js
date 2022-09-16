@@ -182,7 +182,7 @@ module.exports = {
                 $option.prop("selected", "selected");
                 $el.parents("[data-address-mode]").attr("data-address-mode", "new");
                 // Hide Address selector Div
-                $(".addressSelector").hide();
+                $(".addressSelector:not(.billingState)").hide();
                 $("#billingLabel").hide();
             } else {
                 // Handle shipping address case

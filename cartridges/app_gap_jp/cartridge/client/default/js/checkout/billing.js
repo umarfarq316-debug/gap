@@ -308,7 +308,7 @@ module.exports = {
     },
 
     selectBillingAddress: function () {
-        $(".payment-form .addressSelector").on("change", function () {
+        $(".payment-form .addressSelector:not(.billingState)").on("change", function () {
             var form = $(this).parents("form");
             var selectedOption = $("option:selected", this);
 
