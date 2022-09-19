@@ -5848,6 +5848,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                         <display xml:lang="x-default">Germany</display>
                         <value>DE</value>
                     </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Japan</display>
+                        <value>JP</value>
+                    </value-definition>
                 </value-definitions>
             </attribute-definition>
             <attribute-definition attribute-id="creationDate"/>
@@ -5933,6 +5937,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="storeType">
+                <display-name xml:lang="x-default">storeType</display-name>
+                <description xml:lang="x-default">Store type (e.g., Gap Specialty or Gap Outlet / Banana Republic Specialty or Banana Republic Factory Store)</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="storecloseflag">
                 <display-name xml:lang="x-default">storecloseflag</display-name>
                 <description xml:lang="x-default">storecloseflag</description>
@@ -5991,6 +6004,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="brand"/>
                 <attribute attribute-id="storecloseflag"/>
                 <attribute attribute-id="store-specialty"/>
+                <attribute attribute-id="storeType"/>
+                <attribute attribute-id="storespecialhrs"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
