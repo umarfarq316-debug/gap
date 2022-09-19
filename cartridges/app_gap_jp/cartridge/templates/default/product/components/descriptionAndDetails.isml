@@ -19,6 +19,38 @@
 <isset name="attributes" value="${pdict.product.attributes}" scope="page" />
 <!-- Tab content -->
 <div id="content" class="${brandHelper.isGAPBrand() ? 'tab-content' : 'tabs-br'}" role="tablist">
+    <div id="pane-size" class="tab-pane fade show" role="tabpanel" aria-labelledby="size-tab">
+        <div class="card-header" role="tab" id="heading-size">
+            <h5 class="mb-0">
+                <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="false" aria-controls="collapse-size" class="tablinks mobile-collapsible">
+                    <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
+                </a>
+            </h5>
+        </div>
+        <div id="collapse-size" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
+            <h3>
+                <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
+            </h3>
+            <ul>
+                <isloop items="${attributes.size}" var="size" status="loopstatus">
+                    <isif condition="${size != null && typeof(size) == "object"}">
+                        <isloop items="${size}" var="size" status="loopstatus">
+                            <li>
+                                <isprint value="${size}" encoding="on" />
+                            </li>
+                        </isloop>
+                    <iselse>
+                        <isif condition="${size != null}">
+                            <li>
+                                <isprint value="${size}" encoding="on" />
+                            </li>
+                        </isif>
+                    </isif>
+                </isloop>
+            </ul>
+        </div>
+    </div>
+
     <div id="pane-details" class="tab-pane fade show ${brandHelper.isGAPBrand() ? 'active' : ''}" role="tabpanel" aria-labelledby="details-tab">
         <div class="card-header" role="tab" id="heading-details">
             <h5 class="mb-0">
@@ -50,38 +82,6 @@
                 <li>
                     <isprint value="${Resource.msgf('product.id.prefix', 'product', null, product.id)}" />
                 </li>
-            </ul>
-        </div>
-    </div>
-
-    <div id="pane-size" class="tab-pane fade show" role="tabpanel" aria-labelledby="size-tab">
-        <div class="card-header" role="tab" id="heading-size">
-            <h5 class="mb-0">
-                <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="false" aria-controls="collapse-size" class="tablinks mobile-collapsible">
-                    <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
-                </a>
-            </h5>
-        </div>
-        <div id="collapse-size" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
-            <h3>
-                <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
-            </h3>
-            <ul>
-                <isloop items="${attributes.size}" var="size" status="loopstatus">
-                    <isif condition="${size != null && typeof(size) == "object"}">
-                        <isloop items="${size}" var="size" status="loopstatus">
-                            <li>
-                                <isprint value="${size}" encoding="on" />
-                            </li>
-                        </isloop>
-                    <iselse>
-                        <isif condition="${size != null}">
-                            <li>
-                                <isprint value="${size}" encoding="on" />
-                            </li>
-                        </isif>
-                    </isif>
-                </isloop>
             </ul>
             <!-- Size Chart -->
             <isif condition="${product.variationAttributes && product.sizeChartId}">
