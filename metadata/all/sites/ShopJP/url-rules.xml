@@ -25,6 +25,7 @@
     <pipeline-aliases xml:lang="x-default">
         <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
         <pipeline-alias pipeline="Login-OAuthGuestReentry">oauthGuestreentry</pipeline-alias>
+        <pipeline-alias pipeline="Account-DoSetNewPassword">resetpassword</pipeline-alias>
     </pipeline-aliases>
     <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>false</pipeline-perform-redirect>
@@ -41,4 +42,3 @@
         <content-value-identifier>crefv</content-value-identifier>
     </search-refinement-url-settings>
 </url-rules>
-

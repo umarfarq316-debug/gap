@@ -6,6 +6,10 @@
 
 var server = require("server");
 server.extend(module.superModule);
+
+var Resource = require("dw/web/Resource");
+var URLUtils = require("dw/web/URLUtils");
+
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
@@ -46,7 +50,6 @@ server.prepend("Header", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
-    var URLUtils = require("dw/web/URLUtils");
     var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var contentHelper = require("*/cartridge/scripts/helpers/content");
@@ -100,8 +103,6 @@ server.replace(
     csrfProtection.validateAjaxRequest,
     function (req, res, next) {
         var CustomerMgr = require("dw/customer/CustomerMgr");
-        var Resource = require("dw/web/Resource");
-        var URLUtils = require("dw/web/URLUtils");
 
         var formErrors = require("*/cartridge/scripts/formErrors");
 
@@ -213,8 +214,6 @@ server.replace(
     userLoggedIn.validateLoggedIn,
     consentTracking.consent,
     function (req, res, next) {
-        var Resource = require("dw/web/Resource");
-        var URLUtils = require("dw/web/URLUtils");
         var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
         var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
@@ -279,8 +278,6 @@ server.replace(
     csrfProtection.validateAjaxRequest,
     function (req, res, next) {
         var Transaction = require("dw/system/Transaction");
-        var URLUtils = require("dw/web/URLUtils");
-        var Resource = require("dw/web/Resource");
         var CustomerMgr = require("dw/customer/CustomerMgr");
         var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
@@ -358,6 +355,7 @@ server.replace(
         return next();
     }
 );
+
 /**
  * Account-SavePassword : The Account-SavePassword endpoint is the endpoit that handles changing the shopper's password
  * @name Base/Account-SavePassword
@@ -378,8 +376,6 @@ server.replace(
     server.middleware.https,
     csrfProtection.validateAjaxRequest,
     function (req, res, next) {
-        var Resource = require("dw/web/Resource");
-        var URLUtils = require("dw/web/URLUtils");
 
         var formErrors = require("*/cartridge/scripts/formErrors");
 
@@ -463,6 +459,178 @@ server.replace(
  */
 server.get("ShowPasswordSuccess", server.middleware.https, consentTracking.consent, function (req, res, next) {
     res.render("account/passwordSuccessPage");
+
+    next();
+});
+
+/**
+ * Account-PasswordResetEmail : The Account-PasswordResetEmail endpoint is the endpoint that gets hit once the shopper has clicked forgot password and has submitted their email address to request to reset their password
+ * @name Base/Account-PasswordResetEmail
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {querystringparameter} - mobile - a flag determining whether or not the shopper is on a mobile sized screen
+ * @param {httpparameter} - loginEmail - Input field, the shopper's email address
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.post("PasswordResetEmail", server.middleware.https, function (req, res, next) {
+    var profileServices = require("*/cartridge/scripts/services/ProfileServices");
+    var emailHelpers = require("*/cartridge/scripts/helpers/emailHelpers");
+
+    var email = req.form.loginEmail;
+    var errorMsg;
+    var mobile = req.querystring.mobile;
+    var receivedMsgHeading = Resource.msg("label.forgot.password.received", "account", null);
+    var receivedMsgBody = Resource.msgf("msg.forgot.password.received", "account", null, email);
+    var buttonText = Resource.msg("button.forgot.password.received", "account", null);
+    var returnUrl = URLUtils.url("Login-Show").toString();
+
+    if (email && emailHelpers.validateEmail(email)) {
+
+        var triggeredEmailResponse = profileServices.sendPasswordResetEmail(email);
+        if (!triggeredEmailResponse.error) {
+            res.json({
+                success: true,
+                receivedMsgHeading: receivedMsgHeading,
+                receivedMsgBody: receivedMsgBody,
+                buttonText: buttonText,
+                mobile: mobile === "true",
+                returnUrl: returnUrl
+            });
+        } else {
+            errorMsg = Resource.msg("error.message.passwordreset", "login", null);
+            res.json({
+                fields: {
+                    loginEmail: errorMsg
+                }
+            });
+        }
+    } else {
+        errorMsg = Resource.msg("error.message.required", "login", null);
+        res.json({
+            fields: {
+                loginEmail: errorMsg
+            }
+        });
+    }
+    next();
+});
+
+/**
+ * Account-DoSetNewPassword : The Account-DoSetNewPassword endpoint renders the page that displays the password reset form
+ * @name Base/Account-DoSetNewPassword
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - consentTracking.consent
+ * @param {httpparameter} - token - SFRA utilizes this token to retrieve the shopper
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - post
+ */
+server.replace("DoSetNewPassword",
+    server.middleware.https,
+    consentTracking.consent,
+    function (req, res, next) {
+        var passwordForm = server.forms.getForm("newPasswords");
+
+        var profileServices = require("*/cartridge/scripts/services/ProfileServices");
+        var validationResult = profileServices.validatePasswordResetLink(req);
+
+        var oneTimeCode = validationResult.response.tempPassword;
+        var externalCustomerId = validationResult.response.externalCustomerId;
+
+        req.session.privacyCache.set("externalCustomerId", externalCustomerId);
+        req.session.privacyCache.set("prl", req.querystring.prl);
+
+        res.render("account/password/newPassword", {
+            isValidResetLink: !validationResult.error,
+            oneTimeCode: oneTimeCode,
+            passwordForm: passwordForm
+        });
+
+        next();
+    }
+);
+
+/**
+ * Account-SaveNewPassword : The Account-SaveNewPassword endpoint handles resetting a shoppers password. This is the last step in the forgot password user flow. (This step does not log the shopper in.)
+ * @name Base/Account-SaveNewPassword
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {httpparameter} - token - SFRA utilizes this token to retrieve the shopper
+ * @param {httpparameter} - dwfrm_newPasswords_newpassword - Input field for the shopper's new password
+ * @param {httpparameter} - dwfrm_newPasswords_newpasswordconfirm  - Input field to confirm the shopper's new password
+ * @param {httpparameter} - save - unutilized param
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - post
+ */
+server.replace("SaveNewPassword", server.middleware.https, function (req, res, next) {
+    var formErrors = require("*/cartridge/scripts/formErrors");
+
+    var passwordForm = server.forms.getForm("newPasswords");
+    // Token used to be a query parameter, now it's in the body. Support both.
+    var token = req.form.token || req.querystring.Token;
+
+    if (passwordForm.newpassword.value !== passwordForm.newpasswordconfirm.value) {
+        passwordForm.valid = false;
+        passwordForm.newpassword.valid = false;
+        passwordForm.newpasswordconfirm.valid = false;
+        passwordForm.newpasswordconfirm.error =
+            Resource.msg("error.message.mismatch.newpassword", "forms", null);
+    }
+
+    if (passwordForm.valid) {
+        var result = {
+            newPassword: passwordForm.newpassword.value,
+            newPasswordConfirm: passwordForm.newpasswordconfirm.value,
+            token: token,
+            passwordForm: passwordForm,
+            externalCustomerId: req.session.privacyCache.get("externalCustomerId")
+        };
+
+        res.setViewData(result);
+
+        this.on("route:BeforeComplete", function (_req, _res) {
+            var profileServices = require("*/cartridge/scripts/services/ProfileServices");
+
+            var formInfo = res.getViewData();
+            var resetLink = _req.session.privacyCache.get("prl");
+            var redirectLink = URLUtils.url("Account-ShowPasswordSuccess").toString();
+            var serviceErrorMessage = "";
+
+            var status = profileServices.setNewPassword(
+                formInfo.externalCustomerId,
+                formInfo.token,
+                formInfo.newPassword
+            );
+
+            if (status.error) {
+                var contentHelper = require("*/cartridge/scripts/helpers/content");
+                serviceErrorMessage =  status.serviceUnavailable ? contentHelper.getUnavailableServiceErrorMessage() : serviceErrorMessage;
+                redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
+            }
+
+            // clear reset link hash from privacy cache and clears session form
+            _req.session.privacyCache.set("prl", null);
+            passwordForm.clear();
+
+            res.json({
+                success: true,
+                redirectUrl: redirectLink,
+                serviceErrorMessage: serviceErrorMessage
+            });
+        });
+    } else {
+        res.json({
+            success: false,
+            fields: formErrors.getFormErrors(passwordForm)
+        });
+    }
 
     next();
 });

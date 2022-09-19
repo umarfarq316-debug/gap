@@ -35,6 +35,9 @@ module.exports = {
     CREDIT_CARDS_SERVICE_ENDPOINT: "/credit-cards",
     PAYMENT_TRANSACTION_SEARCH_ENDPOINT: "auth/search",
     REVOKE_TOKEN_SERVICE_ENDPOINT: "/revoke_token",
+    PASSWORD_RESET_EMAIL_ENDPOINT: "password-reset-link",
+    PASSWORD_RESET_VALIDATION_ENDPOINT: "validate?prl=",
+    PASSWORD_RESET_SAVE_ENDPOINT:"passwd",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

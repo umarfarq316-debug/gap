@@ -1,4 +1,5 @@
 "use strict";
+/*global request*/
 
 // API Includes
 const Logger = require("dw/system/Logger");
@@ -8,6 +9,16 @@ const APIConstants = require("*/cartridge/scripts/APIConstants");
 const brandHelper = require("*/cartridge/scripts/helpers/brand");
 const preferences = require("*/cartridge/scripts/helpers/preference");
 const JSONHelper = require("*/cartridge/scripts/helpers/json");
+var Enums = require("*/cartridge/scripts/helpers/enum");
+var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
+var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var AuthHelper = require("*/cartridge/scripts/login/auth");
+
+var brandCodeMap = preferences.getValue("brandCodeMap");
+var brandCodes = JSONHelper.parse(brandCodeMap);
+var activeBrandID = brandHelper.getActiveBrandId();
+var currentBrandCode = brandCodes[activeBrandID] || Enums.Brand.BRAND_CODE_DEFAULT;
+var marketCode = preferences.getValue("countryCode").value;
 
 /**
  * This method builds the HTTP call to get profile service and returns the user profile
@@ -15,7 +26,6 @@ const JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @returns {Object}
  */
 function getUserProfile() {
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
     var accessToken = AuthHelper.getOAuthAccessToken();
 
     // Checks the auth object and prevents the HTTP call if auth object or token is empty
@@ -41,10 +51,6 @@ function getUserProfile() {
  * @returns {Object}
  */
 function updateUserProfile(profileObj) {
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
-    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
-    var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
-
     try {
         var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CUSTOMER_POST_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
@@ -80,11 +86,6 @@ function updateUserProfile(profileObj) {
  * @returns {Object}
  */
 function updateEmailAddress(emailAddress) {
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
-    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
-    var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
-    var activeBrandID = brandHelper.getActiveBrandId();
-    var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
 
     try {
         var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CUSTOMER_POST_SERVICE);
@@ -104,7 +105,7 @@ function updateEmailAddress(emailAddress) {
             .send({
                 body: {
                     newEmailAddress: emailAddress,
-                    brandCode: brandCodeMap[activeBrandID]
+                    brandCode: brandCodes[activeBrandID]
                 }
             });
     } catch (err) {
@@ -124,10 +125,6 @@ function updateEmailAddress(emailAddress) {
  * @returns {Object}
  */
 function updateUserPassword(result) {
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
-    var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
-    var activeBrandID = brandHelper.getActiveBrandId();
-    var brandCodeMap = JSONHelper.parse(preferences.getValue("brandCodeMap"));
     var locale = require("dw/system/Site").getCurrent().defaultLocale;
 
     try {
@@ -143,7 +140,7 @@ function updateUserPassword(result) {
                 body: {
                     oldPassword: result.currentPassword,
                     newPassword: result.newPassword,
-                    brandCode: brandCodeMap[activeBrandID],
+                    brandCode: brandCodes[activeBrandID],
                     locale: locale
                 }
             });
@@ -157,9 +154,133 @@ function updateUserPassword(result) {
     }
 }
 
+/**
+ * Submits a request to Gap Services to send a password reset email
+ * @param {String} email
+ * @returns {Object} Http Response
+ */
+function sendPasswordResetEmail(email) {
+    try {
+        var URLUtils = require("dw/web/URLUtils");
+
+        var resetLinkRequest = GapServicesManager.post(APIConstants.CUSTOMER_CREDENTIALS)
+            .setPath(APIConstants.PASSWORD_RESET_EMAIL_ENDPOINT)
+            .setHeaders(getStandardRequestHeader())
+            .send({
+                body: {
+                    emailAddress: email,
+                    redirectURL: URLUtils.https("Account-DoSetNewPassword").toString(),
+                    brandCode: currentBrandCode,
+                    marketCode: marketCode,
+                    locale: request.locale
+                }
+            });
+
+        return resetLinkRequest;
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
+
+        return {
+            error: true,
+            message: err.toString()
+        };
+    }
+}
+
+/**
+ * Validates the password reset link sent to the customer
+ * @param {SfraRequest} req
+ * @returns {Object} Http Response
+ */
+function validatePasswordResetLink(req) {
+    try {
+        var prl = req.querystring.prl;
+
+        var result = GapServicesManager.get(APIConstants.CUSTOMER_CREDENTIALS)
+            .setPath(APIConstants.PASSWORD_RESET_VALIDATION_ENDPOINT + prl)
+            .setHeaders(getStandardRequestHeader())
+            .send({});
+
+        return {
+            error: result.error,
+            response: result.parseJSON()
+        };
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
+
+        return {
+            error: err,
+            response: null
+        };
+    }
+}
+
+/**
+ * Saves the new password of the customer to the Gap profile systems
+ * @param {String} externalCustomerID
+ * @param {String} oneTimeCode
+ * @param {String} newPassword
+ * @returns {Object}
+ */
+function setNewPassword(externalCustomerID, oneTimeCode, newPassword) {
+    try {
+        var result = GapServicesManager.put(APIConstants.CUSTOMER_CREDENTIALS)
+            .setPath(externalCustomerID + "/" + APIConstants.PASSWORD_RESET_SAVE_ENDPOINT)
+            .setHeaders(getStandardRequestHeader())
+            .send({
+                body: {
+                    onetimeCode: oneTimeCode,
+                    newPassword: newPassword,
+                    brandCode: currentBrandCode,
+                    locale: request.locale
+                }
+            });
+
+        var serviceUnavailable = false;
+
+        if (result.error) {
+            var errorCodeList = [2, 9, 24, 25, 27, 60]; // known error codes
+            var resultError = JSONHelper.parse(result.error.message);
+
+            // checks if no error code available or error code is not in the list of known error codes
+            // if so then assume service is down or unavailable
+            if (empty(resultError.errorCode) || resultError.errorCode && errorCodeList.indexOf(resultError.errorCode) == -1) {
+                serviceUnavailable = true;
+            }
+        }
+
+        return {
+            error: result.error,
+            response: result.parseJSON(),
+            serviceUnavailable: serviceUnavailable
+        };
+    } catch (err) {
+        Logger.error(err.message + " : " + err.stack);
+
+        return {
+            error: err,
+            response: null,
+            serviceUnavailable: false
+        };
+    }
+}
+
+// Returns the standard API headers
+// @private
+function getStandardRequestHeader() {
+    return {
+        "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+        "Accept": APIConstants.CONTENT_TYPE_JSON,
+        "ApiKey": preferences.getValue("gapApigeeApiKey")
+    };
+}
+
 module.exports = {
     getUserProfile: getUserProfile,
     updateUserProfile: updateUserProfile,
     updateEmailAddress: updateEmailAddress,
-    updateUserPassword: updateUserPassword
+    updateUserPassword: updateUserPassword,
+    sendPasswordResetEmail: sendPasswordResetEmail,
+    validatePasswordResetLink: validatePasswordResetLink,
+    setNewPassword: setNewPassword
 };
