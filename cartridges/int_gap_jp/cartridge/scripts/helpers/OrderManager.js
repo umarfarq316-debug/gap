@@ -320,7 +320,11 @@ OrderManager.prototype = {
 
             var lineCharge = this.getLineCharge(pli);
             var currentPriceValue = Math.floor(pli.price.decimalValue.multiply(100) / pli.quantityValue) / 100;
-            var currentPrice = new Money(currentPriceValue, currencyCode);
+            var unitTax = Math.floor(pli.getTax().decimalValue.multiply(100) / pli.quantityValue) / 100;
+            var uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
+            var taxAmount = new Money(unitTax, currencyCode);
+            var currentPrice = new Money(currentPriceValue, currencyCode).subtract(taxAmount);
+            var taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
 
             return {
                 currentPrice: formatUtil.formatMoneyValue(currentPrice),
@@ -332,9 +336,11 @@ OrderManager.prototype = {
                     chargeName: this.pricingAttr.CHARGE_CATEGORY_PRICE,
                     taxName: this.pricingAttr.TAX_TYPE_VAT,
                     taxPercentage: (pli.getTaxRate() * 100),
-                    unitTaxAmount: formatUtil.formatMoneyValue(pli.getTax()),
-                    unitTaxableAmount: formatUtil.formatMoneyValue(pli.getTaxBasis()),
-                    unitTaxAmountInLocalCurrency: formatUtil.formatMoneyValue(pli.getTax())
+                    unitTaxAmount: formatUtil.formatMoneyValue(taxAmount),
+                    unitTaxableAmount: formatUtil.formatMoneyValue(taxBasisAmount),
+                    unitTaxAmountInLocalCurrency: formatUtil.formatMoneyValue(taxAmount),
+                    localCurrencyCode: currencyCode.toString(),
+                    localCurrencyConversionRate: 1
                 }]
             };
 
@@ -464,11 +470,10 @@ OrderManager.prototype = {
 
         try {
             var apiOrder = this.dwOrder;
-            var shippingCharge = formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalPrice());
 
             // Shipping Charge
             headerPrice.headerCharges = [{
-                chargeAmount: shippingCharge,
+                chargeAmount: formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalNetPrice()),
                 chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
                 chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE
             }];
@@ -484,7 +489,7 @@ OrderManager.prototype = {
                         taxName: thisObj.pricingAttr.TAX_TYPE_VAT,
                         taxAmount: formatUtil.formatMoneyValue(shippingLineItem.tax),
                         taxPercentage: 0.00,
-                        taxableAmount: formatUtil.formatMoneyValue(shippingLineItem.adjustedPrice)
+                        taxableAmount: formatUtil.formatMoneyValue(shippingLineItem.adjustedNetPrice)
                     });
                 }
             }
