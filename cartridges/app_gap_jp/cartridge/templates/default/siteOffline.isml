@@ -1,0 +1,11 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isinclude template="/components/modules" sf-toolkit="off" />
+<head>
+    <isinclude template="/common/htmlHead" />
+</head>
+<body>
+    <isset name="offlineBanner" value="${require("dw/content/ContentMgr").getContent('site-offline-banner')}" scope="page" />
+    <isif condition="${offlineBanner.custom.body}">
+        <isprint value="${offlineBanner.custom.body}" encoding="off" />
+    </isif>
+</body>

@@ -12375,4 +12375,22 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             </custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="site-offline-banner">
+        <display-name xml:lang="x-default">Site Offline Banner</display-name>
+        <online-flag>false</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h1&gt;Site is Offline&amp;nbsp;&lt;/h1&gt;&#13;
+&#13;
+&lt;h1&gt;&lt;br /&gt;&#13;
+We are undergoing Maintenance&amp;nbsp;&lt;/h1&gt;&#13;
+&#13;
+&lt;h2&gt;&lt;br /&gt;&#13;
+will be back soon !!&lt;/h2&gt;&#13;
+&#13;
+&lt;h2&gt;&lt;br /&gt;&#13;
+&amp;nbsp;&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
 </library>
