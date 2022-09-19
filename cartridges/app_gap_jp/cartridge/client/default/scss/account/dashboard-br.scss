@@ -209,6 +209,15 @@
             padding-top: rem-calc(4);
         }
     }
+
+    .view-full-order {
+        .btn {
+            &::after {
+                height: rem-calc(18);
+                margin-top: rem-calc(2);
+            }
+        }
+    }
 }
 
 .order-details-page {
