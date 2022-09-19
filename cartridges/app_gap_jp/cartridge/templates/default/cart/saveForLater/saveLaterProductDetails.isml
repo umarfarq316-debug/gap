@@ -20,7 +20,9 @@
                     <div class="item-attributes col-sm-7 d-flex flex-column justify-content-between">
                         <div class="product-details-wrapper">
                             <p class="line-item-name product-name">
-                                <isprint value="${product.productName}" />
+                                <a href="${product.PDPUrl}">
+                                    <isprint value="${product.productName}" />
+                                </a>
                             </p>
 
                             <!-- Attributes and Quantity -->

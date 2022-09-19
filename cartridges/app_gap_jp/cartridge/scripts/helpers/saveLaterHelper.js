@@ -153,6 +153,7 @@ function getSaveLaterObject(req) {
             url = urlHelper.appendQueryParams(baseUrl, urlParams);
             var params = {pid:pid};
             var product = ProductFactory.get(params);
+            product.PDPUrl = URLUtils.url("Product-Show", "pid", pid).toString();
             saveLaterObject.push({product:product, qty: { value : getPidOrQty(cookieSaveLaterList[i]).qty, url : url, selected : true}});
         }
 
