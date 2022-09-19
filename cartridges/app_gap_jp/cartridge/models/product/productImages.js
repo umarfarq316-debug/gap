@@ -1,6 +1,8 @@
 "use strict";
 
 var collections = require("*/cartridge/scripts/util/collections");
+var URLUtils = require("dw/web/URLUtils");
+var Resource = require("dw/web/Resource");
 
 /**
  * @constructor
@@ -44,6 +46,23 @@ function Images(product, imageConfig) {
                 };
             });
         }
+
+        // Default image for the product is added if image of particular type is not configured
+        if (Object.keys(result).length === 0 && (type == "hi-res" || type == "small")) {
+            var productModel =  typeof product.master === "object" ? product.master : product;
+
+            if ("brand" in productModel) {
+                var brand = productModel.brand == Resource.msg("global.brand.gap", "common", null) ? "GP":"BR";
+
+                result = [{
+                    alt: "name" in productModel ? productModel.name : "",
+                    url: URLUtils.staticURL("/images/product/" + (brand) + ".svg").toString(),
+                    title: "name" in productModel ? productModel.name : "",
+                    index: "0"
+                }];
+            }
+        }
+
         this[type] = result;
     }, this);
 }
