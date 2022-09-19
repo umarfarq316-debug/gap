@@ -418,6 +418,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enablePageDesignerTemplate">
+                <display-name xml:lang="x-default">Enable Page Designer Template</display-name>
+                <description xml:lang="x-default">Enable this flag if the Page Designer template needs to be configured for subcategories of L1.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="headerMenuBanner">
                 <display-name xml:lang="x-default">Header Menu Banner</display-name>
                 <type>html</type>
@@ -653,6 +660,7 @@
             </attribute-group>
             <attribute-group group-id="customAttributes">
                 <display-name xml:lang="x-default">Custom</display-name>
+                <attribute attribute-id="enablePageDesignerTemplate"/>
                 <attribute attribute-id="sizeChartID"/>
                 <attribute attribute-id="showInMenu"/>
                 <attribute attribute-id="enableCompare"/>
