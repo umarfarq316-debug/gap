@@ -156,6 +156,7 @@ function getOriginAddress() {
  */
 function getLineItems(lineItemCtnr) {
     var shipments = lineItemCtnr.shipments;
+    var currencyCode = lineItemCtnr.currencyCode;
     var itemsJson = [];
 
     // Break out by shipments to capture non-exempt shipping costs by shipping method
@@ -163,15 +164,39 @@ function getLineItems(lineItemCtnr) {
         var shipment = shipments[n];
         var productLineItems = shipment.productLineItems;
         var productLineItemsCount = productLineItems.length;
+        var taxableShippingPrice = new Money(0, currencyCode);
+        var shipmentMerchandisePrice = shipment.adjustedMerchandizeTotalPrice;
+        var productLineItemShippingSum = new Money(0, currencyCode);
+
+        if (shipment.shippingMethod != null && shipment.shippingMethod.taxClassID != "exempt") {
+            taxableShippingPrice = shipment.adjustedShippingTotalPrice;
+            Logger.info("shipping method tax class != exempt, setting taxable shipping price to {0}", taxableShippingPrice);
+        }
 
         // Iterating product line items
         for (var i = 0; i < productLineItemsCount; i++) {
             var productLineItem = productLineItems[i];
+            var quantity = productLineItem.quantityValue;
+
+            // prorate shipping at line item level (split among line items by line item price vs total price)
+            var productLineItemShipping = new Money(Math.floor((productLineItem.adjustedPrice / shipmentMerchandisePrice) * taxableShippingPrice * 100) / 100, currencyCode);
+
+            // handle rounding errors for line-item level shipping
+            if (i == shipment.productLineItems.length - 1) {
+                productLineItemShipping = taxableShippingPrice.subtract(productLineItemShippingSum);
+            }
+
+            productLineItemShippingSum = productLineItemShippingSum.add(productLineItemShipping);
+
+            var shippingPortion = Math.floor(productLineItemShipping * 100 / quantity) / 100;
+            var shippingPortionIncr = productLineItemShipping - shippingPortion * quantity;
+
             var item = {};
 
             item.userDefinedId = productLineItem.UUID;
             item.skuNumber = productLineItem.productID;
-            item.quantity = productLineItem.quantityValue;
+            item.proratedShippingCharge = (shippingPortion + shippingPortionIncr) * quantity;
+            item.quantity = quantity;
             item.taxCode = productLineItem.product.taxClassID;
             item.price = productLineItem.getProratedPrice().value;
 
@@ -228,10 +253,11 @@ function getTaxSummary(resultObject) {
  * @param {Object} taxSummary - The tax summary object.
  */
 function setTaxes(basket, taxSummary) {
+    var currencyCode = basket.currencyCode;
     var taxes = [];
+    var totalShippingTax = new Money(0, currencyCode);
     var collections = require("*/cartridge/scripts/util/collections");
     var shipments = basket.getShipments();
-    var currencyCode = Site.getCurrent().getDefaultCurrency();
 
     collections.forEach(shipments, function (shipment) {
         var lineItems = shipment.getAllLineItems();
@@ -240,6 +266,9 @@ function setTaxes(basket, taxSummary) {
             var taxObject = taxSummary[lineItem.UUID.toString()];
             if (taxObject) {
                 var productLineItemTax = new Money(taxObject.itemTax, currencyCode);
+                var productLineItemShippingTax = new Money(taxObject.shippingTax, currencyCode);
+
+                totalShippingTax = totalShippingTax.add(productLineItemShippingTax);
 
                 // Add updated tax to lineitem
                 lineItem.updateTaxAmount(productLineItemTax);
@@ -249,6 +278,24 @@ function setTaxes(basket, taxSummary) {
 
             Logger.debug("Vertex returned Tax: {0} for Line Item {1} with Tax Class {2} and Tax Rate {3}", productLineItemTax, lineItem.lineItemText, lineItem.taxClassID, lineItem.taxRate);
         });
+
+        // Add tax to shipping lineitems or exempt.
+        if (shipment.shippingMethod.taxClassID == "exempt") {
+            collections.forEach(shipment.shippingLineItems, function (shippingLineItem) {
+                shippingLineItem.updateTaxAmount(new Money(0, currencyCode));
+            });
+        } else {
+            var shippingLines = shipment.shippingLineItems;
+            var shippingLinesCount = shippingLines.length;
+            var shippingLinesTaxPortion = new Money(Math.floor(totalShippingTax * 100 / shippingLinesCount) / 100, currencyCode);
+            var shippingLinesTaxPortionIncr = new Money(totalShippingTax - shippingLinesTaxPortion * shippingLinesCount, currencyCode);
+
+            for (var k = 0; k < shippingLinesCount; k++) {
+                // prorate shipping tax at shipping line level (split by share of total shipping price)
+                var lineShippingTax = shippingLinesTaxPortion.add(shippingLinesTaxPortionIncr);
+                shippingLines[k].updateTaxAmount(lineShippingTax);
+            }
+        }
     });
 
     return taxes;
