@@ -37,19 +37,30 @@ server.extend(module.superModule);
  * @param {serverfunction} - post
  */
 server.append("SubmitPayment", function (req, res, next) {
+    var BasketMgr = require("dw/order/BasketMgr");
+
+    var billingForm = server.forms.getForm("billing");
+    var viewData = res.getViewData();
+
+    // Basket data
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var billingAddress = currentBasket.billingAddress;
+    var shippingAddress = currentBasket.defaultShipment.shippingAddress;
+
+    if (empty(viewData.phone.value)) {
+        var formPhone = billingForm.addressFields.phone.value;
+        var phoneNumber = formPhone ? formPhone : shippingAddress.phone;
+        viewData.phone =  { value: phoneNumber };
+    }
+
+    res.setViewData(viewData);
+
     this.on("route:BeforeComplete", function () {
-        var BasketMgr = require("dw/order/BasketMgr");
         var Transaction = require("dw/system/Transaction");
         var PaymentInstrument = require("dw/order/PaymentInstrument");
         var creditCardHelper = require("*/cartridge/scripts/helpers/CreditCardHelper");
 
-        // Basket data
-        var currentBasket = BasketMgr.getCurrentBasket();
-        var billingAddress = currentBasket.billingAddress;
-        var shippingAddress = currentBasket.defaultShipment.shippingAddress;
-
         // Gets the address verification status from billing address form
-        var billingForm = server.forms.getForm("billing");
         var addressVerified = billingForm.addressFields.verified.checked;
 
         // checks if the billing address is equivalent to the shipping address,
