@@ -36,7 +36,7 @@
     <isif condition="${isNGCCChatEnabled}">
         <isset name="scriptUrlNGCC" value="${require("*/cartridge/scripts/helpers/preference").getValue('scriptUrlNGCC')}" scope="page" />
         <script type="text/javascript" src="${scriptUrlNGCC}"></script>
-        <isinclude template="chatbot/chatbotNGCCScript.isml"/>
+        <isinclude url="${URLUtils.url('NGCC-renderNGCCScript', 'currentRequest', request.httpPath)}"/>
     </isif>
 
     <isif condition="${IsGAPBrand}">

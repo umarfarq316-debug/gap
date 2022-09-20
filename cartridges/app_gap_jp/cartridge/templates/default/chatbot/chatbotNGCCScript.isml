@@ -1,4 +1,4 @@
-<isset name="NGCCConfig" value="${require('*/cartridge/scripts/helpers/chatbotNGCCHelper').getNGCCConfigData()}" scope="page" />
+<isset name="NGCCConfig" value="${pdict.NGCCConfig}" scope="page" />
 
 <script >
     // Loads a javascript file with a callback

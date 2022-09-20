@@ -1,16 +1,19 @@
 "use strict";
 
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 /**
 * Creates configuration data for NGCC chatbot
 * @return {Object} - Configuration Data
 */
-function getNGCCConfigData() {
+function getNGCCConfigData(path) {
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
     var userProfile = profileHelper.getUserProfile().profileInfo;
 
     var configData = {};
-    configData.chatEnabled = checkApplicableBusinessHours();
+    var isApplicableBussinessHours = checkApplicableBusinessHours();
+    var isChatbotInititated = checkChatbotInitiated(path);
+    configData.chatEnabled = (isApplicableBussinessHours && isChatbotInititated);
     configData.email = userProfile && userProfile.emailAddress ? userProfile.emailAddress : "";
     configData.firstname = userProfile && userProfile.firstName ? userProfile.firstName : "";
     configData.lastname = userProfile && userProfile.lastName ? userProfile.lastName : "";
@@ -45,7 +48,6 @@ function checkApplicableBusinessHours() {
 }
 
 function getBusinessHours() {
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var businessHourObject = JSON.parse(preferenceHelper.getValue("applicableBusinessHoursForNGCCChat"));
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
@@ -63,6 +65,24 @@ function getTimeInDateFormat(timeObj) {
     var time = timeObj.split(":");
     date.setHours(parseInt(time[0], 10), parseInt(time[1], 10), parseInt(time[2], 10));
     return date;
+}
+
+function checkChatbotInitiated(path) {
+
+    if (session.custom.NGCCChatInitiated) {
+        return true;
+    }
+
+    var pagesForChatInitiation = preferenceHelper.getValue("applicablePageTypesForNGCCChatInitiation");
+    var isChatInitiated = false;
+    var currentPath = path.currentRequest;
+
+    if (pagesForChatInitiation.some(function (v) { return currentPath.indexOf(v) >= 0; })) {
+        session.custom.NGCCChatInitiated = true;
+        isChatInitiated = true;
+    }
+
+    return isChatInitiated;
 }
 
 module.exports = {

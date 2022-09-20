@@ -5352,6 +5352,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="applicablePageTypesForNGCCChatInitiation">
+                <display-name xml:lang="x-default">Applicable Page Types For NGCC Chat Initiation</display-name>
+                <description xml:lang="x-default">Control the pages where NGCC chat can be initiated</description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <!-- APIGEE SERVICE -->
             <attribute-definition attribute-id="gapApigeeApiKey">
                 <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
@@ -5711,6 +5718,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="enableNGCCChat"/>
                 <attribute attribute-id="applicableBusinessHoursForNGCCChat"/>
                 <attribute attribute-id="scriptUrlNGCC"/>
+                <attribute attribute-id="applicablePageTypesForNGCCChatInitiation"/>
             </attribute-group>
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>

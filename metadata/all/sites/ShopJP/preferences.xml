@@ -323,6 +323,9 @@
                     }
                 }
             </preference>
+            <preference preference-id="applicablePageTypesForNGCCChatInitiation">
+                <value>CustomerService-HelpPage</value>
+            </preference>
             <preference preference-id="PR_Online_Status">true</preference>
             <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
             <preference preference-id="PRID">80933</preference>
