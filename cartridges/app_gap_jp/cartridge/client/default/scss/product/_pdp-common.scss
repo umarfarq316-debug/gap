@@ -41,6 +41,12 @@
             }
         }
     }
+
+    .attributes {
+        .swatch-circle::after {
+            content: none !important;
+        }
+    }
 }
 
 .product-breadcrumb {
