@@ -54,6 +54,11 @@
         padding: rem-calc(0 16);
     }
 
+    &.cart-empty {
+        max-width: rem-calc(775);
+        padding: 0;
+    }
+
     .product-info {
         padding: rem-calc(16);
         border-radius: rem-calc(4);

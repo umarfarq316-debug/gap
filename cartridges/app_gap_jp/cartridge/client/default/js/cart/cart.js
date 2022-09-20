@@ -895,7 +895,8 @@ module.exports = function () {
                     setTimeout(function () {
                         $(".add-to-cart-messages").remove();
                     }, 5000);
-                    $(".save-for-later").empty().append(data.saveLaterHtml);
+                    $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
+                    $(".empty-cart-wrapper").removeClass("d-none");
                 },
                 error: function (data) {
                     if (data.toastMessage) {
@@ -986,7 +987,7 @@ module.exports = function () {
                     validateBasket(data.basket);
 
                     if (isSaveLater) {
-                        $(".save-for-later").empty().append(data.saveLaterHtml);
+                        $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
                     }
                 }
                 $("body").trigger("cart:update", data);
