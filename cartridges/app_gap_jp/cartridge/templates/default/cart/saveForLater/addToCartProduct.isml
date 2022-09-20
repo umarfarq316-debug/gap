@@ -1,7 +1,7 @@
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
-        <button class="add-to-cart btn btn-primary btn-cart-save-later" data-savelater ="${true}"
+        <button class="add-to-cart btn btn-primary btn-cart-save-later btn-move-to-bag" data-savelater ="${true}"
             data-toggle="modal"
             data-target="#chooseBonusProductModal"
             data-pid="${product.id}"

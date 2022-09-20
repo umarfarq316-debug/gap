@@ -7,7 +7,7 @@
             <isprint value="${product.sizeWithLengthAttribute}"  />
         </span>
     </p>
-<iselse>
+<iselseif condition="${attr.id != "size2"}">
     <p class="line-item-attributes ${attr.displayName}">
         <span class="attribute-name">
             <isprint value="${Resource.msgf("display.name.attribute","cart",null,attr.displayName)}" />
