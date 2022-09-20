@@ -102,74 +102,81 @@ server.replace(
     server.middleware.https,
     csrfProtection.validateAjaxRequest,
     function (req, res, next) {
+        var Logger = require("dw/system/Logger");
         var CustomerMgr = require("dw/customer/CustomerMgr");
 
         var formErrors = require("*/cartridge/scripts/formErrors");
-
         var registrationForm = server.forms.getForm("profile");
 
-        // form validation
-        if (registrationForm.login.password.value
-            !== registrationForm.login.passwordconfirm.value
-        ) {
-            registrationForm.login.password.valid = false;
-            registrationForm.login.passwordconfirm.valid = false;
-            registrationForm.login.passwordconfirm.error =
-                Resource.msg("error.message.mismatch.password", "forms", null);
-            registrationForm.valid = false;
-        }
-
-        if (!CustomerMgr.isAcceptablePassword(registrationForm.login.password.value)) {
-            registrationForm.login.password.valid = false;
-            registrationForm.login.passwordconfirm.valid = false;
-            registrationForm.login.passwordconfirm.error =
-                Resource.msg("error.message.password.constraints.not.matched", "forms", null);
-            registrationForm.valid = false;
-        }
-
-        // setting variables for the BeforeComplete function
-        var registrationFormObj = {
-            firstName: registrationForm.customer.firstname.value,
-            lastName: registrationForm.customer.lastname.value,
-            email: registrationForm.customer.email.value,
-            password: registrationForm.login.password.value,
-            passwordConfirm: registrationForm.login.passwordconfirm.value,
-            validForm: registrationForm.valid,
-            form: registrationForm
-        };
-
-        // checks the account registration form is valid and password matches the password constraints
-        // and creates the customer account in GAP external system
-        if (registrationFormObj.validForm) {
-            var AuthHelper = require("*/cartridge/scripts/login/auth");
-            var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
-
-            if (apiResponse.error) {
-                var error = JSON.parse(apiResponse.error.message);
-
-                var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
-                if (error.errorCode && registrationForm.customer[errorField]) {
-                    registrationForm.customer[errorField].valid = false;
-                    registrationForm.customer[errorField].error = error.userMessage;
-                }
+        try {
+            // form validation
+            if (registrationForm.login.password.value
+                !== registrationForm.login.passwordconfirm.value
+            ) {
+                registrationForm.login.password.valid = false;
+                registrationForm.login.passwordconfirm.valid = false;
+                registrationForm.login.passwordconfirm.error =
+                    Resource.msg("error.message.mismatch.password", "forms", null);
                 registrationForm.valid = false;
             }
+
+            if (!CustomerMgr.isAcceptablePassword(registrationForm.login.password.value)) {
+                registrationForm.login.password.valid = false;
+                registrationForm.login.passwordconfirm.valid = false;
+                registrationForm.login.passwordconfirm.error =
+                    Resource.msg("error.message.password.constraints.not.matched", "forms", null);
+                registrationForm.valid = false;
+            }
+
+            // setting variables for the BeforeComplete function
+            var registrationFormObj = {
+                firstName: registrationForm.customer.firstname.value,
+                lastName: registrationForm.customer.lastname.value,
+                email: registrationForm.customer.email.value,
+                password: registrationForm.login.password.value,
+                passwordConfirm: registrationForm.login.passwordconfirm.value,
+                validForm: registrationForm.valid,
+                form: registrationForm
+            };
+
+            // checks the account registration form is valid and password matches the password constraints
+            // and creates the customer account in GAP external system
+            if (registrationFormObj.validForm) {
+                var AuthHelper = require("*/cartridge/scripts/login/auth");
+                var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
+
+                if (apiResponse.error) {
+                    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+                    var error = JSONHelper.parse(apiResponse.error.message);
+
+                    var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
+                    if (error.errorCode && registrationForm.customer[errorField]) {
+                        registrationForm.customer[errorField].valid = false;
+                        registrationForm.customer[errorField].error = error.userMessage;
+                    }
+                    registrationForm.valid = false;
+                }
+            }
+
+            if (registrationForm.valid) {
+                var target = req.querystring.rurl || 1;
+                res.json({
+                    success: true,
+                    apiResponse: apiResponse,
+                    redirectUrl: URLUtils.url("Login-Show", "action", "success", "rurl", target).toString()
+                });
+
+                return next();
+            }
+        } catch (e) {
+            Logger.error(e.toString());
         }
 
-        if (registrationForm.valid) {
-            var target = req.querystring.rurl || 1;
-            res.json({
-                success: true,
-                apiResponse: apiResponse,
-                redirectUrl: URLUtils.url("Login-Show", "action", "success", "rurl", target).toString()
-            });
-        } else {
-            var contentHelper = require("*/cartridge/scripts/helpers/content");
-            res.json({
-                fields: formErrors.getFormErrors(registrationForm),
-                serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
-            });
-        }
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+        res.json({
+            fields: formErrors.getFormErrors(registrationForm),
+            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+        });
 
         return next();
     }
