@@ -652,6 +652,9 @@ var exports = {
     initialize: function () {
         $("#checkout-main").checkout();
         toolTip.tooltipFunctionality();
+
+        //Forgot password link
+        require("../login/login").resetPassword();
     },
 
     updateCheckoutView: function () {
