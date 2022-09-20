@@ -337,3 +337,23 @@
         margin-top: rem-calc(-1);
     }
 }
+
+.search-results {
+    .no-result-clear-filter {
+        display: none;
+
+        @include media-breakpoint-down(lg) {
+            display: block;
+
+            .clear-filters {
+                .no-result-reset-link {
+                    position: relative;
+                }
+
+                .secondary-bar {
+                    padding-right: 0;
+                }
+            }
+        }
+    }
+}

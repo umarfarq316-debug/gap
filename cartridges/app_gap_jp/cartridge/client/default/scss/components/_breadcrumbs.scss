@@ -16,9 +16,10 @@
         margin: rem-calc(6) 0 0;
 
         @include media-breakpoint-up(lg) {
-            font-size: rem-calc(45);
+            font-size: rem-calc(32);
             line-height: rem-calc(56);
             margin: rem-calc(16 0);
+            padding-bottom: rem-calc(16);
         }
     }
 
@@ -37,7 +38,7 @@
                 font-weight: 400;
                 text-decoration: none;
             }
-    
+
             &:last-of-type {
                 a {
                     color: $davy;

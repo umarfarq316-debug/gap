@@ -60,7 +60,8 @@ function parseResults(response, updateRefinementBarOnly) {
         ".header.page-title",
         ".product-grid",
         ".show-more",
-        ".matching-result-count"
+        ".matching-result-count",
+        ".search-applied-container"
     ];
 
     if (updateRefinementBarOnly) {
@@ -99,9 +100,11 @@ function showOrHideResetLink(selectedUrl) {
             //Updates the DOM with new reset button content
             var newButton = $(res).filter(".clear-filters").html();
             $(".refinement-bar .clear-filters").empty().html(newButton);
+            $(".no-result-clear-filter .clear-filters").empty().html(newButton);
 
             //sets the original reset link url to the reset button
             $(".refinement-bar button.reset").data("href", resetLink);
+            $(".no-result-clear-filter button.reset").data("href", resetLink);
         }
     });
 }

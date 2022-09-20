@@ -65,6 +65,10 @@
                     </div>
                 </div>
 
+                <div class="no-result-clear-filter">
+                    <isinclude template="search/components/resetLink" />
+                </div>
+
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
                     <iscomment>  Refinement bar  </iscomment>
                     <div class="row">
