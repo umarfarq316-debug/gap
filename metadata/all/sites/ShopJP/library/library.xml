@@ -12375,6 +12375,25 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             </custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="page-not-found">
+        <display-name xml:lang="x-default">page not found</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;An error occured while displaying the page . the following causes are possible .&lt;/p&gt;&#13;
+                &#13;
+                &lt;ul&gt;&#13;
+                    &lt;li&gt;An error occurred in gap.co.jp&lt;/li&gt;&#13;
+                    &lt;li&gt;The URL is not entered correctly&lt;/li&gt;&#13;
+                    &lt;li&gt;File does not exist&lt;/li&gt;&#13;
+                &lt;/ul&gt;&#13;
+                &#13;
+                &lt;p&gt;To continue shopping , please return to the gap.co.jp homepage here&amp;nbsp;&lt;/p&gt;&#13;
+                &#13;
+                &lt;p&gt;&lt;button type=""&gt;&lt;a href="Home-Show"&gt;TAKE ME TO HOME PAGE&lt;/a&gt;&lt;/button&gt;&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
     <content content-id="site-offline-banner">
         <display-name xml:lang="x-default">Site Offline Banner</display-name>
         <online-flag>false</online-flag>
