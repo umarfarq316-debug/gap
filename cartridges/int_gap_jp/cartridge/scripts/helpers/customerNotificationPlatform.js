@@ -1,0 +1,322 @@
+"use strict";
+
+// API includes
+var StringUtils = require("dw/util/StringUtils");
+var Calendar = require("dw/util/Calendar");
+var URLUtils = require("dw/web/URLUtils");
+var PaymentMgr = require("dw/order/PaymentMgr");
+var Transaction = require("dw/system/Transaction");
+var Site = require("dw/system/Site").getCurrent();
+var Logger = require("dw/system/Logger").getLogger("GapTech", "Order");
+
+// script modules
+var customerNotificationsService = require("*/cartridge/scripts/services/CustomerNotificationsService");
+var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var Enums = require("*/cartridge/scripts/helpers/enum");
+var object = require("*/cartridge/scripts/util/object");
+var formatUtil = require("*/cartridge/scripts/util/formatting");
+
+// settings
+var countryCode = preferences.getValue("countryCode");
+var brandCodeMap = preferences.getValue("brandCodeMap");
+var shipmentPreferences = preferences.getValue("shipmentPreferences");
+var apiPreference = preferences.getValue("customerNotificationsServiceAttributes");
+var countryCodeValue = countryCode ? countryCode.value : Enums.Brand.MARKET_CODE_DEFAULT;
+var brandCodes = JSONHelper.parse(brandCodeMap);
+var apiSettings = JSONHelper.parse(apiPreference);
+
+//Creates the payload which will be send to Customer Notification Platform API
+function createOrderConfirmationMessage(order) {
+    try {
+        var brandCode = order.custom.brandCode;
+        var brandID = Object.keys(brandCodes).find(function (key) {
+            return brandCodes[key] === brandCode;
+        });
+        var config = apiSettings[brandID];
+        var customer = order.getCustomer();
+        var customerID = paymentRequestDataHelper.getExternalCustomerID(customer, order);
+
+        return {
+            messageType: config.messageType,
+            brandCode: brandCode,
+            marketCode: countryCodeValue,
+            locale: order.customerLocaleID,
+            customerId: customerID,
+            orderNumber: order.getOrderNo(),
+            channelAddresses: [{
+                channelType: config.channelType,
+                address: order.getCustomerEmail()
+            }],
+            messageData: getMessageData(order)
+        };
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+
+        return {};
+    }
+}
+
+//Get the order information which will be shared with customer in the email
+function getMessageData(order) {
+    try {
+        var customerEmail = order.getCustomerEmail();
+
+        return {
+            EMAIL: {
+                SubscriberKey: customerEmail,
+                EmailAddress: customerEmail,
+                EMAIL_ADDRESS: customerEmail,
+                JSON_PAYLOAD: {
+                    OrderConfirmation: {
+                        OrderHeader: getOrderHeader(order),
+                        OrderSummary: getChargesAndPayment(order),
+                        OrderDetails: {
+                            LineItem: getProductLines(order)
+                        }
+                    }
+                }
+            }
+        };
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+
+        return {};
+    }
+}
+
+// Gets the top level order information with standard fields
+function getOrderHeader(order) {
+    try {
+        var customer = order.customer;
+        var profile = customer ? customer.getProfile() : {};
+        var shipment = order.getDefaultShipment();
+        var shippingMethod = shipment.getShippingMethod();
+        var shippingMethodID = shippingMethod && "shippingID" in shippingMethod.custom
+            && !empty(shippingMethod.custom.shippingID) ? shippingMethod.custom.shippingID : Enums.Order.SHIPPING_METHOD_ID_STANDARD;
+        var shippingAddress = shipment ? shipment.shippingAddress : {};
+
+        var shipmentObj = JSONHelper.parse(shipmentPreferences);
+        var shipmentSettings = shipmentObj[shipment.shippingMethodID];
+        var maxDaysToDeliver = shipmentSettings ? shipmentSettings.maxDaysToDeliver : "";
+        var MinDaysToDeliver = shipmentSettings ? shipmentSettings.minDaysToDeliver : "";
+
+        var orderDateCal = new Calendar(order.getCreationDate());
+        orderDateCal.setTimeZone(Site.timezone);
+
+        return {
+            OrderDate: StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ"),
+            OrderNumber: order.getOrderNo(),
+            OrderDetailsLink: URLUtils.url("Order-Details", "orderID", order.getOrderNo()).abs().toString(),
+            ShipMethod: shippingMethodID,
+            Currency: order.getCurrencyCode(),
+            ExpectedDeliveryDays: maxDaysToDeliver,
+            MinDaysToDeliver: MinDaysToDeliver,
+            BusinessUnit: {
+                Brand: order.custom.brandCode || Enums.Brand.BRAND_CODE_DEFAULT,
+                MarketCode: countryCodeValue,
+                CountryCode: countryCodeValue,
+                LocaleCode: order.customerLocaleID
+            },
+            CustomerDetails: {
+                CustomerEmail: order.getCustomerEmail(),
+                CustomerName: {
+                    FirstName: profile.firstName,
+                    LastName: profile.lastName
+                },
+                ShipToAddress: {
+                    FirstName: shippingAddress.firstName,
+                    LastName: shippingAddress.lastName,
+                    AddressLine1: shippingAddress.address1,
+                    City : shippingAddress.city,
+                    PostalCode: shippingAddress.postalCode
+                }
+            }
+        };
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+
+        return {};
+    }
+}
+
+// Gets the payment and charges details
+function getChargesAndPayment(order) {
+    try {
+        return {
+            SummaryOfCharges: {
+                SubTotal: formatUtil.formatMoneyValue(order.totalNetPrice),
+                TaxTotal: formatUtil.formatMoneyValue(order.totalTax),
+                Total: formatUtil.formatMoneyValue(order.totalGrossPrice),
+                ShippingHandling: formatUtil.formatMoneyValue(order.shippingTotalGrossPrice),
+                PromoTotal: getPromoTotal(order.getPriceAdjustments())
+            },
+            PaymentDetails: {
+                Payments: getPayments(order.getPaymentInstruments().toArray())
+            }
+        };
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+
+        return {};
+    }
+}
+
+// Gets the total amount of applied promotion
+function getPromoTotal(priceAdjustments) {
+    var promoTotal = 0;
+
+    try {
+        priceAdjustments.toArray().forEach(function (priceAdjustment) {
+            promoTotal += Math.abs(priceAdjustment.getPriceValue());
+        });
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+    }
+
+    return promoTotal;
+}
+
+// Payment card information
+function getPayments(paymentInstruments) {
+    var payments = [];
+
+    try {
+        paymentInstruments.forEach(function (paymentInstrument) {
+            var paymentTransaction = paymentInstrument.getPaymentTransaction();
+            var paymentCard = PaymentMgr.getPaymentCard(paymentInstrument.creditCardType);
+            var cardType = "gapTechID" in paymentCard.custom && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
+
+            payments.push({
+                Method: cardType,
+                DisplayCardNumber: paymentInstrument.maskedCreditCardNumber,
+                PaymentAmount: formatUtil.formatMoneyValue(paymentTransaction.getAmount())
+            });
+        });
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+    }
+
+    return payments;
+}
+
+// Gets the products information in the order
+function getProductLines(order) {
+    var productLines = [];
+    try {
+        var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
+        var allShipments = order.getShipments().toArray();
+        allShipments.forEach(function (shipment) {
+            var shipmentProductLines = shipment.getProductLineItems().toArray();
+            var shipmentObj = JSONHelper.parse(shipmentPreferences);
+            var shipmentSettings = shipmentObj[shipment.shippingMethodID];
+            var MinDaysToDeliver = shipmentSettings ? shipmentSettings.minDaysToDeliver : "";
+
+            shipmentProductLines.forEach(function (pli) {
+                var lineProduct = pli.product;
+                var variationModel = lineProduct.getVariationModel();
+                var brandCode = brandCodes[lineProduct.brand] || Enums.Brand.BRAND_CODE_DEFAULT;
+
+                var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
+
+                // Get color value from variation attribute if available or fall backs to custom attribute value
+                var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;
+                var colorValue = colorAttr ? colorAttr.displayValue : (object.getAttributeValue(lineProduct, "color") || "");
+
+                var itemSize = object.getAttributeValue(lineProduct, "gapIncItemSizeDescription") || "";
+
+                var priceModel = pli.product.priceModel;
+
+                var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(lineProduct.brand);
+                var salePricebook = applicablePriceBooks.salePricebook || {};
+                var listPricebook = applicablePriceBooks.listPricebook || {};
+
+                // Unit price of the product for the sale pricebook
+                var unitSalePrice = priceModel.getPriceBookPrice(salePricebook.ID);
+
+                // Unit price of the product for the list pricebook
+                var unitStandardPrice = priceModel.getPriceBookPrice(listPricebook.ID);
+
+                var productLine = {
+                    ItemBrand: brandCode,
+                    Quantity: pli.quantityValue,
+                    UnitPrice: formatUtil.formatMoneyValue(pli.basePrice),
+                    LineTotal: formatUtil.formatMoneyValue(pli.price),
+                    ItemSize: itemSize.substring(0, 100),
+                    ItemDescription: lineDesc,
+                    ItemColor: colorValue.substring(0, 100),
+                    ItemSkuNumber: pli.getProductID(),
+                    PromoValue: getPromoTotal(pli.getPriceAdjustments()),
+                    ListedPrice: formatUtil.formatMoneyValue(unitStandardPrice),
+                    ActualPrice: formatUtil.formatMoneyValue(unitSalePrice),
+                    ShipMethod: shipment.shippingMethod.displayName,
+                    MinDaysToDeliver: MinDaysToDeliver
+                };
+
+                productLines.push(productLine);
+            });
+        });
+    } catch (error) {
+        Logger.error(error.stack + " : " + error.message);
+    }
+
+    return productLines;
+}
+
+// exports
+module.exports = {
+    /**
+     * Sends an order confirmation email to the customer
+     * @param {dw.order.Order} order - The order to send the email for
+     * @returns {Object} - The result of the email sending
+     */
+    sendOrderConfirmationEmail: function (order) {
+        var error = false, errorMessage = null, response = {}, note = "";
+
+        var payload = createOrderConfirmationMessage(order);
+        var emailResult = customerNotificationsService.sendEmail(payload);
+
+        Transaction.wrap(function () {
+            if (emailResult.error) {
+                Logger.error("Error sending order confirmation email: {0}", emailResult.error.message);
+
+                // Marks the order to sending the email again
+                // This is done to avoid sending the email multiple times, in case of a failure
+                order.custom.retryGapTechCustomerNotification = true;
+
+                error = true;
+                note = emailResult.error.message;
+                errorMessage = note;
+            } else {
+                response = emailResult.parseJSON();
+
+                // Stores the message ID in the order
+                // This value used to identify the email in (tracking) and troubleshooting
+                if (!empty(response) && !empty(response.messageId)) {
+                    order.custom.cnpId = response.messageId;
+                }
+
+                // check if response has failedList
+                // if yes, then it means that the email was not sent to all the recipients and mark the order to resend the email
+                if (!empty(response) && !empty(response.failedList)) {
+                    order.custom.retryGapTechCustomerNotification = true;
+
+                    error = true;
+                    errorMessage = (response.failedList || []).map(function (err) {return err.details;}).join(",");
+                }
+
+                note = emailResult.response;
+            }
+
+            // ORDER NOTES
+            order.addNote("CNP Confirmation Mail", note.substring(0, 4000));
+        });
+
+        return {
+            error: error,
+            errorMessage: errorMessage,
+            response: response
+        };
+    }
+};

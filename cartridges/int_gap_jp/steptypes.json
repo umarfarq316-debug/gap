@@ -1,0 +1,35 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.SendOrderConfirmationEmail",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "This is a fallback job, Sends order confirmation email to the customer",
+                "module": "int_gap_jp/cartridge/scripts/jobs/RetrySendOrderConfirmationEmail",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "maxAge",
+                            "@type": "long",
+                            "@required": "true",
+                            "@description": "Age of order in days"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR"
+                        },
+                        {
+                            "@code": "OK"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

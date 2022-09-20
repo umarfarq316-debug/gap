@@ -204,6 +204,7 @@ function submitOrder(order) {
             if (OMSPlaceOrderResult.error) {
                 order.setExportStatus(Order.EXPORT_STATUS_FAILED);
                 note = OMSPlaceOrderResult.error.toString() || "";
+                order.custom.retryGapTechCustomerNotification = true;
             } else {
                 order.setExportStatus(Order.EXPORT_STATUS_EXPORTED);
                 note = OMSPlaceOrderResult.response.toString() || "";
@@ -317,6 +318,16 @@ function getGaiaxOrderData(orderModel) {
     }
 }
 
+/**
+ * Sends a confirmation to the current user
+ * @param {dw.order.Order} order - The current user's order
+ * @returns {Boolean}
+ */
+function sendConfirmationEmail(order) {
+    var customerNotifications  = require("*/cartridge/scripts/helpers/customerNotificationPlatform");
+    return customerNotifications.sendOrderConfirmationEmail(order);
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -324,5 +335,6 @@ module.exports = Object.assign(module.superModule, {
     placeOrder: placeOrder,
     getRenderedPaymentInstruments: getRenderedPaymentInstruments,
     submitOrder: submitOrder,
-    getGaiaxOrderData:getGaiaxOrderData
+    getGaiaxOrderData:getGaiaxOrderData,
+    sendConfirmationEmail: sendConfirmationEmail
 });

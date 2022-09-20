@@ -130,6 +130,7 @@ server.append("SubmitPayment", function (req, res, next) {
 server.replace("PlaceOrder", server.middleware.https, function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var OrderMgr = require("dw/order/OrderMgr");
+    var Order = require("dw/order/Order");
     var Resource = require("dw/web/Resource");
     var Transaction = require("dw/system/Transaction");
     var URLUtils = require("dw/web/URLUtils");
@@ -137,6 +138,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     var currentBasket = BasketMgr.getCurrentBasket();
 
@@ -297,8 +299,13 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         return next();
     }
 
-    if (order.getCustomerEmail()) {
-        COHelpers.sendConfirmationEmail(order, req.locale.id);
+    // Checks the below conditions and triggers order confirmation Email if all conditions are met
+    // 1. preference orderConfirmationNotificationsEnabled is set to true
+    // 2. Customer Email is present
+    // 3. Order is exported to OMS
+    if (preferences.getValue("orderConfirmationNotificationsEnabled")
+        && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
+        COHelpers.sendConfirmationEmail(order);
     }
 
     // Reset usingMultiShip after successful Order placement

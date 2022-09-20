@@ -2145,11 +2145,26 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="retryGapTechCustomerNotification">
+                <display-name xml:lang="x-default">Retry Send Order Confirmation Email</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="cnpId">
+                <display-name xml:lang="x-default">Customer Notifications Platform Message ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="GapTechOrderAttributes">
                 <display-name xml:lang="x-default">GapTechOrderAttributes</display-name>
                 <attribute attribute-id="externalCustomerID"/>
+                <attribute attribute-id="retryGapTechCustomerNotification"/>
+                <attribute attribute-id="cnpId"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -5593,6 +5608,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>7.0</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="customerNotificationsServiceAttributes">
+                <display-name xml:lang="x-default">Customer notifications platform API attributes</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="orderConfirmationNotificationsEnabled">
+                <display-name xml:lang="x-default">Enable/Disable Order Confirmation Email/Notification</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -5653,6 +5681,8 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="profileServiceHeaders"/>
                 <attribute attribute-id="removeClientIDFromGuestOauthURL"/>
                 <attribute attribute-id="removeClientIDFromOauthURL"/>
+                <attribute attribute-id="customerNotificationsServiceAttributes"/>
+                <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
             </attribute-group>
             <attribute-group group-id="GapVertex">
                 <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>

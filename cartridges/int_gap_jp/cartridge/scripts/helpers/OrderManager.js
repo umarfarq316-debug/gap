@@ -13,7 +13,6 @@ var Calendar = require("dw/util/Calendar");
 var HashMap = require("dw/util/HashMap");
 var Money = require("dw/value/Money");
 var Promotion = require("dw/campaign/Promotion");
-var PriceBookMgr = require("dw/catalog/PriceBookMgr");
 var Discount = require("dw/campaign/Discount");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Site = require("dw/system/Site").getCurrent();
@@ -24,6 +23,7 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var object = require("*/cartridge/scripts/util/object");
 var formatUtil = require("*/cartridge/scripts/util/formatting");
+var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
 
 /**
  * @function getAuthValidationCode
@@ -272,28 +272,10 @@ OrderManager.prototype = {
     getLinePriceInfo: function (pli) {
         try {
             var currencyCode = this.dwOrder.getCurrencyCode();
-            var applicablePriceBooks = PriceBookMgr.getApplicablePriceBooks();
-            var salePricebook = {}, listPricebook = {};
 
-            if (applicablePriceBooks.size() > 0) {
-                salePricebook = applicablePriceBooks.toArray().filter(function (pb) {
-                    return pb.getID().toLowerCase().indexOf("sale") !== -1;
-                })[0];
-
-                // Gets the sale pricebook from the pricebook list
-                listPricebook = salePricebook.getParentPriceBook();
-            } else {
-                var brand = pli.product.brand || this.brand.BRAND_ID_DEFAULT;
-
-                var salePriceBookID = preferences.getValue("salePriceDefault");
-                var listPriceBookID = preferences.getValue("listPriceDefault");
-
-                var salePricebookMap = JSONHelper.parse(salePriceBookID);
-                var listPricebookMap = JSONHelper.parse(listPriceBookID);
-
-                salePricebook = PriceBookMgr.getPriceBook(salePricebookMap[brand]);
-                listPricebook = PriceBookMgr.getPriceBook(listPricebookMap[brand]);
-            }
+            var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(pli.product.brand);
+            var salePricebook = applicablePriceBooks.salePricebook || {};
+            var listPricebook = applicablePriceBooks.listPricebook || {};
 
             var priceModel = pli.product.priceModel;
 

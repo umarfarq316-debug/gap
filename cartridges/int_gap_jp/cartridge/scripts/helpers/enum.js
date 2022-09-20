@@ -10,7 +10,8 @@ module.exports = {
         ELIGIBLE_RETURN_LOCATION: "Online",
         ORIGINATING_DEVICE_INTERACTION: "SelfServe",
         ITEM_TYPE_MERCH: "Merch Products",
-        SHIPPING_METHOD_STANDARD: "standardShipping"
+        SHIPPING_METHOD_STANDARD: "standardShipping",
+        SHIPPING_METHOD_ID_STANDARD: "STANDARD"
     },
     Pricing: {
         CHARGE_CATEGORY_SHIP_AND_HANDLE: "ShipAndHandle",
@@ -42,7 +43,8 @@ module.exports = {
         SOFTDECLINE: "SOFTDECLINE"
     },
     Brand: {
-        BRAND_CODE_DEFAULT: "GP"
+        BRAND_CODE_DEFAULT: "GP",
+        MARKET_CODE_DEFAULT: "JP"
     },
     AUTH_RESPONSE_CODE: {
         Success: "SUCCESS",

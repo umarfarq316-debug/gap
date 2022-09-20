@@ -96,6 +96,12 @@
         <password encrypted="true" encryption-type="common.export">JmfSK93+sZoAZ4/EkZzj/pJvugTpBSVze2H6eDb0gLk=</password>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.customer.notification.credentials">
+        <url>https://stage.api.gap.com/commerce/customer-notification</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">p8VCwNYrjWrW6t9x8HZtn2GxN2YHPZ3vLpWG1MwRRmo=</password>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.sftp.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -338,6 +344,16 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.payment.transactions.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.customer.notification.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -598,6 +614,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.payment.transactions.profile</profile-id>
         <credential-id>gaptech.payment.transactions.credentials</credential-id>
+    </service>
+
+    <service service-id="gaptech.customer.notification.all">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>customer-notification</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.customer.notification.profile</profile-id>
+        <credential-id>gaptech.customer.notification.credentials</credential-id>
     </service>
 
 </services>

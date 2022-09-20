@@ -25,6 +25,7 @@ module.exports = {
     ORDER_HISTORY_SERVICE: "gaptech.order.history.post",
     ORDER_DETAILS_SERVICE: "gaptech.order.details.post",
     PAYMENT_TRANSACTIONS_SERVICE: "gaptech.payment.transactions.all",
+    CUSTOMER_NOTIFICATION_SERVICE: "gaptech.customer.notification.all",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -38,6 +39,7 @@ module.exports = {
     PASSWORD_RESET_EMAIL_ENDPOINT: "password-reset-link",
     PASSWORD_RESET_VALIDATION_ENDPOINT: "validate?prl=",
     PASSWORD_RESET_SAVE_ENDPOINT:"passwd",
+    CUSTOMER_NOTIFICATIONS_ENDPOINT: "/message",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

@@ -334,6 +334,16 @@
             </preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
             <preference preference-id="maxAlternateImagesPDP">7.0</preference>
+            <preference preference-id="customerNotificationsServiceAttributes">{
+                "gap": {
+                    "messageType": "ORDER_CONFIRMATION_GP_V7",
+                    "channelType": "EMAIL"
+                },
+                "br": {
+                    "messageType": "ORDER_CONFIRMATION_BR_V7",
+                    "channelType": "EMAIL"
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>
