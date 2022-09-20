@@ -22,7 +22,7 @@
 <iselse>
     <div class="col-12 text-center">
         <p>
-            <isprint value="${Resource.msg('wishlist.empty.text','wishlist',null)}" encoding="off" />
+            <isprint value="${Resource.msg('wishlist.empty.items','wishlist',null)}" encoding="off" />
         </p>
     </div>
 </isif>

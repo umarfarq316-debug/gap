@@ -151,5 +151,14 @@
     .product-details-block {
         margin-left: rem-calc(8);
         justify-content: flex-start;
+
+        .line-item-availability {
+            .out-of-stock {
+                text-transform: uppercase;
+                color: $dark-red;
+                font-size: rem-calc(9);
+                line-height: rem-calc(12);
+            }
+        }
     }
 }

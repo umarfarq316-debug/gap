@@ -7,10 +7,16 @@
         <isset name="price" value="${item.priceObj}" scope="page"/>
         <isinclude template="/product/components/pricing/main" />
     </div>
+
+    <!---Availability --->
+    <isinclude template="wishlist/components/wishlistProductCardAvailability" />
+
     <!--- quantity --->
-    <div class="row">
-        <div class="col-12 line-item-quantity">
-            <isinclude template="wishlist/components/productCardQuantitySelector" />
+    <isif condition="${item.available}">
+        <div class="row">
+            <div class="col-12 line-item-quantity">
+                <isinclude template="wishlist/components/productCardQuantitySelector" />
+            </div>
         </div>
-    </div>
+    </isif>
 </div>

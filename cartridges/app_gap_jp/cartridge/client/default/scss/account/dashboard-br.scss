@@ -178,6 +178,14 @@
             letter-spacing: 8%;
         }
     }
+
+    .product-details-block {
+        .line-item-availability {
+            .out-of-stock {
+                font-family: $font-lynstone;
+            }
+        }
+    }
 }
 
 .required-fields {

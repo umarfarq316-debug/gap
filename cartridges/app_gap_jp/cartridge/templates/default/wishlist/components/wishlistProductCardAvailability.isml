@@ -1,6 +1,6 @@
 <div class="line-item-availability availability-${item.UUID}">
     <isloop items="${item.availability.messages}" var="message">
-        <p class="line-item-attributes">
+        <p class="line-item-attributes out-of-stock">
             <isif condition="${!item.available}">
                 <isprint value="${Resource.msg('wishlist.item.outofstock', 'wishlist', null)}" encoding="off"/>
             </isif>

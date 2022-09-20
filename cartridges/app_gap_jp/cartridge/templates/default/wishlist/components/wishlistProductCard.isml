@@ -15,23 +15,24 @@
             <isset name="isSizeAvailable" value="${item.variationAttributes.some(el=>el.displayName==="Size")}" scope="page" />
             <div class="item-attributes d-flex flex-column">
                 <isloop items="${item.variationAttributes}" var="attribute">
-                    <isloop items="${attribute.values}" var="eachValue">
-                        <isif condition="${(attribute.displayName == "Color" ||  attribute.displayName == "Size") && !!eachValue.selected}" />
-                            <p class="line-item-attributes">
-                                <span class="line-item-label">
-                                    <isprint value="${attribute.displayName}" encoding="off"/>
-                                </span>
-                                <span class="line-item-value">
-                                    <isprint value="${eachValue.displayValue}" encoding="off"/>
-                                </span>
-                            </p>
-                        </isif>
-                    </isloop>
+                    <isif condition="${(attribute.displayName == "Color" ||  attribute.displayName == "Size")}" />
+                        <p class="line-item-attributes">
+                            <span class="line-item-label">
+                                <isprint value="${attribute.displayName}" encoding="off"/>
+                            </span>
+                            <span class="line-item-value">
+                                <isprint value="${attribute.displayValue}" encoding="off"/>
+                            </span>
+                        </p>
+                    </isif>
                 </isloop>
                 <isif condition="${!isSizeAvailable}">
                     <p class="line-item-attributes">
                         <span class="line-item-label">
-                            <isprint value="${Resource.msg('label.item.size','cart',null) : Resource.msg('wishlist.attributes.empty','wishlist',null)}" encoding="off"/>
+                            <isprint value="${Resource.msg('label.item.size','cart',null)}" encoding="off"/>
+                        </span>
+                        <span class="line-item-value">
+                            <isprint value="${Resource.msg('wishlist.attributes.empty','wishlist',null)}" encoding="off"/>
                         </span>
                     </p>
                 </isif>
@@ -49,8 +50,6 @@
                         </isif>
                     </isloop>
                 </isif>
-
-                <isinclude template="wishlist/components/wishlistProductCardAvailability" />
 
                 <!---unit price and quantity --->
                 <isinclude template="wishlist/components/productListItemProductPrice" />
