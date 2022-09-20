@@ -28,9 +28,6 @@
             </h5>
         </div>
         <div id="collapse-size" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
-            <h3>
-                <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
-            </h3>
             <ul>
                 <isloop items="${attributes.size}" var="size" status="loopstatus">
                     <isif condition="${size != null && typeof(size) == "object"}">
@@ -66,9 +63,6 @@
             </h5>
         </div>
         <div id="collapse-details" class="collapse collapse-content ${brandHelper.isGAPBrand() ? 'show' : ''}" data-parent="#content" role="tabpanel" aria-labelledby="heading-details">
-            <h3>
-                <isprint value="${Resource.msg('label.item.details', 'product', null)}" />
-            </h3>
             <ul>
                 <isloop items="${attributes.itemDetails}" var="itemDetails" status="loopstatus">
                     <isif condition="${itemDetails != null && typeof(itemDetails) == "object"}">
@@ -101,9 +95,6 @@
             </h5>
         </div>
         <div id="collapse-material" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
-            <h3>
-                <isprint value="${Resource.msg('label.item.materials', 'product', null)}" />
-            </h3>
             <ul>
                 <isloop items="${attributes.materialsAndCare}" var="materialsAndCare" status="loopstatus">
                     <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
@@ -124,6 +115,5 @@
         </div>
     </div>
 </div>
-<hr class="hidden-sm-up">
 
 <isinclude template="product/components/reviews" />
