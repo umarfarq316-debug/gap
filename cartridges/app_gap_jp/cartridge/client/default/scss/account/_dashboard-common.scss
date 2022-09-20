@@ -13,6 +13,22 @@
         max-width: rem-calc(1118);
         margin: 0 auto;
     }
+
+    .account-info-left {
+        padding: 0 rem-calc(8) 0 0;
+
+        @include media-breakpoint-down(lg) {
+            padding: 0;
+        }
+    }
+    
+    .account-info-right {
+        padding: 0 0 0 rem-calc(8);
+
+        @include media-breakpoint-down(lg) {
+            padding: 0;
+        }
+    }
 }
 
 .account-page {

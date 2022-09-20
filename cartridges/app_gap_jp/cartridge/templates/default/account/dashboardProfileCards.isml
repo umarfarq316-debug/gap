@@ -1,7 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
 <div class="row justify-content-center">
-    <div class="col-sm-6 pe-1 ps-0">
+    <div class="col-sm-6 account-info-left">
         <!---Profile--->
         <isinclude template="account/profileCard"/>
 
@@ -14,7 +14,7 @@
         <!---Payment--->
         <isinclude template="account/paymentCard"/>
     </div>
-    <div class="col-sm-6 pe-0 ps-1">
+    <div class="col-sm-6 account-info-right">
         <!---Favourites--->
         <div class="card card-summary">
             <div class="card-header d-flex align-items-center justify-content-between">
