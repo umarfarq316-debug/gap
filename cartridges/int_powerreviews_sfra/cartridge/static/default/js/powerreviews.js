@@ -53,7 +53,10 @@
         }
 
         /* global POWERREVIEWS */
-        POWERREVIEWS.display.render(prStruct);
+        window.pwr = window.pwr || function () {
+            (pwr.q = pwr.q || []).push(arguments);
+        };
+        pwr("render", prStruct);
     };
     render();
     var debounce = function (func, wait) {

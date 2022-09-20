@@ -29,11 +29,13 @@
         }
     </isscript>
 
-    <script src="${URLUtils.httpsStatic('/js/powerreviews/js/loader.js')}"></script>
+    <script src="https://ui.powerreviews.com/stable/4.1/ui.js" async></script>
     <isset name="System" value="${require('dw/system/System')}" scope="page" />
     <script>
-    window.PWR_INCLUDE = true;
-    POWERREVIEWS.display.render({
+    window.pwr = window.pwr || function () {
+        (pwr.q = pwr.q || []).push(arguments);
+    };
+    pwr("render", {
       api_key: "${libraryPowerReviews.getApiKey()}",
       locale:"${pdict.CurrentRequest.locale}",
       merchant_group_id: "${libraryPowerReviews.getGroupId()}",
@@ -46,7 +48,6 @@ console.log(config);
 console.log(data);
 },
         </isif>
-      structured_data_product_id: "${productId}",
       product:{
         name: "${product.productName}",
         url: "${URLUtils.http('Product-Show')}?pid=${productId}",

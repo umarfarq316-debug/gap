@@ -21,7 +21,7 @@
         g.src = src;
         s.parentNode.insertBefore(g, s);
       }
-      i("${URLUtils.httpsStatic('/js/powerreviews/js/loader.js')}");
+      i("https://ui.powerreviews.com/stable/4.1/ui.js");
       i("${URLUtils.httpsStatic('/js/powerreviews.js')}");
       window.PWR_INCLUDE = true;
     }
