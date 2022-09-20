@@ -51,7 +51,7 @@
         line-height: rem-calc(24);
 
         @include media-breakpoint-up(lg) {
-            font-size: rem-calc(19);
+            font-size: rem-calc(23);
             line-height: rem-calc(32);
         }
     }
@@ -144,6 +144,9 @@
     }
 
     .size-block,
+    .size2-block,
+    .waist-block,
+    .length-block,
     .fit-block {
         .attribute-selector-button {
             background-color: transparent;
@@ -165,6 +168,9 @@
 
     .simple-quantity,
     .size-block,
+    .size2-block,
+    .waist-block,
+    .length-block,
     .fit-block {
         label,
         .attribute-selector-button {
