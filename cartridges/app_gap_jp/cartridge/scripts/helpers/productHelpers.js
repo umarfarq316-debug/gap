@@ -170,9 +170,13 @@ base.getAllImages = function (product, type) {
     //Get alternate images from master product, if product has less than one image or one image
     if (images.length <= 1) {
         var ProductMgr = require("dw/catalog/ProductMgr");
+        var object = require("*/cartridge/scripts/util/object");
         var currentVariationGroup;
+        var selectedColor;
 
-        var selectedColor = product.getSelectedValue(product.getProductVariationAttribute("color"));
+        if (!object.safeGet(product, "variant")) {
+            selectedColor = product.getSelectedValue(product.getProductVariationAttribute("color"));
+        }
 
         if (selectedColor && selectedColor.ID) {
             currentVariationGroup = ProductMgr.getProduct(selectedColor.ID);
@@ -184,7 +188,6 @@ base.getAllImages = function (product, type) {
         }
         //Else, Fallback to master product's images
         else {
-            var object = require("*/cartridge/scripts/util/object");
             var preferences = require("*/cartridge/scripts/helpers/preference");
             var masterProduct = object.safeGet(product, "master");
 
