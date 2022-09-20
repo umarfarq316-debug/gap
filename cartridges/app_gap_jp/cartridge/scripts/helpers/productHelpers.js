@@ -169,15 +169,31 @@ base.getAllImages = function (product, type) {
 
     //Get alternate images from master product, if product has less than one image or one image
     if (images.length <= 1) {
-        var object = require("*/cartridge/scripts/util/object");
-        var preferences = require("*/cartridge/scripts/helpers/preference");
-        var masterProduct = object.safeGet(product, "master");
+        var ProductMgr = require("dw/catalog/ProductMgr");
+        var currentVariationGroup;
 
-        if (masterProduct) {
-            var Resource = require("dw/web/Resource");
-            var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP")
-                || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
-            images = images.concat(masterProduct.getImages(type).slice(0, maxAlternateImages));
+        var selectedColor = product.getSelectedValue(product.getProductVariationAttribute("color"));
+
+        if (selectedColor && selectedColor.ID) {
+            currentVariationGroup = ProductMgr.getProduct(selectedColor.ID);
+        }
+
+        //If more than one images are available for the current product-variation-group, then return those images
+        if (currentVariationGroup && currentVariationGroup.getImages(type) <= 1) {
+            images = currentVariationGroup.getImages(type);
+        }
+        //Else, Fallback to master product's images
+        else {
+            var object = require("*/cartridge/scripts/util/object");
+            var preferences = require("*/cartridge/scripts/helpers/preference");
+            var masterProduct = object.safeGet(product, "master");
+
+            if (masterProduct) {
+                var Resource = require("dw/web/Resource");
+                var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP")
+                    || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
+                images = images.concat(masterProduct.getImages(type).slice(0, maxAlternateImages));
+            }
         }
     }
 
