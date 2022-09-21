@@ -303,7 +303,7 @@ function createCarousel(imgs, $productContainer) {
         var $progressBar = $(".progress");
         
         if ($slider.hasClass("slick-initialized")) {
-            $slider.unslick();
+            $slider.slick("unslick");
         }
 
         $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {

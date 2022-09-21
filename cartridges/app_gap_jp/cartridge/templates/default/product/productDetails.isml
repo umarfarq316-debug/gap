@@ -106,7 +106,7 @@
             <isset name="loopState" value="${{count: 1}}" scope="page" />
             <isif condition="${brandHelper.isGAPBrand()}">
                 <div class="row">
-                    <div class="col-12 col-lg-7 pdp-attributes-section">
+                    <div class="col-12 col-xl-7 pdp-attributes-section">
                         <isinclude template="product/components/descriptionAndDetails" />
                     </div>
                 </div>

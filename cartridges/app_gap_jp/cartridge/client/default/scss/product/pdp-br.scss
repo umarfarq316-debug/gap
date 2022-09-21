@@ -76,12 +76,63 @@
             width: 3.8rem;
         }
     }
+
+    .prices-add-to-cart-actions {
+        .add-to-cart {
+            background-color: $ivory;
+            border-radius: 0;
+        }
+    }
+
+    .size-block,
+    .size2-block,
+    .waist-block,
+    .length-block,
+    .fit-block {
+        .attribute-selector-button {
+            &.selected {
+                background-color: $ivory;
+            }
+        }
+    }
 }
 
 .pdp-attributes-section {
+    @include media-breakpoint-up(lg) {
+        .mobile-collapsible {
+            &[aria-expanded=false],
+            &[aria-expanded=true] {
+                background-position: right;
+            }
+        }
+    }
+
     .tabs-br {
         .tablinks {
             text-transform: none;
+
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+            }
+        }
+    }
+
+    .collapse-content {
+        padding-top: 0;
+        margin: 0 rem-calc(16);
+
+        @include media-breakpoint-up(lg) {
+            margin: 0;
+        }
+
+        li {
+            @include media-breakpoint-up(lg) {
+                margin-left: rem-calc(16);
+            }
+        }
+
+        &.show {
+            box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
         }
     }
 }

@@ -47,6 +47,12 @@
             content: none !important;
         }
     }
+
+    .cart-and-ipay {
+        @include media-breakpoint-down(md) {
+            padding-bottom: 0;
+        }
+    }
 }
 
 .product-breadcrumb {
