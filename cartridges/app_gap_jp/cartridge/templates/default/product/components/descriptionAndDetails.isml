@@ -1,15 +1,15 @@
 <ul id="tabs" class="nav ${brandHelper.isGAPBrand() ? 'nav-tabs product-attribute-tabs' : 'd-none'}" role="tablist">
-    <li class="nav-item">
+    <li class="nav-item nav-item-size">
         <a id="tab-size" data-bs-target="#pane-size" aria-controls="pane-size" class="tablinks link nav-link" role="tab" data-bs-toggle="tab" aria-selected="false">
             <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
         </a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item  nav-item-details">
         <a id="tab-details" data-bs-target="#pane-details" aria-controls="pane-details" class="tablinks link nav-link active" role="tab" data-bs-toggle="tab" aria-selected="true">
             <isprint value="${Resource.msg('label.item.details', 'product', null)}" />
         </a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item  nav-item-materials">
         <a id="tab-material" data-bs-target="#pane-material" aria-controls="pane-material" class="tablinks link nav-link" role="tab" data-bs-toggle="tab" aria-selected="false">
             <isprint value="${Resource.msg('label.item.materials', 'product', null)}" />
         </a>

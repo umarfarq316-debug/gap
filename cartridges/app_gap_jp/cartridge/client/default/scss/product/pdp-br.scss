@@ -108,8 +108,11 @@
     }
 
     .tabs-br {
+        margin-top: rem-calc(16);
+
         .tablinks {
             text-transform: none;
+            font-weight: 600;
 
             @include media-breakpoint-up(lg) {
                 margin: 0;
@@ -131,9 +134,8 @@
         }
 
         li {
-            @include media-breakpoint-up(lg) {
-                margin-left: rem-calc(16);
-            }
+            list-style-position: outside;
+            margin-left: rem-calc(20);
         }
 
         &.show {

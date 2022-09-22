@@ -99,5 +99,25 @@
             width: 3.8rem;
         }
     }
+
+    .pdp-attributes-section {
+        @include media-breakpoint-up(lg) {
+            .nav-item-size {
+                order: 2;
+            }
+
+            .nav-item-details {
+                order: 1;
+            }
+
+            .nav-item-materials {
+                order: 3;
+            }
+
+            li:not(.nav-item) {
+                margin-left: rem-calc(24);
+            }
+        }
+    }
 }
 

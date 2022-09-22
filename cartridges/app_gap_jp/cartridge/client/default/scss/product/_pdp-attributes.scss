@@ -33,6 +33,7 @@
 
         @include media-breakpoint-up(lg) {
             padding: rem-calc(24);
+            margin: 0;
             box-shadow: none;
             color: $gray42;
 
@@ -55,7 +56,7 @@
             display: block;
             background-repeat: no-repeat;
             background-size: rem-calc(10);
-            background-position: 95%;
+            background-position: 99%;
 
             &[aria-expanded="false"] {
                 background-image: url($icon-arrow-down);
@@ -103,8 +104,13 @@
     }
 
     li:not(.nav-item) {
-        list-style-position: inside;
+        list-style-position: outside;
         list-style-type: disc;
+
+        @include media-breakpoint-down(md) {
+            margin-left: rem-calc(20);
+        }
+
     }
 
     .tabcontent {
