@@ -196,3 +196,33 @@
         font-weight: 400;
     }
 }
+
+.add-to-cart-modal-container {
+    .modal-dialog {
+        .modal-header {
+            .modal-title {
+                color: $onyx;
+                font-weight: 600;
+                font-family: $font-lynstone;
+            }
+        }
+
+        .modal-body {
+            .proceed-checkout {
+                font-family: $font-lynstone;
+                letter-spacing: rem-calc(1.1);
+                background: $ivory;
+                border: rem-calc(1) solid $ivory;
+                border-radius: rem-calc(4);
+            }
+            
+            .continue-shopping {
+                color: $ivory;
+                font-family: $font-lynstone;
+                letter-spacing: rem-calc(1.1);
+                border: rem-calc(1) solid $ivory;
+                border-radius: rem-calc(4);
+            }
+        }
+    }
+}

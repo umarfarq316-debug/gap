@@ -5060,36 +5060,6 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         </custom-attributes>
     </content>
 
-    <content content-id="add-to-cart-modal-gap">
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">
-                &lt;div class="added-to-cart-container"&gt;
-                    Item added to bag
-                    &lt;div class="added-to-cart-continue-shopping"&gt;GO TO BAG&lt;/div&gt;
-                    &lt;a class="added-to-cart-proceed-checkout" href="$url('Cart-Show')$"&gt;CONTINUE SHOPPING&lt;/a&gt;
-                &lt;/div&gt;
-            </custom-attribute>
-        </custom-attributes>
-    </content>
-
-    <content content-id="add-to-cart-modal-br">
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">
-                &lt;div class="added-to-cart-container"&gt;
-                    Item added to bag
-                    &lt;div class="added-to-cart-continue-shopping"&gt;GO TO BAG&lt;/div&gt;
-                    &lt;a class="added-to-cart-proceed-checkout" href="$url('Cart-Show')$"&gt;CONTINUE SHOPPING&lt;/a&gt;
-                &lt;/div&gt;
-            </custom-attribute>
-        </custom-attributes>
-    </content>
-
     <content content-id="gift-additional-details">
         <display-name xml:lang="x-default">Gift Certificate Additonal Details</display-name>
         <display-name xml:lang="fr-FR">Autres informations sur les chèques-cadeaux</display-name>

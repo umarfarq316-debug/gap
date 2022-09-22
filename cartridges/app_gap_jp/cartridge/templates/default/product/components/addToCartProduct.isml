@@ -1,7 +1,34 @@
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
-        <input type="hidden" class="add-to-cart-modal-url" value="${URLUtils.url('Content-GetAssetContent', 'cid', 'add-to-cart-modal')}">
+
+        <div class="add-to-cart-modal-container">
+            <!-- Button trigger modal -->
+            <button type="button" class="btn btn-primary add-to-cart-modal d-none" data-bs-toggle="modal" data-bs-target="#addToCartSuccess"></button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="addToCartSuccess" tabindex="-1" aria-labelledby="addToCartSuccessModal" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
+                            <h5 class="modal-title" id="addToCartSuccessModal">
+                                <isprint value="${Resource.msg('addtocart.modal.title', 'product', null)}" encoding="off" />
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
+                                <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />
+                            </a>
+                            <a class="continue-shopping" href="" data-bs-dismiss="modal">
+                                <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <button class="add-to-cart btn btn-primary"
             data-toggle="modal" data-target="#chooseBonusProductModal"
             data-pid="${product.id}"

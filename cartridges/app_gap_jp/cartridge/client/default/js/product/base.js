@@ -780,11 +780,7 @@ module.exports = {
                             $("body").trigger("product:afterAddToCart", data);
                         }
 
-                        var modal = require("../components/modal");
-                        modal.open({
-                            id: "addtocart-overlay",
-                            url: $(".add-to-cart-modal-url").val()
-                        });
+                        $(".add-to-cart-modal").trigger("click");
                     },
                     error: function () {
                         $.spinner().stop();
