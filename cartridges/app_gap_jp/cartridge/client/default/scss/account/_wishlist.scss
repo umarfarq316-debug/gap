@@ -31,6 +31,8 @@
     }
 
     .quantity.custom-select:not(:invalid) {
+        appearance: auto;
+        background: none;
         border-color: $lavender-gray;
     }
 
@@ -71,11 +73,12 @@
     .line-item-price-info {
         font-size: rem-calc(12);
         line-height: rem-calc(16);
-        color: $tundora;
+        color: $davy;
     }
 
     .price {
         display: inline-block;
+        font-weight: 500;
     }
 
     .sales {
@@ -92,6 +95,10 @@
 
         .sales {
             color: $nero;
+            
+            .price-value {
+                font-weight: 500;
+            }
         }
     }
 

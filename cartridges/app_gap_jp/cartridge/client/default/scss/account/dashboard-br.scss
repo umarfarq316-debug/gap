@@ -12,6 +12,11 @@
     .card-header {
         .svg-icon {
             background-color: $ivory;
+            line-height: rem-calc(31);
+
+            &.svg-icon-heart-white {
+                line-height: rem-calc(31);
+            }
         }
 
         a {
@@ -171,6 +176,10 @@
 }
 
 .wishlist-product-card {
+    .line-item-name {
+        color: $ivory;
+    }
+
     .buttons-block-wishlist {
         .add-to-cart {
             border-radius: 0;
@@ -183,6 +192,23 @@
         .line-item-availability {
             .out-of-stock {
                 font-family: $font-lynstone;
+            }
+        }
+
+        .line-item-attributes {
+            color: $warm-gray;
+        }
+
+        .product-card-price {
+            .line-item-price-info {
+                color: $warm-gray;
+            }
+
+            .price-block {
+                .price-value {
+                    color: $ivory;
+                    font-weight: 600;
+                }
             }
         }
     }

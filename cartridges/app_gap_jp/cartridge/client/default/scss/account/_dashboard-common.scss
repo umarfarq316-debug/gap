@@ -111,6 +111,10 @@
             text-align: center;
             line-height: rem-calc(26);
             margin-right: rem-calc(16);
+            
+            &.svg-icon-heart-white {
+                line-height: rem-calc(30);
+            }
         }
     }
 }
