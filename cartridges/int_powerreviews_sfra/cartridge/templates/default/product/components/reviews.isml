@@ -10,13 +10,6 @@
             </div>
         </div>
     </div>
-    <div class="row qanda collapsable-xs">
-        <div class="col-sm-12 col-md-12 col-lg-12 value content">
-            <div class="pr-display">
-                <div id="pr-questiondisplay"></div>
-            </div>
-        </div>
-    </div>
 
     <isset name="productId" value="${product.id}" scope="page" />
 
@@ -65,9 +58,7 @@ console.log(data);
       style_sheet: '${URLUtils.staticURL('/css/powerreviews.css')}',
       components: {
         ReviewSnippet: 'pr-reviewsnippet',
-        ReviewDisplay: 'pr-reviewdisplay',
-        QuestionSnippet: 'pr-questionsnippet',
-        QuestionDisplay: 'pr-questiondisplay'
+        ReviewDisplay: 'pr-reviewdisplay'
       }
     });
     </script>
