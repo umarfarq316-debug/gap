@@ -895,3 +895,22 @@
     }
 }
 
+.saved-later-not-available {
+    .item-image,
+    .product-details-wrapper,
+    .save-later-add-cart-wrapper {
+        opacity: 0.3;
+    }
+
+    .out-of-stock {
+        color: $dark-red;
+        text-transform: uppercase;
+        line-height: rem-calc(20);
+
+        @include media-breakpoint-down(lg) {
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+        }
+    }
+}
+
