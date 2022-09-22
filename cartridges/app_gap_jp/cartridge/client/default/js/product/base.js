@@ -253,7 +253,7 @@ function createCarousel(imgs, $productContainer) {
 
     for (var i = 0; i < imgs.length; i++) {
         if (imgs[i].isVideo && i==1) {
-            thumbnails.find(".carousel-indicators").append("<li><div class=\"carousel-item\"><video class=\"d-block img-fluid\"><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"thumbnail-video-play-button\"><div class=\"thumbnail-video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div></li>");
+            thumbnails.find(".carousel-indicators").append("<li><div class=\"carousel-item\"><video class=\"d-block thumbnail-video\"><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"thumbnail-video-play-button\"><div class=\"thumbnail-video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div></li>");
             gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item image-video-section\"><video class=\"product-video\" autoplay muted loop><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
             brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
 
@@ -301,7 +301,7 @@ function createCarousel(imgs, $productContainer) {
 
         var $slider = $(".br-carousel");
         var $progressBar = $(".progress");
-        
+
         if ($slider.hasClass("slick-initialized")) {
             $slider.slick("unslick");
         }
@@ -771,7 +771,7 @@ module.exports = {
 
                         if (isSaveLater) {
                             $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
-                            
+
                             if ($(".card-product-info-wrapper")) {
                                 $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
                                 $(".empty-cart-wrapper").addClass("d-none");

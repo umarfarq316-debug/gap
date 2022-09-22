@@ -105,7 +105,11 @@
             }
 
             .main-images {
-                width: 755px;
+                width: rem-calc(655);
+
+                @include media-breakpoint-down(lg) {
+                    width: 100%;
+                }
             }
 
             .carousel-item .img-fluid {

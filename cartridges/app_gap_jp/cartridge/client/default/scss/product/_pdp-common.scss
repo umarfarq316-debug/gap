@@ -206,10 +206,19 @@
 
 
 .carousel-indicators {
+    .thumbnail-video {
+        height: rem-calc(150);
+
+        @include media-breakpoint-down(lg) {
+            width: rem-calc(48);
+            height: rem-calc(64);
+        }
+    }
+
     .thumbnail-video-play-button {
         position: absolute;
         left: 35%;
-        top: 34%;
+        top: 40%;
 
         @include media-breakpoint-down(lg) {
             left: 22%;
