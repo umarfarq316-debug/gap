@@ -19,7 +19,8 @@ function getColorAttrGroupsByPrice(product) {
         return priceGroups;
     }
 
-    var variationMaster = product.master ? product.getVariationModel() : product.masterProduct.getVariationModel();
+    var isSimpleProduct = !product.master && !product.variant && !product.variationGroup;
+    var variationMaster = product.master || isSimpleProduct ? product.getVariationModel() : product.masterProduct.getVariationModel();
     var variationAttrs = variationMaster.getProductVariationAttributes();
 
     // Group the color variants by prices

@@ -1,5 +1,7 @@
 "use strict";
 
+var ProductVariationModel = require("dw/catalog/ProductVariationModel");
+
 var base = module.superModule;
 
 // Range price calculation for variation products
@@ -28,7 +30,7 @@ base.getCustomAttribute = function (product, attr) {
     }
     return null;
 };
-// to get the carouselObject when if we have the video custom attribute or else it will be images 
+// to get the carouselObject when if we have the video custom attribute or else it will be images
 base.getCarouselObject = function (req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var Site = require("dw/system/Site");
@@ -174,8 +176,9 @@ base.getAllImages = function (product, type) {
         var currentVariationGroup;
         var selectedColor;
 
-        if (!object.safeGet(product, "variant")) {
-            selectedColor = product.getSelectedValue(product.getProductVariationAttribute("color"));
+        if (product instanceof ProductVariationModel && !object.safeGet(product, "variant")) {
+            var colorAttribute = product.getProductVariationAttribute("color");
+            selectedColor = colorAttribute ? product.getSelectedValue(colorAttribute) : null;
         }
 
         if (selectedColor && selectedColor.ID) {

@@ -23,14 +23,18 @@ server.append("Show", function (req, res, next) {
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     viewData.socialIcons = socialPreferences;
 
-    viewData.colorSwatches = {
-        groups: variationUtils.getColorAttrGroupsByPrice(viewData.product),
-        selectedColor: viewData.product ? viewData.product.variationAttributes.find(function (attr) {
-            return attr.values.find(function (value) {
-                return value.selected;
-            });
-        }) : ""
-    };
+    if (viewData.product && viewData.product.variationAttributes) {
+        var variationAttributes = viewData.product.variationAttributes;
+
+        viewData.colorSwatches = {
+            groups: variationUtils.getColorAttrGroupsByPrice(viewData.product),
+            selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+                return attr.values ? attr.values.find(function (value) {
+                    return value.selected;
+                }) : false;
+            }) : ""
+        };
+    }
 
     res.setViewData(viewData);
 
@@ -52,11 +56,13 @@ server.append("Variation", function (req, res, next) {
     var viewData = res.getViewData();
     viewData.product.carouselObjects = carouselObjects;
 
-    viewData.product.selectedColor = viewData.product.variationAttributes.find(function (attr) {
-        return attr.values.find(function (value) {
-            return value.selected;
+    if (viewData.product && viewData.product.variationAttributes) {
+        viewData.product.selectedColor = viewData.product.variationAttributes.find(function (attr) {
+            return attr.values.find(function (value) {
+                return value.selected;
+            });
         });
-    });
+    }
 
     var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
     var marketingFlagsTemplate = "product/components/marketingFlags";

@@ -227,7 +227,8 @@ OrderManager.prototype = {
             var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
 
             // Get color value from variation attribute if availabe or fall backs to custom attribute value
-            var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;
+            var color = !empty(variationModel) ? variationModel.getProductVariationAttribute("color") : null;
+            var colorAttr = !empty(color) ? variationModel.getSelectedValue(color) : null;
             var colorValue = colorAttr ? colorAttr.displayValue : (object.getAttributeValue(lineProduct, "color") || "");
 
             var itemDesc = object.getAttributeValue(lineProduct, "gapIncItemSizeDescription") || "";
