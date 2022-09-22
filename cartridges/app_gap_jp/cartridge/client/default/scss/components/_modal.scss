@@ -44,7 +44,8 @@
     }
 }
 
-.remove-product-modal {
+.remove-product-modal,
+.request-password-modal {
     .modal-content {
         padding: 1.6rem;
         max-width: 34.5rem;
@@ -153,6 +154,16 @@
                 margin-top: rem-calc(10);
                 border: rem-calc(1) solid $nero;
             }
+        }
+    }
+}
+
+.request-password-modal {
+    .send-email-btn {
+        .btn {
+            margin-top: rem-calc(16);
+            width: 100%;
+            border-radius: 0;
         }
     }
 }

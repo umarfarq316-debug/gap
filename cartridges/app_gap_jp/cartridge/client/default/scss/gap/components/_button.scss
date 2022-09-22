@@ -68,3 +68,11 @@
         box-shadow: none;
     }
 }
+
+.request-password-modal {
+    .send-email-btn {
+        .btn {
+            background-color: $prussian-blue;
+        }
+    }
+}

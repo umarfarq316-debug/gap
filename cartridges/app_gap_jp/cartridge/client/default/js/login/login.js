@@ -110,7 +110,7 @@ module.exports = {
                             .append("<p>" + data.receivedMsgBody + "</p>");
                         if (!data.mobile) {
                             $("#submitEmailButton").text(data.buttonText)
-                                .attr("data-dismiss", "modal");
+                                .attr("data-bs-dismiss", "modal");
                         } else {
                             $(".send-email-btn").empty()
                                 .html("<a href='"
