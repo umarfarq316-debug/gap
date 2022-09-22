@@ -105,9 +105,13 @@ function getAddressList(addressType) {
             return address.defaultAddress;
         });
 
-        if (empty(defaultAddress) && addressList.length > 0) {
-            // Set the first address default if there is no default address
-            var setAddressDefaultResponse = setAddressDefault(addressType, addressList[0]);
+        var shippingAddressList = addressList.filter(function (address) {
+            return address.addressType === AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
+        });
+
+        if (empty(defaultAddress) && addressList.length > 0 && shippingAddressList.length > 0) {
+            // Set the first shipping address as default if there is no default address
+            var setAddressDefaultResponse = setAddressDefault(addressType, shippingAddressList[0]);
 
             if (setAddressDefaultResponse.valid) {
                 addressListObj = setAddressDefaultResponse.addressList;
