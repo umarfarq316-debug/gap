@@ -216,6 +216,7 @@ function getCartLineItemHtml() {
     var object = {
         items:basketModel.items,
         actionUrls : {
+            updateQuantityUrl : URLUtils.url("Cart-UpdateQuantity").toString(),
             removeProductLineItemUrl : URLUtils.url("Cart-RemoveProductLineItem")
         }
     };

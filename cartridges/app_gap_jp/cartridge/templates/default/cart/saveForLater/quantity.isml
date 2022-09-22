@@ -7,6 +7,6 @@
         <isif condition="${product.productType !== 'bundle'}">data-url="${saveLaterObject.qty.url}"</isif>
         ${saveLaterObject.qty.selected ? 'selected' : ''}
     >
-        ${saveLaterObject.qty.value}
+        <isprint value="${saveLaterObject.qty.value.toString()}" encoding="on" />
     </option>
 </select>
