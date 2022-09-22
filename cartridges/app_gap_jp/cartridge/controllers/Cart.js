@@ -145,7 +145,10 @@ server.prepend("RemoveProductLineItem", function (req, res, next) {
                 var updatedSaveLaterList = saveLaterHelper.updateSaveLaterList(pid, quantity, req);
             }
         }
-        res.json({saveLaterHtml : saveLaterHelper.getsaveLaterHtml(updatedSaveLaterList)});
+        res.json({
+            saveLaterHtml : saveLaterHelper.getsaveLaterHtml(updatedSaveLaterList),
+            emptyCartMessageHtml : saveLaterHelper.getEmptyCartHtml()
+        });
     }
 
     return next();

@@ -954,12 +954,14 @@ module.exports = function () {
             dataType: "json",
             success: function (data) {
                 if (data.basket.items.length === 0) {
-                    $(".cart").empty().append("<div class='row'> " +
+                    if (!data.saveLaterHtml) {
+                        $(".cart").empty().append("<div class='row'> " +
                         "<div class='col-12 text-center'> " +
                         "<h1>" + data.basket.resources.emptyCartMsg + "</h1> " +
                         "</div> " +
                         "</div>"
-                    );
+                        );
+                    }
                     $(".number-of-items").empty().append(data.basket.resources.numberOfItems);
                     $(".minicart-quantity").empty().append(data.basket.numItems);
                     $(".minicart-link").attr({
@@ -970,6 +972,12 @@ module.exports = function () {
                     $(".minicart .popover").removeClass("show");
                     $("body").removeClass("modal-open");
                     $("html").removeClass("veiled");
+                    if (isSaveLater) {
+                        $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                        $(".empty-cart-wrapper").addClass("d-none");
+                        $(".totals").addClass("d-none");
+                        $(".card-product-info-wrapper").append(data.emptyCartMessageHtml);
+                    }
                 } else {
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
@@ -985,11 +993,12 @@ module.exports = function () {
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
-
-                    if (isSaveLater) {
-                        $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
-                    }
                 }
+
+                if (isSaveLater) {
+                    $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
+                }
+
                 $("body").trigger("cart:update", data);
 
                 $.spinner().stop();

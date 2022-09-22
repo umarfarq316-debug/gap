@@ -771,11 +771,9 @@ module.exports = {
 
                         if (isSaveLater) {
                             $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
-
-                            if ($(".card-product-info-wrapper")) {
-                                $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
-                                $(".empty-cart-wrapper").addClass("d-none");
-                            }
+                            $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                            $(".empty-cart-wrapper").addClass("d-none");
+                            $(".totals").removeClass("d-none");
 
                             $("body").trigger("product:afterAddToCart", data);
                         }

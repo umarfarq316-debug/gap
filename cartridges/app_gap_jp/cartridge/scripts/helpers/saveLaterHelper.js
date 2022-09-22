@@ -230,6 +230,13 @@ function getCartLineItemHtml() {
     return template.render(context).text;
 }
 
+function getEmptyCartHtml() {
+    var Template = require("dw/util/Template");
+
+    var template = new Template("cart/components/emptyCartMessage");
+
+    return template.render().text;
+}
 
 module.exports = {
     getSaveLaterList : getSaveLaterList,
@@ -237,5 +244,6 @@ module.exports = {
     getSaveLaterObject : getSaveLaterObject,
     getsaveLaterHtml : getsaveLaterHtml,
     deleteProduct : deleteProduct,
-    getCartLineItemHtml:getCartLineItemHtml
+    getCartLineItemHtml:getCartLineItemHtml,
+    getEmptyCartHtml:getEmptyCartHtml
 };

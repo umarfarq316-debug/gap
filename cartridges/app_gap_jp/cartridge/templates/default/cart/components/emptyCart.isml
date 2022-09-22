@@ -1,40 +1,78 @@
 <!----------------------------------------------------------------------------------->
 <!-- Empty Cart -->
 <!----------------------------------------------------------------------------------->
-<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="container cart-empty cart-page">
-    <div class="row">
-        <isif condition="${pdict.saveLaterObjects.length >= 1}">
-            <div class="card-product-info-wrapper">
-                <isinclude template="cart/cartProductLineItems" />
-            </div>
-        </isif>
-        <div class="col-12 text-center empty-cart-wrapper">
-            <div class="empty-cart">
-                <iscomment> empty cart subheader </iscomment>
-                <div class="heading-message">
-                    <isprint value="${Resource.msg('info.cart.empty.msg', 'cart', null)}" />
+    <div class="row cart-wrapper justify-content-md-center">
+        <div class="product-cards-wrapper col-sm-7 col-md-8 products-card-wrapper">
+            <isif condition="${pdict.saveLaterObjects.length >= 1}">
+                <div class="card-product-info-wrapper">
+                    <isinclude template="cart/cartProductLineItems" />
                 </div>
-                <iscomment> empty cart description </iscomment>
-                <div class="heading-description">
-                    <isprint value="${Resource.msg('info.cart.empty.description', 'cart', null)}" />
-                </div>
-                <iscomment> continue shopping link </iscomment>
-                <div class="continue-shopping-btn">
-                    <a class="continue-shopping-link" href="${URLUtils.url('Home-Show', 'brand', brandHelper.getActiveBrandId())}" title="${Resource.msg('link.continue.shopping', 'cart', null)}">
-                        <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" />
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="recently-viewed-section">
-            <!---recently wiewed section--->
-            <isif condition="${brandHelper.isGAPBrand()}">
-                <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
-            <iselse>
-                <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
             </isif>
+            <isinclude template="cart/components/emptyCartMessage"  />
+            <isinclude template="cart/saveForLater/saveForLater"  />
         </div>
-        <isinclude template="cart/saveForLater/saveForLater"  />
+        <!---totals, and checkout actions--->
+        <div class="col-sm-5 col-md-4 totals d-none empty-cart-totals">
+            <div class="card">
+                <div class="cart-summary-header shadow-sm">
+                    <div class="card-header cart-summary-heading">
+                        <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
+                            <isinlinesvg svg_src="icon-bag" svg_width="14" />
+                        </span>
+                        <h2 class="card-header-custom">
+                            <isprint value="${Resource.msg("heading.order.summary", "cart", null)}" />
+                        </h2>
+                    </div>
+                    <hr class="line-header-divider">
+                    <!---Free shipping countdown--->
+                    <div class="shipping-indicator">
+                        <isset name="merchandizeTotalPrice" value="${pdict.merchandizeTotalPrice}" scope="page" />
+                        <isset name="freeShippingAmount" value="${pdict.freeShippingAmount}" scope="page" />
+
+                        <div class="shipping-main">
+                            <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
+                                <isinlinesvg svg_src="icon-box" svg_width="24" />
+                            </span>
+                            <p class="shipping-text">${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}</p>
+                        </div>
+                        <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
+                            <p class="result-success d-none">${Resource.msgf("free.shipping.applied", "cart", null)}</p>
+                            <div class="result-error-show d-none">
+                                ${Resource.msgf("remaining.amount.message.currency", "cart", null)}<span class="result-error d-none"></span> ${Resource.msgf("remaining.amount.remaining.message", "cart", null)}
+                            </div>
+                            <isif condition="${freeShippingAmount == merchandizeTotalPrice || merchandizeTotalPrice > freeShippingAmount}">
+                                <p class="qualified-text">${Resource.msgf("free.shipping.applied", "cart", null)}</p>
+                            <iselse>
+                                <p class="qualified-text">${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}</p>
+                            </isif>
+                        </div>
+                    </div>
+                    <hr class="line-header-divider">
+                    <isinclude template="cart/cartTotals" />
+                </div>
+                <div class="row shipping-contain d-none">
+                    <isinclude template="cart/cartShippingMethodSelection" />
+                </div>
+                <div class="row checkout-contain d-none">
+                    <div class="col-12 checkout-continue">
+                        <isinclude template="cart/checkoutButtons" />
+                    </div>
+                </div>
+            </div>
+            <div class="promos-coupons shadow-sm">
+                <isinclude template="cart/cartPromoCode" />
+                <div class="coupons-and-promos">
+                    <isinclude template="cart/cartCouponDisplay" />
+                </div>
+            </div>
+            <div class=" recently-viewed-slider d-lg-none">
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
+                <iselse>
+                    <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
+                </isif>
+            </div>
+        </div>
     </div>
 </div>

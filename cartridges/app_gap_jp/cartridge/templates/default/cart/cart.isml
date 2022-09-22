@@ -26,24 +26,18 @@
         <isinclude template="cart/components/emptyCart" />
     <iselse>
         <div class="container cart cart-page">
-            <div class="row">
+            <div class="row cart-wrapper justify-content-md-center">
                 <!---product cards--->
-                <div class="col-sm-7 col-md-8">
+                <div class="col-sm-7 col-md-8 products-card-wrapper">
                     <div class="card-product-info-wrapper">
                         <isinclude template="cart/cartProductLineItems" />
                     </div>
                     <isinclude template="cart/cartApproachingDiscount" />
-                    <!---recently wiewed section--->
-                    <div class=" recently-viewed-slider d-none d-sm-block">
-                        <isif condition="${brandHelper.isGAPBrand()}">
-                            <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
-                        <iselse>
-                            <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
-                        </isif>
-                    </div>
+
                     <iscomment> save for later section </iscomment>
                     <isinclude template="cart/saveForLater/saveForLater"  />
                 </div>
+
                 <!---totals, and checkout actions--->
                 <div class="col-sm-5 col-md-4 totals">
                     <div class="card">

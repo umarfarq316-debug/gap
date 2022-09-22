@@ -1,0 +1,19 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<div class="col-12 text-center empty-cart-wrapper">
+    <div class="empty-cart">
+        <iscomment> empty cart subheader </iscomment>
+        <div class="heading-message">
+            <isprint value="${Resource.msg('info.cart.empty.msg', 'cart', null)}" />
+        </div>
+        <iscomment> empty cart description </iscomment>
+        <div class="heading-description">
+            <isprint value="${Resource.msg('info.cart.empty.description', 'cart', null)}" />
+        </div>
+        <iscomment> continue shopping link </iscomment>
+        <div class="continue-shopping-btn">
+            <a class="continue-shopping-link" href="${URLUtils.url('Home-Show', 'brand', brandHelper.getActiveBrandId())}" title="${Resource.msg('link.continue.shopping', 'cart', null)}">
+                <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" />
+            </a>
+        </div>
+    </div>
+</div>
