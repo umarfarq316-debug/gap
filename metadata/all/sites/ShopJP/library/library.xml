@@ -264,6 +264,114 @@
         <page-attributes/>
     </folder>
 
+    <folder folder-id="customerServiceContentGap">
+        <display-name xml:lang="x-default">Customer Service Gap</display-name>
+        <online-flag>true</online-flag>
+        <template>content/customerServiceAsset</template>
+        <parent>root</parent>
+        <position>3.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="aboutYourAccount-Gap">
+        <display-name xml:lang="x-default">About your account</display-name>
+        <display-name xml:lang="ja-JP">アカウントに関して</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContent</parent>
+        <position>7.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="orderStatusAndTracking-Gap">
+        <display-name xml:lang="x-default">Order status and tracking</display-name>
+        <display-name xml:lang="ja-JP">ご注文状況と追跡</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContent</parent>
+        <position>5.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="ordersAndDelivery-Gap">
+        <display-name xml:lang="x-default">Order and Delivery</display-name>
+        <display-name xml:lang="ja-JP">ご注文と配送</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContent</parent>
+        <position>2.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="returnAndExchange-Gap">
+        <display-name xml:lang="x-default">Returns and Exchanges</display-name>
+        <display-name xml:lang="ja-JP">返品と交換</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContent</parent>
+        <position>1.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="shoppingAdvice-Gap">
+        <display-name xml:lang="x-default">Shopping advice</display-name>
+        <display-name xml:lang="ja-JP">ショッピング アドバイス</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContent</parent>
+        <position>6.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="customerServiceContentBr">
+        <display-name xml:lang="x-default">Customer Service Br</display-name>
+        <online-flag>true</online-flag>
+        <template>content/customerServiceAsset</template>
+        <parent>root</parent>
+        <position>4.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="aboutYourAccount-Br">
+        <display-name xml:lang="x-default">About your account</display-name>
+        <display-name xml:lang="ja-JP">アカウントに関して</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContentBr</parent>
+        <position>5.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="orderStatusAndTracking-Br">
+        <display-name xml:lang="x-default">Order status and tracking</display-name>
+        <display-name xml:lang="ja-JP">ご注文状況と追跡</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContentBr</parent>
+        <position>3.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="ordersAndDelivery-Br">
+        <display-name xml:lang="x-default">Order and Delivery</display-name>
+        <display-name xml:lang="ja-JP">ご注文と配送</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContentBr</parent>
+        <position>2.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="returnAndExchange-Br">
+        <display-name xml:lang="x-default">Returns and Exchanges</display-name>
+        <display-name xml:lang="ja-JP">返品と交換</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContentBr</parent>
+        <position>1.0</position>
+        <page-attributes/>
+    </folder>
+
+    <folder folder-id="shoppingAdvice-Br">
+        <display-name xml:lang="x-default">Shopping advice</display-name>
+        <display-name xml:lang="ja-JP">ショッピング アドバイス</display-name>
+        <online-flag>true</online-flag>
+        <parent>customerServiceContentBr</parent>
+        <position>4.0</position>
+        <page-attributes/>
+    </folder>
+
     <folder folder-id="page-includes">
         <display-name xml:lang="x-default">Content Asset Page Includes</display-name>
         <display-name xml:lang="fr-FR">La page d'éléments de contenu contient</display-name>
@@ -758,6 +866,311 @@ For more information please browse our &lt;a title="About Us Content" href="$url
         </custom-attributes>
         <folder-links>
             <classification-link folder-id="about-us"/>
+        </folder-links>
+    </content>
+
+    <content content-id="shopping-advice-topic-1">
+        <display-name xml:lang="x-default">Advanced shopping techniques</display-name>
+        <display-name xml:lang="ja-JP">ショッピングの上級テクニック</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">advanced shopping techniques content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">ショッピングの上級テクニック</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="shoppingAdvice-Gap"/>
+            <folder-link folder-id="shoppingAdvice-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="shopping-advice-topic-2">
+        <display-name xml:lang="x-default">How to use the shopping bag</display-name>
+        <display-name xml:lang="ja-JP">ショッピング バッグのご利用方法</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">How to use the shopping bag content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">ショッピング バッグのご利用方法</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+           <classification-link folder-id="shoppingAdvice-Gap"/>
+            <folder-link folder-id="shoppingAdvice-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="shopping-advice-topic-3">
+        <display-name xml:lang="x-default">Use of size chart</display-name>
+        <display-name xml:lang="ja-JP">サイズ表のご利用</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Use of size chart content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">サイズ表のご利用</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="shoppingAdvice-Gap"/>
+            <folder-link folder-id="shoppingAdvice-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="shopping-advice-topic-4">
+        <display-name xml:lang="x-default">Repairing items purchased online</display-name>
+        <display-name xml:lang="ja-JP">オンラインで購入した商品のお直し</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Repairing items purchased online content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">オンラインで購入した商品のお直し</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="shoppingAdvice-Gap"/>
+            <folder-link folder-id="shoppingAdvice-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="shopping-advice-topic-5">
+        <display-name xml:lang="x-default">Email delivery service registration process</display-name>
+        <display-name xml:lang="ja-JP">Eメール配信サービスへの登録プロセス</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Email delivery service registration process content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">Eメール配信サービスへの登録プロセス</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="shoppingAdvice-Gap"/>
+            <folder-link folder-id="shoppingAdvice-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="shopping-advice-topic-6">
+        <display-name xml:lang="x-default">Using Promotions and Promo Codes</display-name>
+        <display-name xml:lang="ja-JP">プロモーションとプロモーションコードのご利用</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Using Promotions and Promo Codes content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">プロモーションとプロモーションコードのご利用</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="shoppingAdvice-Gap"/>
+            <folder-link folder-id="shoppingAdvice-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-and-delivery-topic-1">
+        <display-name xml:lang="x-default">Order online</display-name>
+        <display-name xml:lang="ja-JP">オンラインでのご注文</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Order online content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">オンラインでのご注文</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="ordersAndDelivery-Gap"/>
+            <folder-link folder-id="ordersAndDelivery-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-and-delivery-topic-2">
+        <display-name xml:lang="x-default">Tax</display-name>
+        <display-name xml:lang="ja-JP">税金について</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Tax content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">税金について</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="ordersAndDelivery-Gap"/>
+            <folder-link folder-id="ordersAndDelivery-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-and-delivery-topic-3">
+        <display-name xml:lang="x-default">Payment method</display-name>
+        <display-name xml:lang="ja-JP">お支払方法</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">payment method Content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">お支払方法</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="ordersAndDelivery-Gap"/>
+            <folder-link folder-id="ordersAndDelivery-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-and-delivery-topic-4">
+        <display-name xml:lang="x-default">Shipping and Delivery</display-name>
+        <display-name xml:lang="ja-JP">配送とお届け</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">shipping and delivery content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">配送とお届け</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="ordersAndDelivery-Gap"/>
+            <folder-link folder-id="ordersAndDelivery-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-and-delivery-topic-5">
+        <display-name xml:lang="x-default">About gifts</display-name>
+        <display-name xml:lang="ja-JP">ギフトについて</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">About gifts content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">ギフトについて</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="ordersAndDelivery-Gap"/>
+            <folder-link folder-id="ordersAndDelivery-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="return-and-exchange-topic-1">
+        <display-name xml:lang="x-default">Returns of products purchased online</display-name>
+        <display-name xml:lang="ja-JP">オンラインで購入した商品の返品</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Returns of products purchased online content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">オンラインで購入した商品の返品</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="returnAndExchange-Gap"/>
+            <folder-link folder-id="returnAndExchange-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="return-and-exchange-topic-2">
+        <display-name xml:lang="x-default">Exchange of goods purchased online</display-name>
+        <display-name xml:lang="ja-JP">オンラインで購入した商品の交換</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Exchange of goods purchased online content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">オンラインで購入した商品の交換</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="returnAndExchange-Gap"/>
+            <folder-link folder-id="returnAndExchange-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-status-and-tracking-topic-1">
+        <display-name xml:lang="x-default">Check order status</display-name>
+        <display-name xml:lang="ja-JP">ご注文状況の確認</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Check order status content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">ご注文状況の確認</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="orderStatusAndTracking-Gap"/>
+            <folder-link folder-id="orderStatusAndTracking-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-status-and-tracking-topic-2">
+        <display-name xml:lang="x-default">Track your order</display-name>
+        <display-name xml:lang="ja-JP">ご注文の追跡</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Track your order content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">ご注文の追跡</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="orderStatusAndTracking-Gap"/>
+            <folder-link folder-id="orderStatusAndTracking-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="order-status-and-tracking-topic-3">
+        <display-name xml:lang="x-default">Change or cancel your order</display-name>
+        <display-name xml:lang="ja-JP">ご注文の変更または取消</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Change or cancel your order content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">ご注文の変更または取消</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="orderStatusAndTracking-Gap"/>
+            <folder-link folder-id="orderStatusAndTracking-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="about-your-account-topic-1">
+        <display-name xml:lang="x-default">Manage your account</display-name>
+        <display-name xml:lang="ja-JP">アカウントの管理</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Manage your account content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">アカウントの管理</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="aboutYourAccount-Gap"/>
+            <folder-link folder-id="aboutYourAccount-Br"/>
+        </folder-links>
+    </content>
+
+    <content content-id="about-your-account-topic-2">
+        <display-name xml:lang="x-default">Benefits of Online Account Registration</display-name>
+        <display-name xml:lang="ja-JP">オンラインアカウント登録のメリット</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <template>content/customerServiceTopic</template>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Benefits of Online Account Registration content</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">オンラインアカウント登録のメリット</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <classification-link folder-id="aboutYourAccount-Gap"/>
+            <folder-link folder-id="aboutYourAccount-Br"/>
         </folder-links>
     </content>
 
@@ -4017,6 +4430,30 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         </custom-attributes>
     </content>
 
+    <content content-id="contact-us-section-br">
+        <display-name xml:lang="x-default">Contact us section br</display-name>
+        <display-name xml:lang="ja-JP">お問い合わせセクションbr</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">contact us section br</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">お問い合わせセクションbr</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="contact-us-section-gap">
+        <display-name xml:lang="x-default">Contact us section gap</display-name>
+        <display-name xml:lang="ja-JP">お問い合わせ セクションギャップ</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Contact Us Section GAP</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">お問い合わせ セクションギャップ</custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="create-account-benefits">
         <display-name xml:lang="x-default">Account Benefits</display-name>
         <display-name xml:lang="ja-JP">アカウントの利点</display-name>
@@ -4127,7 +4564,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
 		&lt;/h6&gt;&#13;
 		&lt;div class="collapse" id="links"&gt;&#13;
 			&lt;ul&gt;&#13;
-				&lt;li title="Customer service"&gt;&lt;a href=""&gt;カスタマーサービス&lt;/a&gt;&#13;
+				&lt;li title="Customer service"&gt;&lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentBr', 'cid', 'contact-us-section-br')$"&gt;カスタマーサービス&lt;/a&gt;&#13;
 &#13;
 				&lt;/li&gt;&#13;
 				&lt;li title="Shipping and delivery"&gt;&lt;a href=""&gt;配送とお届け&lt;/a&gt;&#13;
@@ -4216,10 +4653,10 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
     &lt;/li&gt;&#13;
     &lt;li class="customer-service customer-container"&gt;&#13;
         &lt;div class="left"&gt;&#13;
-            &lt;span class="link-title"&gt; &lt;a href="$url('Page-Show', 'cid', 'cs-landing')$"&gt;&lt;strong&gt; カスタマーサービス &lt;/strong&gt;&lt;/a&gt;&#13;
+            &lt;span class="link-title"&gt; &lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;&lt;strong&gt; カスタマーサービス &lt;/strong&gt;&lt;/a&gt;&#13;
             &lt;/span&gt;&#13;
         &lt;/div&gt;&#13;
-        &lt;a href="$url('Page-Show', 'cid', 'cs-landing')$"&gt;&lt;i class="svg-icon svg-bg-icon-arrow-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
+        &lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;&lt;i class="svg-icon svg-bg-icon-arrow-right"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
     &lt;/li&gt;&#13;
     &lt;li class="live-chat chat-container"&gt;&#13;
         &lt;div class="left"&gt; &lt;i class="svg-icon svg-icon-message"&gt;&lt;/i&gt;&#13;

@@ -1,0 +1,36 @@
+<isdecorate template="common/layout/contentPage">
+    <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+    <!-- Breadcrumbs -->
+    <isloop items="${pdict.breadcrumbs}" var="breadcrumbs" status="loopState">
+        <isif condition="${loopState.last}">
+            <a href="${breadcrumbs.url}">
+                <isprint value="${breadcrumbs.htmlValue}" />
+            </a>
+        <iselse>
+                <a href="${breadcrumbs.url}">
+                    <isprint value="${breadcrumbs.htmlValue}" />
+                </a> >
+        </isif>
+    </isloop>
+    <br><br>
+    <h1><isprint value="${Resource.msg("breadcrumb.customer.service", "customerService", null)}"/></h1>
+    <br><br>
+    <!-- Content assets  -->
+
+    <isloop items="${pdict.folders}" var="folder" status="loopstatus">
+        <isset name="contents" value="${contentMgr.getFolder(folder.folderId).onlineContent}" scope="page" />
+
+        <h5><b><isprint value="${folder.displayName}" encoding="on" /></b></h5>
+        <ul>
+            <isloop items="${contents}" var="content" status="loopstatus">
+                <ul>
+                    <a href="${URLUtils.url('CustomerService-ShowContent', 'cid', content.ID,'fid', pdict.rootFolderId, 'csid', pdict.contactContentId)}">
+                    <isprint value="${content.name}" />
+                    </a>
+                </ul>
+            </isloop>
+        </ul>
+    </isloop>
+    <!-- Contact Content assets  -->
+    <h3><b><isprint value="${pdict.contactContent.custom.body}" encoding="off" /></b></h3>
+</isdecorate>

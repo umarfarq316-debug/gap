@@ -3,7 +3,7 @@
 
 module.exports = {
     rootDir: "./cartridges",
-    ignore: ["app_storefront_base", "styleguide.isml", "wishlistProductCardHeader.isml", "bm_tools", "plugin_wishlists", "lib_productlist", "bm_catalogreducer"],
+    ignore: ["app_storefront_base", "styleguide.isml", "wishlistProductCardHeader.isml", "bm_tools", "plugin_wishlists", "lib_productlist", "bm_catalogreducer", "customerServiceAsset.isml", "customerServiceTopic.isml"],
     rules: {
         // Line by line rules;
         // "enforce-isprint"  : {}, // Known issue, will be fixed on v6.0.0;
