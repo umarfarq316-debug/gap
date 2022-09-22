@@ -9,8 +9,6 @@
         </div>
     </div>
 
-    <script src="https://ui.powerreviews.com/stable/4.1/ui.js" async></script>
-
     <script>
     window.pwr = window.pwr || function () {
       (pwr.q = pwr.q || []).push(arguments);
