@@ -4,7 +4,6 @@
         if (pdict.stores.googleMapsApi) {
             assets.addJs(pdict.stores.googleMapsApi);
         }
-        assets.addJs('/js/storeLocator.js');
         assets.addCss('/css/storeLocator.css');
     </isscript>
     <isif condition="${pdict.showMap === 'true'}">

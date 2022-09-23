@@ -66,7 +66,8 @@ server.get('Find', server.middleware.https, cache.applyDefaultCache, consentTrac
  * @param {serverfunction} - get
  */
 server.get('FindStores', function (req, res, next) {
-    var radius = req.querystring.radius;
+    var Site = require('dw/system/Site');
+    var radius = Site.getCurrent().getCustomPreferenceValue("storeLocatorRadius") ? Site.getCurrent().getCustomPreferenceValue("storeLocatorRadius"): 10 ;
     var postalCode = req.querystring.postalCode;
     var lat = req.querystring.lat;
     var long = req.querystring.long;

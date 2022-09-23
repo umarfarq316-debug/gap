@@ -1,0 +1,22 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        if (pdict.stores.googleMapsApi) {
+            assets.addJs(pdict.stores.googleMapsApi);
+        }
+        assets.addJs("*/js/storeLocator.js");
+        assets.addCss("*/css/storeLocator.css");
+    </isscript>
+    <h1>${Resource.msg('find.store.locator','storeLocator',null)}</h1>
+
+    <div class="jumbotron map-canvas" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}">
+        <div class="container">
+            <div class="row">
+                <p class="store-locator-no-apiKey alert alert-danger">${Resource.msg('error.no.api.key','storeLocator',null)}</p>
+            </div>
+        </div>
+    </div>
+
+
+    <isinclude template="storeLocator/storeLocatorNoDecorator" />
+</isdecorate>

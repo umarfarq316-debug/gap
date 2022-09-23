@@ -127,3 +127,12 @@ body {
         }
     }
 }
+
+.map-canvas {
+    height: 400px;
+    width: 100%;
+    @include media-breakpoint-up(sm) {
+        height: 28.125em;
+        display: block;
+    }
+}

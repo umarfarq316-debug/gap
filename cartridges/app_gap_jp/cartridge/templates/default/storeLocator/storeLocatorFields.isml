@@ -1,0 +1,17 @@
+<div class="card-body">
+    <form action="${pdict.stores.actionUrl}" class="store-locator" method="get" name="storelocator">
+        <div class="form-group required">
+            <label class="form-control-label" for="store-postal-code">${Resource.msg('store.search.field','storeLocator',null)}</label>
+            <input autofocus type="text" class="form-control" aria-required="true" aria-describedby="store-postal-code-error" id="store-postal-code"  name="postalCode" value="" autocomplete="nofill" required>
+            <div class="invalid-feedback" id="store-postal-code-error"></div>
+        </div>
+        <button class="btn btn-block btn-storelocator-search" type="submit">
+            ${Resource.msg('button.find.stores','storeLocator',null)}
+        </button>
+    </form>
+
+    <button type="submit" class="btn btn-primary btn-block btn-lg detect-location" data-action="${pdict.stores.actionUrl}">
+        ${Resource.msg('button.use.my.location','storeLocator',null)}
+    </button>
+
+</div>

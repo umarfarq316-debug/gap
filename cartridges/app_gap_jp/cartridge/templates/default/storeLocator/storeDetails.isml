@@ -1,0 +1,61 @@
+<div class="store-details" data-store-id="${store.ID}">
+    <div class="store-name">${store.name}</div>
+    <div class="store-type">
+        <isprint value="${store.storeType}" encoding="on" />
+    </div>
+    <div class="distance">
+        <isprint value="${store.storeDistance}" encoding="on" />
+    </div>
+    <address>
+        <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
+        ${store.address1}
+        <isif condition="${store.address2}">
+            ${store.address2}
+        </isif>
+        <isif condition="${store.city}">
+            ${store.city},
+        </isif>
+        <isif condition="${store.stateCode}">
+            ${store.stateCode}
+        </isif>
+        <isprint value="${Resource.msgf("zip.code.official.sign","checkout",null,store.postalCode)}" />
+        <p>
+            <isif condition="${store.phone}">
+                <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>
+                    <isprint value="${store.phone}" encoding="on" />
+                </span>
+            </isif>
+        </p>
+        <div class="store-hours">
+            <isif condition="${store.storeHours}">
+                <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
+                <isprint value="${store.storeHours}" encoding="off"/>
+            </isif>
+        </div>
+        <div class="products">
+            <isprint value="${Resource.msg("store.details.products","storeLocator",null)}" encoding="on" />
+            <isloop items="${store.productTypes}" var="productType" status="loopstatus">
+                <isprint value="${productType}" encoding="on" />
+            </isloop>
+        </div>
+        <div class="store-pecial-hours">
+            <isif condition="${store.storeSpecialHrs}">
+                <isprint value="${store.storeSpecialHrs}" encoding="off"/>
+            </isif>
+        </div>
+        <isif condition="${store.brand == "Gap"}">
+            <a href="${store.detailsUrl}">
+                <button type="button">
+                    <isprint value="${Resource.msg("store.details","storeLocator",null)}" />
+                </button>
+            </a>
+        </isif>
+        <a class="store-map" target='_blank' href="https://maps.google.com/?daddr=${store.latitude},${store.longitude}" rel="noopener">
+            <button type="button">
+                <isprint value="${Resource.msg("store.locator.get.directions","storeLocator",null)}" />
+            </button>
+        </a>
+    </address>
+</div>
