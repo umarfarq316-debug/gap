@@ -21,12 +21,6 @@
         <iscontentasset aid="pixlee-cta" />
     </isif>
 
-    <div class="footer-newsletter">
-        <div class="footer-wrapper">
-            <isinclude url="${URLUtils.url('EmailSubscribe-IncludeNewsletterForm')}" />
-        </div>
-    </div>
-
     <div class="footer-menu">
         <div class="footer-wrapper">
             <iscontentasset aid="${require('*/cartridge/scripts/helpers/content').getAssetID('customer-service-links')}"/>
