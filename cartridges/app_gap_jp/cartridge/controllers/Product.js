@@ -77,4 +77,45 @@ server.append("Variation", function (req, res, next) {
     return next();
 });
 
+/**
+ * Product-SizeChart : This endpoint is called when the "Size Chart" link on the product details page is clicked
+ * @name Base/Product-SizeChart
+ * @function
+ * @memberof Product
+ * @param {querystringparameter} - cid - Size Chart ID
+ * @param {category} - non-sensitve
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.replace("SizeChart", function (req, res, next) {
+    var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
+    var content = productHelpers.getSizeChartHtml(req.querystring.cid);
+
+    if (content) {
+        res.json({
+            success: true,
+            content: content
+        });
+    } else {
+        res.json({});
+    }
+    next();
+});
+
+/**
+ * Product-GetUpdatedChart : This endpoint is called when the Dropdowns on the size chart on the product details page are selected
+ * @name Base/Product-GetUpdatedChart
+ * @function
+ * @memberof Product
+ * @param {querystringparameter} - sizeGuideJson - a json containing division and category selected on the size chart
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.get("GetUpdatedChart", function (req, res, next) {
+    var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
+    var model = productHelpers.getUpdateChart(req);
+
+    res.render("product/components/sizeguidechartdetails", model);
+    next();
+});
 module.exports = server.exports();

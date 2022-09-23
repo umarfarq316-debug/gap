@@ -3,6 +3,7 @@
 var ProductVariationModel = require("dw/catalog/ProductVariationModel");
 
 var base = module.superModule;
+var Logger = require("dw/system/Logger");
 
 // Range price calculation for variation products
 function getRangePrice(product) {
@@ -204,6 +205,123 @@ base.getAllImages = function (product, type) {
     }
 
     return images;
+};
+
+function getDefaultSizeGuide() {
+    var CUSTOM_OBJECT_SIZE_GUIDE = "SizeGuide";
+    var GAP_CUSTOM_OBJECT_DEFAULT = "GapSizeChartDefault";
+    var BR_CUSTOM_OBJECT_DEFAULT = "BrSizeChartDefault";
+    var CustomObjectMgr = require("dw/object/CustomObjectMgr");
+    var sizeGuide, sizeChartJSON, sizeChartVariables;
+    var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+    var activeBrand = BrandHelper.getActiveBrandId();
+
+    try {
+        // default json
+        if (activeBrand && activeBrand == "br") {
+            sizeGuide = CustomObjectMgr.getCustomObject(CUSTOM_OBJECT_SIZE_GUIDE, BR_CUSTOM_OBJECT_DEFAULT);
+        } else {
+            sizeGuide = CustomObjectMgr.getCustomObject(CUSTOM_OBJECT_SIZE_GUIDE, GAP_CUSTOM_OBJECT_DEFAULT);
+        }
+        if (!empty(sizeGuide) && sizeGuide.custom.sizeChartJSON) {
+            sizeChartJSON = sizeGuide.custom.sizeChartJSON;
+            sizeChartVariables = sizeGuide.custom.sizeChartVariables;
+        }
+    } catch (error) {
+        Logger.error("Error while getting default size guide");
+    }
+
+    return {
+        sizeChartJSON: sizeChartJSON,
+        sizeChartVariables: sizeChartVariables
+    };
+}
+base.getSizeChartHtml = function (sizeChartId) {
+    var Template = require("dw/util/Template");
+    var HashMap = require("dw/util/HashMap");
+    var Resource = require("dw/web/Resource");
+    var URLUtils = require("dw/web/URLUtils");
+    var CustomObjectMgr = require("dw/object/CustomObjectMgr");
+    var CUSTOM_OBJECT_SIZE_GUIDE = "SizeGuide";
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+    var activeBrand = BrandHelper.getActiveBrandId();
+    var content = "";
+    var defaultSizeGuide = {};
+    var model = new HashMap();
+    var sizeChartJSON, sizeChartVariables, sizeGuide, SizeGuideDropDown = {};
+
+    if (!sizeChartId) {
+        Logger.error("Error - size guide id is empty");
+        return content;
+    }
+
+    try {
+        SizeGuideDropDown = preferenceHelper.getValue("SizeGuideDropDown");
+        sizeGuide = CustomObjectMgr.getCustomObject(CUSTOM_OBJECT_SIZE_GUIDE, sizeChartId);
+        if (!empty(sizeGuide) && sizeGuide.custom.sizeChartJSON) {
+            sizeChartJSON = sizeGuide.custom.sizeChartJSON;
+            sizeChartVariables = sizeGuide.custom.sizeChartVariables;
+
+        } else {
+            defaultSizeGuide = getDefaultSizeGuide();
+            sizeChartJSON = defaultSizeGuide.sizeChartJSON;
+            sizeChartVariables = defaultSizeGuide.sizeChartVariables;
+        }
+    } catch (e) {
+        Logger.error("SizeGuide:Get():error while doing GetSizeChart for Size {0}. Error: {1} ", sizeChartId, e.message);
+        // default json
+        defaultSizeGuide = getDefaultSizeGuide();
+        sizeChartJSON = defaultSizeGuide.sizeChartJSON;
+        sizeChartVariables = defaultSizeGuide.sizeChartVariables;
+    }
+    model.sizeChartJSON = sizeChartJSON ? JSON.parse(sizeChartJSON) : {};
+    model.sizeChartVariables = sizeChartVariables ? JSON.parse(sizeChartVariables) : {};
+    model.SizeGuideDropDown = SizeGuideDropDown ? JSON.parse(SizeGuideDropDown) : {};
+    model.activeBrand = activeBrand ? activeBrand : Resource.msg("global.brand.gap", "common", null); //session.custom.currentSite
+    model.getUpdatedSizeChartLink = URLUtils.url("Product-GetUpdatedChart").toString();
+
+    return new Template("product/components/sizeguidedata").render(model).text;
+};
+
+base.getUpdateChart = function (req) {
+    var sizeGuideJson = req.querystring.sizeGuideJson;
+    var sizeGuideJsonParse = JSON.parse(sizeGuideJson);
+    var sizeChartJSON = "";
+    var model = {};
+    var defaultSizeGuide = {};
+    try {
+        var CustomObjectMgr = require("dw/object/CustomObjectMgr");
+        var CUSTOM_OBJECT_SIZE_GUIDE = "SizeGuide";
+        var sizeGuides = CustomObjectMgr.getAllCustomObjects(CUSTOM_OBJECT_SIZE_GUIDE);
+        var sizeGuide = "";
+        var sizeChartVariables = "";
+        var sizeChartVariablesParse = {};
+        while (sizeGuides.hasNext()) {
+            sizeGuide = sizeGuides.next();
+            sizeChartVariables = sizeGuide.custom.sizeChartVariables;
+            if (sizeChartVariables) {
+                sizeChartVariablesParse = JSON.parse(sizeChartVariables);
+                if (sizeChartVariablesParse.division === sizeGuideJsonParse.division && sizeChartVariablesParse.category === sizeGuideJsonParse.category) {
+                    sizeChartJSON = sizeGuide.custom.sizeChartJSON;
+                    break;
+                }
+            }
+        }
+        sizeGuides.close();
+        if (sizeChartJSON == null || empty(sizeChartJSON)) {
+            defaultSizeGuide = getDefaultSizeGuide();
+            sizeChartJSON = defaultSizeGuide.sizeChartJSON;
+        }
+    }
+    catch (e) {
+        Logger.error("parse error: {0}", sizeGuide.custom.sizeChartNumID);
+        Logger.error("SizeGuide:GetUpdatedChart():error while doing GetUpdatedChart for Size {0}, Stack {1}", e.message, e.stack);
+        defaultSizeGuide = getDefaultSizeGuide();
+        sizeChartJSON = defaultSizeGuide.sizeChartJSON;
+    }
+    model.sizeChartJSON = sizeChartJSON ? JSON.parse(sizeChartJSON) : {};
+    return model;
 };
 
 module.exports = base;

@@ -18,4 +18,5 @@ $(document).ready(function () {
     processInclude(require("./product/wishlist"));
     processInclude(require("./wishlist/wishlist"));
     processInclude(require("./product/product"));
+    processInclude(require("./product/sizeguide"));
 });

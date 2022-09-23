@@ -38,11 +38,6 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.availability(product, options.quantity, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);
     decorators.options(product, options.optionModel, options.variables, options.quantity);
     decorators.quantitySelector(product, apiProduct.stepQuantity.value, options.variables, options.options);
-
-    if (apiProduct && "sizeChartNumID" in apiProduct.custom) {
-        decorators.sizeChart(product, apiProduct.custom.sizeChartNumID);
-    }
-
     decorators.currentUrl(product, options.variationModel, options.optionModel, "Product-Show", apiProduct.ID, options.quantity);
     decorators.readyToOrder(product, options.variationModel);
     decorators.online(product, apiProduct);
@@ -50,6 +45,7 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.pageMetaData(product, apiProduct);
     decorators.template(product, apiProduct);
     decorators.flags(product, apiProduct);
+    decorators.sizeGuide(product, apiProduct);
 
     return product;
 };

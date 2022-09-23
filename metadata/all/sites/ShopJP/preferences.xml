@@ -25,6 +25,133 @@
     <custom-preferences>
         <all-instances/>
         <development>
+            <preference preference-id="SizeGuideDropDown">{
+                "divisions": [{
+                        "name": "Women",
+                        "key": "Women",
+                        "category": [{
+                                "name": "Tops &amp; Outerwear",
+                                "key": "Tops &amp; Outerwear",
+                                "content": "WomenTopsOuterwear"
+                            },
+                            {
+                                "name": "Jeans &amp; Bottoms",
+                                "key": "Jeans &amp; Bottoms",
+                                "content": "WomenJeans"
+                            },
+                            {
+                                "name": "Shoes &amp; Accessories",
+                                "key": "Shoes &amp; Accessories",
+                                "content": "WomenShoes"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Men",
+                        "key": "Men",
+                        "category": [{
+                                "name": "Tops &amp; Outerwear",
+                                "key": "Tops &amp; Outerwear",
+                                "content": "MenTopsOuterwear"
+                            },
+                            {
+                                "name": "Bottoms",
+                                "key": "Bottoms",
+                                "content": "MenBottoms"
+                            },
+                            {
+                                "name": "Shoes &amp; Accessories",
+                                "key": "Shoes &amp; Accessories",
+                                "content": "MenShoes"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Maternity",
+                        "key": "Maternity",
+                        "category": [{
+                                "name": "Tops &amp; Outerwear",
+                                "key": "Tops &amp; Outerwear",
+                                "content": "MatTops"
+                            },
+                            {
+                                "name": "Dresses",
+                                "key": "Dresses",
+                                "content": "MatDresses"
+                            },
+                            {
+                                "name": "Jeans &amp; Trousers",
+                                "key": "Bottoms",
+                                "content": "MatBottoms"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Girls",
+                        "key": "Girls",
+                        "category": [{
+                                "name": "Tops &amp; Outerwear",
+                                "key": "Tops &amp; Outerwear",
+                                "content": "GirlsTops"
+                            },
+                            {
+                                "name": "Bottoms",
+                                "key": "Bottoms",
+                                "content": "GirlsBottoms"
+                            },
+                            {
+                                "name": "Shoes &amp; Accessories",
+                                "key": "Shoes &amp; Accessories",
+                                "content": "GirlsShoes"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Boys",
+                        "key": "Boys",
+                        "category": [{
+                                "name": "Tops &amp; Outerwear",
+                                "key": "Tops &amp; Outerwear",
+                                "content": "BoysTops"
+                            },
+                            {
+                                "name": "Bottoms",
+                                "key": "Bottoms",
+                                "content": "BoysBottoms"
+                            },
+                            {
+                                "name": "Shoes &amp; Accessories",
+                                "key": "Shoes &amp; Accessories",
+                                "content": "BoysShoes"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Teen",
+                        "key": "Teen",
+                        "category": [{
+                            "name": "Tops &amp; Bottoms",
+                            "key": "Tops &amp; Bottoms",
+                            "content": "TeenTops"
+                        }]
+                    },
+                    {
+                        "name": "Baby",
+                        "key": "Baby",
+                        "category": [{
+                                "name": "Clothing",
+                                "key": "Apparel",
+                                "content": "BabyApparel"
+                            },
+                            {
+                                "name": "Shoes &amp; Accessories",
+                                "key": "Shoes &amp; Accessories",
+                                "content": "BabyShoes"
+                            }
+                        ]
+                    }
+                ]
+            }</preference>
             <preference preference-id="enableBrandSwitchByHostname">false</preference>
             <preference preference-id="enableVertexTax">true</preference>
             <preference preference-id="enableWishlistForBR">true</preference>

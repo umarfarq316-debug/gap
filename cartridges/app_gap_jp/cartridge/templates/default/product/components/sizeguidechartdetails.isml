@@ -1,0 +1,256 @@
+<!--- TEMPLATENAME: sizeguidechartdetails.isml --->
+<isset name="sizeGuideJson" value="${pdict.sizeChartJSON}" scope="page" />
+<isset name="sizeChartVariablesJson" value="${pdict.sizeChartVariables}" scope="page" />
+<isif condition="${sizeChartVariablesJson!=null && !empty(sizeChartVariablesJson)}">
+    <div class="d-none hiddenSizeChartDivisionCategory" data-division="${sizeChartVariablesJson.division}" data-category="${sizeChartVariablesJson.category}"></div>
+</isif>
+
+<div id="size_chart_data_wrap">
+    <div id="size_chart_data_container">
+        <isloop items="${sizeGuideJson.sections}" var="sections">
+            <h2 class="heading-c d-none">
+                <isprint value="${sections.section}" encoding="off"/>
+            </h2>
+            <isif condition="${sections.section == Resource.msg('product.size.guide.sizecharts','product',null) || sections.section == Resource.msg('product.size.guide.availability','product',null)}">
+                <div class="${sections.elementClass} chartSection">
+                    <isif condition="${sections.section != Resource.msg('product.size.guide.availability','product',null)}" >
+                        <div class="measurement_toggle d-none">
+                            <div class="inches_btn heading-c g-1-2">${Resource.msg('product.size.guide.inches','product',null)}</div>
+                            <div class="cm_btn g-1-2 heading-c active">${Resource.msg('product.size.guide.centimeters','product',null)}</div>
+                        </div>
+                    </isif>
+                    <isif condition="${(pdict.activeBrand == 'br') && sections.scrollRightContent == 'true'}" >
+                        <div class="d-none online_highlight scroll-right-message-wrapper">
+                            <div class="scroll-right-message g-1-1">${Resource.msg('product.size.guide.scrollmessage','product',null)}</div>
+                        </div>
+                    </isif>
+
+                    <isif condition="${(pdict.activeBrand == 'gap' && sections.section != Resource.msg('product.size.guide.shoeSizes','product',null) && sections.category != 'Baby' && sections.blueHighlight != 'false') || sections.section == Resource.msg('product.size.guide.availability','product',null) || (pdict.activeBrand == 'br' && sections.section == Resource.msg('product.size.guide.shoeSizes','product',null))}" >
+                        <div class="online_highlight">
+                            <div class="online_exclusive d-none">${Resource.msg('product.size.guide.OEmarking','product',null)}</div>
+                        </div>
+                    </isif>
+
+                    <div class="size_chart_accordion mobile_axis ui-accordion ui-widget ui-helper-reset" role="tablist">
+                        <isloop items="${sections.tables}" var="tables">
+                            <h3 class="d-none ${tables.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
+                                <span class="ui-accordion-header-icon ui-icon icon-minus"></span>
+                                <isprint value="${tables.table}" encoding="off"/>
+                            </h3>
+                            <div class="size-guide-table-wrapper ${tables.elementClass}_wrap ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom">
+                                <div class="${tables.elementClass} chartTable d-flex">
+                                    <isset name="tableColCount" value="${tables.tableContent.length}" scope="page" />
+                                    <isloop items="${tables.tableContent}" var ="tableContents" status="tableContentStatus">
+                                        <isif condition="${tableContents.segment == Resource.msg('product.size.guide.size','product',null)}" >
+                                            <div class="size-guide-table-head ${tables.elementClass}Head tableHead colWidth${(tableColCount).toString()}">
+                                                <div id="${tables.elementClass}MasterHead" class="cell topRow">
+                                                    <div class="cellText cell-text">
+                                                        <span>&nbsp;</span>
+                                                    </div>
+                                                </div>
+                                                <isloop items="${tableContents.segmentContent}" var = "segmentContents">
+                                                    <isloop items="${segmentContents.cells}" var = "cells" status = "cellsStatus">
+                                                        <isif condition = "${segmentContents.row == 'alpha'}">
+                                                            <div id="${tables.elementClass}RowWrap${(cellsStatus.count-1).toString()}" class="cellRow masterRow">
+                                                                <div id="${tables.elementClass}Master${(cellsStatus.count-1).toString()}" class="cell singleRow">
+                                                                    <div class="cellText cell-text">
+                                                                        <span>
+                                                                            <isprint value="${cells.cell}" encoding="off"/>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </isif>
+                                                    </isloop>
+                                                </isloop>
+                                            </div>
+                                        </isif>
+                                    </isloop>
+                                    <div class="${tables.elementClass}_scroll_wrap mobile_scroll_wrap${(tableColCount).toString()} scrollChart">
+                                        <div class="d-flex regular-chart-table-wrapper regular_chart_table_scroll_content scrollWide${(tableColCount).toString()}">
+                                            <isloop items="${tables.tableContent}" var ="tableContents" status="tableContentStatus">
+                                                <isloop items="${tableContents.segmentContent}" var = "segmentContents">
+                                                    <isif condition="${segmentContents.row != 'alpha'}" >
+                                                        <div style="${(uiStyle) ? uiStyle : ''}" class="chartColumn chart-column singleCol colWidth${(tableColCount -1).toString()} column-${tableContentStatus.count} ${segmentContents.row == 'inches' ? 'inches_unit' : (segmentContents.row == 'cm' ? 'cm_unit' : 'other_unit')}">
+                                                            <div class="cell regular_chart_tableMasterHead topRow">
+                                                                <div class="cellText cell-text">
+                                                                    <span>
+                                                                        <isprint value="${tableContents.segment}" encoding="off"/>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                            <isloop items="${segmentContents.cells}" var = "cells" status = "cellsStatus">
+                                                                <div class="cellRow rowWrapregular_chart_table${cellsStatus.count}" data-exclusive="${cells.cell}">
+                                                                    <div class="regular_chart_tableMaster${cellsStatus.count} cell">
+                                                                        <div class="cellText cell-text">
+                                                                            <isprint value="${cells.cell}" encoding="off"/>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </isloop>
+                                                        </div>
+                                                    </isif>
+                                                </isloop>
+                                            </isloop>
+                                        </div>
+                                    </div>
+                                </div>
+                                <isloop items="${tables.legends}" var ="legends" status="legendStatus">
+                                    <div class="legend_desc body-a">
+                                        <isprint value="${legends.desc}" encoding="off"/>
+                                    </div>
+                                </isloop>
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            <iselseif condition="${sections.section == Resource.msg('product.size.guide.fitGuides','product',null)}">
+                <div class="${sections.elementClass} chartSection">
+                    <div class="size_chart_accordion mobile_axis ui-accordion ui-widget ui-helper-reset" role="tablist">
+                        <isloop items="${sections.guides}" var="guides">
+                            <h3 class="d=none ${guides.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
+                                <span class="ui-accordion-header-icon ui-icon icon-minus"></span>
+                                <isprint value="${guides.guide}" encoding="off"/>
+                            </h3>
+                            <div class="size-guide-table-wrapper ${guides.elementClass}_wrap ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom">
+                                <div class="${guides.elementClass} chartTable">
+                                    <isloop items="${guides.guideContent}" var ="guideContents" status="guideContentStatus">
+                                        <isif condition = "${guideContents.segment == 'HEADER' || guideContents.segment == 'SUBHEAD'}">
+                                            <isloop items="${guideContents.segmentContent}" var= "segmentContents">
+                                                <div class="header">
+                                                    <isprint value = "${segmentContents.cell}"/>
+                                                </div>
+                                                <isbreak/>
+                                            </isloop>
+                                        <iselse>
+                                            <div class="sizeguidecontent-wrapper">
+                                                <isloop items="${guideContents.segmentContent}" var = "segmentContents" status="segmentContentsStatus">
+                                                    <div id="${guides.elementClass}Master${(segmentContentsStatus.count-1).toString()}" class="cell singleRow">
+                                                        <div class="fitGuideCellText_${guideContents.segment}">
+                                                            <span>
+                                                                <isprint value="${segmentContents.cell}" encoding="off"/>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </isloop>
+                                            </div>
+                                        </isif>
+                                    </isloop>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            <iselseif condition="${sections.section == Resource.msg('product.size.guide.MeasuringTips','product',null)}">
+                <div class="${sections.elementClass} chartSection measuring-section mt-4">
+                    <h4 class = "section-header heading-d mb-1">
+                        <isprint value="${sections.header}" encoding="off"/>
+                    </h4>
+                    <p class = "section_subhead mb-4">
+                        <isprint value="${sections.subhead}" encoding="off"/>
+                    </p>
+                    <div class = "section_content_wrap grid-root">
+                        <div class= "section_item_wrap ${!empty(sections.image_url) ? 'g-lg-1-2' : ''}">
+                            <isloop items="${sections.contents}" var = "content" status = "contentStatus">
+                                <div class = "section_item mb-4 item${contentStatus.count}">
+                                    <h4 class = "item-title heading-d">
+                                        <isprint value="${content.title}" encoding="off"/>
+                                    </h4>
+                                    <p class = "item_desc body-a">
+                                        <isprint value="${content.desc}" encoding="off"/>
+                                    </p>
+                                </div>
+                            </isloop>
+                        </div>
+                        <isif condition="${!empty(sections.image_url)}">
+                            <div class="section_image_wrap g-lg-1-2">
+                                <img src="${URLUtils.staticURL(sections.image_url)}" srcset="${URLUtils.staticURL(sections.image_url)} 1x, /undefined 2x" />
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            <iselseif condition="${sections.section == Resource.msg('product.size.guide.shoeSizes','product',null)}">
+                <div class="${sections.elementClass} chartSection">
+                    <isif condition="${(pdict.activeBrand == 'br') && sections.scrollRightContent == 'true'}" >
+                        <div class="online_highlight scroll-right-message-wrapper">
+                            <div class="scroll-right-message ">${Resource.msg('product.size.guide.scrollmessage','product',null)}</div>
+                        </div>
+                    </isif>
+
+                    <isif condition="${(pdict.activeBrand == 'br')}" >
+                        <div class="online_highlight">
+                            <div class="online_exclusive">${Resource.msg('product.size.guide.OEmarking','product',null)}</div>
+                        </div>
+                    </isif>
+                    <div class="size_chart_accordion mobile_axis ui-accordion ui-widget ui-helper-reset" role="tablist">
+                        <isloop items="${sections.tables}" var="tables">
+                            <h3 class="d-none ${tables.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
+                                <span class="ui-accordion-header-icon ui-icon icon-minus"></span>
+                                <isprint value="${tables.table}" encoding="off"/>
+                            </h3>
+                            <div class="size-guide-table-wrapper ${tables.elementClass}_wrap ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom">
+                                <div class="${tables.elementClass} chartTable d-flex">
+                                    <isset name="tableColCount" value="${tables.tableContent.length}" scope="page" />
+                                    <isloop items="${tables.tableContent}" var ="tableContents" status="tableContentStatus">
+                                        <isif condition="${tableContents.segment == Resource.msg('product.size.guide.size','product',null)}" >
+                                            <div class="size-guide-table-head ${tables.elementClass}Head tableHead colWidth${(tableColCount).toString()}">
+                                                <div id="${tables.elementClass}MasterHead" class="cell topRow">
+                                                    <div class="cellText cell-text">
+                                                        <span>&nbsp;</span>
+                                                    </div>
+                                                </div>
+                                                <isloop items="${tableContents.segmentContent}" var = "segmentContents">
+                                                    <isloop items="${segmentContents.cells}" var = "cells" status = "cellsStatus">
+                                                        <isif condition = "${segmentContents.row == 'country'}">
+                                                            <div id="${tables.elementClass}RowWrap${cellsStatus.count-1}" class="cellRow masterRow">
+                                                                <div id="${tables.elementClass}Master${cellsStatus.count-1}" class="cell singleRow">
+                                                                    <div class="cellText cell-text">
+                                                                        <span>
+                                                                            <isprint value="${cells.cell}" encoding="off"/>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </isif>
+                                                    </isloop>
+                                                </isloop>
+                                            </div>
+                                        </isif>
+                                    </isloop>
+                                    <div class="${tables.elementClass}_scroll_wrap mobile_scroll_wrap${(tableColCount).toString()} scrollChart d-flex">
+                                        <div class="regular_chart_table_scroll_content d-flex scrollWide${(tableColCount).toString()}">
+                                            <isloop items="${tables.tableContent}" var ="tableContents" status="tableContentStatus">
+                                                <isloop items="${tableContents.segmentContent}" var = "segmentContents">
+                                                    <isif condition="${segmentContents.row != 'country'}" >
+                                                        <div class="chartColumn chart-column singleCol colWidth${(tableColCount - 1).toString()} c${tableContentStatus.count}  ${segmentContents.row == 'inches' ? 'inches_unit' : (segmentContents.row == 'cm' ? 'cm_unit' : 'other_unit')}">
+                                                            <div class="cell regular_chart_tableMasterHead topRow">
+                                                                <div class="cellText cell-text">
+                                                                    <span>
+                                                                        <isprint value="${tableContents.segment}" encoding="off"/>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                            <isloop items="${segmentContents.cells}" var = "cells" status = "cellsStatus">
+                                                                <div class="cellRow rowWrapregular_chart_table${cellsStatus.count}" data-exclusive="${cells.cell}">
+                                                                    <div class="regular_chart_tableMaster${cellsStatus.count} cell">
+                                                                        <div class="cellText cell-text">
+                                                                            <isprint value="${cells.cell}" encoding="off"/>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </isloop>
+                                                        </div>
+                                                    </isif>
+                                                </isloop>
+                                            </isloop>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            </isif>
+        </isloop>
+    </div>
+</div>

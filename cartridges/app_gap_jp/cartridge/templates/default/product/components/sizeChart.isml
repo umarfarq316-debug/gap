@@ -1,0 +1,27 @@
+<a href="${URLUtils.url('Product-SizeChart', 'cid', product.sizeChartId)}"
+    data-bs-toggle="modal"
+    data-bs-target="#testProductSizeModal"
+>
+    ${Resource.msg('link.size_chart', 'product', null)}
+</a>
+
+
+<div class="modal fade" id="testProductSizeModal" tabindex="-1" role="dialog" aria-labelledby="testProductSizeModalTitle">
+    <div class="modal-dialog modal-dialog-centered modal-position-mobile size-chart-modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header size-confirmation-header">
+                <h4 class="modal-title sizeguide-modal-title">
+                    <isprint value="${Resource.msg("product.size.guide", "product", "")}" encoding="on" />
+                </h4>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="${Resource.msg("label.close.dialog.button","common",null)}">
+                    <span aria-hidden="true">
+                        <isinlinesvg svg_src="icon-close" svg_width="12" />
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body px-3">
+                <div class="size-chart-collapsible"></div>
+            </div>
+        </div>
+    </div>
+</div>

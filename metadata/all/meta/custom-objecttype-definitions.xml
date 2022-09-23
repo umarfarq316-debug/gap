@@ -28,4 +28,36 @@
         </group-definitions>
     </custom-type>
 
+    <custom-type type-id="SizeGuide">
+        <display-name xml:lang="x-default">Size Chart ID</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="sizeChartNumID">
+            <type>string</type>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="sizeChartJSON">
+                <display-name xml:lang="x-default">Size Chart JSON</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sizeChartVariables">
+                <display-name xml:lang="x-default">Size Chart Variables</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="SizeGuideAttributes">
+                <display-name xml:lang="x-default">Size Guide Attributes</display-name>
+                <attribute attribute-id="sizeChartNumID"/>
+                <attribute attribute-id="sizeChartJSON"/>
+                <attribute attribute-id="sizeChartVariables"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
 </metadata>

@@ -1,0 +1,13 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<isset name="sizeGuideJson" value="${pdict.sizeChartJSON}" scope="page" />
+
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+
+    assets.addJs("/js/product/sizeguide.js");
+</isscript>
+
+<div id="size_chart_content" class="onesite" data-updatedsizeguide="${pdict.getUpdatedSizeChartLink}" >
+    <isinclude template="product/components/sizeguidetopcontent" />
+    <isinclude template="product/components/sizeguidechartdetails" />
+</div>

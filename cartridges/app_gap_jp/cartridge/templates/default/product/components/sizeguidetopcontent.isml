@@ -1,0 +1,42 @@
+<!--- TEMPLATENAME: sizeguidetopcontent.isml --->
+<div id="size_chart_head_wrap" class="d-flex align-items-center mb-2">
+    <div class="size_chart_select_wrap division_select col-6 pe-1">
+        <div class="sizechartDivisionSelector">
+            <span class="currentDivision icon-arrow-down"
+                data-currentdivision = "${pdict.sizeChartVariables && pdict.sizeChartVariables.division ? pdict.sizeChartVariables.division : Resource.msg("product.size.guide.select.division", "product", "Select Division")}"
+            >
+            </span>
+            <select class="sizechartDropdown divisionDropdown custom-select svg-bg-icon-arrow-down w-100">
+                <isloop items="${pdict.SizeGuideDropDown.divisions}" var = "division">
+                    <option data-division=${division.key} ${pdict.sizeChartVariables && pdict.sizeChartVariables.division && pdict.sizeChartVariables.division == division.key ? 'Selected' : ''}>
+                        <isprint value="${division.name}" encoding="on" />
+                    </option>
+                </isloop>
+            </select>
+        </div>
+    </div>
+    <isloop items="${pdict.SizeGuideDropDown.divisions}" var = "division">
+        <div class="size_chart_select_wrap category-select categorySelect col-6 ps-1 ${pdict.sizeChartVariables && pdict.sizeChartVariables.division && pdict.sizeChartVariables.division == division.key ? 'active' : ''}" data-parent=${division.key}>
+            <div class="sizechartCategorySelector">
+                <span class="currentCategory icon-arrow-down" data-currentcategory = "${Resource.msg("product.size.guide.select.category", "product", "Select Category")}">
+                </span>
+                <select class="sizechartDropdown categoryDropdown custom-select svg-bg-icon-arrow-down w-100">
+                    <isloop items="${division.category}" var = "category">
+                        <option data-category="${category.key}" data-content="sizeChart${category.content}" ${pdict.sizeChartVariables && pdict.sizeChartVariables.category && pdict.sizeChartVariables.category == category.key ? 'Selected' : ''}>
+                            <isprint value="${category.name}" encoding="on" />
+                        </option>
+                    </isloop>
+                </select>
+            </div>
+        </div>
+    </isloop>
+</div>
+
+<div class="measurement-options d-flex justify-content-end mb-2">
+    <div class="sizeguide-btn active"
+        data-toggle="size-table"
+        data-title="cm"
+    >
+        <isprint value="${Resource.msg('product.size.guide.cm.short', 'product', null)}" encoding="on" />
+    </div>
+</div>

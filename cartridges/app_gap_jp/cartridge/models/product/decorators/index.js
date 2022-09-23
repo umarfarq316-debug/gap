@@ -9,5 +9,6 @@
 
 module.exports = Object.assign(module.superModule, {
     flags: require("*/cartridge/models/product/decorators/flags"),
-    pdpUrl: require("*/cartridge/models/product/decorators/pdpUrl")
+    pdpUrl: require("*/cartridge/models/product/decorators/pdpUrl"),
+    sizeGuide: require("*/cartridge/models/product/decorators/sizeGuide")
 });

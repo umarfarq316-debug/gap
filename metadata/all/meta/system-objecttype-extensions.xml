@@ -4857,6 +4857,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="SizeGuideDropDown">
+                <display-name xml:lang="x-default">Size Guide Drop Down</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="brHostName">
                 <display-name xml:lang="x-default">Banana Republic Site Host Name</display-name>
                 <type>string</type>
@@ -5736,6 +5742,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="PRSellerRatingApiKey"/>
                 <attribute attribute-id="PRSellerRatingMerchantGroupId"/>
                 <attribute attribute-id="PRSellerRatingPageId"/>
+            </attribute-group>
+            <attribute-group group-id="GapTechSizeGuide">
+                <display-name xml:lang="x-default">GapTech Size Guide</display-name>
+                <attribute attribute-id="SizeGuideDropDown"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
