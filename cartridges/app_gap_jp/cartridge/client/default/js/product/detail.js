@@ -37,6 +37,80 @@ function updateWishlistIcon(response) {
     });
 }
 
+
+function initPdpImageEvents() {
+    var breakpointUtil = require("../util/breakpoints");
+    var breakpointSize  = breakpointUtil.breakpoints.md;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+
+    // remove the previously attached event, if any
+    $(".main-images").off("click");
+
+    if (!IsMobile) {            
+        var options = {
+            zoom: {
+                width: 235,
+                height: 340,
+                zIndex: 0
+            },
+            overlay: {
+                opacity: 0.65,
+                zIndex: 0,
+                backgroundColor: "transparent",
+                fade: true
+            },
+            detail: {
+                zIndex: 600,
+                margin: {
+                    top: 0,
+                    left: 10
+                },
+                fade: true
+            }
+        };
+
+        // PDP image hover zoom effect
+        $(".main-images").on("click", "img", function () {
+            $(this).addClass("moo-zoom").mooZoom(options).trigger("mouseenter");
+        });
+
+        // Remove hover zoom effect
+        $("body").on("click", ".mooZoom-detail", function () {
+            $("img.moo-zoom").off("mouseenter").removeClass("moo-zoom");
+            $(window).off("mousemove");
+            $(this).remove();
+            $(".mooZoom-big-detail, .mooZoom-overlay").remove();
+        });
+    }
+
+    if (IsMobile) {
+        var modal = require("../components/modal");
+
+        // mobile slider image modal
+        $(".main-images").on("click", "img", function () {
+            //unslick the carousel before clone the content
+            $(".product-detail").trigger("slide:beforeSliderModalOpen");
+
+            modal.open({
+                id: "pdp-carousel-modal",
+                content: $("[id^=\"pdpCarousel-\"]").html()
+            });
+
+            // init slick after modal display
+            $(".product-detail").trigger("slide:afterSliderModalOpen");
+        });
+
+        $(document).on("click", "#pdp-carousel-modal button.close", function () {
+            // destroy modal carousel before closes and init pdp carousel
+            $(".product-detail").trigger("slide:sliderModalClose");
+
+            // remove modal content
+            $("#pdp-carousel-modal").remove();
+        });
+    }
+}
+
 $(".gap-carousel, .br-carousel").on("click", ".product-video, .video-play-button", function (e) {
     e.preventDefault();
     var video = $(".product-video");
@@ -189,38 +263,11 @@ module.exports = {
 
     focusChooseBonusProductModal: base.focusChooseBonusProductModal(),
 
-    zoom: function () {
-        var options = {
-            zoom: {
-                width: 235,
-                height: 340,
-                zIndex: 0
-            },
-            overlay: {
-                opacity: 0.65,
-                zIndex: 0,
-                backgroundColor: "transparent",
-                fade: true
-            },
-            detail: {
-                zIndex: 600,
-                margin: {
-                    top: 0,
-                    left: 10
-                },
-                fade: true
-            }
-        };
-
-        $(".main-images").on("click", "img", function () {
-            $(this).addClass("moo-zoom").mooZoom(options).trigger("mouseenter");
+    image: function () {
+        $(window).on("resize", function () {
+            initPdpImageEvents();
         });
 
-        $("body").on("click", ".mooZoom-detail", function () {
-            $("img.moo-zoom").off("mouseenter").removeClass("moo-zoom");
-            $(window).off("mousemove");
-            $(this).remove();
-            $(".mooZoom-big-detail, .mooZoom-overlay").remove();
-        });
+        initPdpImageEvents();
     }
 };

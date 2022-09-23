@@ -159,6 +159,12 @@
     }
 }
 
+.pdp-main-carousel {
+    .slick-arrow {
+        top: calc(50% - rem-calc(16));
+    }
+}
+
 .attribute {
     .swatches-group {
         list-style: none;

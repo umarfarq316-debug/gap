@@ -51,7 +51,10 @@
             }
         }
     }
+}
 
+.product-detail,
+.pdp-carousel-modal {
     .progress {
         display: block;
         width: 100%;
@@ -94,6 +97,38 @@
                 background-color: $ivory;
             }
         }
+    }
+}
+
+.product-details-section,
+.pdp-carousel-modal {
+    .main-images {
+        .slick-arrow {
+            top: calc(50% - rem-calc(16));
+        }
+    }
+}
+
+.pdp-carousel-modal {
+    .modal-header {
+        .slider-count {
+            font-family: $font-lynstone;
+        }
+    }
+
+    .main-images {
+        .slick-prev {
+            left: rem-calc(20);
+        }
+
+        .slick-next {
+            right: rem-calc(20);
+        }
+    }
+
+    .progress {
+        position: relative;
+        bottom: rem-calc(7);
     }
 }
 
