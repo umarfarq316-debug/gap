@@ -277,7 +277,7 @@
         <display-name xml:lang="x-default">About your account</display-name>
         <display-name xml:lang="ja-JP">アカウントに関して</display-name>
         <online-flag>true</online-flag>
-        <parent>customerServiceContent</parent>
+        <parent>customerServiceContentGap</parent>
         <position>7.0</position>
         <page-attributes/>
     </folder>
@@ -286,7 +286,7 @@
         <display-name xml:lang="x-default">Order status and tracking</display-name>
         <display-name xml:lang="ja-JP">ご注文状況と追跡</display-name>
         <online-flag>true</online-flag>
-        <parent>customerServiceContent</parent>
+        <parent>customerServiceContentGap</parent>
         <position>5.0</position>
         <page-attributes/>
     </folder>
@@ -295,7 +295,7 @@
         <display-name xml:lang="x-default">Order and Delivery</display-name>
         <display-name xml:lang="ja-JP">ご注文と配送</display-name>
         <online-flag>true</online-flag>
-        <parent>customerServiceContent</parent>
+        <parent>customerServiceContentGap</parent>
         <position>2.0</position>
         <page-attributes/>
     </folder>
@@ -304,7 +304,7 @@
         <display-name xml:lang="x-default">Returns and Exchanges</display-name>
         <display-name xml:lang="ja-JP">返品と交換</display-name>
         <online-flag>true</online-flag>
-        <parent>customerServiceContent</parent>
+        <parent>customerServiceContentGap</parent>
         <position>1.0</position>
         <page-attributes/>
     </folder>
@@ -313,7 +313,7 @@
         <display-name xml:lang="x-default">Shopping advice</display-name>
         <display-name xml:lang="ja-JP">ショッピング アドバイス</display-name>
         <online-flag>true</online-flag>
-        <parent>customerServiceContent</parent>
+        <parent>customerServiceContentGap</parent>
         <position>6.0</position>
         <page-attributes/>
     </folder>
