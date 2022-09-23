@@ -21,11 +21,13 @@ function formatInput($inputEl, config) {
 module.exports = {
     formatPostalCode: function () {
         // Postal code format
-        [".shippingZipCode", ".billingZipCode"].forEach(function ($el) {
-            formatInput($el, {
-                delimiter: "-",
-                blocks: [3, 4]
-            });
+        [".shippingZipCode", ".billingZipCode", ".registration-postalCode"].forEach(function ($el) {
+            if ($($el).length) {
+                formatInput($el, {
+                    delimiter: "-",
+                    blocks: [3, 4]
+                });
+            }
         });
     }
 };

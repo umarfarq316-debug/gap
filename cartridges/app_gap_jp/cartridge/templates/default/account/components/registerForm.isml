@@ -137,7 +137,7 @@
                     </label>
                     <input
                         type="tel"
-                        class="form-control"
+                        class="form-control registration-postalCode"
                         id="registration-form-postalCode"
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                         data-pattern-mismatch="${Resource.msg('error.message.parse.postalCode.profile.form','forms',null)}"
