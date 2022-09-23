@@ -23,6 +23,10 @@
             .site-search {
                 background-color: $header-search-bg;
 
+                form {
+                    margin-bottom: 0;
+                }
+
                 input {
                     color: $white;
                 }
@@ -30,6 +34,14 @@
 
             .minicart {
                 color: $white;
+            }
+        }
+
+        .wishlist-link {
+            .svg-icon-heart {
+                path {
+                    stroke: $white;
+                }
             }
         }
     }
@@ -123,6 +135,14 @@ header {
 
             .minicart {
                 color: $ivory;
+            }
+
+            .wishlist-link {
+                .svg-icon-heart {
+                    path {
+                        stroke: $nero;
+                    }
+                }
             }
         }
     }
