@@ -6,7 +6,7 @@
         </span>
     </a>
 </isif>
-
+<div class="save-address-error"></div>
 <div class="row recipient-block">
     <h6 class="mb-2 saved-payment-title">
         <isprint value="${Resource.msg('checkout.shipping.address.recipient','checkout',null)}" encoding="off"/>

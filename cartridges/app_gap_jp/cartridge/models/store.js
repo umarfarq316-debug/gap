@@ -19,9 +19,6 @@ module.exports = function store(storeObject, storeDistance)  {
         this.storeSpecialHrs = storeObject.custom.storespecialhrs.markup;
     }
     this.storeDistance = storeDistance;
-    if (storeObject.custom.storeInformation) {
-        this.storeInfromation = storeObject.custom.storeInformation;
-    }
     if (preferenceHelper.getValue("storeDetailsUrl")) {
         this.detailsUrl = preferenceHelper.getValue("storeDetailsUrl") + this.ID;
     }

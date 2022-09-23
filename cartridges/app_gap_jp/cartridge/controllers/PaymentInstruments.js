@@ -121,8 +121,8 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
         });
 
         this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
+            var Enums = require("*/cartridge/scripts/helpers/enum");
             var addressForm = server.forms.getForm("address");
-
             var viewData = _res.getViewData();
 
             if (empty(viewData.addressID)) {
@@ -135,7 +135,12 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
                 if (!avsResponse.valid || (!empty(avsResponse.validForm) && !avsResponse.validForm)) {
                     res.json({
                         success: false,
-                        invalidFields: avsResponse.invalidFields
+                        invalidFields: avsResponse.invalidFields,
+                        invalidAddressMessage: (avsResponse.addressVerifiedStatus && avsResponse.addressVerifiedStatus ===  Enums.AVS_STATUS.NotVerified)
+                            ? "<div class=\"alert alert-danger alert-dismissible " +
+                            "fade show\" role=\"alert\">" +
+                            "</button>" + Resource.msg("address.service.invalid.address.error", "address", null) + "</div>"
+                            : ""
                     });
 
                     return;

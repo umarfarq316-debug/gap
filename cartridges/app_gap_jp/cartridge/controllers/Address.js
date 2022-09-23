@@ -24,10 +24,16 @@ var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
  */
 server.post("Validate", function (req, res, next) {
     var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
+    var Enums = require("*/cartridge/scripts/helpers/enum");
     var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
     var formType = req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
 
     var avsResponse = addressHelper.validate(formType);
+    avsResponse["invalidAddressMessage"] = (avsResponse.addressVerifiedStatus && avsResponse.addressVerifiedStatus ===  Enums.AVS_STATUS.NotVerified)
+        ? "<div class=\"alert alert-danger alert-dismissible " +
+        "fade show\" role=\"alert\">" +
+        "</button>" + Resource.msg("address.service.invalid.address.error", "address", null) + "</div>"
+        : "";
     res.json(avsResponse);
 
     next();
@@ -301,6 +307,7 @@ server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req,
         res.setViewData(addressFormObj);
 
         this.on("route:BeforeComplete", function () { // eslint-disable-line no-shadow
+            var Enums = require("*/cartridge/scripts/helpers/enum");
             var formInfo = res.getViewData();
 
             // Validate the address first
@@ -308,7 +315,14 @@ server.replace("SaveAddress", csrfProtection.validateAjaxRequest, function (req,
 
             if (empty(avsResponse) || !avsResponse.valid) {
                 avsResponse = avsResponse || {};
+
                 avsResponse["serviceErrorMessage"] = contentHelper.getUnavailableServiceErrorMessage();
+                avsResponse["invalidAddressMessage"] = (avsResponse.addressVerifiedStatus && avsResponse.addressVerifiedStatus ===  Enums.AVS_STATUS.NotVerified)
+                    ? "<div class=\"alert alert-danger alert-dismissible " +
+                    "fade show\" role=\"alert\">" +
+                    "</button>" + Resource.msg("address.service.invalid.address.error", "address", null) + "</div>"
+                    : "";
+
                 res.json(avsResponse);
             } else {
                 formInfo.verified = true;

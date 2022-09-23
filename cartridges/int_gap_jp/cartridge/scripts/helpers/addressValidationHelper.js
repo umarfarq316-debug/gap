@@ -71,6 +71,7 @@ module.exports = {
      * @returns {Object}
      */
     getAddressChangeResponse: function (addressObj, resultObj) {
+        var Enums = require("*/cartridge/scripts/helpers/enum");
         var invalidFields = [];
 
         // checks if avs response has addressChange status and returns the suggested field to be corrected/changed
@@ -96,10 +97,12 @@ module.exports = {
 
         // if no field change status found, then assume all the mandatory fields need to be fixed
         invalidFields = invalidFields.length > 0 ? invalidFields : addressHelper.getMandatoryFormFields(AddressValidatorConfig.AVS_MANDATORY_FIELDS);
+
         return {
             valid : false,
             invalidFields : invalidFields,
-            originalAddress : addressObj
+            originalAddress : addressObj,
+            addressVerifiedStatus: !empty(resultObj) && !empty(resultObj.normalizedAddress) ? resultObj.normalizedAddress.verificationStatus : Enums.AVS_STATUS.NotVerified
         };
     },
 

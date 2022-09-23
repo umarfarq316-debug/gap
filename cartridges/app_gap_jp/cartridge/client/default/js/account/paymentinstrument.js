@@ -103,6 +103,7 @@ module.exports = {
                     $.spinner().stop();
                     if (!data.success) {
                         formValidation($form, data);
+                        $(".save-address-error").html(data.invalidAddressMessage);
                     } else {
                         location.href = data.redirectUrl;
                     }

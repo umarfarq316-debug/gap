@@ -74,6 +74,7 @@ module.exports = {
                     // checks if address is valid and display error if it is not
                     if (!res.valid && res.invalidFields && res.invalidFields.length > 0) {
                         formValidation($form, res);
+                        $(".save-address-error").html(res.invalidAddressMessage);
                     } else if (!res.valid && res.serviceErrorMessage) {
                         $(".save-address-error").html(res.serviceErrorMessage);
                     } else {
