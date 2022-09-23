@@ -48,18 +48,22 @@
                                 <isinclude template="/product/components/pricing/main" />
                             </div>
                         </div>
-                        <isif condition="${!empty(lineItem.appliedPromotions)}">
-                            <div class="promo-main d-flex">
-                                <p class="line-item-price-info">${Resource.msg('label.callout.message','cart',null)}</p>
-                                <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
+                        <div class="promo-message-container-${lineItem.UUID}">
+                            <isif condition="${!empty(lineItem.appliedPromotions)}">
+                                <div class="promo-main d-flex">
+                                    <p class="col-12 promo-label">
+                                        <isprint value="${Resource.msg('label.item.promo','cart',null)}" encoding="off"/>
+                                    </p>
                                     <div class="col-12 promotion-callout d-flex flex-wrap">
-                                        <p class="call-out-message">
-                                            <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
-                                        </p>
+                                        <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
+                                            <p class="call-out-message ${appliedPromotion.name}">
+                                                <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
+                                            </p>
+                                        </isloop>
                                     </div>
-                                </isloop>
-                            </div>
-                        </isif>
+                                </div>
+                            </isif>
+                        </div>
                         <isloop items="${lineItem.options}" var="option">
                             <isif condition="${!!option}" />
                                 <div class="lineItem-options-values" data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">

@@ -78,8 +78,8 @@ server.append("AddCoupon", function (req, res, next) {
     var Transaction = require("dw/system/Transaction");
 
     var viewData = res.getViewData();
+    viewData.promoLabel = Resource.msg("label.item.promo", "cart", null);
     var currentBasket = BasketMgr.getCurrentBasket();
-
 
     if (!viewData.error) {
         var error = false ;
@@ -111,6 +111,7 @@ server.append("RemoveCouponLineItem", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var toastMessage = Resource.msg("remove.coupon.toast", "cart", null);
     var viewData = res.getViewData();
+    viewData.promoLabel = Resource.msg("label.item.promo", "cart", null);
 
     if (!viewData.error && !viewData.errorMessage) {
         viewData.toastMessage = toastMessage;

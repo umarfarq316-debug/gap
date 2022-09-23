@@ -284,6 +284,32 @@ function confirmDelete(actionUrl, productID, productName, uuid) {
     $productToRemoveSpan.empty().append(productName);
 }
 
+/**
+ * Update promo of callout message
+ * @param {Object} data - AJAX response from the server
+ */
+function updatePromoCallOutMesssage(data) {
+    data.items.forEach(function (item) {
+        $(".promo-message-container-"+item.UUID).empty();
+        var htmlContent = "";
+        var htmlBody = "<div class='col-12 promo-main d-flex'>"
+                        + "<p class='col-12 promo-label'>"+data.promoLabel+"</p>"
+                        + "<div class='col-12 promotion-callout d-flex flex-wrap'>"
+                        + "</div>"
+                        + "</div>";
+
+        if (item.appliedPromotions) {
+            $(".promo-message-container-"+item.UUID).append(htmlBody);
+            item.appliedPromotions.forEach(function (promotion) {
+                htmlContent += "<p class='call-out-message'>"
+                               + promotion.callOutMsg
+                               + "</p>";
+            });
+            $(".promo-message-container-"+item.UUID).find(".promotion-callout").append(htmlContent);
+        }
+    });
+}
+
 module.exports = function () {
     $("body").on("click", ".remove-product", function (e) {
         e.preventDefault();
@@ -499,6 +525,7 @@ module.exports = function () {
                     updateCartTotals(data);
                     updateApproachingDiscounts(data.approachingDiscounts);
                     validateBasket(data);
+                    updatePromoCallOutMesssage(data);
                     $("body").trigger("promotion:success", data);
                 }
                 $(".coupon-code-field").val("");
@@ -558,6 +585,7 @@ module.exports = function () {
                 updateApproachingDiscounts(data.approachingDiscounts);
                 validateBasket(data);
                 $.spinner().stop();
+                updatePromoCallOutMesssage(data);
                 $("body").trigger("promotion:success", data);
             },
             error: function (err) {
