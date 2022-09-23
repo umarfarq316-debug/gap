@@ -306,7 +306,7 @@ OrderManager.prototype = {
             var unitTax = Math.floor(pli.getTax().decimalValue.multiply(100) / pli.quantityValue) / 100;
             var uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
             var taxAmount = new Money(unitTax, currencyCode);
-            var currentPrice = new Money(currentPriceValue, currencyCode).subtract(taxAmount);
+            var currentPrice = new Money(currentPriceValue, currencyCode);
             var taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
 
             return {
@@ -456,7 +456,7 @@ OrderManager.prototype = {
 
             // Shipping Charge
             headerPrice.headerCharges = [{
-                chargeAmount: formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalNetPrice()),
+                chargeAmount: formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalGrossPrice()),
                 chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
                 chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE
             }];
