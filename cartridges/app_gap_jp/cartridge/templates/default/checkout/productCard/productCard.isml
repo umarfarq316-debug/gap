@@ -35,7 +35,7 @@
                 </div>
                 <div class="item-attributes">
                     <isloop items="${lineItem.variationAttributes}" var="attribute">
-                        <isif condition="${attribute.displayName == "Color"}">
+                        <isif condition="${attribute.id == "color"}">
                             <p class="line-item-attributes">
                                 <span class="attribute-label">
                                     <isprint value="${attribute.displayName}" encoding="on" />:
@@ -43,7 +43,7 @@
                                 <isprint value="${attribute.displayValue}" encoding="on" />
                             </p>
                         </isif>
-                        <isif condition="${attribute.displayName == "Size"}">
+                        <isif condition="${attribute.id == "size"}">
                             <p class="line-item-attributes">
                                 <span class="attribute-label">
                                     <isprint value="${Resource.msg('label.item.size','cart',null)}" encoding="on" />:
