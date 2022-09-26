@@ -1,4 +1,4 @@
-<div class="col-lg-5 product-card-footer">
+<div class="col-lg-4 product-card-footer">
     <isif condition="${!lineItem.isBonusProductLineItem}"/>
         <div class="row">
 

@@ -94,6 +94,12 @@
             }
         }
 
+        .promo-label {
+            &::after {
+                content: ":";
+            }
+        }
+
         .item-attributes {
             .product-price {
                 display: flex;
@@ -101,6 +107,12 @@
                 .line-item-price-info {
                     color: $davy;
                     margin-bottom: rem-calc(4);
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+
+                    &::after {
+                        content: ":";
+                    }
                 }
 
                 .unit-price {
@@ -168,12 +180,19 @@
             }
 
             .call-out-message {
-                margin-left: rem-calc(35);
+                margin-left: rem-calc(30);
                 margin-bottom: rem-calc(4);
+                line-height: rem-calc(20);
+                color: $nero;
 
                 @include media-breakpoint-down(lg) {
                     width: 65%;
                 }
+            }
+
+            .promo-label {
+                color: $davy;
+                line-height: rem-calc(20);
             }
         }
 
@@ -244,6 +263,7 @@
             border: 0;
             font-size: rem-calc(25);
             position: absolute;
+            bottom: auto;
             top: rem-calc(16);
             right: rem-calc(16);
             padding: 0;
