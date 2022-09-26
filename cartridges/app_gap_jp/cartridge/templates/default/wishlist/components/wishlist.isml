@@ -1,6 +1,6 @@
 <div class="row justify-content-center ">
     <div class="col-12 col-md-7">
-        <h2 class="account-main-title m-0">
+        <h2 class="account-main-title m-0 wishlist-title">
             <isprint value="${Resource.msgf('wishlist.hero.image.header', 'wishlist', null)}" encoding="off" />
         </h2>
         <isif condition=${!pdict.wishlist.publicView}>

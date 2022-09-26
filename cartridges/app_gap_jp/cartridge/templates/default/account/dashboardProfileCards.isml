@@ -16,7 +16,7 @@
     </div>
     <div class="col-sm-6 account-info-right">
         <!---Favourites--->
-        <div class="card card-summary">
+        <div class="card card-summary favourites-box">
             <div class="card-header d-flex align-items-center justify-content-between">
                 <h2 class="card-header-custom email-title">
                     <isif condition="${pdict.wishlistCount != 0}">

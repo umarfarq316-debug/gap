@@ -51,6 +51,12 @@
         }
     }
 
+    .billing-address {
+        .save-address-error {
+            margin-top: rem-calc(16);
+        }
+    }
+
     .credit-card-form,
     .payment-form {
         .card-number-wrapper {
