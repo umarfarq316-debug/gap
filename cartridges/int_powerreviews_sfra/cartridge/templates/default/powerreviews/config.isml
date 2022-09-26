@@ -1,5 +1,4 @@
 <iscontent type="application/javascript"/>
-<iscache type="relative" hour="24">
 <isset name="libraryPowerReviews" value="${pdict.libPR}" scope="page">
 <script>
   window.POWER_REVIEWS_CONFIG = {
