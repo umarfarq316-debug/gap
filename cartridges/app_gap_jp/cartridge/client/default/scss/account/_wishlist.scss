@@ -9,10 +9,18 @@
     display: none;
 }
 
+.account-page {
+    .wishlist-title {
+        @include media-breakpoint-down(md) {
+            padding-top: rem-calc(16);
+        }
+    }
+}
+
 .wishlist-product-card {
     position: relative;
     margin: rem-calc(16) 0 0;
-    padding: rem-calc(16) 0 0;
+    padding: rem-calc(16 16) 0;
 
     @include media-breakpoint-up(md) {
         padding: rem-calc(16 16) 0;
@@ -28,6 +36,10 @@
         position: absolute;
         right: 0;
         top: 0;
+
+        @include media-breakpoint-down(md) {
+            top: rem-calc(5);
+        }
     }
 
     .quantity.custom-select:not(:invalid) {
@@ -67,6 +79,10 @@
         font-weight: 700;
         color: $nero;
         margin-bottom: rem-calc(8);
+        margin-right: rem-calc(16);
+        text-overflow: unset;
+        overflow: visible;
+        white-space: unset;
     }
 
     .line-item-attributes,
