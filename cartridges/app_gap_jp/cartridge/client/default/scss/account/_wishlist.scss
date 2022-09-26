@@ -144,10 +144,14 @@
 
     .buttons-block-wishlist {
         padding: rem-calc(16) 0;
-        margin: 0 rem-calc(16);
+        margin: 0;
         box-shadow: inset 0 0.1rem 0 $bright-gray;
         display: flex;
         justify-content: center;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 rem-calc(16);
+        }
 
         @include media-breakpoint-up(md) {
             padding: rem-calc(16 0 24);
