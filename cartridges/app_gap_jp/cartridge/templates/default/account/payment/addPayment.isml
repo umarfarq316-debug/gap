@@ -26,6 +26,7 @@
                         </h2>
                     </isif>
                 </div>
+                <div class="service-error"></div>
                 <div class="card-body email-card cc-card">
                     <label class="summary-section-label">
                         <isprint value="${Resource.msg("heading.billing.card.details", "checkout", null)}" encoding="off" />

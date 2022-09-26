@@ -104,6 +104,7 @@ module.exports = {
                     if (!data.success) {
                         formValidation($form, data);
                         $(".save-address-error").html(data.invalidAddressMessage);
+                        $("form.payment-form").trigger("payment:submit:error", data);
                     } else {
                         location.href = data.redirectUrl;
                     }
@@ -116,6 +117,18 @@ module.exports = {
                 }
             });
             return false;
+        }).on("payment:submit:error", function(e, data) { // eslint-disable-line
+            var serviceError = $(".service-error");
+            serviceError.empty();
+
+            if (data && data.serviceErrorMessage) {
+                var errorHtml = "<div class=\"alert alert-danger alert-dismissible " +
+                    "fade show\" role=\"alert\">" +
+                    "</button>" + data.serviceErrorMessage + "</div>";
+
+                serviceError.append(errorHtml);
+                scrollAnimate($(".account-register"));
+            }
         });
     },
 

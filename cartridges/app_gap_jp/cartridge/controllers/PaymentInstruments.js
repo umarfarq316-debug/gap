@@ -150,12 +150,14 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
             var paymentInfoForm = viewData.paymentForm;
             var tokenResponse = creditCardHelpers.createToken(paymentInfoForm);
             var error = tokenResponse.error;
+            var serviceUnavailable = tokenResponse.serviceUnavailable;
 
             if (!error) {
                 var token = tokenResponse && tokenResponse.response.length > 0 ? tokenResponse.response[0].vaultId : "";
 
                 var saveResponse = creditCardHelpers.saveCreditCard(token, _req.currentCustomer, addressForm, paymentInfoForm);
                 error = !saveResponse.valid;
+                serviceUnavailable = saveResponse.serviceUnavailable;
             }
 
             // clear form data after successful card registration
@@ -164,8 +166,11 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
                 addressForm.clear();
             }
 
+            var contentHelper = require("*/cartridge/scripts/helpers/content");
+
             res.json({
                 success: !error,
+                serviceErrorMessage: serviceUnavailable ? contentHelper.getUnavailableServiceErrorMessage() : "",
                 redirectUrl: URLUtils.url("PaymentInstruments-List").toString()
             });
         });

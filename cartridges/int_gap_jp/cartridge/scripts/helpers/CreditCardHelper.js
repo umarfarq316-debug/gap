@@ -110,6 +110,17 @@ function createToken(paymentInformation) {
     var ccTokenResponse = tokenService.send({"body": ccTokenHelper.getVaultIDRequestBody(paymentInformation)});
     ccTokenResponse.response = ccTokenResponse.parseJSON();
 
+    if (ccTokenResponse.error) {
+        var errorCodeList = [1, 6, 7, 9, 10, 11, 12, 13, 16]; // known error codes
+        var resultError = JSONHelper.parse(ccTokenResponse.error.message);
+
+        // checks if no error code available or error code is not in the list of known error codes
+        // if so then assume service is down or unavailable
+        if (empty(resultError.errorCode) || resultError.errorCode && errorCodeList.indexOf(resultError.errorCode) == -1) {
+            ccTokenResponse.serviceUnavailable = true;
+        }
+    }
+
     return ccTokenResponse;
 }
 
@@ -138,8 +149,19 @@ function saveCreditCard(cardToken, customer, addressFields, creditCardFields) {
     var saveCreditCardResult = creditCardServices.saveCreditCard(creditCardObj, countryCode);
 
     if (saveCreditCardResult.error) {
+        var serviceUnavailable = false;
+        var errorCodeList = [2, 14, 15, 19, 27, 28, 29, 30, 32, 46, 47, 48]; // known error codes
+        var resultError = JSONHelper.parse(saveCreditCardResult.error.message);
+
+        // checks if no error code available or error code is not in the list of known error codes
+        // if so then assume service is down or unavailable
+        if (empty(resultError.errorCode) || resultError.errorCode && errorCodeList.indexOf(resultError.errorCode) == -1) {
+            serviceUnavailable = true;
+        }
+
         return {
             valid : false,
+            serviceUnavailable: serviceUnavailable,
             errorMessage: saveCreditCardResult.error.message
         };
     }
