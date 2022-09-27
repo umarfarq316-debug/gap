@@ -1,3 +1,4 @@
+<isset name="gaiaxContentAsset" value="${require('*/cartridge/scripts/helpers/brand').getContentId('gaiax-div')}" scope="page" />
 <div class="gaiax-container container">
     <isif condition="${pdict.isHome}">
         <div class="gaiax-header">
@@ -9,6 +10,6 @@
             </a>
         </div>
     </isif>
-    <div id="__nuxt"></div>
+    <iscontentasset aid="${gaiaxContentAsset}"/>
     <isinclude template="gaiax/gaiaxScript"/>
 </div>
