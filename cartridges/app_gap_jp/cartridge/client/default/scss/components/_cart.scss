@@ -21,6 +21,14 @@
         padding: rem-calc(0 16);
     }
 
+    @include media-breakpoint-up(lg) {
+        max-width: 100%;
+    }
+
+    @include media-breakpoint-up(xl) {
+        max-width: rem-calc(1440);
+    }
+
     .grand-total {
         color: $nero;
         margin-bottom: 0;
@@ -52,6 +60,14 @@
 
     @include media-breakpoint-down(lg) {
         padding: rem-calc(0 16);
+    }
+
+    @include media-breakpoint-up(lg) {
+        max-width: 100%;
+    }
+
+    @include media-breakpoint-up(xl) {
+        max-width: rem-calc(1440);
     }
 
     .product-info {

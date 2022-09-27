@@ -3,7 +3,7 @@
         <div class="row">
 
             <!--- quantity --->
-            <div class="col-4 line-item-quantity">
+            <div class="col-4 col-lg-6 line-item-quantity">
                 <isinclude template="checkout/productCard/productCardQuantitySelector" />
             </div>
 
