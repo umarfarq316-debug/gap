@@ -17,9 +17,10 @@ function getCategoryUrl(category) {
 /**
  * Converts a given category from dw.catalog.Category to plain object
  * @param {dw.catalog.Category} category - A single category
+ * @param {Number} categoryLevel - Category level(L1, L2, L3) in the catalog
  * @returns {Object} plain object that represents a category
  */
-function categoryToObject(category) {
+function categoryToObject(category, categoryLevel) {
     if (!category.custom || !category.custom.showInMenu) {
         return null;
     }
@@ -32,26 +33,29 @@ function categoryToObject(category) {
     result.isSaleCategory = category.custom.isSaleCategory;
     result.disableClickOnCategory = category.custom.disableClickOnCategory;
 
-    var subCategories = category.hasOnlineSubCategories() ?
-        category.getOnlineSubCategories() : null;
+    if (categoryLevel < 3) {//allows only upto level 2 categories to search for subcategories. Only Level 1,2 and 3 categories should be displayed on the megamenu.
+        var subCategories = category.hasOnlineSubCategories() ?
+            category.getOnlineSubCategories() : null;
 
-    if (subCategories) {
-        collections.forEach(subCategories, function (subcategory) {
-            var converted = null;
-            if (subcategory.hasOnlineSubCategories() || subcategory.hasOnlineProducts()) {
-                converted = categoryToObject(subcategory);
-            }
-            if (converted) {
-                if (!result.subCategories) {
-                    result.subCategories = [];
+        if (subCategories) {
+            collections.forEach(subCategories, function (subcategory) {
+                var converted = null;
+                if (subcategory.hasOnlineSubCategories() || subcategory.hasOnlineProducts()) {
+                    converted = categoryToObject(subcategory, categoryLevel + 1);
                 }
-                result.subCategories.push(converted);
-            }
-        });
-        if (result.subCategories) {
-            result.complexSubCategories = result.subCategories.some(function (item) {
-                return !!item.subCategories;
+                if (converted) {
+                    if (!result.subCategories) {
+                        result.subCategories = [];
+                    }
+                    result.subCategories.push(converted);
+                }
             });
+
+            if (result.subCategories) {
+                result.complexSubCategories = result.subCategories.some(function (item) {
+                    return !!item.subCategories;
+                });
+            }
         }
     }
 
@@ -69,7 +73,7 @@ function categories(items) {
     collections.forEach(items, function (item) {
         if (item.custom && item.custom.showInMenu &&
                 (item.hasOnlineSubCategories() || item.hasOnlineProducts())) {
-            this.categories.push(categoryToObject(item));
+            this.categories.push(categoryToObject(item, 1)); //level 1(top level) category
         }
     }, this);
 }
