@@ -6,7 +6,8 @@
 }
 
 .checkout-page,
-.add-payment-page {
+.add-payment-page,
+.order-confirmation-page {
     @include media-breakpoint-down(md) {
         .expiration-date {
             select {

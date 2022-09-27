@@ -1,6 +1,8 @@
 "use strict";
 
-window.jQuery = window.$ = require("jquery");
+if (!window.jQuery || !window.$) {
+    window.jQuery = window.$ = require("jquery");
+}
 
 require("base/components/spinner");
 

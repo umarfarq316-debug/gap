@@ -319,10 +319,11 @@
     .payment-details {
         display: flex;
         gap: 1.6rem;
+        margin-top: rem-calc(4);
 
         .card-type {
             width: 4rem;
-            height: 1.4rem;
+            height: rem-calc(20);
             background-repeat: no-repeat;
             vertical-align: middle;
 

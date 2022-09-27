@@ -12,7 +12,7 @@
         </span>
     </div>
 </div>
-<div class="credit-card-expiration-date mt-1">
+<div class="credit-card-expiration-date">
     <span id="expirationDate">
         <isprint value="${Resource.msg('msg.card.type.ending', 'confirmation', null)}" encoding="on" />
         ${payment.expirationMonth}/${payment.expirationYear}
