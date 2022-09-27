@@ -8,7 +8,7 @@
         value="${refinementValue.displayValue}"
         >
     <isif condition="${refinementValue.selectable}">
-        <label class="filter-label" for="${refinementValue.inputId}">
+        <label class="filter-label ${refinementValue.selected ? "selected" : ""}" for="${refinementValue.inputId}">
             <isprint value="${refinementValue.displayValue}" encoding="off" />
         </label>
     <iselse>

@@ -480,6 +480,21 @@
                     "channelType": "EMAIL"
                 }
             }</preference>
+            <preference preference-id="tealium_account">gapinc</preference>
+            <preference preference-id="tealium_profile">jpgap</preference>
+            <preference preference-id="tealium_env">dev</preference>
+            <preference preference-id="brandSpecificTealiumPreferences">{
+                "gap": {
+                    "id": "gp",
+                    "businessUnitID": "24",
+                    "entry_brand": "GAP_JP"
+                },
+                "br": {
+                    "id": "br",
+                    "businessUnitID": "25",
+                    "entry_brand": "GAP_JP"
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>

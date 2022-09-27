@@ -28,7 +28,7 @@
                                 <isif condition="${!refinementValue.selectable}">disabled</isif>
                                 <isif condition="${refinementValue.selected}">checked</isif>>
 
-                            <label class="size-label" for="gapIncSizeFacetIds_${refinementValue.id}">
+                            <label class="size-label ${refinementValue.selected ? "selected": ""}" for="gapIncSizeFacetIds_${refinementValue.id}">
                                 <isprint value="${refinementValue.value}" encoding="off" />
                                 <isif condition="${refinementValue.subValue && empty(refinementValue.value)}">
                                     <span class="swatch-sub-value">

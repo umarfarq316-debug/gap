@@ -24,7 +24,7 @@
                 <a class="dropdown-item" href="${URLUtils.https('Order-History')}">
                     <isprint value="${Resource.msg('label.account.order.history', 'account', null)}" encoding="on" />
                 </a>
-                <a class="dropdown-item" href="${URLUtils.https('Login-Logout')}">
+                <a class="dropdown-item sign-out" href="${URLUtils.https('Login-Logout')}">
                     <isprint value="${Resource.msg('label.account.logout', 'account', null)}" encoding="on" />
                 </a>
             </div>

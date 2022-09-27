@@ -5,6 +5,12 @@
 
         assets.addJs("/js/addressBook.js");
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Profile",
+            type: "Profile",
+            ns: "profile"
+        };
     </isscript>
 
     <div class="container account-page">

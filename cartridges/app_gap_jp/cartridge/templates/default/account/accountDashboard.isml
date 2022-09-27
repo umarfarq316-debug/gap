@@ -10,6 +10,12 @@
 
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
         assets.addJs("/js/account.js");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Profile",
+            type: "Profile",
+            ns: "profile"
+        };
     </isscript>
 
     <div class="contain">
@@ -19,5 +25,6 @@
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
         <isinclude template="account/dashboardProfileCards"/>
+        <input type="hidden" name="customer-event" value="${pdict.customerEvent}">
     </div>
 </isdecorate>

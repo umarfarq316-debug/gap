@@ -168,8 +168,14 @@ server.prepend("RemoveProductLineItem", function (req, res, next) {
  * @param {serverfunction} - post
  */
 server.append("AddProduct", function (req, res, next) {
+    var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var isSaveLater = req.form.isSaveLater ;
+
+    var viewData = res.getViewData();
+    viewData.tealiumProduct = tealiumHelper.getProductData(req);
+
+    res.setViewData(viewData);
 
     if (isSaveLater == "true") {
         var saveLaterList = saveLaterHelper.deleteProduct(req.form.pid, req);

@@ -3,6 +3,12 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addCss("/css/cart.css");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "ShoppingBag",
+            type: "ShoppingBag",
+            ns: "shoppingBag"
+        };
     </isscript>
 
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">

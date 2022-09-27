@@ -4,6 +4,14 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addCss("/css/experience/storePage.css");
+
+        if (!empty(pdict.isHome) && pdict.isHome) {
+            var pageContext = { // eslint-disable-line no-unused-vars
+                title: "Home",
+                type: "Home",
+                ns: "home"
+            };
+        }
     </isscript>
 
     <div class="storepage" id="${pdict.page.ID}">

@@ -3,6 +3,12 @@
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addJs("/js/productTile.js");
         assets.addCss("/css/homePage.css");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Home",
+            type: "Home",
+            ns: "home"
+        };
     </isscript>
 
     <!-- +1.888.555.0199 --><!--This phone is a requirement to support existing Gomez monitor of SiteGenesis. Demandware customers can remove this.-->
@@ -25,4 +31,5 @@
     <div class="homepage shop-the-style">
         <isslot id="home-product-set-m" description="Link to a Product Set." context="global" />
     </div>
+    <input type="hidden" name="customer-event" value="${pdict.customerEvent}">
 </isdecorate>

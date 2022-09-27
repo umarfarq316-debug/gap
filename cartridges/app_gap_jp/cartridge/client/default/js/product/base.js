@@ -19,7 +19,7 @@ function getPidValue($el) {
         pid = $(".product-detail:not(\".bundle-item\")").data("pid");
     }
 
-    return pid;
+    return pid ? pid : $el.data("pid");
 }
 
 /**
@@ -544,6 +544,8 @@ function chooseBonusProducts(data) {
     });
 }
 
+
+
 /**
  * Updates the Mini-Cart quantity value after the customer has pressed the "Add to Cart" button
  * @param {string} response - ajax response from clicking the add to cart button
@@ -572,6 +574,8 @@ function handlePostCartAdd(response) {
             $(".add-to-basket-alert").remove();
         }, 5000);
     }
+
+    $(document).trigger("utag:afterAddToBag", response);
 }
 
 /**
@@ -737,6 +741,7 @@ module.exports = {
             }
 
             pid = getPidValue($(this));
+            var isFavoriteItem = $(this).hasClass("btn-move-to-bag");
 
             var $productContainer = $(this).closest(".product-detail");
             if (!$productContainer.length) {
@@ -764,6 +769,7 @@ module.exports = {
                     method: "POST",
                     data: form,
                     success: function (data) {
+                        data.favorite = isFavoriteItem;
                         handlePostCartAdd(data);
                         $("body").trigger("product:afterAddToCart", data);
                         $.spinner().stop();
@@ -774,6 +780,11 @@ module.exports = {
                             $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
                             $(".empty-cart-wrapper").addClass("d-none");
                             $(".totals").removeClass("d-none");
+
+                            if ($(".card-product-info-wrapper")) {
+                                $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                                $(".empty-cart-wrapper").addClass("d-none");
+                            }
 
                             $("body").trigger("product:afterAddToCart", data);
                         }

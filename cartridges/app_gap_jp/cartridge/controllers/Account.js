@@ -61,9 +61,13 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
 
+    var customerEvent = session.custom.customerEvent;
+    delete session.custom.customerEvent;
+
     res.render("account/accountDashboard", {
         account: accountModel,
         accountlanding: true,
+        customerEvent: customerEvent,
         payment: accountModel.payment,
         viewSavedPaymentsUrl: URLUtils.url("PaymentInstruments-List").toString(),
         addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),

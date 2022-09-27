@@ -1,0 +1,233 @@
+"use strict";
+
+/**
+ * @module analytics/tealium
+ * @description Tealium Analytics
+ */
+
+// Formats the page name
+function sliceAndConcat(data, fit) {
+    var slice = data.split(":");
+    var pagename = "";
+    for (var i=0; i < slice.length; i++) {
+        pagename += i == slice.length-1 ? (fit + ":" + "InlineBagAdd") : (slice[i] + ":");
+    }
+    return pagename;
+}
+
+// Formats the Refinement values
+function formatRefinementText(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+
+module.exports = {
+    // profile events
+    profile: function () {
+        var customerEvent = $("[name=\"customer-event\"]");
+
+        if (customerEvent.length == 0 || typeof window.utag_data === "undefined" || !customerEvent.val()) {
+            return;
+        }
+
+        var utagData = window.utagData || {};
+        var eventName = "";
+
+        if (customerEvent.val() == "loggedin") {
+            eventName = "sign_in";
+        }
+
+        var trackProfileEvent = function (event_name) {
+            window.utag.link({
+                business_unit_id: utagData.business_unit_id,
+                channel: utagData.channel,
+                country_code: utagData.country_code,
+                currency_code: utagData.currency_code,
+                entry_brand: utagData.entry_brand,
+                event_name: event_name,
+                locale: utagData.locale,
+                page_name: utagData.page_name,
+                page_type: utagData.page_type,
+                session_id: utagData.session_id,
+                unknown_shopper_id: utagData.unknown_shopper_id,
+                user_id: utagData.user_id
+            });
+        };
+
+        if (eventName) {
+            //
+            $(window).on("load", function () {
+                trackProfileEvent(eventName);
+            });
+        }
+
+        $(document).on("click", ".sign-out", function () {
+            trackProfileEvent("sign_out");
+        });
+
+    },
+
+    // Add to cart and move to bag events
+    addToBag: function () {
+        $(document).on("utag:afterAddToBag", function (e, data) {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var product = data.tealiumProduct || {};
+            var priceModel = product.price;
+            var prod_qty = [];
+            var product_unit_price = "";
+            var product_markdown_amount = [];
+            var standard = priceModel && priceModel.list ? priceModel.list.value : 0;
+            var sale = priceModel && priceModel.sales ? priceModel.sales.value : 0;
+
+            prod_qty.push(product.productQty || product.selectedQuantity);
+
+            if (standard) {
+                product_markdown_amount.push(((standard-sale) * data.productQty).toFixed(2));
+                product_unit_price = sale;
+            } else {
+                if (sale != 0 && sale != standard) {
+                    product_unit_price = sale;
+                } else if (sale == 0 && standard != 0) {
+                    product_unit_price = standard;
+                }
+            }
+
+            var pageName = sliceAndConcat(utagData.page_name, product.fit);
+            var viewData = {};
+
+            if (data.favorite) {
+                viewData = {
+                    business_unit_id : utagData.business_unit_id,
+                    event_name : "move_to_bag",
+                    product_brand : [product.brandId],
+                    product_category : [product.categories],
+                    product_gross_merchandise_bag : [product_unit_price * product.productQty],
+                    product_markdown_amount_bag : product_markdown_amount,
+                    product_id : [product.masterId],
+                    product_name : [product.productName],
+                    product_quantity : prod_qty,
+                    product_sku : [product.id],
+                };
+
+                window.utag.link(viewData);
+            } else {
+                viewData = {
+                    business_unit_id : utagData.business_unit_id,
+                    channel : utagData.channel,
+                    event_name : "cart_add",
+                    page_name : pageName,
+                    page_type : "InlineBagAdd",
+                    product_brand : utagData.product_brand,
+                    product_category : [product.categories],
+                    product_gross_merchandise : [product_unit_price * product.productQty],
+                    product_markdown_amount : product_markdown_amount,
+                    product_id : [product.masterId],
+                    product_name : [product.productName],
+                    product_quantity : prod_qty,
+                    product_sku : [product.id],
+                };
+
+                window.utag.view(viewData);
+            }
+        });
+    },
+
+    // save for later events
+    saveForLater: function () {
+        $(document).on("utag:savedForlater", function (e, product_id) {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var index = utagData.product_id.indexOf(product_id.toString());
+
+            window.utag.link({
+                business_unit_id: utagData.business_unit_id,
+                event_name: "save_for_later",
+                product_gross_merchandise_bag: [utagData.product_gross_merchandise_bag[index]],
+                product_markdown_amount_bag: [utagData.product_markdown_amount_bag[index]],
+                product_id: [utagData.product_id[index]],
+                product_category: [utagData.product_category[index]],
+                product_name: [utagData.product_name[index]],
+                product_quantity: [utagData.product_quantity[index]],
+                product_size: [utagData.product_size[index]],
+                product_sku: [utagData.product_sku[index]],
+            });
+        });
+    },
+
+    // refinements filter
+    refinements: function () {
+        $(document).on("utag:afterRefinementsSelected", function () {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var refinement = [];
+
+            $(".refinements .refinement").each(function () {
+                var data = "";
+                var refinementData = [];
+                var count = 0;
+                var title = $.trim($(this).find(".refinement-name").text());
+                if ($(this).hasClass("price-refinement")) {
+                    var min = $(".range-min").val();
+                    var max = $(".range-max").val();
+                    if (min != "null" && max != "null") {
+                        data = parseInt(min, 10) + "-" + parseInt(max, 10);
+                    }
+                } else {
+                    $(this).find("ul .selected").each(function () {
+                        var colorRefinement = $(this).parent(".color-selected");
+                        var text = colorRefinement.length ? colorRefinement.siblings(".color-name").text() : $(this).text();
+                        var refinementText = formatRefinementText($.trim(text));
+                        data += count == 0 ? refinementText : (":" + refinementText);
+
+                        count++;
+                    });
+                }
+                refinementData.push(formatRefinementText(title));
+                refinementData.push(data);
+                refinement.push(refinementData);
+            });
+
+            var header = [];
+            var val = [];
+            if (refinement.length > 0) {
+                for (var i=0; i < refinement.length; i++) {
+                    if (refinement[i][1] != "") {
+                        header.push(refinement[i][0]);
+                        val.push(refinement[i][1]);
+                    }
+                }
+            }
+
+            window.utag.link({
+                business_unit_id: utagData.business_unit_id,
+                channel: utagData.channel,
+                country_code: utagData.country_code,
+                currency_code: utagData.currency_code,
+                entry_brand: utagData.entry_brand,
+                event_name: "refinement",
+                locale: utagData.locale,
+                page_name: utagData.page_name,
+                page_type: utagData.page_type,
+                pagination: "Pagination: 1",
+                session_id: utagData.session_id,
+                unknown_shopper_id: utagData.unknown_shopper_id,
+                user_id: utagData.user_id
+            });
+
+            window.utag.view({
+                browse_refine_type: header.length > 0 ? header : "",
+                browse_refine_value: val.length > 0 ? val : ""
+            });
+        });
+    }
+};

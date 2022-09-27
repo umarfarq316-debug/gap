@@ -1,5 +1,5 @@
 <div class="add-to-cart-wishlist">
-    <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+    <input type="hidden" class="add-to-cart-url" value="${URLUtils.url('Cart-AddProduct')}">
     <button class="add-to-cart btn btn-primary"
         data-pid="${item.pid}"
         data-url="${URLUtils.url('Cart-AddProduct')}"

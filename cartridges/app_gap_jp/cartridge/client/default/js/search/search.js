@@ -142,6 +142,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly) {
                 $(".apply-filter-button").removeAttr("disabled");
             }
             lazyInstance.update();
+            $(document).trigger("utag:afterRefinementsSelected");
         },
         error: function () {
             $.spinner().stop();

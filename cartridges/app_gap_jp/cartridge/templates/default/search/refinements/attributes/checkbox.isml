@@ -6,7 +6,7 @@
         <isif condition="${refinementValue.selected}">checked</isif>
         value="${refinementValue.value}"
         >
-    <label for="${refinementValue.inputId}">
+    <label class="${refinementValue.selected ? "selected": ""}" for="${refinementValue.inputId}">
         <isprint value="${refinementValue.displayValue}" encoding="off" />
     </label>
 </li>

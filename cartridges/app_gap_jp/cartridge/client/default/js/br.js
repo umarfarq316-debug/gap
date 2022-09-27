@@ -21,6 +21,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./components/address"));
     processInclude(require("./components/lazyload"));
     processInclude(require("./components/carousel"));
+    processInclude(require("./analytics/tealium"));
 });
 
 require("./thirdParty/bootstrap");

@@ -9,6 +9,12 @@
 
         assets.addJs("/js/productDetail.js");
         assets.addCss("/css/product/pdp-" + brandID + ".css");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Product",
+            type: "Product",
+            ns: "product"
+        };
     </isscript>
 
     <isset name="product" value="${pdict.product}" scope="page" />

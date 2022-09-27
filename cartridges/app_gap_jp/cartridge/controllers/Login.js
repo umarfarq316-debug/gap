@@ -228,6 +228,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
             });
 
             req.session.privacyCache.set("isGuestCheckout", false);
+            session.custom.customerEvent = "loggedin";
 
             // renders success page after login successfully
             res.render("/login/success", {
@@ -340,6 +341,8 @@ server.replace("Logout", function (req, res, next) {
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
     CustomerMgr.logoutCustomer(false);
+
+    session.custom.customerEvent = "loggedout";
 
     res.redirect(URLUtils.url("Home-Show"));
 

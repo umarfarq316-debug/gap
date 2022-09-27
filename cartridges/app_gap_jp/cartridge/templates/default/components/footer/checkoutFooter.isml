@@ -5,3 +5,16 @@
         </div>
     </div>
 </footer>
+
+<isinclude url="${URLUtils.url("Tealium_utag-RenderTealium",
+        "title", request.pageMetaData.title,
+        "pagecontexttype", ("pageContext" in this && !empty(pageContext)) ? "" + pageContext.type : null,
+        "pagecontexttitle", ("pageContext" in this && !empty(pageContext)) ? "" + pageContext.title : null,
+        "searchterm", request.httpParameterMap.q.stringValue,
+        "searchresultscount", (!empty(pdict.productSearch) ? "" + pdict.productSearch.count : null),
+        "productid", (!empty(pdict.product) && !empty(pdict.product.id) ? "" + pdict.product.id : null),
+        "pagecgid", request.httpParameterMap.cgid.stringValue ? StringUtils.encodeString(request.httpParameterMap.cgid.stringValue, StringUtils.ENCODE_TYPE_HTML) : "",
+        "orderno", (!empty(pdict.order) ? pdict.order.orderNumber : null),
+        "error_message", (pdict.tealiumErrorMessage ? pdict.tealiumErrorMessage : ""),
+        "checkoutstep", (pdict.currentStage ? pdict.currentStage : "")
+        )}"/>

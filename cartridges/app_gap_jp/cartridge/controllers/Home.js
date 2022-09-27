@@ -37,14 +37,20 @@ server.replace("Show", consentTracking.consent, cache.applyDefaultCache, functio
     var brandPageID = brandHelper.getPageId(pageID);
     var brandPage = PageMgr.getPage(brandPageID);
 
-
     if (brandPage && brandPage.isVisible()) {
         res.page(brandPageID);
     } else if (page && page.isVisible()) {
         res.page(pageID);
     } else {
-        res.render("home/homePage", { isHome: true });
+        var customerEvent = session.custom.customerEvent;
+        delete session.custom.customerEvent;
+
+        res.render("home/homePage", {
+            isHome: true,
+            customerEvent: customerEvent
+        });
     }
+
     next();
 }, pageMetaData.computedPageMetaData);
 
