@@ -5647,6 +5647,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
                 <default-value>https://gapnews.jp/shops/</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="tealium_account">
                 <display-name xml:lang="x-default">Tealium Account</display-name>
                 <description xml:lang="x-default">Your Tealium account identifier</description>
