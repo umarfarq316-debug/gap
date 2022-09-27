@@ -295,6 +295,10 @@
     color: $davy;
     border-color: $tundora;
 
+    &:focus-visible {
+        outline: none;
+    }
+
     &.custom-select-open {
         background-image: url($icon-arrow-up-black);
     }

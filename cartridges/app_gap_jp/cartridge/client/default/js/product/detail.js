@@ -234,7 +234,12 @@ module.exports = {
                     }
                 });
             }
-            $prodSizeChart.toggleClass("active");
+
+            $prodSizeChart.addClass("active");
+
+            $("body").on("hidden.bs.modal", "#testProductSizeModal", function () {
+                $prodSizeChart.removeClass("active");
+            });
         });
 
         var $sizeChart = $(".size-chart-collapsible");

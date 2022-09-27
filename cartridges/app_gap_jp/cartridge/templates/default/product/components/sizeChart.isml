@@ -19,7 +19,7 @@
                     </span>
                 </button>
             </div>
-            <div class="modal-body px-3">
+            <div class="px-3 pt-2">
                 <div class="size-chart-collapsible"></div>
             </div>
         </div>
