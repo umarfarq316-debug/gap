@@ -53,7 +53,7 @@
                         <isinclude template="product/components/marketingFlags" />
                     </div>
 
-                    <div class="attributes">
+                    <div class="attributes px-0">
                         <!-- Attributes and Quantity -->
                         <isinclude template="product/components/mainAttributes" />
 
