@@ -4,6 +4,12 @@ var formValidation = require("base/components/formValidation");
 var createErrorNotification = require("base/components/errorNotification");
 var scrollAnimate = require("base/components/scrollAnimate");
 
+function reloadOnFormSubmit(dom) {
+    $(dom).attr("form-submitted", false);
+
+    location.reload();
+}
+
 module.exports = {
     login: function () {
         $("form.login").submit(function (e) {
@@ -108,9 +114,10 @@ module.exports = {
                         $(".request-password-title").text(data.receivedMsgHeading);
                         $(".request-password-body").empty()
                             .append("<p>" + data.receivedMsgBody + "</p>");
+                        $(".close").attr("form-submitted", true);
                         if (!data.mobile) {
                             $("#submitEmailButton").text(data.buttonText)
-                                .attr("data-bs-dismiss", "modal");
+                                .attr("data-bs-dismiss", "modal").attr("form-submitted", true);
                         } else {
                             $(".send-email-btn").empty()
                                 .html("<a href='"
@@ -133,6 +140,20 @@ module.exports = {
         $("#login .modal").on("hidden.bs.modal", function () {
             $("#reset-password-email").val("");
             $(".modal-dialog .form-control.is-invalid").removeClass("is-invalid");
+        });
+    },
+
+    reloadOnClose : function () {
+        $(".close").on("click", function () {
+            if ($(this).attr("form-submitted")) {
+                reloadOnFormSubmit (".close");
+            }
+        });
+
+        $("#submitEmailButton").on("click", function () {
+            if ($(this).attr("form-submitted")) {
+                reloadOnFormSubmit (".close");
+            }
         });
     }
 };

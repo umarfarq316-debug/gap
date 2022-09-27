@@ -106,6 +106,7 @@ module.exports = {
                         $(".save-address-error").html(data.invalidAddressMessage);
                         $("form.payment-form").trigger("payment:submit:error", data);
                     } else {
+                        $(".save-address-error").empty();
                         location.href = data.redirectUrl;
                     }
                 },

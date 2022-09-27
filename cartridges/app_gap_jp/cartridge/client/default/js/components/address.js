@@ -79,10 +79,12 @@ module.exports = {
                         $(".save-address-error").html(res.serviceErrorMessage);
                     } else {
                         if (res.redirectUrl) {
+                            $(".save-address-error").empty();
                             window.location.href = res.redirectUrl;
                         } else {
                             // trigger the valid event to enable the continue button if address is valid
                             $form.find("[name$=\"verified\"]").attr("checked", "checked");
+                            $(".save-address-error").empty();
                             $form.trigger("valid");
                             $continueBtn.trigger("click");
                             displayOrHideCheckoutNextButton(true);
