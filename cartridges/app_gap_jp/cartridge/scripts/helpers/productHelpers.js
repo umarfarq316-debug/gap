@@ -105,6 +105,7 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
     var canonicalUrl = URLUtils.url("Product-Show", "pid", product.id);
     var breadcrumbs = this.getAllBreadcrumbs(null, product.id, []).reverse();
+    var orderable = this.getOrderableStatus(product.id);
 
     var template = "product/productDetails";
 
@@ -127,7 +128,8 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
         resources: base.getResources(),
         breadcrumbs: breadcrumbs,
         canonicalUrl: canonicalUrl,
-        schemaData: schemaData
+        schemaData: schemaData,
+        orderable: orderable
     };
 };
 
@@ -165,6 +167,22 @@ base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
     });
 
     return breadcrumbs;
+};
+
+base.getOrderableStatus = function (productID) {
+    var flag = true;
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var ProductAvailabilityModel = require("dw/catalog/ProductAvailabilityModel");
+
+    var product = ProductMgr.getProduct(productID);
+    var productMaster = product.master ? product : product.getVariationModel().getMaster();
+    var availabilityStatus = productMaster ? productMaster.availabilityModel.availabilityStatus : product.availabilityModel.availabilityStatus;
+
+    if (availabilityStatus && availabilityStatus == ProductAvailabilityModel.AVAILABILITY_STATUS_NOT_AVAILABLE) {
+        flag = false;
+    }
+
+    return flag;
 };
 
 base.getAllImages = function (product, type) {
