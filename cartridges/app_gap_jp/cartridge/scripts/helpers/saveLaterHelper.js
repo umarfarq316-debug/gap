@@ -128,6 +128,8 @@ function getsaveLaterHtml(req) {
 // get the  productt object of the list of products (pid ) in the cookie list
 function getSaveLaterObject(req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var Money = require("dw/value/Money");
+    var formatMoney = require("dw/util/StringUtils").formatMoney;
     var URLUtils = require("dw/web/URLUtils");
     var urlHelper = require("*/cartridge/scripts/helpers/urlHelpers");
     var urlParams = {};
@@ -148,13 +150,21 @@ function getSaveLaterObject(req) {
 
         for (let i = 0; i < cookieSaveLaterList.length; i++) {
             var pid = getPidOrQty(cookieSaveLaterList[i]).pid;
+            var qty = getPidOrQty(cookieSaveLaterList[i]).qty;
             var baseUrl = URLUtils.url(endpoint, "pid", pid).relative().toString();
+            var grossPrice = 0;
             urlParams.quantity = getPidOrQty(cookieSaveLaterList[i]).qty.toString() ;
             url = urlHelper.appendQueryParams(baseUrl, urlParams);
             var params = {pid:pid};
             var product = ProductFactory.get(params);
             product.PDPUrl = URLUtils.url("Product-Show", "pid", pid).toString();
-            saveLaterObject.push({product:product, qty: { value : getPidOrQty(cookieSaveLaterList[i]).qty, url : url, selected : true}});
+
+            if (product.price && product.price.sales.value) {
+                grossPrice = product.price.sales.value * qty ;
+            }
+
+            product.grossPrice = formatMoney(new Money(grossPrice, session.currency.currencyCode));
+            saveLaterObject.push({product:product, qty: { value : qty, url : url, selected : true}});
         }
 
         return saveLaterObject;

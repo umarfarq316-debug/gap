@@ -67,7 +67,9 @@
                                 <span class="pe-1 price-title">
                                     <isprint value="${Resource.msg('label.total.price','cart',null)}" encoding="on" />
                                 </span>
-                                <isinclude template="product/components/pricing/main" />
+                                <span class="price-value">
+                                    <isprint value="${product.grossPrice}" encoding="on" />
+                                </span>
                             </div>
                         </div>
                     </div>
