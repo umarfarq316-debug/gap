@@ -778,6 +778,7 @@ module.exports = {
                         if (isSaveLater) {
                             $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
                             $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                            $(".js-cart-summary").empty().append(data.cartSummaryHtml);
                             $(".empty-cart-wrapper").addClass("d-none");
                             $(".totals").removeClass("d-none");
 

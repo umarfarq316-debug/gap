@@ -44,7 +44,6 @@ server.append("Show", function (req, res, next) {
     var removeSaveLaterUrl = URLUtils.url("Cart-RemoveSaveLater");
     var freeShippingAmount;
     var saveLaterObjects = saveLaterHelper.getSaveLaterObject(req);
-
     viewData.saveLaterObjects = saveLaterObjects ;
     viewData.addToCartUrl = addToCartUrl;
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;
@@ -183,7 +182,8 @@ server.append("AddProduct", function (req, res, next) {
 
         res.json({
             productLineItemHtml : saveLaterHelper.getCartLineItemHtml(),
-            saveLaterHtml : saveLaterHtml
+            saveLaterHtml : saveLaterHtml,
+            cartSummaryHtml : saveLaterHelper.getCartSummaryHtml(saveLaterList)
         });
     }
 
@@ -218,6 +218,7 @@ server.post("RemoveSaveLater", function (req, res, next) {
             success:true,
             toastMessage:toastMessage,
             saveLaterHtml : saveLaterHtml,
+            cartSummaryHtml : saveLaterHelper.getCartSummaryHtml(saveLaterList),
             errorToast : errorToast
         });
     } else {

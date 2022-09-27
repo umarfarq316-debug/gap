@@ -6,7 +6,6 @@
         <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
     </isif>
 </div>
-
 <div class="save-for-later-wrapper product-carousel">
     <isif condition="${pdict.saveLaterObjects.length >= 1 }">
         <div class="save-for-later mt-2 pb-0">

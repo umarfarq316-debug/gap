@@ -274,14 +274,17 @@ function fillModalElement(editProductUrl) {
  * @param {string} uuid - uuid
  */
 function confirmDelete(actionUrl, productID, productName, uuid) {
-    var $deleteConfirmBtn = $(".cart-delete-confirmation-btn");
-    var $productToRemoveSpan = $(".product-to-remove");
+    $(".cart-delete-confirmation-btn").each(function () {
+        var $deleteConfirmBtn = $(this);
+        var $productToRemoveSpan = $(".product-to-remove");
 
-    $deleteConfirmBtn.data("pid", productID);
-    $deleteConfirmBtn.data("action", actionUrl);
-    $deleteConfirmBtn.data("uuid", uuid);
-
-    $productToRemoveSpan.empty().append(productName);
+        if (!$deleteConfirmBtn.data("savelater")) {
+            $deleteConfirmBtn.data("pid", productID);
+            $deleteConfirmBtn.data("action", actionUrl);
+            $deleteConfirmBtn.data("uuid", uuid);
+        }
+        $productToRemoveSpan.empty().append(productName);
+    });
 }
 
 /**
@@ -493,7 +496,7 @@ module.exports = function () {
         });
     });
 
-    $(".promo-code-form").submit(function (e) {
+    $("body").on("submit", ".promo-code-form", function (e) {
         e.preventDefault();
         $.spinner().start();
         $(".coupon-missing-error").hide();
@@ -1002,6 +1005,7 @@ module.exports = function () {
                     $("html").removeClass("veiled");
                     if (isSaveLater) {
                         $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                        $(".js-cart-summary").empty().append(data.cartSummaryHtml);
                         $(".empty-cart-wrapper").addClass("d-none");
                         $(".totals").addClass("d-none");
                         $(".card-product-info-wrapper").append(data.emptyCartMessageHtml);

@@ -240,6 +240,42 @@ function getCartLineItemHtml() {
     return template.render(context).text;
 }
 
+function getCartSummaryHtml(req) {
+    var Template = require("dw/util/Template");
+    var HashMap = require("dw/util/HashMap");
+    var BasketMgr = require("dw/order/BasketMgr");
+    var CartModel = require("*/cartridge/models/cart");
+    var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
+    var URLUtils = require("dw/web/URLUtils");
+    var ShippingMgr = require("dw/order/ShippingMgr");
+
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var context = new HashMap();
+    var object = currentBasket ? new CartModel(currentBasket):{};
+
+    object.reportingURLs = currentBasket ? reportingUrlsHelper.getBasketOpenReportingURLs(currentBasket): null ;
+    object.addToCartUrl = URLUtils.url("Cart-AddProduct");
+    object.removeSaveLaterUrl = URLUtils.url("Cart-RemoveSaveLater");
+    object.saveLaterObjects = getSaveLaterObject(req);
+
+    if (currentBasket) {
+
+        if (currentBasket.merchandizeTotalPrice.available) {
+            object.merchandizeTotalPrice = parseInt(currentBasket.merchandizeTotalPrice.value, 10);
+            object.freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
+            object.shippingPrice = parseInt(currentBasket.shippingTotalPrice.value, 10);
+        }
+    }
+
+    Object.keys(object).forEach(function (key) {
+        context.put(key, object[key]);
+    });
+
+    var template = new Template("cart/cartSummary");
+
+    return template.render(context).text;
+}
+
 function getEmptyCartHtml() {
     var Template = require("dw/util/Template");
 
@@ -255,5 +291,6 @@ module.exports = {
     getsaveLaterHtml : getsaveLaterHtml,
     deleteProduct : deleteProduct,
     getCartLineItemHtml:getCartLineItemHtml,
+    getCartSummaryHtml:getCartSummaryHtml,
     getEmptyCartHtml:getEmptyCartHtml
 };
