@@ -868,6 +868,7 @@
         padding: rem-calc(4 17);
         width: rem-calc(150);
         text-transform: none;
+        font-weight: 400;
     
         @include media-breakpoint-down(lg) {
             width: rem-calc(116);
