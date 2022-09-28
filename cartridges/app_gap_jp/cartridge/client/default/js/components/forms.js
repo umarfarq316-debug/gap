@@ -2,9 +2,7 @@
 
 function toggleDropdownClass() {
     //Toggle class on select dropdown
-    var $customSelect = $(".custom-select:not(.custom-select-open)");
-
-    $customSelect.on("click blur", function (e) {
+    $("body").off("click", ".custom-select").on("click", ".custom-select", function (e) {
         e.preventDefault();
         $(e.target).toggleClass("custom-select-open");
     });

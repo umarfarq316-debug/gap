@@ -99,6 +99,11 @@ input:not(.reset-password),
         &.custom-select-open {
             background-image: url($icon-arrow-up-black);
         }
+
+        .checkout-page & { 
+            background-position: 95%;
+            padding-right: rem-calc(40);
+        }
     }
 }
 

@@ -191,6 +191,11 @@
             &.validate-billing-address {
                 margin-top: rem-calc(-10);
                 background-color: $white;
+
+                @include media-breakpoint-down(lg) {
+                    margin-right: rem-calc(16);
+                    margin-left: rem-calc(16);
+                }
             }
         }
     }
