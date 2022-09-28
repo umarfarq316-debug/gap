@@ -12,11 +12,11 @@
         </div>
     </isif>
 
-    <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable && pdict.isHome}">
+    <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable && (pdict.isHome || (pdict.page && pdict.page.ID.includes("homepage")))}">
         <isinclude template="gaiax/gaiax"/>
     </isif>
 
-    <isif condition="${pixleeConfiguration && pixleeConfiguration.enable && pdict.isHome}">
+    <isif condition="${pixleeConfiguration && pixleeConfiguration.enable && (pdict.isHome || (pdict.page && pdict.page.ID.includes("homepage")))}">
         <isinclude template="pixlee/pixlee"/>
         <iscontentasset aid="pixlee-cta" />
     </isif>

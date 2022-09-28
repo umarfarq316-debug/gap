@@ -1,6 +1,6 @@
 <isset name="gaiaxContentAsset" value="${require('*/cartridge/scripts/helpers/brand').getContentId('gaiax-div')}" scope="page" />
 <div class="gaiax-container container">
-    <isif condition="${pdict.isHome}">
+    <isif condition="${(pdict.isHome || (pdict.page && pdict.page.ID.includes("homepage")))}">
         <div class="gaiax-header">
             <p class="text-left">
                 <isprint value="${Resource.msg("homepage.gaiax.carousel.title","homePage",null)}" />
