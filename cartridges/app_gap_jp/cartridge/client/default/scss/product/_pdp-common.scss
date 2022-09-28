@@ -36,12 +36,20 @@
         &:nth-child(2) {
             box-shadow: none;
         }
+
+        .slick-slide {
+            div:first-child {
+                width: 100%;
+            }
+        }
     }
 
     .product-tile {
         .image-container {
             .tile-image {
-                width: auto;
+                @include media-breakpoint-up(lg) {
+                    width: auto;
+                }
             }
         }
     }
