@@ -82,6 +82,7 @@
 
         @include media-breakpoint-down(lg) {
             padding: rem-calc(16 16 0 16);
+            border: 0;
         }
     }
 
