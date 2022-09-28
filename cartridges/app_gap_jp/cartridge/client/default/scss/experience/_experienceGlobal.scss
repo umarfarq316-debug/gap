@@ -79,6 +79,9 @@
 .news-content-tile {
     h5 {
         font-weight: 400;
+        height: rem-calc(32);
+        white-space: nowrap;
+        overflow: hidden;
     }
 
     .description {
@@ -92,11 +95,28 @@
             overflow: hidden;
             text-overflow: ellipsis;
             margin-bottom: rem-calc(8);
+            line-height: rem-calc(16);
+            height: rem-calc(64);
+            font-size: rem-calc(12);
         }
 
         .link {
             font-weight: 500;
             color: $prussian-blue;
+        }
+    }
+}
+
+.news-carousel {
+    @include media-breakpoint-down(lg) {
+        padding-bottom: rem-calc(35);
+    }
+
+    .slick-carousel {
+        .view-more {
+            @include media-breakpoint-down(lg) {
+                margin-bottom: rem-calc(8);
+            }
         }
     }
 }
