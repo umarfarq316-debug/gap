@@ -1104,15 +1104,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="ctaLink3">
-                <display-name xml:lang="x-default">CTA Button 3 Redirect URL</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="ctaText1">
                 <display-name xml:lang="x-default">CTA Button 1 Text</display-name>
                 <description xml:lang="x-default">Button 1 text</description>
@@ -1126,16 +1117,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="ctaText2">
                 <display-name xml:lang="x-default">CTA Button 2 Text</display-name>
                 <description xml:lang="x-default">Button 2 text</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="ctaText3">
-                <display-name xml:lang="x-default">CTA Button 3 Text</display-name>
-                <description xml:lang="x-default">Button 3  text</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1234,8 +1215,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="ctaLink1"/>
                 <attribute attribute-id="ctaText2"/>
                 <attribute attribute-id="ctaLink2"/>
-                <attribute attribute-id="ctaText3"/>
-                <attribute attribute-id="ctaLink3"/>
                 <attribute attribute-id="imagesrc"/>
                 <attribute attribute-id="imageLink"/>
             </attribute-group>

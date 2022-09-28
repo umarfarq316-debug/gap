@@ -655,6 +655,7 @@ var exports = {
 
         //Forgot password link
         require("../login/login").resetPassword();
+        require("../login/login").reloadOnClose();
     },
 
     updateCheckoutView: function () {

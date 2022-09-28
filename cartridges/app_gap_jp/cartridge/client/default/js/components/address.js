@@ -124,6 +124,7 @@ module.exports = {
             ".address-selector-block, .js-add-new-address, .shipping-summary, .edit-button",
             function () {
                 displayOrHideCheckoutNextButton(false);
+                $(".save-address-error").empty();
                 $("#billingState").attr("required", "required");
             }
         );
