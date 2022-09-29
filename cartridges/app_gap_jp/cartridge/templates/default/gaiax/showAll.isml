@@ -1,9 +1,11 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
+<isset name="gaiaxContentAsset" value="${require('*/cartridge/scripts/helpers/brand').getContentId('gaiax-div')}" scope="page" />
 
 <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
     <isdecorate template="common/layout/page">
         <div class="gaiax-container container px-lg-6">
-            <div id="__nuxt"></div>
+            <iscontentasset aid="${gaiaxContentAsset}"/>
             <isinclude template="gaiax/gaiaxScript"/>
         </div>
     </isdecorate>
