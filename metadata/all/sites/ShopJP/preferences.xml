@@ -480,6 +480,7 @@
                     "channelType": "EMAIL"
                 }
             }</preference>
+            <preference preference-id="sdx_schema_pricing">srchdex/c_sdx_pricing</preference>
             <preference preference-id="tealium_account">gapinc</preference>
             <preference preference-id="tealium_profile">jpgap</preference>
             <preference preference-id="tealium_env">dev</preference>

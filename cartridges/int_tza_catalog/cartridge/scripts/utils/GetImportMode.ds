@@ -1,0 +1,22 @@
+/**
+* Script file for use in the Script pipelet node.
+* To define input and output parameters, create entries of the form:
+*
+* @input FileName               : String
+* @output ImportMode           : String
+*
+*/
+
+
+function execute( pdict : PipelineDictionary ) : Number
+{
+
+   var fileName       : String    =  pdict.FileName;
+   var index : Number = fileName.indexOf("catalog_delete");
+   if( index >= 0 ){
+   		pdict.ImportMode = 'Delete';
+   }else{
+   		pdict.ImportMode = 'Merge';
+   }
+   return PIPELET_NEXT;
+}

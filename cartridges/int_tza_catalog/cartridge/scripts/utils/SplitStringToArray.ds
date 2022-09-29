@@ -1,0 +1,17 @@
+/**
+* Script file for use in the Script pipelet node.
+* To define input and output parameters, create entries of the form:
+*
+* @input CatalogID               : String
+* @output CatalogList             : Array A collection of File objects.
+*
+*/
+
+
+function execute( pdict : PipelineDictionary ) : Number
+{
+
+   var catalogIds       : String    =  pdict.CatalogID;
+   pdict.CatalogList = catalogIds.split(";");	
+   return PIPELET_NEXT;
+}

@@ -1,0 +1,171 @@
+/**
+* Demandware Script File
+* 
+*
+* Copies files to a remote FTP-Location   
+*
+*   @input HostURL : String (S)FTP-Service-URL.
+*   @input UserID : String The User-ID.
+*   @input Password : String The Password.
+*   @input SourceFolder : String Remote folder of FTP Server.
+*   @input TargetFolder : String Local folder in which will placed files, relatively to IMPEX/.
+*   @input ExportDir : String
+*   @output ErrorMsg : String An Error message
+*	@output NoFilesFound: Boolean Whether or not the error was caused by no files being found
+*
+*/
+importPackage( dw.system );
+importPackage( dw.net );
+importPackage( dw.io );
+importPackage( dw.util );
+
+/**
+ * The main function.
+ * 
+ * @param pdict : PipelineDictionary The pipeline dictionary.
+ * 
+ * @returns Number If the given directory or the result is empty, PIPELET_ERROR is returned. Otherwise PIPELET_NEXT.
+ */
+
+function execute( pdict : PipelineDictionary ) : Number
+{
+
+    var ftpClient :  dw.net.SFTPClient = new SFTPClient();
+    var logToFileLib : Log = Logger.getLogger("importlog");
+	var copyResult : Object;
+	var HostURL : String = pdict.HostURL;
+	var sourceFolder : String = pdict.SourceFolder;
+	var targetFolder : String = pdict.TargetFolder;
+	var userID : String = pdict.UserID;
+	var password : String = pdict.Password;
+	var timeout : String = 10000;
+	var exportDir : String = pdict.ExportDir;
+	
+	//Test mandatory paramater
+	if(!empty(HostURL) && !empty(sourceFolder) && !empty(targetFolder))
+	{
+
+		ftpClient.setTimeout(timeout);
+		
+		// Try to connect
+		if(!empty(userID) && !empty(password))
+		{
+			ftpClient.connect(HostURL, userID, password);
+		}
+		else
+		{
+			logToFileLib.error("User-ID and Password are manadatory for SFTP-Connection.");
+			pdict.ErrorMsg = "User-ID and Password are manadatory for SFTP-Connection.";
+			return PIPELET_ERROR;
+			
+		}
+		if(ftpClient.connected)
+		{
+	   	 	copyResult = copyFilesToTarget(ftpClient, sourceFolder, targetFolder,exportDir);
+		}
+		else
+		{
+			logToFileLib.error("the connection couldn't be established.");
+			pdict.ErrorMsg = "the connection couldn't be established.";
+			return PIPELET_ERROR;
+		}
+	}
+	else
+	{
+		logToFileLib.error("one or more mandatory parameters are missing.");
+		pdict.ErrorMsg = "one or more mandatory parameters are missing.";
+		return PIPELET_ERROR;
+	}
+	if(ftpClient != null && ftpClient.connected)
+	{
+		ftpClient.disconnect();
+	}
+	
+	if(!copyResult.done )
+	{
+		logToFileLib.warn("No files found");
+		pdict.NoFilesFound = copyResult.noFilesFound;
+		pdict.ErrorMsg = copyResult.message;
+		return PIPELET_ERROR;
+	}
+	
+	return PIPELET_NEXT;
+    
+   
+}
+/**
+*	Copy (and archive locally) files to the remote FTP-Target-Folder
+*	@param ftpClient	: Object 	FTP Client used
+*	@param sourceFolder : String 	source Folder
+*	@param filePattern 	: String 	The pattern for the filenames
+*	@param targetFolder	: String 	target FTP Folder
+*
+*	@returns Boolean If files were found at the specified location.
+**/
+function copyFilesToTarget(ftpClient : dw.net.SFTPClient, 
+							sourceFolder : string, 
+							targetFolder : string,
+							exportDir : string) : boolean
+{
+	
+	var targetFolderStr : string = targetFolder.charAt(0) == '/' ? targetFolder.substring(1) : targetFolder;
+	var sourceDirStr : string = sourceFolder.charAt(0).equals("/") ? sourceFolder + "/"  : "/" + sourceFolder;
+	var theDir : File = new File("IMPEX/src/" + sourceFolder + exportDir);
+	var sourceDir : File = new File("IMPEX/src/" + sourceFolder);
+	var regEx : RegExp = new RegExp("^[\\w\-]{1,}\\.zip$");
+	var dirExists : boolean = ftpClient.cd(targetFolderStr);	
+	if(!dirExists)
+	{
+		ftpClient.mkdir(targetFolderStr);
+		ftpClient.cd(targetFolderStr);
+	}
+	if( theDir.list().length > 0 ){
+		var outputZipFile : File = new File("IMPEX/src/" + sourceFolder + exportDir + ".zip");
+		theDir.zip(outputZipFile);
+		var fileCopyResult = copyFileToTarget(ftpClient, outputZipFile);
+		outputZipFile.remove();
+		for each (var file : File in sourceDir.listFiles()) {
+	    	if( file.isFile() ){
+	    		file.remove();
+	    	}else if(file.isDirectory()){
+	    		for each (var file1 : File in file.listFiles()) {
+			    	if( file1.isFile() ){
+			    		file1.remove();
+			    	}
+	    		}
+	    		file.remove();
+	    	}
+    	}
+		if (!fileCopyResult.done) {
+			return {'done': false, 'message' : 'error while transfering file : '+fileCopyResult.message, 'noFilesFound': false};
+		}
+		return {'done': true, 'message' : '', 'noFilesFound': false};
+		
+	}
+	return {'done': false, 'message' : 'File-List was empty.', 'noFilesFound': true};
+	
+}
+
+
+/**
+*	Copy (and archive locally) a file to the remote FTP-Target-Folder
+*	@param ftpClient 	: Object 	FTP Client used
+*	@param file 		: File 		The file to copy
+*
+**/
+function copyFileToTarget(ftpClient : dw.net.SFTPClient, file : File) 
+{
+	
+	var fileCopied = ftpClient.putBinary(file.name, file);
+	if (!fileCopied) {
+		let msg = ftpClient.getErrorMessage() || 'unknown error';
+		return {'done' : false, 'message' : msg};
+	}
+	
+	file.remove();
+	
+	return {'done' : true, 'message' : ''};
+}
+
+
+

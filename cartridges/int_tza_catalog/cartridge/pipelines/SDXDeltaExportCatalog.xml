@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?demandware-pipeline version="2.0"?>
+
+<pipeline group="import" type="process">
+  <branch basename="Start">
+    <segment>
+      <node>
+        <start-node call-mode="private" name="Start" secure="false"/>
+        <node-display x="1" y="1"/>
+      </node>
+      <simple-transition/>
+      <node>
+        <pipelet-node pipelet-name="Assign" pipelet-set-identifier="bc_api">
+          <config-property key="Transactional" value="false"/>
+          <key-binding alias="sdx_siteid+'_' +  CatalogID +'_'+ dw.util.StringUtils.formatCalendar(dw.system.System.getCalendar(), 'yyyyMMdd_HHmmssSSS')" key="From_0"/>
+          <key-binding alias="FileExt" key="To_0"/>
+          <key-binding alias="null" key="From_1"/>
+          <key-binding alias="null" key="To_1"/>
+          <key-binding alias="null" key="From_2"/>
+          <key-binding alias="null" key="To_2"/>
+          <key-binding alias="null" key="From_3"/>
+          <key-binding alias="null" key="To_3"/>
+          <key-binding alias="null" key="From_4"/>
+          <key-binding alias="null" key="To_4"/>
+          <key-binding alias="null" key="From_5"/>
+          <key-binding alias="null" key="To_5"/>
+          <key-binding alias="null" key="From_6"/>
+          <key-binding alias="null" key="To_6"/>
+          <key-binding alias="null" key="From_7"/>
+          <key-binding alias="null" key="To_7"/>
+          <key-binding alias="null" key="From_8"/>
+          <key-binding alias="null" key="To_8"/>
+          <key-binding alias="null" key="From_9"/>
+          <key-binding alias="null" key="To_9"/>
+        </pipelet-node>
+        <node-display x="0" y="2"/>
+      </node>
+      <simple-transition/>
+      <node>
+        <pipelet-node pipelet-name="Assign" pipelet-set-identifier="bc_api">
+          <config-property key="Transactional" value="false"/>
+          <key-binding alias="'platform/outbox'" key="From_0"/>
+          <key-binding alias="SourceFolder" key="To_0"/>
+          <key-binding alias="WebDav" key="From_1"/>
+          <key-binding alias="ExportDir" key="To_1"/>
+          <key-binding alias="'catalog_export'" key="From_3"/>
+          <key-binding alias="TargetFolder" key="To_3"/>
+          <key-binding alias="'catalog_export/log'" key="From_4"/>
+          <key-binding alias="FTPLogFolder" key="To_4"/>
+          <key-binding alias="'/catalog_'  + FileExt" key="From_5"/>
+          <key-binding alias="Zipfile" key="To_5"/>
+          <key-binding alias="'/pricebooks_'  + FileExt + '.xml'" key="From_6"/>
+          <key-binding alias="PriceBookFileName" key="To_6"/>
+          <key-binding alias="null" key="From_7"/>
+          <key-binding alias="null" key="To_7"/>
+          <key-binding alias="null" key="From_8"/>
+          <key-binding alias="null" key="To_8"/>
+          <key-binding alias="null" key="From_9"/>
+          <key-binding alias="null" key="To_9"/>
+          <key-binding alias="'/catalog_'  + FileExt + '.xml'" key="From_2"/>
+          <key-binding alias="CatalogFileName" key="To_2"/>
+        </pipelet-node>
+        <node-display x="0" y="1"/>
+      </node>
+      <simple-transition>
+        <transition-display>
+          <bend-point relative-to="source" x="0" y="1"/>
+        </transition-display>
+      </simple-transition>
+      <node>
+        <pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+          <config-property key="Transactional" value="false"/>
+          <config-property key="OnError" value="PIPELET_ERROR"/>
+          <config-property key="ScriptFile" value="utils/DeltaExportZipFile.ds"/>
+          <key-binding alias="null" key="ScriptLog"/>
+          <key-binding alias="ExportDir" key="ExportDir"/>
+          <key-binding alias="SourceFolder" key="SourceFolder"/>
+          <key-binding alias="ErrorMsg" key="ErrorMsg"/>
+          <key-binding alias="UserID" key="UserID"/>
+          <key-binding alias="Password" key="Password"/>
+          <key-binding alias="HostURL" key="HostURL"/>
+          <key-binding alias="TargetFolder" key="TargetFolder"/>
+          <key-binding alias="sdx_siteid" key="Siteid"/>
+          <key-binding alias="NoFilesFound" key="NoFilesFound"/>
+        </pipelet-node>
+        <node-display x="0" y="1"/>
+      </node>
+      <simple-transition>
+        <transition-display>
+          <bend-point relative-to="source" x="0" y="1"/>
+        </transition-display>
+      </simple-transition>
+      <node>
+        <end-node name="OK"/>
+        <node-display x="0" y="1"/>
+      </node>
+    </segment>
+  </branch>
+</pipeline>

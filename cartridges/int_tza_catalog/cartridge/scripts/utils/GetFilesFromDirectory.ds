@@ -1,0 +1,69 @@
+/*
+ * Returns all files of the given directory which match the given pattern.
+ *
+ * @input Directory               : String The directory to browse.
+ * @output FileList             : dw.util.Collection A collection of File objects.
+ */
+
+importPackage(dw.system);
+importPackage(dw.util);
+importPackage(dw.io);
+
+
+/**
+ * The main function.
+ *
+ * @param pdict : PipelineDictionary The pipeline dictionary.
+ *
+ * @returns Number If the given directory or the result is empty, PIPELET_ERROR is returned. Otherwise PIPELET_NEXT.
+ */
+function execute(pdict : PipelineDictionary) : Number {
+    var directoryName       : String    =  pdict.Directory;
+    
+    var directory = new File("IMPEX/src" + directoryName);
+
+    var logger : Logger = Logger.getLogger("utils.GetFilesFromDirectory");
+
+    if (empty(directory)
+        || !directory.isDirectory()) {
+        logger.error('GetFilesFromDirectory.ds: No directory was given.');
+
+        pdict.FileList = null;
+
+        return PIPELET_ERROR;
+    }
+
+    Logger.info('GetFilesFromDirectory.ds: Get file list from the following directory: "' + directory.getFullPath() + '".');
+
+    var fileList : SortedSet;
+    fileList = new SortedSet();
+    for each (var file : File in directory.listFiles()) {
+    	if( file.isFile() ){
+    		fileList.add(file.name);
+    	}else if(file.isDirectory()){
+    		for each (var file1 : File in file.listFiles()) {
+		    	if( file1.isFile() ){
+		    		fileList.add(file.name + "/" + file1.name);
+		    	}
+    		}
+    	}
+    }
+    
+
+    if (empty(fileList)) {
+        logger.debug('GetFilesFromDirectory.ds: No files found for directory: "' + directory.getFullPath() + '".');
+
+        pdict.FileList = null;
+
+        return PIPELET_NEXT;
+    }
+
+  
+    logger.debug('GetFilesFromDirectory.ds: ' + fileList.length + ' file(s) found in directory: "' + directory.getFullPath() + '".');
+
+    pdict.FileList = fileList;
+
+    return PIPELET_NEXT;
+}
+
+

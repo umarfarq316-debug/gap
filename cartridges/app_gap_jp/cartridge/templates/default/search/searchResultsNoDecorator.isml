@@ -16,6 +16,14 @@
                 <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
                 <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
                 <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
+                <h1 class="header page-title">
+                    <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                    <isif condition="${!empty(pdict.tzaAttributes.h1)}">
+                        <isprint value="${pdict.tzaAttributes.h1}"/>
+                    <iselse>
+                        <isprint value="${pdict.productSearch.category.name}"/>
+                    </isif>
+                </h1>
             </isif>
 
             <div class="tab-content">

@@ -1,0 +1,26 @@
+/**
+* Script file for use in the Script pipelet node.
+* To define input and output parameters, create entries of the form:
+*
+* @input PriceBookID               : String
+* @output PriceBookList            : dw.util.Iterator A collection of PriceBook objects.
+*
+*/
+
+importPackage( dw.system );
+importPackage( dw.catalog );
+importPackage( dw.util );
+
+function execute( pdict : PipelineDictionary ) : Number
+{
+
+   var priceBookIDs       : String    =  pdict.PriceBookID;
+   var pricebookarray = priceBookIDs.split(";");	
+   var priceBookArrayList = new ArrayList();
+   for each( var id in pricebookarray ){
+   		var priceBook: PriceBook = dw.catalog.PriceBookMgr.getPriceBook(id);
+   		priceBookArrayList.add1(priceBook);
+   }
+   pdict.PriceBookList = priceBookArrayList.iterator();
+   return PIPELET_NEXT;
+}

@@ -462,4 +462,76 @@
             </run-recurring>
         </triggers>
     </job>
+    <job job-id="SDX Daily Delta Export" priority="0">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="DeltaExportCatalog" type="ExecutePipeline" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecutePipeline.Pipeline">SDXDeltaExportCatalog-Start</parameter>
+                    <parameter name="HostURL">{Placeholder_HostUrl}</parameter>
+                    <parameter name="UserID">{Placeholder_UserID}</parameter>
+                    <parameter name="Password">{Placeholder_Password}</parameter>
+                    <parameter name="WebDav">{Placeholder_Webdav}</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-09-26Z</date>
+                <time>10:59:06.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+    <job job-id="SDX Import Catalog" priority="0">
+        <description>SDX Import Catalog</description>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="ImportWorkFlow" type="ExecutePipeline" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecutePipeline.Pipeline">SDXImportWorkflow-Start</parameter>
+                    <parameter name="HostURL">{Placeholder_HostUrl}</parameter>
+                    <parameter name="UserID">{Placeholder_UserID}</parameter>
+                    <parameter name="Password">{Placeholder_Password}</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-09-26Z</date>
+                <time>10:48:12.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+    <job job-id="SDX Full Catalog Export" priority="0">
+        <description>SDX Full Catalog Export</description>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="ExportWorkFlow" type="ExecutePipeline" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecutePipeline.Pipeline">SDXExportWorkFlow-Start</parameter>
+                    <parameter name="CatalogID">gap-storefront-catalog-jp</parameter>
+                    <parameter name="HostURL">{Placeholder_HostUrl}</parameter>
+                    <parameter name="UserID">{Placeholder_UserID}</parameter>
+                    <parameter name="Password">{Placeholder_Password}</parameter>
+                    <parameter name="sdx_siteid">{Placeholder_sdx_siteid}</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-09-26Z</date>
+                <time>10:40:17.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
 </jobs>

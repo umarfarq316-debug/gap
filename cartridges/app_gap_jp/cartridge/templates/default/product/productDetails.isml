@@ -29,6 +29,20 @@
                     <div class="product-breadcrumb">
                         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
                     </div>
+
+                    <!-- Product Name -->
+                    <div class="row">
+                        <div class="d-md-none col-sm-12">
+                            <h1 class="product-name">
+                                <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                                <isif condition="${!empty(pdict.tzaAttributes.h1)}">
+                                    <isprint value="${pdict.tzaAttributes.h1}"/>
+                                <iselse>
+                                    <isprint value="${product.productName}"/>
+                                </isif>
+                            </h1>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -39,8 +53,13 @@
                 <div class="col-12 col-lg product-details-block">
                     <!-- Product Name -->
                     <div class="product-name-container">
-                        <h1 class="product-name mobile-product-name">
-                            <isprint value="${product.productName}" />
+                        <h1 class="product-name hidden-sm-down">
+                            <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                            <isif condition="${!empty(pdict.tzaAttributes.h1)}">
+                                <isprint value="${pdict.tzaAttributes.h1}"/>
+                            <iselse>
+                                <isprint value="${product.productName}"/>
+                            </isif>
                         </h1>
                     </div>
 

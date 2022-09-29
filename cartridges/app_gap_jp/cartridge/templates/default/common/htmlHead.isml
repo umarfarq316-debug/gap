@@ -6,9 +6,13 @@
 <isset name="System" value="${require('dw/system/System')}" scope="page" />
 
 <iscomment>
-    The page meta data will be replaced by rule based content if it's available
+    The page meta title will be replaced by Altezza content otherwise will default to SFCC rule based content
 </iscomment>
-<isif condition="${System.getInstanceType() != System.PRODUCTION_SYSTEM}">
+<isif condition="${!empty(pdict.tzaAttributes.metaTitle)}">
+    <title>
+        <isprint value="${pdict.tzaAttributes.metaTitle}" encoding="htmlcontent" />
+    </title>
+<iselseif condition="${System.getInstanceType() != System.PRODUCTION_SYSTEM}">
     <title>
         ${pdict.CurrentPageMetaData.title} |
         ${Resource.msg('global.site.name', 'version', null)} |
@@ -20,7 +24,13 @@
     </title>
 </isif>
 
-<meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.storename','common',null)}"/>
+<iscomment>The page meta description will be replaced by Altezza content otherwise will default to SFCC rule based content</iscomment>
+<isif condition="${!empty(pdict.tzaAttributes.metaDescription)}">
+    <meta name="description" content="<isprint value="${pdict.tzaAttributes.metaDescription}" encoding="htmldoublequote" />" />
+<iselse>
+    <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.storename','common',null)}"/>
+</isif>
+
 <meta name="keywords" content="${pdict.CurrentPageMetaData.keywords ? pdict.CurrentPageMetaData.keywords : Resource.msg('global.storename','common',null)}"/>
 
 <iscomment>
@@ -28,11 +38,18 @@
 </iscomment>
 <isloop items="${pdict.CurrentPageMetaData.pageMetaTags}" var="pageMetaTag">
     <isif condition="${pageMetaTag.name}">
-        <meta name="<isprint value="${pageMetaTag.ID}">" content="<isprint value="${pageMetaTag.content}">">
+        <isif condition="${pageMetaTag.ID == 'robots' && pdict.tzaAttributes.noIndex}">
+            <meta name="robots" content="noindex, nofollow">
+        <iselse>
+            <meta name="<isprint value="${pageMetaTag.ID}">" content="<isprint value="${pageMetaTag.content}">">
+        </isif>
     <iselseif condition="${pageMetaTag.property}">
         <meta property="<isprint value="${pageMetaTag.ID}">" content="<isprint value="${pageMetaTag.content}">">
     </isif>
 </isloop>
+<isif condition="${!empty(pdict.tzaAttributes.openGraph)}">
+    <isprint value="${pdict.tzaAttributes.openGraph}" encoding="off" />
+</isif>
 
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
@@ -57,9 +74,9 @@
 <iscomment>
     hook for Marketing Cloud connector & other integration which need to inject
     logic or markup into the page header
-        IMPORTANT: Note that this hook will be called to cached as well as uncached pages
-        Refrain from calling processing intensive logic in here
-        do not include shopper specific information.
+    IMPORTANT: Note that this hook will be called to cached as well as uncached pages
+    Refrain from calling processing intensive logic in here
+    do not include shopper specific information.
 </iscomment>
 <isset name="HookMgr" value="${require('dw/system/HookMgr')}" scope="page" />
 ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}

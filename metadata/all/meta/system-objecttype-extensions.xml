@@ -626,6 +626,67 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="tza_canonical">
+                <display-name xml:lang="x-default">Canonical URL</display-name>
+                <description xml:lang="x-default">Canonical URL</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_h1">
+                <display-name xml:lang="x-default">H1</display-name>
+                <description xml:lang="x-default">H1 tag text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_metatitle">
+                <display-name xml:lang="x-default">Meta Title</display-name>
+                <description xml:lang="x-default">Title tag text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_metadescription">
+                <display-name xml:lang="x-default">Meta Description</display-name>
+                <description xml:lang="x-default">Meta Description tag text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_noindex">
+                <display-name xml:lang="x-default">No Index</display-name>
+                <description xml:lang="x-default">Meta Robots tag noindex enabled</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_opengraph">
+                <display-name xml:lang="x-default">Open Graph</display-name>
+                <description xml:lang="x-default">Open Graph meta tag html</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_schema_org">
+                <display-name xml:lang="x-default">Schema.org JSON-LD</display-name>
+                <description xml:lang="x-default">Schema.org JSON-LD script tag html</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -696,6 +757,17 @@
                 <attribute attribute-id="productGridBannerCtaLink2"/>
                 <attribute attribute-id="productGridBannerCtaText2"/>
                 <attribute attribute-id="productGridBannerImageUrl2"/>
+            </attribute-group>
+            <attribute-group group-id="tza_attributes">
+                <display-name xml:lang="x-default">Altezza</display-name>
+                <description xml:lang="x-default">Altezza provided attributes</description>
+                <attribute attribute-id="tza_canonical" />
+                <attribute attribute-id="tza_h1" />
+                <attribute attribute-id="tza_metatitle" />
+                <attribute attribute-id="tza_metadescription" />
+                <attribute attribute-id="tza_noindex" />
+                <attribute attribute-id="tza_opengraph" />
+                <attribute attribute-id="tza_schema_org" />
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -3695,6 +3767,95 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="tza_canonical">
+                <display-name xml:lang="x-default">Canonical URL</display-name>
+                <description xml:lang="x-default">Canonical URL</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_h1">
+                <display-name xml:lang="x-default">H1</display-name>
+                <description xml:lang="x-default">H1 tag text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_metatitle">
+                <display-name xml:lang="x-default">Meta Title</display-name>
+                <description xml:lang="x-default">Title tag text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_metadescription">
+                <display-name xml:lang="x-default">Meta Description</display-name>
+                <description xml:lang="x-default">Meta Description tag text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_noindex">
+                <display-name xml:lang="x-default">No Index</display-name>
+                <description xml:lang="x-default">Meta Robots tag noindex enabled</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_opengraph">
+                <display-name xml:lang="x-default">Open Graph</display-name>
+                <description xml:lang="x-default">Open Graph meta tag html</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tza_schema_org">
+                <display-name xml:lang="x-default">Schema.org JSON-LD</display-name>
+                <description xml:lang="x-default">Schema.org JSON-LD script tag html</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -3802,6 +3963,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncSEOPageTitle"/>
                 <attribute attribute-id="gapIncSEOProductname"/>
                 <attribute attribute-id="onlineExclusive"/>
+            </attribute-group>
+            <attribute-group group-id="tza_attributes">
+                <display-name xml:lang="x-default">Altezza</display-name>
+                <description xml:lang="x-default">Altezza provided attributes</description>
+                <attribute attribute-id="tza_canonical" />
+                <attribute attribute-id="tza_h1" />
+                <attribute attribute-id="tza_metatitle" />
+                <attribute attribute-id="tza_metadescription" />
+                <attribute attribute-id="tza_noindex" />
+                <attribute attribute-id="tza_opengraph" />
+                <attribute attribute-id="tza_schema_org" />
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -5627,6 +5799,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
                 <default-value>https://gapnews.jp/shops/</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="sdx_schema_pricing">
+                <display-name xml:lang="x-default">Schema.org Pricing Template Name</display-name>
+                <description xml:lang="x-default">This should match the name of the ISML template containing the pricing logic without the isml extension</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>srchdex/c_sdx_pricing</default-value>
             <attribute-definition attribute-id="tealium_account">
                 <display-name xml:lang="x-default">Tealium Account</display-name>
                 <description xml:lang="x-default">Your Tealium account identifier</description>

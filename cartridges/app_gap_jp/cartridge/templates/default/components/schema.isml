@@ -1,0 +1,9 @@
+<isif condition="${!empty(pdict.tzaAttributes.schemaOrg)}">
+    <isprint value="${pdict.tzaAttributes.schemaOrg}" encoding="off" />
+<iselse>
+    <isif condition="${pdict.schemaData}">
+        <script type="application/ld+json">
+           <isprint value="${JSON.stringify(pdict.schemaData)}" encoding="off" />
+        </script>
+    </isif>
+</isif>

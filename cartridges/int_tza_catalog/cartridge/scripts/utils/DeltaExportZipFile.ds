@@ -1,0 +1,182 @@
+/**
+* Script file for use in the Script pipelet node.
+* To define input and output parameters, create entries of the form:
+*
+* @<paramUsageType> <paramName> : <paramDataType> [<paramComment>]
+*
+* where
+*   <paramUsageType> can be either 'input' or 'output'
+*   <paramName> can be any valid parameter name
+*   <paramDataType> identifies the type of the parameter
+*   <paramComment> is an optional comment
+*
+* For example:
+*
+*   @input SourceFolder : String Local folder in which will placed files, relatively to IMPEX/.
+*   @input ExportDir : String
+*   @input HostURL : String (S)FTP-Service-URL.
+*   @input UserID : String The User-ID.
+*   @input Password : String The Password.
+*   @input TargetFolder	: String 	target FTP Folder
+*   @input Siteid	: String 	
+*   @output ErrorMsg : String An Error message
+*	@output NoFilesFound: Boolean Whether or not the error was caused by no files being found
+*
+*/
+
+importPackage( dw.system );
+importPackage( dw.net );
+importPackage( dw.io );
+importPackage( dw.util );
+
+function execute( pdict : PipelineDictionary ) : Number
+{
+
+    // require scripts or system libs here 
+    // var logger = require('dw/system/Logger');
+
+    // read pipeline dictionary input parameter
+    // ... = args.ExampleIn;
+
+    // insert business logic here
+
+    // write pipeline dictionary output parameter
+
+    // args.ExampleOut = ...
+    
+	var ftpClient : dw.net.SFTPClient = new SFTPClient();
+	var logToFileLib : Log = Logger.getLogger("importlog");
+	var HostURL : String = pdict.HostURL;
+	var timeout : String = 10000;
+	var userID : String = pdict.UserID;
+	var password : String = pdict.Password; 
+	var sftp : boolean = false;
+	var copyResult : Object ;
+	var targetFolder : String = pdict.TargetFolder;
+	var siteid : String = pdict.Siteid;
+	ftpClient.setTimeout(timeout);
+	
+	// Try to connect
+	if(!empty(userID) && !empty(password))
+	{
+		ftpClient.connect(HostURL, userID, password);
+		var dirExists : boolean = ftpClient.cd(targetFolder);	
+		if(!dirExists)
+		{
+			ftpClient.mkdir(targetFolder);
+			ftpClient.cd(targetFolder);
+		}
+	}
+	else
+	{
+		logToFileLib.error("User-ID and Password are manadatory for SFTP-Connection.");
+		pdict.ErrorMsg = "User-ID and Password are manadatory for SFTP-Connection.";
+		return PIPELET_ERROR;
+		
+	}
+    
+   var theDir : File = new File("IMPEX/src/" + pdict.SourceFolder + pdict.ExportDir);
+   var path : File = new File("IMPEX/src/" + pdict.SourceFolder + "/zip" );
+   var regEx : RegExp = new RegExp("^[\\w\-]{1,}\\.zip$");
+   if( theDir.list() != null && theDir.list().length > 0 ){
+	   for each (var file : File in theDir.listFiles()) {
+	   		if( file.isFile() && regEx.test(file.name)){
+	   			var file_ext_name = dw.util.StringUtils.formatCalendar(dw.system.System.getCalendar(), 'yyyyMMdd_HHmmssSSS');
+	   			var zipfile : String = "catalog_" + siteid + "_" + file_ext_name;
+	   			var zipfolder : String = zipfile;
+	   			var zippath : String = "IMPEX/src/" + pdict.SourceFolder + "/" + zipfile ;
+	   			var zipfolderpath : File = new File("IMPEX/src/" + pdict.SourceFolder + "/" + zipfile );
+	   			var outputZipFile : File = new File("IMPEX/src/" + pdict.SourceFolder + "/" + zipfile  + ".zip");
+	   			zipfolderpath.mkdir();
+	   			path.mkdir();
+				file.unzip(path);
+				copyfile(zippath,path,file_ext_name,siteid);
+				zipfolderpath.zip(outputZipFile);
+				
+				if(ftpClient.connected)
+				{
+			   	 	copyResult = copyFileToTarget(ftpClient, outputZipFile);
+				}
+				else
+				{
+					logToFileLib.error("the connection couldn't be established.");
+					pdict.ErrorMsg = "the connection couldn't be established.";
+					path.remove();	
+					deleteDirectory(zipfolderpath);
+					deleteDirectory(path);
+					return PIPELET_ERROR;
+				}
+				
+				deleteDirectory(zipfolderpath);
+				deleteDirectory(path);
+				file.remove();
+				path.remove();							
+			}else{
+				file.remove(); 
+	   		}
+	   }
+   } else {
+   		copyResult =  {'done': false, 'message' : 'File-List was empty.', 'noFilesFound': true};
+   }	
+   
+   if(ftpClient != null && ftpClient.connected) {
+		ftpClient.disconnect();
+   }
+	
+   if(!copyResult.done) {
+		logToFileLib.warn("No files found");
+		pdict.NoFilesFound = copyResult.noFilesFound;
+		pdict.ErrorMsg = copyResult.message;
+		if(pdict.NoFilesFound) {
+			return PIPELET_NEXT;
+		}
+		return PIPELET_ERROR;
+	}
+   return PIPELET_NEXT;
+}
+
+function copyfile(zipfolderpath:String,sourcepath:File,file_ext_name:String,siteid:string){
+	var regEx : RegExp = new RegExp("^[\\w\-]{1,}\\.xml$");
+	for each (var file : File in sourcepath.listFiles()) {
+		if( regEx.test(file.name) ){
+			var zipname : File = new File(zipfolderpath + "/catalog_" + siteid + "_" + sourcepath.name + "_" + file_ext_name + ".xml");
+			if( file.name.indexOf("catalog") == -1){
+				zipname = new File(zipfolderpath + "/pricebooks_" + siteid +  "_" + file_ext_name + ".xml");
+			}
+			file.renameTo(zipname);
+		}else if(file.isDirectory()){
+			copyfile(zipfolderpath,file,file_ext_name,siteid);
+		}
+	}
+}
+
+function deleteDirectory(theDir : File ){
+	for each (var file : File in theDir.listFiles()) {
+		if( file.isFile() || file.list().length == 0 ){
+			file.remove();
+		}else{
+			deleteDirectory(file);
+		}		
+	}
+	theDir.remove();
+}
+
+/**
+*	Copy (and archive locally) a file to the remote FTP-Target-Folder
+*	@param ftpClient 	: Object 	FTP Client used
+*	@param file 		: File 		The file to copy
+*
+**/
+function copyFileToTarget(ftpClient : dw.net.SFTPClient, file : File) 
+{
+	
+	var fileCopied = ftpClient.putBinary(file.name, file);
+	if (!fileCopied) {
+		let msg = ftpClient.getErrorMessage() || 'unknown error';
+		return {'done' : false, 'message' : msg};
+	}
+	
+	file.remove();
+	
+	return {'done' : true, 'message' : ''};
+}
