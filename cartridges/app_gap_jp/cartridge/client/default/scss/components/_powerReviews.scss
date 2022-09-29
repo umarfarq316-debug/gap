@@ -1,0 +1,407 @@
+.review-section {
+    .product-number-rating {
+        border: 0;
+        
+        .ratings {
+            margin-top: 0;
+        }
+    }
+}
+
+/* stylelint-disable selector-class-pattern */
+.p-w-r {
+    .pr-content-collection-form {
+        .pr-media-modal {
+            section.modal__body {
+                width: 64.8rem;
+                padding: 0 rem-calc(32);
+
+                @include media-breakpoint-down(lg) {
+                    padding: 0 rem-calc(16);
+                }
+
+                &::-webkit-scrollbar {
+                    width: 0.4rem;
+                }
+                
+                &::-webkit-scrollbar-track {
+                    background: none;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: $bright-gray;
+                    border-radius: rem-calc(100);
+                }
+
+                .pr-cross-icon {
+                    width: 2.5rem;
+                    height: 2.5rem;
+                }
+
+                .pr-cross-icon__line {
+                    stroke: $black;
+                }
+            }
+        }
+    }
+
+    h3.pr-header-title {
+        color: $tundora;
+        font-size: rem-calc(19);
+        font-weight: 700;
+        line-height: rem-calc(24);
+    }
+
+    div.pr-header {
+        border-bottom: rem-calc(0.1) solid $bright-gray;
+        
+        .pr-header-product-img {
+            width: auto;
+    
+            img {
+                width: 8.4rem;
+                height: 12rem;
+            }
+        }
+    }
+
+    .pr-header-product-name {
+        font-size: rem-calc(19);
+        font-weight: 700;
+        line-height: rem-calc(24);
+
+        a {
+            color: $tundora;
+
+            &:hover {
+                color: $tundora;
+            }
+        }
+    }
+
+    legend.pr-control-label {
+        margin: rem-calc(15) 0 rem-calc(15) !important;
+    }
+
+    .pr-form-control-error-wrapper {
+        .pr-control-label {
+            margin-top: rem-calc(-17);
+        }
+    }
+
+    select {
+        max-width: 100% !important;
+        
+        &.form-control {
+            margin: rem-calc(30) 0 rem-calc(-30);
+        }
+    }
+
+
+    .pr-war {
+        /* stylelint-disable selector-max-id */
+        #pr-war-form {
+            display: flex;
+            flex-direction: column;
+
+            .pr-header-required {
+                margin: rem-calc(60) 0 0;
+            }
+
+            .pr-headline-form-group {
+                margin: rem-calc(10) 0 0;
+
+                .pr-textinput {
+                    color: $davy;
+                    font-size: rem-calc(16);
+                    font-weight: 400;
+                    line-height: rem-calc(24);
+                    padding: rem-calc(5 16) !important;
+                    border: 1px solid $lavender-gray;
+                    border-radius: 0;
+                }
+            }
+
+            .pr-rating-form-group {
+                position: absolute;
+
+                .pr-control-label {
+                    display: none;
+                }
+            }
+
+            .pr-comments-form-group {
+                .pr-textarea {
+                    color: $davy;
+                    font-size: rem-calc(16);
+                    font-weight: 400;
+                    line-height: rem-calc(24);
+                    padding: rem-calc(5 16) !important;
+                    border: rem-calc(0.1) solid $lavender-gray;
+                    border-radius: 0;
+                }
+            }
+            
+            .btn-group-2-count,
+            .btn-group-3-count,
+            .btn-group-4-count {
+                margin-left: rem-calc(-17);
+
+                .pr-btn-default {
+                    border: rem-calc(0.1) solid $lavender-gray; 
+                }
+            }
+
+            .pr-name-form-group,
+            .pr-location-form-group,
+            .pr-email_collection-form-group {
+                margin-bottom: 0;
+            }
+
+            .pr-media_image-form-group,
+            .pr-media_videourl-form-group {
+                .pr-btn-fileinput {
+                    width: 57.2rem;
+                    justify-content: center;
+                    margin-left: 0;
+                    color: $nero;
+                    font-size: rem-calc(14);
+                    font-weight: 400;
+                    line-height: rem-calc(24);
+                    text-transform: uppercase;
+                    background: none;
+                    border: rem-calc(0.1) solid $nero;
+                    border-radius: 0;
+
+                    @include media-breakpoint-down(lg) {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+        /* stylelint-enable selector-max-id */
+
+        .pr-submit {
+            .pr-subscript {
+                color: $black;
+                font-size: rem-calc(14);
+                font-weight: 400;
+                line-height: rem-calc(20);
+
+                a {
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                }
+            }
+
+            .pr-btn-review {
+                width: 57.2rem;
+                height: 4.8rem;
+                color: $white;
+                font-size: rem-calc(14);
+                font-weight: 400;
+                line-height: rem-calc(24);
+                letter-spacing: rem-calc(0.2);
+                margin-top: rem-calc(30);
+                text-transform: uppercase;
+                background: $nero;
+                border: 0;
+            }
+        }
+    }
+
+    .pr-media-carousel {
+        .pr-textinput,
+        .pr-textarea {
+            color: $davy;
+            font-size: rem-calc(16);
+            font-weight: 400;
+            line-height: rem-calc(24);
+            padding: rem-calc(5 16) !important;
+            border: rem-calc(0.1) solid $lavender-gray;
+            border-radius: 0;
+        }
+    }
+
+    .pr-review-snapshot {
+        label.pr-star-v4-0-filled,
+        label.pr-star-v4-25-filled,
+        label.pr-star-v4-50-filled,
+        label.pr-star-v4-75-filled {
+            position: static;
+            width: 4rem;
+            height: 4rem;
+            margin-top: rem-calc(10);
+            background-image: url($icon-star-rating-empty);
+        }
+        
+        label.pr-star-v4-100-filled {
+            position: static;
+            width: 4rem;
+            height: 4rem;
+            margin-top: rem-calc(10);
+            background-image: url($icon-star-rating);
+        }
+    }
+
+    .pr-snippet-stars-container,
+    .pr-snippet-stars {
+        div.pr-star-v4-75-filled,
+        div.pr-star-v4-100-filled {
+            background-image: url($icon-star-rating);
+        }
+
+        div.pr-star-v4-25-filled,
+        div.pr-star-v4-50-filled {
+            background-image: url($icon-star-rating-half);
+        }
+
+        div.pr-star-v4-0-filled {
+            background-image: url($icon-star-rating-empty);
+        }
+    }
+
+    .pr-snippet .pr-snippet-stars-png {
+        div.pr-snippet-rating-decimal {
+            font-size: rem-calc(14);
+        }
+    }
+    
+    .pr-snippet-stars-reco-inline {
+        div.pr-snippet-stars-container {
+            text-align: right;
+        }
+    }
+
+    div.pr-snippet-rating-decimal {
+        border: 0;
+
+        &::before {
+            content: "(";
+        }
+
+        &::after {
+            content: ")";
+        }
+    }
+
+    .pr-review-snapshot.pr-review-enhanced.pr-snapshot-mobile {
+        header.pr-review-snapshot-header {
+            div.pr-review-snapshot-header-intro {
+                justify-content: space-between;
+
+                h1.pr-headline {
+                    font-size: rem-calc(14);
+                }
+            }
+        }
+    }
+
+    .pr-review-snapshot.pr-review-enhanced {
+        header.pr-review-snapshot-header {
+            min-height: 1rem;
+            height: auto !important;
+            padding: 0;
+            margin-bottom: 0;
+
+            div.pr-review-snapshot-header-intro {
+                h1.pr-headline {
+                    font-size: rem-calc(14);
+                    text-transform: uppercase;
+                }
+            }
+        }
+
+        .pr-snippet {
+            .pr-snippet-stars {
+                .pr-star-v4-75-filled,
+                .pr-star-v4-100-filled {
+                    width: 3.2rem;
+                    height: 3.2rem;
+                    background-image: url($icon-star-rating-brown);
+                }
+
+                .pr-star-v4-25-filled,
+                .pr-star-v4-50-filled {
+                    width: 3.2rem;
+                    height: 3.2rem;
+                    background-image: url($icon-star-rating-half-brown);
+                }
+            }
+
+            .pr-snippet-read-and-write {
+                .pr-snippet-review-count {
+                    font-size: rem-calc(12);
+                    text-align: center;
+                }
+
+                .pr-snippet-write-review-link {
+                    color: $nero;
+                    font-size: rem-calc(14);
+                    font-weight: 400;
+                    line-height: rem-calc(24);
+                    text-transform: uppercase;
+                    letter-spacing: rem-calc(0.2);
+                    border: rem-calc(0.1) solid $nero;
+                    background: none;
+                    border-radius: 0;
+
+                    &:link,
+                    &:active,
+                    &:focus {
+                        color: $nero;
+                        border: rem-calc(0.1) solid $nero;
+                        background: none;
+                        border-radius: 0;
+                    }
+                }
+            }
+        }
+
+        .pr-review-snapshot-block {
+            .pr-snippet-stars-container {
+                text-align: center;
+            }
+
+            .pr-ratings-histogram-barValue {
+                background: $prussian-blue;
+            }
+        }
+    }
+}
+
+.reviews {
+    @include media-breakpoint-down(lg) {
+        margin: 0;
+    }
+}
+
+.product-tile {
+    .tile-body {
+        .ratings {
+            padding: 0;
+        }
+
+        .p-w-r {
+            .pr-snippet-stars {
+                .pr-star-v4-0-filled,
+                .pr-star-v4-25-filled,
+                .pr-star-v4-50-filled,
+                .pr-star-v4-100-filled {
+                    width: 1.4rem;
+                    height: 1.4rem;
+                    margin-right: 0;
+                }
+
+                .pr-snippet-rating-decimal {
+                    display: none;
+                }
+            }
+
+            .pr-category-snippet__total.pr-category-snippet__item {
+                display: none;
+            }
+        }
+    }
+}
+/* stylelint-enable selector-class-pattern */

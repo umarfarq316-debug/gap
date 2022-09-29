@@ -1,0 +1,75 @@
+.product-tile {
+    .tile-body {
+        .ratings {
+            padding: 0;
+        }
+
+        .p-w-r {
+            .pr-snippet-stars {
+                .pr-star-v4-0-filled,
+                .pr-star-v4-25-filled,
+                .pr-star-v4-50-filled,
+                .pr-star-v4-100-filled {
+                    width: 1.4rem;
+                    height: 1.4rem;
+                    margin-right: 0;
+                }
+
+                div.pr-star-v4-75-filled,
+                div.pr-star-v4-100-filled {
+                    background-image: url($icon-star-rating-br);
+                }
+
+                div.pr-star-v4-25-filled,
+                div.pr-star-v4-50-filled {
+                    background-image: url($icon-star-rating-half-br);
+                }
+
+                .pr-snippet-rating-decimal {
+                    display: none;
+                }
+            }
+
+            /* stylelint-disable selector-class-pattern */
+            .pr-category-snippet__total.pr-category-snippet__item {
+                display: none;
+            }
+        }
+    }
+}
+
+.p-w-r {
+    .pr-snippet-stars-container,
+    .pr-snippet-stars {
+        div.pr-star-v4-75-filled,
+        div.pr-star-v4-100-filled {
+            background-image: url($icon-star-rating-br);
+        }
+
+        div.pr-star-v4-25-filled,
+        div.pr-star-v4-50-filled {
+            background-image: url($icon-star-rating-half-br);
+        }
+    }
+}
+
+.pr-review-snapshot.pr-review-enhanced {
+    .pr-snippet {
+        .pr-snippet-stars {
+            .pr-star-v4-75-filled,
+            .pr-star-v4-100-filled {
+                background-image: url($icon-star-rating-br) !important;
+            }
+    
+            .pr-star-v4-25-filled,
+            .pr-star-v4-50-filled {
+                background-image: url($icon-star-rating-half-br) !important;
+            }
+        }
+    }
+
+    .pr-ratings-histogram-barValue {
+        background: $ivory !important;
+    }
+}
+/* stylelint-enable selector-class-pattern */

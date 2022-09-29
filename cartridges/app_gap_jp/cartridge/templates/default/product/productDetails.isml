@@ -123,6 +123,11 @@
                 </div>
             </isif>
 
+            <!-- Rating and Reviews -->
+            <div class="row">
+                <isinclude template="product/components/reviews" />
+            </div>
+
             <!-- Social Sharing Icons -->
             <div class="row">
                 <isinclude template="product/components/socialIcons" />
