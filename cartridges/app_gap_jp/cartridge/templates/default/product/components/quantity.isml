@@ -1,4 +1,4 @@
-<label for="quantity-${loopState && loopState.count ? loopState.count : '1' }">${Resource.msg('label.quantity', 'common', null)}</label>
+<label for="quantity-${loopState && loopState.count ? loopState.count : '1' }" class="variation-attribute-label">${Resource.msg('label.quantity', 'common', null)}</label>
 <select class="quantity-select custom-select form-control svg-bg-icon-arrow-down" id="quantity-${loopState && loopState.count ? loopState.count : '1' }">
     <isloop items="${product.quantities}" var="quantity">
         <option value="${quantity.value}"

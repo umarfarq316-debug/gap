@@ -5,7 +5,7 @@
                 <picture class="d-block position-relative">
                     <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
                     <img
-                        class="image-fluid bnr-image"
+                        class="image-fluid bnr-image news-content-image"
                         src="${pdict.imageMobile.src.mobile}"
                         alt="<isprint value="${pdict.alt}" encoding="off" />"
                     />

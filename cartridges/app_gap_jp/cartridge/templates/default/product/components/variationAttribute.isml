@@ -73,7 +73,7 @@
         </isloop>
     <iselse>
         <!-- Select <Attribute> Label -->
-        <label class="${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
+        <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
             <isprint value="${attr.displayName}" encoding="off" />
         </label>
 

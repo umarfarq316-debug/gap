@@ -1,6 +1,7 @@
 <a href="${URLUtils.url('Product-SizeChart', 'cid', product.sizeChartId)}"
     data-bs-toggle="modal"
     data-bs-target="#testProductSizeModal"
+    class="view-size-chart-link"
 >
     ${Resource.msg('link.size_chart', 'product', null)}
 </a>
