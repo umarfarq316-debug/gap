@@ -12,9 +12,10 @@
                         <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
                     </a>
                 </isif>
-                <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category.ID}"/>
-                <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category.ID}"  />
-                <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category.ID}"/>
+                <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
+                <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
+                <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
+                <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
             </isif>
 
             <div class="tab-content">
