@@ -269,6 +269,10 @@
             top: rem-calc(20);
         }
     }
+
+    .carousel-item {
+        position: relative;
+    }
 }
 
 .product-details-block {

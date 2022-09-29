@@ -205,14 +205,13 @@
 }
 
 .product-image {
+    position: relative;
+    
     .video-play-button {
-        top: 45%;
-        left: 53%;
-
-        @include media-breakpoint-down(lg) {
-            left: 53%;
-            top: 45%;
-        }
+        left: 50%;
+        top: 50%;
+        margin-top: rem-calc(-29);
+        margin-left: rem-calc(-29);
 
         .video-play-icon {
             width: rem-calc(58);

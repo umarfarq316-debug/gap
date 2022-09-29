@@ -111,17 +111,20 @@ function initPdpImageEvents() {
     }
 }
 
-$(".gap-carousel, .br-carousel").on("click", ".product-video, .video-play-button", function (e) {
-    e.preventDefault();
-    var video = $(".product-video");
-
-    if (video.get(0).paused) {
-        video.get(0).play();
-        $(".video-play-button").hide();
-    } else {
-        video.get(0).pause();
-        $(".video-play-button").show();
-    }
+$(document).ready(function () {
+    $(".gap-carousel, .br-carousel").on("click", ".product-video, .video-play-button", function (e) {
+        e.preventDefault();
+        
+        var video = $(".product-video");
+        
+        if (video.get(0).paused) {
+            video.get(0).play();
+            $(".video-play-button").hide();
+        } else {
+            video.get(0).pause();
+            $(".video-play-button").show();
+        }
+    });
 });
 
 module.exports = {

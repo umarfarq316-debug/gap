@@ -144,8 +144,9 @@
         display: none;
         position: absolute;
         left: 50%;
-        top: 48%;
+        top: 50%;
         margin-left: rem-calc(-44);
+        margin-top: rem-calc(-44);
 
         .video-play-icon {
             width: rem-calc(88);
@@ -238,20 +239,17 @@
         height: rem-calc(150);
 
         @include media-breakpoint-down(lg) {
-            width: rem-calc(48);
-            height: rem-calc(64);
+            width: 100%;
+            height: auto;
         }
     }
 
     .thumbnail-video-play-button {
         position: absolute;
-        left: 35%;
-        top: 40%;
-
-        @include media-breakpoint-down(lg) {
-            left: 22%;
-            top: 30%;
-        }
+        left: 50%;
+        top: 50%;
+        margin-top: rem-calc(-15);
+        margin-left: rem-calc(-15);
 
         .thumbnail-video-play-icon {
             width: rem-calc(30);
@@ -269,7 +267,8 @@
     }
 }
 
-.pdp-carousels {
+.pdp-carousels,
+.pdp-carousel-modal {
     .carousel-item {
         position: relative;
     }
@@ -277,6 +276,14 @@
     .thumbnails {
         @include media-breakpoint-down(lg) {
             padding-left: rem-calc(4);
+        }
+
+        .slick-current {
+            img,
+            video {
+                border: rem-calc(1) solid $tundora;
+                width: 100%;
+            }
         }
     }
 }
