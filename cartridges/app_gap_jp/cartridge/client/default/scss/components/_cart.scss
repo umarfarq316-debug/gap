@@ -209,6 +209,8 @@
             .promo-label {
                 color: $davy;
                 line-height: rem-calc(20);
+                min-width: rem-calc(46);
+                display: flex;
             }
         }
 
