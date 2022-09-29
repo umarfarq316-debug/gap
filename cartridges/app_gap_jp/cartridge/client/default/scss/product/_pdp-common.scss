@@ -170,6 +170,12 @@
             }
         }
     }
+
+    .slick-slide {
+        div:first-child {
+            width: 100%;
+        }
+    }
 }
 
 .pdp-main-carousel {
