@@ -184,13 +184,9 @@ server.get(
 
         var totalShippingCost = parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10);
 
-        var customerEvent = session.custom.customerEvent;
-        delete session.custom.customerEvent;
-
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
-            customerEvent: customerEvent,
             forms: {
                 guestCustomerForm: guestCustomerForm,
                 registeredCustomerForm: registeredCustomerForm,

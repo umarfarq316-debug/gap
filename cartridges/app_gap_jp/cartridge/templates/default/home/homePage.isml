@@ -31,5 +31,4 @@
     <div class="homepage shop-the-style">
         <isslot id="home-product-set-m" description="Link to a Product Set." context="global" />
     </div>
-    <input type="hidden" name="customer-event" value="${pdict.customerEvent}">
 </isdecorate>

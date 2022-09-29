@@ -24,20 +24,10 @@ function formatRefinementText(text) {
 module.exports = {
     // profile events
     profile: function () {
-        var customerEvent = $("[name=\"customer-event\"]");
-
-        if (customerEvent.length == 0 || typeof window.utag_data === "undefined" || !customerEvent.val()) {
-            return;
-        }
-
-        var utagData = window.utagData || {};
-        var eventName = "";
-
-        if (customerEvent.val() == "loggedin") {
-            eventName = "sign_in";
-        }
 
         var trackProfileEvent = function (event_name) {
+            var utagData = window.utag_data || {};
+
             window.utag.link({
                 business_unit_id: utagData.business_unit_id,
                 channel: utagData.channel,
@@ -54,17 +44,18 @@ module.exports = {
             });
         };
 
-        if (eventName) {
-            //
-            $(window).on("load", function () {
-                trackProfileEvent(eventName);
-            });
-        }
-
         $(document).on("click", ".sign-out", function () {
             trackProfileEvent("sign_out");
         });
 
+        var customerEvent = window.localStorage.getItem("customerEvent");
+        window.localStorage.removeItem("customerEvent");
+
+        if (customerEvent && typeof window.utag_data !== "undefined") {
+            $(window).on("load", function () {
+                trackProfileEvent(customerEvent);
+            });
+        }
     },
 
     // Add to cart and move to bag events

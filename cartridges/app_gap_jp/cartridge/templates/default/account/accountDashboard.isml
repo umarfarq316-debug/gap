@@ -25,6 +25,5 @@
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
         <isinclude template="account/dashboardProfileCards"/>
-        <input type="hidden" name="customer-event" value="${pdict.customerEvent}">
     </div>
 </isdecorate>

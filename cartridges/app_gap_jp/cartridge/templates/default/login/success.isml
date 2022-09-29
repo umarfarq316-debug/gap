@@ -1,4 +1,5 @@
 <iscontent type="text/html" charset="UTF-8"  />
+<script> window.localStorage.setItem("customerEvent", "sign_in"); </script>
 <isif condition="${pdict.destination}">
     <script>
         window.top.location.href = "${pdict.destination}";

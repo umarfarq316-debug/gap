@@ -42,12 +42,8 @@ server.replace("Show", consentTracking.consent, cache.applyDefaultCache, functio
     } else if (page && page.isVisible()) {
         res.page(pageID);
     } else {
-        var customerEvent = session.custom.customerEvent;
-        delete session.custom.customerEvent;
-
         res.render("home/homePage", {
-            isHome: true,
-            customerEvent: customerEvent
+            isHome: true
         });
     }
 

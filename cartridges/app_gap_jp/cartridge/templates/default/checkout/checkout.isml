@@ -196,6 +196,5 @@
         </div>
     </div>
     <isinclude template="checkout/shipping/shippingAddressTemplate" />
-    <input type="hidden" name="customer-event" value="${pdict.customerEvent}">
 
 </isdecorate>
