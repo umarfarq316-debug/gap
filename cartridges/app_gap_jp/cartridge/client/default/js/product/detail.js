@@ -88,17 +88,23 @@ function initPdpImageEvents() {
         var modal = require("../components/modal");
 
         // mobile slider image modal
+        var touchtime = 0;
         $(".main-images").on("click", "img", function () {
-            //unslick the carousel before clone the content
-            $(".product-detail").trigger("slide:beforeSliderModalOpen");
-
-            modal.open({
-                id: "pdp-carousel-modal",
-                content: $("[id^=\"pdpCarousel-\"]").clone()
-            });
-
-            // init slick after modal display
-            $(".product-detail").trigger("slide:afterSliderModalOpen");
+            if (touchtime == 0) {
+                touchtime = new Date().getTime();
+            } else {
+                if (((new Date().getTime()) - touchtime) < 800) {
+                    $(".product-detail").trigger("slide:beforeSliderModalOpen");
+                    modal.open({
+                        id: "pdp-carousel-modal",
+                        content: $("[id^=\"pdpCarousel-\"]").clone()
+                    });
+                    $(".product-detail").trigger("slide:afterSliderModalOpen");
+                    touchtime = 0;
+                } else {
+                    touchtime = new Date().getTime();
+                }
+            }
         });
 
         $(document).on("click", "#pdp-carousel-modal button.close", function () {

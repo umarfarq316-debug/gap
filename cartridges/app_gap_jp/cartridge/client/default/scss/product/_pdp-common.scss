@@ -272,7 +272,13 @@
 
     .thumbnails {
         @include media-breakpoint-down(lg) {
-            padding-left: rem-calc(4);
+            margin: 0 -0.4rem;
+        }
+
+        li {
+            @include media-breakpoint-down(lg) {
+                padding: 0 0.4rem;
+            }
         }
 
         .slick-current {
