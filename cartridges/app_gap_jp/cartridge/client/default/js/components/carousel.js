@@ -141,7 +141,7 @@ module.exports = function () {
             addPdpSliderEvents($brslider);
 
             // Slider number position captions
-            [$brslider, $slider].forEach(function ($el) {                
+            [$brslider, $slider].forEach(function ($el) {
                 $el.on("afterChange init", function (event, slick, currentSlide) {
                     var $sliderCount = $("#pdp-carousel-modal .slider-count");
                     if (!$sliderCount.length) {
@@ -163,7 +163,7 @@ module.exports = function () {
                 var $slider = $(".pdp-carousels .carousel-indicators");
                 var $mainSlider = $(".pdp-main-carousel");
                 var $brslider = $(".pdp-images");
-                
+
                 if ($slider.hasClass("slick-initialized") || $brslider.hasClass("slick-initialized")) {
                     $mainSlider.slick("destroy");
                     $slider.slick("destroy");

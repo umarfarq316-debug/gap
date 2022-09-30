@@ -23,7 +23,6 @@
 
     .pdp-images {
         margin: -0.2rem;
-        margin-left: rem-calc(12);
 
         @include media-breakpoint-down(lg) {
             margin-left: 0;
@@ -38,13 +37,6 @@
 
             @include media-breakpoint-down(lg) {
                 padding: 0;
-            }
-
-            .zoomed-image {
-                width: 527px !important;
-                position: fixed !important;
-                left: 930px !important;
-                top: 35% !important;
             }
         }
 

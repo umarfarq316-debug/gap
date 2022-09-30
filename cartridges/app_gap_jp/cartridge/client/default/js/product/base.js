@@ -267,25 +267,24 @@ function createCarousel(imgs, $productContainer) {
 
     if (imgs.length > 1) {
         thumbnails.show();
-        gapCarousel.addClass("col-lg-10");
         brCarousel.find(".product-image").addClass("col-lg-6");
     } else {
         thumbnails.hide();
-        gapCarousel.removeClass("col-lg-10");
         brCarousel.find(".product-image").removeClass("col-lg-6");
     }
 
     if ($(".pdp-carousels").length) {
-        $(".pdp-main-carousel").slick({
-            infinite: false,
-            asNavFor: ".carousel-indicators"
-        });
+        if ($(".pdp-main-carousel .carousel-item").length > 1) {
+            $(".pdp-main-carousel").slick({
+                infinite: false,
+                slidesToShow: 1
+            });
+        }
 
         $(".pdp-carousels .carousel-indicators").slick({
             infinite: false,
             slidesToShow: 5.2,
             dots: false,
-            asNavFor: ".pdp-main-carousel",
             vertical: true,
             focusOnSelect: true,
             responsive: [
@@ -297,6 +296,13 @@ function createCarousel(imgs, $productContainer) {
                     }
                 }
             ]
+        });
+
+        $("body").on("click", ".thumbnails .slick-slide", function () {
+            $(".thumbnails .slick-slide").removeClass("slick-current");
+            var index = $(this).data("slick-index");
+            $(this).addClass("slick-current");
+            $(".pdp-main-carousel").slick("slickGoTo", index);
         });
 
         var $slider = $(".br-carousel");

@@ -47,7 +47,7 @@ function initPdpImageEvents() {
     // remove the previously attached event, if any
     $(".main-images").off("click");
 
-    if (!IsMobile) {            
+    if (!IsMobile) {
         var options = {
             zoom: {
                 width: 235,
@@ -64,7 +64,7 @@ function initPdpImageEvents() {
                 zIndex: 600,
                 margin: {
                     top: 0,
-                    left: 10
+                    left: 30
                 },
                 fade: true
             }
@@ -94,7 +94,7 @@ function initPdpImageEvents() {
 
             modal.open({
                 id: "pdp-carousel-modal",
-                content: $("[id^=\"pdpCarousel-\"]").html()
+                content: $("[id^=\"pdpCarousel-\"]").clone()
             });
 
             // init slick after modal display
@@ -114,9 +114,8 @@ function initPdpImageEvents() {
 $(document).ready(function () {
     $(".gap-carousel, .br-carousel").on("click", ".product-video, .video-play-button", function (e) {
         e.preventDefault();
-        
-        var video = $(".product-video");
-        
+
+        var video = $(this).closest(".product-video");
         if (video.get(0).paused) {
             video.get(0).play();
             $(".video-play-button").hide();

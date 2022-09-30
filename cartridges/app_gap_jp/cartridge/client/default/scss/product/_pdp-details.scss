@@ -5,8 +5,31 @@
 @import "../utilities/unit";
 @import "../utilities/bgSVGs";
 
+.product-breadcrumb {
+    .breadcrumbs {
+        @include media-breakpoint-down(lg) {
+            border-top: 1px solid $gray80;
+            margin: 0;
+            padding: 1.6rem;
+        }
+    }
+
+    .breadcrumb {
+        border: 0;
+        margin: 0;
+
+        .separator:last-of-type {
+            display: none;
+        }
+    }
+}
+
 .product-detail {
+    margin: auto;
+
     .main-images {
+        flex: 1 1 auto;
+
         img {
             cursor: zoom-in;
         }
@@ -24,7 +47,7 @@
         padding: 0;
 
         @include media-breakpoint-up(lg) {
-            margin: 0 rem-calc(52 0 31.5);
+            margin: rem-calc(0 24 0 32);
             max-width: rem-calc(515);
         }
 
@@ -64,13 +87,7 @@
     }
 
     .product-details-section {
-        @include media-breakpoint-down(lg) {
-            margin: 0;
-        }
-
         .product-image-container {
-            margin-left: rem-calc(24);
-
             @include media-breakpoint-down(lg) {
                 margin-left: 0;
             }

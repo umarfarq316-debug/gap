@@ -22,7 +22,7 @@
     <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
     <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
     <isobject object="${product.raw}" view="detail">
-        <div class="container product-detail product-wrapper g-0" data-pid="${product.id}">
+        <div class="container product-detail product-wrapper" data-pid="${product.id}">
             <div class="row">
                 <div class="col-12">
                     <!--Breadcrumbs-->

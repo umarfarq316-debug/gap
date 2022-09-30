@@ -6,6 +6,8 @@
 @import "../utilities/bgSVGs";
 
 .product-detail {
+    max-width: 138.8rem;
+
     .product-carousel {
         border: 0;
         margin-bottom: rem-calc(24);
@@ -63,17 +65,6 @@
     .cart-and-ipay {
         @include media-breakpoint-down(md) {
             padding-bottom: 0;
-        }
-    }
-}
-
-.product-breadcrumb {
-    .breadcrumb {
-        border: 0;
-        margin: 0;
-
-        .separator:last-of-type {
-            display: none;
         }
     }
 }
@@ -165,8 +156,8 @@
             }
 
             .svg-bg-icon-play {
-                width: 8.4rem;
-                height: 6.4rem;
+                width: 5.4rem;
+                height: 5.4rem;
             }
         }
     }
@@ -260,7 +251,7 @@
         .thumbnail-video-play-icon {
             width: rem-calc(30);
             height: rem-calc(30);
-            padding: rem-calc(9);
+            padding: rem-calc(3);
             background: rgba(255, 255, 255, 0.5);
             box-shadow: rem-calc(0 4 8) rgba(0, 0, 0, 0.101025);
             border-radius: 50%;

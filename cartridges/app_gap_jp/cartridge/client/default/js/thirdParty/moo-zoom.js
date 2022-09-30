@@ -110,11 +110,12 @@
                     position: "absolute",
                     top: (parseInt(this._relTop, 10) + parseInt(this.options.detail.margin.top, 10)) + "px",
                     left: (parseInt($(el).outerWidth(true), 10) + parseInt(this.options.detail.margin.left, 10)) + "px",
-                    width: (this.options.zoom.width * this.factor) + "px",
-                    height: (this.options.zoom.height * this.factor) + "px",
+                    width: "518px", //(this.options.zoom.width * this.factor) + "px",
+                    height: "873px", //(this.options.zoom.height * this.factor) + "px",
                     zIndex: this.options.detail.zIndex,
                     opacity: 0,
-                    backgroundImage: "url(" + $(el).attr("ref") + ")"
+                    backgroundImage: "url(" + $(el).attr("ref") + ")",
+                    "background-repeat": "no-repeat"
                 });
 
                 if (this.options.detail.fade) {
