@@ -116,6 +116,16 @@
         }
     }
 
+    .request-password-body {
+        .form-group.required {
+            .form-control-label {
+                &::after {
+                    display: none;
+                }
+            }
+        }
+    }
+
     .summary {
         @include media-breakpoint-down(lg) {
             display: none;
