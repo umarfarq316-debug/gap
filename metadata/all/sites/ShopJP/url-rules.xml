@@ -11,7 +11,7 @@
     <category-trailing-slash>false</category-trailing-slash>
     <category-offline-url-generation>true</category-offline-url-generation>
     <category-search-refinement-url-enabled>false</category-search-refinement-url-enabled>
-    <product-rule/>
+    <product-rule>[ constant, product ]</product-rule>
     <product-page-url-override>false</product-page-url-override>
     <product-id-separator>/</product-id-separator>
     <folder-rule>[ attribute, ID ]</folder-rule>
@@ -41,5 +41,4 @@
         <content-name-identifier>crefn</content-name-identifier>
         <content-value-identifier>crefv</content-value-identifier>
     </search-refinement-url-settings>
-    <product-rule>[ constant, product ]</product-rule>
 </url-rules>
