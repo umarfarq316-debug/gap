@@ -10,11 +10,13 @@
                 <isif condition="${subCategoryCustom.marketingBanner}">
                     <img src="${subCategoryCustom.marketingBanner.absURL}" alt="">
                 </isif>
-                <isif condition="${subCategoryCustom.marketingBannerHeading}">
-                    <h4 class="marketing-heading">
+                <h4 class="marketing-heading">
+                    <isif condition="${subCategoryCustom.marketingBannerHeading}">
                         <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
-                    </h4>
-                </isif>
+                    <iselse>
+                        <isprint value="${subCategory.displayName}" encoding="on" />
+                    </isif>
+                </h4>
                 <isif condition="${subCategoryCustom.marketingBannerDescription}">
                     <div class="marketing-description">
                         <isprint value="${subCategoryCustom.marketingBannerDescription}" encoding="on" />
