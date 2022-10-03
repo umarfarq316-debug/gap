@@ -98,14 +98,13 @@ module.exports = function () {
     if ($(".pdp-carousels").length) {
         var mainCarouselSlideConfig = {
             infinite: false,
-            asNavFor: ".carousel-indicators"
+            slidesToShow: 1
         };
 
         var gallerySliderConfig = {
             infinite: false,
-            slidesToShow: 5.2,
+            slidesToShow: 5.65,
             dots: false,
-            asNavFor: ".pdp-main-carousel",
             vertical: true,
             focusOnSelect: true,
             responsive: [
@@ -195,6 +194,13 @@ module.exports = function () {
                 addPdpSliderEvents($brslider);
                 $brslider.slick(brImageGalleryConfig);
             });
+
+        $("body").on("click", ".thumbnails .slick-slide", function () {
+            $(".thumbnails .slick-slide").removeClass("slick-current");
+            var index = $(this).data("slick-index");
+            $(this).addClass("slick-current");
+            $(".pdp-main-carousel").slick("slickGoTo", index);
+        });
 
         $(".product-detail").trigger("slide:sliderModalClose");
     }

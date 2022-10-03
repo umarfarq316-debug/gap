@@ -56,6 +56,16 @@
         }
     }
 
+    .pricing-ratining-container {
+        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+        padding-bottom: 0.1rem;
+    }
+
+    .size-chart {
+        padding-bottom: 1.6rem;
+        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+    }
+
     .attributes {
         .swatch-circle::after {
             content: none !important;
@@ -281,12 +291,12 @@
             }
         }
 
+        .slick-slide {
+            border: rem-calc(1) solid transparent;
+        }
+
         .slick-current {
-            img,
-            video {
-                border: rem-calc(1) solid $tundora;
-                width: 100%;
-            }
+            border: rem-calc(1) solid $tundora;
         }
     }
 }
