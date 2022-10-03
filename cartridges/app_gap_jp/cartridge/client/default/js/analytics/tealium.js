@@ -22,6 +22,14 @@ function formatRefinementText(text) {
 
 
 module.exports = {
+    // page view
+    viewData: function () {
+        window.addEventListener("load", function () {
+            if (window.utag) {
+                window.utag.view(window.utag_data);
+            }
+        });
+    },
     // profile events
     profile: function () {
 
