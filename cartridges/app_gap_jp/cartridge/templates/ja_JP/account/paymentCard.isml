@@ -12,7 +12,9 @@
             <isprint value="${Resource.msg('info.msg.saved.cards.unavailable','payment',null)}" encoding="off" />
         </div>
         <div class="service-error-card d-none">
-            <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+            </div>
         </div>
     </div>
     <div class="d-lg-flex justify-content-start card-body email-card card-buttons">
