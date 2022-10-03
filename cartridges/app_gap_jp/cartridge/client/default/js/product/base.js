@@ -124,9 +124,11 @@ function processNonSwatchValues(attr, $productContainer) {
             .find($attr + " [data-attr-value=\"" + attrValue.value + "\"]");
         $attrValue.attr("value", attrValue.url)
             .removeAttr("disabled");
+        $attrValue.removeClass("not-available");
 
         if (!attrValue.selectable) {
             $attrValue.attr("disabled", true);
+            $attrValue.addClass("not-available");
         }
 
         $attrValue.removeClass("selected");

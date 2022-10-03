@@ -152,6 +152,23 @@
                 background-color: $prussian-blue;
                 color: $white;
             }
+
+            &.not-available {
+                position: relative;
+                color: $nickel;
+                border-color: $cultured;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    width: rem-calc(50);
+                    height: rem-calc(1);
+                    left: 0;
+                    top: rem-calc(18);
+                    background: $davy;
+                    transform: rotate(-45deg);  
+                }
+            }
         }
 
         .attribute {

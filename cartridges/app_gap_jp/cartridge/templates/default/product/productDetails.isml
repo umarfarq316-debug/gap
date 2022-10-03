@@ -83,10 +83,13 @@
                             </div>
                         </isif>
 
-                        <div class="qty-message-container">
-                            <div class="simple-quantity form-group">
-                                <isinclude template="product/components/quantity" />
+                        <div class="availability-qty">
+                            <div class="qty-message-container">
+                                <div class="simple-quantity form-group">
+                                    <isinclude template="product/components/quantity" />
+                                </div>
                             </div>
+
                             <!-- Product Availability -->
                             <div class="availability-message-container">
                                 <isinclude template="product/components/productAvailability" />
