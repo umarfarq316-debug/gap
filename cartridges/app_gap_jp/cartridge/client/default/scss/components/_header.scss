@@ -181,6 +181,8 @@ header {
 }
 
 .announcement-overlay {
+    backdrop-filter: blur(rem-calc(2));
+    
     .modal-content {
         width: rem-calc(660);
         margin: auto;
