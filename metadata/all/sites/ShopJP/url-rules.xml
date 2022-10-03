@@ -41,4 +41,5 @@
         <content-name-identifier>crefn</content-name-identifier>
         <content-value-identifier>crefv</content-value-identifier>
     </search-refinement-url-settings>
+    <product-rule>[ constant, product ]</product-rule>
 </url-rules>
