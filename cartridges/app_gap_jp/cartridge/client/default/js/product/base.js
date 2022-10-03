@@ -249,6 +249,10 @@ function createCarousel(imgs, $productContainer) {
     var gapCarousel = $productContainer.find(".gap-carousel");
     var brCarousel = $productContainer.find(".br-carousel");
 
+    if (brCarousel.hasClass("slick-initialized")) {
+        brCarousel.slick("unslick");
+    }
+
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel\"></div>");
     brCarousel.empty();
@@ -309,10 +313,6 @@ function createCarousel(imgs, $productContainer) {
 
         var $slider = $(".br-carousel");
         var $progressBar = $(".progress");
-
-        if ($slider.hasClass("slick-initialized")) {
-            $slider.slick("unslick");
-        }
 
         $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
             var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
