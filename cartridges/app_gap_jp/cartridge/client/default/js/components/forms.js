@@ -5,7 +5,12 @@ function toggleDropdownClass() {
     $("body").off("click", ".custom-select").on("click", ".custom-select", function (e) {
         e.preventDefault();
         $(e.target).toggleClass("custom-select-open");
-    });
+    })
+        .on("click", function (e) {
+            if (!$(e.target).is(".custom-select")) {
+                $(".custom-select").removeClass("custom-select-open");
+            }
+        });
 }
 
 module.exports = {
