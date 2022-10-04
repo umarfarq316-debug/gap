@@ -129,8 +129,10 @@ function getOrderHeader(order) {
                     FirstName: shippingAddress.firstName,
                     LastName: shippingAddress.lastName,
                     AddressLine1: shippingAddress.address1,
+                    AddressLine2: shippingAddress.address2,
                     City : shippingAddress.city,
-                    PostalCode: shippingAddress.postalCode
+                    PostalCode: shippingAddress.postalCode,
+                    StateProvinceName: shippingAddress.stateCode
                 }
             }
         };
