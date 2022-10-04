@@ -56,6 +56,16 @@
                 });
                 var viewerX = realX*($(".viewer-box>img").width() - $(".viewer-box").width())/(target.width() - sWidth);
                 var viewerY = realY*($(".viewer-box>img").height() - $(".viewer-box").height())/(target.height() - sHeight);
+
+                var viewerTop = 0;
+                if ($(window).scrollTop() - $(".product-details-section").offset().top > 0) {
+                    viewerTop = $(window).scrollTop() - $(".product-details-section").offset().top;
+                }
+
+                $(".viewer-box").css({
+                    top: viewerTop
+                });
+
                 $(".viewer-box>img").css({
                     left: -viewerX,
                     top: -viewerY
