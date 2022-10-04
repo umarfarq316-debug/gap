@@ -1,48 +1,66 @@
 <isdecorate template="common/layout/contentPage">
     <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
-    <!-- Breadcrumbs -->
-    <isloop items="${pdict.breadcrumbs}" var="breadcrumbs" status="loopState">
-        <isif condition="${loopState.last}">
-            <a href="${breadcrumbs.url}">
-                <isprint value="${breadcrumbs.htmlValue}" />
-            </a>
-        <iselse>
-            <a href="${breadcrumbs.url}">
-                <isprint value="${breadcrumbs.htmlValue}" />
-            </a> >
-        </isif>
-    </isloop>
-    >
-    <isprint value="${pdict.content.name}" encoding="off" />
-
-    <br><br>
-    <h1>
-        <isprint value="${pdict.content.name}" encoding="off" />
-    </h1>
-    <br><br>
-    <!-- Content assets  -->
-    <ul>
-        <isloop items="${pdict.folders}" var="folder" status="loopstatus">
-            <isset name="contents" value="${contentMgr.getFolder(folder.folderId).onlineContent}" scope="page" />
-            <h6><b><isprint value="${folder.displayName}" encoding="off" /></b></h6>
-            <ul>
-                <isloop items="${contents}" var="content" status="loopstatus">
-                    <ul>
-                        <a
-                            href="${URLUtils.url('CustomerService-ShowContent', 'cid', content.ID, 'fid', pdict.rootFolderId, 'csid', pdict.contactContentId)}">
-                            <isprint value="${content.name}" />
-                        </a>
-                    </ul>
-                </isloop>
-            </ul>
-        </isloop>
-    </ul>
-
-    <div style="margin-left:15%;padding:1px 16px;">
-        < <a href="${pdict.url}"><isprint value="${Resource.msg("breadcrumb.customer.service", "customerService", null)}"/></a><br>
-        <isprint value="${pdict.content.body}" encoding="off" />
-        <!-- Contact Content assets  -->
-        <h3><b><isprint value="${pdict.contactContent.custom.body}" encoding="off" /></b></h3>
+    <div class="content-breadcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 m-auto">
+                    <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <div class="page-title">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 m-auto">
+                    <h3>
+                        <isprint value="${pdict.content.name}" encoding="off" />
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="container">
+            <div class="cs-detail row">
+                <div class="left-menu d-none d-lg-block col-4">
+                    <!-- Content assets  -->
+                    <isloop items="${pdict.folders}" var="folder" status="loopstatus">
+                        <isset name="contents" value="${contentMgr.getFolder(folder.folderId).onlineContent}" scope="page" />
+                        <div class="menu-item">
+                            <h5>
+                                <isprint value="${folder.displayName}" encoding="on" />
+                            </h5>
+                            <ul>
+                                <isloop items="${contents}" var="content" status="loopstatus">
+                                    <li>
+                                        <a href="${URLUtils.url('CustomerService-ShowContent', 'cid', content.ID,'fid', pdict.rootFolderId, 'csid', pdict.contactContentId)}">
+                                            <isinlinesvg svg_src="icon-right-simple" svg_width="16" />
+                                            <isprint value="${content.name}" />
+                                        </a>
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </isloop>
+                </div>
+                <div class="content-section col-8">
+                    <div class="back-link">
+                        <a href="${pdict.url}">
+                            <isinlinesvg svg_src="icon-left" svg_width="16" />
+                            <isprint value="${Resource.msg("breadcrumb.customer.service", "customerService", null)}"/>
+                        </a>
+                    </div>
+
+                    <isprint value="${pdict.content.body}" encoding="off" />
+
+                    <div class="contact-section">
+                        <isprint value="${pdict.contactContent.custom.body}" encoding="off" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </isdecorate>

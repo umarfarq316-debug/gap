@@ -1,0 +1,211 @@
+.content-page {
+    .container {
+        @include media-breakpoint-up(lg) {
+            max-width: 110rem;;
+        }
+    }
+
+    .breadcrumbs {
+        margin: 1.6rem 0 0.8rem;
+        font-size: 1.2rem;
+        line-height: 1.6rem;
+
+        .breadcrumb {
+            margin: 0;
+        }
+
+        .separator:last-of-type {
+            display: none;
+        }
+
+        .svg-icon {
+            height: auto;
+        }
+    }
+
+    .page-title {
+        padding: 1.6rem 0;
+
+        .svg-icon {
+            height: 1.6rem;
+        }
+    }
+
+    .page-content {
+        padding: 0 0 3.2rem;
+    }
+
+    .accordion {
+        font-size: 1.6rem;
+        line-height: 2.2rem;
+        box-shadow: inset 0 0.1rem 0 $bright-gray;
+        margin-top: rem-calc(16);
+
+        .accordion-item {
+            box-shadow: inset rem-calc(0 -1 0) $bright-gray;
+            border: 0;
+            background-color: transparent;
+        }
+
+        h5 {
+            align-items: center;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+            padding: 1.6rem 0;
+            color: $nero;
+
+            .svg-icon-minus {
+                display: none;
+            }
+
+            &[aria-expanded="true"] {
+                .svg-icon-plus {
+                    display: none;
+                }
+
+                .svg-icon-minus {
+                    display: block;
+                }
+            }
+        }
+
+        ul {
+            display: none;
+            padding: 0.8rem 0 1.6rem;
+
+            &.show {
+                display: block;
+            }
+
+            li {
+                margin-bottom: 2.4rem;
+                color: $tundora;
+                font-weight: 400;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            a {
+                color: $tundora;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .contact-section {
+        margin-top: 1.6rem;
+        padding: 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+        line-height: 2rem;
+
+        @include media-breakpoint-up(lg) {
+            padding: 1.6rem 2.4rem;
+        }
+
+        h5 {
+            font-size: 1.9rem;
+            line-height: 3.2rem;
+            color: $tundora;
+        }
+
+        p {
+            b {
+                color: $tundora;
+            }
+        }
+
+        .flex-box {
+            display: flex;
+            gap: 1.6rem;
+
+            p {
+                margin-bottom: 0.4rem;
+            }
+
+            small {
+                font-size: 1.2rem;
+                line-height: 1.6rem;
+            }
+        }
+    }
+
+    .cs-detail {
+        padding: 3.2rem 0;
+        display: flex;
+        gap: 2.4rem;
+        color: $tundora;
+
+        .left-menu {
+            width: 23.7rem;
+        }
+
+        .contact-section {
+            flex: 1 1 auto;
+        }
+
+        .menu-item {
+            h5 {
+                padding: 0 0 1.6rem;
+                font-size: 1.9rem;
+                line-height: 2.4rem;
+                color: $nero;
+            }
+
+            ul {
+                padding: 0 0 3.2rem;
+            }
+
+            li {
+                padding: 0 0 0.8rem;
+                font-size: 1.6rem;
+                line-height: 2.2rem;
+            }
+
+            a {
+                display: flex;
+                gap: 0.4rem;
+
+                .svg-icon {
+                    height: 0.8rem;
+                }
+            }
+        }
+
+        .accordion {
+            .accordion-item {
+                box-shadow: inset rem-calc(0 -1 0) $bright-gray;
+
+                .title {
+                    padding: 1.6rem 0;
+                }
+
+                li {
+                    padding: 0 0 0.8rem 1.6rem;
+                }
+            }
+        }
+    }
+
+    .back-link {
+        padding-bottom: 1.6rem;
+        font-size: 1.6rem;
+        line-height: 2.2rem;
+        color: $tundora;
+
+        a {
+            display: flex;
+            gap: 0.8rem;
+
+            .svg-icon {
+                height: 1.6rem;
+            }
+        }
+    }
+}

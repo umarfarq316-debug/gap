@@ -1,0 +1,29 @@
+.content-page {
+    .page-title {
+        background-color: $prussian-blue;
+        color: $white;
+    }
+
+    .accordion-item {
+        .svg-icon {
+            .d {
+                stroke: $tundora;
+            }
+        }
+    }
+
+    .contact-section {
+        background-color: $cultured;
+        color: $tundora;
+
+        .flex-box {
+            a {
+                color: $venice-blue;
+            }
+
+            small {
+                color: $gray42;
+            }
+        }
+    }
+}
