@@ -1,7 +1,6 @@
 "use strict";
 var focusHelper = require("base/components/focus");
 require("slick-carousel/slick/slick");
-var breakpointUtil = require("../util/breakpoints");
 
 /**
  * Retrieves the relevant pid value
@@ -268,8 +267,8 @@ function createCarousel(imgs, $productContainer) {
         }
         else {
             thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
-            gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-            brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
         }
     }
 
@@ -281,61 +280,7 @@ function createCarousel(imgs, $productContainer) {
         brCarousel.find(".product-image").removeClass("col-lg-6");
     }
 
-    if ($(".pdp-carousels").length) {
-        if ($(".pdp-main-carousel .carousel-item").length > 1) {
-            $(".pdp-main-carousel").slick({
-                infinite: false,
-                slidesToShow: 1
-            });
-        }
-
-        $(".pdp-carousels .carousel-indicators").slick({
-            infinite: false,
-            slidesToShow: 5.65,
-            dots: false,
-            vertical: true,
-            focusOnSelect: true,
-            responsive: [
-                {
-                    breakpoint: 1024,
-                    settings: {
-                        slidesToShow: 6.5,
-                        vertical: false
-                    }
-                }
-            ]
-        });
-
-        $("body").on("click", ".thumbnails .slick-slide", function () {
-            $(".thumbnails .slick-slide").removeClass("slick-current");
-            var index = $(this).data("slick-index");
-            $(this).addClass("slick-current");
-            $(".pdp-main-carousel").slick("slickGoTo", index);
-        });
-
-        var $slider = $(".br-carousel");
-        var $progressBar = $(".progress");
-
-        $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
-            var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
-            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
-        });
-        $slider.on("init", function (event, slick) {
-            var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
-            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
-        });
-        $slider.slick({
-            infinite: false,
-            mobileFirst: true,
-            slidesToShow: 1,
-            responsive: [
-                {
-                    breakpoint: breakpointUtil.breakpoints.lg,
-                    settings: "unslick"
-                }
-            ]
-        });
-    }
+    $("body").trigger("pdpUpdated");
 }
 
 /**

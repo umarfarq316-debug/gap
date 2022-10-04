@@ -1,7 +1,8 @@
 "use strict";
 var base = require("./base");
+var breakpointUtil = require("../util/breakpoints");
 
-require("../thirdParty/moo-zoom");
+require("../thirdParty/jquery.jqZoom");
 
 
 /**
@@ -39,7 +40,6 @@ function updateWishlistIcon(response) {
 
 
 function initPdpImageEvents() {
-    var breakpointUtil = require("../util/breakpoints");
     var breakpointSize  = breakpointUtil.breakpoints.md;
     var windowWidth = $(window).width();
     var IsMobile = windowWidth < breakpointSize;
@@ -47,41 +47,24 @@ function initPdpImageEvents() {
     // remove the previously attached event, if any
     $(".main-images").off("click");
 
+    initCarousel();
+
     if (!IsMobile) {
-        var options = {
-            zoom: {
-                width: 235,
-                height: 340,
-                zIndex: 0
-            },
-            overlay: {
-                opacity: 0.65,
-                zIndex: 0,
-                backgroundColor: "transparent",
-                fade: true
-            },
-            detail: {
-                zIndex: 600,
-                margin: {
-                    top: 0,
-                    left: 30
-                },
-                fade: true
-            }
+        var zoomConfig = {
+            selectorWidth: 236,
+            selectorHeight: 339,
+            viewerWidth: 518,
+            viewerHeight: 873
         };
-
-        // PDP image hover zoom effect
-        $(".main-images").on("click", "img", function () {
-            $(this).addClass("moo-zoom").mooZoom(options).trigger("mouseenter");
-        });
-
-        // Remove hover zoom effect
-        $("body").on("click", ".mooZoom-detail", function () {
-            $("img.moo-zoom").off("mouseenter").removeClass("moo-zoom");
-            $(window).off("mousemove");
-            $(this).remove();
-            $(".mooZoom-big-detail, .mooZoom-overlay").remove();
-        });
+        if ($(".br-carousel").length) {
+            zoomConfig = {
+                selectorWidth: 181,
+                selectorHeight: 339,
+                viewerWidth: 527,
+                viewerHeight: 1058
+            };
+        }
+        $(".zoom-box img").jqZoom(zoomConfig);
     }
 
     if (IsMobile) {
@@ -113,6 +96,77 @@ function initPdpImageEvents() {
 
             // remove modal content
             $("#pdp-carousel-modal").remove();
+        });
+    }
+}
+
+function initCarousel() {
+    if ($(".pdp-carousels").length) {
+
+        if ($(".pdp-main-carousel").hasClass("slick-initialized")) {
+            $(".pdp-main-carousel").slick("unslick");
+        }
+
+        if ($(".carousel-indicators").hasClass("slick-initialized")) {
+            $(".carousel-indicators").slick("unslick");
+        }
+
+        if ($(".br-carousel").hasClass("slick-initialized")) {
+            $(".br-carousel").slick("unslick");
+        }
+
+        if ($(".pdp-main-carousel .carousel-item").length > 1) {
+            $(".pdp-main-carousel").slick({
+                infinite: false,
+                slidesToShow: 1
+            });
+        }
+
+        $(".pdp-carousels .carousel-indicators").slick({
+            infinite: false,
+            slidesToShow: 5.5,
+            dots: false,
+            vertical: true,
+            focusOnSelect: true,
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 6.5,
+                        vertical: false
+                    }
+                }
+            ]
+        });
+
+        $("body").on("click", ".thumbnails .slick-slide", function () {
+            $(".thumbnails .slick-slide").removeClass("slick-current");
+            var index = $(this).data("slick-index");
+            $(this).addClass("slick-current");
+            $(".pdp-main-carousel").slick("slickGoTo", index);
+        });
+
+        var $slider = $(".br-carousel");
+        var $progressBar = $(".progress");
+
+        $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
+            var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+        $slider.on("init", function (event, slick) {
+            var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+        $slider.slick({
+            infinite: false,
+            mobileFirst: true,
+            slidesToShow: 1,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: "unslick"
+                }
+            ]
         });
     }
 }
@@ -281,6 +335,10 @@ module.exports = {
             initPdpImageEvents();
         });
 
+        $("body").on("pdpUpdated", function () {
+            initPdpImageEvents();
+        });
+
         initPdpImageEvents();
-    }
+    },
 };

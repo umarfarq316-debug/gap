@@ -52,6 +52,12 @@
             }
         }
 
+        .slick-list {
+            @include media-breakpoint-up(lg) {
+                padding-bottom: 3rem;
+            }
+        }
+
         .slick-active.slick-center img {
             border: 0.1rem solid $tundora;
         }
