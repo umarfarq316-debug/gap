@@ -4,13 +4,6 @@
 @import "pdp-attributes";
 @import "../br/variables";
 
-.product-breadcrumb .breadcrumb {
-    @include media-breakpoint-down(lg) {
-        margin-left: rem-calc(16);
-        border: 0;
-    }
-}
-
 .product-detail {
     .product-carousel {
         box-shadow: none;
