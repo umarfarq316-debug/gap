@@ -45,6 +45,24 @@
             }
         }
     }
+
+    .main-menu {
+        .main-nav-link {
+            .nav-link {
+                color: $white;
+            }
+        }
+    }
+
+    .fixed {
+        .main-menu {
+            .main-nav-link {
+                .nav-link {
+                    color: $ivory;
+                }
+            }
+        }
+    }
 }
 
 .homepage-br.modal-open {
