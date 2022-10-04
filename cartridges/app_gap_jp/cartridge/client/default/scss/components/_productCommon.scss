@@ -105,3 +105,9 @@ div.availability {
 .product-option:not(:first-child) {
     margin-top: 1.071em;
 }
+
+.page[data-action="Product-Show"] {
+    ~.add-to-cart-messages {
+        display: none;
+    }
+}
