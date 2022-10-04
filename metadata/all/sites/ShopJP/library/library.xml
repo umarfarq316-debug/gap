@@ -5440,6 +5440,76 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         </custom-attributes>
     </content>
 
+    <content content-id="contact-us-gap">
+            <display-name xml:lang="x-default">Contact Us content for GAP</display-name>
+            <online-flag>true</online-flag>
+            <searchable-flag>false</searchable-flag>
+            <page-attributes/>
+            <custom-attributes>
+                <custom-attribute attribute-id="body" xml:lang="x-default">{&#13;
+                    "helptext": "For inquiries regarding GAP membership, advertising / campaigns, stores / store services, and products, please use the 'Inquiry Form' below.",&#13;
+                    "full_name_label": "Enter Family name + first name",&#13;
+                    "kana_name_label": "Enter Family name + first name(KANA)",&#13;
+                    "links": [{&#13;
+                            "text": "Customer Service",&#13;
+                            "params": "fid=customerServiceContentGap&amp;amp;cid=contact-us-section-gap"&#13;
+                        },&#13;
+                        {&#13;
+                            "text": "GAP Membership",&#13;
+                            "url": "https://i.gap.co.jp/membership/faq/?sid=&amp;amp;ref="&#13;
+                        },&#13;
+                        {&#13;
+                            "text": "My Republic FAQ",&#13;
+                            "url": "https://myrepublic.jp/pc/index.php?cmd=STC100PC&amp;amp;sid=&amp;amp;ref="&#13;
+                        }&#13;
+                    ],&#13;
+                    "topics": ["商品に関するお問い合わせ",&#13;
+                        "広告・キャンペーンに関するお問い合わせ",&#13;
+                        "店舗でのサービスに関するご意見・ご要望",&#13;
+                        "GAPメンバーシップについて",&#13;
+                        "ブラナンクラブについて",&#13;
+                        "会員登録プログラム（My Republic)/メールニュースについて",&#13;
+                        "オンラインストアでのお買い物についてのお問い合わせ"&#13;
+                    ]&#13;
+                }</custom-attribute>
+            </custom-attributes>
+    </content>
+
+    <content content-id="contact-us-br">
+            <display-name xml:lang="x-default">Content Us content for BR</display-name>
+            <online-flag>true</online-flag>
+            <searchable-flag>false</searchable-flag>
+            <page-attributes/>
+            <custom-attributes>
+                <custom-attribute attribute-id="body" xml:lang="x-default">{&#13;
+                    "helptext": "For inquiries regarding GAP membership, advertising / campaigns, stores / store services, and products, please use the 'Inquiry Form' below.",&#13;
+                    "full_name_label": "Enter Family name + first name",&#13;
+                    "kana_name_label": "Enter Family name + first name(KANA)",&#13;
+                    "links": [{&#13;
+                            "text": "Customer Service",&#13;
+                            "params": "fid=customerServiceContentBR&amp;amp;cid=contact-us-section-br"&#13;
+                        },&#13;
+                        {&#13;
+                            "text": "GAP Membership",&#13;
+                            "url": "https://i.gap.co.jp/membership/faq/?sid=&amp;amp;ref="&#13;
+                        },&#13;
+                        {&#13;
+                            "text": "My Republic FAQ",&#13;
+                            "url": "https://myrepublic.jp/pc/index.php?cmd=STC100PC&amp;amp;sid=&amp;amp;ref="&#13;
+                        }&#13;
+                    ],&#13;
+                    "topics": ["商品に関するお問い合わせ",&#13;
+                        "広告・キャンペーンに関するお問い合わせ",&#13;
+                        "店舗でのサービスに関するご意見・ご要望",&#13;
+                        "GAPメンバーシップについて",&#13;
+                        "ブラナンクラブについて",&#13;
+                        "会員登録プログラム（My Republic)/メールニュースについて",&#13;
+                        "オンラインストアでのお買い物についてのお問い合わせ"&#13;
+                    ]&#13;
+                }</custom-attribute>
+            </custom-attributes>
+    </content>
+
     <content content-id="free-shipping-banner-br">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>

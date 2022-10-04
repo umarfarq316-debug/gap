@@ -117,6 +117,10 @@ $icon-star-rating-br: "data:image/svg+xml,%3Csvg width='21' height='19' viewBox=
     background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 12H20' stroke='%23404040' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M14 6L20 12L14 18' stroke='%23404040' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
+.svg-bg-icon-arrow-right-blue {
+    background-image: url("data:image/svg+xml,%3Csvg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 7H16' stroke='%230A5694' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M10 1L16 7L10 13' stroke='%230A5694' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+}
+
 .svg-icon-chevron-right {
     background-image: url($icon-chevron-right);
 }

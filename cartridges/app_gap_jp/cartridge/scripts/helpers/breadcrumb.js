@@ -37,6 +37,26 @@ function getBreadcrumbList(cgid) {
     }
 }
 
+function getContactUsBreadcrumbs() {
+    var Resource = require("dw/web/Resource");
+    var URLUtils = require("dw/web/URLUtils");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var breadcrumbs = [];
+
+    var messageKey = brandHelper.isGAPBrand() ? "breadcrumb.gap.contactus" : "breadcrumb.br.contactus";
+    breadcrumbs.push({
+        htmlValue: Resource.msg(messageKey, "breadcrumbs", null)
+    });
+
+    breadcrumbs.push({
+        htmlValue: Resource.msg("breadcrumb.home", "breadcrumbs", null),
+        url: URLUtils.url("Home-Show", "brand", brandHelper.getActiveBrandId())
+    });
+
+    return breadcrumbs;
+}
+
 module.exports = {
-    getBreadcrumbList : getBreadcrumbList
+    getBreadcrumbList : getBreadcrumbList,
+    getContactUsBreadcrumbs : getContactUsBreadcrumbs
 };

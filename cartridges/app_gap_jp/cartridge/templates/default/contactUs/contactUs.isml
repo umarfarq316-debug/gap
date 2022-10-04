@@ -1,0 +1,197 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="contactUsConfig" value="${pdict.contactUsConfig}" scope="page" />
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        assets.addJs("/js/contactUs.js");
+        assets.addCss("/css/contactUs.css");
+    </isscript>
+
+    <!---Breadcrumbs--->
+    <div class="contact-us-breadcrumb">
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+    </div>
+
+    <div class="contact-us-banner">
+        <div class="contact-us-header">
+            <h1>
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <span class="contact-us-heading">
+                        <isprint value="${Resource.msg("header.text.contact.us.gap", "contactUs", null)}" encoding="off" />
+                    </span>
+                <iselse>
+                    <span class="contact-us-heading">
+                        <isprint value="${Resource.msg("header.text.contact.us.br", "contactUs", null)}" encoding="off" />
+                    </span>
+                </isif>
+            </h1>
+        </div>
+    </div>
+
+    <div class="container contact-us-container">
+        <div class="contact-us-content">
+
+            <div class="inquiry-text">
+                <p>
+                    <isprint value="${contactUsConfig.helptext}" encoding="off"/>
+                </p>
+            </div>
+
+            <isloop items="${contactUsConfig.links}" var="link">
+                <div class="help-links-section">
+                    <h2>
+                        <isif condition="${link.params}">
+                            <isset name="url" value="${URLUtils.url('CustomerService-HelpPage').toString()}" scope="page" />
+                            <a href="${url.concat('?'+link.params)}">
+                                <isprint value="${link.text}" encoding="off"/>
+                                <isif condition="${brandHelper.isGAPBrand()}">
+                                    <i class="svg-icon svg-bg-icon-arrow-right-blue"></i>
+                                <iselse>
+                                    <i class="svg-icon svg-bg-icon-arrow-right"></i>
+                                </isif>
+                            </a>
+                        <iselse>
+                            <a href="${link.url}">
+                                <isprint value="${link.text}" encoding="off"/>
+                                <isif condition="${brandHelper.isGAPBrand()}">
+                                    <i class="svg-icon svg-bg-icon-arrow-right-blue"></i>
+                                <iselse>
+                                    <i class="svg-icon svg-bg-icon-arrow-right"></i>
+                                </isif>
+                            </a>
+                        </isif>
+                    </h2>
+                </div>
+            </isloop>
+
+            <div class="container contact-us-form">
+                <div class="card">
+                    <div class="card-body">
+                        <form action="${pdict.actionUrl}" class="contact-us" method="POST" name="contact-us">
+                            <!--- contact us first name, last name --->
+                            <div class="row contact-us-field contact-us-name">
+                                <p class="form-field-heading">
+                                    <isprint value="${Resource.msg('label.heading.contact-us-family-name', 'contactUs', null)}" encoding="off" />
+                                </p>
+                                <div class="col">
+                                    <div class="form-group required">
+                                        <input type="text" required class="form-control required" aria-describedby="form-contact-first-name-error" id="contact-first-name" name="contactFirstName"
+                                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                                            minlength="1" maxlength="60"
+                                            placeholder="${contactUsConfig.full_name_label}">
+                                        <label class="form-control-label" for="contact-first-name">
+                                            <isprint value="${Resource.msg('label.contact-us-family-name', 'contactUs', null)}" encoding="off" />
+                                        </label>
+                                        <div class="invalid-feedback" id="form-contact-first-name-"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row contact-us-field contact-us-kana-name">
+                                <p class="form-field-heading">
+                                    <isprint value="${Resource.msg('label.heading.contact-us-family-name-kana', 'contactUs', null)}" encoding="off" />
+                                </p>
+                                <div class="col">
+                                    <div class="form-group required">
+                                        <input type="text" required class="form-control required" aria-describedby="form-contact-first-name-error" id="contact-first-name-kana" name="contactFirstNameKANA"
+                                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                                            minlength="2" maxlength="60"
+                                            placeholder="${${contactUsConfig.kana_name_label}}">
+                                        <label class="form-control-label" for="contact-first-name">
+                                            <isprint value="${Resource.msg('label.contact-us-family-name-kana', 'contactUs', null)}" encoding="off" />
+                                        </label>
+                                        <div class="invalid-feedback" id="form-contact-first-name-error"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--- contact us email --->
+                            <div class="row contact-us-field contact-us-email">
+                                <p class="form-field-heading">
+                                    <isprint value="${Resource.msg('label.heading.contact-us-email', 'contactUs', null)}" encoding="off" />
+                                </p>
+                                <div class="col">
+                                    <div class="form-group required">
+                                        <input type="email" required class="form-control required" aria-describedby="form-contact-email-error" id="contact-email" name="contactEmail"
+                                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                                            data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
+                                            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+                                            placeholder="${Resource.msg('label.input.contact-us-email', 'contactUs', null)}"
+                                            >
+                                        <label class="form-control-label" for="contact-email">
+                                            <isprint value="${Resource.msg('label.contact-us-email', 'contactUs', null)}" encoding="off" />
+                                        </label>
+                                        <div class="invalid-feedback" id="form-contact-email-error"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--- contact us select brand --->
+                            <div class="col-12 contact-us-field contact-us-brand col-lg-12">
+                                <label class="custom-control-label form-field-heading" for="guide-radio-1">
+                                    <isprint value="${Resource.msg('label.contact-us-select-brand', 'contactUs', null)}" encoding="off" />
+                                </label>
+                                <div class="custom-control custom-radio guide-radio-1 d-flex align-items-center col-lg-6 col-md-12">
+                                    <label class="container col-3">
+                                        <span class="brand-text">
+                                            <isprint value="${Resource.msg('global.storename.gap', 'common', null).toUpperCase()}" encoding="off" />
+                                        </span>
+                                        <input type="radio" class="custom-control-input" id="brand-gap" value="gap" name="brand-radio">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <label class="container">
+                                        <span class="brand-text">
+                                            <isprint value="${Resource.msg('global.storename.br', 'common', null).toUpperCase()}" encoding="off" />
+                                        </span>
+                                        <input type="radio" class="custom-control-input" id="brand-br" value="br" name="brand-radio">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!--- contact us topic --->
+                            <div class="row contact-us-field contact-us-topic">
+                                <div class="col">
+                                    <div class="form-group">
+                                        <select type="text" required class="form-control required svg-bg-icon-arrow-down" id="contact-topic" name="contactTopic" disabled>
+                                            <option value="">
+                                                <isprint value="${Resource.msg('label.input.contact-us-select-topic', 'contactUs', null)}" encoding="off" />
+                                            </option>
+                                            <isloop items="${contactUsConfig.topics}" var="topic">
+                                                <option value="${topic}">
+                                                    <isprint value="${topic}" encoding="off" />
+                                                </option>
+                                            </isloop>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--- contact us comment --->
+                            <div class="row contact-us-field contact-us-comment">
+                                <p class="form-field-heading">
+                                    <isprint value="${Resource.msg('label.heading.contact-us-text-area-comment', 'contactUs', null)}" encoding="off" />
+                                </p>
+                                <div class="col">
+                                    <div class="form-group required">
+                                        <textarea required class="text-area-input" id="contact-comment" name="contactComment" aria-describedby="form-contact-comment-error" rows="4" minlength="1" maxlength="1000" data-missing-error="${Resource.msg('error.message.required', 'forms', null)}" placeholder="${Resource.msg('label.input.contact-us-text-area-comment', 'contactUs', null)}"></textarea>
+                                        <div class="invalid-feedback" id="form-contact-comment-error"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--- contact us submit --->
+                            <div class="row contact-us-submit text-center">
+                                <div class="form-group">
+                                    <button class="btn btn-block btn-primary subscribe-contact-us" type="submit" name="submit" value="submit" disabled>
+                                        ${Resource.msg('label.input.contact-us-submit.confirmation', 'contactUs', null)}
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

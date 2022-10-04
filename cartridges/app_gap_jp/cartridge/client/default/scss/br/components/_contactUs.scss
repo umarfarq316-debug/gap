@@ -1,0 +1,61 @@
+.contact-us-breadcrumb {
+    .breadcrumbs {
+        .breadcrumb {
+            .breadcrumb-item {
+                a {
+                    color: $onyx;
+                }
+            }
+        }
+    }
+}
+
+.contact-us-banner {
+    color: $white;
+    background: $ivory;
+    font-family: $font-secondary;
+}
+
+.contact-us-container {
+    .contact-us-content {
+        .inquiry-text {
+            p {
+                color: $onyx;
+            }
+        }
+
+        .help-links-section {
+            h2 {
+                line-height: rem-calc(20);
+                
+                a {
+                    color: $ivory;
+                    font-family: $font-lynstone;
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .contact-us-form {
+            .form-field-heading {
+                color: $ivory;
+                font-weight: 600;
+            }
+
+            .form-group {
+                .form-control-label {
+                    color: $warm-gray;
+                }
+            }
+
+            .contact-us-submit {
+                .subscribe-contact-us {
+                    background: $ivory;
+                    border-radius: rem-calc(4);
+                    letter-spacing: rem-calc(1.28);
+                    padding: rem-calc(12 46);
+                }
+            }
+        }
+    }
+}
