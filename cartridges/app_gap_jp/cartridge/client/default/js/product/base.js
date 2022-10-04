@@ -72,6 +72,7 @@ function processSwatchValues(attr, $productContainer, msgs) {
         var $attrValue = $productContainer.find("[data-attr=\"" + attr.id + "\"] [data-attr-value=\"" +
             attrValue.value + "\"]");
         var $swatchButton = $attrValue.parent();
+        var $slashLine = $attrValue.find(".slash-line");
 
         if (attrValue.selected) {
             $attrValue.addClass("selected");
@@ -89,8 +90,14 @@ function processSwatchValues(attr, $productContainer, msgs) {
 
         // Disable if not selectable
         $attrValue.removeClass("selectable unselectable");
+        $slashLine.removeClass("d-none");
 
-        $attrValue.addClass(attrValue.selectable ? "selectable" : "unselectable");
+        if (attrValue.selectable) {
+            $attrValue.addClass("selectable");
+            $slashLine.addClass("d-none");
+        } else {
+            $attrValue.addClass("unselectable");
+        }
 
         // Disable if selected
         if (attrValue.selected) {
