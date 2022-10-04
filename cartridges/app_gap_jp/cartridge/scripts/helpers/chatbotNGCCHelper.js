@@ -52,6 +52,7 @@ function getBusinessHours() {
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
     var today = new Date();
+    adjustToJSTZone(today);
     var businessHours = businessHourObject[Enums.WeekDays[today.getDay()]];
     return businessHours;
 }
@@ -62,6 +63,7 @@ function adjustToJSTZone(date) {
 
 function getTimeInDateFormat(timeObj) {
     var date = new Date();
+    adjustToJSTZone(date);
     var time = timeObj.split(":");
     date.setHours(parseInt(time[0], 10), parseInt(time[1], 10), parseInt(time[2], 10));
     return date;
