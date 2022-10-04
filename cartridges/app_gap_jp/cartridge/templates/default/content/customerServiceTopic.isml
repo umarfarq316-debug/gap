@@ -46,7 +46,7 @@
                         </div>
                     </isloop>
                 </div>
-                <div class="content-section col-8">
+                <div class="content-section col-12 col-lg-8">
                     <div class="back-link">
                         <a href="${pdict.url}">
                             <isinlinesvg svg_src="icon-left" svg_width="16" />

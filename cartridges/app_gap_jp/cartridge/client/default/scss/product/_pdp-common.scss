@@ -249,16 +249,25 @@
         }
     }
 
+    li {
+        position: relative;
+    }
+
     .thumbnail-video-play-button {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        margin-top: rem-calc(-15);
-        margin-left: rem-calc(-15);
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
 
         .thumbnail-video-play-icon {
             width: rem-calc(30);
             height: rem-calc(30);
+            margin: auto;
             padding: rem-calc(3);
             background: rgba(255, 255, 255, 0.5);
             box-shadow: rem-calc(0 4 8) rgba(0, 0, 0, 0.101025);
