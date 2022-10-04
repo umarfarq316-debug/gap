@@ -54,6 +54,10 @@
             margin: 0;
         }
 
+        .item-image {
+            margin-bottom: rem-calc(10);
+        }
+
         .item-details,
         .line-item-total-price {
             width: 64%;

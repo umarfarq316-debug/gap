@@ -9,14 +9,19 @@
                 p_title="${lineItem.images['hi-res'][0].title}"
                 p_img_type="${'minicart'}"
             />
-            <button type="button" class="btn btn-primary btn-cart-save-later cart-delete-confirmation-btn mt-1" data-savelater="true" data-pid="${lineItem.id}"
-                data-name="${lineItem.productName}"
-                data-action="${pdict.actionUrls.removeProductLineItemUrl}"
-                data-uuid="${lineItem.UUID}"
-                aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}"
-            >
-                <isprint value="${Resource.msg('save.later','cart',null)}" />
-            </button>
+            <iscomment>
+                Save for later link - phase II
+            </iscomment>
+            <iscomment>
+                <button type="button" class="btn btn-primary btn-cart-save-later cart-delete-confirmation-btn mt-1" data-savelater="true" data-pid="${lineItem.id}"
+                    data-name="${lineItem.productName}"
+                    data-action="${pdict.actionUrls.removeProductLineItemUrl}"
+                    data-uuid="${lineItem.UUID}"
+                    aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}"
+                >
+                    <isprint value="${Resource.msg('save.later','cart',null)}" />
+                </button>
+            </iscomment>
         </div>
     </div>
     <div class="right">
