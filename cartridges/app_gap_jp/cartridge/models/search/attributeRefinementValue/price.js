@@ -83,6 +83,7 @@ PriceAttributeValue.prototype.getUrl = function (
 PriceAttributeValue.prototype.getPrice = function (rangeValue) {
     var Money = require("dw/value/Money");
     var StringUtils = require("dw/util/StringUtils");
+    rangeValue = rangeValue ? rangeValue : 0;
     var price = new Money(rangeValue, session.currency.currencyCode);
 
     return {

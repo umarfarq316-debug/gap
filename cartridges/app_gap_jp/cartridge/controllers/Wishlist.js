@@ -31,7 +31,7 @@ server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next
 
     var isItemExists = productListHelper.itemExists(list, pid, config) ? true : false;
     var product = ProductMgr.getProduct(pid);
-    var isVariant = product.variationModel ? !!product.variationModel.selectedVariant : true;
+    var isVariant = "variationModel" in product ? !!product.variationModel.selectedVariant : true;
     var isPDP = req.querystring.isPDP ? req.querystring.isPDP : req.form.isPDP;
 
     res.render("wishlist/components/addToWishListButton", {

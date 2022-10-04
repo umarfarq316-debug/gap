@@ -85,7 +85,12 @@ function getValue(key) {
         // get value from site preference if the value does not exists in cache and store the value in cache
         if (prefValue == null) {
             prefValue = Site.getCurrent().getCustomPreferenceValue(key);
-            cache.put(prefKey, prefValue);
+
+            // Caching of objects of type dw.value.EnumValue is not supported
+            /* global dw */
+            if (!(prefValue  instanceof dw.value.EnumValue)) {
+                cache.put(prefKey, prefValue);
+            }
         }
 
         return prefValue;

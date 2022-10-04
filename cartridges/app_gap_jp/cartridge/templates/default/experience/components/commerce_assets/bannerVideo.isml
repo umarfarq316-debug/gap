@@ -10,7 +10,7 @@
         <isif condition="${pdict.isLocalUpload}">
             <isif condition="${pdict.uploadedVideo}">
                 <video id="localUpload" width="" height="" muted>
-                    <source src="${pdict.uploadedVideo.url}"  />
+                    <source src="${pdict.uploadedVideo.URL}"  />
                 </video>
             </isif>
         <iselse>

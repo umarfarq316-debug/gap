@@ -75,7 +75,7 @@
                                 p_img_class="${'d-block img-fluid'}"
                                 p_src="${carouselObject.url}"
                                 p_alt="${carouselObject.alt + 'image number' + carouselObject.index}"
-                                p_img_type="${product.carouselObject.length > 1 ? 'pdpMain' : ''}"
+                                p_img_type="${product.carouselObject && product.carouselObject.length > 1 ? 'pdpMain' : ''}"
                                 p_data_attrs="${'ref=' + carouselObject.url}"
                             />
                         </isif>

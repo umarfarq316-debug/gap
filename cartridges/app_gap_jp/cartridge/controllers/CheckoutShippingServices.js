@@ -59,9 +59,11 @@ server.append("SubmitShipping", function (req, res, next) {
     var address = viewData.address;
 
     // set address verification status
-    address.verified = addressFields.verified && addressFields.verified.checked;
+    if (address) {
+        address.verified = addressFields.verified && addressFields.verified.checked;
+        viewData.address = address;
+    }
 
-    viewData.address = address;
     res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow

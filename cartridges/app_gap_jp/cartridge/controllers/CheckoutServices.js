@@ -47,7 +47,7 @@ server.append("SubmitPayment", function (req, res, next) {
     var billingAddress = currentBasket.billingAddress;
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
-    if (empty(viewData.phone.value)) {
+    if (empty(viewData.phone && viewData.phone.value)) {
         var formPhone = billingForm.addressFields.phone.value;
         var phoneNumber = formPhone ? formPhone : shippingAddress.phone;
         viewData.phone =  { value: phoneNumber };

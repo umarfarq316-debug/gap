@@ -189,7 +189,7 @@
                 ${addressFields.phone.htmlName}"
                 >
             <input type="tel" class="form-control shippingPhoneNumber" id="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber"
-                placeholder="${shippingAddress.phone||'Resource.msg('field.shipping.address.phone','address',null)'}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
+                placeholder="${shippingAddress.phone|| Resource.msg('field.shipping.address.phone','address',null)}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
                 autocomplete="shipping tel">
             <label class="form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.phone','address',null)}" />
