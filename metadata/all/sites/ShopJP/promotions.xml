@@ -5,8 +5,11 @@
         <campaign-scope>
             <applicable-online/>
         </campaign-scope>
-        <start-date>2022-06-15T00:00:00.000Z</start-date>
-        <end-date>2022-06-30T00:00:00.000Z</end-date>
+        <start-date>2023-03-23T00:00:00.000Z</start-date>
+        <end-date>2023-11-30T00:00:00.000Z</end-date>
+        <customer-groups match-mode="any">
+            <customer-group group-id="Everyone"/>
+        </customer-groups>
     </campaign>
     <campaign campaign-id="TEST CAMPAIGN 2">
         <enabled-flag>true</enabled-flag>
