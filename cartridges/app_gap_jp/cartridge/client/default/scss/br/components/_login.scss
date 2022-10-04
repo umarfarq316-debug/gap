@@ -1,0 +1,25 @@
+.login-page {
+    .card {
+        div.card-header {
+            h2 {
+                color: $onyx;
+            }
+
+            span {
+                color: $warm-gray;
+            }
+        }
+
+        .card-body {
+            .track-order-header-text {
+                color: $ivory;
+            }
+
+            .form-group {
+                label {
+                    color: $warm-gray;
+                }
+            }
+        }
+    }       
+}

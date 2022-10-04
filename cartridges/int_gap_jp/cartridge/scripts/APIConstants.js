@@ -40,6 +40,7 @@ module.exports = {
     PASSWORD_RESET_VALIDATION_ENDPOINT: "validate?prl=",
     PASSWORD_RESET_SAVE_ENDPOINT:"passwd",
     CUSTOMER_NOTIFICATIONS_ENDPOINT: "/message",
+    CUSTOMER_ANONYMOUS_TOKEN_ENDPOINT: "/authorize",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

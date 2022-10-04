@@ -30,28 +30,30 @@
                                 <isprint value="${Resource.msg('link.order.return','order',null)}" encoding="on" />
                             </a>
                         </div>
-                        <div class="row justify-content-center">
-                            <div class="col-12 col-lg-6">
-                                <div class="row">
-                                    <div class="col text-center">
-                                        <a href="${URLUtils.url('Order-History')}" class="w-100 btn btn-outline-primary mt-3" aria-label="${Resource.msg('link.orderdetails.orderhistory','account',null)}">
-                                            <isprint value="${Resource.msg('link.orderdetails.orderhistory','account',null)}" encoding="off" />
-                                        </a>
+                        <isif condition="${session.customer.authenticated}">
+                            <div class="row justify-content-center">
+                                <div class="col-12 col-lg-6">
+                                    <div class="row">
+                                        <div class="col text-center">
+                                            <a href="${URLUtils.url('Order-History')}" class="w-100 btn btn-outline-primary mt-3" aria-label="${Resource.msg('link.orderdetails.orderhistory','account',null)}">
+                                                <isprint value="${Resource.msg('link.orderdetails.orderhistory','account',null)}" encoding="off" />
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row justify-content-center">
-                            <div class="col-6">
-                                <div class="row">
-                                    <div class="col text-center">
-                                        <a href="${URLUtils.url('Account-Show')}" class="text-center back-to-account-link mb-0 mt-2" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
-                                            <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="off" />
-                                        </a>
+                            <div class="row justify-content-center">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col text-center">
+                                            <a href="${URLUtils.url('Account-Show')}" class="text-center back-to-account-link mb-0 mt-2" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
+                                                <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="off" />
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </isif>
                     </div>
                 </isif>
             </div>

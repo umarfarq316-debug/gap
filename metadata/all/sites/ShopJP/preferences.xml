@@ -220,6 +220,8 @@
             <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
             <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
             <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
+            <preference preference-id="gapApigeeAnonymousApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
+            <preference preference-id="gapApigeeAnonymousApiSecret">Y4EOGiACM6oD9wPN</preference>
             <preference preference-id="vertexConfigs">{
                 "primaryCompanyCode": 4000,
                 "secondaryCompanyCode": 505,

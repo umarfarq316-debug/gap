@@ -36,6 +36,11 @@
             h2 {
                 font-size: 1.9rem;
                 line-height: 3.2rem;
+                color: $tundora;
+            }
+
+            span {
+                color: $davy;
             }
         }
 
@@ -57,6 +62,36 @@
 
             @include media-breakpoint-up(lg) {
                 padding: 1.6rem 2.4rem 2.4rem;
+            }
+
+            .track-order-header-text {
+                line-height: rem-calc(20);
+            }
+        }
+
+        .form-group {
+            label {
+                top: rem-calc(13);
+                color: $davy;
+                font-size: rem-calc(16);
+                font-weight: 400;
+                line-height: rem-calc(24);
+
+                @include media-breakpoint-down(lg) {
+                    top: rem-calc(9);
+                }
+            }
+
+            input {
+                font-size: rem-calc(16);
+                
+                &:focus,
+                &:not(:placeholder-shown) {
+                    + label {
+                        top: rem-calc(-10);
+                        font-size: rem-calc(12);
+                    }
+                }
             }
         }
     }

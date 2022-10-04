@@ -5549,6 +5549,22 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeAnonymousApiKey">
+                <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Key</display-name>
+                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeAnonymousApiSecret">
+                <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Secret</display-name>
+                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="paymentApiAttributes">
                 <display-name xml:lang="x-default">Attributes config for payment APIs</display-name>
                 <type>text</type>
@@ -5614,6 +5630,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="removeClientIDFromGuestOauthURL">
                 <display-name xml:lang="x-default">Remove Client ID from Guest Login Iframe URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="removeClientIDFromAnonymousOauthURL">
+                <display-name xml:lang="x-default">Remove Client ID from Anonymous Login Iframe URL</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -5906,10 +5929,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapApigeeApiSecret"/>
                 <attribute attribute-id="gapApigeeGuestApiKey"/>
                 <attribute attribute-id="gapApigeeGuestApiSecret"/>
+                <attribute attribute-id="gapApigeeAnonymousApiKey"/>
+                <attribute attribute-id="gapApigeeAnonymousApiSecret"/>
                 <attribute attribute-id="paymentApiAttributes"/>
                 <attribute attribute-id="profileServiceHeaders"/>
                 <attribute attribute-id="removeClientIDFromGuestOauthURL"/>
                 <attribute attribute-id="removeClientIDFromOauthURL"/>
+                <attribute attribute-id="removeClientIDFromAnonymousOauthURL"/>
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
             </attribute-group>

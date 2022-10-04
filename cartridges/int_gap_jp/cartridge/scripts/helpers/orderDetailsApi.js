@@ -17,7 +17,7 @@ module.exports = {
         };
 
         try {
-            var orderDetailsResponse = OrderDetailsService.callOrderDetailsService(orderDetailsHelper.getRequestHeaders(), orderDetailsHelper.getOrderDetailsRequestBody(req));
+            var orderDetailsResponse = OrderDetailsService.callOrderDetailsService(orderDetailsHelper.getRequestHeaders(req), orderDetailsHelper.getOrderDetailsRequestBody(req));
             var orderDetailsResponseBody = orderDetailsResponse.response ? JSON.parse(orderDetailsResponse.response) : null;
 
             if (orderDetailsResponse.error) {

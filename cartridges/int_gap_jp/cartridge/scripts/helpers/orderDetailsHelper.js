@@ -33,7 +33,12 @@ module.exports = {
         try {
             var orderID = req.querystring.orderID;
             var profile = req.currentCustomer.profile;
-            var email = profile ? profile.email : ""; // this API is only used for loggedin customer
+            var email = profile ? profile.email : "";
+
+            if (req.form.trackOrderNumber) {
+                orderID = req.form.trackOrderNumber;
+                email = req.form.trackOrderEmail;
+            }
             inputDeclarations = "\r\n    orderNumber: \"orderNumberAttribute\"\r\n     emailId: \"emailIDAttribute\"\r\n";
             inputDeclarations = inputDeclarations.replace("emailIDAttribute", email);
             inputDeclarations = inputDeclarations.replace("orderNumberAttribute", orderID);
@@ -50,7 +55,7 @@ module.exports = {
      * Builds header for Order Details request
      * @returns {Object} Header object
      */
-    getRequestHeaders: function () {
+    getRequestHeaders: function (req) {
         var APIConstants = require("*/cartridge/scripts/APIConstants");
         var AuthHelper = require("*/cartridge/scripts/login/auth");
         var headers = {
@@ -59,6 +64,10 @@ module.exports = {
 
         try {
             var accessToken = AuthHelper.getOAuthAccessToken();
+
+            if (req.form.trackOrderNumber) {
+                accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+            }
 
             if (!accessToken) {
                 Logger.error("Attempted to call {0} without access token", APIConstants.ORDER_DETAILS_SERVICE);

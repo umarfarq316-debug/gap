@@ -204,6 +204,54 @@ server.replace(
 );
 
 /**
+ * Order-Track : This endpoint is used to track a placed Order
+ * @name Base/Order-Track
+ * @function
+ * @memberof Order
+ * @param {middleware} - consentTracking.consent
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.validateRequest
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {querystringparameter} - trackOrderNumber - Order Number to track
+ * @param {querystringparameter} - trackOrderEmail - Email on the Order to track
+ * @param {querystringparameter} - trackOrderPostal - Postal Code on the Order to track
+ * @param {querystringparameter} - csrf_token - CSRF token
+ * @param {querystringparameter} - submit - This is to submit the form
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - post
+ */
+server.replace(
+    "Track",
+    consentTracking.consent,
+    server.middleware.https,
+    csrfProtection.validateRequest,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var breadcrumbs = [
+            {
+                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            }
+        ];
+
+        if (req.form.trackOrderEmail && req.form.trackOrderNumber) {
+            var orderModel = orderHelpers.getOrderDetails(req);
+
+            res.render("account/orderDetails", {
+                order: orderModel,
+                breadcrumbs: breadcrumbs
+            });
+        } else {
+            res.redirect(URLUtils.url("Account-Show"));
+        }
+
+        next();
+    }
+);
+
+/**
  * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
  * @name Base/Order-Confirm
  * @function

@@ -47,6 +47,11 @@ module.exports = {
                     newLocation = newLocation.replace("client_id=" + preferences.getValue("gapApigeeGuestApiKey"), "");
                 }
 
+                if (preferences.getValue("removeClientIDFromAnonymousOauthURL")
+                    && oauthProvider == Enums.OAuthProviders.GAP_ANONYMOUS_USER_AUTHENTICATION) {
+                    newLocation = newLocation.replace("client_id=" + preferences.getValue("GapAnonymousAuthentication"), "");
+                }
+
                 return {
                     location: newLocation + "&response_mode=form_post"
                 };
@@ -136,6 +141,88 @@ module.exports = {
 
             return { error: true };
         }
+    },
+    /**
+     * Obtains the Anonymous OAuth access token from the OAuth provider using the authentication code.
+     *
+     * @param {string} code The authorization code to use.
+     * @param {string} redirectUri The redirect URI to use.
+     * @return {Object} The access token response from the OAuth provider.
+     */
+    obtainAnonymousAccessToken:  function (oauthProvider) {
+        var accessToken = "";
+        var authObj = session.privacy.anonymous_auth ? JSONHelper.parse(session.privacy.anonymous_auth) : {};
+        var currentTime = Math.floor((new Date().getTime()) / 1000);
+        try {
+
+            //checks if the access token is available and has not expired
+            if (!empty(authObj) && currentTime <= authObj.expiryTime) {
+                accessToken = authObj.accessToken;
+            } else {
+                var responseObj =  this.getOAuthTokenRequest(oauthProvider).send({
+                    body: {
+                        code: this.getOAuthAnonymousCode(),
+                        grant_type: ApiConstants.OAUTH_TOKEN_GRANT_TYPE,
+                        redirect_uri: URLUtils.https("Login-OAuthAnonyReentry").toString()
+                    }
+                });
+                if (responseObj && responseObj.response) {
+                    accessToken = JSON.parse(responseObj.response).access_token;
+                    this.setAnonymousAccessToken(JSON.parse(responseObj.response));
+                }
+            }
+            return accessToken;
+        } catch (error) {
+            Logger.error(error);
+
+            return { error: true };
+        }
+    },
+
+    /**
+     * Stores the Anonymous access token to the session.
+     *
+     * @param {Object} response The access token response from the Credentials API call.
+     */
+    setAnonymousAccessToken: function (response) {
+        var authObj = session.privacy.anonymous_auth ? JSONHelper.parse(session.privacy.anonymous_auth) : {};
+
+        authObj.accessToken = response.access_token;
+        authObj.refreshToken = response.refresh_token;
+        authObj.expiryTime = Math.floor((new Date().getTime()) / 1000) + response.expires_in;
+
+        // sets the auth object to the session so that it can be used by other scripts.
+        session.privacy.anonymous_auth = JSONHelper.stringify(authObj);
+    },
+
+    /**
+    * Creates the OAuth Anonymous code request object.
+     *
+     * @returns {String} OAuth Anonymous code
+     */
+    getOAuthAnonymousCode: function () {
+        var accessToken = "";
+        var UrlsHelper = require("*/cartridge/scripts/helpers/url.js");
+        var queryParams = {
+            client_id: preferences.getValue("gapApigeeAnonymousApiKey"),
+            redirect_uri: URLUtils.https("Login-OAuthAnonyReentry").toString(),
+            response_type: "code",
+            scope: "openid profile",
+            response_mode: "form_post"
+        };
+        var path = UrlsHelper.appendParams(ApiConstants.CUSTOMER_ANONYMOUS_TOKEN_ENDPOINT, queryParams);
+        var responseObj = GapServicesManager.get(ApiConstants.OAUTH_TOKEN_SERVICE)
+            .setPath(path)
+            .setHeaders({
+                "unknownShopperId": session.sessionID
+            })
+            .send({});
+
+        if (responseObj.response) {
+            //Extract anonymous access code from the html response
+            accessToken = (responseObj.response).match(/value=.*"/)[0].replace(/value=|"/g, "");
+        }
+        return accessToken;
     },
 
     /**
@@ -244,11 +331,18 @@ module.exports = {
      */
     getOAuthTokenRequest: function (oauthProvider) {
         //preferences
-        var apiKeyAttr = oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION ? "gapApigeeApiKey" : "gapApigeeGuestApiKey";
-        var apiSecretAttr = oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION ? "gapApigeeApiSecret" : "gapApigeeGuestApiSecret";
-
-        var apiKey = preferences.getValue(apiKeyAttr);
-        var apiSecret = preferences.getValue(apiSecretAttr);
+        var oAuthApiKeys = {
+            "GapRegUserAuthentication": "gapApigeeApiKey",
+            "GapGuestAuthentication": "gapApigeeGuestApiKey",
+            "GapAnonymousAuthentication": "gapApigeeAnonymousApiKey"
+        };
+        var oAuthApiSecrets = {
+            "GapRegUserAuthentication": "gapApigeeApiSecret",
+            "GapGuestAuthentication": "gapApigeeGuestApiSecret",
+            "GapAnonymousAuthentication": "gapApigeeAnonymousApiSecret"
+        };
+        var apiKey = preferences.getValue(oAuthApiKeys[oauthProvider]);
+        var apiSecret = preferences.getValue(oAuthApiSecrets[oauthProvider]);
         var clientCredential = new Bytes(apiKey + ":" + apiSecret);
 
         return GapServicesManager.post(ApiConstants.OAUTH_TOKEN_SERVICE)

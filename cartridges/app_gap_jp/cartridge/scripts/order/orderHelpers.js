@@ -150,15 +150,20 @@ function populateAddress(addressDetails) {
     var address = addressDetails ? addressDetails.address : {};
     var addressModel = {};
 
-    addressModel.firstName = person.firstName || "";
-    addressModel.lastName = person.lastName || "";
-    addressModel.city = address.cityName || "";
-    addressModel.stateCode = address.stateProvinceName || "";
-    addressModel.address1 = address.addressLine1 || "";
-    addressModel.address2 = address.addressLine2 || "";
-    addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
-    addressModel.postalCode = address.postalCode || "";
-    addressModel.country = address.countryName || "";
+    if (person) {
+        addressModel.firstName = person.firstName || "";
+        addressModel.lastName = person.lastName || "";
+    }
+
+    if (address) {
+        addressModel.city = address.cityName || "";
+        addressModel.stateCode = address.stateProvinceName || "";
+        addressModel.address1 = address.addressLine1 || "";
+        addressModel.address2 = address.addressLine2 || "";
+        addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
+        addressModel.postalCode = address.postalCode || "";
+        addressModel.country = address.countryName || "";
+    }
 
     return addressModel;
 }
