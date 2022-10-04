@@ -201,7 +201,7 @@
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="Ticker(pages)-Position2-BR" default="true" assigned-to-site="false">
+    <slot-configuration slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="Ticker(pages)-Position2-BR"  assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
@@ -211,7 +211,7 @@
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP" default="true" assigned-to-site="false">
+    <slot-configuration slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP"  assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
@@ -357,7 +357,7 @@
         </custom-attributes>
     </slot-configuration>
 
-    <slot-configuration slot-id="home-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Home)-Position1-GAP" default="true" assigned-to-site="true">
+    <slot-configuration slot-id="home-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Home)-Position1-GAP"  assigned-to-site="true">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>false</enabled-flag>
         <content>
@@ -367,7 +367,7 @@
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP" default="true" assigned-to-site="true">
+    <slot-configuration slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP"  assigned-to-site="true">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
@@ -377,7 +377,7 @@
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP" default="true" assigned-to-site="false">
+    <slot-configuration slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP"  assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>false</enabled-flag>
         <content>
