@@ -73,7 +73,7 @@
                                                     <isif condition="${segmentContents.row != 'alpha'}" >
                                                         <div style="${(uiStyle) ? uiStyle : ''}" class="chartColumn chart-column singleCol colWidth${(tableColCount -1).toString()} column-${tableContentStatus.count} ${segmentContents.row == 'inches' ? 'inches_unit' : (segmentContents.row == 'cm' ? 'cm_unit' : 'other_unit')}">
                                                             <div class="cell regular_chart_tableMasterHead topRow">
-                                                                <div class="cellText cell-text">
+                                                                <div class="cellText cell-text attribute-name">
                                                                     <span>
                                                                         <isprint value="${tableContents.segment}" encoding="off"/>
                                                                     </span>
