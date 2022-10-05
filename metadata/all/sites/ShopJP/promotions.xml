@@ -6,11 +6,12 @@
             <applicable-online/>
         </campaign-scope>
         <start-date>2023-03-23T00:00:00.000Z</start-date>
-        <end-date>2023-11-30T00:00:00.000Z</end-date>
+        <end-date>2023-12-30T00:00:00.000Z</end-date>
         <customer-groups match-mode="any">
             <customer-group group-id="Everyone"/>
         </customer-groups>
     </campaign>
+
     <campaign campaign-id="TEST CAMPAIGN 2">
         <enabled-flag>true</enabled-flag>
         <campaign-scope>
@@ -18,6 +19,21 @@
         </campaign-scope>
         <start-date>2022-05-30T00:00:00.000Z</start-date>
         <end-date>2022-06-30T00:00:00.000Z</end-date>
+        <customer-groups match-mode="any">
+            <customer-group group-id="Everyone"/>
+        </customer-groups>
+    </campaign>
+
+    <campaign campaign-id="TEST CAMPAIGN 3">
+        <enabled-flag>true</enabled-flag>
+        <campaign-scope>
+            <applicable-online/>
+        </campaign-scope>
+        <start-date>2022-11-10T15:00:00.000Z</start-date>
+        <end-date>2023-02-17T14:45:00.000Z</end-date>
+        <customer-groups match-mode="any">
+            <customer-group group-id="Everyone"/>
+        </customer-groups>
     </campaign>
 
     <promotion promotion-id="TEST-PROMO">
@@ -35,11 +51,37 @@
                 <included-products>
                     <condition-group>
                         <category-condition catalog-id="gap-storefront-catalog-jp" operator="is equal">
-                            <category-id>new-in</category-id>
-                            <category-id>womens-gloves</category-id>
-                            <category-id>58064</category-id>
-                            <category-id>1046766</category-id>
-                            <category-id>marketingflag-bestseller</category-id>
+                            <category-id>gap</category-id>
+                            <category-id>br</category-id>
+                        </category-condition>
+                    </condition-group>
+                </included-products>
+            </discounted-products>
+            <simple-discount>
+                <percentage>10.0</percentage>
+            </simple-discount>
+        </product-promotion-rule>
+    </promotion>
+
+    <promotion promotion-id="TEST-PROMO 3">
+        <enabled-flag>true</enabled-flag>
+        <archived-flag>false</archived-flag>
+        <searchable-flag>true</searchable-flag>
+        <refinable-flag>false</refinable-flag>
+        <prevent-requalifying-flag>false</prevent-requalifying-flag>
+        <prorate-across-eligible-items-flag>false</prorate-across-eligible-items-flag>
+        <exclusivity>no</exclusivity>
+        <name xml:lang="x-default">TEST PROMO 3</name>
+        <custom-attributes>
+            <custom-attribute attribute-id="awardID">123445</custom-attribute>
+        </custom-attributes>
+        <product-promotion-rule>
+            <discounted-products>
+                <included-products>
+                    <condition-group>
+                        <category-condition catalog-id="gap-storefront-catalog-jp" operator="is equal">
+                            <category-id>gap</category-id>
+                            <category-id>br</category-id>
                         </category-condition>
                     </condition-group>
                 </included-products>
@@ -51,6 +93,14 @@
     </promotion>
 
     <promotion-campaign-assignment promotion-id="TEST-PROMO" campaign-id="TEST CAMPAIGN">
+        <qualifiers match-mode="any">
+            <customer-groups/>
+            <source-codes/>
+            <coupons/>
+        </qualifiers>
+    </promotion-campaign-assignment>
+
+    <promotion-campaign-assignment promotion-id="TEST-PROMO 3" campaign-id="TEST CAMPAIGN 3">
         <qualifiers match-mode="any">
             <customer-groups/>
             <source-codes/>

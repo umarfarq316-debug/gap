@@ -387,12 +387,20 @@
         </content>
     </slot-configuration>
 
-    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP" campaign-id="TEST CAMPAIGN 3"/>
+    <slot-configuration-campaign-assignment slot-id="home-promotional-main-banner-br" context="global" configuration-id="Main(Home)-banner-BR" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP" campaign-id="TEST CAMPAIGN 3"/>
+    <slot-configuration-campaign-assignment slot-id="home-promotional-main-banner-gap" context="global" configuration-id="Main(Home)-banner-GAP" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-br" context="global" configuration-id="Ticker(Home)-Position2-BR" campaign-id="TEST CAMPAIGN 3"/>
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="Ticker(pages)-Position2-BR" campaign-id="TEST CAMPAIGN 3"/>
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Home)-Position1-GAP" campaign-id="TEST CAMPAIGN"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP" campaign-id="TEST CAMPAIGN"/>
+
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-br" context="global" configuration-id="Ticker(Home)-Position2-BR" campaign-id="TEST CAMPAIGN"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="Ticker(pages)-Position2-BR" campaign-id="TEST CAMPAIGN"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP" campaign-id="TEST CAMPAIGN 3"/>
 
 </slot-configurations>

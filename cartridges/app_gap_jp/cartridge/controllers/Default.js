@@ -40,7 +40,9 @@ server.replace("Start", consentTracking.consent, cache.applyDefaultCache, functi
     } else if (page && page.isVisible()) {
         res.page(pageID);
     } else {
-        res.render("home/homePage");
+        res.render("home/homePage", {
+            isHome: true
+        });
     }
     next();
 }, pageMetaData.computedPageMetaData);
