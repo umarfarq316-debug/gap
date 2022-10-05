@@ -1,0 +1,65 @@
+{
+    "name": "Static Page",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "staticPageConfig",
+            "name": "Static Page Configuration",
+            "attribute_definitions": [
+                {
+                    "id": "header",
+                    "name": "Header",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "headerTextColor",
+                    "name": "Header text color code",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "headerBackGroundColor",
+                    "name": "Header Background Color",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "lastModifiedDate",
+                    "name": "Last Modified Date",
+                    "description": "Date format: YYYY/MM/DD",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "bodyText",
+                    "name": "Body Text",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "textAllignment",
+                    "name": "Body Text Allignment",
+                    "type": "enum",
+                    "values": ["left", "right", "center", "vertically"],
+                    "required": false
+                },
+                {
+                    "id": "cssFile",
+                    "name": "css file",
+                    "description": "Upload the css file",
+                    "type": "file",
+                    "required": false
+                },
+                {
+                    "id": "jsFile",
+                    "name": "js file",
+                    "description": "Upload the js file",
+                    "type": "file",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -1,0 +1,21 @@
+{
+    "name": "Static Breadcrumbs",
+    "description": "Display Static Breadcrumbs",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    {
+    "id": "breadrumbConfig",
+    "name": "Breadcrumbs Config",
+    "attribute_definitions": [
+        {
+        "id": "pageName",
+        "name": "Page Name",
+        "description": "Enter the name of the page",
+        "type": "string",
+        "required": true
+        }
+    ]
+    }
+],
+"region_definitions": []
+}

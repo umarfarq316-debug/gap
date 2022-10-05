@@ -1,0 +1,42 @@
+<isif condition="${pdict.cssFile}">
+    <link rel="stylesheet" href="${pdict.cssFile}"/>
+</isif>
+
+<div class="static-page-main">
+    <isif condition="${pdict.header}">
+        <div class="page-title" style="${pdict.headerStyle}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-9 m-auto">
+                        <h3>
+                            <isprint value="${pdict.header}" encoding="on" />
+                        </h3>
+                        <isif condition="${pdict.lastModifiedDate}">
+                            <div class="last-updated">
+                                <isprint value="${pdict.lastModifiedDate}" encoding="off" />
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+    <isif condition="${pdict.bodyText}">
+        <div class="page-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-9 py-2 m-auto">
+                        <div class="text-${pdict.textAllignment}">
+                            <isprint value="${pdict.bodyText}" encoding="off" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isif>
+</div>
+
+<isif condition="${pdict.jsFile}">
+    <script type="text/javascript" defer src="${pdict.jsFile}"></script>
+</isif>

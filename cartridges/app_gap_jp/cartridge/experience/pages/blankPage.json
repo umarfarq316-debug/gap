@@ -1,0 +1,10 @@
+{
+    "name":"Blank Page",
+    "description":"A Storefront Page Type",
+    "region_definitions":[
+        {
+            "id":"main",
+            "name":"Main Region"
+        }
+    ]
+}

@@ -2,6 +2,10 @@
     .page-title {
         background-color: $prussian-blue;
         color: $white;
+
+        .last-updated {
+            color: $silver-gray;
+        }
     }
 
     .accordion-item {

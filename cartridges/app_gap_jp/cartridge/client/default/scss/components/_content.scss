@@ -1,7 +1,7 @@
 .content-page {
     .container {
         @include media-breakpoint-up(lg) {
-            max-width: 110rem;;
+            max-width: 112.6rem;;
         }
     }
 
@@ -28,6 +28,12 @@
 
         .svg-icon {
             height: 1.6rem;
+        }
+
+        .last-updated {
+            font-size: 1.4rem;
+            line-height: 2rem;
+            padding-top: 0.4rem;
         }
     }
 
