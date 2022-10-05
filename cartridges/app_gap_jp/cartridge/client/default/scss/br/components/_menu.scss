@@ -47,6 +47,16 @@
     }
 }
 
+.homepage-br {
+    .main-menu-container {
+        .dropdown-menu.show {
+            @include media-breakpoint-up(lg) {
+                top: rem-calc(123);
+            }
+        }
+    }
+}
+
 .main-menu-container {
     .dropdown-menu.show {
         @include media-breakpoint-up(lg) {

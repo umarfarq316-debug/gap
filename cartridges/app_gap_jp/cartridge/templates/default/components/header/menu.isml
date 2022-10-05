@@ -19,8 +19,8 @@
                                     <span>
                                         <isprint value="${category.name}" />
                                     </span>
+                                    <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
                                 </a>
-                                <isinlinesvg svg_src="icon-right-simple" svg_width="8"/>
                                 <isset name="menuItem" value="${category}" scope="page" />
                                 <isinclude template="components/header/menuItem" />
                             </li>
