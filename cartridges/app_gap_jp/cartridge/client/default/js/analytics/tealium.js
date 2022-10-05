@@ -48,7 +48,8 @@ module.exports = {
                 page_type: utagData.page_type,
                 session_id: utagData.session_id,
                 unknown_shopper_id: utagData.unknown_shopper_id,
-                user_id: utagData.user_id
+                user_id: utagData.user_id,
+                sfcc: utagData.sfcc
             });
         };
 
@@ -110,6 +111,7 @@ module.exports = {
                     product_name : [product.productName],
                     product_quantity : prod_qty,
                     product_sku : [product.id],
+                    sfcc: utagData.sfcc
                 };
 
                 window.utag.link(viewData);
@@ -128,6 +130,7 @@ module.exports = {
                     product_name : [product.productName],
                     product_quantity : prod_qty,
                     product_sku : [product.id],
+                    sfcc: utagData.sfcc
                 };
 
                 window.utag.view(viewData);
@@ -156,6 +159,7 @@ module.exports = {
                 product_quantity: [utagData.product_quantity[index]],
                 product_size: [utagData.product_size[index]],
                 product_sku: [utagData.product_sku[index]],
+                sfcc: utagData.sfcc
             });
         });
     },
@@ -220,7 +224,8 @@ module.exports = {
                 pagination: "Pagination: 1",
                 session_id: utagData.session_id,
                 unknown_shopper_id: utagData.unknown_shopper_id,
-                user_id: utagData.user_id
+                user_id: utagData.user_id,
+                sfcc: utagData.sfcc
             });
 
             window.utag.view({

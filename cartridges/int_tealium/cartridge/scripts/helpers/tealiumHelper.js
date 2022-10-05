@@ -197,6 +197,7 @@ function buildDataLayer(httpParameterMap) {
         dl.business_unit_id = (brandPreferences && brandPreferences.businessUnitID) ? brandPreferences.businessUnitID : "";
         dl.page_name = brandCode + ":browse";
         dl.page_type = "" + enc(httpParameterMap.pagecontexttype);
+        dl.sfcc = "true";
 
         // Setting to null when value is an empty string
         productId = "" + httpParameterMap.productid.value || null;

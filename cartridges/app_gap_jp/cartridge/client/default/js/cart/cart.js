@@ -1045,6 +1045,7 @@ module.exports = function () {
                             product_quantity: [utagData.product_quantity[index]],
                             product_size: [utagData.product_size[index]],
                             product_sku: [utagData.product_sku[index]],
+                            sfcc: utagData.sfcc
                         });
 
                         $(document).trigger("utag:afterSavedForlater", { productID: productID });
