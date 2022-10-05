@@ -12853,17 +12853,7 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;An error occured while displaying the page . the following causes are possible .&lt;/p&gt;&#13;
-                &#13;
-                &lt;ul&gt;&#13;
-                    &lt;li&gt;An error occurred in gap.co.jp&lt;/li&gt;&#13;
-                    &lt;li&gt;The URL is not entered correctly&lt;/li&gt;&#13;
-                    &lt;li&gt;File does not exist&lt;/li&gt;&#13;
-                &lt;/ul&gt;&#13;
-                &#13;
-                &lt;p&gt;To continue shopping , please return to the gap.co.jp homepage here&amp;nbsp;&lt;/p&gt;&#13;
-                &#13;
-                &lt;p&gt;&lt;button type=""&gt;&lt;a href="Home-Show"&gt;TAKE ME TO HOME PAGE&lt;/a&gt;&lt;/button&gt;&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;An error occurred while displaying the page. The following causes are possible.&lt;/p&gt;&#13;&lt;ul&gt;&#13;    &lt;li&gt;An error has occurred in gap.co.jp&lt;/li&gt;&#13;    &lt;li&gt;The URL is not entered correctly&lt;/li&gt;&#13;    &lt;li&gt;File does not exist&lt;/li&gt;&#13;&lt;/ul&gt;&#13;&lt;p&gt;To continue shopping, please return to the &lt;a href=&quot;$url(Home-Show)$&quot;&gt;gap.co.jp&lt;/a&gt; homepage here.&lt;/p&gt;&#13;&lt;p&gt;&lt;button type=&quot;&quot;&gt;&lt;a href=&quot;$url(Home-Show)$&quot;&gt;TAKE ME TO HOME PAGE&lt;/a&gt;&lt;/button&gt;&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="site-offline-banner">

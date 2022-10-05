@@ -1,13 +1,17 @@
 <isdecorate template="common/layout/page">
     <isinclude template="/components/modules" sf-toolkit="off" />
 
-    <div class="hero slant-down error-hero">
-        <h1 class=" ">
-            <isprint value="${Resource.msg('page.not.found.error', 'error', null)}" encoding="on" />
-        </h1>
-    </div>
+    <div class="page-not-found-container">
+        <div class="page-not-found-header">
+            <div class="slant-down error-hero">
+                <h1 class="error-header">
+                    <isprint value="${Resource.msg('page.not.found.error', 'error', null)}" encoding="on" />
+                </h1>
+            </div>
+        </div>
 
-    <div class="container">
-        <iscontentasset aid="page-not-found" />
+        <div class="container">
+            <iscontentasset aid="page-not-found" />
+        </div>
     </div>
 </isdecorate>
