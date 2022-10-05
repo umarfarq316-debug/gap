@@ -630,7 +630,7 @@
                 <display-name xml:lang="x-default">Canonical URL</display-name>
                 <description xml:lang="x-default">Canonical URL</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
@@ -639,7 +639,7 @@
                 <display-name xml:lang="x-default">H1</display-name>
                 <description xml:lang="x-default">H1 tag text</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
@@ -648,7 +648,7 @@
                 <display-name xml:lang="x-default">Meta Title</display-name>
                 <description xml:lang="x-default">Title tag text</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
@@ -657,7 +657,7 @@
                 <display-name xml:lang="x-default">Meta Description</display-name>
                 <description xml:lang="x-default">Meta Description tag text</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
@@ -673,7 +673,7 @@
                 <display-name xml:lang="x-default">Open Graph</display-name>
                 <description xml:lang="x-default">Open Graph meta tag html</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
@@ -682,7 +682,7 @@
                 <display-name xml:lang="x-default">Schema.org JSON-LD</display-name>
                 <description xml:lang="x-default">Schema.org JSON-LD script tag html</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
@@ -3771,7 +3771,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Canonical URL</display-name>
                 <description xml:lang="x-default">Canonical URL</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3784,7 +3784,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">H1</display-name>
                 <description xml:lang="x-default">H1 tag text</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3797,7 +3797,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Meta Title</display-name>
                 <description xml:lang="x-default">Title tag text</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3810,7 +3810,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Meta Description</display-name>
                 <description xml:lang="x-default">Meta Description tag text</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3834,7 +3834,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Open Graph</display-name>
                 <description xml:lang="x-default">Open Graph meta tag html</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3847,7 +3847,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Schema.org JSON-LD</display-name>
                 <description xml:lang="x-default">Schema.org JSON-LD script tag html</description>
                 <type>string</type>
-                <localizable-flag>false</localizable-flag>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
