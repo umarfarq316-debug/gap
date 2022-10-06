@@ -96,6 +96,8 @@ function getOrderHeader(order) {
         var shippingMethodID = shippingMethod && "shippingID" in shippingMethod.custom
             && !empty(shippingMethod.custom.shippingID) ? shippingMethod.custom.shippingID : Enums.Order.SHIPPING_METHOD_ID_STANDARD;
         var shippingAddress = shipment ? shipment.shippingAddress : {};
+        var customerFirstName = !empty(profile) ? profile.firstName : shippingAddress.firstName;
+        var customerLastName = !empty(profile) ? profile.lastName : shippingAddress.lastName;
 
         var shipmentObj = JSONHelper.parse(shipmentPreferences);
         var shipmentSettings = shipmentObj[shipment.shippingMethodID];
@@ -122,8 +124,8 @@ function getOrderHeader(order) {
             CustomerDetails: {
                 CustomerEmail: order.getCustomerEmail(),
                 CustomerName: {
-                    FirstName: profile.firstName,
-                    LastName: profile.lastName
+                    FirstName: customerFirstName,
+                    LastName: customerLastName
                 },
                 ShipToAddress: {
                     FirstName: shippingAddress.firstName,
