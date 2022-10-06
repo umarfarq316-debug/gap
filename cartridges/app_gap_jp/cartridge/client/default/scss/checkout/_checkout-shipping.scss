@@ -179,6 +179,12 @@
         input {
             color: $davy;
 
+            &.form-card-number {
+                &::placeholder {
+                    visibility: hidden;
+                }
+            }
+
             &:focus,
             &:not(:placeholder-shown) {
                 + label {

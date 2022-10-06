@@ -12,12 +12,13 @@
                 data-country-code="${billingAddress.countryCode}" data-postal-code="${billingAddress.postalCode}"
                 data-phone="${billingAddress.phone}"
                 >
-                <isprint value="${billingAddress.firstName || ''}" encoding="off" />
                 <isprint value="${billingAddress.lastName || ''}" encoding="off" />
-                <isprint value="${billingAddress.address1 || ''}" encoding="off" />
-                <isprint value="${billingAddress.city || ''}" encoding="off" />
-                <isprint value="${billingAddress.stateCode}" encoding="off" />
+                <isprint value="${billingAddress.firstName || ''}" encoding="off" />
                 <isprint value="${billingAddress.postalCode || ''}" encoding="off" />
+                <isprint value="${billingAddress.stateCode}" encoding="off" />
+                <isprint value="${billingAddress.city || ''}" encoding="off" />
+                <isprint value="${billingAddress.address1 || ''}" encoding="off" />
+                <isprint value="${billingAddress.address2 || ''}" encoding="off" />
             </option>
         </isif>
     </isloop>
