@@ -68,6 +68,18 @@ function addPdpSliderEvents($slider) {
         var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
         $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
     });
+
+    //Thumbnails
+    $(".pdp-carousels .carousel-indicators").on("init reInit", function () {
+        $(this).find(".slick-slide:first-child").addClass("slick-highlight");
+    });
+
+    $("body").on("click", ".thumbnails .slick-slide", function () {
+        $(".thumbnails .slick-slide").removeClass("slick-highlight");
+        var index = $(this).data("slick-index");
+        $(this).addClass("slick-highlight");
+        $(".pdp-main-carousel").slick("slickGoTo", index);
+    });
 }
 
 module.exports = function () {
@@ -194,13 +206,6 @@ module.exports = function () {
                 addPdpSliderEvents($brslider);
                 $brslider.slick(brImageGalleryConfig);
             });
-
-        $("body").on("click", ".thumbnails .slick-slide", function () {
-            $(".thumbnails .slick-slide").removeClass("slick-current");
-            var index = $(this).data("slick-index");
-            $(this).addClass("slick-current");
-            $(".pdp-main-carousel").slick("slickGoTo", index);
-        });
 
         $(".product-detail").trigger("slide:sliderModalClose");
     }

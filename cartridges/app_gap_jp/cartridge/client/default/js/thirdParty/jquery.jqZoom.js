@@ -35,27 +35,32 @@
                 var mouseX=e.pageX-$(this).offset().left;
                 var mouseY=e.pageY-$(this).offset().top;
                 var halfSWidth = sWidth/ 2, halfSHeight = sHeight/2;
+                var tWidth = target.width();
+                var tHeight = target.height();
+                var offsetLeft = (target.closest(".zoom-box").outerWidth() - tWidth) / 2;
+                var offsetTop = (target.closest(".zoom-box").outerHeight() - tHeight) / 2;
+
                 var realX, realY;
                 if (mouseX < halfSWidth) {
                     realX = 0;
-                } else if (mouseX + halfSWidth > target.width()) {
-                    realX = target.width() - sWidth;
+                } else if (mouseX + halfSWidth > tWidth) {
+                    realX = tWidth - sWidth;
                 } else {
                     realX = mouseX - halfSWidth;
                 }
                 if (mouseY < halfSHeight) {
                     realY = 0;
-                } else if (mouseY + halfSHeight > target.height()) {
-                    realY = target.height() - sHeight;
+                } else if (mouseY + halfSHeight > tHeight) {
+                    realY = tHeight - sHeight;
                 } else {
                     realY = mouseY - halfSHeight;
                 }
                 $zoom.css({
-                    left: realX,
-                    top: realY
+                    left: realX + offsetLeft,
+                    top: realY + offsetTop
                 });
-                var viewerX = realX*($(".viewer-box>img").width() - $(".viewer-box").width())/(target.width() - sWidth);
-                var viewerY = realY*($(".viewer-box>img").height() - $(".viewer-box").height())/(target.height() - sHeight);
+                var viewerX = realX*($(".viewer-box>img").width() - $(".viewer-box").width())/(tWidth - sWidth);
+                var viewerY = realY*($(".viewer-box>img").height() - $(".viewer-box").height())/(tHeight - sHeight);
 
                 var viewerTop = 0;
                 if ($(window).scrollTop() - $(".product-details-section").offset().top > 0) {

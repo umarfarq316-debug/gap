@@ -53,7 +53,10 @@
         }
 
         .slick-list {
+            padding-right: 1rem;
+
             @include media-breakpoint-up(lg) {
+                padding-right: 0;
                 padding-bottom: 3rem;
             }
         }
@@ -87,8 +90,6 @@
     }
 
     .pdp-main-carousel {
-        touch-action: auto !important;
-
         @include media-breakpoint-up(lg) {
             &.slick-initialized {
                 width: 65.5rem;

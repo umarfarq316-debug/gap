@@ -115,6 +115,17 @@ function initCarousel() {
             $(".br-carousel").slick("unslick");
         }
 
+        $(".pdp-carousels .carousel-indicators").on("init reInit", function () {
+            $(this).find(".slick-slide:first-child").addClass("slick-highlight");
+        });
+
+        $("body").on("click", ".thumbnails .slick-slide", function () {
+            $(".thumbnails .slick-slide").removeClass("slick-highlight");
+            var index = $(this).data("slick-index");
+            $(this).addClass("slick-highlight");
+            $(".pdp-main-carousel").slick("slickGoTo", index);
+        });
+
         if ($(".pdp-main-carousel .carousel-item").length > 1) {
             $(".pdp-main-carousel").slick({
                 infinite: false,
@@ -137,13 +148,6 @@ function initCarousel() {
                     }
                 }
             ]
-        });
-
-        $("body").on("click", ".thumbnails .slick-slide", function () {
-            $(".thumbnails .slick-slide").removeClass("slick-current");
-            var index = $(this).data("slick-index");
-            $(this).addClass("slick-current");
-            $(".pdp-main-carousel").slick("slickGoTo", index);
         });
 
         var $slider = $(".br-carousel");

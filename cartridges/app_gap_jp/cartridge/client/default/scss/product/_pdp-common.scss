@@ -131,6 +131,8 @@
 
 .pdp-main-carousel,
 .br-carousel {
+    touch-action: auto !important;
+
     .image-video-section {
         position: relative;
     }
@@ -292,6 +294,10 @@
             margin: 0 -0.2rem;
         }
 
+        .slick-list {
+            padding: 0 1.6rem;
+        }
+
         .slick-slide {
             border: rem-calc(1) solid transparent;
 
@@ -300,7 +306,7 @@
             }
         }
 
-        .slick-current {
+        .slick-highlight {
             border: rem-calc(1) solid $tundora;
         }
     }
