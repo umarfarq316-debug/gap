@@ -239,7 +239,9 @@
                 "gap": {
                     "efoScripts": {
                         "shipping": "//app2.gorilla-efo.com/js/efo.4622_test.js",
+                        "shipping_guest": "//app2.gorilla-efo.com/js/efo.4769_test.js",
                         "payment": "//app2.gorilla-efo.com/js/efo.4623_test.js",
+                        "payment_guest": "//app2.gorilla-efo.com/js/efo.4770_test.js",
                         "profile_address_add": "//app2.gorilla-efo.com/js/efo.4658_test.js",
                         "profile_address_edit": "//app2.gorilla-efo.com/js/efo.4661_test.js",
                         "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4657_test.js"
@@ -248,7 +250,9 @@
                 "br": {
                     "efoScripts": {
                         "shipping": "//app2.gorilla-efo.com/js/efo.4622_test.js",
+                        "shipping_guest": "//app2.gorilla-efo.com/js/efo.4769_test.js",
                         "payment": "//app2.gorilla-efo.com/js/efo.4623_test.js",
+                        "payment_guest": "//app2.gorilla-efo.com/js/efo.4770_test.js",
                         "profile_address_add": "//app2.gorilla-efo.com/js/efo.4658_test.js",
                         "profile_address_edit": "//app2.gorilla-efo.com/js/efo.4661_test.js",
                         "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4657_test.js"

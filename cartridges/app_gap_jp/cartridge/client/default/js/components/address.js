@@ -179,6 +179,8 @@ module.exports = {
             if (!section) {
                 section = efoHiddenElement.data("address-form-origin");
             }
+
+            section = efoHiddenElement.data("is-guest-user") ? section + "_guest" : section;
             var scriptForCurrentSection = JSON.parse(efoScriptsConfigs).efoScripts[section];
 
             if (scriptForCurrentSection) {
