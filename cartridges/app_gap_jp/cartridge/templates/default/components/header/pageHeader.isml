@@ -1,7 +1,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 <isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
-<isset name="isHome" value="${!empty(pdict.isHome) && pdict.isHome}" scope="page" />
+<isset name="isHome" value="${(!empty(pdict.isHome) && pdict.isHome) || (pdict.page && pdict.page.ID.includes("homepage"))}" scope="page" />
 <header class="${brandHelper.getActiveBrandId()}">
     <isinclude template="/components/header/skipNav" />
 
