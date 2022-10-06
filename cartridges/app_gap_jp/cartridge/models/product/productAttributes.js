@@ -122,12 +122,6 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
     var result = [];
     collections.forEach(allAttributes, function (attr) {
         var selectedValue = variationModel.getSelectedValue(attr);
-        if (!selectedValue) {
-            var defaultVariant = variationModel.getDefaultVariant();
-            if (defaultVariant) {
-                selectedValue = defaultVariant.variationModel.getSelectedValue(attr);
-            }
-        }
 
         var values = getAllAttrValues(variationModel, selectedValue, attr, attrConfig.endPoint,
             selectedOptionsQueryParams, quantity);
@@ -137,10 +131,10 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
         if (values.length == 1) {
             var defaultVariationPref = preferences.getValue("defaultVariationValues");
             var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
+            values[0].selected = values[0].selectable; // mark as selected if it is the only selectable value
             if (!empty(defaultVariationValues) && !empty(defaultVariationValues[attr.attributeID])) {
                 var attrValues = defaultVariationValues[attr.attributeID];
                 hideAttribute = attrValues.indexOf(values[0].value) !== -1;
-                values[0].selected = values[0].selectable && hideAttribute; // mark as selected if it is the only selectable value
             }
         }
 
