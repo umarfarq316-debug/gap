@@ -71,7 +71,7 @@
                         ${pdict.addressForm.postalCode.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.postalCode.htmlName}"
                         >
-                    <input type="text" class="form-control" id="zipCode"
+                    <input type="text" class="form-control addressZipCode" id="zipCode"
                         <isprint value="${pdict.addressForm.postalCode.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.postalCode.label}"
                         autocomplete="postal-code">

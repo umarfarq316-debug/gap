@@ -21,7 +21,7 @@ function formatInput($inputEl, config) {
 module.exports = {
     formatPostalCode: function () {
         // Postal code format
-        [".shippingZipCode", ".billingZipCode", ".registration-postalCode"].forEach(function ($el) {
+        [".shippingZipCode", ".billingZipCode", ".addressZipCode", ".registration-postalCode"].forEach(function ($el) {
             if ($($el).length) {
                 formatInput($el, {
                     delimiter: "-",
