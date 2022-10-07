@@ -150,12 +150,21 @@ footer {
     .footer-brand-switcher {
         padding: rem-calc(32) 0;
 
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(24) 0;
+        }
+
         .brand-switcher {
             align-items: center;
             display: flex;
             justify-content: space-around;
             max-width: rem-calc(400);
             margin: auto;
+
+            @include media-breakpoint-down(lg) {
+                justify-content: center;
+                gap: rem-calc(53);
+            }
 
             img {
                 max-height: rem-calc(32);
