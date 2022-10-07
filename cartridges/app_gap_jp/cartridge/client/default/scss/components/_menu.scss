@@ -622,4 +622,9 @@ header {
     width: 100vw;
     overflow: auto;
     white-space: nowrap;
+
+    @include media-breakpoint-up(md) {
+        display: flex;
+        justify-content: center;
+    }
 }

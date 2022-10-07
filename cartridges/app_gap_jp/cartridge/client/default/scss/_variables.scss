@@ -72,6 +72,14 @@ $grid-gutter-widths: (
     xl: 48px,
     xxl: 48px
 );
+$grid-breakpoints: (
+    xs: 0,
+    sm: 544px,
+    md: 769px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px
+) !default;
 $grid-gutter-width: map-get($grid-gutter-widths, xs);
 $container-empty-space-lg: calc(map-get($grid-gutter-widths, lg) / 2 + ((100vw - (100vw - 100%)) - map-get($container-max-widths, lg)) / 2);
 $container-empty-space-xl: calc(map-get($grid-gutter-widths, xl) / 2 + ((100vw - (100vw - 100%)) - map-get($container-max-widths, xl)) / 2);

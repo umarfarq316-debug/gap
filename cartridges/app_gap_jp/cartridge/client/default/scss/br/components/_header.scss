@@ -552,6 +552,10 @@ header {
                 width: rem-calc(14);
                 text-align: center;
             }
+
+            &:hover {
+                color: unset;
+            }
         }
     }
 }

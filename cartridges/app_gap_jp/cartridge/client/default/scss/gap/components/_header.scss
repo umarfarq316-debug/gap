@@ -6,6 +6,10 @@ header {
         min-height: rem-calc(112);
     }
 
+    @include media-breakpoint-between(xl, xxl) {
+        min-height: rem-calc(270);
+    }
+
     a {
         color: inherit;
     }
@@ -27,7 +31,7 @@ header {
         .minicart-total {
             @include media-breakpoint-between(md, lg) {
                 margin-left: rem-calc(10);
-            }            
+            }
         }
 
         .site-search {
@@ -50,6 +54,60 @@ header {
             z-index: 1;
         }
     }
+
+    .header-banner {
+        @include media-breakpoint-between(lg, xl) {
+            .container {
+                --bs-gutter-x: 0;
+                margin: 0 auto;
+            }
+        }
+    }
+}
+
+@include media-breakpoint-between(xl, xxl) {
+    .brand-switch-container {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 auto;
+        flex: 0 0 auto;
+        width: 16.66666667%;
+    }
+
+    .header-banner-links,
+    .header-banner-promo {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 auto;
+        flex: 0 0 auto;
+        width: 41.66666667%;
+    }
+
+    .main-menu-container {
+        .main-nav-link {
+            .dropdown-menu {
+                top: rem-calc(118) !important;
+            }
+        }
+    }
+
+    .homepage-gap {
+        .main-nav-link {
+            .dropdown-menu {
+                top: rem-calc(120) !important;
+            }
+        }
+    }
+
+    .main-menu {
+        width: 100%;
+    }
+
+    .navbar-nav {
+        justify-content: center;
+    }
+
+    .navbar-header {
+        height: auto !important;
+    }
 }
 
 .navbar-header {
@@ -64,6 +122,10 @@ header {
 
     .row {
         flex-wrap: nowrap;
+
+        @include media-breakpoint-between(xl, xxl) {
+            flex-wrap: wrap;
+        }
     }
 
     [class*="col-"] {
@@ -120,17 +182,21 @@ header {
             order: 4;
             margin-left: auto;
             padding: 0;
+            align-items: baseline;
         }
 
         @include media-breakpoint-between(lg, xl) {
             position: relative;
-            left: rem-calc(40);
             padding: 0;
         }
     }
 
     .main-menu {
         order: 3;
+
+        @include media-breakpoint-between(xl, xxl) {
+            order: 4;
+        }
 
         @include media-breakpoint-down(lg) {
             order: 4;
@@ -151,6 +217,10 @@ header {
     .search {
         display: inline-block;
         width: rem-calc(316);
+
+        @media only screen and (min-width:1200px) and (max-width:1500px) {
+            width: rem-calc(230);
+        }
 
         .site-search {
             input {

@@ -75,6 +75,18 @@
     }
 }
 
+.homepage-gap {
+    .header-nav {
+        .main-nav-link {
+            @include media-breakpoint-up(lg) {
+                .dropdown-menu {
+                    top: 61px;
+                }
+            }
+        }
+    }
+}
+
 .scrollable-menu {
     display: flex;
     padding: rem-calc(10 15);

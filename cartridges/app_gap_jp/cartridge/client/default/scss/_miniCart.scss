@@ -17,6 +17,8 @@
     .cart {
         padding: rem-calc(8 8 16 16);
         background-color: $white;
+        box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025), inset -0.1rem 0 0 $bright-gray, inset 0.1rem 0 0 $bright-gray, inset 0 -0.1rem 0 $bright-gray;
+        border-radius: rem-calc(0 0 4 4);
     }
 
     .remove-btn {
@@ -128,8 +130,10 @@
     }
 
     .popover {
+        background-color: transparent;
         position: absolute;
-        top: 4.5rem;
+        top: 2.4rem;
+        padding-top: rem-calc(24);
         left: auto;
         right: 0;
         min-width: 23.44rem;
@@ -138,8 +142,6 @@
         display: none;
         max-width: 37.5rem;
         width: 37.5rem;
-        box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025), inset -0.1rem 0 0 $bright-gray, inset 0.1rem 0 0 $bright-gray, inset 0 -0.1rem 0 $bright-gray;
-        border-radius: rem-calc(0 0 4 4);
         border: 0;
         color: $nero;
         z-index: 1;
