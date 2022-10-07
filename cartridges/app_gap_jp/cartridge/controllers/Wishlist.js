@@ -17,6 +17,14 @@ server.extend(module.superModule);
  * @param {serverfunction} - get
  */
 server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next) {
+    if (req.currentCustomer && !req.currentCustomer.raw.authenticated) {
+        res.render("wishlist/components/addToWishListButton", {
+            isCustomerLoggedIn:false
+        });
+
+        return next();
+    }
+
     var productListHelper = require("*/cartridge/scripts/productList/productListHelpers");
     var ProductMgr = require("dw/catalog/ProductMgr");
 
@@ -30,13 +38,18 @@ server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next
     };
 
     var isItemExists = productListHelper.itemExists(list, pid, config) ? true : false;
-    var product = ProductMgr.getProduct(pid);
-    var isVariant = "variationModel" in product ? !!product.variationModel.selectedVariant : true;
     var isPDP = req.querystring.isPDP ? req.querystring.isPDP : req.form.isPDP;
+    var isVariant = false;
+    var product;
+
+    if (isPDP === "true") {
+        product = ProductMgr.getProduct(pid);
+        isVariant = "variationModel" in product ? !!product.variationModel.selectedVariant : true;
+    }
 
     res.render("wishlist/components/addToWishListButton", {
         isItemExists : isItemExists,
-        isCustomerLoggedIn:req.currentCustomer && req.currentCustomer.raw.authenticated,
+        isCustomerLoggedIn:true,
         pid : pid,
         isVariant : isVariant,
         isPDP : isPDP === "false" ? false : true

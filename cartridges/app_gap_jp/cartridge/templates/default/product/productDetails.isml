@@ -98,7 +98,7 @@
 
                         <div class="prices-add-to-cart-actions ${customer.authenticated ? 'wishlist-icon-on' : 'no-wishlist'}">
                             <isif condition="${customer.authenticated}">
-                                <isif condition=${!!!isQuickView}>
+                                <isif condition="${!!!isQuickView && require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
                                     <span class="add-to-wishlist-icon" data-url="${URLUtils.url('Wishlist-AddToWislistIcon')}">
                                         <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true)}">
                                     </span>

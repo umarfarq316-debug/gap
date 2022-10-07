@@ -1,8 +1,8 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
-<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
 
-<isif condition="${isCustomerLoggedIn && require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
+<isif condition="${isCustomerLoggedIn}">
+    <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
     <div class="wishlist-button product-id-${pdict.pid}">
         <isif condition="${pdict.isItemExists}">
             <button type="submit" class="btn link pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="${pdict.isPDP}" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', pdict.pid)}">
