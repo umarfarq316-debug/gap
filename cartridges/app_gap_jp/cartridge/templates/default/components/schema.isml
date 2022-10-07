@@ -1,4 +1,4 @@
-<isif condition="${!empty(pdict.tzaAttributes.schemaOrg)}">
+<isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.schemaOrg)}">
     <isprint value="${pdict.tzaAttributes.schemaOrg}" encoding="off" />
 <iselse>
     <isif condition="${pdict.schemaData}">

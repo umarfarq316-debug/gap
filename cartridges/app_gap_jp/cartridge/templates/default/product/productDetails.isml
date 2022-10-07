@@ -41,7 +41,7 @@
                     <div class="product-name-container">
                         <h1 class="product-name hidden-sm-down">
                             <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
-                            <isif condition="${!empty(pdict.tzaAttributes.h1)}">
+                            <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
                                 <isprint value="${pdict.tzaAttributes.h1}"/>
                             <iselse>
                                 <isprint value="${product.productName}"/>

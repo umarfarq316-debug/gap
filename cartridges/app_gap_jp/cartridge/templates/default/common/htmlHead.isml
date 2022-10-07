@@ -8,7 +8,7 @@
 <iscomment>
     The page meta title will be replaced by Altezza content otherwise will default to SFCC rule based content
 </iscomment>
-<isif condition="${!empty(pdict.tzaAttributes.metaTitle)}">
+<isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.metaTitle)}">
     <title>
         <isprint value="${pdict.tzaAttributes.metaTitle}" encoding="htmlcontent" />
     </title>
@@ -25,7 +25,7 @@
 </isif>
 
 <iscomment>The page meta description will be replaced by Altezza content otherwise will default to SFCC rule based content</iscomment>
-<isif condition="${!empty(pdict.tzaAttributes.metaDescription)}">
+<isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.metaDescription)}">
     <meta name="description" content="<isprint value="${pdict.tzaAttributes.metaDescription}" encoding="htmldoublequote" />" />
 <iselse>
     <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.storename','common',null)}"/>
@@ -38,7 +38,7 @@
 </iscomment>
 <isloop items="${pdict.CurrentPageMetaData.pageMetaTags}" var="pageMetaTag">
     <isif condition="${pageMetaTag.name}">
-        <isif condition="${pageMetaTag.ID == 'robots' && pdict.tzaAttributes.noIndex}">
+        <isif condition="${pageMetaTag.ID == 'robots' && !empty(pdict.tzaAttributes) && pdict.tzaAttributes.noIndex}">
             <meta name="robots" content="noindex, nofollow">
         <iselse>
             <meta name="<isprint value="${pageMetaTag.ID}">" content="<isprint value="${pageMetaTag.content}">">
@@ -47,7 +47,7 @@
         <meta property="<isprint value="${pageMetaTag.ID}">" content="<isprint value="${pageMetaTag.content}">">
     </isif>
 </isloop>
-<isif condition="${!empty(pdict.tzaAttributes.openGraph)}">
+<isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.openGraph)}">
     <isprint value="${pdict.tzaAttributes.openGraph}" encoding="off" />
 </isif>
 

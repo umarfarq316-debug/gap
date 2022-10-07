@@ -9,7 +9,7 @@
         <isinclude sf-toolkit="off" template="/common/scripts" />
         <!--<![endif]-->
         <isinclude template="/common/htmlHead" />
-        <isif condition="${!empty(pdict.tzaAttributes.canonicalUrl)}">
+        <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.canonicalUrl)}">
             <link rel="canonical" href="${pdict.tzaAttributes.canonicalUrl}">
         <iselseif condition="${pdict.canonicalUrl}" >
             <link rel="canonical" href="${pdict.canonicalUrl}"/>
