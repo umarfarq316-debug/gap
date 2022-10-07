@@ -24,7 +24,7 @@
                         <isinclude template="checkout/productCard/productCardProductName" />
                     </isif>
                 </div>
-                <isloop items="${lineItem.variationAttributes}" var="attribute">
+                <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
                     <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">
                         <span class="attribute-name"> ${attribute.displayName}:</span>
                         <span class="attribute-value">${attribute.displayValue}</span>

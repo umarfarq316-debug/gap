@@ -502,6 +502,7 @@
                     "entry_brand": "GAP_JP"
                 }
             }</preference>
+            <preference preference-id="variationAttrOrder">color,size,size2,fit</preference>
         </development>
         <staging/>
         <production/>

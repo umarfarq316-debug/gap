@@ -70,7 +70,7 @@
 
                         <isset name="isBundle" value="${false}" scope="page" />
                         <isset name="loopState" value="${{count: 1}}" scope="page" />
-                        <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                        <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                             <div class="${attr.id}-block" data-attr="${attr.id}">
                                 <isinclude template="product/components/variationAttribute" />
                             </div>

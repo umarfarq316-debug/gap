@@ -355,4 +355,30 @@ base.getWishlistProducts = function (req) {
     return wishlistItems;
 };
 
+base.sortedVariationAttributes = function (variationAttributes) {
+    var Resource = require("dw/web/Resource");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+
+    var variationAttrOrder = preferences.getValue("variationAttrOrder") || Resource.msg("product.variation.attributes.order", "product", null);
+    var variationAttrArrayID = variationAttrOrder.split(",");
+
+
+    //Filter out 'Not applicable'
+    variationAttributes = variationAttributes.filter(function (variationAttribute) {
+        var variationAttributeDisplayValue = variationAttribute.displayValue || "";
+        variationAttributeDisplayValue = variationAttributeDisplayValue.replace(/ /g, "").toLowerCase();
+        return !(variationAttributeDisplayValue.match(/notapplicable|noapplicable/g));
+    });
+
+    //Sort attribute values
+    variationAttributes.sort(function (a, b) {
+        if (variationAttrArrayID.indexOf(a.id) > variationAttrArrayID.indexOf(b.id)) {
+            return 1;
+        }
+        return -1;
+    });
+
+    return variationAttributes;
+};
+
 module.exports = base;

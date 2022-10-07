@@ -5871,6 +5871,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="variationAttrOrder">
+                <display-name xml:lang="x-default">Variation Attribute Order</display-name>
+                <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>color,size,size2,fit</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -5902,6 +5911,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="akamaiPrefix"/>
                 <attribute attribute-id="defaultVariationValues"/>
                 <attribute attribute-id="storeDetailsUrl"/>
+                <attribute attribute-id="variationAttrOrder"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>

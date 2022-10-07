@@ -39,7 +39,7 @@
                     </isif>
                 </div>
                 <div class="item-attributes">
-                    <isloop items="${lineItem.variationAttributes}" var="attribute">
+                    <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
                         <isif condition="${attribute.id == "color"}">
                             <p class="line-item-attributes">
                                 <span class="attribute-label">

@@ -35,7 +35,7 @@
                         <p class="line-item-name">
                             <a href="${lineItem.pdpUrl}">${lineItem.productName}</a>
                         </p>
-                        <isloop items="${lineItem.variationAttributes}" var="attribute">
+                        <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
                             <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">
                                 <span class="attribute-name"> ${attribute.displayName}:</span>
                                 <span class="attribute-value">${attribute.displayValue}</span>
