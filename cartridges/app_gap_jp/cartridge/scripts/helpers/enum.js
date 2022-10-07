@@ -27,6 +27,11 @@ module.exports = Object.assign((module.superModule || {}), {
             id: "primaryCategoryId",
             name: "Category",
             model: "*/cartridge/models/search/attributeRefinementValue/category"
+        },
+        gapIncwashTags: {
+            id: "gapIncwashTags",
+            name: "Wash",
+            model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
         }
     },
     OAuthProviders: {
