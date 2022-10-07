@@ -23,7 +23,7 @@
         <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
         <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled() && IsGAPBrand}">
             <div class="wishlist-link">
-                <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', false)}">
+                <isinclude template="wishlist/components/addToWishListButtonPLP" />
             </div>
         </isif>
     </div>

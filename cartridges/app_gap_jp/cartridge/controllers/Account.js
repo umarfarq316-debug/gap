@@ -26,15 +26,20 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
  * @param {serverfunction} - get
  */
 server.prepend("Header", function (req, res, next) {
+    var viewData = res.getViewData();
+
     if (req.querystring.mobile) {
-        var viewData = res.getViewData();
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         viewData.mobileMenuContentID = req.currentCustomer.profile ? brandHelper.getContentId("hamburger-menu-registered") : brandHelper.getContentId("hamburger-menu-unregistered");
-        res.setViewData(viewData);
     }
+
+    if (req.currentCustomer && req.currentCustomer.raw.authenticated) {
+        viewData.wishlistItems = require("*/cartridge/scripts/helpers/productHelpers").getWishlistProducts(req);
+    }
+
+    res.setViewData(viewData);
     next();
 });
-
 
 /**
  * Account-Show : The Account-Show endpoint will render the shopper's account page. Once a shopper logs in they will see is a dashboard that displays profile, address, payment and order information.

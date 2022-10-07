@@ -1,0 +1,33 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+
+<div class="wishlist-button product-id-${product.id}">
+    <button type="submit" hidden class="btn link pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">
+        <isif condition="${IsGAPBrand}">
+            <span class="wishlist-remove-icon">
+                <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+            </span>
+            <span hidden class="wishlist-add-icon">
+                <isinlinesvg svg_src="icon-heart" svg_width="16" />
+            </span>
+        <iselse>
+            <span class="wishlist-remove-icon">
+                <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+            </span>
+            <span hidden class="wishlist-add-icon">
+                <isinlinesvg svg_src="icon-heart" svg_width="16" />
+            </span>
+        </isif>
+    </button>
+    <button hidden type="submit" class="btn link pdp-wishlist-add-remove add-to-wish-list"
+        data-href="${URLUtils.url('Wishlist-AddProduct')}"
+        data-is-pdp="false"
+    >
+        <span class="wishlist-add-icon">
+            <isinlinesvg svg_src="icon-heart" svg_width="16" />
+        </span>
+        <span hidden class="wishlist-remove-icon">
+            <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+        </span>
+    </button>
+</div>

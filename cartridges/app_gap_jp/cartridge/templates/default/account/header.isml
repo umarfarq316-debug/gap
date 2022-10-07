@@ -12,7 +12,7 @@
                 <isprint value="${Resource.msg('link.header.myaccount', 'account', null)}" encoding="on" />
             </a>
         </button>
-        <div class="dropdown">
+        <div class="dropdown wishlist-items" data-wishlist-items="${pdict.wishlistItems}">
             <button class="btn dropdown-toggle d-none d-lg-block" type="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                 <isprint value="${Resource.msg('link.header.myaccount', 'account', null)}" encoding="on" />
             </button>

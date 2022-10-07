@@ -342,4 +342,17 @@ base.getUpdateChart = function (req) {
     return model;
 };
 
+base.getWishlistProducts = function (req) {
+    var productListHelper = require("*/cartridge/scripts/productList/productListHelpers");
+    var collections = require("*/cartridge/scripts/util/collections");
+    var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
+    var wishlistItems = [];
+
+    collections.forEach(list.items, function (item) {
+        wishlistItems.push(item.productID);
+    });
+
+    return wishlistItems;
+};
+
 module.exports = base;

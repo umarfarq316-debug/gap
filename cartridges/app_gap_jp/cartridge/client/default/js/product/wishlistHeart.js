@@ -76,5 +76,23 @@ module.exports = {
                 }
             });
         });
+    },
+    // For PLP page wishlist icons
+    updateWishlistIconPLP: function () {
+        if ($(".wishlist-items").length > 0) {
+            $(".wishlist-button").find(".add-to-wish-list").attr("hidden", false);
+            var items = $(".wishlist-items").data("wishlistItems");
+
+            if (items.length > 0) {
+                var wishlistItems = items.slice(1, -1).split(",");
+                wishlistItems.forEach(function (item) {
+                    var pid = item.trim();
+                    if ($(".wishlist-button.product-id-"+pid).length > 0) {
+                        var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").data("href");
+                        updateWishlistIcon(url, pid);
+                    }
+                });
+            }
+        }
     }
 };
