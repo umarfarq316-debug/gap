@@ -3,6 +3,7 @@
 var Template = require("dw/util/Template");
 var HashMap = require("dw/util/HashMap");
 var PageRenderHelper = require("*/cartridge/experience/utilities/PageRenderHelper.js");
+var ImageTransformation = require("*/cartridge/experience/utilities/ImageTransformation.js");
 
 /**
  * Render logic for the product.productCarousel.
@@ -19,11 +20,27 @@ module.exports.render = function (context, modelIn) {
     // product tiles are manaully added to the productCarousel component which are then rendered on the storefront if they are in stock
 
     // automatically register configured regions
+    model.imageDesktop = "";
+    model.imageDesktop = "";
+    model.alt = content.alt || null;
     model.regions = PageRenderHelper.getRegionModelRegistry(component);
     model.regions.productsCarousel.setClassName("glide-slides");
     model.regions.productsCarousel.setComponentClassName("glide-slide");
     model.carouselSizeMobile = content.get("carouselSizeMobile");
     model.carouselSizeDesktop =content.get("carouselSizeDesktop");
+
+    if (content.imageMobile) {
+        model.imageMobile = ImageTransformation.getScaledImage(content.imageMobile);
+    }
+    if (content.imageDesktop) {
+        model.imageDesktop = ImageTransformation.getScaledImage(content.imageDesktop);
+    }
+    if (!model.imageMobile) {
+        if (model.imageDesktop) {
+            model.imageMobile = model.imageDesktop;
+        }
+    }
+
     model.title = content.get("title");
     model.ctaText = content.get("ctaText");
     model.ctaLink = content.get("ctaLink");
