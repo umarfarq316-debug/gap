@@ -2,12 +2,44 @@
     .page-title {
         background-color: $ivory;
         color: $white;
+
+        h3 {
+            font-family: $font-secondary;
+        }
     }
 
     .accordion-item {
         .svg-icon {
             .d {
                 stroke: $warm-gray;
+            }
+        }
+
+        h5 {
+            color: $ivory;
+            font-weight: 700;
+        }
+
+        ul {
+            a {
+                color: $onyx;
+                font-size: rem-calc(16);
+                font-family: $font-lynstone;
+                line-height: rem-calc(22);
+            }
+        }
+    }
+
+    .cs-detail {
+        .menu-item {
+            h5 {
+                color: $ivory;
+                font-weight: 600;
+                font-family: $font-lynstone;
+            }
+
+            a {
+                color: $onyx;
             }
         }
     }
@@ -23,6 +55,34 @@
 
             small {
                 color: $scorpion;
+            }
+        }
+
+        p {
+            b {
+                color: $ivory;
+                font-weight: 600;
+                font-size: rem-calc(14);
+                font-family: $font-lynstone;
+                line-height: rem-calc(20);
+            }
+        }
+
+        .flex-box {
+            p {
+                color: $warm-gray;
+                font-weight: 400;
+                font-size: rem-calc(14);
+                font-family: $font-lynstone;
+                line-height: rem-calc(20);
+            }
+        }
+    }
+
+    .breadcrumbs {
+        .breadcrumb {
+            .breadcrumb-item a {
+                color: $onyx;
             }
         }
     }
