@@ -20,9 +20,9 @@
                 name="${pdict.profileForm.htmlName}"
                 >
                 <div class="form-group email-form-field <isif condition="${!!pdict.profileForm.customer.email.mandatory === true}">required</isif>">
-                    <label class="form-control-label-main" for="registration-form-email">
+                    <span class="form-control-label-main">
                         <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
-                    </label>
+                    </span>
                     <input
                         type="text"
                         class="form-control"
@@ -42,9 +42,9 @@
                 </div>
 
                 <div class="form-group <isif condition="${!!pdict.profileForm.login.password.mandatory === true}">required</isif>">
-                    <label class="form-control-label-main" for="registration-form-password">
+                    <span class="form-control-label-main">
                         <isprint value="${pdict.profileForm.login.password.label}" encoding="htmlcontent" />
-                    </label>
+                    </span>
                     <input
                         type="password"
                         class="form-control"
@@ -67,12 +67,9 @@
                 </div>
 
                 <div class="form-group <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">required</isif>">
-                    <label class="form-control-label-main d-none" for="registration-form-password-confirm">
-                        <isprint value="${pdict.profileForm.login.passwordconfirm.label}" encoding="htmlcontent" />
-                    </label>
                     <input
                         type="password"
-                        class="form-control"
+                        class="form-control registration-form-password-confirm"
                         id="registration-form-password-confirm"
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                         data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
@@ -87,14 +84,11 @@
                     <div class="invalid-feedback" id="form-password-confirm-error"></div>
                 </div>
 
-                <div class="row split-fields <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
-                    <label class="form-control-label-main pb-0 col-12" for="registration-form-fname">
+                <div class="row split-fields field-standard <isif condition="${!!pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
+                    <span class="form-control-label-main pb-0 col-12">
                         <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
-                    </label>
+                    </span>
                     <div class="form-group col-12 col-md-6 <isif condition="${!!pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
-                        <label class="form-control-label d-none" for="registration-form-lname">
-                            <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
-                        </label>
                         <input
                             type="text"
                             class="form-control"
@@ -132,9 +126,9 @@
                 </div>
 
                 <div class="form-group zip-form-group mt-0 <isif condition="${!!pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
-                    <label class="form-control-label-main" for="registration-form-postalCode">
+                    <span class="form-control-label-main">
                         <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />
-                    </label>
+                    </span>
                     <input
                         type="tel"
                         class="form-control registration-postalCode"
