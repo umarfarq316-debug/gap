@@ -95,12 +95,6 @@
     }
 }
 
-.applied-filters-chips {
-    @include media-breakpoint-down(lg) {
-        padding-top: rem-calc(8);
-    }
-}
-
 .show-more {
     .loaded-results-message {
         color: $nero;

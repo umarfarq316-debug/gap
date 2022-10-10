@@ -86,10 +86,6 @@
 }
 
 .updated-position {
-    .applied-filters {
-        margin-top: rem-calc(4);
-    }
-
     .clear-filters {
         .secondary-bar {
             padding-bottom: rem-calc(30);
@@ -230,17 +226,8 @@
         font-weight: 400;
         border: 1px solid $bright-gray;
         padding: rem-calc(3 16);
-        margin: 0 rem-calc(4);
         cursor: pointer;
         color: $tundora;
-
-        @include media-breakpoint-up(lg) {
-            margin: rem-calc(0 8 10);
-        }
-
-        &:first-of-type {
-            margin-left: 0;
-        }
     }
 
     .close {
@@ -262,29 +249,7 @@
     }
 }
 
-.updated-position .applied-filters {
-    margin-bottom: rem-calc(16);
-}
-
-.applied-filters-chips {
-    padding-left: 0;
-
-    @include media-breakpoint-down(md) {
-        width: calc(100vw - rem-calc(10));
-        overflow: auto;
-        white-space: nowrap;
-        padding-right: rem-calc(10);
-    }
-
-}
-
 @include media-breakpoint-down(md) {
-    .applied-filters-chips {
-        .selected-refinement {
-            margin: rem-calc(8 4);
-        }
-    }
-
     .clear-filters {
         .secondary-bar {
             padding-top: rem-calc(8);
@@ -336,7 +301,7 @@
         line-height: rem-calc(20);
         margin-top: 0;
         color: $gray42;
-        padding: rem-calc(0 0 24 0);
+        padding: rem-calc(0 0 16 0);
         text-align: left;
     }
 
