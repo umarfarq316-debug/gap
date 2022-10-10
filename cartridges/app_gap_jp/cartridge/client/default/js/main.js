@@ -24,6 +24,10 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./storeLocator/storeLocator"));
     processInclude(require("./checkout/customer"));
     processInclude(require("./analytics/tealium"));
+
+    processInclude(require("./thirdParty/wcdlazyLoad"));
+    processInclude(require("./thirdParty/brscrollTo"));
+    processInclude(require("./thirdParty/gapscrollTo"));
 });
 
 require("./thirdParty/bootstrap");
