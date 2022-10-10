@@ -3,6 +3,10 @@
 var debounce = require("lodash/debounce");
 var SkeletonLoader = require("../util/skeletonLoader");
 var suggestionsLoader = new SkeletonLoader(SkeletonLoader.SEARCH_SUGGESTION);
+var LazyLoad = require("vanilla-lazyload");
+var lazyInstance = new LazyLoad({
+    use_native: true
+});
 var endpoint = $(".suggestions-wrapper").data("url");
 var minChars = 1;
 var UP_KEY = 38;
@@ -149,6 +153,7 @@ function processResponse(response) {
         } else {
             $("input.search-field").removeAttr("aria-describedby");
         }
+        lazyInstance.update();
     } else {
         $suggestionsWrapper.addClass("d-none");
     }
