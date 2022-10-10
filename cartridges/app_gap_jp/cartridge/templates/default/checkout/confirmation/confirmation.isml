@@ -80,6 +80,12 @@
                                 </div>
                             </div>
                         </div>
+                        <!---Membership marketing banner--->
+                        <div class="card mt-2">
+                            <div class="card-body p-2">
+                                <iscontentasset aid="${brandHelper.getContentId("membership-marketing-banner")}"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
