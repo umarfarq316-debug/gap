@@ -229,6 +229,7 @@ footer {
 
         @include media-breakpoint-down(lg) {
             width: 100%;
+            touch-action: none;
         }
     }
 }
