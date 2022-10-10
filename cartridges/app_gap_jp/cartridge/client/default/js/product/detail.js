@@ -126,6 +126,10 @@ function initCarousel() {
             $(".pdp-main-carousel").slick("slickGoTo", index);
         });
 
+        $(".pdp-main-carousel").on("afterChange", function (event, slick, currentSlide) {
+            $(".carousel-indicators .slick-slide[data-slick-index='" + currentSlide +"']").trigger("click");
+        });
+
         if ($(".pdp-main-carousel .carousel-item").length > 1) {
             $(".pdp-main-carousel").slick({
                 infinite: false,

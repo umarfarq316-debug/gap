@@ -80,6 +80,10 @@ function addPdpSliderEvents($slider) {
         $(this).addClass("slick-highlight");
         $(".pdp-main-carousel").slick("slickGoTo", index);
     });
+
+    $(".pdp-main-carousel").on("afterChange", function (event, slick, currentSlide) {
+        $(".carousel-indicators .slick-slide[data-slick-index='" + currentSlide +"']").trigger("click");
+    });
 }
 
 module.exports = function () {
