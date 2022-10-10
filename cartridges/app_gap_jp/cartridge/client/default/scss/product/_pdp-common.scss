@@ -294,10 +294,6 @@
             margin: 0 -0.2rem;
         }
 
-        .slick-list {
-            padding: 0 1.6rem;
-        }
-
         .slick-slide {
             border: rem-calc(1) solid transparent;
 
@@ -308,6 +304,16 @@
 
         .slick-highlight {
             border: rem-calc(1) solid $tundora;
+        }
+    }
+}
+
+.pdp-carousel-modal {
+    .thumbnails {
+        .slick-list {
+            @include media-breakpoint-down(lg) {
+                padding: 0 1.6rem;
+            }
         }
     }
 }
