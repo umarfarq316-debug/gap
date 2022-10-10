@@ -12954,4 +12954,70 @@ will be back soon !!&lt;/h2&gt;&#13;
             <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="contact-us-mail-body">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;table width="580" role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
+   &lt;tr&gt;&#13;
+      &lt;td&gt;&#13;
+         &lt;p&gt;[Name]様&lt;/p&gt;&#13;
+         &lt;p&gt;[Brand_Name]にお問い合わせいただきまして、誠にありがとうございます。下記はお客様にお問い合わせ頂いた内容でございます。&lt;/p&gt;&#13;
+         &lt;p&gt;日時　[Inquiry_Date_Time]&lt;/p&gt;&#13;
+         &lt;p&gt;氏名　[KANA_Name]&lt;/p&gt;&#13;
+         &lt;p&gt;メールアドレス　[Customer_Email_Address]&lt;/p&gt;&#13;
+         &lt;p&gt;ご質問内容　[Inquiry_Topic]&lt;/p&gt;&#13;
+         &lt;table role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
+            &lt;tbody&gt;&#13;
+               &lt;tr&gt;&#13;
+                  &lt;td align="left"&gt;&#13;
+                     &lt;table width="580" role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
+                        &lt;tbody&gt;&#13;
+                           &lt;tr&gt;&#13;
+                              &lt;td&gt;&#13;
+                                     [Inquiry_Text]&#13;
+                              &lt;/td&gt;&#13;
+                           &lt;/tr&gt;&#13;
+                        &lt;/tbody&gt;&#13;
+                     &lt;/table&gt;&#13;
+                  &lt;/td&gt;&#13;
+               &lt;/tr&gt;&#13;
+            &lt;/tbody&gt;&#13;
+         &lt;/table&gt;&#13;
+      &lt;/td&gt;&#13;
+   &lt;/tr&gt;&#13;
+&lt;/table&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="contact-us-mail-footer-br">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;table role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
+    &lt;tr&gt;&#13;
+        &lt;td class="content-block" style="padding: 0"&gt;&#13;
+            &lt;p style="margin: 0"&gt;This is a placeholder for contact us mail footer, for GAP brand.&#13;
+            &lt;br&gt;Copyright (c) Banana Republic Japan K. K. All Rights Reserved&lt;/p&gt;&#13;
+        &lt;/td&gt;&#13;
+    &lt;/tr&gt;&#13;
+&lt;/table&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="contact-us-mail-footer-gap">
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;table role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
+    &lt;tr&gt;&#13;
+        &lt;td class="content-block" style="padding: 0"&gt;&#13;
+            &lt;p style="margin: 0"&gt;This is a placeholder for contact us mail footer, for GAP brand.&#13;
+            &lt;br&gt;Copyright (c) GAP Japan K. K. All Rights Reserved&lt;/p&gt;&#13;
+        &lt;/td&gt;&#13;
+    &lt;/tr&gt;&#13;
+&lt;/table&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
 </library>

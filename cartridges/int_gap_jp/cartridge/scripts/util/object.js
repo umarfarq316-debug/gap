@@ -59,7 +59,37 @@ function safeGet(obj, key) {
     return safeGetRec(obj, keys);
 }
 
+/**
+ * Deep copies all all object properties from source to target
+ *
+ * @param {Object} target The target object which should be extended
+ * @param {Object} source The object for extension
+ * @return {Object}
+ */
+function extend(target, source) {
+    var _source;
+
+    if (!target) {
+        return source;
+    }
+
+    for (var i = 1; i < arguments.length; i++) {
+        _source = arguments[i];
+        for (var prop in _source) {
+            // recurse for non-API objects
+            if (_source[prop] && "object" === typeof _source[prop] && !_source[prop].class) {
+                target[prop] = this.extend(target[prop], _source[prop]);
+            } else {
+                target[prop] = _source[prop];
+            }
+        }
+    }
+
+    return target;
+}
+
 module.exports = Object.assign((module.superModule || {}), {
     getAttributeValue: getAttributeValue,
-    safeGet: safeGet
+    safeGet: safeGet,
+    extend: extend
 });

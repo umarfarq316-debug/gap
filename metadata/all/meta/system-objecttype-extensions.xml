@@ -5880,6 +5880,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
                 <default-value>color,size,size2,fit</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="contactUsConfigs">
+                <display-name xml:lang="x-default">Contact Us Configs</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6006,6 +6012,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="tealium_env"/>
                 <attribute attribute-id="tealium_enabled_flag"/>
                 <attribute attribute-id="brandSpecificTealiumPreferences"/>
+            </attribute-group>
+            <attribute-group group-id="Contact us configs">
+                <display-name xml:lang="x-default">Contact us configs</display-name>
+                <attribute attribute-id="contactUsConfigs"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

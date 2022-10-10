@@ -1,5 +1,7 @@
 "use strict";
 
+var utils = require("../utils");
+
 /**
  * Display the returned message.
  * @param {string} data - data returned from the server's ajax call
@@ -59,6 +61,10 @@ module.exports = {
 
                     if (data.success) {
                         $(".contact-us").trigger("reset");
+                        url = utils.appendParamsToUrl(window.location.href, {
+                            submitted: "success"
+                        });
+                        window.location.href = url;
                     }
                 },
                 error: function (err) {

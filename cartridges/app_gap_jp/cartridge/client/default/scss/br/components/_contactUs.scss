@@ -24,6 +24,17 @@
             }
         }
 
+        .page-title {
+            padding: rem-calc(32 0 8);
+        }
+
+        .continue-shopping-btn {
+            font-family: $font-lynstone;
+            background: $ivory;
+            font-weight: 600;
+            letter-spacing: rem-calc(1.28);
+        }
+
         .help-links-section {
             h2 {
                 line-height: rem-calc(20);

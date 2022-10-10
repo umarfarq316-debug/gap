@@ -503,6 +503,16 @@
                 }
             }</preference>
             <preference preference-id="variationAttrOrder">color,size,size2,fit</preference>
+            <preference preference-id="contactUsConfigs">{
+                "gap": {
+                    "noreply_email": "no-reply@gap.co.jp",
+                    "contactus_email": "inquiry@gap.co.jp"
+                },
+                "br": {
+                    "noreply_email": "no-reply@bananarepublic.co.jp",
+                    "contactus_email": "inquiry@bananarepublic.co.jp"
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>

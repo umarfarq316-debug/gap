@@ -51,6 +51,7 @@
         @include media-breakpoint-down(lg) {
             font-size: rem-calc(28);
             line-height: rem-calc(40);
+            padding: rem-calc(16);
         }
 
         .contact-us-heading {
@@ -62,6 +63,10 @@
 }
 
 .contact-us-container {
+    @include media-breakpoint-down(lg) {
+        padding: 0;
+    }
+
     .contact-us-content {
         margin: 0 auto;
         width: 778px;
@@ -82,6 +87,31 @@
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
                 margin-bottom: 0;
+            }
+        }
+
+        p.page-title {
+            color: $nero;
+            padding: rem-calc(32 0 16);
+            line-height: rem-calc(24);
+            margin-bottom: 0;
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(16);
+            }
+        }
+
+        .continue-shopping-btn {
+            color: $white;
+            background: $prussian-blue;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+            width: 50%;
+            padding: rem-calc(12 0);
+            letter-spacing: rem-calc(0.32);
+
+            @include media-breakpoint-down(lg) {
+                width: 90%;
             }
         }
 
