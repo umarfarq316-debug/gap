@@ -67,7 +67,7 @@
         }
     }
 
-    .pricing-ratining-container,
+    .pricing-rating-container,
     .qty-message-container {
         display: flex;
         align-items: center;
@@ -108,6 +108,16 @@
                         bottom: 0;
                         margin: auto;
                     }
+                }
+            }
+        }
+    }
+
+    .pricing-rating-container {
+        .review-section {
+            .pwr-pdp {
+                .pr-snippet-read-and-write {
+                    display: none;
                 }
             }
         }

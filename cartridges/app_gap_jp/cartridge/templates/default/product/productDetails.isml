@@ -49,7 +49,7 @@
                         </h1>
                     </div>
 
-                    <div class="pricing-ratining-container">
+                    <div class="pricing-rating-container">
                         <!-- Prices -->
                         <div class="prices">
                             <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
