@@ -2,5 +2,12 @@
     <h1 class="cart-page-title col-lg-12 col-sm-6">
         <isprint value="${Resource.msg('title.cart','cart',null)}" />
     </h1>
-    <p class="text-right d-lg-none col-sm-6 grand-total">${Resource.msgf('cart.total.amount','cart',null, pdict.totals.grandTotal)}</p>
+    <p class="text-right d-lg-none col-sm-6 grand-total">
+        <span>
+            <isprint value="${Resource.msgf('cart.total.amount', 'cart', null, '')}" encoding="off" />
+        </span>
+        <span class="total-value">
+            <isprint value="${pdict.totals.grandTotal}" encoding="off" />
+        </span>
+    </p>
 </div>
