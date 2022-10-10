@@ -87,7 +87,7 @@ module.exports = {
     },
 
     checkJapaneseCharacters:function () {
-        $("#contact-first-name-kana").bind("keypress", checkJapaneseCharacters);
+        $("#contactFirstNameKana").bind("keypress", checkJapaneseCharacters);
     },
 
     enableTopicDropdown:function () {
