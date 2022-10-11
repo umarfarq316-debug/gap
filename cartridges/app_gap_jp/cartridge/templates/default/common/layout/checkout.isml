@@ -17,9 +17,6 @@
 <!DOCTYPE html>
 <html lang="${require('dw/util/Locale').getLocale(request.getLocale()).getLanguage()}">
     <head>
-        <!--[if gt IE 9]><!-->
-        <isinclude sf-toolkit="off" template="/common/scripts" />
-        <!--<![endif]-->
         <isinclude template="/common/htmlHead" />
         <isactivedatahead/>
     </head>
@@ -33,9 +30,6 @@
             </div>
             <isinclude template="/components/footer/checkoutFooter" />
         </div>
-        <!--[if lt IE 10]>
-            <isinclude sf-toolkit="off" template="/common/scripts" />
-        <![endif]-->
 
         <iscomment>
             hook for Marketing Cloud connector & other integration which need to inject
@@ -46,5 +40,6 @@
         ${require("dw/system/HookMgr").callHook('app.template.afterFooter', 'afterFooter', pdict) || ''}
 
         <isinclude url="${URLUtils.url('ConsentTracking-Check')}"/>
+        <isinclude sf-toolkit="off" template="/common/scripts" />
     </body>
 </html>

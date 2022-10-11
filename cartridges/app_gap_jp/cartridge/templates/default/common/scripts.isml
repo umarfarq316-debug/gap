@@ -6,3 +6,4 @@
     </isif>
     <script defer type="text/javascript" src="${script.src}" ${integrity}></script>
 </isloop>
+<isinclude template="/common/adobeFonts" />

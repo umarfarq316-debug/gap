@@ -69,8 +69,6 @@
     <meta name="google-site-verification" content="<isprint value="${currentSite.preferences.custom.GoogleVerificationTag}"/>" />
 </isif>
 
-<isinclude template="/common/adobeFonts" />
-
 <iscomment>
     hook for Marketing Cloud connector & other integration which need to inject
     logic or markup into the page header
