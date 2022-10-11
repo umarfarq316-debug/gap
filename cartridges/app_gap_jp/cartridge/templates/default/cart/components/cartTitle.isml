@@ -1,6 +1,6 @@
 <div class="container cart-title">
     <h1 class="cart-page-title col-lg-12 col-sm-6">
-        <isprint value="${Resource.msg('title.cart','cart',null)}" />
+        <isprint value="${Resource.msg('title.your.bag','cart',null)}" />
     </h1>
     <p class="text-right d-lg-none col-sm-6 grand-total">
         <span>
