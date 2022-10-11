@@ -9,7 +9,7 @@
     </a>
 </li>
 <li>
-    <a href="${URLUtils.url('Page-Show', 'cid', 'terms')}" title="${Resource.msg('link.header.banner.help.faq', 'common', null)}">
+    <a href="${URLUtils.url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid','contact-us-section-gap')}" title="${Resource.msg('link.header.banner.help.faq', 'common', null)}">
         ${Resource.msg('link.header.banner.help.faq', 'common', null)}
     </a>
 </li>
