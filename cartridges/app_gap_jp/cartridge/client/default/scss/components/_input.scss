@@ -42,6 +42,7 @@ input,
 }
 
 input:not(.reset-password),
+textarea,
 .form-control:not(.addressSelector, .quantity, .quantity-select, .reset-password) { // stylelint-disable-line
     &:not(:invalid),
     &:not(:invalid):focus {
@@ -63,6 +64,21 @@ input:not(.reset-password),
     &.is-valid:focus {
         background-image: url($icon-tick);
         border-color: $success;
+    }
+}
+
+textarea {
+    &.is-invalid,
+    &.is-invalid:focus {
+        background-repeat: no-repeat;
+        border-color: $danger;
+        background-position: right $input-height-inner-quarter center;
+    }
+
+    &.is-valid,
+    &.is-valid:focus {
+        background-repeat: no-repeat;
+        background-position: right $input-height-inner-quarter center;
     }
 }
 

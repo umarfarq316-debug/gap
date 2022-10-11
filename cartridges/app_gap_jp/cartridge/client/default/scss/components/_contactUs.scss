@@ -20,11 +20,24 @@
                 &:last-of-type {
                     a {
                         color: $tundora;
+                        pointer-events: none;
                     }
                 }
-            }  
+            }
+
+            .separator:last-of-type {
+                display: none;
+            }
         }
     }  
+}
+
+.page[data-action="ContactUs-Landing"] {
+    @include media-breakpoint-down(lg) {
+        footer {
+            margin-top: rem-calc(56);
+        }
+    }
 }
 
 .contact-us-banner {
@@ -53,12 +66,6 @@
             line-height: rem-calc(40);
             padding: rem-calc(16);
         }
-
-        .contact-us-heading {
-            @include media-breakpoint-down(lg) {
-                padding-left: rem-calc(16);
-            }
-        }
     }
 }
 
@@ -73,6 +80,7 @@
 
         @include media-breakpoint-down(lg) {
             width: 100%;
+            padding: 0 rem-calc(16);
         }
 
         .inquiry-text {
@@ -130,13 +138,21 @@
                     color: $venice-blue;
                     text-decoration: none;
                     font-weight: 500;
+                    line-height: rem-calc(24);
+                    position: relative;
+                    padding-right: rem-calc(34);
+                    display: block;
+
+                    @include media-breakpoint-up(lg) {
+                        display: inline-block;
+                    }
                 }
 
                 .svg-bg-icon-arrow-right,
                 .svg-bg-icon-arrow-right-blue {
-                    position: relative;
-                    top: rem-calc(7);
-                    left: rem-calc(25);
+                    position: absolute;
+                    top: 0;
+                    right: 0;
                 }
             }
         }
@@ -172,9 +188,9 @@
     }
     
     .form-group {
-        .form-control:not(.addressSelector):not(:invalid) { // stylelint-disable-line
-            background-image: none;
-            background: transparent;
+        .form-control.contactus-topic:disabled { // stylelint-disable-line
+            background-image: url($icon-arrow-down);
+            opacity: 0.8;
             border-color: $lavender-gray;
         }
 
@@ -183,6 +199,11 @@
             font-size: rem-calc(16);
             line-height: rem-calc(24);
             top: calc(50% - 1.2rem);
+
+            &::before,
+            span {
+                display: none;
+            }
         }
         
         input {
@@ -194,6 +215,10 @@
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
                     color: $davy;
+
+                    span {
+                        display: inline-block;
+                    }
                 }
             }
 
@@ -201,8 +226,8 @@
                 margin-bottom: 0;
 
                 + label {
-                    line-height: rem-calc(14);
-                    top: calc(50% - 1.8rem);
+                    line-height: rem-calc(20);
+                    top: calc(50% - 2.3rem);
                 }
 
                 &:focus,
@@ -357,16 +382,19 @@
             white-space: normal;
             background: transparent;
         }
+    }
 
-        textarea {
-            width: 100%;
+    textarea {
+        width: 100%;
+        padding: rem-calc(4 16);
+
+        &:active,
+        &:focus {
+            outline: 0;
+        }
+
+        &:not(.is-invalid) {
             border-color: $lavender-gray;
-            padding: rem-calc(4 16);
-
-            &:active,
-            &:focus {
-                outline: 0;
-            }
         }
     }
 

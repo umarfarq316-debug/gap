@@ -18,7 +18,7 @@ function validateForm(event) {
             event.stopPropagation();
             event.stopImmediatePropagation();
         }
-        $(this).find("input, select").each(function () {
+        $(this).find("input, select, textarea").each(function () {
             if (!this.validity.valid) {
                 $(this).trigger("invalid", this.validity);
             }
@@ -37,7 +37,7 @@ function clearForm(form) {
 }
 
 function loadInputErrorHandler($form) {
-    var formElements = $form.find("input, select");
+    var formElements = $form.find("input, select, textarea");
     $.each(formElements, function (i, $el) {
         if ($($el).hasClass("is-invalid") && !$($el).siblings(".clear-control").length) {
             if ($($el).parents(".field-standard").length) {
@@ -55,7 +55,7 @@ function loadInputErrorHandler($form) {
  */
 function checkValid(form) {
     var valid = true;
-    form.find("input, select").each(function () {
+    form.find("input, select, textarea").each(function () {
         if (!this.validity.valid) {
             valid = false;
         }
@@ -72,7 +72,7 @@ function checkValid(form) {
 
 module.exports = {
     invalid: function () {
-        $("form input, form select").on("invalid", function (e) {
+        $("form input, form select, form textarea").on("invalid", function (e) {
             e.preventDefault();
 
             if (!e.originalEvent) {
@@ -109,7 +109,7 @@ module.exports = {
             }
         });
 
-        $("form input, form select").on("valid", function (e) {
+        $("form input, form select, form textarea").on("valid", function (e) {
             e.preventDefault();
             this.setCustomValidity("");
             if (this.validity.valid) {
@@ -124,7 +124,7 @@ module.exports = {
     },
 
     blur: function () {
-        $("form").find("input, select").on("blur", function () {
+        $("form").find("input, select, textarea").on("blur", function () {
             var element = $(this);
             if (!this.validity.valid) {
                 element.trigger("invalid", this.validity);

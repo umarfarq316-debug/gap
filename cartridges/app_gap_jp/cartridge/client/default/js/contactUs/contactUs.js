@@ -74,18 +74,6 @@ module.exports = {
         });
     },
 
-    enableSubmitButton:function () {
-        $("#contact-comment").on("click", function () {
-            var button = $(".subscribe-contact-us");
-
-            if ($("input[name='brand-radio']:checked").val()) {
-                button.attr("disabled", false);
-            } else {
-                button.attr("disabled", true);
-            }
-        });
-    },
-
     checkJapaneseCharacters:function () {
         $("#contactFirstNameKana").bind("keypress", checkJapaneseCharacters);
     },
