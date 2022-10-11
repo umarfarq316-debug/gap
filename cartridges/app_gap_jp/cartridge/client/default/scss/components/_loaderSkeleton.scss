@@ -135,3 +135,155 @@
         }
     }
 }
+
+.store-locator-loader {
+    position: relative;
+    z-index: 5;
+
+    .store-loader-container {
+        margin-top: rem-calc(30);
+
+        &:first-of-type {
+            margin-top: rem-calc(10);
+        }
+
+        .md-none {
+            display: block;
+
+            @include media-breakpoint-down(lg) {
+                display: none;
+            }
+        }
+
+        .loader-group {
+            margin-top: rem-calc(15);
+
+            .lc-header {
+                .content {
+                    &:last-of-type {
+                        margin-right: rem-calc(8);
+                    }
+                }
+            }
+
+            .lc-sub-header {
+                .content {
+                    &:first-of-type {
+                        margin-top: rem-calc(-10);
+                    }
+
+                    &:last-of-type {
+                        margin-top: rem-calc(-1);
+                    }
+                } 
+            }
+
+            .align-center {
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+
+                .content {
+                    margin-right: rem-calc(10);
+                }                
+            }
+        }
+
+        div {
+            border-radius: rem-calc(5);
+        }
+
+        .lc-header,
+        .lc-sub-header,
+        .business-hours {
+            flex-direction: row;
+        }
+
+        .lc-header,
+        .lc-sub-header {
+            justify-content: space-between;
+        }
+        
+        .business-hours {
+            justify-content: flex-start;
+
+            @include media-breakpoint-down(lg) {
+                display: flex !important;
+            }
+
+            .content {
+                margin-right: rem-calc(5);
+            }
+        }
+
+        .lcw-4 {
+            width: 4%;
+        }
+
+        .lcw-6 {
+            width: 6%;
+        }
+
+        .lcw-10 {
+            width: 10%;
+        }
+
+        .lcw-15 {
+            width: 15%;
+        }
+
+        .lcw-20 {
+            width: 20%;
+        }
+
+        .lcw-25 {
+            width: 25%;
+        }
+
+        .lcw-35 {
+            width: 35%;
+        }
+
+        .lcw-60 {
+            width: 60%;
+        }
+
+        .lcw-100 {
+            width: 100%;
+        }
+
+        .lcx-10 {
+            height: rem-calc(10);
+        }
+
+        .lcx-15 {
+            height: rem-calc(15);
+        }
+
+        .lcx-20 {
+            height: rem-calc(20);
+        }
+        
+        .lcx-30 {
+            height: rem-calc(30);
+        }
+
+        .lcx-35 {
+            height: rem-calc(35);
+        }
+        
+        .content {
+            background: $grey2;
+            background: linear-gradient(110deg, $gallery 8%, $wild-sand 18%, $gallery 33%);
+            background-size: 200% 100%;
+            animation: 1.5s shine linear infinite;
+            margin: rem-calc(3 0);
+        }
+        
+        @keyframes shine {
+            to {
+                background-position-x: -200%;
+            }
+        }
+    }
+}

@@ -1,6 +1,9 @@
 /* globals google */
 "use strict";
 
+var SkeletonLoader = require("../util/skeletonLoader");
+var storesResponseLoader = new SkeletonLoader(SkeletonLoader.STORE_LOCATOR);
+
 /**
  * appends params to a url
  * @param {string} url - Original url
@@ -38,32 +41,43 @@ function maps() {
 
     var bounds = new google.maps.LatLngBounds();
 
+    var gapSvgIcon = `<svg width='24' height='30' viewBox='0 0 24 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path fill-rule='evenodd' clip-rule='evenodd'
+                d='M24 12.333C24 21.6663 12 29.6663 12 29.6663C12 29.6663 0 21.6663 0 12.333C9.87562e-08 5.70559 5.37258 0.333008 12 0.333008C18.6274 0.333008 24 5.70559 24 12.333Z'
+                fill='#002554' />
+            <path fill-rule='evenodd' clip-rule='evenodd'
+                d='M12 16.333C14.2091 16.333 16 14.5421 16 12.333C16 10.1239 14.2091 8.33301 12 8.33301C9.79086 8.33301 8 10.1239 8 12.333C8 14.5421 9.79086 16.333 12 16.333Z'
+                fill='white' />
+            </svg>`;
+    
+    var brSvgIcon = `<svg width='25' height='30' viewBox='0 0 25 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path fill-rule='evenodd' clip-rule='evenodd'
+                d='M24.5 12.333C24.5 21.6663 12.5 29.6663 12.5 29.6663C12.5 29.6663 0.5 21.6663 0.5 12.333C0.5 5.70559 5.87258 0.333008 12.5 0.333008C19.1274 0.333008 24.5 5.70559 24.5 12.333Z'
+                fill='#231F20' />
+            <path fill-rule='evenodd' clip-rule='evenodd'
+                d='M12.5 16.333C14.7091 16.333 16.5 14.5421 16.5 12.333C16.5 10.1239 14.7091 8.33301 12.5 8.33301C10.2909 8.33301 8.5 10.1239 8.5 12.333C8.5 14.5421 10.2909 16.333 12.5 16.333Z'
+                fill='white' />
+            </svg>`;
+
+    var svgIcon = $("header.gap").length ? gapSvgIcon : brSvgIcon;
+
+    var url = "data:image/svg+xml;charset=UTF-8;base64," + window.btoa(svgIcon);
+
     // Customized google map marker icon with svg format
     var markerImg = {
-        path: "M13.5,30.1460153 L16.8554555,25.5 L20.0024287,25.5 C23.039087,25.5 25.5," +
-            "23.0388955 25.5,20.0024287 L25.5,5.99757128 C25.5,2.96091298 23.0388955,0.5 " +
-            "20.0024287,0.5 L5.99757128,0.5 C2.96091298,0.5 0.5,2.96110446 0.5,5.99757128 " +
-            "L0.5,20.0024287 C0.5,23.039087 2.96110446,25.5 5.99757128,25.5 L10.1445445," +
-            "25.5 L13.5,30.1460153 Z",
-        fillColor: "#0070d2",
-        fillOpacity: 1,
-        scale: 1.1,
-        strokeColor: "white",
-        strokeWeight: 1,
+        url: url,
         anchor: new google.maps.Point(13, 30),
         labelOrigin: new google.maps.Point(12, 12)
     };
 
     Object.keys(mapdiv).forEach(function (key) {
         var item = mapdiv[key];
-        var lable = parseInt(key, 10) + 1;
         var storeLocation = new google.maps.LatLng(item.latitude, item.longitude);
         var marker = new google.maps.Marker({
             position: storeLocation,
             map: map,
             title: item.name,
-            icon: markerImg,
-            label: { text: lable.toString(), color: "white", fontSize: "16px" }
+            icon: markerImg
         });
 
         marker.addListener("click", function () {
@@ -113,6 +127,11 @@ function updateStoresResults(data) {
     if (data.storesResultsHtml) {
         $resultsDiv.append(data.storesResultsHtml);
     }
+
+    $(".store-phone-number").text(function (i, text) { // format phone number
+        return text.replace(/(\d{2})(\d{4})(\d{4})/, "$1-$2-$3");
+    });
+
     currentHours ();
 }
 
@@ -125,12 +144,27 @@ function search(element) {
     var geocoder = new google.maps.Geocoder();
     var $form = element.closest(".store-locator");
     var searchKeyWord = $form.find("[name='postalCode']").val();
+
+    if (!searchKeyWord) {
+        $("form.store-locator input").addClass("is-invalid");
+        $("#store-postal-code-error").text("Please enter keyword").show();
+
+        return;
+    } else {
+        $("#store-postal-code-error").hide();
+        $("form.store-locator input").removeClass("is-invalid");
+    }
+
+    storesResponseLoader($(".loader-content")).start();
+
     geocoder.geocode({
         "address" : searchKeyWord
     }, function (results, status) {
-        var dialog = element.closest(".in-store-inventory-dialog");
-        var spinner = dialog.length ? dialog.spinner() : $.spinner();
-        spinner.start();
+        // stop loader if no result found.
+        if (!results) {
+            storesResponseLoader($(".loader-content")).stop();
+        }
+
         var radius = $(".results").data("radius");
         var url = $form.attr("action");
         var payload = $form.is("form") ? $form.serialize() : { postalCode: $form.find("[name='postalCode']").val() };
@@ -147,7 +181,7 @@ function search(element) {
                 data: payload,
                 dataType: "json",
                 success: function (data) {
-                    spinner.stop();
+                    storesResponseLoader($(".loader-content")).stop();
                     updateStoresResults(data);
                     $(".select-store").prop("disabled", true);
                 }
@@ -164,10 +198,17 @@ function currentHours() {
     var Weekdays = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
     var now = new Date();
     var currentDay = Weekdays[now.getDay()]; //eslint-disable-line
+    var matcher = new RegExp(`\\b${currentDay}\\b`, "gi");
     $(".store-detail-card").each(function () {
-        // note to create a function to get the data from div and replace it with today
-        console.log(currentDay);
+        var $thisHours = $(this).find(".office-hours." + currentDay).text();
+        $(this).find(".today-business-hours-time").text($thisHours.replace(matcher, ""));
     });
+}
+
+// Updates the reset button
+function updateResetButton() {
+    var action = $(".store-search-input").val() !== "" ? "removeClass" : "addClass";
+    $(".btn-search-reset")[action]("d-none");
 }
 
 module.exports = {
@@ -221,6 +262,21 @@ module.exports = {
         $(".store-locator-container .btn-storelocator-search[type='button']").click(function (e) {
             e.preventDefault();
             search($(this));
+        });
+        $("form .store-search-input").on("blur", function () {
+            search($(this));
+        });
+    },
+
+    ResetSearch: function () {
+        $("input.store-search-input").on("keyup", function () {
+            updateResetButton();
+        });
+
+        $(".btn-search-reset").on("click", function (e) {
+            e.preventDefault();
+            $("input.store-search-input").val("");
+            updateResetButton();
         });
     },
 

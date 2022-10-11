@@ -24,4 +24,8 @@ Object.defineProperty(SkeletonLoader, "SEARCH_SUGGESTION", {
     get: function () { return "SearchSuggestion"; }
 });
 
+Object.defineProperty(SkeletonLoader, "STORE_LOCATOR", {
+    get: function () { return "StoreLocator"; }
+});
+
 module.exports = SkeletonLoader;

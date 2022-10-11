@@ -1,0 +1,92 @@
+div.store-locator-page {
+    .store-locator-container-left {
+        .store-locator-title {
+            color: $ivory;
+        }
+    }
+
+    .store-locator-container {
+        .search-form {
+            .card-body {
+                .search-bar {
+                    border: solid rem-calc(0.1) $tundora;
+                }
+
+                .store-search-input {
+                    color: $tundora;
+                }
+
+                .detect-location {
+                    color: $ivory;
+
+                    &::before {
+                        background-image: url($icon-store-location-br);
+                    }
+                }
+            }
+        }
+
+        .results-card {
+            .card-body {
+                h2 {
+                    color: $ivory;
+                }
+            }
+
+            .store-locator-no-results {
+                .no-result-title {
+                    font-weight: 600;
+                }
+
+                .no-result-link {
+                    color: $onyx;
+                }
+            }
+        }
+    }
+}
+
+div.store-detail-card.card-body {
+    .store-details {
+        .distance {
+            .icon-map {
+                width: 2.5rem;
+                background-image: url($icon-map-br);
+            }
+        }
+
+        .store-phone span {
+            color: $scorpion;
+        }
+
+        .store-hours {
+            .office-hours {
+                color: $ivory;
+            }
+        }
+
+        .products-details {
+            color: $onyx;
+        }
+
+        .store-pecial-hours {
+            color: $ivory;
+        }
+
+        .store-buttons {
+            .view-store-details {
+                display: none;
+            }
+
+            .get-direction {
+                color: $ivory;
+                border: solid rem-calc(0.1) $ivory;
+                border-radius: rem-calc(4);
+
+                &::after {
+                    background-image: url($icon-map-no-fill-br);
+                }
+            }
+        }
+    }
+}

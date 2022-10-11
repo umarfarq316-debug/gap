@@ -1,15 +1,26 @@
-<div class="container store-locator-container">
+<div class="store-locator-container">
     <div class="row">
         <div class="${pdict.horizontalView === 'true' ? 'col-sm-6 d-flex align-items-start flex-column' : 'col-sm-12'}">
             <div class="card search-form">
                 <isinclude template="storeLocator/storeLocatorFields" />
             </div>
         </div>
+        <div class="loader-content"></div>
 
         <div class="${pdict.horizontalView === 'true' ? 'col-sm-6' : 'col-sm-12'}">
             <div class="card results-card">
                 <div class="card-body">
-                    <p class="text-center store-locator-no-results d-none">${Resource.msg('error.no.results','storeLocator',null)}</p>
+                    <div class="store-locator-no-results d-none">
+                        <p class="no-result-title">
+                            <isprint value="${Resource.msg('error.no.results.title','storeLocator',null)}" encoding="off" />
+                        </p>
+                        <p class="store-locator-no-results no-result-content">
+                            <isprint value="${Resource.msg('error.no.results.content','storeLocator',null)}" encoding="off" />
+                        </p>
+                        <p class="store-locator-no-results no-result-link">
+                            <isprint value="${Resource.msg('error.no.results.stores','storeLocator',null)}" encoding="off" />
+                        </p>
+                    </div>
 
                     <div class="results striped" data-search-key="${JSON.stringify(pdict.stores.searchKey)}" data-radius="${pdict.stores.radius}" data-has-results="${pdict.stores.stores.length > 0}">
                         <isinclude template="storeLocator/storeLocatorResults" />
