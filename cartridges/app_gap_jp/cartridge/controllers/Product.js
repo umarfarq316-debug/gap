@@ -78,9 +78,11 @@ server.append("Show", function (req, res, next) {
         viewData.colorSwatches = {
             groups: variationUtils.getColorAttrGroupsByPrice(viewData.product),
             selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
-                return attr.values ? attr.values.find(function (value) {
-                    return value.selected;
-                }) : false;
+                if (attr.attributeId === "color") {
+                    return attr.values ? attr.values.find(function (value) {
+                        return value.selected;
+                    }) : false;
+                }
             }) : ""
         };
     }
@@ -107,9 +109,11 @@ server.append("Variation", function (req, res, next) {
 
     if (viewData.product && viewData.product.variationAttributes) {
         viewData.product.selectedColor = viewData.product.variationAttributes.find(function (attr) {
-            return attr.values.find(function (value) {
-                return value.selected;
-            });
+            if (attr.attributeId === "color") {
+                return attr.values.find(function (value) {
+                    return value.selected;
+                });
+            }
         });
     }
 
