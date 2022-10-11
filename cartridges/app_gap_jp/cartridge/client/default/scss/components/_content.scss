@@ -21,6 +21,10 @@
         .svg-icon {
             height: auto;
         }
+
+        .breadcrumb-item:last-of-type {
+            pointer-events: none;
+        }
     }
 
     .page-title {
