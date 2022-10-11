@@ -150,11 +150,11 @@ function getChargesAndPayment(order) {
     try {
         return {
             SummaryOfCharges: {
-                SubTotal: formatUtil.formatMoneyValue(order.totalNetPrice),
+                SubTotal: formatUtil.formatMoneyValue(order.merchandizeTotalPrice),
                 TaxTotal: formatUtil.formatMoneyValue(order.totalTax),
                 Total: formatUtil.formatMoneyValue(order.totalGrossPrice),
                 ShippingHandling: formatUtil.formatMoneyValue(order.shippingTotalGrossPrice),
-                PromoTotal: getPromoTotal(order.getPriceAdjustments())
+                PromoTotal: getPromoTotal(order)
             },
             PaymentDetails: {
                 Payments: getPayments(order.getPaymentInstruments().toArray())
@@ -168,13 +168,25 @@ function getChargesAndPayment(order) {
 }
 
 // Gets the total amount of applied promotion
-function getPromoTotal(priceAdjustments) {
-    var promoTotal = 0;
+function getPromoTotal(lineItemCtnr) {
+    var Order = require("dw/order/Order");
+    var allLineItems = lineItemCtnr instanceof Order ? lineItemCtnr.getAllProductLineItems().toArray() : [lineItemCtnr];
 
+    var promoTotal = 0;
     try {
-        priceAdjustments.toArray().forEach(function (priceAdjustment) {
-            promoTotal += Math.abs(priceAdjustment.getPriceValue());
-        });
+
+        for (var lineItem of allLineItems) {
+            var proratedPriceAdjustmentPrices = lineItem.getProratedPriceAdjustmentPrices();
+
+            if (proratedPriceAdjustmentPrices != null && proratedPriceAdjustmentPrices.length > 0) {
+                var proratedPriceAdjustments = proratedPriceAdjustmentPrices.keySet().toArray();
+
+                for (var pa of proratedPriceAdjustments) {
+                    var adjustedDiscountAmount = proratedPriceAdjustmentPrices.get(pa);
+                    promoTotal += Math.abs(adjustedDiscountAmount.value);
+                }
+            }
+        }
     } catch (error) {
         Logger.error(error.stack + " : " + error.message);
     }
@@ -251,7 +263,7 @@ function getProductLines(order) {
                     ItemDescription: lineDesc,
                     ItemColor: colorValue.substring(0, 100),
                     ItemSkuNumber: pli.getProductID(),
-                    PromoValue: getPromoTotal(pli.getPriceAdjustments()),
+                    PromoValue: getPromoTotal(pli),
                     ListedPrice: formatUtil.formatMoneyValue(unitStandardPrice),
                     ActualPrice: formatUtil.formatMoneyValue(unitSalePrice),
                     ShipMethod: shipment.shippingMethod.displayName,
