@@ -58,7 +58,7 @@
                 font-weight: 500;
 
                 @include media-breakpoint-up(lg) {
-                    color: $nero;
+                    font-weight: 400;
                 }
             }
         }
