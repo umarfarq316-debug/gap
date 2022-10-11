@@ -164,7 +164,6 @@ module.exports = {
             addressLine2 : addressForm.address2.value || "",
             cityName : addressForm.city.value || "",
             postalCode : addressForm.postalCode.value || "",
-            stateProvinceCode: addressHelper.getPrefectureCode(addressForm),
             countryCode : addressForm.country.value.toUpperCase()
                 || Site.getCustomPreferenceValue("countryCode").value
         } : {};
