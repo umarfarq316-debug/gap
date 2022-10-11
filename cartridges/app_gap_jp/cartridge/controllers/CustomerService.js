@@ -109,6 +109,9 @@ server.get("ShowContent", function (req, res, next) {
                     {
                         htmlValue: Resource.msg("breadcrumb.customer.service", "customerService", null),
                         url: landingUrl
+                    },
+                    {
+                        htmlValue: content.name
                     }
                 ],
             });
