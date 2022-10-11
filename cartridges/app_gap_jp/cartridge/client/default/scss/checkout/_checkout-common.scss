@@ -473,6 +473,12 @@
 }
 
 .checkout-page {
+    .maincontent {
+        @include media-breakpoint-down(lg) {
+            width: 100%;
+        }
+    }
+
     .card {
         @include media-breakpoint-down(lg) {
             margin: rem-calc(16);

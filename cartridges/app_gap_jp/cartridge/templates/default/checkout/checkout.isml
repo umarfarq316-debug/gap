@@ -16,7 +16,7 @@
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
         <isinclude template="reporting/reportingUrls" />
     </isif>
-    <div class="row d-sm-none contain order-summary-header">
+    <div class="row d-lg-none contain order-summary-header">
         <div class="col-12 order-summary-main">
             <div class="col-6 card-header order-summary-title">
                 <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
@@ -43,7 +43,7 @@
     </div>
     <div id="checkout-main" class="container contain g-0 data-checkout-stage <isif condition="${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1}">multi-ship</isif>" data-customer-type="${pdict.customer.registeredUser ? "registered" : "guest"}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https("CheckoutServices-Get")}">
         <div class="row container-main">
-            <div class="col-sm-8 g-0 checkout-container">
+            <div class="col-lg-8 g-0 checkout-container">
                 <!---EFO scripts--->
                 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
                 <isif condition="${!!preferences.getValue('efoConfigs')}">
@@ -163,7 +163,7 @@
             <!----------------------------------------------------------------------------------->
             <!-- Order Totals, Details and Summary -->
             <!----------------------------------------------------------------------------------->
-            <div class="col-sm-4 summary">
+            <div class="col-lg-4 summary">
 
                 <div class="card">
                     <div class="card-header order-summary-heading">
