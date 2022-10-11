@@ -4590,7 +4590,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
 		&lt;/h6&gt;&#13;
 		&lt;div class="collapse" id="brand"&gt;&#13;
 			&lt;ul&gt;&#13;
-				&lt;li title="Store locator"&gt;&lt;a href=""&gt;店舗検索&lt;/a&gt;&#13;
+				&lt;li title="Store locator"&gt;&lt;a href="$url('Stores-Find')$"&gt;店舗検索&lt;/a&gt;&#13;
 &#13;
 				&lt;/li&gt;&#13;
 				&lt;li title="Banana Republic news"&gt;&lt;a href=""&gt;バナナ・リパブリック ニュース&lt;/a&gt;&#13;
@@ -7179,6 +7179,9 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
     &lt;a href="$url('Page-Show', 'cid', 'return-policy')$" class="dropdown-link" role="button"&gt;返品規則&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
+    &lt;a class="dropdown-link" href="$httpsURL('Stores-Find')$" role="button"&gt;ストア検索&lt;/a&gt;&#13;
+&lt;/li&gt;&#13;
+&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
     &lt;a href="$httpsURL('Login-Logout')$" class="dropdown-link" role="button"&gt;ログアウト&lt;/a&gt;&#13;
 &lt;/li&gt;</custom-attribute>
         </custom-attributes>
@@ -7212,6 +7215,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
 	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'customer-support')$" role="button"&gt;顧客サポート&lt;/a&gt;&lt;/li&gt;&#13;
 	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'shopping-guide')$" role="button"&gt;ショッピングガイド&lt;/a&gt;&lt;/li&gt;&#13;
 	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'return-policy')$" role="button"&gt;返品規則&lt;/a&gt;&lt;/li&gt;&#13;
+        &lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Stores-Find')$" role="button"&gt;ストア検索&lt;/a&gt;&lt;/li&gt;&#13;
 	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$httpsURL('Login-Logout')$" role="button"&gt;ログアウト&lt;/a&gt;&lt;/li&gt;&#13;
 &lt;/ul&gt;</custom-attribute>
         </custom-attributes>
@@ -7243,6 +7247,9 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
     &lt;a href="$url('Page-Show', 'cid', 'return-policy')$" class="dropdown-link" role="button"&gt;返品規則&lt;/a&gt;&#13;
+&lt;/li&gt;&#13;
+&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
+    &lt;a class="dropdown-link" href="$httpsURL('Stores-Find')$" role="button"&gt;ストア検索&lt;/a&gt;&#13;
 &lt;/li&gt;</custom-attribute>
         </custom-attributes>
     </content>
@@ -7273,6 +7280,9 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
     &lt;a href="$url('Page-Show', 'cid', 'return-policy')$" class="dropdown-link" role="button"&gt;返品規則&lt;/a&gt;&#13;
+&lt;/li&gt;&#13;
+&lt;li class="dropdown-item" role="menuitem"&gt;&#13;
+    &lt;a class="dropdown-link" href="$httpsURL('Stores-Find')$" role="button"&gt;ストア検索&lt;/a&gt;&#13;
 &lt;/li&gt;</custom-attribute>
         </custom-attributes>
     </content>
