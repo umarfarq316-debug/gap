@@ -2,6 +2,9 @@
 <isset name="hasEmbeddedBonusProducts" value="${lineItem.bonusProductLineItemUUID === 'bonus'}"  scope="page"/>
 <isset name="bonusproductlineitem" value="${hasEmbeddedBonusProducts ? 'bonus-product-line-item' : ''}" scope="page"/>
 <isset name="bonuslineitemrow" value="${hasEmbeddedBonusProducts ? 'bonus-line-item-row' : ''}" scope="page"/>
+<isset name="productHelpers" value="${require('*/cartridge/scripts/helpers/productHelpers')}" scope="page"/>
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
 
 <div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
@@ -33,7 +36,7 @@
 
                     <div class="item-attributes d-flex flex-column">
                         <p class="line-item-name">
-                            <a href="${lineItem.pdpUrl}">${lineItem.productName}</a>
+                            <a href="${lineItem.brand == activeBrandID ? lineItem.pdpUrl :productHelpers.generateBrandSpecificProductUrl(lineItem)}">${lineItem.productName}</a>
                         </p>
                         <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
                             <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">

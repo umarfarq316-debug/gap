@@ -4,6 +4,7 @@ var ProductVariationModel = require("dw/catalog/ProductVariationModel");
 
 var base = module.superModule;
 var Logger = require("dw/system/Logger");
+var Site = require("dw/system/Site");
 
 // Range price calculation for variation products
 function getRangePrice(product) {
@@ -34,7 +35,6 @@ base.getCustomAttribute = function (product, attr) {
 // to get the carouselObject when if we have the video custom attribute or else it will be images
 base.getCarouselObject = function (req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
-    var Site = require("dw/system/Site");
     var ProductMgr = require("dw/catalog/ProductMgr");
 
     var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
@@ -379,6 +379,30 @@ base.sortedVariationAttributes = function (variationAttributes) {
     });
 
     return variationAttributes;
+};
+
+base.generateBrandSpecificProductUrl = function (lineItem) {
+    var URLUtils = require("dw/web/URLUtils");
+    var Resource = require("dw/web/Resource");
+
+    var enableBrandSwitchByHostname = Site.current.preferences.custom.enableBrandSwitchByHostname;
+    var gapHostName = Site.current.preferences.custom.gapHostName;
+    var brHostName = Site.current.preferences.custom.brHostName;
+    var gapBrandName = Resource.msg("global.brand.gap", "common", null);
+    var url = URLUtils.url("Product-Show", "pid", lineItem.id);
+
+    if (!enableBrandSwitchByHostname) {
+        url.append("brand", lineItem.brand);
+    }
+
+    var brandUrl;
+    if (lineItem.brand == gapBrandName) {
+        brandUrl =  URLUtils.sessionRedirect(gapHostName, url).toString();
+    } else {
+        brandUrl =  URLUtils.sessionRedirect(brHostName, url).toString();
+    }
+
+    return brandUrl;
 };
 
 module.exports = base;
