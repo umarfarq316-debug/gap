@@ -1,0 +1,14 @@
+<isset name="store" value="${pdict.store}" scope="page"/>
+<div class="store-details" data-store-id="${store.ID}">
+    <div class="store-name">
+        <isprint value="${store.name}"/>
+    </div>
+    <div class="store-phone">
+        <isif condition="${store.phone}">
+            <i class="fa fa-phone" aria-hidden="true"></i>
+            <span class="store-phone-number">
+                <isprint value="${store.phone}" encoding="on" />
+            </span>
+        </isif>
+    </div>
+</div>
