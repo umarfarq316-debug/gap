@@ -1,18 +1,20 @@
 <span class="price-block">
     <isset name="finalOrigPrice" value="${price}" scope="page" />
-    <isset name="temporaryDiscount" value="${price.promotionPriceAvailable}" scope="page" />
+    <isset name="temporaryDiscount" value="${price ? price.promotionPriceAvailable : null}" scope="page" />
     <isif condition="${temporaryDiscount}">
         <span class="text-color-red now-label">
             ${Resource.msg('label.just.price', 'pricing', null)}
         </span>
     </isif>
-    <isset name="price" value="${finalOrigPrice.sales}" scope="page" />
-    <span class="sales ${finalOrigPrice.list !== null ? 'text-color-red' : ''}">
-        <span class="price-value" content="${price.decimalPrice}">
-            <isinclude template="/product/components/pricing/formatted" />
-        </span>
+    <isset name="price" value="${finalOrigPrice ? finalOrigPrice.sales : null}" scope="page" />
+    <span class="sales ${finalOrigPrice && finalOrigPrice.list !== null ? 'text-color-red' : ''}">
+        <isif condition="${price}">
+            <span class="price-value" content="${price ? price.decimalPrice : ''}">
+                <isinclude template="/product/components/pricing/formatted" />
+            </span>
+        </isif>
     </span>
-    <isif condition="${finalOrigPrice.list !== null}">
+    <isif condition="${finalOrigPrice && finalOrigPrice.list !== null}">
         <isif condition="${temporaryDiscount}">
             <iscomment>to display price when is br product and the showOldprice is enabled </iscomment>
             <isif condition="${!pdict.isBrProduct || (pdict.isBrProduct && pdict.showOldPrice)}">

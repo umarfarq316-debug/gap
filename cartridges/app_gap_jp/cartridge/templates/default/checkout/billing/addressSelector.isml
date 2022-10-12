@@ -14,7 +14,7 @@
             >
             ${Resource.msg('msg.new.address', 'checkout', null)}
         </option>
-    <iselse >
+    <iselseif condition="${!empty(billingAddress)}">
         <option value="manual-entry"
             data-first-name="${billingAddress.firstName||''}"
             data-last-name="${billingAddress.lastName||''}"

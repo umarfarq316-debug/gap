@@ -156,51 +156,55 @@ function getLogMessageForSaveUserProfileService(profile) {
 function filterLogMessageByService(msg, serviceName) {
     var APIConstants = require("*/cartridge/scripts/APIConstants");
 
-    var msgObj = JSONHelper.parse(msg);
+    try {
+        var msgObj = JSON.parse(msg);
+    } catch (e) {} // eslint-disable-line no-empty
 
-    switch (serviceName) {
-        case APIConstants.ADDRESS_GET_SERVICE:
-            // Filters response object for get address service
-            if (msgObj && msgObj.firstName) {
-                return getLogMessageForGetAddressService(msgObj);
-            }
+    if (msgObj) {
+        switch (serviceName) {
+            case APIConstants.ADDRESS_GET_SERVICE:
+                // Filters response object for get address service
+                if (msgObj.firstName) {
+                    return getLogMessageForGetAddressService(msgObj);
+                }
 
-            break;
-        case APIConstants.ADDRESSES_GET_SERVICE:
-            // Filters response object for get addresses service
-            if (msgObj.length > 0 && msgObj[0].firstName) {
-                return getLogMessageForGetAddressesService(msgObj);
-            }
+                break;
+            case APIConstants.ADDRESSES_GET_SERVICE:
+                // Filters response object for get addresses service
+                if (msgObj.length > 0 && msgObj[0].firstName) {
+                    return getLogMessageForGetAddressesService(msgObj);
+                }
 
-            break;
-        case APIConstants.ADDRESS_POST_SERVICE:
-            // Filters request and response object for save address service
-            if (msgObj && !empty(msgObj.firstName)) {
-                return getLogMessageForSaveAddressService(msgObj);
-            }
+                break;
+            case APIConstants.ADDRESS_POST_SERVICE:
+                // Filters request and response object for save address service
+                if (!empty(msgObj.firstName)) {
+                    return getLogMessageForSaveAddressService(msgObj);
+                }
 
-            break;
-        case APIConstants.ADDRESS_UPDATE_SERVICE:
-            // Filters request and response object for update address service
-            if (msgObj && !empty(msgObj.firstName)) {
-                return getLogMessageForUpdateAddressService(msgObj);
-            }
+                break;
+            case APIConstants.ADDRESS_UPDATE_SERVICE:
+                // Filters request and response object for update address service
+                if (!empty(msgObj.firstName)) {
+                    return getLogMessageForUpdateAddressService(msgObj);
+                }
 
-            break;
-        case APIConstants.CC_SAVE_SERVICE:
-            // Filters request and response object for save credit card service
-            if (msgObj && !empty(msgObj.lastFourDigits)) {
-                return getLogMessageForSaveCreditCardService(msgObj);
-            }
+                break;
+            case APIConstants.CC_SAVE_SERVICE:
+                // Filters request and response object for save credit card service
+                if (!empty(msgObj.lastFourDigits)) {
+                    return getLogMessageForSaveCreditCardService(msgObj);
+                }
 
-            break;
-        case APIConstants.CUSTOMER_POST_SERVICE:
-            // Filters request and response object for save user profile service
-            if (msgObj && !empty(msgObj.firstName)) {
-                return getLogMessageForSaveUserProfileService(msgObj);
-            }
+                break;
+            case APIConstants.CUSTOMER_POST_SERVICE:
+                // Filters request and response object for save user profile service
+                if (!empty(msgObj.firstName)) {
+                    return getLogMessageForSaveUserProfileService(msgObj);
+                }
 
-            break;
+                break;
+        }
     }
 
     return msg;

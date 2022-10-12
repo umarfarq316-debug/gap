@@ -45,7 +45,7 @@
                 <div class="form-group custom-control custom-radio saved-payment-custom-group">
                     <input type="radio" class="custom-control-input saved-payment-custom-input" id="activeCreditCard" value="true" checked>
                     <label class="custom-control-label saved-payment-custom-control-label" for="activeCreditCard">
-                        <isprint value="${creditFields.saveCard.label}" encoding="off" />
+                        <isprint value="${(typeof creditFields !== 'undefined' && !empty(creditFields)) ? creditFields.saveCard.label : ''}" encoding="off" />
                     </label>
                 </div>
                 <div class="saved-credit-card-type">

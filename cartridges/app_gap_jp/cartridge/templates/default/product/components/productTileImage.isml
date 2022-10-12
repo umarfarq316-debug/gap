@@ -3,10 +3,10 @@
     <a href="${pdict.urls.product}">
         <ispicture
             p_img_class="${'tile-image'}"
-            p_src="${product.images['hi-res'][0].url}"
+            p_src="${product.images ? product.images['hi-res'][0].url : ''}"
             p_img_type="${'productTile'}"
             p_alt="${product.productName}"
-            p_title="${product.images['hi-res'][0].title}"
+            p_title="${product.images ? product.images['hi-res'][0].title : ''}"
         />
     </a>
     <isif condition="${pdict.display.showQuickView !== false}">
