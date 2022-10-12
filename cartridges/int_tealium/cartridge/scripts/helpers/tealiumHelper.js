@@ -412,8 +412,9 @@ function buildDataLayer(httpParameterMap) {
                     var listPrice, unitMarkdownAmount, lineMarkdownAmount;
 
                     var priceModel = productModel.price;
+
                     if (productModel && dl.page_type == "ShoppingBag") {
-                        listPrice = new Money((priceModel.list ? priceModel.list.value : 0), session.currency.currencyCode);
+                        listPrice = new Money((priceModel.list ? priceModel.list.value : (priceModel.sales.value || 0)), session.currency.currencyCode);
                         unitMarkdownAmount = listPrice.subtract(lineItem.basePrice);
                         lineMarkdownAmount = unitMarkdownAmount.multiply(lineItem.quantityValue);
 
@@ -422,7 +423,7 @@ function buildDataLayer(httpParameterMap) {
                     }
 
                     if (productModel && dl.page_type == "OrderConfirmation") {
-                        listPrice = new Money((priceModel.list ? priceModel.list.value : 0), session.currency.currencyCode);
+                        listPrice = new Money((priceModel.list ? priceModel.list.value : (priceModel.sales.value || 0)), session.currency.currencyCode);
                         unitMarkdownAmount = listPrice.subtract(lineItem.basePrice);
                         lineMarkdownAmount = unitMarkdownAmount.multiply(lineItem.quantityValue);
 
