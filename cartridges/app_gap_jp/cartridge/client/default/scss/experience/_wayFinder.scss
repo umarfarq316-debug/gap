@@ -101,23 +101,61 @@
 }
 
 .way-finder-block-6 {
-    figure {
-        overflow: hidden;
+    .photo-tile {
+        position: relative;
 
-        img {
-            transition: transform 0.5s;
-
-            &:hover {
+        &:hover {
+            img {
                 transform: scale(1.25);
             }
         }
     }
 
-    a {
-        text-decoration: none;
+    figure {
+        overflow: hidden;
 
-        &:hover {
-            text-decoration: underline;
+        img {
+            transition: transform 0.5s;
+        }
+    }
+
+    .title {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        a {
+            @include media-breakpoint-up(lg) {
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+.homepage-br {
+    .way-finder-block-6 {
+        .title {
+            position: static;
+            padding-top: 0.4rem;
+
+            @include media-breakpoint-up(lg) {
+                padding-top: 1.6rem;
+            }
+
+            a {
+                @include media-breakpoint-down(lg) {
+                    text-decoration: none;
+                }
+            }
         }
     }
 }

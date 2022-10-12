@@ -1,8 +1,8 @@
-<div class="photo-tile-container  way-finder-block-6">
+<div class="photo-tile-container way-finder-block-6">
     <div class="container">
         <div class="row m-0 px-3">
             <isloop items="${pdict.items}" var="item" >
-                <div class="col-6 col-lg-3 pb-0 pt-3 py-lg-3 px-0">
+                <div class="col-6 col-lg-3 pb-0 pt-3 py-lg-3 px-0 photo-tile">
                     <figure class="photo-tile-figure m-0">
                         <picture>
                             <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
@@ -16,7 +16,7 @@
                             />
                         </picture>
                     </figure>
-                    <div class="pt-0-5 pt-lg-2 text-center">
+                    <div class="title text-center">
                         <h5>
                             <a class="fw-normal" href="${item.linkUrl}">
                                 <isprint value="${item.imageTitle}" encoding="off" />
