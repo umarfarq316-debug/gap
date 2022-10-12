@@ -44,7 +44,7 @@
                                                 <isprint value="${Resource.msgf("order.product.qty", "order", null)}" encoding="on" />
                                             </span>
                                             <span class="attribute-value">
-                                                <isprint value="${item.qty}" encoding="on" />
+                                                <isprint value="${item.qty.toFixed()}" encoding="on" />
                                             </span>
                                         </div>
                                         <div class="product-price-wrapper">

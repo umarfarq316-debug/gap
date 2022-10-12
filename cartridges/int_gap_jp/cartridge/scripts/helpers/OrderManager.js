@@ -193,19 +193,25 @@ OrderManager.prototype = {
         var lineNumber = 1; //initial value
 
         for (var pli of this.dwAllProductLines) {
-            var productLine = {};
-            productLine.lineNumber = lineNumber;
-            productLine.orderedQuantity = pli.quantityValue;
-            productLine.intentionalBackorder = false; // true for backorder. Setting it to default for OMS API
-            productLine.eligibleReturnLocationCode = this.orderAttrs.ELIGIBLE_RETURN_LOCATION;
-            productLine.parentLine = false;
+            var proratedLineCharges = this.getProratedLineCharges(pli);
+            var quantities = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
 
-            productLine.product = this.getProductInfo(pli);
+            for (var i = 0; i < quantities; i++) {
+                var productLine = {};
+                var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
+                productLine.lineNumber = lineNumber;
+                productLine.orderedQuantity = 1;
+                productLine.intentionalBackorder = false; // true for backorder. Setting it to default for OMS API
+                productLine.eligibleReturnLocationCode = this.orderAttrs.ELIGIBLE_RETURN_LOCATION;
+                productLine.parentLine = false;
 
-            productLine.linePriceInfo = this.getLinePriceInfo(pli);
+                productLine.product = this.getProductInfo(pli);
 
-            productLines.push(productLine);
-            lineNumber++;
+                productLine.linePriceInfo = this.getLinePriceInfo(pli, proratedLineCharge);
+
+                productLines.push(productLine);
+                lineNumber++;
+            }
         }
 
         return productLines;
@@ -270,7 +276,7 @@ OrderManager.prototype = {
      * @param {dw.order.ProductLineItem} pli
      * @returns {Object}
      */
-    getLinePriceInfo: function (pli) {
+    getLinePriceInfo: function (pli, proratedLineCharge) {
         try {
             var currencyCode = this.dwOrder.getCurrencyCode();
 
@@ -301,9 +307,8 @@ OrderManager.prototype = {
                     break;
             }
 
-            var lineCharge = this.getLineCharge(pli);
-            var currentPriceValue = Math.floor(pli.price.decimalValue.multiply(100) / pli.quantityValue) / 100;
-            var unitTax = Math.floor(pli.getTax().decimalValue.multiply(100) / pli.quantityValue) / 100;
+            var currentPriceValue = proratedLineCharge.currentPrice;
+            var unitTax = proratedLineCharge.tax;
             var uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
             var taxAmount = new Money(unitTax, currencyCode);
             var currentPrice = new Money(currentPriceValue, currencyCode);
@@ -313,7 +318,7 @@ OrderManager.prototype = {
                 currentPrice: formatUtil.formatMoneyValue(currentPrice),
                 retailPrice: unitSalePrice ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
                 currentPriceType: priceType,
-                lineCharge: lineCharge,
+                lineCharge: proratedLineCharge.lineCharges,
                 lineTax: [{
                     chargeCategory: this.pricingAttr.CHARGE_CATEGORY_PRICE,
                     chargeName: this.pricingAttr.CHARGE_CATEGORY_PRICE,
@@ -341,8 +346,9 @@ OrderManager.prototype = {
      * @param {dw.order.ProductLineItem} lineItem
      * @returns {Object}
      */
-    getLineCharge: function (lineItem) {
-        var lineCharges = [];
+    getProratedLineCharges: function (lineItem) {
+        var proratedLineCharges = [];
+
         var currencyCode = this.dwOrder.getCurrencyCode();
         var quantity = lineItem.quantityValue;
 
@@ -369,77 +375,92 @@ OrderManager.prototype = {
             }
         }
 
+        var priceItem = Math.floor(lineItem.price.decimalValue.multiply(100) / quantity) / 100;
+        var tax = Math.floor(lineItem.getTax().decimalValue.multiply(100) / quantity) / 100;
+        var pricePortion = new Money(priceItem, currencyCode);
+        var taxPortion = new Money(tax, currencyCode);
+        var pricePortionIncr = lineItem.price.subtract(pricePortion.multiply(quantity));
+        var taxPortionIncr = lineItem.getTax().subtract(taxPortion.multiply(quantity));
+
         // Determines unit price adjustment price
         for (var j = 0; j < quantity; j++) {
+            var unitProratedPrice = {};
+            unitProratedPrice.currentPrice = pricePortion.value;
+            unitProratedPrice.tax = taxPortion.value;
+            unitProratedPrice.lineCharges = [];
             var priceAdjustments = discountPortionsMap.keySet().toArray();
 
             for (var priceAdjustment of priceAdjustments) {
 
                 var discount = discountPortionsMap.get(priceAdjustment);
-                var lineChargePerUnit = discount.value;
+                var lineChargePerUnit = discount;
 
                 // if it's the last item, handle the extra rounding.
                 if (j == quantity - 1) {
                     discountIncr = discountPortionsIncrMap.get(priceAdjustment);
-                    lineChargePerUnit = new Money(lineChargePerUnit + discountIncr.value, currencyCode);
-
-                    var lineCharge = {};
-                    var chargeCategory = "";
-                    var discountType = "";
-                    var promotion = priceAdjustment.getPromotion();
-                    var promotionID = priceAdjustment.getPromotionID() || "";
-                    var promotionName = promotion && promotion.getName() || "";
-                    var promotionDescription = promotion && promotion.getCalloutMsg() || "";
-
-                    // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
-                    if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
-                        chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
-                    } else {
-                        chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
-                    }
-
-                    if (priceAdjustment.appliedDiscount) {
-
-                        //Determines the applied discount type
-                        switch (priceAdjustment.appliedDiscount.getType()) {
-                            case Discount.TYPE_PERCENTAGE:
-                            case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
-                            case Discount.TYPE_FREE:
-                            case Discount.TYPE_FREE_SHIPPING:
-                                discountType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
-                                break;
-                            case Discount.TYPE_AMOUNT:
-                            case Discount.TYPE_TOTAL_FIXED_PRICE:
-                            case Discount.TYPE_FIXED_PRICE:
-                            case Discount.TYPE_PRICEBOOK_PRICE:
-                            case Discount.TYPE_FIXED_PRICE_SHIPPING:
-                                discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
-                                break;
-                            case Discount.TYPE_BONUS:
-                            case Discount.TYPE_BONUS_CHOICE:
-                                discountType = this.promotionsAttr.DISCOUNT_TYPE_MUPS;
-                                break;
-                        }
-                    }
-
-                    var awardId = !empty(promotion) && "awardID" in promotion.custom
-                        && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
-
-                    lineCharge.chargeCategory = chargeCategory;
-                    lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
-                    lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-                    lineCharge.chargeDesc = !empty(promotionDescription) && !empty(promotionDescription.markup)
-                                    && promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
-                    lineCharge.awardId = awardId;
-                    lineCharge.chargePerUnit = Math.abs(lineChargePerUnit.value);
-                    lineCharge.discountType = discountType;
-
-                    lineCharges.push(lineCharge);
+                    lineChargePerUnit = new Money(lineChargePerUnit.value + discountIncr.value, currencyCode);
+                    unitProratedPrice.currentPrice = pricePortion.value + pricePortionIncr.value;
+                    unitProratedPrice.tax = taxPortion.value + taxPortionIncr.value;
                 }
+
+                var lineCharge = {};
+                var chargeCategory = "";
+                var discountType = "";
+                var promotion = priceAdjustment.getPromotion();
+                var promotionID = priceAdjustment.getPromotionID() || "";
+                var promotionName = promotion && promotion.getName() || "";
+                var promotionDescription = promotion && promotion.getCalloutMsg() || "";
+
+                // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
+                if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
+                } else {
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
+                }
+
+                if (priceAdjustment.appliedDiscount) {
+
+                    //Determines the applied discount type
+                    switch (priceAdjustment.appliedDiscount.getType()) {
+                        case Discount.TYPE_PERCENTAGE:
+                        case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                        case Discount.TYPE_FREE:
+                        case Discount.TYPE_FREE_SHIPPING:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
+                            break;
+                        case Discount.TYPE_AMOUNT:
+                        case Discount.TYPE_TOTAL_FIXED_PRICE:
+                        case Discount.TYPE_FIXED_PRICE:
+                        case Discount.TYPE_PRICEBOOK_PRICE:
+                        case Discount.TYPE_FIXED_PRICE_SHIPPING:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
+                            break;
+                        case Discount.TYPE_BONUS:
+                        case Discount.TYPE_BONUS_CHOICE:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_MUPS;
+                            break;
+                    }
+                }
+
+                var awardId = !empty(promotion) && "awardID" in promotion.custom
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+
+                lineCharge.chargeCategory = chargeCategory;
+                lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
+                lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.chargeDesc = !empty(promotionDescription) && !empty(promotionDescription.markup)
+                                && promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
+                lineCharge.awardId = awardId;
+                lineCharge.chargePerUnit = Math.abs(lineChargePerUnit.value);
+                lineCharge.discountType = discountType;
+
+                unitProratedPrice.lineCharges.push(lineCharge);
             }
+
+            proratedLineCharges.push(unitProratedPrice);
         }
 
-        return lineCharges;
+        return proratedLineCharges;
     },
 
     /**

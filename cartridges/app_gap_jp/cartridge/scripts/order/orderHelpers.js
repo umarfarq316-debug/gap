@@ -5,6 +5,8 @@ var URLUtils = require("dw/web/URLUtils");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 
+var collections = require("*/cartridge/scripts/util/collections.js");
+
 /**
  * Formats price
  * @param {Number} priceValue
@@ -227,48 +229,76 @@ function getProductImage(productInfo) {
 }
 
 /**
- * Returns package/item level info
- * @param {Object} itemDetail - object contains shipment related information
- * @returns {Object} package/item level info
+ * Returns all packages/item level info
+ * @param {Object} orderDetails - object contains shipment related information
+ * @returns {Object} packages/item level info
  */
-function preparePackage(itemDetail) {
-    var packageObj = {};
-    var promotion;
-    packageObj.items = [];
-    var item = {};
-    item.images = getProductImage(itemDetail.product);
-    item.name = getProductAttributeDescription(itemDetail.product.itemDescription);
-    item.color = getProductAttributeDescription(itemDetail.product.itemColorDescription);
-    item.size = getProductAttributeDescription(itemDetail.product.itemSizeDescription);
-    item.qty = itemDetail.unitStatuses[0].quantity;
-    item.price = getFormattedPrice(itemDetail.product.pricing.paidPrice);
-    item.promotions = [];
-    item.total = getFormattedPrice(itemDetail.product.pricing.paidPrice);
+function preparePackages(orderDetails) {
+    var packages = [];
 
-    for (var i=0; i < itemDetail.promotions.length; i++) {
-        promotion = itemDetail.promotions[i];
+    if (orderDetails.itemDetails && orderDetails.itemDetails.length > 0) {
+        for (var i=0; i < orderDetails.itemDetails.length; i++) {
+            var itemDetail = orderDetails.itemDetails[i];
+            var packageObj = {};
+            var promotion;
+            var item = {};
+            packageObj.items = [];
+            var lineProduct = itemDetail.product;
 
-        if (promotion.description) {
-            item.promotions.push(promotion.description);
+            // find if the item is already added in the packages array
+            // if yes, then update the quantity and total price
+            var itemIndex = collections.findIndex(packages, function (pkg) {
+                return pkg.itemSku == lineProduct.skuNumber;
+            });
+
+            if (itemIndex > -1) {
+                var currentPackage = packages[itemIndex];
+
+                currentPackage.items[0].qty += itemDetail.unitStatuses[0].quantity;
+                currentPackage.items[0].total = getFormattedPrice(currentPackage.items[0].rawPriceValue + lineProduct.pricing.paidPrice);
+                currentPackage.items[0].rawPriceValue += lineProduct.pricing.paidPrice;
+            } else {
+                item.images = getProductImage(lineProduct);
+                item.name = getProductAttributeDescription(lineProduct.itemDescription);
+                item.color = getProductAttributeDescription(lineProduct.itemColorDescription);
+                item.size = getProductAttributeDescription(lineProduct.itemSizeDescription);
+                item.qty = itemDetail.unitStatuses[0].quantity;
+                item.price = getFormattedPrice(lineProduct.pricing.paidPrice);
+                item.promotions = [];
+                item.total = getFormattedPrice(lineProduct.pricing.paidPrice);
+                item.rawPriceValue = lineProduct.pricing.paidPrice;
+
+                for (var j = 0; j < itemDetail.promotions.length; j++) {
+                    promotion = itemDetail.promotions[j];
+
+                    if (promotion.description) {
+                        item.promotions.push(promotion.description);
+                    }
+                }
+
+                packageObj.items.push(item);
+                packageObj.trackingNumberMap = {};
+
+                var unitStatus = itemDetail.unitStatuses[0];
+                packageObj.status = unitStatus.statusDescription || "";
+                var trackingNumber = unitStatus.shipments ? unitStatus.shipments.trackingNumber : "";
+
+                if (trackingNumber) {
+
+                    packageObj.trackingNumberMap = {
+                        trackingNumber: trackingNumber,
+                        link: Resource.msgf("package.tracking.url", "account", null, trackingNumber)
+                    };
+                }
+
+                packageObj.itemSku = lineProduct.skuNumber;
+
+                packages.push(packageObj);
+            }
         }
     }
 
-    packageObj.items.push(item);
-    packageObj.trackingNumberMap = {};
-
-    var unitStatus = itemDetail.unitStatuses[0];
-    packageObj.status = unitStatus.statusDescription || "";
-    var trackingNumber = unitStatus.shipments ? unitStatus.shipments.trackingNumber : "";
-
-    if (trackingNumber) {
-
-        packageObj.trackingNumberMap = {
-            trackingNumber: trackingNumber,
-            link: Resource.msgf("package.tracking.url", "account", null, trackingNumber)
-        };
-    }
-
-    return packageObj;
+    return packages;
 }
 
 /**
@@ -366,13 +396,8 @@ function getOrderDetails(req) {
         orderModel.billing.payment.selectedPaymentInstruments = getOrderPaymentDetails(orderDetails);
         orderModel.billing.billingAddress = {};
         orderModel.billing.billingAddress.address = populateAddress(payment.billingAddress || {});
-        shippingModel.packages = [];
 
-        for (var i=0; i< orderDetails.itemDetails.length; i++) {
-            var itemDetail =  orderDetails.itemDetails[i];
-            shippingModel.packages.push(preparePackage(itemDetail));
-        }
-
+        shippingModel.packages = preparePackages(orderDetails);
         orderModel.shipping.push(shippingModel);
         var summaryOfCharges = orderDetails.summaryOfCharges || {};
         orderModel.qty = summaryOfCharges.chargedQty || "";
