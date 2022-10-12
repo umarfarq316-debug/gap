@@ -550,7 +550,7 @@
             align-items: center;
             justify-content: space-between;
             margin-top: rem-calc(8);
-            box-shadow: rem-calc(0 4 4) rgb(0 0 0 / 5%), inset rem-calc(0 -1 0) $bright-gray;
+            box-shadow: none;
         }
 
         .grand-total-price {
