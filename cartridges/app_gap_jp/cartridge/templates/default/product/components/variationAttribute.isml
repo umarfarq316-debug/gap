@@ -17,19 +17,34 @@
             </isif>
         </span>
 
+        <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+
         <isloop items="${pdict.colorSwatches.groups}" var="colorAttrGroup" >
             <li class="swatches-group">
                 <isif condition="${pdict.colorSwatches.groups.length > 1}">
                     <div class="swatches-pricing">
+                        <isif condition="${colorAttrGroup.promotionPriceAvailable}">
+                            <span class="text-color-red now-label">
+                                <isprint value="${Resource.msg('label.just.price', 'pricing', null)}" />
+                            </span>
+                        </isif>
+
                         <isif condition="${colorAttrGroup.salePrice}" >
                             <div class="swatches-pricing-sale ${colorAttrGroup.listPrice ? "sale-price" : ""}">
                                 <isprint value="${colorAttrGroup.salePrice}" />
                             </div>
                         </isif>
-                        <isif condition="${colorAttrGroup.listPrice}" >
-                            <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
-                                <isprint value="${colorAttrGroup.listPrice}" />
-                            </div>
+
+                        <isif condition="${colorAttrGroup.promotionPriceAvailable}">
+                            <isif condition="${colorAttrGroup.listPrice && brandHelper.isGAPBrand()}" >
+                                <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
+                                    <isprint value="${colorAttrGroup.listPrice}" />
+                                </div>
+                            </isif>
+                        <iselse>
+                            <span>
+                                <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                            </span>
                         </isif>
                     </div>
                 </isif>
