@@ -339,7 +339,7 @@ module.exports = {
     focusChooseBonusProductModal: base.focusChooseBonusProductModal(),
 
     image: function () {
-        $(window).on("resize", function () {
+        $(window).on("orientationchange", function () {
             initPdpImageEvents();
         });
 
