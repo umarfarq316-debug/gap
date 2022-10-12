@@ -79,6 +79,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 .nav-item .nav-link:focus,
 .nav-item.show .nav-link {
     color: inherit;
+    outline: transparent;
 }
 
 .main-menu.menu-toggleable-left {
@@ -140,6 +141,11 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                     .svg-icon {
                         display: flex;
                         align-items: center;
+                    }
+
+                    svg {
+                        width: rem-calc(8);
+                        height: rem-calc(24);
                     }
                 }
             }
@@ -208,6 +214,11 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                 display: flex;
                 align-items: center;
                 margin-right: 0.8rem;
+            }
+
+            svg {
+                width: rem-calc(15);
+                height: rem-calc(24);
             }
 
             .collapsed {
