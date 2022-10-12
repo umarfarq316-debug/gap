@@ -19,8 +19,16 @@ function productAttributes() {
     $(".tabs-br").collapse();
 }
 
+function scrollToReviewsSection() {
+    //On click of rating stars on PDP, scroll to reviews section
+    document.getElementById("pr-reviewsnippet").onclick = function () {
+        document.getElementById("pr-reviewdisplay").scrollIntoView();
+    };
+}
+
 module.exports = function () {
     productAttributes();
+    scrollToReviewsSection();
 
     $(window).on("resize", debounce(function () {
         productAttributes();

@@ -15,6 +15,7 @@
 #pr-reviewsnippet,
 #pr-questionsnippet {
     margin-bottom: 1.25em;
+    cursor: pointer;
 }
 
 /* Removing top margin on PR review and write snippet */

@@ -34,12 +34,6 @@
       merchant_id: "${libraryPowerReviews.getMerchantId()}",
       page_id: "${productId}",
       review_wrapper_url: "${URLUtils.http('PowerReviews-WriteReviewPage')}?pr_page_id=${productId}",
-        <isif condition="${System.instanceType !== System.PRODUCTION_SYSTEM}">
-            on_render: function(config, data) {
-console.log(config);
-console.log(data);
-},
-        </isif>
       product:{
         name: "${product.productName}",
         url: "${URLUtils.http('Product-Show')}?pid=${productId}",
