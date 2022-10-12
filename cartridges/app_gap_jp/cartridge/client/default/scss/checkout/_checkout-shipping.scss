@@ -425,6 +425,14 @@
     }
 }
 
+.recipient-block,
+.shipping-address-block {
+    h6 {
+        font-size: rem-calc(16);
+        font-weight: 500;
+    }
+}
+
 .shipping-address-block,
 .address-form-container {
     .custom-checkbox {

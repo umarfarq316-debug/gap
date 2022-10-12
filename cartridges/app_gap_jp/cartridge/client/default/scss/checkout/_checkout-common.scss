@@ -130,6 +130,7 @@
         @include media-breakpoint-down(lg) {
             display: none;
             padding: 0;
+            margin-bottom: rem-calc(24);
         }
 
         .card {

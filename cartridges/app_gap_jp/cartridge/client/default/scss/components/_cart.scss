@@ -660,11 +660,16 @@
     .modal-body-remove {
         padding: rem-calc(18 0 16);
 
-        .remove-product-text {
+        .remove-product-text,
+        .product-to-remove {
             color: $nero;
             font-size: rem-calc(14);
             line-height: rem-calc(20);
             margin-bottom: 0;
+        }
+
+        .product-to-remove {
+            font-weight: 700;
         }
     }
 }
