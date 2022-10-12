@@ -37,7 +37,6 @@
     <isinclude template="checkout/billing/addressSelectorShipping">
     <isinclude template="checkout/billing/addressSelectorPayment">
     <isif condition="${pdict.customer.addresses && pdict.customer.addresses.length > 1}">
-        <option disabled>${Resource.msg('msg.account.addresses', 'checkout', null)}</option>
         <isloop items="${pdict.customer.addresses}" var="address">
             <option value="${address.ID}"
                 ${address.ID === pdict.order.billing.matchingAddressId ? 'selected' : ''}
