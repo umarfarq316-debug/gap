@@ -56,13 +56,17 @@
                         </a>
                     </isif>
                 </div>
-                <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
+                <isset name="brandSwitch" value="${require('*/cartridge/scripts/helpers/brandSwitch').generateBrandSwitcherURLs()}" scope="page" />
                 <isset name="storeName" value="${brandHelper.getResourceMsg('global.storename', 'common')}" scope="page"/>
                 <div class="col-auto header-logo">
-                    <a class="site-logo" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
-                        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" class="dark" alt="${storeName}" />
-                        <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '-light.svg')}" class="light" alt="${storeName}" />
-                    </a>
+                    <isloop items="${brandSwitch.brands}" var="brand">
+                        <isif condition="${brand.active}">
+                            <a class="site-logo" href="${brand.sessionRedirectUrl}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
+                                <img src="${URLUtils.staticURL('/images/logo/' +  brand.name + '.svg')}" class="dark" alt="${storeName}" />
+                                <img src="${URLUtils.staticURL('/images/logo/' +  brand.name + '-light.svg')}" class="light" alt="${storeName}" />
+                            </a>
+                        </isif>
+                    </isloop>
                 </div>
                 <div class="col-auto header-links-right">
                     <div class="search">
