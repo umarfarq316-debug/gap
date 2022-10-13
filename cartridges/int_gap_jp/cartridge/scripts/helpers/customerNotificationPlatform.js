@@ -169,8 +169,7 @@ function getChargesAndPayment(order) {
 
 // Gets the total amount of applied promotion
 function getPromoTotal(lineItemCtnr) {
-    var Order = require("dw/order/Order");
-    var allLineItems = lineItemCtnr instanceof Order ? lineItemCtnr.getAllProductLineItems().toArray() : [lineItemCtnr];
+    var allLineItems = lineItemCtnr.getAllProductLineItems().toArray();
 
     var promoTotal = 0;
     try {
@@ -263,7 +262,6 @@ function getProductLines(order) {
                     ItemDescription: lineDesc,
                     ItemColor: colorValue.substring(0, 100),
                     ItemSkuNumber: pli.getProductID(),
-                    PromoValue: getPromoTotal(pli),
                     ListedPrice: formatUtil.formatMoneyValue(unitStandardPrice),
                     ActualPrice: formatUtil.formatMoneyValue(unitSalePrice),
                     ShipMethod: shipment.shippingMethod.displayName,
