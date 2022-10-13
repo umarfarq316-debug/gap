@@ -987,15 +987,17 @@ module.exports = function () {
             success: function (data) {
                 if (data.basket.items.length === 0) {
                     if (!data.saveLaterHtml) {
-                        $(".cart").empty().append("<div class='row'> " +
-                        "<div class='col-12 text-center'> " +
-                        "<h1>" + data.basket.resources.emptyCartMsg + "</h1> " +
+                        $(".cart").empty().append("<div class='col-12 text-center empty-cart-wrapper'> " +
+                        "<div class='empty-cart'> " +
+                        "<div class='heading-message'>" + data.basket.resources.emptyCartMsg + "</div> " +
+                        "<div class='heading-description'>" + data.emptyCartDescription + "</div> " +
                         "</div> " +
                         "</div>"
                         );
                     }
                     $(".number-of-items").empty().append(data.basket.resources.numberOfItems);
                     $(".minicart-quantity").empty().append(data.basket.numItems);
+                    $(".cart-components .grand-total-top .total-value").empty().append(data.basket.totals.subTotal);
                     $(".minicart-link").attr({
                         "aria-label": data.basket.resources.minicartCountOfItems,
                         title: data.basket.resources.minicartCountOfItems

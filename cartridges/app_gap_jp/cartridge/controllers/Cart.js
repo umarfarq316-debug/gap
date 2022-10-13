@@ -21,11 +21,13 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var isSaveLater = req.querystring.isSaveLater;
     var toastMessage = Resource.msg("product.removed.toast", "cart", null);
     var saveLaterToast = Resource.msg("add.to.save.later.list", "cart", null);
+    var emptyCartDescription = Resource.msg("info.cart.empty.description", "cart", null);
 
     res.json({
         message:toastMessage,
         isSaveLater : isSaveLater,
         saveLaterToast : saveLaterToast,
+        emptyCartDescription: emptyCartDescription,
         success: true
     });
 
