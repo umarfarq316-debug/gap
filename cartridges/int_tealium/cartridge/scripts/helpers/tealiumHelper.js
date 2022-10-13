@@ -289,8 +289,14 @@ function buildDataLayer(httpParameterMap) {
                     category = getCategoryChannel(pageCategoryId);
                     dl.channel = brandCode + (category ? ":" + category.displayName : "");
 
+                    if (product.isVariant() ||  product.isVariationGroup()) {
+                        masterId = product.getMasterProduct().getID();
+                    } else {
+                        masterId = product.getID();
+                    }
+
                     // Product values always an array, even when just one item in there
-                    dl.product_id = ["" + product.getID()];
+                    dl.product_id = ["" + masterId];
                     dl.product_name = ["" + product.getName()];
                     dl.product_brand = ["" + product.getBrand()];
                     dl.product_category = [getProductCategoryFromProduct(product)];
@@ -431,11 +437,20 @@ function buildDataLayer(httpParameterMap) {
                         dl.product_gross_merchandise.push("" + lineItem.grossPrice.toNumberString());
                     }
 
-                    dl.product_id.push("" + currentProduct.getID());
+                    var masterId = "";
+                    var product_sku = "";
+                    if (currentProduct.isVariant() || currentProduct.isVariationGroup()) {
+                        masterId = currentProduct.getMasterProduct().getID();
+                        product_sku = currentProduct.getID();
+                    } else {
+                        masterId = currentProduct.getID();
+                    }
+
+                    dl.product_id.push(masterId);
+                    dl.product_sku.push(product_sku);
                     dl.product_name.push("" + currentProduct.getName());
                     dl.product_brand.push("" + currentProduct.getBrand());
                     dl.product_category.push(getProductCategoryFromProduct(currentProduct));
-                    dl.product_sku.push("" + (currentProduct.getManufacturerSKU() || ""));
                     dl.product_quantity.push("" + lineItem.getQuantityValue().toString());
 
                     attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
