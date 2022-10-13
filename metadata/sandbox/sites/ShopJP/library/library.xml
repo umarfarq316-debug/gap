@@ -1700,7 +1700,7 @@
 <content content-id="160130d8aa6b784fb2ba4b6144">
   <type>component.wayfinder.wayFinderBlock3</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "secondaryImage" : { "path" : "/images/Wayfinder/Rectangle 20.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 491, "width" : 416 } }, "primaryImage" : { "path" : "/images/Wayfinder/Screenshot 2022-03-24 at 14.52 1 (1).png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 491, "width" : 896 } }, "secondaryCtaBgColorOnHover" : "#ffffff", "primaryCtaLinkUrl" : "$url('Search-Show', 'cgid', '56725')$", "secondaryCtaLinkUrls" : "{\n\t\"links\": [\n\t\t{\n\t\t\t\"name\": \"\\u30a6\\u30a3\\u30e1\\u30f3\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Category\",\n\t\t\t\t\"id\": \"womens\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u30e1\\u30f3\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Product\",\n\t\t\t\t\"id\": \"86736845\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u30ac\\u30fc\\u30eb\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Page\",\n\t\t\t\t\"id\": \"terms\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u30dc\\u30fc\\u30a4\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Page\",\n\t\t\t\t\"id\": \"about-us\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u5e7c\\u5150\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"External\",\n\t\t\t\t\"id\": \"https://www.facebook.com/GapJapan\"\n\t\t\t}\n\t\t}\n\t]\n}", "secondaryCtaFontColor" : null, "primaryCtaFontColor" : null, "primaryCtaBgColor" : null, "secondaryCtaText" : "SHOP TEEN", "primaryCtaText" : "SHOP HOODIES & SWEATERS", "primaryCtaBgColorOnHover" : "#ffffff", "backGroundColor" : null, "primaryCtaFontColorOnHover" : "#000000", "secondaryCtaFontColorOnHover" : "#000000", "secondaryCtaBgColor" : null }</data>
+  <data xml:lang="x-default">{ "secondaryImage" : { "path" : "/images/Wayfinder/Rectangle 20.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 491, "width" : 416 } }, "primaryImage" : { "path" : "/images/Wayfinder/Screenshot 2022-03-24 at 14.52 1 (1).png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 491, "width" : 896 } }, "secondaryCtaBgColorOnHover" : "#ffffff", "primaryCtaLinkUrl" : "$url('Search-Show', 'cgid', '56725')$", "secondaryCtaLinkUrls" : "{\n\t\"links\": [\n\t\t{\n\t\t\t\"name\": \"\\u30a6\\u30a3\\u30e1\\u30f3\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Category\",\n\t\t\t\t\"id\": \"womens\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u30e1\\u30f3\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Product\",\n\t\t\t\t\"id\": \"86736845\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u30ac\\u30fc\\u30eb\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Page\",\n\t\t\t\t\"id\": \"terms\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u30dc\\u30fc\\u30a4\\u30ba\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"Page\",\n\t\t\t\t\"id\": \"about-us\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"\\u5e7c\\u5150\",\n\t\t\t\"link\": {\n\t\t\t\t\"type\": \"External\",\n\t\t\t\t\"id\": \"https://www.facebook.com/GapJapan\"\n\t\t\t}\n\t\t}\n\t]\n}", "secondaryCtaFontColor" : null, "primaryCtaFontColor" : null, "primaryCtaBgColor" : null, "secondaryCtaText" : "SHOP TEEN", "primaryCtaText" : "SHOP HOODIES &amp; SWEATERS", "primaryCtaBgColorOnHover" : "#ffffff", "backGroundColor" : null, "primaryCtaFontColorOnHover" : "#000000", "secondaryCtaFontColorOnHover" : "#000000", "secondaryCtaBgColor" : null }</data>
   <online-flag>true</online-flag>
   <page-attributes/>
 </content>
@@ -1833,7 +1833,7 @@
 <content content-id="468e69ac2fb6f138656bac2d69">
   <type>component.commerce_assets.newsContentTile</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 9.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 5 Alt Text", "imageDesktop" : { "path" : "286172819_1077271969527873_6849245321934750592_n.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1080, "width" : 1080 } }, "description" : "<p>News Content Carousel Image 5 Paragraph News Content Carousel Image 5 Paragraph</p>", "title" : "News Content Carousel Image 5 Title", "CTAtext" : "Read More5" }</data>
+  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 9.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 5 Alt Text", "imageDesktop" : { "path" : "286172819_1077271969527873_6849245321934750592_n.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1080, "width" : 1080 } }, "description" : "&lt;p&gt;News Content Carousel Image 5 Paragraph News Content Carousel Image 5 Paragraph&lt;/p&gt;", "title" : "News Content Carousel Image 5 Title", "CTAtext" : "Read More5" }</data>
   <online-flag>true</online-flag>
   <page-attributes/>
 </content>
@@ -1841,7 +1841,7 @@
 <content content-id="66bc31d167927b8beb3ec71140">
   <type>component.commerce_assets.newsContentTile</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 10.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 4 Alt Text", "imageDesktop" : { "path" : "content_JUNE_Styling_Event_Gapnews.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "<p>News Content Carousel Image 4 Paragraph News Content Carousel Image 4 Paragraph</p>", "title" : "News Content Carousel Image 4 Title", "CTAtext" : "Read More4" }</data>
+  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 10.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 4 Alt Text", "imageDesktop" : { "path" : "content_JUNE_Styling_Event_Gapnews.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "&lt;p&gt;News Content Carousel Image 4 Paragraph News Content Carousel Image 4 Paragraph&lt;/p&gt;", "title" : "News Content Carousel Image 4 Title", "CTAtext" : "Read More4" }</data>
   <online-flag>true</online-flag>
   <page-attributes/>
 </content>
@@ -1849,7 +1849,7 @@
 <content content-id="446170dc294a8673d0abe680db">
   <type>component.commerce_assets.newsContentTile</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 9.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 2 Alt Text", "imageDesktop" : { "path" : "content_WEB_400x400_Brannan-Club_GWP.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 400, "width" : 400 } }, "description" : "<p>News Content Carousel Image 2 Alt Text News Content Carousel Image 2 Alt Text</p>", "title" : "News Content Carousel Image 2 Title", "CTAtext" : "Read More2" }</data>
+  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 9.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 2 Alt Text", "imageDesktop" : { "path" : "content_WEB_400x400_Brannan-Club_GWP.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 400, "width" : 400 } }, "description" : "&lt;p&gt;News Content Carousel Image 2 Alt Text News Content Carousel Image 2 Alt Text&lt;/p&gt;", "title" : "News Content Carousel Image 2 Title", "CTAtext" : "Read More2" }</data>
   <online-flag>true</online-flag>
   <page-attributes/>
 </content>
@@ -1857,7 +1857,7 @@
 <content content-id="f6f47d7a959df13612b2bc2c84">
   <type>component.commerce_assets.newsContentTile</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 10.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 3 Alt Text", "imageDesktop" : { "path" : "content_Gapnews_Top_Carousel.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1041, "width" : 1040 } }, "description" : "<p>News Content Carousel Image 3 Paragraph News Content Carousel Image 3 Paragraph</p>", "title" : "News Content Carousel Image 3 Title", "CTAtext" : "Read More3" }</data>
+  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 10.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 3 Alt Text", "imageDesktop" : { "path" : "content_Gapnews_Top_Carousel.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1041, "width" : 1040 } }, "description" : "&lt;p&gt;News Content Carousel Image 3 Paragraph News Content Carousel Image 3 Paragraph&lt;/p&gt;", "title" : "News Content Carousel Image 3 Title", "CTAtext" : "Read More3" }</data>
   <online-flag>true</online-flag>
   <page-attributes/>
 </content>
@@ -1865,7 +1865,7 @@
 <content content-id="4412dfc77f36f27db2a32e483e">
   <type>component.commerce_assets.newsContentTile</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 9.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 1 Alt Text", "imageDesktop" : { "path" : "content_Wappen_SOCIAL_FB.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1080, "width" : 1081 } }, "description" : "<p>News Content Carousel Image 1 Paragraph News Content Carousel Image 1 Paragraph</p>", "title" : "News Content Carousel Image 1 Title", "CTAtext" : "Read More1" }</data>
+  <data xml:lang="x-default">{ "imageMobile" : { "path" : "Rectangle 9.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "News Content Carousel Image 1 Alt Text", "imageDesktop" : { "path" : "content_Wappen_SOCIAL_FB.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1080, "width" : 1081 } }, "description" : "&lt;p&gt;News Content Carousel Image 1 Paragraph News Content Carousel Image 1 Paragraph&lt;/p&gt;", "title" : "News Content Carousel Image 1 Title", "CTAtext" : "Read More1" }</data>
   <online-flag>true</online-flag>
   <page-attributes/>
 </content>
@@ -1873,7 +1873,7 @@
 <content content-id="7a20921e1dda5a008583e80148">
   <type>component.commerce_assets.heroBannerImage</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "textDescriptionSize" : 14, "CTAText1" : "TEST", "CTAText2" : "TEST", "CTALink1" : "https://www.google.com/", "imageMobile" : { "path" : "9f5b77e9-20c9-4eaf-a10c-d572c9c4c692.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTATextSize" : 12, "overlayTextDescription" : "Testing is in progress", "alt" : "Testing is in progress", "textColor" : "#00FF00", "CTALink2" : "https://www.google.com/", "overlayAlignment" : "right", "textAlignment" : "left", "imageDesktop" : { "path" : "2022-05-25_15h55_29.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 831, "width" : 1178 } }, "CTABackgroundColor" : "#FFFF00", "CTATextColor" : "#00FF00", "overlayTextTitle" : "<p>Testing is in progress</p>" }
+  <data xml:lang="x-default">{ "textDescriptionSize" : 14, "CTAText1" : "TEST", "CTAText2" : "TEST", "CTALink1" : "https://www.google.com/", "imageMobile" : { "path" : "9f5b77e9-20c9-4eaf-a10c-d572c9c4c692.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTATextSize" : 12, "overlayTextDescription" : "Testing is in progress", "alt" : "Testing is in progress", "textColor" : "#00FF00", "CTALink2" : "https://www.google.com/", "overlayAlignment" : "right", "textAlignment" : "left", "imageDesktop" : { "path" : "2022-05-25_15h55_29.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 831, "width" : 1178 } }, "CTABackgroundColor" : "#FFFF00", "CTATextColor" : "#00FF00", "overlayTextTitle" : "&lt;p&gt;Testing is in progress&lt;/p&gt;" }
   </data>
   <online-flag>true</online-flag>
   <page-attributes/>
@@ -1907,7 +1907,7 @@
 <content content-id="4b488e7220c1cc6a80ad951b4c">
   <type>component.commerce_assets.heroBannerImage</type>
   <config>{ "visibility" : [ ] }</config>
-  <data xml:lang="x-default">{ "textDescriptionSize" : 12, "CTAText1" : "TEST", "CTAText2" : "TEST", "CTALink1" : "https://www.google.com/", "imageMobile" : { "path" : "49e25be7-6233-4f77-8801-d8f65ca57937.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTATextSize" : 10, "overlayTextDescription" : "Testing is in progress", "alt" : "test", "textColor" : "#0000FF", "CTALink2" : "https://www.google.com/", "textAlignment" : "left", "imageDesktop" : { "path" : "content_6.11_Father_s_Day_Gapnews_rev.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "CTABackgroundColor" : "\t#FFFF00", "CTATextColor" : "#00FF00", "overlayTextTitle" : "<p>Testing is in progress</p>" }
+  <data xml:lang="x-default">{ "textDescriptionSize" : 12, "CTAText1" : "TEST", "CTAText2" : "TEST", "CTALink1" : "https://www.google.com/", "imageMobile" : { "path" : "49e25be7-6233-4f77-8801-d8f65ca57937.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTATextSize" : 10, "overlayTextDescription" : "Testing is in progress", "alt" : "test", "textColor" : "#0000FF", "CTALink2" : "https://www.google.com/", "textAlignment" : "left", "imageDesktop" : { "path" : "content_6.11_Father_s_Day_Gapnews_rev.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "CTABackgroundColor" : "\t#FFFF00", "CTATextColor" : "#00FF00", "overlayTextTitle" : "&lt;p&gt;Testing is in progress&lt;/p&gt;" }
   </data>
   <online-flag>true</online-flag>
   <page-attributes/>
@@ -2224,7 +2224,7 @@
     <content content-id="450e3d6d6b3b9bbdc35f11605d">
       <type>component.commerce_assets.heroBannerImage</type>
       <config>{ "visibility" : [ ] }</config>
-      <data xml:lang="x-default">{ "textDescriptionSize" : 18, "CTAText1" : "TESTING", "CTAText2" : "TESTING", "CTALink1" : "https://www.google.com/", "imageMobile" : { "path" : "BR-Mobile.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 708, "width" : 375 } }, "CTATextSize" : 12, "overlayTextDescription" : "Testing in progress Testing ", "alt" : "Testing in progress", "textColor" : "#FF0000", "CTALink2" : "https://www.google.com/", "overlayAlignment" : "right", "textAlignment" : "left", "imageDesktop" : { "path" : "BR-Desktop.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 694, "width" : 1440 } }, "CTABackgroundColor" : "#FFFF00", "CTATextColor" : "#2B2B2B", "overlayTextTitle" : "<p>Testing in progress Testing</p>" }
+      <data xml:lang="x-default">{ "textDescriptionSize" : 18, "CTAText1" : "TESTING", "CTAText2" : "TESTING", "CTALink1" : "https://www.google.com/", "imageMobile" : { "path" : "BR-Mobile.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 708, "width" : 375 } }, "CTATextSize" : 12, "overlayTextDescription" : "Testing in progress Testing ", "alt" : "Testing in progress", "textColor" : "#FF0000", "CTALink2" : "https://www.google.com/", "overlayAlignment" : "right", "textAlignment" : "left", "imageDesktop" : { "path" : "BR-Desktop.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 694, "width" : 1440 } }, "CTABackgroundColor" : "#FFFF00", "CTATextColor" : "#2B2B2B", "overlayTextTitle" : "&lt;p&gt;Testing in progress Testing&lt;/p&gt;" }
       </data>
       <online-flag>true</online-flag>
       <page-attributes/>
@@ -2266,7 +2266,7 @@
     <content content-id="957aa69578c0dba11a768e2f22">
       <type>component.commerce_assets.newsContentTile</type>
       <config>{ "visibility" : [ ] }</config>
-      <data xml:lang="x-default">{ "imageMobile" : { "path" : "252dd418-c13a-402e-b08d-45cbc6960825.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 1 Alt Text", "imageDesktop" : { "path" : "content_6.11_Father_s_Day_Gapnews_rev.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "<p>BR News Content Carousel Image 1 Paragraph BR News Content Carousel Image 1 Paragraph</p>", "title" : "BR News Content Carousel Image 1 Title", "CTAtext" : "Read More1" }</data>
+      <data xml:lang="x-default">{ "imageMobile" : { "path" : "252dd418-c13a-402e-b08d-45cbc6960825.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 1 Alt Text", "imageDesktop" : { "path" : "content_6.11_Father_s_Day_Gapnews_rev.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "&lt;p&gt;BR News Content Carousel Image 1 Paragraph BR News Content Carousel Image 1 Paragraph&lt;/p&gt;", "title" : "BR News Content Carousel Image 1 Title", "CTAtext" : "Read More1" }</data>
       <online-flag>true</online-flag>
       <page-attributes/>
     </content>
@@ -2274,7 +2274,7 @@
     <content content-id="bc0c9400ac2fa0c5abc96541a2">
       <type>component.commerce_assets.newsContentTile</type>
       <config>{ "visibility" : [ ] }</config>
-      <data xml:lang="x-default">{ "imageMobile" : { "path" : "ea792b01-4fbd-42cf-b209-62e27344ec8c.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 5 Alt Text", "imageDesktop" : { "path" : "content_JUNE_Styling_Event_Gapnews.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "<p>BR News Content Carousel Image 5 Paragraph BR News Content Carousel Image 5 Paragraph</p>", "title" : "BR News Content Carousel Image 5 Title", "CTAtext" : "Read More1" }</data>
+      <data xml:lang="x-default">{ "imageMobile" : { "path" : "ea792b01-4fbd-42cf-b209-62e27344ec8c.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 5 Alt Text", "imageDesktop" : { "path" : "content_JUNE_Styling_Event_Gapnews.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "&lt;p&gt;BR News Content Carousel Image 5 Paragraph BR News Content Carousel Image 5 Paragraph&lt;/p&gt;", "title" : "BR News Content Carousel Image 5 Title", "CTAtext" : "Read More1" }</data>
       <online-flag>true</online-flag>
       <page-attributes/>
     </content>
@@ -2282,7 +2282,7 @@
     <content content-id="d889391a72c62199380084ec2e">
       <type>component.commerce_assets.newsContentTile</type>
       <config>{ "visibility" : [ ] }</config>
-      <data xml:lang="x-default">{ "imageMobile" : { "path" : "49e25be7-6233-4f77-8801-d8f65ca57937.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 2 Alt Text", "imageDesktop" : { "path" : "content_Wappen_SOCIAL_FB.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1080, "width" : 1081 } }, "description" : "<p>BR News Content Carousel Image 2 Paragraph BR News Content Carousel Image 2 Paragraph</p>", "title" : "BR News Content Carousel Image 2 Title", "CTAtext" : "Read More2" }</data>
+      <data xml:lang="x-default">{ "imageMobile" : { "path" : "49e25be7-6233-4f77-8801-d8f65ca57937.png", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 2 Alt Text", "imageDesktop" : { "path" : "content_Wappen_SOCIAL_FB.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1080, "width" : 1081 } }, "description" : "&lt;p&gt;BR News Content Carousel Image 2 Paragraph BR News Content Carousel Image 2 Paragraph&lt;/p&gt;", "title" : "BR News Content Carousel Image 2 Title", "CTAtext" : "Read More2" }</data>
       <online-flag>true</online-flag>
       <page-attributes/>
     </content>
@@ -2290,7 +2290,7 @@
     <content content-id="5f7526016fc720a424a39632ff">
       <type>component.commerce_assets.newsContentTile</type>
       <config>{ "visibility" : [ ] }</config>
-      <data xml:lang="x-default">{ "imageMobile" : { "path" : "6a7115dd-af02-46e7-9237-3cb7e14311e2.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 3 Alt Text", "imageDesktop" : { "path" : "content_Gapnews_Top_Carousel.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1041, "width" : 1040 } }, "description" : "<p>BR News Content Carousel Image 3 Paragraph BR News Content Carousel Image 3 Paragraph</p>", "title" : "BR News Content Carousel Image 3 Title", "CTAtext" : "Read More1" }</data>
+      <data xml:lang="x-default">{ "imageMobile" : { "path" : "6a7115dd-af02-46e7-9237-3cb7e14311e2.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 3 Alt Text", "imageDesktop" : { "path" : "content_Gapnews_Top_Carousel.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1041, "width" : 1040 } }, "description" : "&lt;p&gt;BR News Content Carousel Image 3 Paragraph BR News Content Carousel Image 3 Paragraph&lt;/p&gt;", "title" : "BR News Content Carousel Image 3 Title", "CTAtext" : "Read More1" }</data>
       <online-flag>true</online-flag>
       <page-attributes/>
     </content>
@@ -2298,7 +2298,7 @@
     <content content-id="12f2df5782b3b3788812082388">
       <type>component.commerce_assets.newsContentTile</type>
       <config>{ "visibility" : [ ] }</config>
-      <data xml:lang="x-default">{ "imageMobile" : { "path" : "9f5b77e9-20c9-4eaf-a10c-d572c9c4c692.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 4 Alt Text", "imageDesktop" : { "path" : "content_6.11_Father_s_Day_Gapnews_rev.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "<p>BR News Content Carousel Image 4 Paragraph BR News Content Carousel Image 4 Paragraph</p>", "title" : " BR News Content Carousel Image 4 Title", "CTAtext" : "Read More4" }</data>
+      <data xml:lang="x-default">{ "imageMobile" : { "path" : "9f5b77e9-20c9-4eaf-a10c-d572c9c4c692.jpeg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 800, "width" : 600 } }, "CTAlink" : "https://gapnews.jp/", "alt" : "BR News Content Carousel Image 4 Alt Text", "imageDesktop" : { "path" : "content_6.11_Father_s_Day_Gapnews_rev.jpg", "focal_point" : { "x" : 0.5, "y" : 0.5 }, "meta_data" : { "height" : 1040, "width" : 1040 } }, "description" : "&lt;p&gt;BR News Content Carousel Image 4 Paragraph BR News Content Carousel Image 4 Paragraph&lt;/p&gt;", "title" : " BR News Content Carousel Image 4 Title", "CTAtext" : "Read More4" }</data>
       <online-flag>true</online-flag>
       <page-attributes/>
     </content>
@@ -2565,4 +2565,60 @@
       <online-flag>true</online-flag>
       <page-attributes/>
     </content>
+
+    <content content-id="press-release">
+        <display-name xml:lang="x-default">Press Release</display-name>
+        <type>page.blankPage</type>
+        <config>{
+          "visibility" : [ ]
+        }</config>
+        <visibility-mode xml:lang="x-default">visible</visibility-mode>
+        <data xml:lang="x-default">{ }</data>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes>
+            <page-title xml:lang="x-default">Press Release</page-title>
+        </page-attributes>
+        <content-links>
+            <content-link content-id="234d7601f55887ecfb42039553" type="page.blankPage.main">
+                <position>0.0</position>
+            </content-link>
+            <content-link content-id="51eca5be84f73dc605018e794b" type="page.blankPage.main">
+                <position>1.0</position>
+            </content-link>
+        </content-links>
+        <sitemap-included-flag>false</sitemap-included-flag>
+    </content>
+
+    <content content-id="51eca5be84f73dc605018e794b">
+        <type>component.commerce_assets.staticPage</type>
+        <config>{
+          "visibility" : [ ]
+        }</config>
+        <data xml:lang="x-default">{
+          "headerTextColor" : "White",
+          "jsFile" : null,
+          "bodyText" : "&lt;div&gt;\n\t&lt;p&gt;This is content page&lt;/p&gt;\n\t&lt;p&gt;&lt;a href=\"mailto:someone@example.com\"&gt;Send email&lt;/a&gt;&lt;/p&gt;\n\t&lt;a href=\"tel:123-456-7890\"&gt;CLICK TO CALL&lt;/a&gt;\n&lt;/div&gt;",
+          "cssFile" : null,
+          "lastModifiedDate" : "2022/09/22",
+          "textAllignment" : null,
+          "header" : "This is heading",
+          "headerBackGroundColor" : "000080"
+        }</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="234d7601f55887ecfb42039553">
+        <type>component.commerce_assets.staticBreadcrumb</type>
+        <config>{
+          "visibility" : [ ]
+        }</config>
+        <data xml:lang="x-default">{
+          "pageName" : "Press Release"
+        }</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
 </library>
