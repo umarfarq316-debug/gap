@@ -207,12 +207,12 @@ function buildDataLayer(httpParameterMap) {
 
         if (dl.page_type === "Home") {
             dl.page_name = dl.page_name + ":" + dl.page_type;
-            dl.channel = brandCode + ":" + dl.page_type;
+            dl.channel = brandCode + ":home";
         }
 
         if (dl.page_type === "Profile") {
             dl.page_name = dl.page_name + ":" + dl.page_type;
-            dl.channel = brandCode + ":" + dl.page_type;
+            dl.channel = brandCode + ":profile";
             // dl.event_name = "";
         }
 
