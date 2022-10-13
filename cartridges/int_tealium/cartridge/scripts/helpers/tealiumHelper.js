@@ -172,7 +172,7 @@ function getProductData(req) {
     product.productQty = parseInt(req.form.quantity, 10);
     product.categories = getProductCategoryFromProduct(product.raw);
     product.masterId = product.raw.isVariant() || product.raw.isVariationGroup() ? product.raw.getMasterProduct().getID() : product.id;
-    product.brandId = product.raw.brand || "";
+    product.brandId = product.raw.brand ? product.raw.brand.toUpperCase() : "";
     product.fit = product.brand || "";
 
     return product;
@@ -190,6 +190,7 @@ function buildDataLayer(httpParameterMap) {
     var searchTerm, searchResultsCount;
     var attributeValues;
     var category;
+    var productBrand;
 
     try {
         var brandPreferences = preferences.getBrandValueFromJson("brandSpecificTealiumPreferences");
@@ -295,10 +296,11 @@ function buildDataLayer(httpParameterMap) {
                         masterId = product.getID();
                     }
 
+                    productBrand = product.getBrand();
                     // Product values always an array, even when just one item in there
                     dl.product_id = ["" + masterId];
                     dl.product_name = ["" + product.getName()];
-                    dl.product_brand = ["" + product.getBrand()];
+                    dl.product_brand = ["" + (productBrand ? productBrand.toUpperCase() : "")];
                     dl.product_category = [getProductCategoryFromProduct(product)];
 
                     attributeValues = variationUtils.getAttributeValues(product.variationModel);
@@ -315,7 +317,9 @@ function buildDataLayer(httpParameterMap) {
                         currentProduct = productSet[index];
                         dl.product_id.push("" + currentProduct.getID());
                         dl.product_name.push("" + currentProduct.getName());
-                        dl.product_brand.push("" + currentProduct.getBrand());
+
+                        productBrand = currentProduct.getBrand();
+                        dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
                         dl.product_category.push(getProductCategoryFromProduct(currentProduct));
 
                         attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
@@ -449,7 +453,9 @@ function buildDataLayer(httpParameterMap) {
                     dl.product_id.push(masterId);
                     dl.product_sku.push(product_sku);
                     dl.product_name.push("" + currentProduct.getName());
-                    dl.product_brand.push("" + currentProduct.getBrand());
+
+                    productBrand = currentProduct.getBrand();
+                    dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
                     dl.product_category.push(getProductCategoryFromProduct(currentProduct));
                     dl.product_quantity.push("" + lineItem.getQuantityValue().toString());
 
