@@ -1,4 +1,5 @@
 @import "variables";
+@import "utilities/unit";
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
@@ -14,6 +15,10 @@
 }
 
 .refinements {
+    @include media-breakpoint-up(lg) {
+        padding-right: rem-calc(24);
+    }
+
     @include media-breakpoint-down(sm) {
         padding: 0;
     }
@@ -21,12 +26,6 @@
     .header,
     .values {
         padding: 0.313rem 0;
-
-        @include media-breakpoint-only(sm) {
-            li {
-                display: inline-block;
-            }
-        }
     }
 
     .header {

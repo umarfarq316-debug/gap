@@ -1,7 +1,7 @@
 .toggle-switch {
     padding-bottom: rem-calc(10);
     margin-left: rem-calc(-8);
-    margin-top: rem-calc(-10);
+    margin-top: rem-calc(-30);
 
     input[type=checkbox] {
         height: 0;
@@ -72,7 +72,7 @@
     flex-direction: row;
     align-items: center;
     padding: rem-calc(16 8 16 0);
-    width: rem-calc(250);
+    width: auto;
     height: rem-calc(32);
     background: $white;
     margin: 0 !important;

@@ -2,7 +2,7 @@
     <isloop items="${refinement.values}" var="refinementValue" status="status">
         <isset name="pMin" value="${refinementValue.priceMin}" scope="page" />
         <isset name="pMax" value="${refinementValue.priceMax}" scope="page" />
-        <li class="col-sm-4 col-md-12">
+        <li class="col-11 col-lg-12">
             <section class="range-slider" title="${refinementValue.title}">
                 <iscomment> price filter min and max display value </iscomment>
                 <span class="range-values-min">

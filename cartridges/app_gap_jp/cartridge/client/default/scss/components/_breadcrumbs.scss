@@ -47,3 +47,11 @@
         }
     }
 }
+
+.search-results {
+    .breadcrumbs {
+        @include media-breakpoint-down(lg) {
+            padding-left: rem-calc(16);
+        }
+    }
+}

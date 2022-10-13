@@ -43,7 +43,7 @@
                             <isinclude template="search/components/inlineSearchBox" />
                         </div>
 
-                        <h3 class="col-lg-9 col-md-12 text-center result-heading">
+                        <h3 class="col-lg-9 col-md-12 result-heading">
                             <span class="search-result-header">
                                 <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
                             </span>

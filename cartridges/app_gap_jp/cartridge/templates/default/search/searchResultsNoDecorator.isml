@@ -3,7 +3,7 @@
 
 <div class="container search-results px-lg-6">
     <div class="row">
-        <div class="col-12">
+        <div class="col-12 px-0 px-lg-3">
             <isif condition="${pdict.productSearch.isCategorySearch}">
                 <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
                 <iscomment>  main category banner   </iscomment>
@@ -16,7 +16,7 @@
                 <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
                 <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
                 <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
-                <h1 class="header page-title">
+                <h1 class="header page-title p-0 m-0 position-absolute">
                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
                     <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
                         <isprint value="${pdict.tzaAttributes.h1}"/>
@@ -33,13 +33,13 @@
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <div class="d-lg-none">
                             <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                <div class="matching-result-count">
+                                <div class="matching-result-count px-2">
                                     <span class="search-matching-results">
                                         <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
                                     </span>
                                 </div>
                             <iselse>
-                                <div class="matching-result-count">
+                                <div class="matching-result-count px-2">
                                     <span class="search-matching-results">
                                         <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                     </span>
@@ -80,7 +80,7 @@
 
                 <isif condition="${pdict.productSearch.productIds.length > 0}">
                     <iscomment>  Refinement bar  </iscomment>
-                    <div class="row">
+                    <div class="row g-0">
                         <div class="refinement-bar col-lg-3 d-lg-block">
                             <div class="d-none d-lg-block">
                                 <isinclude template="search/components/resetLink" />

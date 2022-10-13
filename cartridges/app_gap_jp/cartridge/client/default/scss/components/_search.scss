@@ -1,4 +1,10 @@
 .search-result-section {
+    padding: 0 rem-calc(16);
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+    }
+
     .site-search {
         margin: 0 rem-calc(16) 0;
 
@@ -118,7 +124,6 @@
 .result-heading {
     text-align: left;
     font-weight: 400;
-    padding-left: rem-calc(16);
 
     @include media-breakpoint-up(lg) {
         padding-left: 0;
@@ -158,8 +163,13 @@
 
 .container {
     .product-grid {
-        padding: 0;
-        margin: rem-calc(0 -12);
+        padding: 0 rem-calc(16);
+        margin: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            margin: rem-calc(0 -12);
+        }
 
         .marketing-banner,
         [class*="col-"] {
@@ -283,6 +293,10 @@
         .search-box-section .inline-search-field {
             font-family: $font-lynstone;
         }
+    }
+
+    .search-results-top {
+        overflow: hidden;
     }
 
     .heading-section {

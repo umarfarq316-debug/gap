@@ -49,7 +49,7 @@
             background: url($icon-arrow-black) no-repeat;
             position: absolute;
             bottom: rem-calc(10);
-            right: rem-calc(15);
+            right: rem-calc(5);
             transform: rotate(180deg);
             width: rem-calc(12);
             height: rem-calc(6);
@@ -61,7 +61,7 @@
             background: url($icon-arrow-black) no-repeat;
             position: absolute;
             bottom: rem-calc(10);
-            right: rem-calc(17);
+            right: rem-calc(7);
             transform: rotate(360deg);
             width: rem-calc(12);
             height: rem-calc(6);
@@ -103,6 +103,7 @@
         @include media-breakpoint-down(lg) {
             margin-bottom: 0.8rem;
             padding-bottom: 0.8rem;
+            margin-left: rem-calc(16);
         }
     }
 
@@ -258,7 +259,6 @@
     .overlay-close-button {
         border: 0;
         background-color: $white;
-        float: right;
     }
 
     .filter-header {
@@ -269,11 +269,9 @@
 
     .header-bar {
         padding: rem-calc(15) 0;
-
-        .result-count {
-            position: absolute;
-            left: rem-calc(15);
-        }
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
 
     .refinement-bar {
@@ -285,7 +283,8 @@
         top: 0;
         height: 100%;
         z-index: 2000;
-        min-width: 100%;
+        width: 100%;
+        padding: 0 0 rem-calc(60 16);
 
         .overlay-close-button .svg-icon-close {
             width: rem-calc(20);
@@ -299,8 +298,11 @@
     }
 
     .mobile-applied-filter-chips {
-        padding: rem-calc(16 0);
         overflow-x: auto;
+
+        .selected-refinement {
+            margin: rem-calc(12 10 10) 0;
+        }
     }
 }
 
@@ -331,7 +333,7 @@
     position: fixed;
     bottom: 0;
     right: 0;
-    width: 100%;
+    width: auto;
     left: 0;
     padding: rem-calc(16);
     background-color: $white;
@@ -365,6 +367,8 @@
             display: block;
 
             .clear-filters {
+                margin-left: rem-calc(16);
+
                 .no-result-reset-link {
                     position: relative;
                 }
