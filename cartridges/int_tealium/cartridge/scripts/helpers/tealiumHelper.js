@@ -364,7 +364,7 @@ function buildDataLayer(httpParameterMap) {
             // dl.product_pwp_level_discount = [],
 
             var shippingOptions = getShippingMethodByID(order);
-            dl.shipping_options = shippingOptions ? shippingOptions.description : "";
+            dl.shipping_options = shippingOptions ? (shippingOptions.description || shippingOptions.displayName) : "";
         }
 
         if ((dl.page_type == "Checkout" || dl.page_type == "ShoppingBag") && productId == null) {

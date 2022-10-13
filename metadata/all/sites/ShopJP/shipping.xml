@@ -2,6 +2,7 @@
 <shipping xmlns="http://www.demandware.com/xml/impex/shipping/2007-03-31">
     <shipping-method method-id="standardShipping" default="true">
         <display-name xml:lang="x-default">Standard Shipping</display-name>
+        <description xml:lang="x-default">3 - 5 Business Days - ¥525</description>
         <online-flag>true</online-flag>
         <price-table>
             <amount order-value="0">525</amount>
