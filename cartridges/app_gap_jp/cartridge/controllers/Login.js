@@ -336,12 +336,21 @@ server.replace("Logout", function (req, res, next) {
     var URLUtils = require("dw/web/URLUtils");
     var CustomerMgr = require("dw/customer/CustomerMgr");
     var auth = require("*/cartridge/scripts/login/auth");
+    var Site = require("dw/system/Site");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+
+    var enableBrandSwitchByHostname = Site.current.preferences.custom.enableBrandSwitchByHostname;
+    var activeBrand = brandHelper.getActiveBrandId();
 
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
     CustomerMgr.logoutCustomer(false);
 
-    res.redirect(URLUtils.url("Home-Show"));
+    if (enableBrandSwitchByHostname) {
+        res.redirect(URLUtils.url("Home-Show"));
+    } else {
+        res.redirect(URLUtils.url("Home-Show", "brand", activeBrand));
+    }
 
     return next();
 });

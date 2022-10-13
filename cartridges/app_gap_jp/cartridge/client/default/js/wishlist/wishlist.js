@@ -100,6 +100,8 @@ function renderNewPageOfItems(pageNumber, spinner, focusElementSelector) {
         } else {
             document.documentElement.scrollTop = scrollPosition;
         }
+
+        $("body").trigger("product:afterRemoveFromWishlist", data);
     }).fail(function () {
         $(".more-wl-items").remove();
     });

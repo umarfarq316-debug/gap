@@ -14,5 +14,9 @@ module.exports = function () {
     $("body").on("product:afterAddToCart", function () {
         lazyInstance.update();
     });
+
+    $("body").on("product:afterRemoveFromWishlist", function () {
+        lazyInstance.update();
+    });
 };
 

@@ -372,6 +372,10 @@
                     },
                     "summary": {
                         "desktop": {"width": 80}
+                    },
+                    "wishlist": {
+                        "desktop": {"width": 150},
+                        "mobile": {"width": 116}
                     }
                 },
                 "br": {
@@ -392,6 +396,10 @@
                     },
                     "summary": {
                         "desktop": {"width": 80}
+                    },
+                    "wishlist": {
+                        "desktop": {"width": 150},
+                        "mobile": {"width": 116}
                     }
                 }
             }</preference>

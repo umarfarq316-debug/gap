@@ -3,7 +3,13 @@
     <!--- image, attributes, availability --->
     <div class="row d-flex flex-row pb-2 g-0">
         <div class="item-image-wishlist col">
-            <img class="product-image" src="${item.imageObj.small[0].url}" alt="${item.imageObj.small[0].alt}" title="${item.imageObj.small[0].title}">
+            <ispicture
+                p_img_class="${'product-image'}"
+                p_src="${item.imageObj['hi-res'][0].url}"
+                p_alt="${item.imageObj['hi-res'][0].alt}"
+                p_title="${item.imageObj['hi-res'][0].title}"
+                p_img_type="${'wishlist'}"
+            />
         </div>
 
         <div class="product-details-block col-9 d-flex flex-column">
