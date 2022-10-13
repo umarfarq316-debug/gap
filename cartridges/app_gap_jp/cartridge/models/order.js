@@ -18,8 +18,6 @@ var RESOURCES = {
     addNewAddress: Resource.msg("msg.new.address", "checkout", null),
     newAddress: Resource.msg("msg.new.address", "checkout", null),
     shipToAddress: Resource.msg("msg.ship.to.address", "checkout", null),
-    shippingAddresses: Resource.msg("msg.shipping.addresses", "checkout", null),
-    accountAddresses: Resource.msg("msg.account.addresses", "checkout", null),
     shippingTo: Resource.msg("msg.shipping.to", "checkout", null),
     shippingAddress: Resource.msg("label.order.shipping.address", "confirmation", null),
     addressIncomplete: Resource.msg("heading.address.incomplete", "checkout", null),
