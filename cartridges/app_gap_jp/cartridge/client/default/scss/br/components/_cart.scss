@@ -33,6 +33,16 @@
     }
 }
 
+.cart-title {
+    .grand-total {
+        font-size: rem-calc(16);
+
+        .total-value {
+            font-weight: 600;
+        }
+    }
+}
+
 .cart-page {
     .totals {
         .order-total-summary {
