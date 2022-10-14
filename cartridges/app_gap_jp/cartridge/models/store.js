@@ -2,6 +2,13 @@
 
 var base = module.superModule;
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+var server = require("server");
+
+function getPrefectures() {
+    var  stateForm = server.forms.getForm("states");
+    var prefectures = stateForm.stateCode.options;
+    return prefectures;
+}
 
 
 module.exports = function store(storeObject, storeDistance)  {
@@ -21,6 +28,9 @@ module.exports = function store(storeObject, storeDistance)  {
     this.storeDistance = storeDistance;
     if (preferenceHelper.getValue("storeDetailsUrl")) {
         this.detailsUrl = preferenceHelper.getValue("storeDetailsUrl") + this.ID;
+    }
+    if (storeObject.stateCode) {
+        this.prefecture = getPrefectures()[parseInt(storeObject.stateCode, 10)].value;
     }
 };
 

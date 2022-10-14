@@ -19,8 +19,8 @@
             <isprint value="${Resource.msgf("zip.code.official.sign","checkout",null,store.postalCode)}" />
         </p>
         <p class="store-address-details">
-            <isif condition="${store.stateCode}">
-                <isprint value="${store.stateCode}" />
+            <isif condition="${store.prefecture}">
+                <isprint value="${store.prefecture}" />
             </isif>
             <isif condition="${store.city}">
                 <isprint value="${store.city}" />
