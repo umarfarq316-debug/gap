@@ -199,12 +199,21 @@
             color: $tundora;
             font-size: rem-calc(14);
             line-height: rem-calc(20);
+        } 
+    }
+
+    .credit-card-form {
+        .info-icon {
+            margin-top: 1rem;
+
+            @include media-breakpoint-up(lg) {
+                margin-top: 1.4rem;
+            }
         }
     }
 
     .info-icon {
         position: static;
-        height: 100%;
 
         @include media-breakpoint-up(lg) {
             position: relative;
