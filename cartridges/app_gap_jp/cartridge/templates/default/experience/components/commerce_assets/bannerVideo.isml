@@ -9,11 +9,12 @@
     <div class="video-tile">
         <isif condition="${pdict.isLocalUpload}">
             <isif condition="${pdict.uploadedVideo}">
-                <video id="localUpload" width="" height="" muted>
+                <video id="localUpload" autoplay muted controls loop>
                     <source src="${pdict.uploadedVideo.URL}"  />
                 </video>
             </isif>
         <iselse>
+            <isset name="youtubeParams" value="${youtubeParams + "&playlist=" + pdict.videoId}" scope="page" />
             <iframe id="${pdict.videoId}" data-type="${pdict.thirdPartySelector}" allow="autoplay"
                 src= "${pdict.thirdPartySelector == 'Youtube' ? youtubeLink + pdict.videoId + youtubeParams: vimeoLink + pdict.videoId + vimeoParams}"
                 >
@@ -21,24 +22,8 @@
         </isif>
 
         <div class="video-overlay">
-            <div class="video-controls">
-                <a href="javascript:;" class="play-video" data-action="play">
-                    <isinlinesvg svg_src="icon-play" svg_width="16"/>
-                </a>
-                <a href="javascript:;" class="pause-video" data-action="pause" style="display: none">
-                    <isinlinesvg svg_src="icon-pause" svg_width="11"/>
-                </a>
-            </div>
             <div class="px-4 py-1 video-overlay-text d-flex justify-content-${pdict.overlayAlignment} text-${pdict.textAlignment}" style="font-size: ${pdict.textDescriptionSize}px; color: ${pdict.textColor}">
                 <isprint value="${pdict.overlayText}" encoding="off" />
-            </div>
-            <div class="video-controls">
-                <a href="javascript:;" class="mute-video" data-action="unmute">
-                    <isinlinesvg svg_src="icon-mute" svg_width="24"/>
-                </a>
-                <a href="javascript:;" class="unmute-video" data-action="mute" style="display: none">
-                    <isinlinesvg svg_src="icon-unmute" svg_width="24"/>
-                </a>
             </div>
         </div>
     </div>

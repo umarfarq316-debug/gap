@@ -22,19 +22,6 @@
                     "name": "Desktop Image",
                     "type": "image",
                     "required": false
-                },
-                {
-                    "id": "imageMobile",
-                    "name": "Mobile Image",
-                    "type": "image",
-                    "required": false
-                },
-                {
-                    "id": "alt",
-                    "name": "Image Alt Text",
-                    "description": "The image alt text shown by the component.",
-                    "type": "string",
-                    "required": false
                 }
             ]
         },

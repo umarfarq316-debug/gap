@@ -21,24 +21,14 @@ module.exports.render = function (context, modelIn) {
 
     // automatically register configured regions
     model.imageDesktop = "";
-    model.imageDesktop = "";
-    model.alt = content.alt || null;
     model.regions = PageRenderHelper.getRegionModelRegistry(component);
     model.regions.productsCarousel.setClassName("glide-slides");
     model.regions.productsCarousel.setComponentClassName("glide-slide");
     model.carouselSizeMobile = content.get("carouselSizeMobile");
     model.carouselSizeDesktop =content.get("carouselSizeDesktop");
 
-    if (content.imageMobile) {
-        model.imageMobile = ImageTransformation.getScaledImage(content.imageMobile);
-    }
     if (content.imageDesktop) {
         model.imageDesktop = ImageTransformation.getScaledImage(content.imageDesktop);
-    }
-    if (!model.imageMobile) {
-        if (model.imageDesktop) {
-            model.imageMobile = model.imageDesktop;
-        }
     }
 
     model.title = content.get("title");
