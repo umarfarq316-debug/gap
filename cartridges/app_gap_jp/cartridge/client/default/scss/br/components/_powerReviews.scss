@@ -51,6 +51,14 @@
             background-image: url($icon-star-rating-half-br);
         }
     }
+
+    .pr-war {
+        .pr-submit {
+            .pr-btn-review {
+                background: $ivory;
+            }
+        }
+    }
 }
 
 .pr-review-snapshot.pr-review-enhanced {
