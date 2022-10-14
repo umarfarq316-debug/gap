@@ -38,6 +38,15 @@
                 top: calc(50% - 0.7rem);
             }
         }
+
+        input {
+            &:focus,
+            &:not(:placeholder-shown) {
+                + label {
+                    font-size: rem-calc(12);
+                }
+            }
+        }
     }
 
     .promo-code-btn {
@@ -72,16 +81,19 @@
     .coupon-missing-error {
         display: none;
         padding: 0;
-        margin: rem-calc(8 0 0 20);
+        margin: rem-calc(8 0 0 0);
     }
 
     .coupon-error-message {
         padding: 0;
-        margin: rem-calc(8 0 0 20);
+        margin: rem-calc(8 0 0 0);
     }
 }
 
 .coupons-and-promos {
+    display: flex;
+    flex-direction: column;
+    
     .applied-coupon-heading {
         height: rem-calc(24);
         font-style: normal;
