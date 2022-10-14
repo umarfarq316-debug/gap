@@ -28,7 +28,7 @@ function enc(a) {
 
 // GETS THE PRODUCT CATEGORY INFO
 function getProductCategoryFromProduct(product) {
-    var productCategory;
+    var productCategory = "";
 
     if (product.primaryCategory != null) {
         productCategory = "" + product.primaryCategory.getID();
