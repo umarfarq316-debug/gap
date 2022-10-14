@@ -82,6 +82,7 @@ header {
                 border: rem-calc(1) solid $davy;
                 display: inline-block;
                 line-height: rem-calc(16);
+                height: 2.4rem;
                 text-align: center;
                 width: rem-calc(120);
                 padding: 0;
@@ -92,7 +93,8 @@ header {
                 }
 
                 .account-btn {
-                    padding: rem-calc(3 8);
+                    display: block;
+                    padding: rem-calc(4 8 0);
                 }
 
                 .dropdown-menu {
