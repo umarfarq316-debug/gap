@@ -106,9 +106,9 @@ function getOrderLevelDiscounts(order) {
         for (var pa of proratedPriceAdjustments) {
 
             if (pa.promotion.promotionClass == Promotion.PROMOTION_CLASS_ORDER) {
-                proratedTotal = proratedTotal.add(proratedPriceAdjustments.get(pa).value);
+                proratedTotal = proratedTotal.add(pa.price);
                 if (pa.isBasedOnCoupon()) {
-                    proratedCouponTotal.add(proratedPriceAdjustments.get(pa).value);
+                    proratedCouponTotal.add(pa.price);
                 }
             }
         }
@@ -263,7 +263,8 @@ function buildDataLayer(httpParameterMap) {
 
         if (searchResultsCount != null && productId == null && pageCategoryId == null) {
             dl.search_results = enc(searchResultsCount);
-            dl.page_type = "search";
+            dl.page_type = "Search";
+            dl.channel = brandCode + ":" + dl.page_type;
         }
 
         if (pageCategoryId != null && productId == null) {
