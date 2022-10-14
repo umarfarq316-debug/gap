@@ -17,7 +17,7 @@
                 ${addressFields.lastName.mandatory === true ? 'required' : ''}
                 ${addressFields.lastName.htmlName}"
                 >
-            <input type="text" class="form-control shippingLastName" id="shippingLastName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}LastName"
+            <input type="text" autofocus class="form-control shippingLastName" id="shippingLastName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}LastName"
                 placeholder="${shippingAddress.lastName || Resource.msg('field.shipping.address.last.name','address',null)}" <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
                 autocomplete="shipping family-name">
             <label class="form-control-label
@@ -36,7 +36,7 @@
                 ${addressFields.firstName.mandatory === true ? 'required' : ''}
                 ${addressFields.firstName.htmlName}"
                 >
-            <input autofocus type="text" class="form-control shippingFirstName" id="shippingFirstName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}FirstName"
+            <input type="text" class="form-control shippingFirstName" id="shippingFirstName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}FirstName"
                 placeholder="${shippingAddress.firstName || Resource.msg('field.shipping.address.first.name','address',null)}" <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
                 autocomplete="shipping given-name" >
             <label class="form-control-label" for="shippingFirstName ${lineItem ? lineItem.UUID : 'default'}"  >
