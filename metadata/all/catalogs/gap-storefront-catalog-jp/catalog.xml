@@ -80,7 +80,7 @@
                 <sort-direction>ascending</sort-direction>
                 <cutoff-threshold>5</cutoff-threshold>
             </refinement-definition>
-            <refinement-definition type="attribute" bucket-type="none" attribute-id="fit" system="false">
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncfitTags" system="false">
                 <display-name xml:lang="x-default">Fit Camp</display-name>
                 <display-name xml:lang="ja-JP">フィットキャンプ</display-name>
                 <value-set>search-result</value-set>
