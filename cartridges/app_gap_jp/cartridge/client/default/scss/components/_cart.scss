@@ -776,8 +776,14 @@
 }
 
 .recommendations {
-    .carousel-inner .slick-arrow {
-        color: $nero;
+    .carousel-inner {
+        .slick-arrow {
+            color: $nero;
+        }
+
+        .glide-slides .glide-slide {
+            padding: rem-calc(0 8 0 0);
+        }
     }
 }
 
