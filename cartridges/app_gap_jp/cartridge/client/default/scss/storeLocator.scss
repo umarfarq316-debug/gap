@@ -80,7 +80,7 @@
                 .store-search-input {
                     width: 100%;
                     height: 4.6rem;
-                    color: $davy;
+                    color: $tundora;
                     font-size: rem-calc(14);
                     font-weight: 400;
                     line-height: rem-calc(24);
@@ -102,7 +102,7 @@
                     }
 
                     &::placeholder {
-                        color: inherit;
+                        color: $davy;
                     }
                 }
 
@@ -254,6 +254,7 @@
             .distance-icon {
                 position: absolute;
                 flex-direction: column;
+                align-items: center;
                 right: 0;
                 top: rem-calc(-60);
             }
@@ -263,6 +264,10 @@
                 height: 3rem;
                 margin-bottom: rem-calc(2);
                 background-image: url($icon-map);
+            }
+
+            span {
+                color: $davy;
             }
         }
 

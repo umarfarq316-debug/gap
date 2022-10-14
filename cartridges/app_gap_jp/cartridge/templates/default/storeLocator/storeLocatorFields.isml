@@ -3,7 +3,7 @@
     <form action="${pdict.stores.actionUrl}" class="store-locator" method="get" name="storelocator">
         <div class="form-group required">
             <div class="d-flex w-100 search-bar">
-                <input autofocus type="text" class="form-control store-search-input" aria-required="true"
+                <input type="text" class="form-control store-search-input" aria-required="true"
                     aria-describedby="store-postal-code-error" id="store-postal-code" name="postalCode" value=""
                     autocomplete="nofill" placeholder="${Resource.msg('store.search.field','storeLocator',null)}" >
                 <button class="btn btn-block btn-search-reset d-none" type="reset">
