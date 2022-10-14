@@ -3,7 +3,7 @@
         <isprint value="${Resource.msg('title.your.bag','cart',null)}" />
     </h1>
     <p class="text-right d-lg-none col-sm-6 grand-total-top">
-        <span>
+        <span class="total-text">
             <isprint value="${Resource.msgf('cart.total.amount', 'cart', null, '')}" encoding="off" />
         </span>
         <span class="total-value">

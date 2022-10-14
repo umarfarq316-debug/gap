@@ -1,10 +1,6 @@
 footer {
     font-weight: 400;
 
-    @include media-breakpoint-down(lg) {
-        margin-top: rem-calc(16);
-    }
-
     .footer-bottom {
         .drawer-collapse {
             width: inherit;

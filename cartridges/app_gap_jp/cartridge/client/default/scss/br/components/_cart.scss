@@ -34,10 +34,14 @@
 }
 
 .cart-title {
-    .grand-total {
-        font-size: rem-calc(16);
+    .grand-total-top {
+        .total-text {
+            font-size: rem-calc(12);
+            font-weight: 400;
+        }
 
         .total-value {
+            font-size: rem-calc(16);
             font-weight: 600;
         }
     }
@@ -141,7 +145,7 @@
         font-weight: 350;
         font-size: rem-calc(23);
         line-height: rem-calc(32);
-        margin-top: rem-calc(8);
+        margin-top: 0;
     }
 
     .empty-cart {

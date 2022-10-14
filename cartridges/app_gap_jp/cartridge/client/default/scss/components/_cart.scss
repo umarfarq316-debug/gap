@@ -1,5 +1,10 @@
 .cart-components {
     background: $light-bg;
+    padding-bottom: rem-calc(88);
+
+    @include media-breakpoint-down(lg) {
+        padding: 0;
+    }
 }
 
 .cart-page-title {
@@ -18,11 +23,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: rem-calc(16);
     padding: rem-calc(0 145);
 
     @include media-breakpoint-down(lg) {
-        padding: rem-calc(0 16);
+        padding: rem-calc(8 16);
     }
 
     @include media-breakpoint-up(lg) {
@@ -39,6 +43,25 @@
         font-size: rem-calc(12);
         font-weight: 500;
         line-height: rem-calc(16);
+    }
+
+    .cart-page-title,
+    .grand-total-top {
+        @include media-breakpoint-down(lg) {
+            margin-bottom: 0;
+        }
+    }
+
+    .grand-total-top {
+        .total-text {
+            font-size: rem-calc(12);
+            font-weight: 500;
+        }
+
+        .total-value {
+            font-size: rem-calc(16);
+            font-weight: 500;
+        }
     }
 }
 
