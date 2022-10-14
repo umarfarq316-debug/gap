@@ -411,9 +411,21 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="disableClickOnCategory">
+                <display-name xml:lang="x-default">Disable click event on this category in menu</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableCompare">
                 <display-name xml:lang="x-default">Enable Compare</display-name>
                 <description xml:lang="x-default">Used to define if/when the Compare feature is to be visualized in the storefront based on navigation. If enableCompare = FALSE, no Compare checkboxes will be displayed in the grid view. If enableCompare = TRUE, the category (and its children) will support the Compare feature.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableLastProductGridBanner">
+                <display-name xml:lang="x-default">Enable Last Position Of Product Grid Banner</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -424,6 +436,21 @@
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enablefirstProductGridBanner">
+                <display-name xml:lang="x-default">Enable First Position Of Product Grid Banner</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncCategoryName">
+                <display-name xml:lang="x-default">Default Category Name</display-name>
+                <description xml:lang="x-default">Default Category Name</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="headerMenuBanner">
                 <display-name xml:lang="x-default">Header Menu Banner</display-name>
@@ -450,17 +477,154 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="disableClickOnCategory">
-                <display-name xml:lang="x-default">Disable click event on this category in menu</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="isSaleCategory">
                 <display-name xml:lang="x-default">Is it a sale category</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="mainBannerImage">
+                <display-name xml:lang="x-default">Main Banner Image</display-name>
+                <description xml:lang="x-default">Enter Image for Main Banner</description>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="mainBannerUrl">
+                <display-name xml:lang="x-default">Main banner redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingBanner">
+                <display-name xml:lang="x-default">Marketing Banner Image</display-name>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingBannerDescription">
+                <display-name xml:lang="x-default">Marketing Banner Description</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="marketingBannerHeading">
+                <display-name xml:lang="x-default">Marketing Banner Heading</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaLink">
+                <display-name xml:lang="x-default">CTA Redirect URL</display-name>
+                <description xml:lang="x-default">Enter URL to be redirected when user clicks CTA</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaLink2">
+                <display-name xml:lang="x-default">CTA 2 Redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaText">
+                <display-name xml:lang="x-default">CTA Text</display-name>
+                <description xml:lang="x-default">Enter Text to be displayed on CTA of product grid marketing banner</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerCtaText2">
+                <display-name xml:lang="x-default">CTA 2 Text</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImage">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner Image</display-name>
+                <description xml:lang="x-default">Enter the image to be displayed in the product grid marketing banner</description>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImage2">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner 2 Image</display-name>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImageUrl">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner Image Redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerImageUrl2">
+                <display-name xml:lang="x-default">Product Grid Marketing Banner Image 2 Redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerOverlayText">
+                <display-name xml:lang="x-default">Banner Overlay Text</display-name>
+                <description xml:lang="x-default">Enter text to be displayed on the banner on top of CTA</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerOverlayText2">
+                <display-name xml:lang="x-default">Banner 2 Overlay Text</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="productGridBannerPosition">
+                <display-name xml:lang="x-default">Product Grid Banner Position</display-name>
+                <description xml:lang="x-default">Select the position of the product grid marketing banner</description>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">First Tile</display>
+                        <value>firstTile</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Last Tile</display>
+                        <value>lastTile</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Both Position</display>
+                        <value>bothPosition</value>
+                    </value-definition>
+                </value-definitions>
             </attribute-definition>
             <attribute-definition attribute-id="showInMenu">
                 <display-name xml:lang="x-default">Show in Menu Navigation</display-name>
@@ -493,139 +657,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="marketingBanner">
-                <display-name xml:lang="x-default">Marketing Banner Image</display-name>
-                <type>image</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="marketingBannerDescription">
-                <display-name xml:lang="x-default">Marketing Banner Description</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="marketingBannerHeading">
-                <display-name xml:lang="x-default">Marketing Banner Heading</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="mainBannerImage">
-                <display-name xml:lang="x-default">Main Banner Image</display-name>
-                <description xml:lang="x-default">Enter Image for Main Banner</description>
-                <type>image</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="mainBannerUrl">
-                <display-name xml:lang="x-default">Main banner redirect URL</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerCtaLink">
-                <display-name xml:lang="x-default">CTA Redirect URL</display-name>
-                <description xml:lang="x-default">Enter URL to be redirected when user clicks CTA</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerCtaText">
-                <display-name xml:lang="x-default">CTA Text</display-name>
-                <description xml:lang="x-default">Enter Text to be displayed on CTA of product grid marketing banner</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerImage">
-                <display-name xml:lang="x-default">Product Grid Marketing Banner Image</display-name>
-                <description xml:lang="x-default">Enter the image to be displayed in the product grid marketing banner</description>
-                <type>image</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerOverlayText">
-                <display-name xml:lang="x-default">Banner Overlay Text</display-name>
-                <description xml:lang="x-default">Enter text to be displayed on the banner on top of CTA</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="enableLastProductGridBanner">
-                <display-name xml:lang="x-default">Enable Last Position Of Product Grid Banner</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="enablefirstProductGridBanner">
-                <display-name xml:lang="x-default">Enable First Position Of Product Grid Banner</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerCtaLink2">
-                <display-name xml:lang="x-default">CTA 2 Redirect URL</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerCtaText2">
-                <display-name xml:lang="x-default">CTA 2 Text</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerImage2">
-                <display-name xml:lang="x-default">Product Grid Marketing Banner 2 Image</display-name>
-                <type>image</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerImageUrl">
-                <display-name xml:lang="x-default">Product Grid Marketing Banner Image Redirect URL</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerImageUrl2">
-                <display-name xml:lang="x-default">Product Grid Marketing Banner Image 2 Redirect URL</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="productGridBannerOverlayText2">
-                <display-name xml:lang="x-default">Banner 2 Overlay Text</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="tza_canonical">
                 <display-name xml:lang="x-default">Canonical URL</display-name>
                 <description xml:lang="x-default">Canonical URL</description>
@@ -644,18 +675,18 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="tza_metatitle">
-                <display-name xml:lang="x-default">Meta Title</display-name>
-                <description xml:lang="x-default">Title tag text</description>
+            <attribute-definition attribute-id="tza_metadescription">
+                <display-name xml:lang="x-default">Meta Description</display-name>
+                <description xml:lang="x-default">Meta Description tag text</description>
                 <type>string</type>
                 <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="tza_metadescription">
-                <display-name xml:lang="x-default">Meta Description</display-name>
-                <description xml:lang="x-default">Meta Description tag text</description>
+            <attribute-definition attribute-id="tza_metatitle">
+                <display-name xml:lang="x-default">Meta Title</display-name>
+                <description xml:lang="x-default">Title tag text</description>
                 <type>string</type>
                 <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -720,7 +751,7 @@
                 <attribute attribute-id="displayMode" system="true"/>
             </attribute-group>
             <attribute-group group-id="customAttributes">
-                <display-name xml:lang="x-default">Custom</display-name>
+                <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
                 <attribute attribute-id="enablePageDesignerTemplate"/>
                 <attribute attribute-id="sizeChartID"/>
                 <attribute attribute-id="showInMenu"/>
@@ -734,6 +765,7 @@
                 <attribute attribute-id="marketingBanner"/>
                 <attribute attribute-id="marketingBannerHeading"/>
                 <attribute attribute-id="marketingBannerDescription"/>
+                <attribute attribute-id="gapIncCategoryName"/>
             </attribute-group>
             <attribute-group group-id="mainBannerConfigs">
                 <display-name xml:lang="x-default">Main Banner Configs</display-name>
@@ -758,16 +790,24 @@
                 <attribute attribute-id="productGridBannerCtaText2"/>
                 <attribute attribute-id="productGridBannerImageUrl2"/>
             </attribute-group>
+            <attribute-group group-id="productGridBannerConfigs">
+                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
+                <attribute attribute-id="productGridBannerImage"/>
+                <attribute attribute-id="productGridBannerPosition"/>
+                <attribute attribute-id="productGridBannerCtaLink"/>
+                <attribute attribute-id="productGridBannerCtaText"/>
+                <attribute attribute-id="productGridBannerOverlayText"/>
+            </attribute-group>
             <attribute-group group-id="tza_attributes">
                 <display-name xml:lang="x-default">Altezza</display-name>
                 <description xml:lang="x-default">Altezza provided attributes</description>
-                <attribute attribute-id="tza_canonical" />
-                <attribute attribute-id="tza_h1" />
-                <attribute attribute-id="tza_metatitle" />
-                <attribute attribute-id="tza_metadescription" />
-                <attribute attribute-id="tza_noindex" />
-                <attribute attribute-id="tza_opengraph" />
-                <attribute attribute-id="tza_schema_org" />
+                <attribute attribute-id="tza_canonical"/>
+                <attribute attribute-id="tza_h1"/>
+                <attribute attribute-id="tza_metatitle"/>
+                <attribute attribute-id="tza_metadescription"/>
+                <attribute attribute-id="tza_noindex"/>
+                <attribute attribute-id="tza_opengraph"/>
+                <attribute attribute-id="tza_schema_org"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -907,17 +947,39 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="body">
-                <display-name xml:lang="x-default">Body</display-name>
-                <type>html</type>
-                <localizable-flag>true</localizable-flag>
+            <attribute-definition attribute-id="bannerBackgroundColor">
+                <display-name xml:lang="x-default">Banner Background Color</display-name>
+                <description xml:lang="x-default">Background color of the Promotion banner content.&#13;
+(Note: Only CSS color values accepted)</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerCallToActionLinks">
+                <display-name xml:lang="x-default">Banner CTA Links</display-name>
+                <description xml:lang="x-default">This is a standard JSON object could contain text and links.&#13;
+(Note: eg.,  {"links": [{"name": name, "link": link},..]})</description>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="customCSSFile">
-                <display-name xml:lang="x-default">Custom CSS File</display-name>
-                <description xml:lang="x-default">Use this attribute to apply custom styles for this content asset.</description>
+            <attribute-definition attribute-id="bannerCallToActionTitle">
+                <display-name xml:lang="x-default">Banner CTA Title</display-name>
+                <description xml:lang="x-default">Promotional banner CTA title/header</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bannerImage">
+                <display-name xml:lang="x-default">Banner Image</display-name>
                 <type>image</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -933,62 +995,9 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <!-- Ticker Banner -->
-            <attribute-definition attribute-id="promotionID">
-                <display-name xml:lang="x-default">Promotion ID</display-name>
-                <description xml:lang="x-default">Promotion ID of the Banner. &#13;
-(Note: The Countdown timer will display based on the campaign's schedule associated with this promotion)</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="countDownTimerEnabled">
-                <display-name xml:lang="x-default">Enable/Disable Countdown Timer</display-name>
-                <description xml:lang="x-default">Show/Hide the Countdown clock for the ticker/secondary promotion banner on the storefront.</description>
-                <type>boolean</type>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="countDownEventType">
-                <display-name xml:lang="x-default">Count Down Event Type</display-name>
-                <type>enum-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <value-definitions>
-                    <value-definition>
-                        <display xml:lang="x-default">Until Campaign Starts</display>
-                        <value>1</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Until Campaign Ends</display>
-                        <value>2</value>
-                    </value-definition>
-                    <value-definition default="true">
-                        <display xml:lang="x-default">Campaign Starts - Campaign Ends</display>
-                        <value>3</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="countDownTimerCalloutMsg">
-                <display-name xml:lang="x-default">Callout Message for Countdown Timer</display-name>
-                <description xml:lang="x-default">Message to be prefixed with timer. If no message configured, default message (終了まで ) will be rendered in Storefront&#13;
-eg.,  終了まで  2 Days 08:15:32</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="countDownBackgroundColor">
-                <display-name xml:lang="x-default">Countdown Background Color</display-name>
-                <description xml:lang="x-default">Countdown timer background color.&#13;
+            <attribute-definition attribute-id="bannerTextColor">
+                <display-name xml:lang="x-default">Banner Text Color</display-name>
+                <description xml:lang="x-default">Text color of the promotion banner content.&#13;
 (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
@@ -997,29 +1006,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="countDownTextColor">
-                <display-name xml:lang="x-default">Countdown Text Color</display-name>
-                <description xml:lang="x-default">Text color of the Countdown timer&#13;
-(Note: Only CSS color values accepted)</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <!-- Main Promotion -->
             <attribute-definition attribute-id="bannerTextContent">
                 <display-name xml:lang="x-default">Banner Text</display-name>
                 <type>text</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="bannerImage">
-                <display-name xml:lang="x-default">Banner Image</display-name>
-                <type>image</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -1116,29 +1105,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="bannerCallToActionTitle">
-                <display-name xml:lang="x-default">Banner CTA Title</display-name>
-                <description xml:lang="x-default">Promotional banner CTA title/header</description>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="bannerCallToActionLinks">
-                <display-name xml:lang="x-default">Banner CTA Links</display-name>
-                <description xml:lang="x-default">This is a standard JSON object could contain text and links.&#13;
-(Note: eg.,  {"links": [{"name": name, "link": link},..]})</description>
-                <type>text</type>
-                <localizable-flag>false</localizable-flag>
+            <attribute-definition attribute-id="body">
+                <display-name xml:lang="x-default">Body</display-name>
+                <type>html</type>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="bannerBackgroundColor">
-                <display-name xml:lang="x-default">Banner Background Color</display-name>
-                <description xml:lang="x-default">Background color of the Promotion banner content.&#13;
+            <attribute-definition attribute-id="countDownBackgroundColor">
+                <display-name xml:lang="x-default">Countdown Background Color</display-name>
+                <description xml:lang="x-default">Countdown timer background color.&#13;
 (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
@@ -1147,9 +1124,31 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="bannerTextColor">
-                <display-name xml:lang="x-default">Banner Text Color</display-name>
-                <description xml:lang="x-default">Text color of the promotion banner content.&#13;
+            <attribute-definition attribute-id="countDownEventType">
+                <display-name xml:lang="x-default">Count Down Event Type</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Until Campaign Starts</display>
+                        <value>1</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Until Campaign Ends</display>
+                        <value>2</value>
+                    </value-definition>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Campaign Starts - Campaign Ends</display>
+                        <value>3</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownTextColor">
+                <display-name xml:lang="x-default">Countdown Text Color</display-name>
+                <description xml:lang="x-default">Text color of the Countdown timer&#13;
 (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
@@ -1157,6 +1156,25 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownTimerCalloutMsg">
+                <display-name xml:lang="x-default">Callout Message for Countdown Timer</display-name>
+                <description xml:lang="x-default">Message to be prefixed with timer. If no message configured, default message (終了まで ) will be rendered in Storefront&#13;
+eg.,  終了まで  2 Days 08:15:32</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countDownTimerEnabled">
+                <display-name xml:lang="x-default">Enable/Disable Countdown Timer</display-name>
+                <description xml:lang="x-default">Show/Hide the Countdown clock for the ticker/secondary promotion banner on the storefront.</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="ctaLink1">
                 <display-name xml:lang="x-default">CTA Button 1 Redirect URL</display-name>
@@ -1169,6 +1187,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="ctaLink2">
                 <display-name xml:lang="x-default">CTA Button 2 Redirect URL</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="ctaLink3">
+                <display-name xml:lang="x-default">CTA Button 3 Redirect URL</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1196,9 +1223,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="imagesrc">
-                <display-name xml:lang="x-default">Image source</display-name>
-                <description xml:lang="x-default">promotion tiles image source</description>
+            <attribute-definition attribute-id="ctaText3">
+                <display-name xml:lang="x-default">CTA Button 3 Text</display-name>
+                <description xml:lang="x-default">Button 3  text</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="customCSSFile">
+                <display-name xml:lang="x-default">Custom CSS File</display-name>
+                <description xml:lang="x-default">Use this attribute to apply custom styles for this content asset.</description>
                 <type>image</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1214,8 +1251,28 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="imagesrc">
+                <display-name xml:lang="x-default">Image source</display-name>
+                <description xml:lang="x-default">promotion tiles image source</description>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="overlayButtonText">
                 <display-name xml:lang="x-default">Overlay Button Text</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="promotionID">
+                <display-name xml:lang="x-default">Promotion ID</display-name>
+                <description xml:lang="x-default">Promotion ID of the Banner. &#13;
+(Note: The Countdown timer will display based on the campaign's schedule associated with this promotion)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1532,6 +1589,16 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
             </attribute-definition>
         </system-attribute-definitions>
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="AVS_Status">
+                <display-name xml:lang="x-default">AVS Status</display-name>
+                <description xml:lang="x-default">AVS Status</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Standard">
                 <display-name xml:lang="x-default">Standard Address</display-name>
@@ -2189,6 +2256,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="cnpId">
+                <display-name xml:lang="x-default">Customer Notifications Platform Message ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="externalCustomerID">
                 <display-name xml:lang="x-default">External Customer ID</display-name>
                 <type>string</type>
@@ -2201,13 +2275,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="cnpId">
-                <display-name xml:lang="x-default">Customer Notifications Platform Message ID</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -2306,6 +2373,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="county">
+                <display-name xml:lang="x-default">County</display-name>
+                <description xml:lang="x-default">County</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="verificationStatus">
                 <display-name xml:lang="x-default">Address Verification Status</display-name>
                 <type>boolean</type>
@@ -2456,13 +2531,20 @@ eg.,  終了まで  2 Days 08:15:32</description>
         <custom-attribute-definitions>
             <attribute-definition attribute-id="gapTechID">
                 <display-name xml:lang="x-default">GapTech Card Type ID</display-name>
+                <description xml:lang="x-default">gapTechID</description>
                 <type>string</type>
+                <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="custom">
+                <display-name xml:lang="x-default">Custom Attributes</display-name>
+                <attribute attribute-id="gapTechID"/>
+            </attribute-group>
+            <attribute-group group-id="CustomAttributes">
                 <display-name xml:lang="x-default">Custom Attributes</display-name>
                 <attribute attribute-id="gapTechID"/>
             </attribute-group>
@@ -2527,6 +2609,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="ccAuthResponse">
+                <display-name xml:lang="x-default">CC Authorization Response</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="eFundsTransactionHistory">
                 <display-name xml:lang="x-default">eFunds Transaction History</display-name>
                 <type>set-of-string</type>
@@ -2539,12 +2627,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="ccAuthResponse">
-                <display-name xml:lang="x-default">CC Authorization Response</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>true</externally-managed-flag>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -2917,6 +2999,32 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="SizeCode">
+                <display-name xml:lang="x-default">SizeCode</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeCode for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="SizeDescription">
+                <display-name xml:lang="x-default">SizeDescription</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeDescription for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="asSeenOnSNS">
                 <display-name xml:lang="x-default">As seen on SNS</display-name>
                 <description xml:lang="x-default">This indicates if the product is as seen on SNS.Search Refinement attributes</description>
@@ -2964,6 +3072,42 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="fabricTags">
+                <display-name xml:lang="x-default">Fabric Tags</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fabriccontents">
+                <display-name xml:lang="x-default">Fabric Contents</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fabriccopy">
+                <display-name xml:lang="x-default">Fabric Copy</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="fit">
                 <display-name xml:lang="x-default">Fit</display-name>
                 <type>string</type>
@@ -2975,6 +3119,42 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fitTags">
+                <display-name xml:lang="x-default">Fit Tags</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fitandsizingcopy">
+                <display-name xml:lang="x-default">Fit and sizing copy</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncActivityTags">
+                <display-name xml:lang="x-default">IncActivity Tags</display-name>
+                <description xml:lang="x-default">IncActivity Tags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncBaseColor">
                 <display-name xml:lang="x-default">Inc Base Color</display-name>
@@ -3060,6 +3240,50 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncFabric">
+                <display-name xml:lang="x-default">gap Inc Fabric</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">Baumwolle, 77 %</display>
+                        <display xml:lang="ja-JP">Baumwolle, 77 %</display>
+                        <value>Baumwolle, 77 %</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Polyester, 14 %</display>
+                        <display xml:lang="ja-JP">Polyester, 14 %</display>
+                        <value>Polyester, 14 %</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">9 % Recyceltes Polyester.</display>
+                        <display xml:lang="ja-JP">9 % Recyceltes Polyester.</display>
+                        <value>9 % Recyceltes Polyester.</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Cotton,77</display>
+                        <display xml:lang="ja-JP">Cotton,77</display>
+                        <value>Cotton,77</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Polyester,14</display>
+                        <display xml:lang="ja-JP">Polyester,14</display>
+                        <value>Polyester,14</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Recycled Polyester,9</display>
+                        <display xml:lang="ja-JP">Recycled Polyester,9</display>
+                        <value>Recycled Polyester,9</value>
+                    </value-definition>
+                </value-definitions>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncFabricBullets">
                 <display-name xml:lang="x-default">Fabric contents</display-name>
@@ -3400,6 +3624,42 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapInccollectionTags">
+                <display-name xml:lang="x-default">collection Tags</display-name>
+                <description xml:lang="x-default">collection Tags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncdeactivationReasonDescription">
+                <display-name xml:lang="x-default">Deactivation Reason Description</display-name>
+                <description xml:lang="x-default">Deactivation Reason Description</description>
+                <type>text</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncfabricTags">
+                <display-name xml:lang="x-default">Fabric Tags</display-name>
+                <description xml:lang="x-default">Fabric Tags</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncfitTags">
                 <display-name xml:lang="x-default">gapIncfitTags</display-name>
                 <description xml:lang="x-default">gapIncfitTags</description>
@@ -3470,6 +3730,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncprimarywebcategorynumber">
+                <display-name xml:lang="x-default">Gap Return Type Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncreturntypecode">
                 <display-name xml:lang="x-default">return type code</display-name>
                 <description xml:lang="x-default">return type code</description>
@@ -3531,6 +3803,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapincProductName">
+                <display-name xml:lang="x-default">Default Product Name</display-name>
+                <description xml:lang="x-default">Default Product Name</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapincdeactivationReasonDescription">
                 <display-name xml:lang="x-default">Deactivation Reason Description</display-name>
                 <description xml:lang="x-default">Deactivation Reason Description</description>
@@ -3547,6 +3832,17 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="isBackorderable">
                 <display-name xml:lang="x-default">is Backorderable</display-name>
                 <description xml:lang="x-default">is Backorderable</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isOnlineExclusive">
+                <display-name xml:lang="x-default">Online Exclusive</display-name>
+                <description xml:lang="x-default">This indiciates if the product is a Online Exclusive.</description>
                 <type>boolean</type>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -3683,11 +3979,50 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="size1">
+                <display-name xml:lang="x-default">size1</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size1 for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="size1Value">
+                <display-name xml:lang="x-default">size1Value</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size1Value for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="size2">
                 <display-name xml:lang="x-default">size2</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory size2 for men, women and kids products.</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="size2Value">
+                <display-name xml:lang="x-default">size2Value</display-name>
+                <description xml:lang="x-default">size2Value</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
@@ -3709,6 +4044,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="sizeChartID">
+                <display-name xml:lang="x-default">sizeChartID</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizeChartID for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="sizeChartNumID">
                 <display-name xml:lang="x-default">Size Chart ID</display-name>
                 <description xml:lang="x-default">Used to retrieve size guide data</description>
@@ -3720,6 +4068,19 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sustainabilityTags">
+                <display-name xml:lang="x-default">sustainabilityTags</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sustainabilityTags for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="tabDescription">
                 <display-name xml:lang="x-default">Description</display-name>
@@ -3742,30 +4103,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="xtmAlwaysTranslate">
-                <display-name xml:lang="x-default">xtmAlwaysTranslate</display-name>
-                <description xml:lang="x-default">xtmAlwaysTranslate</description>
-                <type>boolean</type>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="xtmLastModified">
-                <display-name xml:lang="x-default">xtmLastModified</display-name>
-                <description xml:lang="x-default">xtmLastModified</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="tza_canonical">
                 <display-name xml:lang="x-default">Canonical URL</display-name>
@@ -3793,9 +4130,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="tza_metatitle">
-                <display-name xml:lang="x-default">Meta Title</display-name>
-                <description xml:lang="x-default">Title tag text</description>
+            <attribute-definition attribute-id="tza_metadescription">
+                <display-name xml:lang="x-default">Meta Description</display-name>
+                <description xml:lang="x-default">Meta Description tag text</description>
                 <type>string</type>
                 <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -3806,9 +4143,9 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="tza_metadescription">
-                <display-name xml:lang="x-default">Meta Description</display-name>
-                <description xml:lang="x-default">Meta Description tag text</description>
+            <attribute-definition attribute-id="tza_metatitle">
+                <display-name xml:lang="x-default">Meta Title</display-name>
+                <description xml:lang="x-default">Title tag text</description>
                 <type>string</type>
                 <localizable-flag>true</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -3852,6 +4189,43 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
                 <externally-managed-flag>true</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="washTags">
+                <display-name xml:lang="x-default">washTags</display-name>
+                <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory washTags for men, women and kids products.</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmAlwaysTranslate">
+                <display-name xml:lang="x-default">xtmAlwaysTranslate</display-name>
+                <description xml:lang="x-default">xtmAlwaysTranslate</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmLastModified">
+                <display-name xml:lang="x-default">xtmLastModified</display-name>
+                <description xml:lang="x-default">xtmLastModified</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
@@ -3963,17 +4337,25 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncSEOPageTitle"/>
                 <attribute attribute-id="gapIncSEOProductname"/>
                 <attribute attribute-id="onlineExclusive"/>
+                <attribute attribute-id="gapincProductName"/>
             </attribute-group>
             <attribute-group group-id="tza_attributes">
                 <display-name xml:lang="x-default">Altezza</display-name>
                 <description xml:lang="x-default">Altezza provided attributes</description>
-                <attribute attribute-id="tza_canonical" />
-                <attribute attribute-id="tza_h1" />
-                <attribute attribute-id="tza_metatitle" />
-                <attribute attribute-id="tza_metadescription" />
-                <attribute attribute-id="tza_noindex" />
-                <attribute attribute-id="tza_opengraph" />
-                <attribute attribute-id="tza_schema_org" />
+                <attribute attribute-id="tza_canonical"/>
+                <attribute attribute-id="tza_h1"/>
+                <attribute attribute-id="tza_metatitle"/>
+                <attribute attribute-id="tza_metadescription"/>
+                <attribute attribute-id="tza_noindex"/>
+                <attribute attribute-id="tza_opengraph"/>
+                <attribute attribute-id="tza_schema_org"/>
+            </attribute-group>
+            <attribute-group group-id="variationattributes">
+                <display-name xml:lang="x-default">Variation attributes</display-name>
+                <attribute attribute-id="size2"/>
+                <attribute attribute-id="size"/>
+                <attribute attribute-id="color"/>
+                <attribute attribute-id="fit"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -4771,6 +5153,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="timeoutMillis"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="customAttribute">
+                <display-name xml:lang="x-default">customAttribute</display-name>
+                <description xml:lang="x-default">customAttribute</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="maxRetryCalls">
                 <display-name xml:lang="x-default">Max Retry Calls</display-name>
                 <description xml:lang="x-default">This limits the number of HTTP calls to be performed after first failed response.</description>
@@ -5008,9 +5398,141 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="PRApiKey">
+                <display-name xml:lang="x-default">API Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRDefaultLocale">
+                <display-name xml:lang="x-default">PowerReviews Default Locale</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
+                <default-value>en_US</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRID">
+                <display-name xml:lang="x-default">PowerReviews GroupID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRLocalesConfigs">
+                <display-name xml:lang="x-default">PowerReviews Locale Configs</display-name>
+                <type>text</type>
+                <mandatory-flag>true</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PROrderFeedFileName">
+                <display-name xml:lang="x-default">PowerReviews Order Feed File Name</display-name>
+                <description xml:lang="x-default">Use orderFeed as the base of the name, followed by an underscore and then your business name. If you have multiple Sites, please append an underscore and the Site Name to the file name. Example: orderFeed_MySite_SiteGenesis</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>orderFeed</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRProductFeedFileName">
+                <display-name xml:lang="x-default">PowerReviews Product Feed File Name</display-name>
+                <description xml:lang="x-default">Use productFeed as the base of the name, followed by an underscore and then your business name. If you have multiple Sites, please append an underscore and the Site Name to the file name. Example: productFeed_MySite_SiteGenesis</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
+                <default-value>productFeed</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingApiKey">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Api Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingLocalesConfig">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Locale Configs</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingMerchantGroupId">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Merchant GroupId</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingPageId">
+                <display-name xml:lang="x-default">PowerReviews Seller Rating Page Id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRSellerRatingType">
+                <display-name xml:lang="x-default">Seller Rating Widget Type</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">mini</display>
+                        <value>mini</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">short</display>
+                        <value>short</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">long</display>
+                        <value>long</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="PR_Online_Status">
+                <display-name xml:lang="x-default">PowerReviews Online Status</display-name>
+                <description xml:lang="x-default">Turn on/off integration</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PR_Sign_In">
+                <display-name xml:lang="x-default">PowerReviews Sign In Requirement</display-name>
+                <description xml:lang="x-default">Require registered customer to write reviews</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="SizeGuideDropDown">
                 <display-name xml:lang="x-default">Size Guide Drop Down</display-name>
                 <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="akamaiPrefix">
+                <display-name xml:lang="x-default">Akamai URL Prefix</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://www2.assets-gap.com/</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="applicableBusinessHoursForNGCCChat">
+                <display-name xml:lang="x-default">Applicable Business Hours For NGCC Chat</display-name>
+                <description xml:lang="x-default">Control the business hours where NGCC chat can be initiated</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="applicablePageTypesForNGCCChatInitiation">
+                <display-name xml:lang="x-default">Applicable Page Types For NGCC Chat Initiation</display-name>
+                <description xml:lang="x-default">Control the pages where NGCC chat can be initiated</description>
+                <type>set-of-string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
@@ -5021,13 +5543,30 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="defaultPageSize">
-                <display-name xml:lang="x-default">Default Page Size</display-name>
-                <description xml:lang="x-default">Default number of products to display for product listing page</description>
-                <type>double</type>
+            <attribute-definition attribute-id="brVertexConfigs">
+                <display-name xml:lang="x-default">BR Vertex Configs</display-name>
+                <description xml:lang="x-default">A JSON configuration object for brand BR</description>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <default-value>8.0</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="brandCodeMap">
+                <display-name xml:lang="x-default">Brand Code Mapping</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="brandSpecificPreferences">
+                <display-name xml:lang="x-default">Brand Specific Preferences</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="brandSpecificTealiumPreferences">
+                <display-name xml:lang="x-default">Brand Specific Tealium Preferences</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="buildNotificationEmailList">
                 <display-name xml:lang="x-default">Build Notification Email List</display-name>
@@ -5044,6 +5583,12 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="contactUsConfigs">
+                <display-name xml:lang="x-default">Contact Us Configs</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="countryCode">
                 <display-name xml:lang="x-default">Default Country Code</display-name>
@@ -5066,6 +5611,20 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="customerNotificationsServiceAttributes">
+                <display-name xml:lang="x-default">Customer notifications platform API attributes</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="customerServiceAssetName">
+                <display-name xml:lang="x-default">Content Asset Name for Customer Service</display-name>
+                <description xml:lang="x-default">Content Asset Name for Customer Service Page</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="customerServiceEmail">
                 <display-name xml:lang="x-default">Customer Service Email</display-name>
                 <type>string</type>
@@ -5075,6 +5634,33 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <field-length>0</field-length>
                 <default-value>no-reply@testorganization.com</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="defaultCatalogId">
+                <display-name xml:lang="x-default">Default Catalog ID For the site</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="defaultPageSize">
+                <display-name xml:lang="x-default">Default Page Size</display-name>
+                <description xml:lang="x-default">Default number of products to display for product listing page</description>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>8.0</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="defaultPopularSearchTerms">
+                <display-name xml:lang="x-default">Default Popular Search Terms</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="defaultVariationValues">
+                <display-name xml:lang="x-default">Default Variation Values</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="disableResponsiveDesign">
                 <display-name xml:lang="x-default">Disable Responsive Design</display-name>
                 <description xml:lang="x-default">Disable Responsive Design for Storefront</description>
@@ -5083,8 +5669,41 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="efoConfigs">
+                <display-name xml:lang="x-default">EFO Configs for Auto address</display-name>
+                <description xml:lang="x-default">EFO Configs for Auto address</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableBreadcrumbsBR">
+                <display-name xml:lang="x-default">Enable Breadcrumbs for BR</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableBreadcrumbsGAP">
+                <display-name xml:lang="x-default">Enable Breadcrumbs for GAP</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableEinsteinPopularSearchTermsBR">
+                <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for BR</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableEinsteinPopularSearchTermsGAP">
+                <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for GAP</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -5100,6 +5719,21 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="enableMultiShipping">
                 <display-name xml:lang="x-default">Enable MultiShipping</display-name>
                 <description xml:lang="x-default">The attribute is used to enable/disable Multi-Shipment Checkout for each site via BM.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableNGCCChat">
+                <display-name xml:lang="x-default">Enable/disable NGCC chat</display-name>
+                <description xml:lang="x-default">Control triggering the NGCC script on the page</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
+                <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -5121,6 +5755,74 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableWishlistForBR">
+                <display-name xml:lang="x-default">Enable Wishlist For Banana Republic Site</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableWishlistForGAP">
+                <display-name xml:lang="x-default">Enable Wishlist For GAP Site</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="gaiaxConfiguration">
+                <display-name xml:lang="x-default">Gaiax Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeAnonymousApiKey">
+                <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Key</display-name>
+                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeAnonymousApiSecret">
+                <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Secret</display-name>
+                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeApiKey">
+                <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
+                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeApiSecret">
+                <display-name xml:lang="x-default">GAP Apigee Services API Secret</display-name>
+                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeGuestApiKey">
+                <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
+                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapApigeeGuestApiSecret">
+                <display-name xml:lang="x-default">GAP Apigee Services API Secret</display-name>
+                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapHostName">
                 <display-name xml:lang="x-default">Gap Site Host Name</display-name>
                 <type>string</type>
@@ -5130,56 +5832,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncMarketingFlagsConfig">
                 <display-name xml:lang="x-default">Marketing Flags Config</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="listPriceDefault">
-                <display-name xml:lang="x-default">Default List Price Book ID's</display-name>
-                <description xml:lang="x-default">JSON mapping contains the default list pricebook id for each brand</description>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="salePriceDefault">
-                <display-name xml:lang="x-default">Default Sale Price Book ID's</display-name>
-                <description xml:lang="x-default">JSON mapping contains the default sale pricebook id for each brand</description>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="brandCodeMap">
-                <display-name xml:lang="x-default">Brand Code Mapping</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="mapAPI">
-                <display-name xml:lang="x-default">google map api key</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="rateLimiterThreshold">
-                <display-name xml:lang="x-default">Rate Limiter Threshold</display-name>
-                <description xml:lang="x-default">This number indicates the number of times failures for Logins, GiftCert Balances, and Order Tracking requests will be allowed before displaying a CAPTCHA-style pop-up rate limiter</description>
-                <type>int</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-value>0.0</min-value>
-                <default-value>5</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="searchRefinementSortOrder">
-                <display-name xml:lang="x-default">Sort Order of refinements on Search Page</display-name>
-                <description xml:lang="x-default">This json handles the placement order for refinements filters for both brands on search Page. you can add refinement Display name in json for respective brand and you can get refinement display name from (Merchant Tools > Products and Catalogs > Catalogs > JP Storefront Catalog > Edit > Search Refinement Definitions) </description>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="plpRefinementSortOrder">
-                <display-name xml:lang="x-default">Sort Order of refinements on PLP Page</display-name>
-                <description xml:lang="x-default">This json handles the placement order for refinements filters for both brands on category or PLP Page. you can add refinement Display name in json for respective brand and you can get refinement display name from (Merchant Tools > Products and Catalogs > Catalogs > JP Storefront Catalog > Edit > Search Refinement Definitions) </description>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -5200,16 +5852,189 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="vertexConfigs">
-                <display-name xml:lang="x-default">Vertex JSON Configs</display-name>
-                <description xml:lang="x-default">A JSON configuration object for both Brands</description>
+            <attribute-definition attribute-id="gapVertexConfigs">
+                <display-name xml:lang="x-default">Gap Vertex Configs</display-name>
+                <description xml:lang="x-default">A JSON configuration object for brand GAP</description>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="efoConfigs">
-                <display-name xml:lang="x-default">EFO Configs for Auto address</display-name>
-                <description xml:lang="x-default">EFO Configs for Auto address</description>
+            <attribute-definition attribute-id="imageConfig">
+                <display-name xml:lang="x-default">Image Config</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="includeAdobeFonts">
+                <display-name xml:lang="x-default">Adobe fonts ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>cej0eao</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="listPriceDefault">
+                <display-name xml:lang="x-default">Default List Price Book ID's</display-name>
+                <description xml:lang="x-default">JSON mapping contains the default list pricebook id for each brand</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="mapAPI">
+                <display-name xml:lang="x-default">google map api key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="maxAlternateImagesPDP">
+                <display-name xml:lang="x-default">Max Alternate Images PDP</display-name>
+                <description xml:lang="x-default">Max Alternate Images PDP</description>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>7.0</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="orderConfirmationNotificationsEnabled">
+                <display-name xml:lang="x-default">Enable/Disable Order Confirmation Email/Notification</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="paymentApiAttributes">
+                <display-name xml:lang="x-default">Attributes config for payment APIs</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pixleeConfiguration">
+                <display-name xml:lang="x-default">Pixlee Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="plpGridSize">
+                <display-name xml:lang="x-default">Number of tiles to be displayed on PLP grid</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>8.0</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="plpRefinementSortOrder">
+                <display-name xml:lang="x-default">Sort Order of refinements on PLP Page</display-name>
+                <description xml:lang="x-default">This json handles the placement order for refinements filters for both brands on category or PLP Page. you can add refinement Display name in json for respective brand and you can get refinement display name from (Merchant Tools &gt; Products and Catalogs &gt; Catalogs &gt; JP Storefront Catalog &gt; Edit &gt; Search Refinement Definitions) </description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productCarouselSizeForBR">
+                <display-name xml:lang="x-default">Product Carousel Size For BR</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productCarouselSizeForGAP">
+                <display-name xml:lang="x-default">Product Carousel Size For GAP</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="productSharingConfigs">
+                <display-name xml:lang="x-default">Product sharing configs</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="profileServiceHeaders">
+                <display-name xml:lang="x-default">Profile service headers config</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="rateLimiterThreshold">
+                <display-name xml:lang="x-default">Rate Limiter Threshold</display-name>
+                <description xml:lang="x-default">This number indicates the number of times failures for Logins, GiftCert Balances, and Order Tracking requests will be allowed before displaying a CAPTCHA-style pop-up rate limiter</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>0.0</min-value>
+                <default-value>5</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="removeClientIDFromAnonymousOauthURL">
+                <display-name xml:lang="x-default">Remove Client ID from Anonymous Login Iframe URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="removeClientIDFromGuestOauthURL">
+                <display-name xml:lang="x-default">Remove Client ID from Guest Login Iframe URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="removeClientIDFromOauthURL">
+                <display-name xml:lang="x-default">Remove Client ID from Login Iframe URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="returnPortalUrl">
+                <display-name xml:lang="x-default">Return Portal URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salePriceDefault">
+                <display-name xml:lang="x-default">Default Sale Price Book ID's</display-name>
+                <description xml:lang="x-default">JSON mapping contains the default sale pricebook id for each brand</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="saveLaterListLength">
+                <display-name xml:lang="x-default">Size of Save Later List</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>10.0</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="scriptUrlNGCC">
+                <display-name xml:lang="x-default">NGCC script Url</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sdx_schema_pricing">
+                <display-name xml:lang="x-default">Schema.org Pricing Template Name</display-name>
+                <description xml:lang="x-default">This should match the name of the ISML template containing the pricing logic without the isml extension</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>srchdex/c_sdx_pricing</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="searchRefinementSortOrder">
+                <display-name xml:lang="x-default">Sort Order of refinements on Search Page</display-name>
+                <description xml:lang="x-default">This json handles the placement order for refinements filters for both brands on search Page. you can add refinement Display name in json for respective brand and you can get refinement display name from (Merchant Tools &gt; Products and Catalogs &gt; Catalogs &gt; JP Storefront Catalog &gt; Edit &gt; Search Refinement Definitions) </description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sessionCustomCacheTimeout">
+                <display-name xml:lang="x-default">Session Custom Cache Timeout (minute)</display-name>
+                <description xml:lang="x-default">Timeout to keep an object in session for X minute</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="shipmentPreferences">
+                <display-name xml:lang="x-default">Shipment Preferences</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -5335,6 +6160,20 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="storeDetailsUrl">
+                <display-name xml:lang="x-default">Store Details static Url</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://gapnews.jp/shops/</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeLocatorRadius">
+                <display-name xml:lang="x-default">Store Locator Search Distance</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="storeLookupMaxDistance">
                 <display-name xml:lang="x-default">Store Lookup Max Distance</display-name>
                 <description xml:lang="x-default">Store Lookup Max Distance</description>
@@ -5381,33 +6220,55 @@ eg.,  終了まで  2 Days 08:15:32</description>
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="enableWishlistForBR">
-                <display-name xml:lang="x-default">Enable Wishlist For Banana Republic Site</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
+            <attribute-definition attribute-id="tealium_account">
+                <display-name xml:lang="x-default">Tealium Account</display-name>
+                <description xml:lang="x-default">Your Tealium account identifier</description>
+                <type>string</type>
+                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
             </attribute-definition>
-            <attribute-definition attribute-id="enableWishlistForGAP">
-                <display-name xml:lang="x-default">Enable Wishlist For GAP Site</display-name>
+            <attribute-definition attribute-id="tealium_enabled_flag">
+                <display-name xml:lang="x-default">Tealium Enabled</display-name>
+                <description xml:lang="x-default">This must be set to "Yes" to enable this integration</description>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
             </attribute-definition>
-            <attribute-definition attribute-id="enableBreadcrumbsBR">
-                <display-name xml:lang="x-default">Enable Breadcrumbs for BR</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
+            <attribute-definition attribute-id="tealium_env">
+                <display-name xml:lang="x-default">Tealium Environment</display-name>
+                <description xml:lang="x-default">The Tealium publish location for this Demwandware instance (i.e. Use "prod" for Production instance type)</description>
+                <type>string</type>
+                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
             </attribute-definition>
-            <attribute-definition attribute-id="enableBreadcrumbsGAP">
-                <display-name xml:lang="x-default">Enable Breadcrumbs for GAP</display-name>
-                <type>boolean</type>
+            <attribute-definition attribute-id="tealium_profile">
+                <display-name xml:lang="x-default">Tealium Profile</display-name>
+                <description xml:lang="x-default">Your Tealium profile for this site</description>
+                <type>string</type>
+                <mandatory-flag>true</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="variationAttrOrder">
+                <display-name xml:lang="x-default">Variation Attribute Order</display-name>
+                <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
+                <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
+                <min-length>0</min-length>
+                <default-value>color,size,size2,fit</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="vertexConfigs">
+                <display-name xml:lang="x-default">Vertex JSON Configs</display-name>
+                <description xml:lang="x-default">A JSON configuration object for both Brands</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="vimeoEmbedLink">
                 <display-name xml:lang="x-default">Embedded vimeo URL</display-name>
@@ -5424,467 +6285,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
                 <default-value>https://www.youtube.com/embed/</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="enableEinsteinPopularSearchTermsBR">
-                <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for BR</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="enableEinsteinPopularSearchTermsGAP">
-                <display-name xml:lang="x-default">Enable Einstein Popular Search Terms for GAP</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="defaultPopularSearchTerms">
-                <display-name xml:lang="x-default">Default Popular Search Terms</display-name>
-                <type>set-of-string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="productCarouselSizeForBR">
-                <display-name xml:lang="x-default">Product Carousel Size For BR</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="productCarouselSizeForGAP">
-                <display-name xml:lang="x-default">Product Carousel Size For GAP</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
-                <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="plpGridSize">
-                <display-name xml:lang="x-default">Number of tiles to be displayed on PLP grid</display-name>
-                <type>double</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>8.0</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="shipmentPreferences">
-                <display-name xml:lang="x-default">Shipment Preferences</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="gaiaxConfiguration">
-                <display-name xml:lang="x-default">Gaiax Configuration</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="pixleeConfiguration">
-                <display-name xml:lang="x-default">Pixlee Configuration</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="enableNGCCChat">
-                <display-name xml:lang="x-default">Enable/disable NGCC chat</display-name>
-                <description xml:lang="x-default">Control triggering the NGCC script on the page</description>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>false</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="scriptUrlNGCC">
-                <display-name xml:lang="x-default">NGCC script Url</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="applicableBusinessHoursForNGCCChat">
-                <display-name xml:lang="x-default">Applicable Business Hours For NGCC Chat</display-name>
-                <description xml:lang="x-default">Control the business hours where NGCC chat can be initiated</description>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="applicablePageTypesForNGCCChatInitiation">
-                <display-name xml:lang="x-default">Applicable Page Types For NGCC Chat Initiation</display-name>
-                <description xml:lang="x-default">Control the pages where NGCC chat can be initiated</description>
-                <type>set-of-string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <!-- APIGEE SERVICE -->
-            <attribute-definition attribute-id="gapApigeeApiKey">
-                <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
-                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gapApigeeApiSecret">
-                <display-name xml:lang="x-default">GAP Apigee Services API Secret</display-name>
-                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gapApigeeGuestApiKey">
-                <display-name xml:lang="x-default">GAP Apigee Services API Key</display-name>
-                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gapApigeeGuestApiSecret">
-                <display-name xml:lang="x-default">GAP Apigee Services API Secret</display-name>
-                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gapApigeeAnonymousApiKey">
-                <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Key</display-name>
-                <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="gapApigeeAnonymousApiSecret">
-                <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Secret</display-name>
-                <description xml:lang="x-default">API Secret to be passed in the HTTP Basic Auth header</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="paymentApiAttributes">
-                <display-name xml:lang="x-default">Attributes config for payment APIs</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="profileServiceHeaders">
-                <display-name xml:lang="x-default">Profile service headers config</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="sessionCustomCacheTimeout">
-                <display-name xml:lang="x-default">Session Custom Cache Timeout (minute)</display-name>
-                <description xml:lang="x-default">Timeout to keep an object in session for X minute</description>
-                <type>int</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="customerServiceAssetName">
-                <display-name xml:lang="x-default">Content Asset Name for Customer Service</display-name>
-                <description xml:lang="x-default">Content Asset Name for Customer Service Page</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="returnPortalUrl">
-                <display-name xml:lang="x-default">Return Portal URL</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="includeAdobeFonts">
-                <display-name xml:lang="x-default">Adobe fonts ID</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>cej0eao</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="imageConfig">
-                <display-name xml:lang="x-default">Image Config</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="brandSpecificPreferences">
-                <display-name xml:lang="x-default">Brand Specific Preferences</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-
-            <attribute-definition attribute-id="saveLaterListLength">
-                <display-name xml:lang="x-default">Size of Save Later List</display-name>
-                <type>double</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>10.0</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="removeClientIDFromGuestOauthURL">
-                <display-name xml:lang="x-default">Remove Client ID from Guest Login Iframe URL</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>false</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="removeClientIDFromAnonymousOauthURL">
-                <display-name xml:lang="x-default">Remove Client ID from Anonymous Login Iframe URL</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>false</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="removeClientIDFromOauthURL">
-                <display-name xml:lang="x-default">Remove Client ID from Login Iframe URL</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>false</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="storeLocatorRadius">
-                <display-name xml:lang="x-default">Store Locator Search Distance</display-name>
-                <type>double</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="productSharingConfigs">
-                <display-name xml:lang="x-default">Product sharing configs</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="akamaiPrefix">
-                <display-name xml:lang="x-default">Akamai URL Prefix</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>https://www2.assets-gap.com/</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="defaultVariationValues">
-                <display-name xml:lang="x-default">Default Variation Values</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <!-- Power review configs -->
-            <attribute-definition attribute-id="PR_Online_Status">
-                <display-name xml:lang="x-default">PowerReviews Online Status</display-name>
-                <description xml:lang="x-default">Turn on/off integration</description>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRApiKey">
-                <display-name xml:lang="x-default">API Key</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRID">
-                <display-name xml:lang="x-default">PowerReviews GroupID</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="PROrderFeedFileName">
-                <display-name xml:lang="x-default">PowerReviews Order Feed File Name</display-name>
-                <description xml:lang="x-default">Use orderFeed as the base of the name, followed by an underscore and then your business name. If you have multiple Sites, please append an underscore and the Site Name to the file name. Example: orderFeed_MySite_SiteGenesis</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>orderFeed</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRProductFeedFileName">
-                <display-name xml:lang="x-default">PowerReviews Product Feed File Name</display-name>
-                <description xml:lang="x-default">Use productFeed as the base of the name, followed by an underscore and then your business name. If you have multiple Sites, please append an underscore and the Site Name to the file name. Example: productFeed_MySite_SiteGenesis</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <field-length>0</field-length>
-                <default-value>productFeed</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="PR_Sign_In">
-                <display-name xml:lang="x-default">PowerReviews Sign In Requirement</display-name>
-                <description xml:lang="x-default">Require registered customer to write reviews</description>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>false</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="defaultCatalogId">
-                <display-name xml:lang="x-default">Default Catalog ID For the site</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRLocalesConfigs">
-                <display-name xml:lang="x-default">PowerReviews Locale Configs</display-name>
-                <type>text</type>
-                <mandatory-flag>true</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRDefaultLocale">
-                <display-name xml:lang="x-default">PowerReviews Default Locale</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <field-length>0</field-length>
-                <default-value>en_US</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRSellerRatingType">
-                <display-name xml:lang="x-default">Seller Rating Widget Type</display-name>
-                <type>enum-of-string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <value-definitions>
-                <value-definition>
-                    <display xml:lang="x-default">mini</display>
-                    <value>mini</value>
-                </value-definition>
-                <value-definition>
-                    <display xml:lang="x-default">short</display>
-                    <value>short</value>
-                </value-definition>
-                <value-definition>
-                    <display xml:lang="x-default">long</display>
-                    <value>long</value>
-                </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRSellerRatingApiKey">
-                <display-name xml:lang="x-default">PowerReviews Seller Rating Api Key</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRSellerRatingLocalesConfig">
-                <display-name xml:lang="x-default">PowerReviews Seller Rating Locale Configs</display-name>
-                <type>set-of-string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRSellerRatingMerchantGroupId">
-                <display-name xml:lang="x-default">PowerReviews Seller Rating Merchant GroupId</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="PRSellerRatingPageId">
-                <display-name xml:lang="x-default">PowerReviews Seller Rating Page Id</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="maxAlternateImagesPDP">
-                <display-name xml:lang="x-default">Max Alternate Images PDP</display-name>
-                <description xml:lang="x-default">Max Alternate Images PDP</description>
-                <type>double</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>7.0</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="customerNotificationsServiceAttributes">
-                <display-name xml:lang="x-default">Customer notifications platform API attributes</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="orderConfirmationNotificationsEnabled">
-                <display-name xml:lang="x-default">Enable/Disable Order Confirmation Email/Notification</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="storeDetailsUrl">
-                <display-name xml:lang="x-default">Store Details static Url</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>https://gapnews.jp/shops/</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="sdx_schema_pricing">
-                <display-name xml:lang="x-default">Schema.org Pricing Template Name</display-name>
-                <description xml:lang="x-default">This should match the name of the ISML template containing the pricing logic without the isml extension</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>srchdex/c_sdx_pricing</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="tealium_account">
-                <display-name xml:lang="x-default">Tealium Account</display-name>
-                <description xml:lang="x-default">Your Tealium account identifier</description>
-                <type>string</type>
-                <mandatory-flag>true</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <field-length>0</field-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="tealium_profile">
-                <display-name xml:lang="x-default">Tealium Profile</display-name>
-                <description xml:lang="x-default">Your Tealium profile for this site</description>
-                <type>string</type>
-                <mandatory-flag>true</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <field-length>0</field-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="tealium_env">
-                <display-name xml:lang="x-default">Tealium Environment</display-name>
-                <description xml:lang="x-default">The Tealium publish location for this Demwandware instance (i.e. Use "prod" for Production instance type)</description>
-                <type>string</type>
-                <mandatory-flag>true</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <field-length>0</field-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="tealium_enabled_flag">
-                <display-name xml:lang="x-default">Tealium Enabled</display-name>
-                <description xml:lang="x-default">This must be set to "Yes" to enable this integration</description>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="brandSpecificTealiumPreferences">
-                <display-name xml:lang="x-default">Brand Specific Tealium Preferences</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="variationAttrOrder">
-                <display-name xml:lang="x-default">Variation Attribute Order</display-name>
-                <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>color,size,size2,fit</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="contactUsConfigs">
-                <display-name xml:lang="x-default">Contact Us Configs</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -5913,7 +6313,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="productSharingConfigs"/>
                 <attribute attribute-id="saveLaterListLength"/>
                 <attribute attribute-id="includeAdobeFonts"/>
-                <attribute attribute-id="productSharingConfigs"/>
                 <attribute attribute-id="akamaiPrefix"/>
                 <attribute attribute-id="defaultVariationValues"/>
                 <attribute attribute-id="storeDetailsUrl"/>
@@ -6069,6 +6468,22 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="carouselSizeDesktop">
+                <display-name xml:lang="x-default">Carousel Size for Desktop</display-name>
+                <description xml:lang="x-default">Indicates the number of product tile shown in recommendations for desktop.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="carouselSizeMobile">
+                <display-name xml:lang="x-default">Carousel Size for Mobile</display-name>
+                <description xml:lang="x-default">Indicates the number of product tile shown in recommendations for mobile.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="ctaAsLink">
                 <display-name xml:lang="x-default">Display CTA as a link</display-name>
                 <type>boolean</type>
@@ -6090,22 +6505,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="carouselSizeDesktop">
-                <display-name xml:lang="x-default">Carousel Size for Desktop</display-name>
-                <description xml:lang="x-default">Indicates the number of product tile shown in recommendations for desktop.</description>
-                <type>double</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="carouselSizeMobile">
-                <display-name xml:lang="x-default">Carousel Size for Mobile</display-name>
-                <description xml:lang="x-default">Indicates the number of product tile shown in recommendations for mobile.</description>
-                <type>double</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -6251,6 +6650,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">store-specialty</display-name>
                 <description xml:lang="x-default">store-specialty</description>
                 <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeInformation">
+                <display-name xml:lang="x-default">storeInformation</display-name>
+                <type>text</type>
                 <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
