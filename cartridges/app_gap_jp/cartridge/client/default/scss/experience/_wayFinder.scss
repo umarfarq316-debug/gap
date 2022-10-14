@@ -103,6 +103,11 @@
 .way-finder-block-6 {
     .photo-tile {
         position: relative;
+        padding: rem-calc(24 0 0);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem-calc(24 0);
+        }
 
         &:hover {
             img {
@@ -120,42 +125,40 @@
     }
 
     .title {
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
+        position: static;
+        padding-top: 0.4rem;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 1.6rem;
+        }
 
         a {
-            @include media-breakpoint-up(lg) {
-                text-decoration: none;
+            text-decoration: none;
 
-                &:hover {
-                    text-decoration: underline;
-                }
+            &:hover {
+                text-decoration: underline;
             }
         }
     }
 }
 
-.homepage-br {
+/* stylelint-disable-next-line selector-class-pattern */
+.categoryLandingPage {
     .way-finder-block-6 {
+        .photo-tile {
+            padding: 0;
+        }
+
         .title {
-            position: static;
-            padding-top: 0.4rem;
-
-            @include media-breakpoint-up(lg) {
-                padding-top: 1.6rem;
-            }
-
-            a {
-                @include media-breakpoint-down(lg) {
-                    text-decoration: none;
-                }
-            }
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
         }
     }
 }

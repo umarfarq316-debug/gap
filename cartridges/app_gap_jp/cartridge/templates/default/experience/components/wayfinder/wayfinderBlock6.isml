@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row m-0 px-3">
             <isloop items="${pdict.items}" var="item" >
-                <div class="col-6 col-lg-3 pb-0 pt-3 py-lg-3 px-0 photo-tile">
+                <div class="col-6 col-lg-3 photo-tile">
                     <figure class="photo-tile-figure m-0">
                         <picture>
                             <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
