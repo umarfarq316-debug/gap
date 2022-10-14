@@ -12,9 +12,9 @@ function getRangePrice(product) {
     var rangePrice;
     var priceModel;
 
-    if (product.master || product.variationGroup) {
+    if (product && (product.master || product.variationGroup)) {
         priceModel = product.getPriceModel();
-    } else if (product.variant) {
+    } else if (product && product.variant) {
         priceModel = product.masterProduct.getPriceModel();
     }
 
