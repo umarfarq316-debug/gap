@@ -30,7 +30,7 @@
             <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex" begin="0" end="4">
                 <li class="row items" id="phrase-1-${listindex.index}" role="option">
                     <div class="col-12 item term">
-                        <div class="row justify-content-end">
+                        <div class="row">
                             <div class="col-xs-12 col-sm-10 name">
                                 <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
                                     <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
