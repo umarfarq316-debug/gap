@@ -130,6 +130,18 @@
                 margin-left: rem-calc(24);
             }
         }
+
+        @include media-breakpoint-down(lg) {
+            .tablinks {
+                margin: 0;
+            }
+        }
+
+        @include media-breakpoint-down(md) {
+            .collapse-content {
+                padding: 0 0 rem-calc(16);
+            }
+        }
     }
 }
 

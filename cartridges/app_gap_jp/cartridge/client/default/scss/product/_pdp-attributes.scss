@@ -24,6 +24,11 @@
         max-width: rem-calc(794);
     }
 
+    .size-chart {
+        box-shadow: none;
+        padding-bottom: 0;
+    }
+
     .tablinks {
         color: $tundora;
         font-size: rem-calc(14);
