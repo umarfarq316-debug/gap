@@ -258,9 +258,6 @@ module.exports = {
             e.preventDefault();
             search($(this));
         });
-        $("form .store-search-input").on("blur", function () {
-            search($(this));
-        });
     },
 
     ResetSearch: function () {
