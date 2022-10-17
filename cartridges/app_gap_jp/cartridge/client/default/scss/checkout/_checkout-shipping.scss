@@ -61,10 +61,11 @@
     }
 
     .edit-button {
-        font-size: rem-calc(16);
+        color: $nero;
+        font-size: rem-calc(14);
         line-height: rem-calc(24);
+        letter-spacing: rem-calc(0.32);
         text-decoration: underline;
-        color: $tundora;
     }
 
     .email-card {

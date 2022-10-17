@@ -179,6 +179,13 @@
             }
         }
     }
+
+    .card-summary {
+        .edit-button {
+            color: $tundora;
+            font-size: rem-calc(16);
+        }
+    }
 }
 
 .account-registration {
