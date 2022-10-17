@@ -77,9 +77,13 @@
             opacity: 1;
         }
 
-        .header-links-right,
+        a.search-link,
         .nav-link {
             opacity: 0.3;
+
+            &:hover {
+                color: unset;
+            }
         }
     }
 }
@@ -97,6 +101,12 @@
         .promo-drawer-slot {
             z-index: 0;
         }
+    }
+}
+
+.search-modal-open {
+    .slick-arrow {
+        opacity: 0.3;
     }
 }
 
