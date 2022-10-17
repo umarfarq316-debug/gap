@@ -467,7 +467,7 @@ var address = require("../components/address");
 
                         // focus the promotion/coupon form if the target element is promotion text
                         if (isPromoTextEvent) {
-                            $("#couponCode").trigger("focus");
+                            $("#couponCode").get(0).focus();
                         }
                     }
                 });
