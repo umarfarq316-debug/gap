@@ -96,7 +96,7 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
     var canonicalUrl = URLUtils.url("Product-Show", "pid", product.id);
-    var breadcrumbs = this.getAllBreadcrumbs(null, product.id, []).reverse();
+    var breadcrumbs = this.getAllBreadcrumbs(params.cid, product.id, []).reverse();
     var orderable = this.getOrderableStatus(product.id);
 
     var template = "product/productDetails";
@@ -133,13 +133,13 @@ base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
 
     var category;
     var product;
-    if (pid) {
+    if (cgid) {
+        category = CatalogMgr.getCategory(cgid);
+    } else if (pid) {
         product = ProductMgr.getProduct(pid);
         category = product.variant
             ? product.masterProduct.primaryCategory
             : product.primaryCategory;
-    } else if (cgid) {
-        category = CatalogMgr.getCategory(cgid);
     }
 
     if (category) {

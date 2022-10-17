@@ -91,6 +91,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
+    viewData.cgid = req.querystring.cgid;
     res.setViewData(viewData);
 
     next();

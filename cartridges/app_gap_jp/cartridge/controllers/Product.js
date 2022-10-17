@@ -28,6 +28,12 @@ server.extend(module.superModule);
 server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
+    var isComingFromPLP = false;
+    var cid = req.querystring.cid;
+
+    if (cid !== undefined) {
+        isComingFromPLP = true;
+    }
     var productType = showProductPageHelperResult.product.productType;
 
     if (!(showProductPageHelperResult.product.online && showProductPageHelperResult.orderable) && productType !== "set" && productType !== "bundle") {
@@ -51,7 +57,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
                 resources: showProductPageHelperResult.resources,
                 breadcrumbs: showProductPageHelperResult.breadcrumbs,
                 canonicalUrl: showProductPageHelperResult.canonicalUrl,
-                schemaData: showProductPageHelperResult.schemaData
+                schemaData: showProductPageHelperResult.schemaData,
+                isComingFromPLP: isComingFromPLP
             });
         }
     }

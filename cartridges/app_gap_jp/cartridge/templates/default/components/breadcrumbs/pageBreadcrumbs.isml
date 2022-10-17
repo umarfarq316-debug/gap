@@ -5,12 +5,18 @@
             <isloop items="${pdict.breadcrumbs}" var="breadcrumbValue" status="loopState">
                 <li class="breadcrumb-item">
                     <isif condition="${loopState.last}">
-                        <a href>
-                            <isprint value="${breadcrumbValue.htmlValue}" />
-                        </a>
+                        <isif condition="${pdict.isComingFromPLP}">
+                            <a href="${breadcrumbValue.url}">
+                                <isprint value="${breadcrumbValue.htmlValue}" />
+                            </a>
+                        <iselse>
+                            <a href>
+                                <isprint value="${breadcrumbValue.htmlValue}" />
+                            </a>
+                        </isif>
                     <iselse>
                         <a href="${breadcrumbValue.url}">
-                            ${breadcrumbValue.htmlValue}
+                            <isprint value="${breadcrumbValue.htmlValue}" />
                         </a>
                     </isif>
                 </li>
