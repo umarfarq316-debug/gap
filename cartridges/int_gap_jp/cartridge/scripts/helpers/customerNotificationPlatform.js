@@ -233,7 +233,8 @@ function getProductLines(order) {
                 var variationModel = lineProduct.getVariationModel();
                 var brandCode = brandCodes[lineProduct.brand] || Enums.Brand.BRAND_CODE_DEFAULT;
 
-                var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
+                var productDescription = lineProduct.shortDescription || lineProduct.longDescription || lineProduct.name;
+                var lineDesc = productDescription ? productDescription.toString().substr(0, 100) : "";
 
                 // Get color value from variation attribute if available or fall backs to custom attribute value
                 var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;
