@@ -8,7 +8,7 @@
         <div class="promo-heading">
             <p>${Resource.msg('promo.heading','cart',null)}</p>
         </div>
-        <form action="${pdict.actionUrls.submitCouponCodeUrl}" class="promo-code-form" method="GET" name="promo-code-form">
+        <form action="${!empty(pdict.actionUrls) ? pdict.actionUrls.submitCouponCodeUrl : ''}" class="promo-code-form" method="GET" name="promo-code-form">
             <div class="form-group">
                 <div class="row">
                     <div class="col-12 promo-code-input">

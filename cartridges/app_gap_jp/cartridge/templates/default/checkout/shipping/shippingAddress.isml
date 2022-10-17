@@ -1,7 +1,7 @@
 <isset name="addressFields" value="${pdict.forms.shippingForm.shippingAddress.addressFields}" scope="page"/>
 <isif condition="${shippingModel.shippingAddress}">
     <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
-<iselse >
+<iselse>
     <isset name="shippingAddress" value="${{}}" scope="page" />
 </isif>
 <div class="save-address-error"></div>

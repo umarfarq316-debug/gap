@@ -7,7 +7,7 @@
             <isprint value="${Resource.msgf('cart.total.amount', 'cart', null, '')}" encoding="off" />
         </span>
         <span class="total-value">
-            <isprint value="${pdict.totals.grandTotal}" encoding="off" />
+            <isprint value="${!empty(pdict.totals) ? pdict.totals.grandTotal : ''}" encoding="off" />
         </span>
     </p>
 </div>

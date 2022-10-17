@@ -13,12 +13,12 @@
             <p class="label-name">${Resource.msg('label.total.items','cart',null)}</p>
         </div>
         <div class="col-4">
-            <p class="text-right label-value sub-total">${pdict.totals.subTotal}</p>
+            <p class="text-right label-value sub-total">${!empty(pdict.totals) ? pdict.totals.subTotal : ""}</p>
         </div>
     </div>
 
     <!--- Shipping Discount --->
-    <div class="row shipping-discount <isif condition="${pdict.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
+    <div class="row shipping-discount <isif condition="${(!empty(pdict.totals) && pdict.totals.shippingLevelDiscountTotal.value === 0)}">hide-shipping-discount</isif>">
         <div class="col-8">
             <p class="label-name">${Resource.msg('label.shipping.discount', 'cart', null)}</p>
         </div>
@@ -30,7 +30,7 @@
                 <div class="info">
                     <isif condition="${pdict.shippingPrice !== 0}">
                         <p class="text-right label-value">
-                            <isprint value="${pdict.totals.totalShippingCost}" encoding="off" />
+                            <isprint value="${!empty(pdict.totals) ? pdict.totals.totalShippingCost : ''}" encoding="off" />
                         </p>
                     <iselse>
                         <p class="text-right label-value">
@@ -50,7 +50,7 @@
             <p class="tax-text">${Resource.msg('label.tax.included','cart',null)}</p>
         </div>
         <div class="col-5">
-            <p class="text-right label-value grand-total">${pdict.totals.grandTotal}</p>
+            <p class="text-right label-value grand-total">${!empty(pdict.totals) ? pdict.totals.grandTotal : ""}</p>
         </div>
     </div>
     <hr class="total-item-divider">

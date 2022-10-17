@@ -25,7 +25,7 @@ server.append("Landing", function (req, res, next) {
     var contactUsContentAssetID = BrandHelper.getContentId("contact-us");
     var contactUsContentAsset = ContentMgr.getContent(contactUsContentAssetID);
 
-    viewData.contactUsConfig = JSON.parse(contactUsContentAsset.custom.body);
+    viewData.contactUsConfig = !empty(contactUsContentAsset) ? JSON.parse(contactUsContentAsset.custom.body) : {};
     viewData.breadcrumbs = BreadcrumbHelper.getContactUsBreadcrumbs().reverse();
     res.setViewData(viewData);
 

@@ -3,63 +3,66 @@
     <isprint value="${Resource.msg('error.missing.coupon.code', 'cart', null)}"/>
 </span>
 <span class="coupon-error-message" id="invalidCouponCode" role="alert"></span>
-<isloop items="${pdict.totals.discounts}" var="discount" status="loopStatus">
-    <isif condition="${discount.applied}">
-        <isif condition="${discount.type === 'coupon'}">
-            <div class="coupon-price-adjustment coupon-uuid-${discount.UUID}"
-                data-uuid="${discount.UUID}"
-                >
-                <isif condition="${loopStatus.index==0 && discount.applied}">
-                    <div class="applied-coupon-heading">
-                        <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
-                    </div>
-                </isif>
-                <div class="row">
-                    <div class="col-10 d-flex">
-                        <div class="coupon-code">
-                            <span>
-                                <isprint value="${discount.couponCode}" encoding="on" /> :
-                            </span>
+
+<isif condition="${!empty(pdict.totals) && !empty(pdict.totals.discounts)}">
+    <isloop items="${pdict.totals.discounts}" var="discount" status="loopStatus">
+        <isif condition="${discount.applied}">
+            <isif condition="${discount.type === 'coupon'}">
+                <div class="coupon-price-adjustment coupon-uuid-${discount.UUID}"
+                    data-uuid="${discount.UUID}"
+                    >
+                    <isif condition="${loopStatus.index==0 && discount.applied}">
+                        <div class="applied-coupon-heading">
+                            <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
                         </div>
-                        <isif condition="${discount.applied}">
-                            <ul class="coupon-promotion-relationship">
-                                <isloop items="${discount.relationship}" var="relatedPromotion" status="loopStatus">
-                                    <iscomment> to show the calloutmsg once for the single coupon </iscomment>
-                                    <isif condition="${relatedPromotion.callOutMsg && loopStatus.index == 0 }">
-                                        <li>
-                                            <isprint value="${relatedPromotion.callOutMsg}" encoding="off"/>
-                                        </li>
-                                    </isif>
-                                </isloop>
-                            </ul>
-                        </isif>
-                    </div>
-                    <div class="col-2 col-sm-2 col-md-2">
-                        <button type="button" class="float-right delete-coupon-confirmation-btn"
-                            data-code="${discount.couponCode}"
-                            aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
-                            data-toggle="modal"
-                            data-target="#removeCouponModal"
-                            data-action="${pdict.actionUrls.removeCouponLineItem || URLUtils.url("Cart-RemoveCouponLineItem").toString()}"
-                            data-uuid="${discount.UUID}"
-                            >
-                            <isinlinesvg svg_src="bg-icon-cancel" svg_width="14" />
-                        </button>
+                    </isif>
+                    <div class="row">
+                        <div class="col-10 d-flex">
+                            <div class="coupon-code">
+                                <span>
+                                    <isprint value="${discount.couponCode}" encoding="on" /> :
+                                </span>
+                            </div>
+                            <isif condition="${discount.applied}">
+                                <ul class="coupon-promotion-relationship">
+                                    <isloop items="${discount.relationship}" var="relatedPromotion" status="loopStatus">
+                                        <iscomment> to show the calloutmsg once for the single coupon </iscomment>
+                                        <isif condition="${relatedPromotion.callOutMsg && loopStatus.index == 0 }">
+                                            <li>
+                                                <isprint value="${relatedPromotion.callOutMsg}" encoding="off"/>
+                                            </li>
+                                        </isif>
+                                    </isloop>
+                                </ul>
+                            </isif>
+                        </div>
+                        <div class="col-2 col-sm-2 col-md-2">
+                            <button type="button" class="float-right delete-coupon-confirmation-btn"
+                                data-code="${discount.couponCode}"
+                                aria-label="${Resource.msgf('text.remove.coupon','cart', null, discount.couponCode)}"
+                                data-toggle="modal"
+                                data-target="#removeCouponModal"
+                                data-action="${pdict.actionUrls.removeCouponLineItem || URLUtils.url("Cart-RemoveCouponLineItem").toString()}"
+                                data-uuid="${discount.UUID}"
+                                >
+                                <isinlinesvg svg_src="bg-icon-cancel" svg_width="14" />
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
-        <iselse>
-            <isif condition="${loopStatus.index==0}">
-                <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
+            <iselse>
+                <isif condition="${loopStatus.index==0}">
+                    <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
+                </isif>
+                <div class="applied-coupon-heading">
+                    <span class="promotion-name">
+                        <isprint value="${discount.lineItemText}" encoding="on" />
+                    </span>
+                    <span class="applied-promotion-discount">
+                        <isprint value="${discount.price}" encoding="on" />
+                    </span>
+                </div>
             </isif>
-            <div class="applied-coupon-heading">
-                <span class="promotion-name">
-                    <isprint value="${discount.lineItemText}" encoding="on" />
-                </span>
-                <span class="applied-promotion-discount">
-                    <isprint value="${discount.price}" encoding="on" />
-                </span>
-            </div>
         </isif>
-    </isif>
-</isloop>
+    </isloop>
+</isif>

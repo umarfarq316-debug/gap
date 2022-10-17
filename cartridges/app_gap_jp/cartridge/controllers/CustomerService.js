@@ -24,10 +24,18 @@ server.get("HelpPage", function (req, res, next) {
     var contactContentId = req.querystring.cid;
     var contactContent = ContentMgr.getContent(contactContentId);
     var rootFolder = ContentMgr.getFolder(req.querystring.fid);
-    var subFolders = rootFolder.getSubFolders();
+    var subFolders;
+    var rootFolderId;
+    var landingTemplate;
     var folders = [];
 
-    if (subFolders !== null) {
+    if (!empty(rootFolder)) {
+        subFolders = rootFolder.getSubFolders();
+        rootFolderId = rootFolder.getID();
+        landingTemplate = rootFolder.template;
+    }
+
+    if (!empty(subFolders)) {
         var subFoldersArray = subFolders.toArray();
 
         for (let i = 0; i < subFoldersArray.length; i++) {
@@ -39,8 +47,6 @@ server.get("HelpPage", function (req, res, next) {
         }
     }
 
-    var rootFolderId = rootFolder.getID();
-    var landingTemplate = rootFolder.template;
     var landingUrl = URLUtils.url("CustomerService-HelpPage", "fid", req.querystring.fid, "cid", req.querystring.cid).toString();
 
     if (landingTemplate) {
@@ -80,11 +86,16 @@ server.get("ShowContent", function (req, res, next) {
     var apiContent = ContentMgr.getContent(req.querystring.cid);
     var landingUrl = URLUtils.url("CustomerService-HelpPage", "fid", req.querystring.fid, "cid", contactContentId).toString();
     var rootFolder = ContentMgr.getFolder(req.querystring.fid);
-    var subFolders = rootFolder.getSubFolders();
-    var rootFolderId = rootFolder.getID();
+    var subFolders;
+    var rootFolderId;
     var folders = [];
 
-    if (subFolders !== null) {
+    if (!empty(rootFolder)) {
+        subFolders = rootFolder.getSubFolders();
+        rootFolderId = rootFolder.getID();
+    }
+
+    if (!empty(subFolders)) {
         var subFoldersArray = subFolders.toArray();
 
         for (let i = 0; i < subFoldersArray.length; i++) {
