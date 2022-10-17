@@ -267,12 +267,14 @@
 
                 @include media-breakpoint-down(lg) {
                     right: 0;
-                    width: 70%;
-                }
-
-                @include media-breakpoint-down(md) {
+                    width: 60%;
+                    padding-top: rem-calc(10);
                     justify-content: space-between;
                     height: rem-calc(30);
+                }
+
+                @include media-breakpoint-between(sm, lg) {
+                    padding-top: 0;
                 }
 
                 .line-item-price-info {
@@ -283,11 +285,16 @@
 
                     @include media-breakpoint-down(lg) {
                         font-size: rem-calc(9);
+                        line-height: rem-calc(12);
+                        padding-top: rem-calc(5);
                     }
                 }
 
                 .line-item-total-price-amount {
                     color: $nero;
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                    font-weight: 500;
                 }
 
                 .line-item-total-text {
@@ -300,6 +307,20 @@
             }
 
             .quantity-form {
+                @include media-breakpoint-down(lg) {
+                    display: flex;
+                    flex-direction: row;
+                }
+
+                .line-item-pricing-info {
+                    color: $davy;
+
+                    @include media-breakpoint-down(lg) {
+                        white-space: nowrap;
+                        padding: rem-calc(7 10 0 0);
+                    }
+                }
+
                 .custom-select {
                     width: 100%;
                     appearance: auto;
