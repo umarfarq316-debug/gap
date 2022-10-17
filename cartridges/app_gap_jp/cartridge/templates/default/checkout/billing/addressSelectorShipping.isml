@@ -8,7 +8,13 @@
             data-country-code="${aShippingModel.shippingAddress.countryCode.value}" data-postal-code="${aShippingModel.shippingAddress.postalCode}"
             data-phone="${aShippingModel.shippingAddress.phone}"
         >
-            ${aShippingModel.shippingAddress.firstName || ''} ${aShippingModel.shippingAddress.lastName || ''} ${aShippingModel.shippingAddress.address1 || ''} ${aShippingModel.shippingAddress.city || ''}${!aShippingModel.shippingAddress.city || ','} ${aShippingModel.shippingAddress.stateCode||''} ${aShippingModel.shippingAddress.postalCode||''}
+            <isprint value="${aShippingModel.shippingAddress.lastName || ''}" encoding="off" />
+            <isprint value="${aShippingModel.shippingAddress.firstName || ''}" encoding="off" />
+            <isprint value="${aShippingModel.shippingAddress.postalCode || ''}" encoding="off" />
+            <isprint value="${aShippingModel.shippingAddress.stateCode}" encoding="off" />
+            <isprint value="${aShippingModel.shippingAddress.city || ''}" encoding="off" />
+            <isprint value="${aShippingModel.shippingAddress.address1 || ''}" encoding="off" />
+            <isprint value="${aShippingModel.shippingAddress.address2 || ''}" encoding="off" />
         </option>
     </isloop>
 </isif>

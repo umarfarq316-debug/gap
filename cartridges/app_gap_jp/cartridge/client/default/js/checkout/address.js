@@ -54,17 +54,17 @@ function optionValueForAddress(shipping, selected, order, options) {
         title = order.resources.addNewAddress;
     } else {
         title = [];
-        if (shippingAddress.firstName) {
-            title.push(shippingAddress.firstName);
-        }
         if (shippingAddress.lastName) {
             title.push(shippingAddress.lastName);
         }
-        if (shippingAddress.address1) {
-            title.push(shippingAddress.address1);
+        if (shippingAddress.firstName) {
+            title.push(shippingAddress.firstName);
         }
-        if (shippingAddress.address2) {
-            title.push(shippingAddress.address2);
+        if (shippingAddress.postalCode) {
+            title.push(shippingAddress.postalCode);
+        }
+        if (shippingAddress.stateCode) {
+            title.push(shippingAddress.stateCode);
         }
         if (shippingAddress.city) {
             if (shippingAddress.state) {
@@ -73,11 +73,11 @@ function optionValueForAddress(shipping, selected, order, options) {
                 title.push(shippingAddress.city);
             }
         }
-        if (shippingAddress.stateCode) {
-            title.push(shippingAddress.stateCode);
+        if (shippingAddress.address1) {
+            title.push(shippingAddress.address1);
         }
-        if (shippingAddress.postalCode) {
-            title.push(shippingAddress.postalCode);
+        if (shippingAddress.address2) {
+            title.push(shippingAddress.address2);
         }
         if (!isBilling && safeShipping.selectedShippingMethod) {
             title.push("-");

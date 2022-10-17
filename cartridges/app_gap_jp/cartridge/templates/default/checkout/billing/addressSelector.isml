@@ -26,12 +26,13 @@
             data-postal-code="${billingAddress.postalCode}"
             data-phone="${billingAddress.phone}"
             >
-            ${billingAddress.firstName || ''}
-            ${billingAddress.lastName || ''}
-            ${billingAddress.address1 || ''}
-            ${billingAddress.city || ''}${!billingAddress.city || ','}
-            ${billingAddress.stateCode||''}
-            ${billingAddress.postalCode||''}
+            <isprint value="${billingAddress.lastName || ''}" encoding="off" />
+            <isprint value="${billingAddress.firstName || ''}" encoding="off" />
+            <isprint value="${billingAddress.postalCode || ''}" encoding="off" />
+            <isprint value="${billingAddress.stateCode}" encoding="off" />
+            <isprint value="${billingAddress.city || ''}" encoding="off" />
+            <isprint value="${billingAddress.address1 || ''}" encoding="off" />
+            <isprint value="${billingAddress.address2 || ''}" encoding="off" />
         </option>
     </isif>
     <isinclude template="checkout/billing/addressSelectorShipping">
@@ -46,7 +47,14 @@
                 data-country-code="${address.countryCode.value||''}" data-postal-code="${address.postalCode||''}"
                 data-phone="${address.phone||''}"
                 >
-                ${address.ID || ''} - ${address.firstName || ''} ${address.lastName || ''} ${address.address1 || ''} ${address.city || ''}${!address.city || ','} ${address.stateCode||''} ${address.postalCode||''}
+                <isprint value="${address.ID || ''}" encoding="off" /> -
+                <isprint value="${address.lastName || ''}" encoding="off" />
+                <isprint value="${address.firstName || ''}" encoding="off" />
+                <isprint value="${address.postalCode || ''}" encoding="off" />
+                <isprint value="${address.stateCode}" encoding="off" />
+                <isprint value="${address.city || ''}" encoding="off" />
+                <isprint value="${address.address1 || ''}" encoding="off" />
+                <isprint value="${address.address2 || ''}" encoding="off" />
             </option>
         </isloop>
     </isif>
