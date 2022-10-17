@@ -160,18 +160,13 @@ function search(element) {
     geocoder.geocode({
         "address" : searchKeyWord
     }, function (results, status) {
-        // stop loader if no result found.
-        if (!results) {
-            storesResponseLoader($(".loader-content")).stop();
-        }
-
         var radius = $(".results").data("radius");
         var url = $form.attr("action");
         var payload = $form.is("form") ? $form.serialize() : { postalCode: $form.find("[name='postalCode']").val() };
-        if (status == google.maps.GeocoderStatus.OK) {
+        if (status == google.maps.GeocoderStatus.OK || status == google.maps.GeocoderStatus.ZERO_RESULTS) {
             var urlParams ={
-                lat : results[0].geometry.location.lat(),
-                long : results[0].geometry.location.lng(),
+                lat : results ? results[0].geometry.location.lat() : null,
+                long : results ? results[0].geometry.location.lng() : null,
                 radius: radius
             };
             url = appendToUrl(url, urlParams);
