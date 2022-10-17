@@ -373,6 +373,20 @@ base.sortedVariationAttributes = function (variationAttributes) {
     return variationAttributes;
 };
 
+base.sortedSwatches = function (swatches) {
+
+    //Sorting swatch values
+    swatches.sort(function (a, b) {
+        // Check both a and b are of type number, before sorting
+        if (!Number.isNaN(a.id) && !Number.isNaN(b.id) && Number(a.id) > Number(b.id)) {
+            return 1;
+        }
+        return -1;
+    });
+
+    return swatches;
+};
+
 base.generateBrandSpecificProductUrl = function (lineItem) {
     var URLUtils = require("dw/web/URLUtils");
     var Resource = require("dw/web/Resource");

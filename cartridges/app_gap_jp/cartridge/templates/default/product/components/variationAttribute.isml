@@ -93,7 +93,7 @@
         </label>
 
         <!-- Attribute Values Drop Down Menu -->
-        <isloop items="${attr.values}" var="attrValue">
+        <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedSwatches(attr.values)}" var="attrValue">
             <button type="button" value="${attrValue.url}" data-attr-value="${attrValue.value}"
                 ${!attrValue.selectable ? "disabled" : ""}
                 class="js-attribute-selector attribute-selector-button ${attr.hideAttribute ? "d-none": ""} ${attrValue.selected ? "selected" : ""}"
