@@ -283,6 +283,12 @@ Object.assign(search, {
             .on("click",
                 ".refinements li button, .tab-content button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
                 function (e) {
+                    IsMobile = windowWidth < breakpointSize;
+
+                    if ($(this).parents(".search-applied-container").length == 1) {
+                        IsMobile = false;
+                    }
+
                     return updateProductGrids($(this), e, IsMobile);
                 })
             // Handle checkbox and radio refinement selection
