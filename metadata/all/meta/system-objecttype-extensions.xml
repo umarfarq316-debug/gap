@@ -4302,6 +4302,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncColorMarketingFlag"/>
                 <attribute attribute-id="gapIncLegacyStyleColor"/>
                 <attribute attribute-id="gapIncSizeFacetValues"/>
+                <attribute attribute-id="gapIncSizeFacetIds"/>
                 <attribute attribute-id="isSale"/>
                 <attribute attribute-id="isUnisex"/>
                 <attribute attribute-id="gapIncMarketingFlags"/>
