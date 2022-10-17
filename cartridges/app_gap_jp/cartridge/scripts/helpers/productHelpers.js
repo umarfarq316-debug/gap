@@ -88,14 +88,6 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var product = ProductMgr.getProduct(params.pid);
     var rangePrice = getRangePrice(product);
 
-    if (product && product.variationModel) {
-        let selectedVariant = product.variationModel.getSelectedVariant() || product.variationModel.getDefaultVariant();
-
-        if (selectedVariant) {
-            params.pid = selectedVariant.ID;
-        }
-    }
-
     product = ProductFactory.get(params);
 
     if (rangePrice) {
