@@ -47,7 +47,7 @@
     background-color: $white;
     right: 0;
     top: rem-calc(56);
-    z-index: 2;
+    z-index: 10;
 
     @include media-breakpoint-down(lg) {
         top: rem-calc(57);
