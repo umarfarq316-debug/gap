@@ -83,10 +83,10 @@ module.exports = {
             var standard = priceModel && priceModel.list ? priceModel.list.value : 0;
             var sale = priceModel && priceModel.sales ? priceModel.sales.value : 0;
 
-            prod_qty.push(product.productQty || product.selectedQuantity);
+            prod_qty.push(product.productQty.toString() || product.selectedQuantity.toString());
 
             if (standard) {
-                product_markdown_amount.push(((standard-sale) * data.productQty).toFixed(2));
+                product_markdown_amount.push(((standard-sale) * product.productQty).toFixed(2));
                 product_unit_price = sale;
             } else {
                 if (sale != 0 && sale != standard) {
@@ -105,7 +105,7 @@ module.exports = {
                     event_name : "move_to_bag",
                     product_brand : [product.brandId],
                     product_category : [product.categories],
-                    product_gross_merchandise_bag : [product_unit_price * product.productQty],
+                    product_gross_merchandise_bag : [(product_unit_price * product.productQty).toFixed(2)],
                     product_markdown_amount_bag : product_markdown_amount,
                     product_id : [product.masterId],
                     product_name : [product.productName],
@@ -124,7 +124,7 @@ module.exports = {
                     page_type : "InlineBagAdd",
                     product_brand : utagData.product_brand,
                     product_category : [product.categories],
-                    product_gross_merchandise : [product_unit_price * product.productQty],
+                    product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
                     product_markdown_amount : product_markdown_amount,
                     product_id : [product.masterId],
                     product_name : [product.productName],
