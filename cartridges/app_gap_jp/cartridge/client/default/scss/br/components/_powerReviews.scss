@@ -59,6 +59,26 @@
             }
         }
     }
+
+    .thank-you-page {
+        .pr-rating-stars {            
+            div.pr-star-v4-100-filled {
+                position: static;
+                width: 2rem;
+                height: 2rem;
+                margin-top: 0;
+                background-image: url($icon-star-rating-br);
+            }
+        }
+
+        .pr-rating-number {
+            display: none;
+        }
+        
+        div.pr-rating-date {
+            border: 0;
+        }
+    }
 }
 
 .pr-review-snapshot.pr-review-enhanced {

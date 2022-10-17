@@ -114,6 +114,7 @@
                 select.pr-form-control {
                     background-image: url($icon-arrow-down);
                     background-size: rem-calc(10);
+                    border: rem-calc(0.1) solid $gray80;
                 }
             }
 
@@ -300,6 +301,10 @@
         div.pr-snippet-stars-container {
             text-align: right;
         }
+
+        div.pr-snippet-read-and-write {
+            display: none;
+        }
     }
 
     div.pr-snippet-rating-decimal {
@@ -425,10 +430,7 @@
 
             .pr-rd-star-rating {
                 .pr-snippet-rating-decimal {
-                    &::after,
-                    &::before {
-                        content: "";
-                    }
+                    display: none;
                 }
             }
 
@@ -449,7 +451,7 @@
                 }
 
                 .pr-rd-flag-review-container {
-                    margin: rem-calc(5) 0 rem-calc(20);
+                    margin: rem-calc(5) 0 rem-calc(40);
                 }
             }
         }
@@ -475,6 +477,37 @@
             footer.pr-rd-main-footer {
                 margin: 0;
             }
+        }
+    }
+
+    .thank-you-page {
+        .pr-rating-stars {
+            div.pr-star-v4-0-filled,
+            div.pr-star-v4-25-filled,
+            div.pr-star-v4-50-filled,
+            div.pr-star-v4-75-filled {
+                position: static;
+                width: 2rem;
+                height: 2rem;
+                margin-top: 0;
+                background-image: url($icon-star-rating-empty);
+            }
+            
+            div.pr-star-v4-100-filled {
+                position: static;
+                width: 2rem;
+                height: 2rem;
+                margin-top: 0;
+                background-image: url($icon-star-rating);
+            }
+        }
+
+        .pr-rating-number {
+            display: none;
+        }
+        
+        div.pr-rating-date {
+            border: 0;
         }
     }
 }
