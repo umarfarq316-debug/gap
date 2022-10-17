@@ -296,16 +296,16 @@ function updatePromoCallOutMesssage(data) {
     data.items.forEach(function (item) {
         $(".promo-message-container-"+item.UUID).empty();
         var htmlContent = "";
-        var htmlBody = "<div class='col-12 promo-main d-flex'>"
-                        + "<p class='col-12 promo-label'>"+data.promoLabel+"</p>"
-                        + "<div class='col-12 promotion-callout d-flex flex-wrap'>"
+        var htmlBody = "<div class='promo-main d-flex'>"
+                        + "<p class='promo-label'>"+data.promoLabel+"</p>"
+                        + "<div class='promotion-callout d-flex flex-wrap'>"
                         + "</div>"
                         + "</div>";
 
         if (item.appliedPromotions) {
             $(".promo-message-container-"+item.UUID).append(htmlBody);
             item.appliedPromotions.forEach(function (promotion) {
-                htmlContent += "<p class='call-out-message'>"
+                htmlContent += "<p class='call-out-message attribute-value'>"
                                + promotion.callOutMsg
                                + "</p>";
             });
