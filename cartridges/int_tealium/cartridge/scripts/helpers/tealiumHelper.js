@@ -190,6 +190,7 @@ function buildDataLayer(httpParameterMap) {
     var searchTerm, searchResultsCount;
     var attributeValues;
     var category;
+    var productCategory;
     var productBrand;
 
     try {
@@ -288,7 +289,8 @@ function buildDataLayer(httpParameterMap) {
                 dl.page_name = dl.page_name + ":" + dl.page_type;
 
                 if (product.isProduct()) {
-                    category = getCategoryChannel(pageCategoryId);
+                    productCategory = getProductCategoryFromProduct(product);
+                    category = getCategoryChannel(pageCategoryId ? pageCategoryId : productCategory);
                     dl.channel = brandCode + (category ? ":" + category.displayName : "");
 
                     if (product.isVariant() ||  product.isVariationGroup()) {
