@@ -18,6 +18,8 @@ function getAttributes(product) {
     var materialsAndCare = [];
 
     product = ProductMgr.getProduct(product.id);
+
+    var ItemNumber = Resource.msgf("product.id.prefix", "product", null, product.isMaster() ? product.ID : product.masterProduct.ID);
     var FitAndSizeCopy = productHelpers.getCustomAttribute(product, "gapIncFitCopy") || null;
     var FitAndSizeBullets = productHelpers.getCustomAttribute(product, "gapIncFitBullets") || null;
     var fabricCopy = productHelpers.getCustomAttribute(product, "gapIncFabricCopy") || null;
@@ -25,11 +27,10 @@ function getAttributes(product) {
     var careInstructions = productHelpers.getCustomAttribute(product, "gapIncCare") || null;
     var flammabilityWarning = productHelpers.getCustomAttribute(product, "gapIncFlammabilityWarning") || null;
     var waterResistant = productHelpers.getCustomAttribute(product, "gapIncisWaterResistant") ? Resource.msg("product.water.resistant", "product", null) : null;
-    var overviewCopy = productHelpers.getCustomAttribute(product, "gapIncOverviewCopy") || null;
     var overviewBullets = productHelpers.getCustomAttribute(product, "gapIncOverviewBullets") || null;
 
     size.push(FitAndSizeCopy, FitAndSizeBullets);
-    itemDetails.push(overviewCopy, overviewBullets);
+    itemDetails.push(overviewBullets, ItemNumber);
     materialsAndCare.push(fabricCopy, fabricBullets, careInstructions, flammabilityWarning, waterResistant);
 
     attributes.size = size;

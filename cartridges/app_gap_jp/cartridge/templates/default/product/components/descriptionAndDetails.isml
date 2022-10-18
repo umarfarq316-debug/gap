@@ -79,9 +79,6 @@
                         </isif>
                     </isif>
                 </isloop>
-                <li>
-                    <isprint value="${Resource.msgf('product.id.prefix', 'product', null, product.id)}" />
-                </li>
             </ul>
         </div>
     </div>
