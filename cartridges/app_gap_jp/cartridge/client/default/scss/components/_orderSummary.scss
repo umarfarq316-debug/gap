@@ -1,6 +1,31 @@
 .order-confirmation-page {
+    max-width: 116.6rem;
+
+    .order-summary-blocks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+            width: 100%;
+
+            @include media-breakpoint-up (md) {
+                &.left {
+                    width: 69.5%;
+                }
+
+                &.right {
+                    width: 30.5%;
+                }
+            }
+        }
+    }
+
     .card {
-        box-shadow: rem-calc(0 2 10) $bright-gray;
+        box-shadow: rem-calc(0 4 8) rgba(0, 0, 0, 0.101025), inset rem-calc(-1 0 0) $bright-gray, inset rem-calc(1 0 0) $bright-gray, inset rem-calc(0 1 0) $bright-gray, inset rem-calc(0 -1 0) $bright-gray;
         border: 0;
     }
 
@@ -188,7 +213,6 @@
 
         .item-attributes {
             max-width: 100%;
-            min-width: 70%;
 
             @include media-breakpoint-down(lg) {
                 min-width: 60%;
@@ -323,7 +347,6 @@
 
         .card-type {
             width: 4rem;
-            height: rem-calc(20);
             background-repeat: no-repeat;
             vertical-align: middle;
 

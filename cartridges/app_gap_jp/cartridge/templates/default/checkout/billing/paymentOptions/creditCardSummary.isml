@@ -4,7 +4,7 @@
             <img class="card-image card-image-${payment.cardTypeImage.alt.toLowerCase()}" src="${payment.cardTypeImage.src}" alt="${payment.cardTypeImage.alt}">
         </span>
     </isif>
-    <div class="credit-card-number mx-2">
+    <div class="credit-card-number me-2">
         <span class="d-inline-block ${payment.type.toLowerCase()} card-type"></span>
         <span id="cardNumber">
             <isprint value="${Resource.msg('payment.card.last.four.digit', 'confirmation', null)}" encoding="on" />

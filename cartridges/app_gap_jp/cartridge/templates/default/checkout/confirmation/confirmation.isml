@@ -24,7 +24,7 @@
 
     <div class="container order-confirmation-page ${brandHelper.getActiveBrandId()}">
         <div class="row">
-            <div class="col-12 col-lg-10 m-auto px-lg-5">
+            <div class="col-12 mb-4">
                 <div class="pt-4 pb-3">
                     <h4 class="page-title m-0 p-0 pb-2">${Resource.msg('title.thank.you.page','confirmation',null)}</h4>
                     <div class="order-note">
@@ -45,45 +45,77 @@
                     </div>
                 </div>
 
-                <div class="row g-1">
-                    <div class="col-lg-8 px-lg-1">
+                <div class="order-summary-blocks">
+                    <div class="col left">
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
-                            <div class="card confirmation-create-account mb-2">
-                                <isinclude template="checkout/confirmation/confirmationCreateAccount" />
+                            <div class="confirmation-create-account col-12">
+                                <div class="card">
+                                    <isinclude template="checkout/confirmation/confirmationCreateAccount" />
+                                </div>
                             </div>
                         </isif>
                         <isinclude template="checkout/confirmation/confirmationDetails" />
-                        <isif condition="${brandHelper.isGAPBrand()}">
-                            <isslot id="order-confirmation-recommendation-gap" context="global" description="Reccommended products for GAP order confirmation page" />
-                        <iselse>
-                            <isslot id="order-confirmation-recommendation-br" context="global" description="Recommended products for BR order confirmation page" />
-                        </isif>
-                    </div>
-                    <div class="col-lg-4 px-lg-1">
-                        <div class="card">
-                            <div class="card-body p-2">
-                                <isinclude template="checkout/orderProductSummary" />
-                                <div class="order-status">
-                                    <div class="row">
-                                        <div class="col-6 text-left">
-                                            <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
+                        <div class="col-12 d-lg-none">
+                            <div class="card">
+                                <div class="card-body p-2">
+                                    <isinclude template="checkout/orderProductSummary" />
+                                    <div class="order-status">
+                                        <div class="row">
+                                            <div class="col-6 text-left">
+                                                <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
+                                            </div>
+                                            <div class="col-6 text-right">
+                                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                                            </div>
                                         </div>
-                                        <div class="col-6 text-right">
-                                            <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                                    </div>
+                                    <div class="checkout-order-total-summary">
+                                        <div class="order-total-summary">
+                                            <isinclude template="checkout/orderTotalSummary" />
                                         </div>
                                     </div>
                                 </div>
-                                <div class="checkout-order-total-summary">
-                                    <div class="order-total-summary">
-                                        <isinclude template="checkout/orderTotalSummary" />
+                            </div>
+                        </div>
+                        <isif condition="${brandHelper.isGAPBrand()}">
+                            <div class="col-12">
+                                <isslot id="order-confirmation-recommendation-gap" context="global" description="Reccommended products for GAP order confirmation page" />
+                            </div>
+                        <iselse>
+                            <div class="col-12">
+                                <isslot id="order-confirmation-recommendation-br" context="global" description="Recommended products for BR order confirmation page" />
+                            </div>
+                        </isif>
+                    </div>
+                    <div class="col right">
+                        <div class="col-12 d-none d-lg-block">
+                            <div class="card">
+                                <div class="card-body p-2">
+                                    <isinclude template="checkout/orderProductSummary" />
+                                    <div class="order-status">
+                                        <div class="row">
+                                            <div class="col-6 text-left">
+                                                <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
+                                            </div>
+                                            <div class="col-6 text-right">
+                                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="checkout-order-total-summary">
+                                        <div class="order-total-summary">
+                                            <isinclude template="checkout/orderTotalSummary" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <!---Membership marketing banner--->
-                        <div class="card mt-2">
-                            <div class="card-body p-2">
-                                <iscontentasset aid="${brandHelper.getContentId("membership-marketing-banner")}"/>
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body p-2">
+                                    <iscontentasset aid="${brandHelper.getContentId("membership-marketing-banner")}"/>
+                                </div>
                             </div>
                         </div>
                     </div>
