@@ -90,13 +90,16 @@ module.exports = function () {
     initVimeoVideos();
 
     $(window).on("scroll", function () {
-        $(".video-tile").each(function () {
-            var tile = $(this);
-            if (tile.isInViewport()) {
-                playVideo(tile);
-            } else {
-                pauseVideo(tile);
-            }
-        });
+        clearTimeout($.data(this, "scrollTimer"));
+        $.data(this, "scrollTimer", setTimeout(function () {
+            $(".video-tile").each(function () {
+                var tile = $(this);
+                if (tile.isInViewport()) {
+                    playVideo(tile);
+                } else {
+                    pauseVideo(tile);
+                }
+            });
+        }, 250));
     });
 };

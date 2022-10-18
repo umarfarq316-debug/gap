@@ -5,7 +5,7 @@ $.fn.isInViewport = function () {
     var elementBottom = elementTop + $(this).outerHeight();
 
     var viewportTop = $(window).scrollTop();
-    var viewportBottom = viewportTop + $(window).height();
+    var viewportBottom = viewportTop + window.innerHeight;
 
     return (elementBottom > viewportTop && elementTop < viewportBottom);
 };
