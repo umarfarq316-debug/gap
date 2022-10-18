@@ -155,5 +155,16 @@ module.exports = {
                 reloadOnFormSubmit (".close");
             }
         });
+    },
+
+    validateConfirmPassword : function () {
+        $("form.registration input").on("blur", function () {
+            var confirmPassword = $("#registration-form-password-confirm");
+            if ($(confirmPassword).val() && $(confirmPassword).val() !== $("#registration-form-password").val()) {
+                $(confirmPassword).addClass("is-invalid");
+                $(confirmPassword).siblings(".invalid-feedback").text($(confirmPassword).data("mismatch-error"));
+                $("form.registration").trigger("invalid");
+            }
+        });
     }
 };

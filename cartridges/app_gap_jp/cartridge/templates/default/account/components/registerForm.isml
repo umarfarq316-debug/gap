@@ -72,6 +72,7 @@
                         class="form-control registration-form-password-confirm"
                         id="registration-form-password-confirm"
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-mismatch-error="${Resource.msg('error.message.mismatch.password','forms',null)}"
                         data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
                         aria-describedby="form-password-confirm-error"
                         placeholder="${Resource.msg('form.placeholdertext.password.confirm','forms',null)} <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
