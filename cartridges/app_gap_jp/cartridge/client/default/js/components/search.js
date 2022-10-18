@@ -8,7 +8,7 @@ var lazyInstance = new LazyLoad({
     use_native: true
 });
 var endpoint = $(".suggestions-wrapper").data("url");
-var minChars = 1;
+var minChars = 2;
 var UP_KEY = 38;
 var DOWN_KEY = 40;
 var DIRECTION_DOWN = 1;
