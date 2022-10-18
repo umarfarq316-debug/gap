@@ -177,8 +177,16 @@
                 }
             }
 
+            .pr-bottomline-form-group,
+            .pr-location-form-group {
+                display: none;
+            }
+
+            .pr-age-form-group {
+                margin-top: rem-calc(30);
+            }
+
             .pr-name-form-group,
-            .pr-location-form-group,
             .pr-email_collection-form-group {
                 margin: rem-calc(15) 0 0;
             }
@@ -293,7 +301,7 @@
 
     .pr-snippet .pr-snippet-stars-png {
         div.pr-snippet-rating-decimal {
-            font-size: rem-calc(14);
+            display: none;
         }
     }
     
@@ -327,6 +335,10 @@
                 h1.pr-headline {
                     font-size: rem-calc(14);
                 }
+
+                .pr-subheadline {
+                    display: none;
+                }
             }
         }
     }
@@ -342,6 +354,10 @@
                 h1.pr-headline {
                     font-size: rem-calc(14);
                     text-transform: uppercase;
+                }
+
+                .pr-subheadline {
+                    display: none;
                 }
             }
         }
@@ -397,6 +413,10 @@
                 text-align: center;
             }
 
+            .pr-review-snapshot-recomend {
+                display: none;
+            }
+
             .pr-ratings-histogram-barValue {
                 background: $prussian-blue;
 
@@ -424,6 +444,13 @@
                 }
             }
 
+            .pr-rd-side-content-block {
+                .pr-rd-author-nickname,
+                .pr-rd-author-location {
+                    display: none;
+                }
+            }
+
             .pr-rd-review-headline {
                 margin: rem-calc(10) 0 0;
             }
@@ -443,16 +470,7 @@
             }
 
             .pr-rd-helpful-action-group {
-                flex-direction: column;
-                align-items: flex-start;
-
-                .pr-rd-helpful-action-btn-group {
-                    margin: rem-calc(5) 0 0;
-                }
-
-                .pr-rd-flag-review-container {
-                    margin: rem-calc(5) 0 rem-calc(40);
-                }
+                display: none;
             }
         }
 
@@ -508,6 +526,16 @@
         
         div.pr-rating-date {
             border: 0;
+        }
+
+        .header {
+            h5 {
+                display: none;
+            }
+        }
+
+        .review-preview {
+            padding-bottom: rem-calc(20);
         }
     }
 }
