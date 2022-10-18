@@ -66,6 +66,12 @@
             border-color: $lavender-gray !important;
         }
     }
+
+    .shipping-content {
+        .back-existing-address {
+            margin: rem-calc(16 0);
+        }
+    }
 }
 
 .data-checkout-stage {

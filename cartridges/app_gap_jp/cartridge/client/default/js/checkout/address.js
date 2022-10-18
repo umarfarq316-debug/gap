@@ -190,10 +190,26 @@ module.exports = {
                 $newEl.prop("selected", "selected");
                 $newEl.parent().trigger("change");
                 $(".addressSelector, .select-address-label, .title-address").hide();
+
+                if ($(".shipping-address-block").is(":hidden")) {
+                    $(".shipping-address-block").show();
+                    $(".js-add-new-address").hide();
+                }
+
                 $(".shipping-address-block").addClass("new-address-selected");
             }
 
             $(this).closest("form").trigger("invalid");
+        });
+    },
+
+    backToExistingAddress: function () {
+        $(".back-existing-address").on("click", function () {
+            if ($(".back-existing-address").length > 0) {
+                $(".shipping-address-block").removeClass("new-address-selected");
+                $(".shipping-address-block").hide();
+                $(".addressSelector, .js-add-new-address").show();
+            }
         });
     }
 };

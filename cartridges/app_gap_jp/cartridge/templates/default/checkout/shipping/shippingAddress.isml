@@ -5,6 +5,16 @@
     <isset name="shippingAddress" value="${{}}" scope="page" />
 </isif>
 <div class="save-address-error"></div>
+
+<isif condition="${pdict.customer.registeredUser && pdict.addressList.length > 0 }">
+    <div class="back-existing-address">
+        <isinlinesvg svg_src="icon-left" svg_width="12" />
+        <span class="back-link">
+            <isprint value="${Resource.msg('checkout.shipping.address.existing','checkout',null)}" />
+        </span>
+    </div>
+</isif>
+
 <iscomment> Recipient Name Block </iscomment>
 <div class="row recipient-block">
     <h6>

@@ -111,6 +111,23 @@
         @include media-breakpoint-up(lg) {
             padding: 0 rem-calc(48);
         }
+
+        .back-existing-address {
+            display: flex;
+            align-items: center;
+            margin: rem-calc(16 0 24 0);
+            cursor: pointer;
+
+            .svg-icon {
+                margin-right: rem-calc(6);
+            }
+
+            .back-link {
+                color: $tundora;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+            }
+        }
     }
 
     .field-standard {
