@@ -233,5 +233,20 @@ module.exports = {
                 browse_refine_value: val.length > 0 ? val : ""
             });
         });
+    },
+
+    // forgot password
+    forgotPassword: function () {
+        $(document).on("click", ".password-reset", function () {
+            var utagData = window.utag_data || {};
+
+            window.utag.link({
+                business_unit_id: utagData.business_unit_id,
+                event_name: "forgot_password",
+                page_name: utagData.page_name,
+                page_type: utagData.page_type,
+                sfcc: utagData.sfcc
+            });
+        });
     }
 };
