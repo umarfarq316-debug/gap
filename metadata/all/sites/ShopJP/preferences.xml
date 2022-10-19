@@ -521,6 +521,7 @@
                     "contactus_email": "inquiry@bananarepublic.co.jp"
                 }
             }</preference>
+            <preference preference-id="sizeAttributeOrder">XXXS,XXS,XS,S,M,L,XL,XXL,XXXL,4,6,8,10,12,14,16,18,20,22,24,2/26,4/27,6/28,12/31,18/34,0-3 M,6-12 M,18-24 M,JP 6/EU 34,JP 8/EU 36,JP 14/EU 42</preference>
         </development>
         <staging/>
         <production/>

@@ -387,6 +387,25 @@ base.sortedSwatches = function (swatches) {
     return swatches;
 };
 
+base.sortedSizeFiltersOnPLP = function (sizeFilters) {
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+
+    var sizeFiltersOrder = preferences.getValue("sizeAttributeOrder") || "";
+    var sizeFiltersArray = sizeFiltersOrder.split(",");
+
+    //If size filters are not empty in prefs, then sort them by values
+    if (sizeFiltersArray.length > 0) {
+        sizeFilters.sort(function (a, b) {
+            if (sizeFiltersArray.indexOf(a.value) > sizeFiltersArray.indexOf(b.value)) {
+                return 1;
+            }
+            return -1;
+        });
+    }
+
+    return sizeFilters;
+};
+
 base.generateBrandSpecificProductUrl = function (lineItem) {
     var URLUtils = require("dw/web/URLUtils");
     var Resource = require("dw/web/Resource");

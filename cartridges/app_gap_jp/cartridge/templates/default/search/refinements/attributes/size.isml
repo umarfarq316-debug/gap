@@ -3,6 +3,7 @@
     <isprint value="${refinementValue.displayName}" />
 </span>
 
+<isset name="productHelpers" value="${require("*/cartridge/scripts/helpers/productHelpers")}" scope="page" />
 
 <iscomment> Size Category Variant - e.g Tops (size) </iscomment>
 <isloop items="${refinementValue.refinementCategories}" var="refinementCategories">
@@ -18,7 +19,7 @@
 
         <div class="swatches swatches_size facet_swatches pe-2 pb-2 pe-lg-0" data-component="size-swatches" aria-labeledby="label-for-size">
             <ul>
-                <isloop items="${refinementCategories.refinementValues}" var="refinementValue">
+                <isloop items="${productHelpers.sortedSizeFiltersOnPLP(refinementCategories.refinementValues)}" var="refinementValue">
                     <li class="size-list">
                         <div class="size-btn">
                             <input type="checkbox" id="gapIncSizeFacetIds_${refinementValue.id}"
