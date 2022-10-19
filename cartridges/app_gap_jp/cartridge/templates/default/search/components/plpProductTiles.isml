@@ -7,9 +7,6 @@
         <iscomment> marketing banner heading and description </iscomment>
         <isif condition="${Site.getCurrent().getCustomPreferenceValue("enablePLPCategoryMarketingBanner")}">
             <div class="marketing-banner">
-                <isif condition="${subCategoryCustom.marketingBanner}">
-                    <img src="${subCategoryCustom.marketingBanner.absURL}" alt="">
-                </isif>
                 <h4 class="marketing-heading">
                     <isif condition="${subCategoryCustom.marketingBannerHeading}">
                         <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
@@ -17,11 +14,7 @@
                         <isprint value="${subCategory.displayName}" encoding="on" />
                     </isif>
                 </h4>
-                <isif condition="${subCategoryCustom.marketingBannerDescription}">
-                    <div class="marketing-description">
-                        <isprint value="${subCategoryCustom.marketingBannerDescription}" encoding="on" />
-                    </div>
-                </isif>
+                <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
             </div>
         </isif>
         <iscomment> marketing banner first tile </iscomment>
