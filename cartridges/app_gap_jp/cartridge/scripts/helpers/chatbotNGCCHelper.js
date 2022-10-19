@@ -5,14 +5,18 @@ var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 * Creates configuration data for NGCC chatbot
 * @return {Object} - Configuration Data
 */
-function getNGCCConfigData(path) {
+function getNGCCConfigData(req) {
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
-    var userProfile = profileHelper.getUserProfile().profileInfo;
+
+    var userProfile;
+    if (req.currentCustomer && req.currentCustomer.raw.authenticated) {
+        userProfile = profileHelper.getUserProfile().profileInfo;
+    }
 
     var configData = {};
     var isApplicableBussinessHours = checkApplicableBusinessHours();
-    var isChatbotInititated = checkChatbotInitiated(path);
+    var isChatbotInititated = checkChatbotInitiated(req.querystring);
     configData.chatEnabled = (isApplicableBussinessHours && isChatbotInititated);
     configData.email = userProfile && userProfile.emailAddress ? userProfile.emailAddress : "";
     configData.firstname = userProfile && userProfile.firstName ? userProfile.firstName : "";

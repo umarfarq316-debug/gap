@@ -3,7 +3,7 @@
         <label for="shippingMethods">${Resource.msg('field.selectshippingmethod','cart',null)}</label>
         <select class="custom-select form-control shippingMethods"
             id="shippingMethods" name="shippingMethods"
-            data-actionUrl="${!empty(pdict.actionUrls) ? pdict.actionUrls.selectShippingUrl : ''}"
+            data-actionUrl="${pdict.actionUrls ? pdict.actionUrls.selectShippingUrl : ''}"
             >
             <isif condition="${!empty(pdict.shipments) && !empty(pdict.shipments[0])}">
                 <isloop items="${pdict.shipments[0].shippingMethods}" var="option">

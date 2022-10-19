@@ -45,7 +45,7 @@
             </isif>
             <isloop items="${slotContext.getHtmlContents()}" var="content">
                 <p style="font-size:${uiConfig.bannerTextSize}">
-                    <isprint value="${content.markup}" encoding="off"/>
+                    <isprint value="${content ? content.markup : ''}" encoding="off"/>
                 </p>
             </isloop>
             <isset name="ctaTitle" value="${slotContext.getBannerCTATitle()}" scope="page" />

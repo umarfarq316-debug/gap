@@ -10,7 +10,7 @@ var server = require("server");
  * NGCC-renderNGCCScript
  */
 server.get("renderNGCCScript", function (req, res, next) {
-    var NGCCConfig = require("*/cartridge/scripts/helpers/chatbotNGCCHelper").getNGCCConfigData(req.querystring);
+    var NGCCConfig = require("*/cartridge/scripts/helpers/chatbotNGCCHelper").getNGCCConfigData(req);
 
     res.render("/chatbot/chatbotNGCCScript", {
         NGCCConfig : NGCCConfig

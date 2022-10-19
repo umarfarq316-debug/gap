@@ -28,7 +28,7 @@
                 ${addressFields.lastName.htmlName}"
                 >
             <input type="text" autofocus class="form-control shippingLastName" id="shippingLastName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}LastName"
-                placeholder="${shippingAddress.lastName || Resource.msg('field.shipping.address.last.name','address',null)}" <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
+                placeholder="${shippingAddress && shippingAddress.lastName ? shippingAddress.lastName : Resource.msg('field.shipping.address.last.name','address',null)}" <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
                 autocomplete="shipping family-name">
             <label class="form-control-label
                     ${addressFields.lastName.mandatory === true ? 'required' : ''}"
@@ -47,7 +47,7 @@
                 ${addressFields.firstName.htmlName}"
                 >
             <input type="text" class="form-control shippingFirstName" id="shippingFirstName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}FirstName"
-                placeholder="${shippingAddress.firstName || Resource.msg('field.shipping.address.first.name','address',null)}" <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
+                placeholder="${shippingAddress && shippingAddress.firstName ? shippingAddress.firstName : Resource.msg('field.shipping.address.first.name','address',null)}" <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
                 autocomplete="shipping given-name" >
             <label class="form-control-label" for="shippingFirstName ${lineItem ? lineItem.UUID : 'default'}"  >
                 <isprint value="${Resource.msg('field.shipping.address.first.name','address',null)}" />
@@ -71,7 +71,7 @@
                 ${addressFields.postalCode.htmlName}"
                 >
             <input type="text" class="form-control shippingZipCode" id="shippingZipCode${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}ZipCode"
-                placeholder="${shippingAddress.postalCode || Resource.msg('field.shipping.address.zip.code','address',null)}" <isprint value="${addressFields.postalCode.attributes}" encoding="off"/>
+                placeholder="${shippingAddress && shippingAddress.postalCode ? shippingAddress.postalCode : Resource.msg('field.shipping.address.zip.code','address',null)}" <isprint value="${addressFields.postalCode.attributes}" encoding="off"/>
                 autocomplete="shipping postal-code">
             <label class="form-control-label" for="shippingZipCode${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.zip.code','address',null)}" />
@@ -117,7 +117,7 @@
                 ${addressFields.city.htmlName}"
                 >
             <input type="text" class="form-control shippingAddressCity" id="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}City"
-                placeholder="${shippingAddress.city || Resource.msg('field.shipping.address.city','address',null)}" <isprint value="${addressFields.city.attributes}" encoding="off"/>
+                placeholder="${shippingAddress && shippingAddress.city ? shippingAddress.city : Resource.msg('field.shipping.address.city','address',null)}" <isprint value="${addressFields.city.attributes}" encoding="off"/>
                 autocomplete="shipping address-level2">
             <label class="form-control-label" for="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}">
                 ${Resource.msg('field.shipping.address.city','address',null)}
@@ -199,7 +199,7 @@
                 ${addressFields.phone.htmlName}"
                 >
             <input type="tel" class="form-control shippingPhoneNumber" id="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber"
-                placeholder="${shippingAddress.phone|| Resource.msg('field.shipping.address.phone','address',null)}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
+                placeholder="${shippingAddress && shippingAddress.phone ? shippingAddress.phone : Resource.msg('field.shipping.address.phone','address',null)}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
                 autocomplete="shipping tel">
             <label class="form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.phone','address',null)}" />
