@@ -8,10 +8,13 @@
         font-size: rem-calc(14);
         line-height: rem-calc(24);
         color: $menu-gray;
+        padding-bottom: 0.4rem;
     }
 
     ul {
-        margin-left: rem-calc(-15);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
     }
 
     input:checked ~ .size-label {
@@ -24,8 +27,7 @@
         box-sizing: border-box;
         list-style-type: none;
         display: inline-block !important;
-        margin-top: 0 !important;
-        margin-right: -5.8px;
+        margin: 0;
 
         .size-label {
             background-color: $white;
@@ -43,6 +45,7 @@
             height: rem-calc(40);
             min-width: rem-calc(36);
             cursor: pointer;
+            margin: 0;
         }
 
         input {

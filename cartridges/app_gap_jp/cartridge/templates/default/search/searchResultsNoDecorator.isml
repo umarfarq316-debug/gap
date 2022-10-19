@@ -101,7 +101,7 @@
                             <isinclude url="${pdict.refineurl}"/>
                         </div>
 
-                        <div class="col-sm-12 col-lg-9 ps-lg-0">
+                        <div class="col-sm-12 col-lg-9 ps-lg-0 product-list-section">
                             <iscomment>  Product Grid  </iscomment>
                             <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
                                 <isinclude template="search/productGrid" />

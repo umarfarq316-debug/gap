@@ -9,8 +9,18 @@
 .refinement-bar {
     overflow: auto;
 
+    @include media-breakpoint-up (lg) {
+        max-width: 27.4rem;
+    }
+
     ul {
         padding-left: 0;
+    }
+}
+
+.product-list-section {
+    @include media-breakpoint-up (lg) {
+        width: calc(100% - 27.4rem);
     }
 }
 
