@@ -2,12 +2,14 @@
     <h1 class="cart-page-title col-lg-12 col-sm-6">
         <isprint value="${Resource.msg('title.your.bag','cart',null)}" />
     </h1>
-    <p class="text-right d-lg-none col-sm-6 grand-total-top">
-        <span class="total-text">
-            <isprint value="${Resource.msgf('cart.total.amount', 'cart', null, '')}" encoding="off" />
-        </span>
-        <span class="total-value">
-            <isprint value="${!empty(pdict.totals) ? pdict.totals.grandTotal : ''}" encoding="off" />
-        </span>
-    </p>
+    <isif condition="${!empty(pdict.totals) && !empty(pdict.totals.grandTotal) && Number((pdict.totals.grandTotal).replace(/\D/g, "")) > 0}">
+        <p class="text-right d-lg-none col-sm-6 grand-total-top">
+            <span class="total-text">
+                <isprint value="${Resource.msgf('cart.total.amount', 'cart', null, '')}" encoding="off" />
+            </span>
+            <span class="total-value">
+                <isprint value="${!empty(pdict.totals) ? pdict.totals.grandTotal : ''}" encoding="off" />
+            </span>
+        </p>
+    </isif>
 </div>

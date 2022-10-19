@@ -988,33 +988,15 @@ module.exports = function () {
             dataType: "json",
             success: function (data) {
                 if (data.basket.items.length === 0) {
-                    if (!data.saveLaterHtml) {
-                        $(".cart").empty().append("<div class='col-12 text-center empty-cart-wrapper'> " +
-                        "<div class='empty-cart'> " +
-                        "<div class='heading-message'>" + data.basket.resources.emptyCartMsg + "</div> " +
-                        "<div class='heading-description'>" + data.emptyCartDescription + "</div> " +
-                        "</div> " +
-                        "</div>"
-                        );
-                    }
+                    $(".cart").empty();
                     $(".number-of-items").empty().append(data.basket.resources.numberOfItems);
                     $(".minicart-quantity").empty().append(data.basket.numItems);
-                    $(".cart-components .grand-total-top .total-value").empty().append(data.basket.totals.subTotal);
+                    $(".cart-components .grand-total-top").remove();
                     $(".minicart-link").attr({
                         "aria-label": data.basket.resources.minicartCountOfItems,
                         title: data.basket.resources.minicartCountOfItems
                     });
-                    $(".minicart .popover").empty();
-                    $(".minicart .popover").removeClass("show");
-                    $("body").removeClass("modal-open");
-                    $("html").removeClass("veiled");
-                    if (isSaveLater) {
-                        $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
-                        $(".js-cart-summary").empty().append(data.cartSummaryHtml);
-                        $(".empty-cart-wrapper").addClass("d-none");
-                        $(".totals").addClass("d-none");
-                        $(".card-product-info-wrapper").append(data.emptyCartMessageHtml);
-                    }
+                    location.reload();
                 } else {
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
