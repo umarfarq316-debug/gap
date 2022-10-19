@@ -202,13 +202,15 @@
 
         .swatches-pricing {
             display: flex;
+            align-items: flex-end;
+            gap: 0.4rem;
+            margin-bottom: rem-calc(8);
 
             .swatches-pricing-sale {
                 font-weight: 500;
                 font-size: rem-calc(19);
                 line-height: rem-calc(24);
                 color: $nero;
-                margin-bottom: rem-calc(8);
 
                 &.sale-price {
                     color: $dark-red;
