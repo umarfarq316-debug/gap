@@ -62,6 +62,17 @@
     }
 }
 
+.container {
+    .product-grid {
+        .marketing-heading {
+            color: $venus;
+            font-size: rem-calc(23);
+            line-height: rem-calc(32);
+            font-weight: 700;
+        }
+    }
+}
+
 .result-heading {
     color: $ivory;
     font-size: rem-calc(23);
