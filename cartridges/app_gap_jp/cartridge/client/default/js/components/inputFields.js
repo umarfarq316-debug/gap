@@ -29,5 +29,17 @@ module.exports = {
                 });
             }
         });
+    },
+
+    customSelect: function () {
+        $(".form-custom-select").each(function () {
+            $(this).wrap("<span class='custom-select-wrapper'></span>");
+            $(this).after("<span class='selected'></span>");
+        });
+    
+        $(".form-custom-select").on("change", function () {
+            var selectedOption = $(this).find(":selected").text();
+            $(this).next(".selected").text(selectedOption);
+        }).trigger("change");
     }
 };

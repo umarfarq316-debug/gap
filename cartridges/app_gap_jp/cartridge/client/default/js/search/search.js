@@ -246,6 +246,9 @@ function updateSortOptions(response) {
 
 Object.assign(search, {
     filter: function () {
+        var inputFields = require("../components/inputFields");
+        inputFields.customSelect();
+        
         // Display refinements bar when Menu icon clicked
         $(".container").on("click", "button.filter-results", function () {
             var appliedFiltersChips = $(".applied-filters-container");

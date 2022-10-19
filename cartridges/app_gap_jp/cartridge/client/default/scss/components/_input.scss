@@ -151,3 +151,28 @@ textarea {
         }
     }
 }
+
+span.custom-select-wrapper {
+    .form-custom-select {
+        padding: 0 0 0 rem-calc(16);
+        height: 4rem;
+    }
+    
+    select {
+        position: absolute;
+        outline: none;
+        opacity: 0;
+        z-index: 2;
+    }
+    
+    .selected {
+        display: block;
+        padding: rem-calc(8 0 8 40);
+        white-space: nowrap;
+        z-index: -1;
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(8 0 8 32);
+        }
+    }
+}

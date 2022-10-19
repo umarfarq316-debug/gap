@@ -186,6 +186,10 @@
         position: absolute;
         right: 1.2rem;
         top: 1.2rem;
+
+        &.triangle-down {
+            top: 1.5rem;
+        }
     }
 }
 
