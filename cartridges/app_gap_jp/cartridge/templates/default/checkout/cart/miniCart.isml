@@ -26,6 +26,9 @@
                     </div>
                 </isif>
             </isloop>
+
+            <isset name="tealiumHelper" value="${require("*/cartridge/scripts/helpers/tealiumHelper")}" scope="page" />
+            <input type="hidden" name="tealium-cart-data" value="${JSON.stringify(tealiumHelper.getMinicartLineItemsData(pdict.raw))}">
         </div>
     </div>
 

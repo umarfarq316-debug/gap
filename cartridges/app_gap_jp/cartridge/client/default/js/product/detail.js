@@ -292,6 +292,9 @@ module.exports = {
     sizeChart: function () {
         $(".size-chart a").on("click", function (e) {
             e.preventDefault();
+
+            $(document).trigger("utag:sizeChart");
+
             var url = $(this).attr("href");
             var $prodSizeChart = $(this).closest(".size-chart").find(".size-chart-collapsible");
             if ($prodSizeChart.is(":empty")) {

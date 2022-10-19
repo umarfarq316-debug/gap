@@ -123,6 +123,7 @@ function CartModel(basket) {
         this.numItems = 0;
     }
 
+    this.raw = basket;
     this.resources = {
         numberOfItems: Resource.msgf('label.number.items.in.cart', 'cart', null, this.numItems),
         minicartCountOfItems: Resource.msgf('minicart.count', 'common', null, this.numItems),

@@ -146,7 +146,7 @@ module.exports = {
             }
 
             var utagData = window.utag_data;
-            var index = utagData.product_id.indexOf(product_id.toString());
+            var index = utagData.product_sku.indexOf(product_id.toString());
 
             window.utag.link({
                 business_unit_id: utagData.business_unit_id,
@@ -247,6 +247,60 @@ module.exports = {
                 page_type: utagData.page_type,
                 sfcc: utagData.sfcc
             });
+        });
+    },
+
+    // Size Chart
+    sizeChart: function () {
+        $(document).on("utag:sizeChart", function () {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+
+            window.utag.view({
+                business_unit_id: utagData.business_unit_id,
+                sfcc: utagData.sfcc,
+                page_type: "SizeChart",
+                channel: "gp:SizeChart",
+                page_name: "gp:browse:SizeChart",
+                hashed_customer_email: utagData.hashed_customer_email
+            });
+        });
+    },
+
+    // Remove Products from Cart
+    removeProduct: function () {
+        $(document).on("utag:removeCartItem", function (e, data) {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var productID = data.productID;
+            var cartData = JSON.parse($("[name=\"tealium-cart-data\"]").val());
+            var srcData = cartData ? cartData : utagData;
+            var idx = srcData.product_sku.indexOf("" + productID);
+
+            var productLine = {
+                business_unit_id: utagData.business_unit_id,
+                event_name: "cart_remove",
+                page_name: utagData.page_name,
+                page_type: utagData.page_type,
+                channel: utagData.channel,
+                product_brand: [cartData.product_brand[idx]],
+                product_category: [cartData.product_category[idx]],
+                product_gross_merchandise_bag: [cartData.product_gross_merchandise_bag[idx]],
+                product_markdown_amount_bag: [cartData.product_markdown_amount_bag[idx]],
+                product_id: [productID],
+                product_name: [cartData.product_name[idx]],
+                product_quantity: [cartData.product_quantity[idx]],
+                product_sku: [cartData.product_sku[idx]],
+                sfcc: utagData.sfcc
+            };
+
+            window.utag.link(productLine);
         });
     }
 };

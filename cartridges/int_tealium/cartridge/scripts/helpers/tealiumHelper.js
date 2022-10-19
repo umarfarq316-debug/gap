@@ -1,6 +1,6 @@
 "use strict";
 
-/* global request*/
+/* global request */
 
 var ProductMgr = require("dw/catalog/ProductMgr");
 var OrderMgr = require("dw/order/OrderMgr");
@@ -10,6 +10,7 @@ var StringUtils = require("dw/util/StringUtils");
 var UUIDUtils = require("dw/util/UUIDUtils");
 var Promotion = require("dw/campaign/Promotion");
 var Money = require("dw/value/Money");
+var MessageDigest = require("dw/crypto/MessageDigest");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
@@ -178,13 +179,100 @@ function getProductData(req) {
     return product;
 }
 
+// Returns all product line info in the lineItem container
+function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
+    dl.product_id = [];
+    dl.product_name = [];
+    dl.product_brand = [];
+    dl.product_size = [];
+    dl.product_category = [];
+    dl.product_sku = [];
+    dl.product_quantity = [];
+    dl.product_markdown_amount_bag = dl.product_markdown_amount_bag || [];
+    dl.product_gross_merchandise_bag = dl.product_gross_merchandise_bag || [];
+
+    for (var itemIndex = 0; itemIndex < productLineItems.length; itemIndex += 1) {
+        var lineItem = productLineItems[itemIndex];
+        var currentProduct = lineItem.product;
+
+        if (currentProduct != null) {
+            var productId = currentProduct.getID();
+
+            var productModel = ProductFactory.get({ pid: productId });
+            var listPrice, unitMarkdownAmount, lineMarkdownAmount;
+
+            var priceModel = productModel.price;
+
+            if (productModel && (dl.page_type == "MiniCart" || dl.page_type == "ShoppingBag")) {
+                listPrice = new Money((priceModel.list ? priceModel.list.value : (priceModel.sales.value || 0)), session.currency.currencyCode);
+                unitMarkdownAmount = listPrice.subtract(lineItem.basePrice);
+                lineMarkdownAmount = unitMarkdownAmount.multiply(lineItem.quantityValue);
+
+                dl.product_markdown_amount_bag.push("" + lineMarkdownAmount.toNumberString());
+                dl.product_gross_merchandise_bag.push("" + lineItem.grossPrice.toNumberString());
+            }
+
+            if (productModel && dl.page_type == "OrderConfirmation") {
+                listPrice = new Money((priceModel.list ? priceModel.list.value : (priceModel.sales.value || 0)), session.currency.currencyCode);
+                unitMarkdownAmount = listPrice.subtract(lineItem.basePrice);
+                lineMarkdownAmount = unitMarkdownAmount.multiply(lineItem.quantityValue);
+
+                dl.product_markdown_amount.push("" + lineMarkdownAmount.toNumberString());
+                dl.product_gross_merchandise.push("" + lineItem.grossPrice.toNumberString());
+            }
+
+            var masterId = "";
+            var product_sku = "";
+            if (currentProduct.isVariant() || currentProduct.isVariationGroup()) {
+                masterId = currentProduct.getMasterProduct().getID();
+                product_sku = currentProduct.getID();
+            } else {
+                masterId = currentProduct.getID();
+            }
+
+            dl.product_id.push(masterId);
+            dl.product_sku.push(product_sku);
+            dl.product_name.push("" + currentProduct.getName());
+
+            var productBrand = currentProduct.getBrand();
+            dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
+            dl.product_category.push(getProductCategoryFromProduct(currentProduct));
+            dl.product_quantity.push("" + lineItem.getQuantityValue().toString());
+
+            var attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
+            dl.product_size.push("" + attributeValues.size.join(","));
+        }
+    }
+
+    if (httpParameterMap && !empty(httpParameterMap.orderno.value) && dl.page_type == "OrderConfirmation") {
+        var brand_mix = [];
+
+        dl.product_brand.forEach(function (brand) {
+            if (brand_mix.indexOf(brand) === -1) {
+                brand_mix.push(brand);
+            }
+        });
+
+        dl.brand_mix = brand_mix.join(":");
+    }
+
+    return dl;
+}
+
+// Returns the all product line info for mini cart view
+function getMinicartLineItemsData(basket) {
+    var lines = {page_type: "MiniCart"};
+    getProductLineItemsData(lines, basket.getAllProductLineItems().toArray());
+
+    return lines;
+}
+
 // Constructs the data layer to be sent to utag
 function buildDataLayer(httpParameterMap) {
     var dl = {};
     var order;
     var pageCategoryId;
     var product, currentProduct, productId, productSet;
-    var lineItem;
     var customer;
     var productLineItems = null;
     var searchTerm, searchResultsCount;
@@ -256,6 +344,14 @@ function buildDataLayer(httpParameterMap) {
         // dl.PARTNER = "";
 
         customer = session.getCustomer();
+        var basket = BasketMgr.getCurrentBasket();
+
+        var digest = new MessageDigest(MessageDigest.DIGEST_SHA_256);
+        if (customer.registered && customer.authenticated) {
+            dl.hashed_customer_email =  digest.digest(customer.getProfile().getEmail());
+        } else if (basket && basket.getCustomerEmail()) {
+            dl.hashed_customer_email =  digest.digest(basket.getCustomerEmail());
+        }
 
         if (httpParameterMap.contentsearchresultscount.value != null && productId != null && pageCategoryId == null) {
             dl.search_results = "" + enc(httpParameterMap.contentsearchresultscount.value);
@@ -263,9 +359,10 @@ function buildDataLayer(httpParameterMap) {
         }
 
         if (searchResultsCount != null && productId == null && pageCategoryId == null) {
-            dl.search_results = enc(searchResultsCount);
+            dl.internal_search_results = enc(searchResultsCount);
             dl.page_type = "Search";
             dl.channel = brandCode + ":" + dl.page_type;
+            dl.page_name = dl.page_name + ":" + dl.page_type;
         }
 
         if (pageCategoryId != null && productId == null) {
@@ -274,15 +371,17 @@ function buildDataLayer(httpParameterMap) {
 
             dl.channel = brandCode + (categoryName ? ":" + categoryName : "");
             dl.page_type = "Category";
+            dl.cid = category ? category.ID : "";
             dl.page_name = dl.page_name + ":" + dl.page_type;
             dl.category_name = enc(categoryName);
         }
 
         if (searchTerm != null) {
-            dl.search_term = enc(searchTerm);
+            dl.internal_search_keyword = enc(searchTerm);
         }
 
         if (productId != null) {
+            var masterId = "";
             product = ProductMgr.getProduct(productId);
 
             if (product != null) {
@@ -381,7 +480,6 @@ function buildDataLayer(httpParameterMap) {
         }
 
         if ((dl.page_type == "Checkout" || dl.page_type == "ShoppingBag") && productId == null) {
-            var basket = BasketMgr.getCurrentBasket();
 
             if (dl.page_type == "ShoppingBag") {
                 dl.channel = brandCode + ":buy";
@@ -406,78 +504,13 @@ function buildDataLayer(httpParameterMap) {
         }
 
         if (productLineItems != null && productLineItems.length > 0) {
-            dl.product_id = [];
-            dl.product_name = [];
-            dl.product_brand = [];
-            dl.product_size = [];
-            dl.product_category = [];
-            dl.product_sku = [];
-            dl.product_quantity = [];
+            getProductLineItemsData(dl, productLineItems, httpParameterMap);
 
-            for (var itemIndex = 0; itemIndex < productLineItems.length; itemIndex += 1) {
-                lineItem = productLineItems[itemIndex];
-                currentProduct = lineItem.product;
+        }
 
-                if (currentProduct != null) {
-                    productId = currentProduct.getID();
-
-                    var productModel = ProductFactory.get({ pid: productId });
-                    var listPrice, unitMarkdownAmount, lineMarkdownAmount;
-
-                    var priceModel = productModel.price;
-
-                    if (productModel && dl.page_type == "ShoppingBag") {
-                        listPrice = new Money((priceModel.list ? priceModel.list.value : (priceModel.sales.value || 0)), session.currency.currencyCode);
-                        unitMarkdownAmount = listPrice.subtract(lineItem.basePrice);
-                        lineMarkdownAmount = unitMarkdownAmount.multiply(lineItem.quantityValue);
-
-                        dl.product_markdown_amount_bag.push("" + lineMarkdownAmount.toNumberString());
-                        dl.product_gross_merchandise_bag.push("" + lineItem.grossPrice.toNumberString());
-                    }
-
-                    if (productModel && dl.page_type == "OrderConfirmation") {
-                        listPrice = new Money((priceModel.list ? priceModel.list.value : (priceModel.sales.value || 0)), session.currency.currencyCode);
-                        unitMarkdownAmount = listPrice.subtract(lineItem.basePrice);
-                        lineMarkdownAmount = unitMarkdownAmount.multiply(lineItem.quantityValue);
-
-                        dl.product_markdown_amount.push("" + lineMarkdownAmount.toNumberString());
-                        dl.product_gross_merchandise.push("" + lineItem.grossPrice.toNumberString());
-                    }
-
-                    var masterId = "";
-                    var product_sku = "";
-                    if (currentProduct.isVariant() || currentProduct.isVariationGroup()) {
-                        masterId = currentProduct.getMasterProduct().getID();
-                        product_sku = currentProduct.getID();
-                    } else {
-                        masterId = currentProduct.getID();
-                    }
-
-                    dl.product_id.push(masterId);
-                    dl.product_sku.push(product_sku);
-                    dl.product_name.push("" + currentProduct.getName());
-
-                    productBrand = currentProduct.getBrand();
-                    dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
-                    dl.product_category.push(getProductCategoryFromProduct(currentProduct));
-                    dl.product_quantity.push("" + lineItem.getQuantityValue().toString());
-
-                    attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
-                    dl.product_size.push("" + attributeValues.size.join(","));
-                }
-            }
-
-            if (!empty(httpParameterMap.orderno.value) && dl.page_type == "OrderConfirmation") {
-                var brand_mix = [];
-
-                dl.product_brand.forEach(function (brand) {
-                    if (brand_mix.indexOf(brand) === -1) {
-                        brand_mix.push(brand);
-                    }
-                });
-
-                dl.brand_mix = brand_mix.join(":");
-            }
+        if (dl.page_type == "CustomerService") {
+            dl.page_name = dl.page_name + ":" + dl.page_type;
+            dl.channel = brandCode + ":" + dl.page_type;
         }
 
         if (httpParameterMap.error_message && httpParameterMap.error_message.value) {
@@ -495,5 +528,6 @@ function buildDataLayer(httpParameterMap) {
 
 module.exports = {
     buildDataLayer: buildDataLayer,
-    getProductData: getProductData
+    getProductData: getProductData,
+    getMinicartLineItemsData: getMinicartLineItemsData
 };

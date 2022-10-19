@@ -286,6 +286,8 @@ function confirmDelete(actionUrl, productID, productName, uuid) {
         }
         $productToRemoveSpan.empty().append(productName);
     });
+
+    $(document).trigger("utag:removeCartItem", {productID: productID});
 }
 
 /**

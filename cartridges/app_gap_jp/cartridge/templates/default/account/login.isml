@@ -4,6 +4,12 @@
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addCss("/css/login.css");
         assets.addJs("/js/login.js");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Profile",
+            type: "Profile",
+            ns: "profile"
+        };
     </isscript>
 
     <div class="account-login ${(!pdict.navTabValue || pdict.navTabValue === 'login') ? '' : 'd-none'}" id="login" >
