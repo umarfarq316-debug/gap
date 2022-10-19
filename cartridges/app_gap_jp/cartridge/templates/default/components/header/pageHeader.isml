@@ -85,7 +85,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-auto main-menu navbar-toggleable-lg menu-toggleable-left multilevel-dropdown d-none d-lg-block" id="sg-navbar-collapse">
+                <div class="col-auto main-menu navbar-toggleable-lg menu-toggleable-left multilevel-dropdown d-none d-lg-flex" id="sg-navbar-collapse">
                     <nav class="header-nav">
                         <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu', 'brand', (session.custom.brand || Resource.msg('global.brand.gap', 'common', null)))}"/>
                     </nav>

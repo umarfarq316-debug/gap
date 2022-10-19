@@ -1,6 +1,7 @@
 .main-menu {
-    .logo-item {
-        padding: 20px 0 15px 16px;
+    .dropdown-item.logo-item {
+        padding: rem-calc(20 16);
+        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
 
         img {
             width: 166px;
@@ -12,7 +13,7 @@
     }
 
     .main-nav-link {
-        padding-left: 0;
+        padding: 0 rem-calc(16);
 
         @include media-breakpoint-up(lg) {
             padding: 0;
@@ -82,7 +83,6 @@
     }
 
     .dropdown-link {
-        margin-left: 10px;
         color: $menu-item;
     }
 
@@ -96,7 +96,6 @@
             }
 
             .dropdown-item {
-                padding-left: 10px;
                 margin-left: 0;
             }
         }

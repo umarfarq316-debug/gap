@@ -223,6 +223,7 @@ header {
     .search {
         display: inline-block;
         width: rem-calc(316);
+        height: rem-calc(40);
 
         @media only screen and (min-width:1200px) and (max-width:1500px) {
             width: rem-calc(230);

@@ -288,6 +288,7 @@ header {
     .main-menu {
         order: 4;
         width: 100%;
+        justify-content: center;
 
         @include media-breakpoint-up(lg) {
             margin-top: rem-calc(16);
