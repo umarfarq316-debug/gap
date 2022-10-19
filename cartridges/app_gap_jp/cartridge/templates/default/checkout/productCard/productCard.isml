@@ -61,7 +61,7 @@
                     <div class="align-items-start">
                         <!--- item price --->
                         <isif condition=${miniCart}>
-                            <div class="line-item-unit-price">
+                            <div class="line-item-unit-price align-items-center">
                                 <isif condition="${lineItem.price}">
                                     <p class="line-item-pricing-info attribute-label">
                                         <span class="line-item-total-text unit-price-label">

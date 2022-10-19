@@ -268,13 +268,8 @@
                 @include media-breakpoint-down(lg) {
                     right: 0;
                     width: 60%;
-                    padding-top: rem-calc(10);
                     justify-content: space-between;
                     height: rem-calc(30);
-                }
-
-                @include media-breakpoint-between(sm, lg) {
-                    padding-top: 0;
                 }
 
                 .line-item-price-info {
@@ -286,7 +281,6 @@
                     @include media-breakpoint-down(lg) {
                         font-size: rem-calc(9);
                         line-height: rem-calc(12);
-                        padding-top: rem-calc(5);
                     }
                 }
 
