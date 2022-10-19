@@ -25,6 +25,12 @@ header {
             }
         }
 
+        .brand-switch-container {
+            @include media-breakpoint-down(lg) {
+                padding: 0;
+            }
+        }
+
         .brand-switcher {
             display: flex;
 
