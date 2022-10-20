@@ -2,7 +2,7 @@
 <isset name="productUrlencode" value="${encodeURIComponent(URLUtils.https('Product-Show', 'pid', product.id))}"
     scope="page" />
 
-<isif condition="${pdict.socialIcons.enableSocialSharing == true}">
+<isif condition="${pdict.socialIcons && pdict.socialIcons.enableSocialSharing == true}">
     <div class="col-12 social-container">
         <p class="share-on-title">
             <isprint value="${Resource.msgf('product.share.on', 'product', null)}" />
