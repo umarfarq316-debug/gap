@@ -96,7 +96,7 @@
                 >
                 <isloop items=${addressFields.states.stateCode.options} var="state">
                     <option id="${state.id}" value="${state.htmlValue}" ${state.id===shippingAddress.stateCode ? 'selected' : ''}>
-                        <isprint value="${state.label || Resource.msg('field.shipping.address.prefecture','address',null) }" />
+                        <isprint value="${state.label}" />
                     </option>
                 </isloop>
             </select>

@@ -107,7 +107,7 @@
                             ? "selected"
                             : "" }
                     >
-                        <isprint value="${state.label || Resource.msg('field.shipping.address.prefecture','address',null) }" />
+                        <isprint value="${state.label}" />
                     </option>
                 </isloop>
             </select>
