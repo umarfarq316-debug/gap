@@ -120,6 +120,12 @@ function updateProductGrids($this, event, updateRefinementBarOnly) {
     event.stopPropagation();
 
     $.spinner().start();
+
+    //1 step fliter clear for filter chips and clear filter link on PLP mobile(on plp filter popup, it is still 2 step operation ie. 1st select or unselect filter and then 2n is click on apply filter button)
+    if ($this.parents(".search-applied-container").length == 1 || $this.parents(".no-result-clear-filter").length == 1) {
+        updateRefinementBarOnly = false;
+    }
+
     $this.trigger("search:filter", event);
     var attributeId = "#" + $this.find("span").last().attr("id");
     var $url = $this.data("href");
@@ -248,7 +254,7 @@ Object.assign(search, {
     filter: function () {
         var inputFields = require("../components/inputFields");
         inputFields.customSelect();
-        
+
         // Display refinements bar when Menu icon clicked
         $(".container").on("click", "button.filter-results", function () {
             var appliedFiltersChips = $(".applied-filters-container");
@@ -286,11 +292,6 @@ Object.assign(search, {
             .on("click",
                 ".refinements li button, .tab-content button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
                 function (e) {
-                    IsMobile = windowWidth < breakpointSize;
-
-                    if ($(this).parents(".search-applied-container").length == 1) {
-                        IsMobile = false;
-                    }
 
                     return updateProductGrids($(this), e, IsMobile);
                 })
