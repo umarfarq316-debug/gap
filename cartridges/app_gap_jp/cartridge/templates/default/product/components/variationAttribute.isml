@@ -35,16 +35,18 @@
                             </div>
                         </isif>
 
-                        <isif condition="${colorAttrGroup.promotionPriceAvailable}">
-                            <isif condition="${colorAttrGroup.listPrice && brandHelper.isGAPBrand()}" >
-                                <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
-                                    <isprint value="${colorAttrGroup.listPrice}" />
-                                </div>
+                        <isif condition="${colorAttrGroup && colorAttrGroup.listPrice !== null}">
+                            <isif condition="${colorAttrGroup.promotionPriceAvailable}">
+                                <isif condition="${colorAttrGroup.listPrice && brandHelper.isGAPBrand()}" >
+                                    <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
+                                        <isprint value="${colorAttrGroup.listPrice}" />
+                                    </div>
+                                </isif>
+                            <iselse>
+                                <span>
+                                    <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                </span>
                             </isif>
-                        <iselse>
-                            <span>
-                                <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
-                            </span>
                         </isif>
                     </div>
                 </isif>
