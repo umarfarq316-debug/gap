@@ -7,9 +7,12 @@
     .dropdown-menu:not(.dropdown-menu-last) {
         .dropdown-link {
             color: $tundora;
+            font-weight: 700;
             font-size: rem-calc(14);
 
             @include media-breakpoint-up(lg) {
+                color: $menu-gray;
+                font-weight: normal;
                 font-size: rem-calc(12);
             }
         }
@@ -62,6 +65,7 @@
         .dropdown-menu-last {
             .dropdown-link {
                 color: $davy;
+                font-weight: 400;
 
                 @include media-breakpoint-up(lg) {
                     color: $tundora;

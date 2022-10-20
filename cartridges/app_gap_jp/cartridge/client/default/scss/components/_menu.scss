@@ -403,11 +403,11 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 .dropdown-item {
     &.sale-category {
         > .dropdown-link {
-            color: $dark-red;
+            color: $dark-red !important;
         }
 
         > .nav-link {
-            color: $dark-red;
+            color: $dark-red !important;
         }
     }
 }
