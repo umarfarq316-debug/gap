@@ -131,7 +131,7 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
         if (values.length == 1) {
             var defaultVariationPref = preferences.getValue("defaultVariationValues");
             var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
-            values[0].selected = values[0].selectable; // mark as selected if it is the only selectable value
+            values[0].selected = values[0].selectable && values[0].selected;
             if (!empty(defaultVariationValues) && !empty(defaultVariationValues[attr.attributeID])) {
                 var attrValues = defaultVariationValues[attr.attributeID];
                 hideAttribute = attrValues.indexOf(values[0].value) !== -1;

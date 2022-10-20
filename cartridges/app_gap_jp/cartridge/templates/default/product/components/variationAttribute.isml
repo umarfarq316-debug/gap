@@ -98,7 +98,8 @@
         <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedSwatches(attr.values)}" var="attrValue">
             <button type="button" value="${attrValue.url}" data-attr-value="${attrValue.value}"
                 ${!attrValue.selectable ? "disabled" : ""}
-                class="js-attribute-selector attribute-selector-button ${attr.hideAttribute ? "d-none": ""} ${attrValue.selected ? "selected" : ""}"
+                class="js-attribute-selector attribute-selector-button ${attrValue.selectable ? "selectable" : "unselectable"}
+                    ${attr.hideAttribute ? "d-none default-attr": ""} ${attrValue.selected ? "selected" : ""}"
             >
                 <isprint value="${attrValue.displayValue}" encoding="off" />
             </button>

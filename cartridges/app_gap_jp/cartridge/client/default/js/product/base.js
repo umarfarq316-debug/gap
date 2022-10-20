@@ -384,6 +384,15 @@ function updateColorSwatches(selectedColor, $productContainer) {
     }
 }
 
+// Updates default/whitelisted variation values selection
+function updateDefaultVariationSelection() {
+    $(".default-attr:not(.selected)").each(function () {
+        if ($(this).hasClass("selectable")) {
+            $(this).trigger("click");
+        }
+    });
+}
+
 /**
  * updates the product view when a product attribute is selected or deselected or when
  *         changing quantity
@@ -406,6 +415,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
 
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
+
+                updateDefaultVariationSelection();
                 $.spinner().stop();
             },
             error: function () {
@@ -660,6 +671,8 @@ module.exports = {
             }
             attributeSelect(e.currentTarget.value, $productContainer);
         });
+
+        updateDefaultVariationSelection();
     },
 
     availability: function () {
