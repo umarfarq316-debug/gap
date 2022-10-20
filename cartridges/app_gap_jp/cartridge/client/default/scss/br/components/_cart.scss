@@ -184,3 +184,16 @@
         background: $ivory;
     }
 }
+
+.remove-item {
+    .modal-footer {
+        .cart-delete-confirmation-btn {
+            background-color: $ivory;
+        }
+
+        .remove-modal-cancel-btn,
+        .cart-delete-confirmation-btn {
+            border-radius: 0;
+        }
+    }
+}
