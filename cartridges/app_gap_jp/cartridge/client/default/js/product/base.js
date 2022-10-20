@@ -381,6 +381,7 @@ function updateQuantities(quantities, $productContainer) {
 function updateColorSwatches(selectedColor, $productContainer) {
     if (selectedColor) {
         $productContainer.find(".selected-color").empty().html(selectedColor.displayValue);
+        $productContainer.find(".selected-color-name").removeClass("d-none");
     }
 }
 
