@@ -68,7 +68,7 @@
 
             .price {
                 display: flex;
-                margin-top: rem-calc(15);
+                align-items: center;
                 float: right;
 
                 .line-item-total-price-label {
