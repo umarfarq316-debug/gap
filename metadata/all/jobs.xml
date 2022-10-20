@@ -244,7 +244,7 @@
                 <description>Import latest catalog color updates</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/staging/catalog</parameter>
-                    <parameter name="FileNamePattern">Product_Catalog_DL_CC_Prod*.*</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_CC_Test*.*</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -256,7 +256,7 @@
                 <description>Import latest catalog color style updates</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/staging/catalog</parameter>
-                    <parameter name="FileNamePattern">Product_Catalog_DL_CC_Style_Prod*.*</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_CC_Style_Test*.*</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -268,7 +268,7 @@
                 <description>Import latest catalog SKU updates</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/staging/catalog</parameter>
-                    <parameter name="FileNamePattern">Product_Catalog_DL_SKU_Prod*.*</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_SKU_Test*.*</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
@@ -280,7 +280,7 @@
                 <description>Import latest catalog SKU Style updates</description>
                 <parameters>
                     <parameter name="WorkingFolder">import/staging/catalog</parameter>
-                    <parameter name="FileNamePattern">Product_Catalog_DL_SKU_Style_Prod*.*</parameter>
+                    <parameter name="FileNamePattern">Product_Catalog_DL_SKU_Style_Test*.*</parameter>
                     <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
                     <parameter name="ImportMode">Merge</parameter>
                     <parameter name="ImportFailedHandling">WARN</parameter>
