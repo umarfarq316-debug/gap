@@ -744,6 +744,26 @@
     }
 }
 
+.recently-viewed-section {
+    .recently-viewed {
+        .slick-next {
+            right: rem-calc(15.5);
+    
+            @include media-breakpoint-down(lg) {
+                right: rem-calc(7);
+            }
+        }
+    
+        .slick-prev {
+            left: rem-calc(9);
+    
+            @include media-breakpoint-down(lg) {
+                left: 0;
+            }
+        }
+    }
+}
+
 .recently-viewed-slider {
     margin-top: rem-calc(16);
 }
