@@ -5,7 +5,7 @@ var priceHelper = require("*/cartridge/scripts/helpers/pricing");
 var DefaultPrice = require("*/cartridge/models/price/default");
 var RangePrice = require("*/cartridge/models/price/range");
 var TieredPrice = require("*/cartridge/models/price/tiered");
-
+var collections = require("*/cartridge/scripts/util/collections");
 
 /**
  * Get list price for a product
@@ -72,8 +72,25 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
     }
 
     // DEFAULT
-    if ((product.master || product.variationGroup) && product.variationModel.variants.length > 0) {
-        product = product.variationModel.variants[0];
+    if (product.master || product.variationGroup) {
+        var variantProduct;
+
+        // Get the first available variant in the variation group
+        if (product.variationGroup && product.variants && product.variants.length > 0) {
+            variantProduct = collections.find(product.variants, function (variant) {
+                return variant.availabilityModel.isOrderable(1);
+            });
+        }
+
+        // Get the first available variant in the variation model
+        if (empty(variantProduct) && product.variationModel.variants.length > 0) {
+            variantProduct = collections.find(product.variationModel.variants, function (variant) {
+                return variant.availabilityModel.isOrderable(1);
+            });
+        }
+
+        // If there is no available variant get the first variant in the variation model
+        product = variantProduct || product.variationModel.variants[0] || product;
         priceModel = product.priceModel;
     }
 
