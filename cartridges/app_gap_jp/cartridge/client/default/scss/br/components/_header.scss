@@ -444,10 +444,7 @@ header {
             span.svg-icon-search {
                 color: $onyx;
                 left: 0;
-
-                @include media-breakpoint-down(lg) {
-                    top: 0;
-                }
+                top: rem-calc(1);
             }
 
             a {
@@ -578,6 +575,12 @@ header {
                 color: $warm-gray;
                 margin-bottom: rem-calc(16);
                 text-decoration: none;
+            }
+
+            .name {
+                span.icon {
+                    top: rem-calc(-3);
+                }
             }
         }
     }
