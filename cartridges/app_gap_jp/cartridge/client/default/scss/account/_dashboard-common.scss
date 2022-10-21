@@ -66,6 +66,14 @@
     .account-main-title {
         padding-top: 0;
     }
+
+    .back-to-account-link {
+        margin-bottom: rem-calc(88);
+
+        @include media-breakpoint-down(lg) {
+            margin-bottom: rem-calc(56);
+        }
+    }
 }
 
 .account-main-title {

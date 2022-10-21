@@ -121,7 +121,7 @@
                     </div>
                     <div class="card-body email-card no-border pb-0">
                         <div class="col-12 text-center">
-                            <a href="${URLUtils.url("Account-Show")}" class="back-to-account-link mb-0" aria-label="${Resource.msg("label.addressbook.myaccount","account",null)}">
+                            <a href="${URLUtils.url("Account-Show")}" class="back-to-account-link" aria-label="${Resource.msg("label.addressbook.myaccount","account",null)}">
                                 <isprint value="${Resource.msg("link.profile.backtomyaccount","account",null)}" />
                             </a>
                         </div>
