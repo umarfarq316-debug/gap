@@ -27,10 +27,11 @@ function getAttributes(product) {
     var careInstructions = productHelpers.getCustomAttribute(product, "gapIncCare") || null;
     var flammabilityWarning = productHelpers.getCustomAttribute(product, "gapIncFlammabilityWarning") || null;
     var waterResistant = productHelpers.getCustomAttribute(product, "gapIncisWaterResistant") ? Resource.msg("product.water.resistant", "product", null) : null;
+    var overviewCopy = productHelpers.getCustomAttribute(product, "gapIncOverviewCopy") || null;
     var overviewBullets = productHelpers.getCustomAttribute(product, "gapIncOverviewBullets") || null;
 
     size.push(FitAndSizeCopy, FitAndSizeBullets);
-    itemDetails.push(overviewBullets, ItemNumber);
+    itemDetails.push(overviewCopy, overviewBullets, ItemNumber);
     materialsAndCare.push(fabricCopy, fabricBullets, careInstructions, flammabilityWarning, waterResistant);
 
     attributes.size = size;
