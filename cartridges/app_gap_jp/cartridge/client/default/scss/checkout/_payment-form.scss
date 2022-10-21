@@ -9,13 +9,7 @@
     form {
         input {
             + p.erme + label {
-                top: calc(50% - 4rem);
-            }
-    
-            &.is-invalid {
-                + p.erme + label {
-                    top: calc(50% - 6rem);
-                }
+                top: rem-calc(-8);
             }
         }
     }

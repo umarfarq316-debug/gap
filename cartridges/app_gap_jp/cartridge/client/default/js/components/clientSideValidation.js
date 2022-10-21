@@ -175,6 +175,11 @@ module.exports = {
         $("body").on("checkout:newstage", function () {
             checkValid($("#checkout-main").find("form:visible"));
         });
+
+        //Efo customization
+        $(".payment-form .card-number-wrapper").on("click", function () {
+            $(this).find("p.erme").remove();
+        });
     },
 
     functions: {
