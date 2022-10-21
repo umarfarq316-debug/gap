@@ -118,7 +118,7 @@ function createProductListItemObject(productListItemObject) {
     var result = {};
     var promotions;
 
-    if (productListItemObject) {
+    if (productListItemObject && productListItemObject.product) {
         promotions = PromotionMgr.activeCustomerPromotions.getProductPromotions(productListItemObject.product);
         var options = getOptions(productListItemObject);
         result = {

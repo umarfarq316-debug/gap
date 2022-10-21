@@ -18,10 +18,10 @@
                 ${item.name}
             </div>
 
-            <isset name="isSizeAvailable" value="${item.variationAttributes.some(el=>el.displayName==="Size")}" scope="page" />
+            <isset name="isSizeAvailable" value="${item.variationAttributes.some(el=>el.displayName.toLowerCase().trim()==="size")}" scope="page" />
             <div class="item-attributes d-flex flex-column">
                 <isloop items="${item.variationAttributes}" var="attribute">
-                    <isif condition="${(attribute.displayName == "Color" ||  attribute.displayName == "Size")}" />
+                    <isif condition="${(attribute.displayName.toLowerCase().trim() == "color" ||  attribute.displayName.toLowerCase().trim() == "size")}" />
                         <p class="line-item-attributes">
                             <span class="line-item-label">
                                 <isprint value="${attribute.displayName}" encoding="off"/>

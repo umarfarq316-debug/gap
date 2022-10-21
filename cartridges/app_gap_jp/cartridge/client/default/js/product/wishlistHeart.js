@@ -84,7 +84,7 @@ module.exports = {
             var items = $(".wishlist-items").data("wishlistItems");
 
             if (items.length > 0) {
-                var wishlistItems = items.slice(1, -1).split(",");
+                var wishlistItems = items.slice(1, -1).toString().split(",");
                 wishlistItems.forEach(function (item) {
                     var pid = item.trim();
                     if ($(".wishlist-button.product-id-"+pid).length > 0) {
