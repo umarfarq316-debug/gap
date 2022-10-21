@@ -105,6 +105,10 @@
 .no-scroll {
     @include media-breakpoint-down(lg) {
         overflow: hidden;
+
+        .cart-page .sticky-footer {
+            z-index: 0;
+        }
     }
 }
 

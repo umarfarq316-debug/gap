@@ -189,6 +189,10 @@
     .modal-footer {
         .cart-delete-confirmation-btn {
             background-color: $ivory;
+
+            &:hover {
+                background-color: $ivory;
+            }
         }
 
         .remove-modal-cancel-btn,

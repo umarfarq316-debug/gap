@@ -48,6 +48,11 @@
 .simplified-footer {
     color: $white;
     background-color: $nero;
+    margin-top: rem-calc(47);
+
+    @include media-breakpoint-up(lg) {
+        margin-top: rem-calc(88);
+    }
 
     .footer-company-info {
         padding: rem-calc(24 44);
@@ -80,6 +85,11 @@
     .next-step-button {
         @include media-breakpoint-down(lg) {
             position: static;
+            margin: 0;
+
+            &.next-step-button-payment {
+                margin: 0 rem-calc(16 16);
+            }
         }
     }
 }
@@ -477,6 +487,7 @@
     .maincontent {
         @include media-breakpoint-down(lg) {
             width: 100%;
+            margin: 0 auto auto;
         }
     }
 

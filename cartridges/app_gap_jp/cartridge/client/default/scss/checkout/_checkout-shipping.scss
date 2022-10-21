@@ -1,7 +1,7 @@
 .checkout-page {
     background: $light-bg;
 
-    @include media-breakpoint-between(sm, lg) {
+    @include media-breakpoint-down(lg) {
         min-height: 100vh;
         display: flex;
         flex-direction: column;
@@ -346,6 +346,16 @@
 }
 
 .data-checkout-stage {
+    .ghost-state.shipping {
+        display: none;
+    }
+
+    &[data-checkout-stage="customer"] {
+        .ghost-state.shipping {
+            display: block;
+        }
+    }
+
     &[data-checkout-stage="shipping"] {
         .next-step-second {
             display: none;
