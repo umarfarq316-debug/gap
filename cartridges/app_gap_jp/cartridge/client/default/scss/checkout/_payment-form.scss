@@ -313,6 +313,14 @@
     }
 }
 
+.checkout-page {
+    .payment-form {
+        .summary-section-label {
+            color: $nero;
+        }
+    }
+}
+
 .add-payment-page {
     .form-group {
         &.required {

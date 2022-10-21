@@ -74,6 +74,17 @@
     }
 }
 
+.checkout-page {
+    .payment-form {
+        .summary-section-label {
+            color: $ivory;
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+            font-weight: 600;
+        }
+    }
+}
+
 .data-checkout-stage {
     .order-product-summary {
         .product-line-item-details {

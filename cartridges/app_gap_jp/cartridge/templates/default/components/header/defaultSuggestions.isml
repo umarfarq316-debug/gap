@@ -14,7 +14,7 @@
                     <div class="row">
                         <div class="col-xs-12 offset-sm-2 col-sm-10 name">
                             <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
-                                <isinlinesvg svg_src="icon-search" svg_width="14" />
+                                <isinlinesvg svg_src="icon-search" svg_width="16" />
                             </span>
                             <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
                         </div>

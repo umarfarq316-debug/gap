@@ -182,12 +182,8 @@
     
             span.icon {
                 position: relative;
-                top: rem-calc(-5);
+                top: rem-calc(-2);
                 left: 0;
-
-                @include media-breakpoint-down(lg) {
-                    top: rem-calc(-4);
-                }
             }
         }
     }
@@ -308,7 +304,7 @@
             span.svg-icon-search {
                 margin: 0;
                 position: relative;
-                top: 0;
+                top: rem-calc(2);
                 left: 0;
             }
 
