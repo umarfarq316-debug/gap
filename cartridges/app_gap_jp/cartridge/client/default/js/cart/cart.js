@@ -988,7 +988,15 @@ module.exports = function () {
             dataType: "json",
             success: function (data) {
                 if (data.basket.items.length === 0) {
-                    $(".cart").empty();
+                    if (!data.saveLaterHtml) {
+                        $(".cart").empty().append("<div class='col-12 text-center empty-cart-wrapper'> " +
+                        "<div class='empty-cart'> " +
+                        "<div class='heading-message'>" + data.basket.resources.emptyCartMsg + "</div> " +
+                        "<div class='heading-description'>" + data.emptyCartDescription + "</div> " +
+                        "</div> " +
+                        "</div>"
+                        );
+                    }
                     $(".number-of-items").empty().append(data.basket.resources.numberOfItems);
                     $(".minicart-quantity").empty().append(data.basket.numItems);
                     $(".cart-components .grand-total-top").remove();
@@ -996,7 +1004,20 @@ module.exports = function () {
                         "aria-label": data.basket.resources.minicartCountOfItems,
                         title: data.basket.resources.minicartCountOfItems
                     });
-                    location.reload();
+                    $(".minicart .popover").empty();
+                    $(".minicart .popover").removeClass("show");
+                    $("body").removeClass("modal-open");
+                    $("html").removeClass("veiled");
+                    if (isSaveLater) {
+                        $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                        $(".js-cart-summary").empty().append(data.cartSummaryHtml);
+                        $(".empty-cart-wrapper").addClass("d-none");
+                        $(".totals").addClass("d-none");
+                        $(".card-product-info-wrapper").append(data.emptyCartMessageHtml);
+                    } else {
+                        //If item is not removed as part of 'save for later', then reload the page.
+                        location.reload();
+                    }
                 } else {
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
