@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
-    <job job-id="PRODUCT_PRIMARY_CATEGORY_ASSIGNATION_JP" priority="0">
-        <description>Assigning primary category ids of the products to the primaryCategoryId custom attribute</description>
+    <job job-id="PRODUCT_CATEGORY_ASSIGNATION_JP" priority="0">
+        <description>Assigning online category ids of the products to the assignedCategoryIds custom attribute</description>
         <parameters/>
-        <split sequential="false">
-            <contexts template-ref="template_319">
-                <all-storefront-sites/>
-            </contexts>
-            <flow-template template-id="template_319">
-                <step step-id="AssignPrimaryCategoryId" type="custom.AssignPrimaryCategoryId" enforce-restart="false">
-                    <description/>
-                    <parameters/>
-                </step>
-            </flow-template>
-        </split>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="AssignCategoryIds" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">app_gap_jp/cartridge/scripts/jobs/assignCategoryIdsToProduct.js</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">assignCategoryIdsToProduct</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">true</parameter>
+                    <parameter name="ExecuteScriptModule.TimeoutInSeconds">14400</parameter>
+                </parameters>
+            </step>
+        </flow>
         <rules/>
         <triggers>
             <run-once enabled="false">

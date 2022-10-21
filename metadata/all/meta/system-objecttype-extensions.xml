@@ -3884,10 +3884,10 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="primaryCategoryId">
-                <display-name xml:lang="x-default">Primary Category Id</display-name>
-                <display-name xml:lang="ja-JP">プライマリ カテゴリ すなわち</display-name>
-                <type>string</type>
+            <attribute-definition attribute-id="assignedCategoryIds">
+                <display-name xml:lang="x-default">Assigned Category Ids</display-name>
+                <display-name xml:lang="ja-JP">割り当てられたカテゴリ ID</display-name>
+                <type>set-of-string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -3895,7 +3895,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="refinementColor">
                 <display-name xml:lang="x-default">Refinement Color</display-name>
@@ -4306,7 +4305,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="isSale"/>
                 <attribute attribute-id="isUnisex"/>
                 <attribute attribute-id="gapIncMarketingFlags"/>
-                <attribute attribute-id="primaryCategoryId"/>
+                <attribute attribute-id="assignedCategoryIds"/>
                 <attribute attribute-id="sizeChartDesc"/>
                 <attribute attribute-id="tabDescription"/>
                 <attribute attribute-id="sizeChartNumID"/>

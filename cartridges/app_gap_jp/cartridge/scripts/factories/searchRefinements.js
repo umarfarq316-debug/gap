@@ -111,6 +111,7 @@ function createProductSearchRefinement(productSearch,
  * @return {Array} - List of refinement values
  */
 function get(productSearch, refinementDefinition, refinementValues) {
+    var ArrayList = require("dw/util/ArrayList");
     var Model = getAttributeRefinementValueModel(refinementDefinition);
 
     if (refinementDefinition.categoryRefinement) {
@@ -123,6 +124,24 @@ function get(productSearch, refinementDefinition, refinementValues) {
             refinementDefinition,
             refinementValues,
             Model);
+    }
+
+    //Filter the category refinement value list based on the main category's immediate subcategories
+    if (refinementDefinition.attributeID == "assignedCategoryIds") {
+        var onlineSubCategories = productSearch.category.getOnlineSubCategories();
+        var subcategoryIDs = collections.map(onlineSubCategories, function (subcat) {
+            return subcat.ID;
+        });
+        subcategoryIDs = new ArrayList(subcategoryIDs);
+        var result = new ArrayList();
+
+        //filter all the category refinements based on the subcategories of the category
+        refinementValues.toArray().forEach(function (refinementValue) {
+            if (subcategoryIDs.contains(refinementValue.value)) {
+                result.add(refinementValue);
+            }
+        });
+        refinementValues = result;
     }
 
     return collections.map(refinementValues, function (value) {

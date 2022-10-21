@@ -23,8 +23,8 @@ module.exports = Object.assign((module.superModule || {}), {
             name: "Department",
             model: "*/cartridge/models/search/attributeRefinementValue/radio"
         },
-        primaryCategoryId: {
-            id: "primaryCategoryId",
+        assignedCategoryIds: {
+            id: "assignedCategoryIds",
             name: "Category",
             model: "*/cartridge/models/search/attributeRefinementValue/category"
         },
