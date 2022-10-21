@@ -7,7 +7,6 @@
 var server = require("server");
 
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
-var cache = require("*/cartridge/scripts/middleware/cache");
 
 /*
  * This code below is invoked from Commerce Cloud footer.isml via URLUtils call to the "RenderTealium" function.
@@ -24,12 +23,13 @@ var cache = require("*/cartridge/scripts/middleware/cache");
  *  )}"/>
  *
  */
-server.get("RenderTealium", consentTracking.consent, cache.applyDefaultCache, function (req, res, next) {
+server.get("RenderTealium", consentTracking.consent, function (req, res, next) {
+    var Site = require("dw/system/Site");
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
 
-    var tealiumEnabledFlag = preferenceHelper.getValue("tealium_enabled_flag");
+    var tealiumEnabledFlag = Site.getCurrent().getCustomPreferenceValue("tealium_enabled_flag");
     var tealiumAccount = preferenceHelper.getValue("tealium_account");
     var tealiumProfile = preferenceHelper.getValue("tealium_profile");
     var tealiumEnv = preferenceHelper.getValue("tealium_env");
@@ -44,6 +44,9 @@ server.get("RenderTealium", consentTracking.consent, cache.applyDefaultCache, fu
             tealiumProfile: tealiumProfile,
             tealiumEnv: tealiumEnv
         });
+    } else {
+        res.setContentType("text/html");
+        res.print("<!-- Tealium not enabled -->");
     }
 
     return next();

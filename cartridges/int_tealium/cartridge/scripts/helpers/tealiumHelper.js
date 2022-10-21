@@ -371,7 +371,7 @@ function buildDataLayer(httpParameterMap) {
 
             dl.channel = brandCode + (categoryName ? ":" + categoryName : "");
             dl.page_type = "Category";
-            dl.cid = category ? category.ID : "";
+            dl.category_id = category ? category.ID : "";
             dl.page_name = dl.page_name + ":" + dl.page_type;
             dl.category_name = enc(categoryName);
         }

@@ -160,7 +160,7 @@ server.get(
                 currentStage = "shipping";
             }
 
-            session.custom.oauthRedirect = URLUtils.httpsContinue().toString();
+            session.custom.oauthRedirect = URLUtils.url("Checkout-Begin", "sign_in", true).toString();
         }
 
         var totalsModel = new TotalsModel(currentBasket);

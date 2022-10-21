@@ -18,6 +18,9 @@ function generateBrandSwitcherURLs() {
     var gapBrandName = Resource.msg("global.brand.gap", "common", null);
     var brands = [];
 
+    var activeBrandID = BrandHelper.getActiveBrandId();
+    var isGapBrand = activeBrandID === gapBrandName;
+
     var urlAction = new URLAction("Home-Show");
     var gapUrl = URLUtils.url(urlAction);
     var brUrl = URLUtils.url(urlAction);
@@ -27,16 +30,19 @@ function generateBrandSwitcherURLs() {
         brUrl.append("brand", brBrandName);
     }
 
+    gapUrl = isGapBrand ? gapUrl : gapUrl.append("ssiteID", "BR_JP");
+    brUrl = !isGapBrand ? brUrl : brUrl.append("ssiteID", "GAP_JP");
+
     brands.push({
         "sessionRedirectUrl": URLUtils.sessionRedirect(gapHostName, gapUrl).toString(),
         "name": gapBrandName,
-        "active": BrandHelper.getActiveBrandId() == gapBrandName ? true : false
+        "active": isGapBrand
     });
 
     brands.push({
         "sessionRedirectUrl": URLUtils.sessionRedirect(brHostName, brUrl).toString(),
         "name": brBrandName,
-        "active": BrandHelper.getActiveBrandId() == brBrandName ? true : false
+        "active": !isGapBrand
     });
 
     return {
@@ -47,8 +53,8 @@ function generateBrandSwitcherURLs() {
 
 /**
  * @description gets the logo (Static URL) of the given brand and the active status
- * @param {Object} brand 
- * @param {Boolean} isGapBrand 
+ * @param {Object} brand
+ * @param {Boolean} isGapBrand
  * @returns URL
  */
 function getBrandFooterLogo(brand, isGapBrand) {

@@ -63,11 +63,14 @@ var address = require("../components/address");
          * @param {number} currentStage - The current stage the user is currently on in the checkout
          */
         function updateUrl(currentStage) {
+            var checkout_path = location.search && location.search.indexOf("stage") == -1
+                ? location.pathname + location.search + "&" : location.pathname + "?";
+
             history.pushState(
                 checkoutStages[currentStage],
                 document.title,
-                location.pathname
-                + "?stage="
+                checkout_path
+                + "stage="
                 + checkoutStages[currentStage]
                 + "#"
                 + checkoutStages[currentStage]

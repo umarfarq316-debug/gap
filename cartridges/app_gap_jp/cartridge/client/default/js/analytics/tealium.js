@@ -279,9 +279,8 @@ module.exports = {
 
             var utagData = window.utag_data;
             var productID = data.productID;
-            var cartData = JSON.parse($("[name=\"tealium-cart-data\"]").val());
-            var srcData = cartData ? cartData : utagData;
-            var idx = srcData.product_sku.indexOf("" + productID);
+            var cartData = $("[name=\"tealium-cart-data\"]").length ? JSON.parse($("[name=\"tealium-cart-data\"]").val()) : utagData;
+            var idx = cartData.product_sku.indexOf("" + productID);
 
             var productLine = {
                 business_unit_id: utagData.business_unit_id,
