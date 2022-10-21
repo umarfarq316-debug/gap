@@ -140,11 +140,8 @@
             }
         }
     }
-}
 
-/* stylelint-disable-next-line selector-class-pattern */
-.categoryLandingPage {
-    .way-finder-block-6 {
+    &.br-version {
         .photo-tile {
             padding: 0;
         }

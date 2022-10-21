@@ -1,0 +1,125 @@
+{
+    "name": "Wayfinder Block 6 BR (2 rows and 6 blocks)",
+    "description": "Wayfinder Block BR version 6 ",
+    "group": "wayfinder",
+    "attribute_definition_groups": [{
+        "id": "imageTiles",
+        "name": "Image Tiles",
+        "attribute_definitions": [{
+                "id": "image1",
+                "name": "Image 1",
+                "description": "Select a photo to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imageTitle1",
+                "name": "Title 1",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "linkUrl1",
+                "name": "Link URL 1",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "image2",
+                "name": "Image 2",
+                "description": "Select a photo to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imageTitle2",
+                "name": "Title 2",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "linkUrl2",
+                "name": "Link URL 2",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "image3",
+                "name": "Image 3",
+                "description": "Select a photo to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imageTitle3",
+                "name": "Title 3",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "linkUrl3",
+                "name": "Link URL 3",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "image4",
+                "name": "Image 4",
+                "description": "Select a photo to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imageTitle4",
+                "name": "Title 4",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "linkUrl4",
+                "name": "Link URL 4",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "image5",
+                "name": "Image 5",
+                "description": "Select a photo to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imageTitle5",
+                "name": "Title 5",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "linkUrl5",
+                "name": "Link URL 6",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "image6",
+                "name": "Image 6",
+                "description": "Select a photo to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imageTitle6",
+                "name": "Title 6",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "linkUrl6",
+                "name": "Link URL 6",
+                "type": "url",
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}
