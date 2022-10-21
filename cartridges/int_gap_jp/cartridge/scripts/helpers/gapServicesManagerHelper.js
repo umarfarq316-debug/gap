@@ -204,6 +204,12 @@ function filterLogMessageByService(msg, serviceName) {
                 }
 
                 break;
+            case APIConstants.OAUTH_USER_INFO_SERVICE:
+                // Filters request and response object for regestering user profile service
+                if (!empty(msgObj.emailAddress)) {
+                    return getLogMessageForSaveUserProfileService(msgObj);
+                }
+                break;
         }
     }
 
