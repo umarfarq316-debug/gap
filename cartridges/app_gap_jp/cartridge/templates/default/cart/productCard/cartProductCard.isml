@@ -39,10 +39,26 @@
                             <a href="${lineItem.brand == activeBrandID ? lineItem.pdpUrl :productHelpers.generateBrandSpecificProductUrl(lineItem)}">${lineItem.productName}</a>
                         </p>
                         <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
-                            <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">
-                                <span class="attribute-name"> ${attribute.displayName}:</span>
-                                <span class="attribute-value">${attribute.displayValue}</span>
-                            </p>
+                            <isif condition="${attribute.id == "color"}">
+                                <p class="line-item-attributes">
+                                    <span class="attribute-name">
+                                        <isprint value="${attribute.displayName}" encoding="on" />:
+                                    </span>
+                                    <span class="attribute-value">
+                                        <isprint value="${attribute.displayValue}" encoding="on" />
+                                    </span>
+                                </p>
+                            </isif>
+                            <isif condition="${attribute.id == "size"}">
+                                <p class="line-item-attributes">
+                                    <span class="attribute-name">
+                                        <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
+                                    </span>
+                                    <span class="attribute-value">
+                                        <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
+                                    </span>
+                                </p>
+                            </isif>
                         </isloop>
                         <div class="col-12 product-price line-item-price-${lineItem.UUID}">
                             <p class="line-item-price-info">${Resource.msg('label.each.item.price','cart',null)}</p>
