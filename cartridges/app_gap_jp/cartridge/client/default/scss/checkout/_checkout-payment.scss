@@ -261,7 +261,6 @@
         &::placeholder {
             color: $davy;
             background-color: transparent;
-            text-indent: rem-calc(10);
             font-weight: 400;
         }
     }
@@ -340,16 +339,12 @@
 }
 
 .saved-payment-security-code {
-    width: 80%;
+    width: 45%;
     order: 1;
     height: rem-calc(40);
 
-    @include media-breakpoint-up(md) {
+    @include media-breakpoint-down(lg) {
         width: 35%;
-    }
-
-    &.is-invalid {
-        width: 85%;
     }
 
     + .invalid-feedback {
