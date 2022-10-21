@@ -48,10 +48,8 @@
                 <div class="order-summary-blocks">
                     <div class="col left">
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
-                            <div class="confirmation-create-account col-12">
-                                <div class="card">
-                                    <isinclude template="checkout/confirmation/confirmationCreateAccount" />
-                                </div>
+                            <div class="confirmation-create-account col-12 card">
+                                <isinclude template="checkout/confirmation/confirmationCreateAccount" />
                             </div>
                         </isif>
                         <isinclude template="checkout/confirmation/confirmationDetails" />

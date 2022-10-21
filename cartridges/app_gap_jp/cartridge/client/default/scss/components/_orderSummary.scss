@@ -14,6 +14,7 @@
 
             @include media-breakpoint-up (md) {
                 &.left {
+                    min-width: 69.5%;
                     width: 69.5%;
                 }
 
@@ -414,7 +415,6 @@
 
 .order-confirmation-page .confirmation-create-account {
     padding: rem-calc(32 48 48 48);
-    margin-bottom: rem-calc(16);
 
     @include media-breakpoint-down(lg) {
         padding: rem-calc(16 16 24 16);
