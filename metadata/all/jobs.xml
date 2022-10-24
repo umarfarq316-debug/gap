@@ -132,7 +132,7 @@
         </triggers>
     </job>
 
-    <job job-id="EXPORT_ORDERS_TO_OMS_FALLBACK_JP" priority="0">
+    <job job-id="RetryGapTechOrderPlacement" priority="0">
         <description>Export orders to GAP systems</description>
         <parameters/>
         <flow>
