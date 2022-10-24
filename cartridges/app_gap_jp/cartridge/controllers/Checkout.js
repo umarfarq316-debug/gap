@@ -27,7 +27,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
  * @param {renders} - isml
  * @param {serverfunction} - get
  */
-server.get(
+server.replace(
     "Begin",
     server.middleware.https,
     consentTracking.consent,

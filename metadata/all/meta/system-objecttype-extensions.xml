@@ -499,21 +499,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="marketingBanner">
-                <display-name xml:lang="x-default">Marketing Banner Image</display-name>
-                <type>image</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="marketingBannerDescription">
-                <display-name xml:lang="x-default">Marketing Banner Description</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="marketingBannerHeading">
                 <display-name xml:lang="x-default">Marketing Banner Heading</display-name>
                 <type>string</type>
@@ -762,9 +747,7 @@
                 <attribute attribute-id="alternativeUrl"/>
                 <attribute attribute-id="isSaleCategory"/>
                 <attribute attribute-id="disableClickOnCategory"/>
-                <attribute attribute-id="marketingBanner"/>
                 <attribute attribute-id="marketingBannerHeading"/>
-                <attribute attribute-id="marketingBannerDescription"/>
                 <attribute attribute-id="gapIncCategoryName"/>
             </attribute-group>
             <attribute-group group-id="mainBannerConfigs">

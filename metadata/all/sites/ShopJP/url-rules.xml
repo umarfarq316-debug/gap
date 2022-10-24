@@ -27,11 +27,15 @@
         <pipeline-alias pipeline="RedirectURL-Start">redirect</pipeline-alias>
         <pipeline-alias pipeline="Home-Show">home</pipeline-alias>
         <pipeline-alias pipeline="Account-Show">profileinfo</pipeline-alias>
+        <pipeline-alias pipeline="PaymentInstruments-AddPayment">addnewpaymentcard</pipeline-alias>
         <pipeline-alias pipeline="Login-Logout">logout</pipeline-alias>
+        <pipeline-alias pipeline="Address-AddAddress">addnewaddress</pipeline-alias>
         <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
         <pipeline-alias pipeline="Cart-Show">cart</pipeline-alias>
         <pipeline-alias pipeline="Account-EditProfile">editprofile</pipeline-alias>
         <pipeline-alias pipeline="StaffStyling-GaiaxShowThumbnail">staffstyling-post</pipeline-alias>
+        <pipeline-alias pipeline="PaymentInstruments-EditPayment">editpaymentcard</pipeline-alias>
+        <pipeline-alias pipeline="Address-EditAddress">editaddress</pipeline-alias>
         <pipeline-alias pipeline="Checkout-Begin">checkout</pipeline-alias>
         <pipeline-alias pipeline="Account-EditPassword">editpassword</pipeline-alias>
         <pipeline-alias pipeline="Page-Show">page</pipeline-alias>
@@ -48,6 +52,7 @@
         <pipeline-alias pipeline="Order-Details">order-details</pipeline-alias>
         <pipeline-alias pipeline="StaffStyling-GaiaxShowStaff">staffstyling-staff</pipeline-alias>
         <pipeline-alias pipeline="Login-OAuthAnonyReentry">oauthAnonyreentry</pipeline-alias>
+        <pipeline-alias pipeline="CustomerService-HelpPage">customerservice</pipeline-alias>
     </pipeline-aliases>
     <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>true</pipeline-perform-redirect>

@@ -2,8 +2,8 @@
 
 <isinclude template="/components/modules" sf-toolkit="off" />
 
-<!-- Include Page Designer Campaign Banner JavaScript and Styles only once here rather than at component level. -->
-<!-- There should only be one Campagin Banner added on a PD page. Multiple Banners is unsupported at the moment. -->
+<iscomment> Include Page Designer Campaign Banner JavaScript and Styles only once here rather than at component level. </iscomment>
+<iscomment> There should only be one Campagin Banner added on a PD page. Multiple Banners is unsupported at the moment. </iscomment>
 
 <isif condition="${pdict.resetEditPDMode}">
     <script> var resetCampaignBannerSessionToken = true; </script>
