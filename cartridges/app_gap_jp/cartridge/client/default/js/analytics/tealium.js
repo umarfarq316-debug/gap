@@ -265,7 +265,8 @@ module.exports = {
                 page_type: "SizeChart",
                 channel: "gp:SizeChart",
                 page_name: "gp:browse:SizeChart",
-                hashed_customer_email: utagData.hashed_customer_email
+                hashed_customer_email: utagData.hashed_customer_email,
+                customer_uuid: utagData.customer_uuid
             });
         });
     },

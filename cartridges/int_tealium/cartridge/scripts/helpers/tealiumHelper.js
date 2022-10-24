@@ -11,6 +11,8 @@ var UUIDUtils = require("dw/util/UUIDUtils");
 var Promotion = require("dw/campaign/Promotion");
 var Money = require("dw/value/Money");
 var MessageDigest = require("dw/crypto/MessageDigest");
+var Bytes = require("dw/util/Bytes");
+var Encoding = require("dw/crypto/Encoding");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
@@ -348,9 +350,14 @@ function buildDataLayer(httpParameterMap) {
 
         var digest = new MessageDigest(MessageDigest.DIGEST_SHA_256);
         if (customer.registered && customer.authenticated) {
-            dl.hashed_customer_email =  digest.digest(customer.getProfile().getEmail());
+            dl.hashed_customer_email =  Encoding.toBase64(digest.digestBytes(new Bytes(customer.getProfile().getEmail(), "UTF-8")));
         } else if (basket && basket.getCustomerEmail()) {
-            dl.hashed_customer_email =  digest.digest(basket.getCustomerEmail());
+            dl.hashed_customer_email =  Encoding.toBase64(digest.digestBytes(new Bytes(basket.getCustomerEmail(), "UTF-8")));
+        }
+
+        dl.customer_uuid = "";
+        if (customer.authenticated && !customer.getExternalProfiles().isEmpty()) {
+            dl.customer_uuid = customer.getExternalProfiles()[0].externalID;
         }
 
         if (httpParameterMap.contentsearchresultscount.value != null && productId != null && pageCategoryId == null) {
