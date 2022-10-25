@@ -271,6 +271,7 @@
         .list {
             padding: 0;
             list-style-type: none;
+            align-items: flex-start;
 
             li {
                 min-height: rem-calc(308);
