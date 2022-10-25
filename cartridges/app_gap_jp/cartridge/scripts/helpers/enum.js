@@ -42,6 +42,11 @@ module.exports = Object.assign((module.superModule || {}), {
             id: "gapIncfitTags",
             name: "Fit Camp",
             model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
+        },
+        gapInclengthTags: {
+            id: "gapInclengthTags",
+            name: "Height",
+            model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
         }
     },
     OAuthProviders: {
