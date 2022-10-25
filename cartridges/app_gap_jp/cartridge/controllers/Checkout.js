@@ -6,10 +6,10 @@
 
 var server = require("server");
 
-var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 
+server.extend(module.superModule);
 /**
  * Main entry point for Checkout
  */
@@ -33,6 +33,7 @@ server.replace(
     consentTracking.consent,
     csrfProtection.generateToken,
     function (req, res, next) {
+        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
         var BasketMgr = require("dw/order/BasketMgr");
         var Resource = require("dw/web/Resource");
         var Transaction = require("dw/system/Transaction");
@@ -208,6 +209,5 @@ server.replace(
         return next();
     }
 );
-
 
 module.exports = server.exports();
