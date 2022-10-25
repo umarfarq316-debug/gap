@@ -9,7 +9,9 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
     Object.defineProperty(object, "price", {
         enumerable: true,
         value: (function () {
-            var salePrice = { minPrice: searchHit.minPrice, maxPrice: searchHit.maxPrice };
+            var searchHitPrice = searchHit.hitType === "variation_group" ? searchHit.product.priceModel : searchHit;
+
+            var salePrice = { minPrice: searchHitPrice.minPrice, maxPrice: searchHitPrice.maxPrice };
             var promotions = pricingHelper.getPromotions(searchHit, activePromotions);
             var promotionPriceAvailable = false;
             // work as promotion when price is coming from promo price book
@@ -20,7 +22,7 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
                     promotionPriceAvailable = true;
                 }
             }
-            var listPrice = pricingHelper.getListPrices(searchHit, getSearchHit);
+            var listPrice = pricingHelper.getListPrices(searchHit, searchHitPrice, getSearchHit);
 
             if (salePrice.minPrice.value !== salePrice.maxPrice.value) {
                 // range price
