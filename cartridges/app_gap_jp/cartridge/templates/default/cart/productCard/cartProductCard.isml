@@ -38,8 +38,8 @@
                         <p class="line-item-name">
                             <a href="${lineItem.brand == activeBrandID ? lineItem.pdpUrl :productHelpers.generateBrandSpecificProductUrl(lineItem)}">${lineItem.productName}</a>
                         </p>
-                        <isloop items="${lineItem.variationAttributes}" var="attribute" status="loopstatus">
-                            <isif condition="${attribute.displayName == "Color"}">
+                        <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
+                            <isif condition="${attribute.id == "color"}">
                                 <p class="line-item-attributes">
                                     <span class="attribute-name">
                                         <isprint value="${attribute.displayName}" encoding="on" />:
@@ -49,17 +49,17 @@
                                     </span>
                                 </p>
                             </isif>
+                            <isif condition="${attribute.id == "size"}">
+                                <p class="line-item-attributes">
+                                    <span class="attribute-name">
+                                        <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
+                                    </span>
+                                    <span class="attribute-value">
+                                        <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
+                                    </span>
+                                </p>
+                            </isif>
                         </isloop>
-                        <isif condition="${lineItem.sizeWithLengthAttribute}">
-                            <p class="line-item-attributes">
-                                <span class="attribute-name">
-                                    <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
-                                </span>
-                                <span class="attribute-value">
-                                    <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
-                                </span>
-                            </p>
-                        </isif>
                         <div class="col-12 product-price line-item-price-${lineItem.UUID}">
                             <p class="line-item-price-info">${Resource.msg('label.each.item.price','cart',null)}</p>
                             <isset name="price" value="${lineItem.price}" scope="page"/>
