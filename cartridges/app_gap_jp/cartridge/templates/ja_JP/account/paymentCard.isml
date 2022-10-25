@@ -18,12 +18,12 @@
         </div>
     </div>
     <div class="d-lg-flex justify-content-start card-body email-card card-buttons">
-        <a href="${pdict.viewSavedPaymentsUrl}"  class="card-link btn plus-sign no-sign view-payments"
+        <a href="${pdict.viewSavedPaymentsUrl}"  class="card-link btn plus-sign no-sign view-payments me-1"
             aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}"
             >
             <isprint value="${Resource.msg('link.view.payments','account',null)}" encoding="off" />
         </a>
-        <a href="${pdict.addPaymentUrl}" class="card-link btn plus-sign add-payment-link" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">
+        <a href="${pdict.addPaymentUrl}" class="card-link btn plus-sign add-payment-link ms-0" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">
             <isprint value="${Resource.msg('link.add.payments','account',null)}" encoding="off" />
         </a>
     </div>

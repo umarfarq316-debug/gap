@@ -7,19 +7,55 @@ var forms = require("../components/forms");
 
 module.exports = {
     getDefaultAddress: function () {
-        $(".btn-get-default-address").one("click", function () {
+        $(".btn-get-default-address").on("click", function () {
             url = $(".btn-get-default-address").data("action");
 
-            $.spinner().start();
-            $.ajax({
-                url: url,
-                type: "get",
-                success: function (data) {
-                    $.spinner().stop();
-                    $(".default-address").html(data).removeClass("collapse");
+            var $defaultAddressHeader = $(this);
+
+            if ($defaultAddressHeader.data("async") && $(".default-address-error").is(":visible")) {
+                if ($(".address-list-button").hasClass("d-none")) {
+                    $(".address-list-button").removeClass("d-none");
+                } else {
+                    $(".address-list-button").addClass("d-none");
                 }
-            });
-            return false;
+            }
+
+            // checks if ajax call is already made
+            // if not, make ajax call and set the flag to true
+            if (!$defaultAddressHeader.data("async")) {
+                $.spinner().start();
+                $.ajax({
+                    url: url,
+                    type: "get",
+                    success: function (res) {
+                        $.spinner().stop();
+
+                        var defaultAddressInfo = $(res).filter(".default-address-info");
+
+                        if (defaultAddressInfo.length) {
+                            $(".default-address").html(res).removeClass("collapse");
+                        } else {
+                            var defaultAddressError = $(res).filter(".default-address-error");
+
+                            if (defaultAddressError.length) {
+                                $(".address-list-button").addClass("d-none");
+                                $(".default-address").html(res).removeClass("collapse");
+                            }
+                        }
+
+                        $defaultAddressHeader.data("async", "true");
+                    },
+
+                    error: function () {
+                        $(".default-address-error").removeClass("d-none");
+                        $(".address-list-button").addClass("d-none");
+
+                        $defaultAddressHeader.data("async", "true");
+                        $.spinner().stop();
+                    }
+                });
+                return false;
+            }
         });
     },
 

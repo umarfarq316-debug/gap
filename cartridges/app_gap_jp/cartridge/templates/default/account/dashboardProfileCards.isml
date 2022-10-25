@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
-<div class="row justify-content-center">
+<div class="row justify-content-center account-dashboard-container">
     <div class="col-sm-6 account-info-left">
         <!---Profile--->
         <isinclude template="account/profileCard"/>

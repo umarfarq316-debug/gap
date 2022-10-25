@@ -86,6 +86,10 @@ button.link {
         }
     }
 
+    &.w-100 {
+        padding: rem-calc(8 16) !important;
+    }
+
     &.no-sign {
         padding-right: rem-calc(16) !important;
 

@@ -31,6 +31,14 @@
     }
 }
 
+.account-dashboard-container {
+    margin-bottom: rem-calc(56);
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: rem-calc(88);
+    }
+}
+
 .account-page {
     .breadcrumbs {
         padding-left: rem-calc(16);
@@ -207,7 +215,8 @@
 }
 
 .empty-list-card,
-.service-error-card {
+.service-error-card,
+.default-address-error {
     font-size: rem-calc(16);
     line-height: rem-calc(22);
     font-weight: 500;
@@ -223,6 +232,11 @@
 
     a {
         text-decoration: none;
+    }
+
+    &.no-data-message {
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
     }
 }
 

@@ -16,25 +16,44 @@
         <isinclude template="account/payment/deletePaymentModal"/>
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
-        <isif condition="${pdict.error}">
-            <div class="row justify-content-center h3 error ${pdict.noSavedPayments ? "" : "service-error"}">
-                <p>
-                    <isprint value="${pdict.errorMessage}" encoding="on" />
-                </p>
-            </div>
-        <iselse>
-            <isif condition="${pdict.paymentInstruments.length == 0}">
-                <div class="row justify-content-center h3 no-saved-payments">
-                    <p>${Resource.msg('msg.no.saved.payments','payment',null)}</p>
-                </div>
-            </isif>
-            <isinclude template="account/payment/savedPayments"/>
+        <div class="paymentInstruments payment-instruments saved-instruments">
+            <div class="col-sm-12 col-lg-7 mx-auto">
+                <div class="card card-summary mt-2">
+                    <div class="card-header d-flex align-items-center justify-content-start flex-column">
+                        <h2 class="card-header-custom email-title text-start w-100">
+                            <isinlinesvg svg_src="icon-password" svg_width="32" />
+                            <isprint value="${Resource.msg('page.heading.payments','payment',null)}" />
+                        </h2>
+                    </div>
+                    <isif condition="${pdict.error}">
+                        <div class="payment-method justify-content-center error ${pdict.noSavedPayments ? "" : "service-error"}">
+                            <h4 class="card-header-custom email-title justify-content-center text-center no-data-message w-100 mt-4">
+                                <isprint value="${pdict.errorMessage}" encoding="on" />
+                            </h4>
+                        </div>
 
-            <div class="text-center">
-                <a href="${URLUtils.url('Account-Show')}" class="back-to-account-link" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
-                    ${Resource.msg('link.profile.backtomyaccount','account',null)}
-                </a>
+                        <div class="card-body email-card add-new-container">
+                            <a href="${pdict.addPaymentUrl}" class="btn btn-save plus-sign w-100 add-payment-link pe-2" aria-label="${Resource.msg('label.payment.addnewpayment','payment',null)}">
+                                <isprint value="${Resource.msg('link.add.payments','account',null)}" encoding="off" />
+                            </a>
+                        </div>
+                    <iselse>
+                        <isif condition="${pdict.paymentInstruments.length == 0}">
+                            <div class="payment-method justify-content-center">
+                                <h4 class="card-header-custom email-title justify-content-center text-center no-data-message w-100 my-4">
+                                    ${Resource.msg('msg.no.saved.payments','payment',null)}
+                                </h4>
+                            </div>
+                        </isif>
+                        <isinclude template="account/payment/savedPayments"/>
+                    </isif>
+                </div>
             </div>
-        </isif>
+        </div>
+        <div class="text-center">
+            <a href="${URLUtils.url('Account-Show')}" class="back-to-account-link" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
+                ${Resource.msg('link.profile.backtomyaccount','account',null)}
+            </a>
+        </div>
     </div>
 </isdecorate>

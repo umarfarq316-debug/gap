@@ -19,6 +19,14 @@ module.exports = {
             var url = $(".view-payments").attr("href");
             var $paymentHeader = $(this);
 
+            if ($paymentHeader.data("async") && ($(".service-error-card").is(":visible") || $(".empty-list-card").is(":visible"))) {
+                if ($(".view-payments").hasClass("d-none")) {
+                    $(".view-payments").removeClass("d-none");
+                } else {
+                    $(".view-payments").addClass("d-none");
+                }
+            }
+
             // checks if ajax call is already made
             // if not, make ajax call and set the flag to true
             if (!$paymentHeader.data("async")) {

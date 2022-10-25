@@ -56,6 +56,12 @@
         margin-top: rem-calc(8);
     }
 
+    .make-default {
+        @include media-breakpoint-down(md) {
+            margin-left: 0;
+        }
+    }
+
     .billing-info-group {
         margin-top: rem-calc(16);
 

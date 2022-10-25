@@ -1,74 +1,62 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="addresHelper" value="${require("*/cartridge/scripts/helpers/addressHelper")}" scope="page" />
 
-<div class="paymentInstruments payment-instruments saved-instruments">
-    <isset name="addresHelper" value="${require("*/cartridge/scripts/helpers/addressHelper")}" scope="page" />
-    <div class="col-sm-12 col-md-7 mx-auto">
-        <div class="card card-summary mt-2">
-            <div class="card-header d-flex align-items-center justify-content-start flex-column">
+<!-- Rows for Credit Cards -->
+<isloop items="${pdict.paymentInstruments}" var="paymentInstrument" status="paymentLoop">
+    <div class="payment-method justify-content-center ${paymentLoop.first ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
+        <isif condition="${paymentInstrument.isDefaultPayment}">
+            <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
                 <h2 class="card-header-custom email-title text-start w-100">
-                    <isinlinesvg svg_src="icon-password" svg_width="32" />
-                    <isprint value="${Resource.msg('page.heading.payments','payment',null)}" />
+                    <isprint value="${Resource.msgf('label.card.title.default', 'account', null)}" encoding="off" />
                 </h2>
             </div>
-            <!-- Rows for Credit Cards -->
-            <isloop items="${pdict.paymentInstruments}" var="paymentInstrument" status="paymentLoop">
-                <div class="payment-method justify-content-center ${paymentLoop.first ? "selected" : ""}" id="uuid-${paymentInstrument.UUID}">
-                    <isif condition="${paymentInstrument.isDefaultPayment}">
-                        <div class="card-header-small d-flex align-items-center justify-content-start flex-column">
-                            <h2 class="card-header-custom email-title text-start w-100">
-                                <isprint value="${Resource.msgf('label.card.title.default', 'account', null)}" encoding="off" />
-                            </h2>
-                        </div>
-                    </isif>
-                    <div class="card-body email-card pt-1">
-                        <div class="credit-card-info instrument-info">
-                            <div class="card-info-group ">
-                                <isset name="payment" value="${paymentInstrument}" scope="page">
-                                <isinclude template="account/payment/savedPayment"/>
-                            </div>
-                            <div class="billing-info-group">
-                                <isset name="billingAddress" value="${paymentInstrument.billingAddress}" scope="page">
-                                <isinclude template="account/payment/savedPaymentBillingInfo"/>
-                            </div>
-                        </div>
-                        <div class="flex">
-                            <button
-                                type="button"
-                                class="remove-btn remove-payment card-link btn plus-sign close-sign"
-                                data-bs-toggle="modal"
-                                data-bs-target="#deletePaymentModal"
-                                data-id="${paymentInstrument.UUID}"
-                                data-card="${paymentInstrument.maskedCreditCardNumber}"
-                                data-url="${pdict.deleteUrl}"
-                                data-address-id="${billingAddress.addressId}"
-                                aria-label="${Resource.msg("label.payment.deletepayment","payment",null)}"
-                                >
-                                <isprint value="${Resource.msg("link.button.delete.card","account",null)}" encoding="off" />
-                            </button>
-                            <isif condition="${!paymentInstrument.isDefaultPayment}">
-                                <button
-                                    type="button"
-                                    class="make-default card-link btn plus-sign no-sign"
-                                    data-url="${pdict.editUrl}"
-                                    data-id="${paymentInstrument.UUID}"
-                                    data-address-id="${billingAddress.addressId}"
-                                    data-expiry-month="${paymentInstrument.creditCardExpirationMonth}"
-                                    data-expiry-year="${paymentInstrument.creditCardExpirationYear}"
-                                    >
-                                    <isprint value="${Resource.msg("link.button.default.card","account",null)}" encoding="off" />
-                                </button>
-                            </isif>
-                        </div>
-                    </div>
+        </isif>
+        <div class="card-body email-card pt-1">
+            <div class="credit-card-info instrument-info">
+                <div class="card-info-group ">
+                    <isset name="payment" value="${paymentInstrument}" scope="page">
+                    <isinclude template="account/payment/savedPayment"/>
                 </div>
-            </isloop>
-            <div class="card-body email-card add-new-container">
-                <isif condition="${pdict.addPaymentUrl}">
-                    <a href="${pdict.addPaymentUrl}" class="btn btn-save plus-sign w-100" aria-label="${Resource.msg('label.payment.addnewpayment','payment',null)}">
-                        <isprint value="${Resource.msg('button.addnew','payment',null)}" encoding="off" />
-                    </a>
+                <div class="billing-info-group">
+                    <isset name="billingAddress" value="${paymentInstrument.billingAddress}" scope="page">
+                    <isinclude template="account/payment/savedPaymentBillingInfo"/>
+                </div>
+            </div>
+            <div class="flex">
+                <button
+                    type="button"
+                    class="remove-btn remove-payment card-link btn plus-sign close-sign"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deletePaymentModal"
+                    data-id="${paymentInstrument.UUID}"
+                    data-card="${paymentInstrument.maskedCreditCardNumber}"
+                    data-url="${pdict.deleteUrl}"
+                    data-address-id="${billingAddress.addressId}"
+                    aria-label="${Resource.msg("label.payment.deletepayment","payment",null)}"
+                    >
+                    <isprint value="${Resource.msg("link.button.delete.card","account",null)}" encoding="off" />
+                </button>
+                <isif condition="${!paymentInstrument.isDefaultPayment}">
+                    <button
+                        type="button"
+                        class="make-default card-link btn plus-sign no-sign"
+                        data-url="${pdict.editUrl}"
+                        data-id="${paymentInstrument.UUID}"
+                        data-address-id="${billingAddress.addressId}"
+                        data-expiry-month="${paymentInstrument.creditCardExpirationMonth}"
+                        data-expiry-year="${paymentInstrument.creditCardExpirationYear}"
+                        >
+                        <isprint value="${Resource.msg("link.button.default.card","account",null)}" encoding="off" />
+                    </button>
                 </isif>
             </div>
         </div>
     </div>
+</isloop>
+<div class="card-body email-card add-new-container">
+    <isif condition="${pdict.addPaymentUrl}">
+        <a href="${pdict.addPaymentUrl}" class="btn btn-save plus-sign w-100" aria-label="${Resource.msg('label.payment.addnewpayment','payment',null)}">
+            <isprint value="${Resource.msg('button.addnew','payment',null)}" encoding="off" />
+        </a>
+    </isif>
 </div>

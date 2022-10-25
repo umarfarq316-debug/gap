@@ -1,7 +1,7 @@
 <isset name="addressFields" value="${pdict.shippingForm.shippingAddress.addressFields}" scope="page"/>
 
 <isif condition="${!empty(pdict.address)}">
-    <div class="card-body">
+    <div class="card-body default-address-info">
         <ul class="address-info">
             <li>
                 <isprint value="${pdict.address.ln}" />
@@ -23,5 +23,7 @@
         </ul>
     </div>
 <iselse>
-    <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+    <div class="default-address-error m-1">
+        <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+    </div>
 </isif>
