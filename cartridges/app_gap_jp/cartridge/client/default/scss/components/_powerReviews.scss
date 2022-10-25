@@ -56,6 +56,7 @@
     }
 
     h3.pr-header-title {
+        margin: 0;
         color: $tundora;
         font-size: rem-calc(19);
         font-weight: 700;
@@ -75,7 +76,7 @@
         }
     }
 
-    .pr-header-product-name {
+    h5.pr-header-product-name {
         font-size: rem-calc(19);
         font-weight: 700;
         line-height: rem-calc(24);
@@ -261,7 +262,8 @@
         }
     }
 
-    .pr-review-snapshot {
+    .pr-review-snapshot,
+    .pr-review-display {
         label.pr-star-v4-0-filled,
         label.pr-star-v4-25-filled,
         label.pr-star-v4-50-filled,
@@ -269,16 +271,30 @@
             position: static;
             width: 4rem;
             height: 4rem;
-            margin-top: rem-calc(10);
+            margin: rem-calc(10) rem-calc(5) 0 0;
             background-image: url($icon-star-rating-empty);
+
+            &:hover {
+                position: static;
+                width: 4rem;
+                height: 4rem;
+                margin: rem-calc(10) rem-calc(5) 0 0;
+            }
         }
         
         label.pr-star-v4-100-filled {
             position: static;
             width: 4rem;
             height: 4rem;
-            margin-top: rem-calc(10);
+            margin: rem-calc(10) rem-calc(5) 0 0;
             background-image: url($icon-star-rating);
+
+            &:hover {
+                position: static;
+                width: 4rem;
+                height: 4rem;
+                margin: rem-calc(10) rem-calc(5) 0 0;
+            }
         }
     }
 
@@ -380,6 +396,11 @@
                     width: 3.2rem;
                     height: 3.2rem;
                     background-image: url($icon-star-rating-half-brown);
+                }
+
+                .pr-star-v4-0-filled {
+                    width: 3.2rem;
+                    height: 3.2rem;
                 }
             }
 

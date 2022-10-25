@@ -79,6 +79,28 @@
             border: 0;
         }
     }
+
+    .pr-review-display,
+    .pr-review-snapshot {
+        label.pr-star-v4-0-filled,
+        label.pr-star-v4-25-filled,
+        label.pr-star-v4-50-filled,
+        label.pr-star-v4-75-filled {
+            background-image: url($icon-star-rating-empty);
+    
+            &:hover {
+                background-image: url($icon-star-rating-br);
+            }
+        }
+        
+        label.pr-star-v4-100-filled {
+            background-image: url($icon-star-rating-br);
+    
+            &:hover {
+                background-image: url($icon-star-rating-br);
+            }
+        }
+    }
 }
 
 .pr-review-snapshot.pr-review-enhanced {
