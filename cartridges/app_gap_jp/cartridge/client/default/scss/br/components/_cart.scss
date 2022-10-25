@@ -116,18 +116,18 @@
             color: $onyx;
         }
     }
+}
 
-    .sticky-footer {
-        .proceed-checkout {
-            .btn {
-                background: $ivory;
-                border-radius: 0;
-            }
+.sticky-footer {
+    .proceed-checkout {
+        .btn {
+            background: $ivory;
+            border-radius: 0;
         }
+    }
 
-        .sticky-promo-code {
-            color: $warm-gray;
-        }
+    .sticky-promo-code {
+        color: $warm-gray;
     }
 }
 

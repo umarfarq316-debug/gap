@@ -106,7 +106,7 @@
     @include media-breakpoint-down(lg) {
         overflow: hidden;
 
-        .cart-page .sticky-footer {
+        .sticky-footer {
             z-index: 0;
         }
     }

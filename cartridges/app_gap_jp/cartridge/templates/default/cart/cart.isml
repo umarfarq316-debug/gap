@@ -61,31 +61,6 @@
                             </isif>
                         </div>
                     </div>
-                    <div class="sticky-footer d-lg-none">
-                        <div class="row cart-total-sticky-container p-1">
-                            <div class="total-main">
-                                <p class="sticky-total">
-                                    <strong class="total-text">
-                                        <isprint value="${Resource.msg("cart.total", "cart", null)}"/>
-                                    </strong>
-                                    <span class="tax-text">
-                                        <isprint value="${Resource.msg("cart.tax", "cart", null)}"/>
-                                    </span>
-                                </p>
-                                <p class="text-right grand-total">
-                                    <isprint value="${pdict.totals.grandTotal}"/>
-                                </p>
-                            </div>
-                            <span class="sticky-promo-code">
-                                <isprint value="${Resource.msg("cart.promo.code", "cart", null)}" />
-                            </span>
-                        </div>
-                        <div class="col-12 proceed-checkout">
-                            <a class="btn btn-block btn-primary w-100" href="${URLUtils.https('Checkout-Begin')}">
-                                <isprint value="${Resource.msg("button.proceed.checkout", "cart", null)}" />
-                            </a>
-                        </div>
-                    </div>
                     <div class="continue-shopping-main d-lg-none">
                         <a href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}"
                             class="continue-shopping" role="button"
@@ -96,6 +71,31 @@
                 </div>
                 <isset name="modalScope" value="Cart" scope="page" />
                 <isinclude template="cart/cartRemoveProductModal"/>
+            </div>
+            <div class="sticky-footer d-lg-none">
+                <div class="row cart-total-sticky-container p-1">
+                    <div class="total-main">
+                        <p class="sticky-total">
+                            <strong class="total-text">
+                                <isprint value="${Resource.msg("cart.total", "cart", null)}"/>
+                            </strong>
+                            <span class="tax-text">
+                                <isprint value="${Resource.msg("cart.tax", "cart", null)}"/>
+                            </span>
+                        </p>
+                        <p class="text-right grand-total">
+                            <isprint value="${pdict.totals.grandTotal}"/>
+                        </p>
+                    </div>
+                    <span class="sticky-promo-code">
+                        <isprint value="${Resource.msg("cart.promo.code", "cart", null)}" />
+                    </span>
+                </div>
+                <div class="col-12 proceed-checkout">
+                    <a class="btn btn-block btn-primary w-100" href="${URLUtils.https('Checkout-Begin')}">
+                        <isprint value="${Resource.msg("button.proceed.checkout", "cart", null)}" />
+                    </a>
+                </div>
             </div>
 
             <isinclude template="cart/cartRemoveCouponModal"/>

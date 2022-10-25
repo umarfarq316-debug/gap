@@ -119,6 +119,7 @@
             font-size: rem-calc(16);
             line-height: rem-calc(22);
             margin-bottom: rem-calc(8);
+            padding-right: rem-calc(30);
             cursor: pointer;
             white-space: normal;
         }
@@ -358,61 +359,6 @@
         .line-item-divider {
             @include media-breakpoint-down(lg) {
                 margin: rem-calc(8 0);
-            }
-        }
-    }
-
-    .sticky-footer {
-        background: $white;
-        padding: rem-calc(8 16);
-        position: fixed;
-        bottom: 0;
-        z-index: 99;
-        margin-top: rem-calc(20);
-
-        .total-main {
-            display: flex;
-            justify-content: space-between;
-
-            .sticky-total {
-                margin-bottom: 0;
-            }
-
-            .total-text {
-                color: $nero;
-                font-size: rem-calc(16);
-                line-height: rem-calc(22);
-            }
-
-            .tax-text {
-                color: $tundora;
-                font-size: rem-calc(12);
-                line-height: rem-calc(16);
-                font-weight: 400;
-            }
-
-            .grand-total {
-                color: $nero;
-                font-size: rem-calc(16);
-                line-height: rem-calc(22);
-                font-weight: 700;
-                margin-bottom: 0;
-            }
-        }
-
-        .sticky-promo-code {
-            color: $venice-blue;
-            font-size: rem-calc(14);
-            line-height: rem-calc(20);
-            font-weight: 400;
-            text-align: right;
-        }
-
-        .proceed-checkout {
-            .btn {
-                background: $prussian-blue;
-                font-size: rem-calc(14);
-                line-height: rem-calc(24);
             }
         }
     }
@@ -689,6 +635,61 @@
                     left: rem-calc(5);
                 }
             }
+        }
+    }
+}
+
+.sticky-footer {
+    background: $white;
+    padding: rem-calc(8 16);
+    position: fixed;
+    bottom: 0;
+    z-index: 99;
+    margin-top: rem-calc(20);
+
+    .total-main {
+        display: flex;
+        justify-content: space-between;
+
+        .sticky-total {
+            margin-bottom: 0;
+        }
+
+        .total-text {
+            color: $nero;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+        }
+
+        .tax-text {
+            color: $tundora;
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+            font-weight: 400;
+        }
+
+        .grand-total {
+            color: $nero;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+    }
+
+    .sticky-promo-code {
+        color: $venice-blue;
+        font-size: rem-calc(14);
+        line-height: rem-calc(20);
+        font-weight: 400;
+        text-align: right;
+    }
+
+    .proceed-checkout {
+        .btn {
+            background: $prussian-blue;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
         }
     }
 }
