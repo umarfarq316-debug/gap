@@ -102,6 +102,36 @@
         <password encrypted="true" encryption-type="common.export">p8VCwNYrjWrW6t9x8HZtn2GxN2YHPZ3vLpWG1MwRRmo=</password>
     </service-credential>
 
+    <service-credential service-credential-id="xtm.auth.cred">
+        <url>https://wstest2.xtm-intl.com/rest-api/auth/token</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">gcNXqS3Lyj9+W1SfoAEliiXUHVt0AYLkZLc6pUhyB0o=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="xtm.ocapi.token.get.credentials.live">
+        <url>https://account.demandware.com/dw/oauth2/access_token</url>
+        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
+        <password encrypted="true" encryption-type="common.export">yMWXtqxPL+s3r5C7g93qrra4XKIZOO/X4l8vE+xHxUJ72Bf7scx/HLI341S36TS9X/xxoyuSbDsY5lJQpP/sQQ==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="xtm.ocapi.token.get.credentials.test">
+        <url>https://account.demandware.com/dw/oauth2/access_token</url>
+        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
+        <password encrypted="true" encryption-type="common.export">riXX3ZtxmvJhiHlKa/+Vj7a4XKIZOO/X4l8vE+xHxULcFHLCp/VfMqyMKDHdP9qm5gFY3WKFnwjw0uTNikYr8g==</password>
+    </service-credential>
+
+    <service-credential service-credential-id="xtm.project.cred">
+        <url>https://wstest2.xtm-intl.com/rest-api/projects</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">T0vuYE6GfPmzhMdxCzvb5eY9MNdeJa8dBjQd2EJ0rvg=</password>
+    </service-credential>
+
+	<service-credential service-credential-id="xtm.cred.servicesoap">
+        <url>https://wstest2.xtm-intl.com/project-manager-api/services/v2/projectmanager/xop/XTMWebService</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">aDXYtIiiZR9b7Il6ihL1d3ISv+P+7ZR7twvGNVVZ2s4=</password>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.sftp.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -355,6 +385,26 @@
 
     <service-profile service-profile-id="gaptech.customer.notification.profile">
         <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="xtm.ocapi.profile">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="xtm.service.profile">
+        <timeout-millis>10000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
         <rate-limit-millis>0</rate-limit-millis>
@@ -625,6 +675,72 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.customer.notification.profile</profile-id>
         <credential-id>gaptech.customer.notification.credentials</credential-id>
+    </service>
+
+    <service service-id="xtm.auth.service">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>xtm-service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>xtm.service.profile</profile-id>
+        <credential-id>xtm.auth.cred</credential-id>
+    </service>
+
+    <service service-id="xtm.ocapi.service">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>xtm-ocapi</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>xtm.ocapi.profile</profile-id>
+        <credential-id>xtm.ocapi.token.get.credentials.test</credential-id>
+    </service>
+
+    <service service-id="xtm.ocapi.token.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>xtm-communication</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>xtm.ocapi.profile</profile-id>
+        <credential-id>xtm.ocapi.token.get.credentials.test</credential-id>
+    </service>
+
+    <service service-id="xtm.project.service">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>xtm-service</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>xtm.service.profile</profile-id>
+        <credential-id>xtm.project.cred</credential-id>
+    </service>
+
+	<service service-id="xtm.project.servicesoap">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>soap</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>xtm.ocapi.profile</profile-id>
+        <credential-id>xtm.cred.servicesoap</credential-id>
+    </service>
+
+    <service service-id="xtm.project.servicesoapdownload">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>xtm</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>xtm.service.profile</profile-id>
+        <credential-id/>
     </service>
 
 </services>

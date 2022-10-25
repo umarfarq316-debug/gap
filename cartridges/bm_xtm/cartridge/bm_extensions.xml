@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<extensions xmlns="http://www.demandware.com/xml/bmmodules/2007-12-11" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.demandware.com/xml/bmmodules/2007-12-11 bmext.xsd">
+<!-- =============================================================== -->
+<!-- ==                                                           == -->
+<!-- ==  SITE   MENU   EXTENSIONS                                 == -->
+<!-- ==                                                           == -->
+<!-- =============================================================== -->
+
+<menuitem id="xtm_menu" position="99999" site="true">
+  <name xml:lang="x-default">XTM Translations</name>
+  <short_description xml:lang="x-default">
+	  XTM Translations
+  </short_description>
+  <description xml:lang="x-default">
+  	XTM Translation Module
+  </description>
+  <icon>icons/xicon-32x32.webp</icon>
+</menuitem>
+<!--
+	Menu Action as part of the new main site menu extension (id: xtm_menu)
+	(positioned at the bottom of the site main menu)
+-->
+<menuaction id="xtm_jobs" menupath="xtm_menu" position="2" site="true">
+  <name xml:lang="x-default">Project Status</name>
+  <short_description xml:lang="x-default">
+	  Click here to see Project Status from XTM
+  </short_description>
+  <description xml:lang="x-default">
+	  Project statuses retrieved from XTM Platform
+  </description>
+  <exec pipeline="XTM" node="CheckJobStatus"/>
+  <sub-pipelines>
+     <pipeline name="XTM-CheckJobStatus" />
+     <pipeline name="XTM-GetProjects" />
+     <pipeline name="XTM-DeleteProject" />
+     <pipeline name="XTM-ResendProject" />
+     <pipeline name="XTM-ExportProducts" />
+     <pipeline name="XTM-ImportProducts" />
+     <pipeline name="XTM-GetTemplate" />
+     <pipeline name="XTM-ProjectHistory" />
+  </sub-pipelines>
+  <parameters>
+	 <parameter name="menuname" value="Job Status"/>
+	 <parameter name="menupath" value="xtm_menu"/>
+	 <parameter name="mainmenuname" value="XTM"/>
+  </parameters>
+  <icon>icons/star_yellow_new.gif</icon>
+</menuaction>
+
+<menuaction id="xtm_translate" menupath="xtm_menu" position="1" site="true">
+  <name xml:lang="x-default">Translations</name>
+  <short_description xml:lang="x-default">
+	  Click here to send items for translation
+  </short_description>
+  <description xml:lang="x-default">
+	  Review and send items for translation
+  </description>
+  <exec pipeline="XTM" node="SendTranslation"/>
+  <sub-pipelines>
+    <pipeline name="XTM-SendTranslation" />
+    <pipeline name="XTM-SubmitTranslation" />
+    <pipeline name="XTM-SearchProduct" />
+    <pipeline name="XTM-Search" />
+    <pipeline name="XTM-SetAutoTranslate" />
+  </sub-pipelines>
+  <parameters>
+    <parameter name="menuname" value="Translations"/>
+    <parameter name="menupath" value="xtm_menu"/>
+    <parameter name="mainmenuname" value="XTM"/>
+  </parameters>
+  <icon>icons/xicon-32x32.webp</icon>
+</menuaction>
+
+<menuaction id="xtm_config" menupath="xtm_menu" position="3" site="true">
+  <name xml:lang="x-default">Job Configurations</name>
+  <short_description xml:lang="x-default">
+	  Click here to add/remove job configurations
+  </short_description>
+  <description xml:lang="x-default">
+	  Job Configurations for XTM Platform
+  </description>
+  <exec pipeline="XTM" node="ShowJobConfig"/>
+  <sub-pipelines>
+     <pipeline name="XTM-ShowJobConfig" />
+     <pipeline name="XTM-GetJobConfigs" />
+     <pipeline name="XTM-GetConfig" />
+     <pipeline name="XTM-CreateConfig" />
+     <pipeline name="XTM-UpdateConfig" />
+     <pipeline name="XTM-DeleteConfig" />
+     <pipeline name="XTM-EnableConfig" />
+  </sub-pipelines>
+  <parameters>
+	 <parameter name="menuname" value="Job Config"/>
+	 <parameter name="menupath" value="xtm_menu"/>
+	 <parameter name="mainmenuname" value="XTM"/>
+  </parameters>
+  <icon>icons/star_yellow_add.gif</icon>
+</menuaction>
+
+<menuaction id="xtm_images" menupath="xtm_menu" position="4" site="true">
+  <name xml:lang="x-default">Image Translation</name>
+  <short_description xml:lang="x-default">
+	  Click here to send images for translation
+  </short_description>
+  <description xml:lang="x-default">
+	  Image Search for XTM Platform
+  </description>
+  <exec pipeline="XTM" node="ShowImages"/>
+  <sub-pipelines>
+     <pipeline name="XTM-ShowImages" />
+     <pipeline name="XTM-GetImages" />
+     <pipeline name="XTM-GetFolderNav" />
+  </sub-pipelines>
+  <parameters>
+	 <parameter name="menuname" value="Image translations"/>
+	 <parameter name="menupath" value="xtm_menu"/>
+	 <parameter name="mainmenuname" value="XTM"/>
+  </parameters>
+  <icon>icons/star_yellow_add.gif</icon>
+</menuaction>
+</extensions>

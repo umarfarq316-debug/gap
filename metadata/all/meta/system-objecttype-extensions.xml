@@ -703,6 +703,13 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last Translated</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -773,14 +780,6 @@
                 <attribute attribute-id="productGridBannerCtaText2"/>
                 <attribute attribute-id="productGridBannerImageUrl2"/>
             </attribute-group>
-            <attribute-group group-id="productGridBannerConfigs">
-                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
-                <attribute attribute-id="productGridBannerImage"/>
-                <attribute attribute-id="productGridBannerPosition"/>
-                <attribute attribute-id="productGridBannerCtaLink"/>
-                <attribute attribute-id="productGridBannerCtaText"/>
-                <attribute attribute-id="productGridBannerOverlayText"/>
-            </attribute-group>
             <attribute-group group-id="tza_attributes">
                 <display-name xml:lang="x-default">Altezza</display-name>
                 <description xml:lang="x-default">Altezza provided attributes</description>
@@ -791,6 +790,14 @@
                 <attribute attribute-id="tza_noindex"/>
                 <attribute attribute-id="tza_opengraph"/>
                 <attribute attribute-id="tza_schema_org"/>
+            </attribute-group>
+            <attribute-group group-id="productGridBannerConfigs">
+                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
+                <attribute attribute-id="productGridBannerImage"/>
+                <attribute attribute-id="productGridBannerPosition"/>
+                <attribute attribute-id="productGridBannerCtaLink"/>
+                <attribute attribute-id="productGridBannerCtaText"/>
+                <attribute attribute-id="productGridBannerOverlayText"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -933,7 +940,7 @@
             <attribute-definition attribute-id="bannerBackgroundColor">
                 <display-name xml:lang="x-default">Banner Background Color</display-name>
                 <description xml:lang="x-default">Background color of the Promotion banner content.&#13;
-(Note: Only CSS color values accepted)</description>
+                (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -944,7 +951,7 @@
             <attribute-definition attribute-id="bannerCallToActionLinks">
                 <display-name xml:lang="x-default">Banner CTA Links</display-name>
                 <description xml:lang="x-default">This is a standard JSON object could contain text and links.&#13;
-(Note: eg.,  {"links": [{"name": name, "link": link},..]})</description>
+                (Note: eg.,  {"links": [{"name": name, "link": link},..]})</description>
                 <type>text</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -981,7 +988,7 @@
             <attribute-definition attribute-id="bannerTextColor">
                 <display-name xml:lang="x-default">Banner Text Color</display-name>
                 <description xml:lang="x-default">Text color of the promotion banner content.&#13;
-(Note: Only CSS color values accepted)</description>
+                (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1099,7 +1106,7 @@
             <attribute-definition attribute-id="countDownBackgroundColor">
                 <display-name xml:lang="x-default">Countdown Background Color</display-name>
                 <description xml:lang="x-default">Countdown timer background color.&#13;
-(Note: Only CSS color values accepted)</description>
+                (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1132,7 +1139,7 @@
             <attribute-definition attribute-id="countDownTextColor">
                 <display-name xml:lang="x-default">Countdown Text Color</display-name>
                 <description xml:lang="x-default">Text color of the Countdown timer&#13;
-(Note: Only CSS color values accepted)</description>
+                (Note: Only CSS color values accepted)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1143,7 +1150,7 @@
             <attribute-definition attribute-id="countDownTimerCalloutMsg">
                 <display-name xml:lang="x-default">Callout Message for Countdown Timer</display-name>
                 <description xml:lang="x-default">Message to be prefixed with timer. If no message configured, default message (終了まで ) will be rendered in Storefront&#13;
-eg.,  終了まで  2 Days 08:15:32</description>
+                eg.,  終了まで  2 Days 08:15:32</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1255,7 +1262,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="promotionID">
                 <display-name xml:lang="x-default">Promotion ID</display-name>
                 <description xml:lang="x-default">Promotion ID of the Banner. &#13;
-(Note: The Countdown timer will display based on the campaign's schedule associated with this promotion)</description>
+                (Note: The Countdown timer will display based on the campaign's schedule associated with this promotion)</description>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1285,6 +1292,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <display-name xml:lang="x-default">Promotion tiles ID for promotion drawer</display-name>
                 <description xml:lang="x-default">Enter the asset id of promotion tiles to be configured in the promotion drawer(max 5 will be considered)</description>
                 <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last Translated</display-name>
+                <type>datetime</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
@@ -2551,6 +2566,15 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
             </attribute-definition>
         </system-attribute-definitions>
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last Translated</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
     </type-extension>
 
     <type-extension type-id="PaymentTransaction">
@@ -3015,6 +3039,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="assignedCategoryIds">
+                <display-name xml:lang="x-default">Assigned Category Ids</display-name>
+                <display-name xml:lang="ja-JP">割り当てられたカテゴリ ID</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>true</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
@@ -3867,18 +3903,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="assignedCategoryIds">
-                <display-name xml:lang="x-default">Assigned Category Ids</display-name>
-                <display-name xml:lang="ja-JP">割り当てられたカテゴリ ID</display-name>
-                <type>set-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>true</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="refinementColor">
                 <display-name xml:lang="x-default">Refinement Color</display-name>
                 <type>enum-of-string</type>
@@ -4189,7 +4213,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="xtmAlwaysTranslate">
-                <display-name xml:lang="x-default">xtmAlwaysTranslate</display-name>
+                <display-name xml:lang="x-default">XTM Always Translate</display-name>
                 <description xml:lang="x-default">xtmAlwaysTranslate</description>
                 <type>boolean</type>
                 <site-specific-flag>false</site-specific-flag>
@@ -4200,17 +4224,26 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
             <attribute-definition attribute-id="xtmLastModified">
-                <display-name xml:lang="x-default">xtmLastModified</display-name>
-                <description xml:lang="x-default">xtmLastModified</description>
-                <type>string</type>
-                <localizable-flag>true</localizable-flag>
+                <display-name xml:lang="x-default">XTM Last Modified</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <visible-flag>false</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last translated</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -4305,7 +4338,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncVideoURL"/>
                 <attribute attribute-id="gapIncItemSizeCode"/>
                 <attribute attribute-id="isBackorderable"/>
-                <attribute attribute-id="xtmLastModified"/>
                 <attribute attribute-id="xtmAlwaysTranslate"/>
                 <attribute attribute-id="gapIncProductStatus"/>
                 <attribute attribute-id="gapIncItemGiftWrappable"/>
@@ -4327,6 +4359,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="tza_opengraph"/>
                 <attribute attribute-id="tza_schema_org"/>
             </attribute-group>
+            <attribute-group group-id="variationattributes">
+                <display-name xml:lang="x-default">Variation attributes</display-name>
+                <attribute attribute-id="size2"/>
+                <attribute attribute-id="size"/>
+                <attribute attribute-id="color"/>
+                <attribute attribute-id="fit"/>
+            </attribute-group>
             <attribute-group group-id="ProductDetails">
                 <display-name xml:lang="x-default">Product Details</display-name>
                 <attribute attribute-id="gapIncFitCopy"/>
@@ -4339,12 +4378,11 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="gapIncOverviewCopy"/>
                 <attribute attribute-id="gapIncOverviewBullets"/>
             </attribute-group>
-            <attribute-group group-id="variationattributes">
-                <display-name xml:lang="x-default">Variation attributes</display-name>
-                <attribute attribute-id="size2"/>
-                <attribute attribute-id="size"/>
-                <attribute attribute-id="color"/>
-                <attribute attribute-id="fit"/>
+            <attribute-group group-id="xtm">
+                <display-name xml:lang="x-default">XTM Group</display-name>
+                <attribute attribute-id="xtmLastModified"/>
+                <attribute attribute-id="xtmLastTranslated"/>
+                <attribute attribute-id="xtmAlwaysTranslate"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -4861,6 +4899,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last Translated</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="custom">
@@ -5285,6 +5330,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last Translated</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="storePickUp">
@@ -5500,6 +5552,103 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-definition attribute-id="SizeGuideDropDown">
                 <display-name xml:lang="x-default">Size Guide Drop Down</display-name>
                 <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_CategoryAttributes">
+                <display-name xml:lang="x-default">XTM Category Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_ContentAssetAttributes">
+                <display-name xml:lang="x-default">XTM Content Asset Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_ContentSlotAttributes">
+                <display-name xml:lang="x-default">XTM Content Slot Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizableCategoryAttributes">
+                <display-name xml:lang="x-default">XTM Category Localize Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizableContentAssetAttributes">
+                <display-name xml:lang="x-default">XTM Content Asset Localizable Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizableContentSlotAttributes">
+                <display-name xml:lang="x-default">XTM Localizable Content Slot Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizablePaymentMethodAttributes">
+                <display-name xml:lang="x-default">XTM Localizable Payment Method Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizableProductAttributes">
+                <display-name xml:lang="x-default">XTM Localizable Product Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizablePromotionAttributes">
+                <display-name xml:lang="x-default">XTM Promotion Localizable Attribites</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizableShippingMethodAttributes">
+                <display-name xml:lang="x-default">XTM Localizable Shipping Method Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_LocalizableStoresAttributes">
+                <display-name xml:lang="x-default">XTM Localizable Stores Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_PaymentMethodAttributes">
+                <display-name xml:lang="x-default">XTM Payment Method Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_ProductAttributes">
+                <display-name xml:lang="x-default">XTM Product attributes</display-name>
+                <description xml:lang="x-default">Product attributes to export</description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_PromotionAttributes">
+                <display-name xml:lang="x-default">XTM Promotion Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_ShippingMethodAttributes">
+                <display-name xml:lang="x-default">XTM Shipping Method Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="XTM_StoresAttributes">
+                <display-name xml:lang="x-default">XTM Stores Attributes</display-name>
+                <type>set-of-string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
@@ -5931,6 +6080,7 @@ eg.,  終了まで  2 Days 08:15:32</description>
             </attribute-definition>
             <attribute-definition attribute-id="productSharingConfigs">
                 <display-name xml:lang="x-default">Product sharing configs</display-name>
+                <description xml:lang="x-default">productSharingConfigs</description>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -6027,6 +6177,14 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sizeAttributeOrder">
+                <display-name xml:lang="x-default">Size Attribute Order</display-name>
+                <description xml:lang="x-default">Size Attribute Order</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="slideshoweffect">
                 <display-name xml:lang="x-default">Slide Slow effect</display-name>
@@ -6267,6 +6425,62 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <min-length>0</min-length>
                 <default-value>https://player.vimeo.com/video/</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="xtmAttributeMapping">
+                <display-name xml:lang="x-default">XTM Attribute mapping</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmAuthPassword">
+                <display-name xml:lang="x-default">XTM Auth Password</display-name>
+                <description xml:lang="x-default">XTM Auth Password provided by XTM Team</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmClientId">
+                <display-name xml:lang="x-default">XTM Cliend ID</display-name>
+                <description xml:lang="x-default">XTM Client ID provided by XTM Team</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmCustomerIDs">
+                <display-name xml:lang="x-default">XTM Customer IDs</display-name>
+                <description xml:lang="x-default">XTM Customer IDs. Mapping customerId|customerName|templateId</description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmIntegrationKey">
+                <display-name xml:lang="x-default">XTM Integration Key</display-name>
+                <description xml:lang="x-default">XTM Integration Key provided by XTM Team</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmMarkupAttributes">
+                <display-name xml:lang="x-default">XTM Markup Attributes</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmSourceLanguage">
+                <display-name xml:lang="x-default">XTM Source Language</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>en_US</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmUserId">
+                <display-name xml:lang="x-default">XTM User Id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="youtubeEmbedLink">
                 <display-name xml:lang="x-default">Embedded youtube video URL</display-name>
                 <type>string</type>
@@ -6274,15 +6488,6 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
                 <default-value>https://www.youtube.com/embed/</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="sizeAttributeOrder">
-                <display-name xml:lang="x-default">Size Attribute Order</display-name>
-                <description xml:lang="x-default">Size Attribute Order</description>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value></default-value>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
@@ -6353,34 +6558,18 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
             </attribute-group>
-            <attribute-group group-id="GapVertex">
-                <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>
-                <attribute attribute-id="enableVertexTax"/>
-                <attribute attribute-id="vertexConfigs"/>
-            </attribute-group>
-            <attribute-group group-id="EFO Configs">
-                <display-name xml:lang="x-default">EFO Configs For Auto address</display-name>
-                <attribute attribute-id="efoConfigs"/>
-            </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
                 <attribute attribute-id="imageConfig"/>
                 <attribute attribute-id="maxAlternateImagesPDP"/>
             </attribute-group>
+            <attribute-group group-id="EFO Configs">
+                <display-name xml:lang="x-default">EFO Configs For Auto address</display-name>
+                <attribute attribute-id="efoConfigs"/>
+            </attribute-group>
             <attribute-group group-id="Gaiax">
                 <display-name xml:lang="x-default">Gaiax Configurations</display-name>
                 <attribute attribute-id="gaiaxConfiguration"/>
-            </attribute-group>
-            <attribute-group group-id="Pixlee">
-                <display-name xml:lang="x-default">Pixlee Configurations</display-name>
-                <attribute attribute-id="pixleeConfiguration"/>
-            </attribute-group>
-            <attribute-group group-id="NGCC">
-                <display-name xml:lang="x-default">NGCC Configurations</display-name>
-                <attribute attribute-id="enableNGCCChat"/>
-                <attribute attribute-id="applicableBusinessHoursForNGCCChat"/>
-                <attribute attribute-id="scriptUrlNGCC"/>
-                <attribute attribute-id="applicablePageTypesForNGCCChatInitiation"/>
             </attribute-group>
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>
@@ -6414,6 +6603,49 @@ eg.,  終了まで  2 Days 08:15:32</description>
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="xtmConfig">
+                <display-name xml:lang="x-default">XTM Config</display-name>
+                <attribute attribute-id="xtmClientId"/>
+                <attribute attribute-id="xtmUserId"/>
+                <attribute attribute-id="xtmAuthPassword"/>
+                <attribute attribute-id="xtmIntegrationKey"/>
+                <attribute attribute-id="xtmSourceLanguage"/>
+                <attribute attribute-id="xtmCustomerIDs"/>
+                <attribute attribute-id="XTM_ProductAttributes"/>
+                <attribute attribute-id="XTM_LocalizableProductAttributes"/>
+                <attribute attribute-id="XTM_CategoryAttributes"/>
+                <attribute attribute-id="XTM_LocalizableCategoryAttributes"/>
+                <attribute attribute-id="XTM_ContentAssetAttributes"/>
+                <attribute attribute-id="XTM_LocalizableContentAssetAttributes"/>
+                <attribute attribute-id="XTM_PromotionAttributes"/>
+                <attribute attribute-id="XTM_LocalizablePromotionAttributes"/>
+                <attribute attribute-id="XTM_ContentSlotAttributes"/>
+                <attribute attribute-id="XTM_LocalizableContentSlotAttributes"/>
+                <attribute attribute-id="XTM_ShippingMethodAttributes"/>
+                <attribute attribute-id="XTM_LocalizableShippingMethodAttributes"/>
+                <attribute attribute-id="XTM_PaymentMethodAttributes"/>
+                <attribute attribute-id="XTM_LocalizablePaymentMethodAttributes"/>
+                <attribute attribute-id="XTM_StoresAttributes"/>
+                <attribute attribute-id="XTM_LocalizableStoresAttributes"/>
+                <attribute attribute-id="xtmAttributeMapping"/>
+                <attribute attribute-id="xtmMarkupAttributes"/>
+            </attribute-group>
+            <attribute-group group-id="GapVertex">
+                <display-name xml:lang="x-default">GAP Vertex Configurations</display-name>
+                <attribute attribute-id="enableVertexTax"/>
+                <attribute attribute-id="vertexConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="NGCC">
+                <display-name xml:lang="x-default">NGCC Configurations</display-name>
+                <attribute attribute-id="enableNGCCChat"/>
+                <attribute attribute-id="applicableBusinessHoursForNGCCChat"/>
+                <attribute attribute-id="scriptUrlNGCC"/>
+                <attribute attribute-id="applicablePageTypesForNGCCChatInitiation"/>
+            </attribute-group>
+            <attribute-group group-id="Pixlee">
+                <display-name xml:lang="x-default">Pixlee Configurations</display-name>
+                <attribute attribute-id="pixleeConfiguration"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -6504,6 +6736,13 @@ eg.,  終了まで  2 Days 08:15:32</description>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmLastTranslated">
+                <display-name xml:lang="x-default">XTM Last Translated</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>

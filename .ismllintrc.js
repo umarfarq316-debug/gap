@@ -3,7 +3,7 @@
 
 module.exports = {
     rootDir: "./cartridges",
-    ignore: ["app_storefront_base", "styleguide.isml", "wishlistProductCardHeader.isml", "bm_tools", "plugin_wishlists", "lib_productlist", "bm_catalogreducer", "customerServiceAsset.isml", "customerServiceTopic.isml", "contactUsMail.isml"],
+    ignore: ["bm_xtm", "int_gaptech_promoexport", "int_xtm", "app_storefront_base", "styleguide.isml", "wishlistProductCardHeader.isml", "bm_tools", "plugin_wishlists", "lib_productlist", "bm_catalogreducer", "customerServiceAsset.isml", "customerServiceTopic.isml", "contactUsMail.isml"],
     rules: {
         // Line by line rules;
         // "enforce-isprint"  : {}, // Known issue, will be fixed on v6.0.0;

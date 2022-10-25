@@ -1,0 +1,9 @@
+<iscontent type="text/html" charset="UTF-8" compact="true">
+
+<!---
+	ISMODULE definitions used in this cartridge
+--->
+
+<ismodule template="common/confirm"
+    name="confirm"
+    attribute="p_gridid" />

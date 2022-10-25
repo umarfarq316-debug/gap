@@ -1,0 +1,14 @@
+<iscontent type="text/html" charset="UTF-8">
+
+<isloop items="${Object.keys(pdict.folders)}" var="folderName" status="loopState">
+    <isif condition="${folderName !== 'fullPath' && pdict.folders[folderName].folderSize > 0}">
+        <a href="${'#' + pdict.folders[folderName].id}" class="list-group-item list-group-item-action xtm-menu-item" data-toggle="collapse" data-full-path="${pdict.folders[folderName].fullPath}">
+            <i class="fas fa-chevron-right"></i></i> ${folderName}
+        </a>
+        <div class="list-group collapse" id="${pdict.folders[folderName].id}">
+            <isinclude url="${URLUtils.url('XTM-GetFolderNav', 'folderPath', encodeURIComponent(pdict.folders[folderName].fullPath))}" />
+        </div>
+    <iselseif condition=${folderName !== 'fullPath'}>
+        <a href="#" class="list-group-item list-group-item-action xtm-menu-item" data-full-path="${pdict.folders[folderName].fullPath}">${folderName}</a>
+    </isif>
+</isloop>

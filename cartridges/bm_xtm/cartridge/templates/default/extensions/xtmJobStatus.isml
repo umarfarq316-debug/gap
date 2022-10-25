@@ -1,0 +1,81 @@
+<isdecorate template="application/XTMMenuFrame">
+<iscontent type="text/html" charset="UTF-8">
+<isinclude template="inc/Modules">
+<isinclude template="customxtm/modules">
+
+<!-- Page Navigator -->
+<isset name="TOP_URL" value="${URLUtils.url('SiteNavigationBar-ShowMenuitemOverview', 'CurrentMenuItemId', pdict.CurrentHttpParameterMap.CurrentMenuItemId)}" scope="PAGE">
+<isbreadcrumb name1="${pdict.CurrentHttpParameterMap.mainmenuname.stringValue}" url1="${TOP_URL.toString()}" name2="Job Status">
+<!-- EO Page Navigator -->
+
+<!-- table list view -->
+<div class="xtm-wrapper mb-3">
+    <div class="row">
+        <div class="col">
+            <table id="xtmJobStatus" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col" data-column-id="id" data-type="string" data-formatter="id" data-identifier="true" data-width="400px">ID</th>
+                        <th scope="col" data-column-id="name" data-formatter="name" data-width="600px">Name</th>
+                        <th scope="col" data-column-id="status">Status</th>
+                        <th scope="col" data-column-id="activity">Activity</th>
+                        <th scope="col" data-column-id="commands" data-formatter="commands" data-css-class="commands text-right" data-sortable="false" data-width="110px">Actions</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- EO Main Content -->
+
+<table class="bottombuttons">
+	<form name="Back" action="${TOP_URL}" method="post">
+		<tr>
+			<td>
+				<input class="button" type="submit" name="backToPrefs" value="&lt;&lt; Back"/>
+			</td>
+		</tr>
+	</form>
+</table>
+<!-- EO Working Area -->
+
+<!-- File Status Modal -->
+<div class="modal fade" id="projectHistory" tabindex="-1" data-projectid="" role="dialog" aria-labelledby="projectHistoryTitle" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-secondary font-weight-bold" id="projectHistoryTitle">Project <div class="px-2 bg-secondary text-white d-inline font-weight-normal project-id"></div> status.</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h1 class="mb-3 text-center font-weight-bold" id="project-type"></h1>
+                <table class="table table-striped" id="project-history-table">
+                    <thead>
+                        <tr></tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-lg btn-outline-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<isconfirm p_gridid="xtmJobStatus">
+
+<script type="text/javascript">
+    var DATA_URL = {
+        "data": "${URLUtils.https('XTM-GetProjects').toString()}",
+        "reimport": "${URLUtils.https('XTM-ResendProject').toString()}",
+        "delete": "${URLUtils.https('XTM-DeleteProject').toString()}",
+        "projectHistory": "${URLUtils.https('XTM-ProjectHistory').toString()}"
+    };
+</script>
+
+</isdecorate>

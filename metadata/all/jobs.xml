@@ -681,4 +681,67 @@
         </triggers>
     </job>
 
+    <job job-id="XTM-DownloadAndImportFiles" priority="0">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="DownloadFiles" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">int_xtm/cartridge/scripts/helpers/xtmHelper</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">processFinishedJobs</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">true</parameter>
+                </parameters>
+            </step>
+            <step step-id="importImages" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">int_xtm/cartridge/scripts/jobs/importTranslation</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">importImages</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="importTranslations" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">int_xtm/cartridge/scripts/jobs/importTranslation</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">importTranslation</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2019-05-23Z</date>
+                <time>10:50:40.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="XTMExportProductsAndCategories" priority="0">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="runDeltaExport" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">int_xtm/cartridge/scripts/jobs/exportJob</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">runDeltaExport</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                    <parameter name="sourceLang">en-US</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2019-06-08Z</date>
+                <time>08:59:25.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
 </jobs>

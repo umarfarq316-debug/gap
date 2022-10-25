@@ -34,6 +34,7 @@
         <storage-scope>site</storage-scope>
         <key-definition attribute-id="sizeChartNumID">
             <type>string</type>
+            <min-length>0</min-length>
         </key-definition>
         <attribute-definitions>
             <attribute-definition attribute-id="sizeChartJSON">
@@ -57,6 +58,172 @@
                 <attribute attribute-id="sizeChartNumID"/>
                 <attribute attribute-id="sizeChartJSON"/>
                 <attribute attribute-id="sizeChartVariables"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="XTMTranslation">
+        <display-name xml:lang="x-default">XTMTranslation</display-name>
+        <description xml:lang="x-default">Records jobs that are ready for import</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="jobId">
+            <display-name xml:lang="x-default">Job ID</display-name>
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="projectId">
+                <display-name xml:lang="x-default">Project ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="projectType">
+                <display-name xml:lang="x-default">Project Type</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="siteId">
+                <display-name xml:lang="x-default">Site ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="custom">
+                <display-name xml:lang="x-default">Custom</display-name>
+                <attribute attribute-id="creationDate" system="true"/>
+                <attribute attribute-id="projectId"/>
+                <attribute attribute-id="lastModified" system="true"/>
+                <attribute attribute-id="jobId"/>
+                <attribute attribute-id="projectType"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="xtmConfigurations">
+        <display-name xml:lang="x-default">XTM Configurations</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <key-definition attribute-id="name">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="categories">
+                <display-name xml:lang="x-default">Categories</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="configType">
+                <display-name xml:lang="x-default">Config Type</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="dueDate">
+                <display-name xml:lang="x-default">Due Date</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableAutoTranslate">
+                <display-name xml:lang="x-default">Enable Auto-Translate</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enabled">
+                <display-name xml:lang="x-default">Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="includeVariations">
+                <display-name xml:lang="x-default">Include Variations</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="list">
+                <display-name xml:lang="x-default">List</display-name>
+                <description xml:lang="x-default">comma separated list</description>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="sourceLang">
+                <display-name xml:lang="x-default">Source language</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="targetLang">
+                <display-name xml:lang="x-default">Target language</display-name>
+                <description xml:lang="x-default">XTM Target Language</description>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="template">
+                <display-name xml:lang="x-default">XTM Template</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmCustomerId">
+                <display-name xml:lang="x-default">XTM Customer ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtm_LastRun">
+                <display-name xml:lang="x-default">XTM Last run of translation</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="standard">
+                <display-name xml:lang="x-default">Standard</display-name>
+                <attribute attribute-id="enabled"/>
+                <attribute attribute-id="name"/>
+                <attribute attribute-id="sourceLang"/>
+                <attribute attribute-id="list"/>
+                <attribute attribute-id="template"/>
+                <attribute attribute-id="targetLang"/>
+                <attribute attribute-id="categories"/>
+                <attribute attribute-id="includeVariations"/>
+                <attribute attribute-id="xtm_LastRun"/>
+                <attribute attribute-id="xtmCustomerId"/>
+                <attribute attribute-id="enableAutoTranslate"/>
+                <attribute attribute-id="configType"/>
+                <attribute attribute-id="dueDate"/>
             </attribute-group>
         </group-definitions>
     </custom-type>
