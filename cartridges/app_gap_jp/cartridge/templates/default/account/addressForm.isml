@@ -96,7 +96,7 @@
                         >
                         <isloop items=${pdict.addressForm.states.stateCode.options} var="state">
                             <option id="${state.id}" value="${state.htmlValue}" <isif condition="${state.selected}">selected</isif>>
-                                <isprint value="${state.label || Resource.msg("field.shipping.address.prefecture","address",null) }" />
+                                <isprint value="${state.label}" />
                             </option>
                         </isloop>
                     </select>
