@@ -140,7 +140,7 @@ module.exports = {
 
     // save for later events
     saveForLater: function () {
-        $(document).on("utag:savedForlater", function (e, product_id) {
+        $(document).on("utag:savedForLater", function (e, product_id) {
             if (typeof window.utag_data === "undefined") {
                 return;
             }

@@ -1038,27 +1038,8 @@ module.exports = function () {
                 if (isSaveLater) {
                     $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
 
-                    var utagData = window.utag_data;
-
-                    if (utagData) {
-                        var index = utagData.product_id.indexOf(productID.toString());
-                        window.utag.link({ // eslint-disable-line no-undef
-                            business_unit_id: utagData.business_unit_id,
-                            event_name: "save_for_later",
-                            product_gross_merchandise_bag: [utagData.product_gross_merchandise_bag[index]],
-                            product_markdown_amount_bag: [utagData.product_markdown_amount_bag[index]],
-                            product_id: [utagData.product_id[index]],
-                            product_category: [utagData.product_category[index]],
-                            product_name: [utagData.product_name[index]],
-                            product_quantity: [utagData.product_quantity[index]],
-                            product_size: [utagData.product_size[index]],
-                            product_sku: [utagData.product_sku[index]],
-                            sfcc: utagData.sfcc
-                        });
-
-                        $(document).trigger("utag:afterSavedForlater", { productID: productID });
-                        $(document).trigger("utag:savedForlater", productID);
-                    }
+                    $(document).trigger("utag:savedForLater", productID);
+                    $(document).trigger("utag:afterSavedForLater", productID);
                 }
 
                 $("body").trigger("cart:update", data);
