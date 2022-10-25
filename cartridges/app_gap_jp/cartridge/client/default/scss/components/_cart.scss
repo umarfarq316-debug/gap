@@ -799,19 +799,25 @@
             }
         }
 
-        .slick-next {
-            right: rem-calc(9);
-    
-            @include media-breakpoint-down(lg) {
-                right: 0;
+        .carousel-inner {
+            .slick-next {
+                right: rem-calc(9);
+                top: 10rem;
+        
+                @include media-breakpoint-down(lg) {
+                    right: 0;
+                    top: 9rem;
+                }
             }
-        }
-    
-        .slick-prev {
-            left: rem-calc(9);
-    
-            @include media-breakpoint-down(lg) {
-                left: 0;
+        
+            .slick-prev {
+                left: rem-calc(9);
+                top: 10rem;
+        
+                @include media-breakpoint-down(lg) {
+                    left: 0;
+                    top: 9rem;
+                }
             }
         }
     }
