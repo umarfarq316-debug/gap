@@ -93,6 +93,7 @@
     .right {
         .text-content {
             max-width: 45rem;
+
             @include media-breakpoint-up(lg) {
                 margin-right: 16rem !important;
             }
@@ -108,20 +109,10 @@
         @include media-breakpoint-up(lg) {
             padding: rem-calc(24 0);
         }
-
-        &:hover {
-            img {
-                transform: scale(1.25);
-            }
-        }
     }
 
     figure {
         overflow: hidden;
-
-        img {
-            transition: transform 0.5s;
-        }
     }
 
     .title {
@@ -135,6 +126,11 @@
         a {
             text-decoration: none;
 
+            @include media-breakpoint-up(lg) {
+                font-size: rem-calc(14);
+                line-height: rem-calc(20);
+            }
+
             &:hover {
                 text-decoration: underline;
             }
@@ -144,6 +140,8 @@
     &.br-version {
         .photo-tile {
             padding: 0;
+            display: flex;
+            justify-content: center;
         }
 
         .title {

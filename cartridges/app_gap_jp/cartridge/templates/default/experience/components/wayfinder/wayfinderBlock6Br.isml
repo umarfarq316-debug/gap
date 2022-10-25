@@ -17,7 +17,7 @@
                 </figure>
                 <div class="title text-center">
                     <h5>
-                        <a class="fw-normal" href="${item.linkUrl}">
+                        <a class="fw-normal" href="${item.linkUrl}" style="color:${item.titleColor};">
                             <isprint value="${item.imageTitle}" encoding="off" />
                         </a>
                     </h5>

@@ -19,6 +19,12 @@
                 "required": false
             },
             {
+                "id": "titleColor1",
+                "name": "Title color 1",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl1",
                 "name": "Link URL 1",
                 "type": "url",
@@ -34,6 +40,12 @@
             {
                 "id": "imageTitle2",
                 "name": "Title 2",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleColor2",
+                "name": "Title color 2",
                 "type": "string",
                 "required": false
             },
@@ -57,6 +69,12 @@
                 "required": false
             },
             {
+                "id": "titleColor3",
+                "name": "Title color 3",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl3",
                 "name": "Link URL 3",
                 "type": "url",
@@ -72,6 +90,12 @@
             {
                 "id": "imageTitle4",
                 "name": "Title 4",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleColor4",
+                "name": "Title color 4",
                 "type": "string",
                 "required": false
             },
@@ -95,6 +119,12 @@
                 "required": false
             },
             {
+                "id": "titleColor5",
+                "name": "Title color 5",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl5",
                 "name": "Link URL 6",
                 "type": "url",
@@ -110,6 +140,12 @@
             {
                 "id": "imageTitle6",
                 "name": "Title 6",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleColor6",
+                "name": "Title color 6",
                 "type": "string",
                 "required": false
             },
@@ -133,6 +169,12 @@
                 "required": false
             },
             {
+                "id": "titleColor7",
+                "name": "Title color 7",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl7",
                 "name": "Link URL 7",
                 "type": "url",
@@ -148,6 +190,12 @@
             {
                 "id": "imageTitle8",
                 "name": "Title 8",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleColor8",
+                "name": "Title color 8",
                 "type": "string",
                 "required": false
             },

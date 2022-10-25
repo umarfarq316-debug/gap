@@ -1,0 +1,15 @@
+.way-finder-block-6 {
+    .photo-tile {
+        &:hover {
+            img {
+                transform: scale(1.25);
+            }
+        }
+    }
+
+    figure {
+        img {
+            transition: transform 0.5s;
+        }
+    }
+}
