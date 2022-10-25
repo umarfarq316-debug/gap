@@ -5,35 +5,12 @@ var server = require("server");
 var cache = require("*/cartridge/scripts/middleware/cache");
 
 server.extend(module.superModule);
-/**
- * Tile-Show : Used to return data for rendering a product tile
- * @name Base/Tile-Show
- * @function
- * @memberof Tile
- * @param {middleware} - cache.applyPromotionSensitiveCache
- * **/
-
-server.append("Show", cache.applyPromotionSensitiveCache, function (req, res, next) {
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
-    var Resource = require("dw/web/Resource");
-    var viewData = res.getViewData();
-    var product = viewData.product;
-    // to verify the brand name and session has same brand 
-    var isBrProduct = false;
-
-    if (product.brand == Resource.msg("global.brand.bananarepublic", "common", null) && product.brand == session.custom.brand) {
-        isBrProduct = true;
-    }
-    viewData.showOldPrice = preferenceHelper.getValueFromBrandSpecificJson("showOldPrice");
-    viewData.isBrProduct = isBrProduct;
-    res.setViewData(viewData);
-    
-    next();
-});
 
 server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, next) {
     var URLUtils = require("dw/web/URLUtils");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var Resource = require("dw/web/Resource");
 
     // The req parameter has a property called querystring. In this use case the querystring could
     // have the following:
@@ -52,6 +29,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var productUrl;
     var quickViewUrl;
     var cgid = req.querystring.cgid;
+    var isBrProduct = false;
+    var showOldPrice;
 
     // TODO: remove this logic once the Product factory is
     // able to handle the different product types
@@ -60,6 +39,11 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         productUrl = URLUtils.url("Product-Show", "pid", product.id, "cid", cgid).relative().toString();
         quickViewUrl = URLUtils.url("Product-ShowQuickView", "pid", product.id)
             .relative().toString();
+
+        if (product.brand == Resource.msg("global.brand.bananarepublic", "common", null) && product.brand == session.custom.brand) {
+            isBrProduct = true;
+        }
+        showOldPrice = preferenceHelper.getValueFromBrandSpecificJson("showOldPrice");
     } catch (e) {
         product = false;
         productUrl = URLUtils.url("Home-Show");// TODO: change to coming soon page
@@ -72,7 +56,9 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
             product: productUrl,
             quickView: quickViewUrl
         },
-        display: {}
+        display: {},
+        isBrProduct: isBrProduct,
+        showOldPrice: showOldPrice
     };
 
     Object.keys(req.querystring).forEach(function (key) {
