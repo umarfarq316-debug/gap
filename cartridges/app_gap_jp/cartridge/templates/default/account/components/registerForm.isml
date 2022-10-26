@@ -50,6 +50,7 @@
                         class="form-control"
                         id="registration-form-password"
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-pattern-mismatch="${Resource.msg('error.message.pattern.mismatch','forms',null)}"
                         data-range-error="${Resource.msg('error.message.8_24characters','forms',null)}"
                         aria-describedby="form-password-error"
                         autocomplete="off"
