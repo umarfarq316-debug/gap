@@ -1,4 +1,3 @@
-<isinclude template="/components/modules" sf-toolkit="off" />
 <isif condition="${pdict.primaryWayFinderTitle}">
     <div class="way-finder-title text-center py-2">
         <h4>

@@ -17,12 +17,12 @@ module.exports.render = function (context, modelIn) {
     var content = context.content;
 
     model.image = ImageTransformation.getScaledImage(content.image);
-    model.text = content.text;
-    model.fontColor = content.fontColor;
-    model.hoverFontColor = content.fontColorOnHover;
-    model.backGroundColor = content.backGroundColor;
-    model.hoverBackGroundColor = content.backGroundColorOnHover;
-    model.linkUrl = content.link;
+    model.text = content.text ? content.text : null;
+    model.fontColor = content.fontColor ? content.fontColor : null;
+    model.hoverFontColor = content.fontColorOnHover ? content.fontColorOnHover : null;
+    model.backGroundColor = content.backGroundColor ? content.backGroundColor : null;
+    model.hoverBackGroundColor = content.backGroundColorOnHover ? content.backGroundColorOnHover : null;
+    model.linkUrl = content.link ? content.link : null;
 
     // instruct 24 hours relative pagecache
     var expires = new Date();

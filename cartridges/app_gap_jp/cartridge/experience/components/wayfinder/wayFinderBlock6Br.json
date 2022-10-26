@@ -164,6 +164,7 @@
                     "id": "primaryWayFinderTitle",
                     "name": "Section Title",
                     "type": "string",
+                    "default_value": "トップスカテゴリー)",
                     "required": false
                 }
             ]

@@ -43,7 +43,7 @@ module.exports.render = function (context, modelIn) {
         }
     }
     model.items = items;
-    model.primaryWayFinderTitle = content.primaryWayFinderTitle;
+    model.primaryWayFinderTitle = content.primaryWayFinderTitle ? content.primaryWayFinderTitle : null;
 
     // instruct 24 hours relative pagecache
     var expires = new Date();

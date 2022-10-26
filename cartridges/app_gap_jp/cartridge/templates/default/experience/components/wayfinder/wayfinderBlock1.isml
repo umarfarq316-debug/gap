@@ -1,5 +1,6 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="photo-tile-container way-finder-block-1 border-top border-bottom">
-    <div class="container">
+    <div class="${brandHelper.isGAPBrand() ? 'container' : 'container-fluid'}">
         <div class="row">
             <div class="col-12 px-0 px-lg-3 text-center">
                 <figure class="photo-tile-figure m-0">

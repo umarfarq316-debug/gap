@@ -19,19 +19,19 @@ module.exports.render = function (context, modelIn) {
 
     model.primaryImage = ImageTransformation.getScaledImage(content.primaryImage);
     model.secondaryImage = ImageTransformation.getScaledImage(content.secondaryImage);
-    model.primaryText = content.primaryCtaText;
-    model.primaryTextColor = content.primaryCtaFontColor;
-    model.primaryTextHoverColor = content.primaryCtaFontColorOnHover;
-    model.primaryBgColor = content.primaryCtaBgColor;
-    model.primaryBgHoverColor = content.primaryCtaBgColorOnHover;
-    model.primaryLinkUrl = content.primaryCtaLinkUrl;
-    model.secondaryText = content.secondaryCtaText;
-    model.secondaryTextColor = content.secondaryCtaFontColor;
-    model.secondaryTextHoverColor = content.secondaryCtaFontColorOnHover;
-    model.secondaryBgColor = content.secondaryCtaBgColor;
-    model.secondaryBgHoverColor = content.secondaryCtaBgColorOnHover;
+    model.primaryText = content.primaryCtaText ? content.primaryCtaText : null;
+    model.primaryTextColor = content.primaryCtaFontColor ? content.primaryCtaFontColor : null;
+    model.primaryTextHoverColor = content.primaryCtaFontColorOnHover ? content.primaryCtaFontColorOnHover : null;
+    model.primaryBgColor = content.primaryCtaBgColor ? content.primaryCtaBgColor : null;
+    model.primaryBgHoverColor = content.primaryCtaBgColorOnHover ? content.primaryCtaBgColorOnHover : null;
+    model.primaryLinkUrl = content.primaryCtaLinkUrl ? content.primaryCtaLinkUrl : null;
+    model.secondaryText = content.secondaryCtaText ? content.secondaryCtaText : null;
+    model.secondaryTextColor = content.secondaryCtaFontColor ? content.secondaryCtaFontColor : null;
+    model.secondaryTextHoverColor = content.secondaryCtaFontColorOnHover ? content.secondaryCtaFontColorOnHover : null;
+    model.secondaryBgColor = content.secondaryCtaBgColor ? content.secondaryCtaBgColor : null;
+    model.secondaryBgHoverColor = content.secondaryCtaBgColorOnHover ? content.secondaryCtaBgColorOnHover : null;
     model.secondaryLinkUrls = Json.parse(content.secondaryCtaLinkUrls).links || [];
-    model.backGroundColor = content.backGroundColor;
+    model.backGroundColor = content.backGroundColor ? content.backGroundColor : null;
 
     // instruct 24 hours relative pagecache
     var expires = new Date();
