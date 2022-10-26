@@ -8,7 +8,7 @@
             </a>
         </div>
         <div class="col-12 col-md-7 mx-auto register-form">
-            <div class="registration-heading bxsh-bottom d-flex align-items-center">
+            <div class="registration-heading bxsh-bottom d-flex">
                 <h2>${Resource.msg('page.heading.registration','registration',null)}</h2>
                 <span>${Resource.msg('label.required.fields','forms',null)}</span>
             </div>
