@@ -1,3 +1,11 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isif condition="${pdict.primaryWayFinderTitle}">
+    <div class="way-finder-title text-center py-2">
+        <h4>
+            <isprint value="${pdict.primaryWayFinderTitle}" encoding="off" />
+        </h4>
+    </div>
+</isif>
 <div class="photo-tile-container way-finder-block-6 br-version ">
     <div class="row m-0">
         <isloop items="${pdict.items}" var="item" >

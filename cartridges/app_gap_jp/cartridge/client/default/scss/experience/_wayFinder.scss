@@ -126,7 +126,7 @@
         a {
             text-decoration: none;
 
-            @include media-breakpoint-up(lg) {
+            @include media-breakpoint-down(lg) {
                 font-size: rem-calc(14);
                 line-height: rem-calc(20);
             }
