@@ -22,7 +22,9 @@
                 value="${pdict.order.billing.billingAddress.address && pdict.order.billing.billingAddress.address.lastName ? pdict.order.billing.billingAddress.address.lastName : ''}"
                 <isprint value=${billingFields.lastName.attributes} encoding="off"/>
                 autocomplete="family-name"
-                placeholder="${Resource.msg('field.billing.address.last.name','address',null)}">
+                placeholder="${Resource.msg('field.billing.address.last.name','address',null)}"
+                data-missing-error="${Resource.msg('address.lastname.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label" for="billingLastName">${Resource.msg('field.billing.address.last.name','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -37,7 +39,9 @@
                 "
                 <isprint value=${billingFields.firstName.attributes} encoding="off"/>
                 autocomplete="given-name"
-                placeholder="${Resource.msg('field.billing.address.first.name','address',null)}" >
+                placeholder="${Resource.msg('field.billing.address.first.name','address',null)}"
+                data-missing-error="${Resource.msg('address.firstname.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label" for="billingFirstName">${Resource.msg('field.billing.address.first.name','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -63,7 +67,7 @@
                 aria-describedby="${lineItem ? lineItem.UUID : 'default'}Country"
                 readonly
                 value="${defaultCountryCode}"
-                >
+                data-missing-error="${Resource.msg('address.country.missing', 'forms', null)}">
         </div>
     </div>
     <div class="col-sm-12 full-input">
@@ -80,7 +84,10 @@
                 "
                 <isprint value=${billingFields.postalCode.attributes} encoding="off"/>
                 autocomplete="billing postal-code"
-                placeholder="${Resource.msg('field.billing.address.zip.code','address',null)}">
+                placeholder="${Resource.msg('field.billing.address.zip.code','address',null)}"
+                data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
             <label class="form-control-label" for="billingZipCode">${Resource.msg('field.billing.address.zip.code','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -99,6 +106,8 @@
                 <isprint value=${billingFields.states.stateCode.attributes} encoding="off"/>
                 autocomplete="billing address-level1"
                 aria-describedby="${lineItem ? lineItem.UUID : 'default'}State"
+                data-missing-error="${Resource.msg('error.message.prefecture.required', 'forms', null)}"
+                data-value-error="${Resource.msg('address.state.missing', 'forms', null)}"
             >
                 <isloop items=${billingFields.states.stateCode.options} var="state">
                     <option id="${state.id}" value="${state.htmlValue}"
@@ -136,7 +145,9 @@
                 "
                 <isprint value=${billingFields.city.attributes} encoding="off"/>
                 placeholder="${Resource.msg('field.billing.address.city','address',null)}"
-                autocomplete="billing address-level2">
+                autocomplete="billing address-level2"
+                data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between2and50', 'forms', null)}">
             <label class="form-control-label" for="billingAddressCity">${Resource.msg('field.billing.address.city','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -154,7 +165,9 @@
                     : ''}
                 "
                 <isprint value=${billingFields.address1.attributes} encoding="off"/>
-                autocomplete="billing address-line1">
+                autocomplete="billing address-line1"
+                data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
             <label class="form-control-label" for="billingAddressOne">${Resource.msg('field.billing.address.one','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -176,7 +189,9 @@
                     : ''}
                 "
                 <isprint value=${billingFields.address2.attributes} encoding="off"/>
-                autocomplete="billing address-line2">
+                autocomplete="billing address-line2"
+                data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
             <label class="form-control-label" for="billingAddressTwo">${Resource.msg('field.billing.address.two','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -211,7 +226,10 @@
                 "
                 <isprint value=${billingFields.phone.attributes} encoding="off"/>
                 aria-describedby="phoneInvalidMessage"
-                placeholder="${Resource.msg('field.customer.phone.number','checkout',null)}" >
+                placeholder="${Resource.msg('field.customer.phone.number','checkout',null)}"
+                data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between10and20', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}">
             <label class="form-control-label" for="phoneNumber">${Resource.msg('field.customer.phone.number','checkout',null)}</label>
             <div class="invalid-feedback" id="phoneInvalidMessage"></div>
         </div>

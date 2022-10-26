@@ -29,7 +29,9 @@
                 >
             <input type="text" autofocus class="form-control shippingLastName" id="shippingLastName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}LastName"
                 placeholder="${shippingAddress && shippingAddress.lastName ? shippingAddress.lastName : Resource.msg('field.shipping.address.last.name','address',null)}" <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
-                autocomplete="shipping family-name">
+                autocomplete="shipping family-name"
+                data-missing-error="${Resource.msg('address.lastname.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label
                     ${addressFields.lastName.mandatory === true ? 'required' : ''}"
                     for="shippingLastName${lineItem ? lineItem.UUID : 'default'}"
@@ -48,7 +50,9 @@
                 >
             <input type="text" class="form-control shippingFirstName" id="shippingFirstName${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}FirstName"
                 placeholder="${shippingAddress && shippingAddress.firstName ? shippingAddress.firstName : Resource.msg('field.shipping.address.first.name','address',null)}" <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
-                autocomplete="shipping given-name" >
+                autocomplete="shipping given-name"
+                data-missing-error="${Resource.msg('address.firstname.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label" for="shippingFirstName ${lineItem ? lineItem.UUID : 'default'}"  >
                 <isprint value="${Resource.msg('field.shipping.address.first.name','address',null)}" />
             </label>
@@ -72,7 +76,10 @@
                 >
             <input type="text" class="form-control shippingZipCode" id="shippingZipCode${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}ZipCode"
                 placeholder="${shippingAddress && shippingAddress.postalCode ? shippingAddress.postalCode : Resource.msg('field.shipping.address.zip.code','address',null)}" <isprint value="${addressFields.postalCode.attributes}" encoding="off"/>
-                autocomplete="shipping postal-code">
+                autocomplete="shipping postal-code"
+                data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
             <label class="form-control-label" for="shippingZipCode${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.zip.code','address',null)}" />
             </label>
@@ -93,7 +100,9 @@
                 <isprint value=${addressFields.states.stateCode.attributes} encoding="off"/>
                 autocomplete="shipping address-level1"
                 aria-describedby="${lineItem ? lineItem.UUID : 'default'}State"
-                >
+                data-missing-error="${Resource.msg('error.message.prefecture.required', 'forms', null)}"
+                data-value-error="${Resource.msg('address.state.missing', 'forms', null)}"
+            >
                 <isloop items=${addressFields.states.stateCode.options} var="state">
                     <option id="${state.id}" value="${state.htmlValue}" ${state.id===shippingAddress.stateCode ? 'selected' : ''}>
                         <isprint value="${state.label}" />
@@ -118,7 +127,9 @@
                 >
             <input type="text" class="form-control shippingAddressCity" id="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}City"
                 placeholder="${shippingAddress && shippingAddress.city ? shippingAddress.city : Resource.msg('field.shipping.address.city','address',null)}" <isprint value="${addressFields.city.attributes}" encoding="off"/>
-                autocomplete="shipping address-level2">
+                autocomplete="shipping address-level2"
+                data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between2and50', 'forms', null)}">
             <label class="form-control-label" for="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}">
                 ${Resource.msg('field.shipping.address.city','address',null)}
             </label>
@@ -137,7 +148,9 @@
                 >
             <input type="text" class="form-control shippingAddressOne form-field-address form-field-address-one" id="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine1"
                 placeholder="${Resource.msg("field.shipping.address.one", "address", "")}" <isprint value="${addressFields.address1.attributes}" encoding="off"/>
-                autocomplete="shipping address-line1">
+                autocomplete="shipping address-line1"
+                data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
             <label class="form-control-label form-label-address" for="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.one','address',null)}" />
             </label>
@@ -156,7 +169,9 @@
                 >
             <input type="text" class="form-control shippingAddressTwo shipping-address-two form-field-address" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
                 placeholder="${Resource.msg("field.address2.placeholder", "address", "")}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
-                autocomplete="shipping address-line2">
+                autocomplete="shipping address-line2"
+                data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
             <label class="form-control-label form-label-address form-label-address-second" for="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.two','address', null)}" />
             </label>
@@ -181,7 +196,7 @@
                 aria-describedby="${lineItem ? lineItem.UUID : 'default'}Country"
                 readonly
                 value="${defaultCountryCode}"
-                >
+                data-missing-error="${Resource.msg('address.country.missing', 'forms', null)}">
             <label class="form-control-label" for="shippingCountry${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.country','address',null)}" />
             </label>
@@ -200,7 +215,10 @@
                 >
             <input type="tel" class="form-control shippingPhoneNumber" id="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}TelephoneNumber"
                 placeholder="${shippingAddress && shippingAddress.phone ? shippingAddress.phone : Resource.msg('field.shipping.address.phone','address',null)}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
-                autocomplete="shipping tel">
+                autocomplete="shipping tel"
+                data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between10and20', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}">
             <label class="form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.phone','address',null)}" />
             </label>
