@@ -122,7 +122,7 @@
     <isif condition="${pdict.productSearch.productIds.length > 0}">
         <isif condition="${!pdict.productSearch.isCategorySearch && require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
             <iscomment> Product carousel on search result page for GAP only </iscomment>
-            <isslot id="noresult-recommendations-gap" description="Slot above the site header" context="global" />
+            <isslot id="search-results-recommendations-gap" description="Slot above the site header" context="global" />
         </isif>
     </isif>
 </div>
