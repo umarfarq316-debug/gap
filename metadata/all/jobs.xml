@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
-    <job job-id="PRODUCT_CATEGORY_ASSIGNATION_JP" priority="0">
-        <description>Assigning online category ids of the products to the assignedCategoryIds custom attribute</description>
+    <job job-id="ProductAssignedCategoriesFilterUpdate" priority="0">
+        <description>Assigning online category ids of the products to the assignedCategoryIds custom attributeat product level for search refinements</description>
         <parameters/>
         <flow>
             <context site-id="ShopJP"/>
