@@ -7,13 +7,30 @@ function getSizeWithLength(variationModel) {
     var sizeVariationAttributeLength = variationModel.getProductVariationAttribute("size2");
     var selectedSize = sizeVariationAttribute ? variationModel.getSelectedValue(sizeVariationAttribute) : null;
     var selectedSizeLength = sizeVariationAttributeLength ? variationModel.getSelectedValue(sizeVariationAttributeLength) : null;
+    var sizeFilteredValue = selectedSize ? (selectedSize.displayValue).replace(/ /g, "").toLowerCase() : null;
+    var lengthFilteredValue = selectedSizeLength ? (selectedSizeLength.displayValue).replace(/ /g, "").toLowerCase() : null;
+    var sizeCheck = sizeFilteredValue ? (sizeFilteredValue.match(/notapplicable|noapplicable/g) ? null : selectedSize.displayValue) : null;
+    var lengthCheck = lengthFilteredValue ? (lengthFilteredValue.match(/notapplicable|noapplicable/g) ? null : selectedSizeLength.displayValue) : null;
+    selectedSize = sizeCheck;
+    selectedSizeLength = lengthCheck;
 
     //Concatenating values of Waist and Length to display inline
     if (selectedSizeLength !== null && selectedSize !== null) {
-        return selectedSize.displayValue + " " + selectedSizeLength.displayValue;
+        return selectedSize + " " + selectedSizeLength;
     }
 
-    return selectedSize ? selectedSize.displayValue : null;
+    //Returning only size2 if size is not applicable
+    if (selectedSize == null && selectedSizeLength != null) {
+        return selectedSizeLength;
+    }
+
+    //Returning only size if size2 is not applicable
+    if (selectedSize != null && selectedSizeLength == null) {
+        return selectedSize;
+    }
+
+    //Returns default value or null is nothing is applicable
+    return selectedSize ? selectedSize : null;
 }
 
 module.exports = function (object, variationModel, config) {
