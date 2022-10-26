@@ -10,6 +10,7 @@ var Resource = require("dw/web/Resource");
 
 // Helper function to get the marketing flags and organize them by the position number
 function getMarketingFlags(product) {
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var LinkedHashSet = require("dw/util/LinkedHashSet");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
@@ -20,7 +21,7 @@ function getMarketingFlags(product) {
     var brand = BrandHelper.getActiveBrandId();
 
     if (flagConfig !== null) {
-        var flagObject = JSON.parse(flagConfig);
+        var flagObject = JSONHelper.parse(flagConfig);
         var keys = Object.keys(flagObject);
         for (var i= 0; i < keys.length; i++) {
             var key = keys[i];
