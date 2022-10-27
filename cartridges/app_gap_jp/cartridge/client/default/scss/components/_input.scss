@@ -118,7 +118,7 @@ textarea {
 
         .checkout-page & { 
             background-position: 95%;
-            padding-right: rem-calc(40);
+            padding-right: rem-calc(40) !important;
         }
     }
 }

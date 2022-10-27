@@ -274,6 +274,10 @@
         color: $davy;
     }
 
+    .billingAddressTwo.form-control, .shipping-address-two { // stylelint-disable-line
+        padding: rem-calc(11 16) !important;
+    }
+
     .saved-payment-custom-control-label {
         display: none;
     }

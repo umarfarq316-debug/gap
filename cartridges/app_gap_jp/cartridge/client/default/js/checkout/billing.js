@@ -373,7 +373,7 @@ module.exports = {
         $(document).on("click", ".saved-payment-instrument", function (e) {
             e.preventDefault();
 
-            $(".saved-payment-security-code").val("");
+            $(this).not(".selected-payment").find(".saved-payment-security-code").val("");
             $(".saved-payment-instrument").removeClass("selected-payment");
             $(this).addClass("selected-payment");
             $(".saved-payment-instrument .card-image").removeClass("checkout-hidden");

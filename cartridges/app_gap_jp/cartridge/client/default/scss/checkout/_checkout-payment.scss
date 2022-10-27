@@ -263,6 +263,13 @@
             background-color: transparent;
             font-weight: 400;
         }
+
+        &:focus,
+        &:active {
+            &::placeholder {
+                color: $white;
+            }
+        }
     }
 }
 
@@ -349,6 +356,7 @@
 
     + .invalid-feedback {
         position: absolute;
-        top: rem-calc(33);
+        top: rem-calc(40);
+        left: rem-calc(8);
     }
 }

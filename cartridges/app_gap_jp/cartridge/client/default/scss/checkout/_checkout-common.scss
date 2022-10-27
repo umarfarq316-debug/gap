@@ -530,7 +530,8 @@
         }
     }
 
-    .next-step-button {
+    .next-step-button,
+    .next-step-second {
         @include media-breakpoint-down(lg) {
             margin: rem-calc(0 16 16);
 
@@ -541,6 +542,14 @@
 
         .btn {
             padding: rem-calc(11 16);
+            height: rem-calc(48);
+        }
+    }
+
+    .validate-shipping-address {
+        .btn {
+            padding: rem-calc(11 16);
+            height: rem-calc(48);
         }
     }
 

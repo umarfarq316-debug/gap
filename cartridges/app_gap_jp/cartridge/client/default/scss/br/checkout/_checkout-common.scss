@@ -1,0 +1,11 @@
+.checkout-page {
+    form {
+        .form-control {
+            padding: rem-calc(11 16) !important;
+        }
+
+        select.form-control {
+            height: auto;
+        }
+    }
+}

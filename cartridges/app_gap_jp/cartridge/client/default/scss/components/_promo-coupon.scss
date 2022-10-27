@@ -60,12 +60,13 @@
         line-height: rem-calc(24);
         letter-spacing: 0.02em;
         color: $white;
+        word-break: keep-all;
         z-index: 1;
     }
 
     .coupon-code-field {
         padding: rem-calc(8 16);
-        height: rem-calc(40);
+        height: rem-calc(40) !important;
         background: $white;
 
         &:not(:invalid) {

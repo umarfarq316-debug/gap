@@ -1,5 +1,7 @@
 "use strict";
 
+var toolTip = require("../components/toolTip");
+
 /**
  * @module components/address
  * @description This module contains the logic for the address form.
@@ -126,6 +128,7 @@ module.exports = {
                 displayOrHideCheckoutNextButton(false);
                 $(".save-address-error").empty();
                 $("#billingState").attr("required", "required");
+                toolTip.tooltipFunctionality();
             }
         );
     },
