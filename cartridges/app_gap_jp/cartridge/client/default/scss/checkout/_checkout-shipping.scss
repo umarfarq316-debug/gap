@@ -263,7 +263,7 @@
             }
 
             ~ .invalid-feedback {
-                padding: 0;
+                font-weight: 400;
             }
         }
 
@@ -286,7 +286,7 @@
             height: rem-calc(48);
 
             ~ .invalid-feedback {
-                padding: 0;
+                font-weight: 400;
             }
 
             &.is-invalid {
