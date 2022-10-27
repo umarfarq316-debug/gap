@@ -10,7 +10,7 @@
     <span class="text-center">
         <a
             id="password-reset"
-            class="d-block mb-1 mb-lg-2 password-reset"
+            class="d-inline-block mb-1 mb-lg-2 password-reset"
             title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
             data-bs-toggle="modal"
             href="${URLUtils.url('Account-PasswordResetDialogForm')}"
