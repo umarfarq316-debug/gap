@@ -20,7 +20,7 @@ module.exports.render = function (context, modelIn) {
 
     // assemble component configuration in serializable manner
     var serializableModel = {
-        productID: context.content.product.ID,
+        productID: context.content && context.content.product ? context.content.product.ID : null,
         pview: "tile",
         display: {
             swatches: true,

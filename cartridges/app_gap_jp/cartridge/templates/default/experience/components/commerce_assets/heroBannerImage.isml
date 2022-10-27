@@ -4,7 +4,7 @@
         <isif condition="${pdict.imageDesktop} ">
             <a href="${pdict.CTALink1}">
                 <picture class="d-block w-100 position-relative">
-                    <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
+                    <source srcset="${pdict.imageDesktop.src ? pdict.imageDesktop.src.desktop : ''}" media="(min-width: 1024px)" />
                     <img
                         class="image-fluid w-100 bnr-image"
                         src="${pdict.imageMobile.src.mobile}"
