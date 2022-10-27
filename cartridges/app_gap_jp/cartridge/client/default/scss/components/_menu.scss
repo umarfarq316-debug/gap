@@ -109,6 +109,11 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
     .menu-group {
         flex: 0 0 100%;
+
+        @include media-breakpoint-down(lg) {
+            position: relative;
+            overflow-y: scroll;
+        }
     }
 
     li > .close-menu {
@@ -322,6 +327,10 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             .non-clickable-category {
                 cursor: default;
             }
+        }
+
+        &.nav-subcategory {
+            box-shadow: none;
         }
 
         &.logo-item {
