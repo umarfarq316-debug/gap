@@ -87,7 +87,7 @@
                 </div>
                 <div class="col-auto main-menu navbar-toggleable-lg menu-toggleable-left multilevel-dropdown d-none d-lg-flex" id="sg-navbar-collapse">
                     <nav class="header-nav">
-                        <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu', 'brand', (session.custom.brand || Resource.msg('global.brand.gap', 'common', null)))}"/>
+                        <isinclude url="${brandHelper.getBrandSpecificURL('Page-IncludeHeaderMenu')}"/>
                     </nav>
                 </div>
                 <button role="button" class="js-button-close link position-fixed btn-close-placeholder">
@@ -97,8 +97,7 @@
         </div>
     </div>
 
-    <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu', 'mobileHeader', true, 'brand', (session.custom.brand || Resource.msg('global.brand.gap', 'common', null)))}"/>
-
+    <isinclude url="${brandHelper.getBrandSpecificURL('Page-IncludeHeaderMenu').append('mobileHeader', true)}"/>
 </header>
 
 <div class="top-banner-section">

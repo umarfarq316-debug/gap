@@ -70,12 +70,12 @@
         <enabled-flag>true</enabled-flag>
         <content>
             <products>
-                <product product-id="000102168"/>
-                <product product-id="000390037"/>
-                <product product-id="000869631"/>
-                <product product-id="000102168"/>
-                <product product-id="000390037"/>
-                <product product-id="000869631"/>
+                <product product-id="485811006"/>
+                <product product-id="414373036"/>
+                <product product-id="414373036"/>
+                <product product-id="475415016"/>
+                <product product-id="485530016"/>
+                <product product-id="475763006"/>
             </products>
         </content>
         <custom-attributes>
@@ -90,12 +90,12 @@
         <enabled-flag>true</enabled-flag>
         <content>
             <products>
-                <product product-id="000466714RF15-18917"/>
-                <product product-id="000309533RS14-15201"/>
-                <product product-id="000784933H114-17810"/>
-                <product product-id="000310070H114-17810"/>
-                <product product-id="000744970B020-20237"/>
-                <product product-id="000784933HO12-18518"/>
+                <product product-id="485811006"/>
+                <product product-id="414373036"/>
+                <product product-id="414373036"/>
+                <product product-id="475415016"/>
+                <product product-id="485530016"/>
+                <product product-id="475763006"/>
             </products>
         </content>
         <custom-attributes>

@@ -103,6 +103,17 @@ function setBrandInPageDesigner(context) {
     setBrandWithRequestHost();
 }
 
+function getBrandSpecificURL(endpoint) {
+    var Site = require("dw/system/Site");
+
+    if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
+        return URLUtils.url(endpoint);
+    } else {
+        var activeBrand = getActiveBrandId();
+        return URLUtils.url(endpoint, "brand", activeBrand);
+    }
+}
+
 module.exports = {
     getActiveBrandId: getActiveBrandId,
     getResourceMsg: getResourceMsg,
@@ -114,5 +125,6 @@ module.exports = {
     getContentId: getContentId,
     getPageId: getPageId,
     setBrandInPageDesigner: setBrandInPageDesigner,
-    setBrandWithRequestHost: setBrandWithRequestHost
+    setBrandWithRequestHost: setBrandWithRequestHost,
+    getBrandSpecificURL: getBrandSpecificURL
 };

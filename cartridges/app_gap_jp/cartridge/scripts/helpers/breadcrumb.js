@@ -13,7 +13,7 @@ function getBreadcrumbList(cgid) {
     var currentCategory = CatalogMgr.getCategory(cgid);
     var category = currentCategory && currentCategory.online ? currentCategory : null;
     var breadcrumbCategories = [];
-    var breadcrumbCategoriesLinks = []; 
+    var breadcrumbCategoriesLinks = [];
     while (category && category.ID !== "root") {
         breadcrumbCategories.push(category.getDisplayName() || category.ID);
         breadcrumbCategoriesLinks.push(URLUtils.url("Search-Show", "cgid", category.ID));
@@ -39,7 +39,6 @@ function getBreadcrumbList(cgid) {
 
 function getContactUsBreadcrumbs() {
     var Resource = require("dw/web/Resource");
-    var URLUtils = require("dw/web/URLUtils");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var breadcrumbs = [];
 
@@ -50,7 +49,7 @@ function getContactUsBreadcrumbs() {
 
     breadcrumbs.push({
         htmlValue: Resource.msg("breadcrumb.home", "breadcrumbs", null),
-        url: URLUtils.url("Home-Show", "brand", brandHelper.getActiveBrandId())
+        url: brandHelper.getBrandSpecificURL("Home-Show")
     });
 
     return breadcrumbs;

@@ -15,17 +15,6 @@
             <isinclude template="reporting/reportingUrls" />
         </isif>
 
-        <div class="cart-error-messaging cart-error">
-            <isif condition="${pdict.valid && pdict.valid.error && pdict.items.length !== 0}">
-                <div class="alert alert-danger alert-dismissible valid-cart-error fade show" role="alert">
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <isprint value="${pdict.valid.message}"/>
-                </div>
-            </isif>
-        </div>
-
         <isinclude template="cart/components/cartTitle" />
 
         <isif condition="${pdict.items.length === 0}">
@@ -62,7 +51,7 @@
                         </div>
                     </div>
                     <div class="continue-shopping-main d-lg-none">
-                        <a href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}"
+                        <a href="${brandHelper.getBrandSpecificURL('Home-Show')}"
                             class="continue-shopping" role="button"
                         >
                             <isprint value="${Resource.msg("cart.continue.shopping", "cart", null)}"/>

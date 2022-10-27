@@ -11,7 +11,7 @@
         </div>
         <iscomment> continue shopping link </iscomment>
         <div class="continue-shopping-btn">
-            <a class="continue-shopping-link" href="${URLUtils.url('Home-Show', 'brand', brandHelper.getActiveBrandId())}" title="${Resource.msg('link.continue.shopping', 'cart', null)}">
+            <a class="continue-shopping-link" href="${brandHelper.getBrandSpecificURL('Home-Show')}" title="${Resource.msg('link.continue.shopping', 'cart', null)}">
                 <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" />
             </a>
         </div>

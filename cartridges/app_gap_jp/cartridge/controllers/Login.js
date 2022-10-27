@@ -88,6 +88,7 @@ server.replace(
  */
 server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent, function (req, res, next) {
     var Resource = require("dw/web/Resource");
+    var Site = require("dw/system/Site");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var oauthProvider = req.querystring.oauthProvider;
 
@@ -98,7 +99,10 @@ server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent
         if (result) { // checks if external login iframe url available and renders iframe.
             var activeBrandID = brandHelper.getActiveBrandId() || Resource.msg("global.brand.gap", "common", null);
 
-            result.location = result.location + "&brand=" + activeBrandID;
+            if (!Site.current.preferences.custom.enableBrandSwitchByHostname) {
+                result.location = result.location + "&brand=" + activeBrandID;
+            }
+
             res.redirect(result.location);
 
             return next();
@@ -333,24 +337,15 @@ server.post("OAuthGuestReentry", function (req, res, next) {
  * @param {serverfunction} - post
  */
 server.replace("Logout", function (req, res, next) {
-    var URLUtils = require("dw/web/URLUtils");
     var CustomerMgr = require("dw/customer/CustomerMgr");
     var auth = require("*/cartridge/scripts/login/auth");
-    var Site = require("dw/system/Site");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
-
-    var enableBrandSwitchByHostname = Site.current.preferences.custom.enableBrandSwitchByHostname;
-    var activeBrand = brandHelper.getActiveBrandId();
 
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
     CustomerMgr.logoutCustomer(false);
 
-    if (enableBrandSwitchByHostname) {
-        res.redirect(URLUtils.url("Home-Show"));
-    } else {
-        res.redirect(URLUtils.url("Home-Show", "brand", activeBrand));
-    }
+    res.redirect(brandHelper.getBrandSpecificURL("Home-Show"));
 
     return next();
 });

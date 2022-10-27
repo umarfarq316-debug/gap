@@ -11,7 +11,7 @@
                 <isprint value="${Resource.msg("checkout.header.bag","common",null)}" encoding="on" />
             </a>
             <div class="col-auto header-logo">
-                <a class="site-logo" href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
+                <a class="site-logo" href="${brandHelper.getBrandSpecificURL('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
                     <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" class="dark" alt="${storeName}" />
                 </a>
             </div>

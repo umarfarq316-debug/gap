@@ -1,4 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+
 <isif condition="${!pdict.mobileHeader}">
     <nav class="navbar navbar-expand-lg bg-inverse col-12">
         <div class="close-menu clearfix d-none">
@@ -33,7 +35,7 @@
                         </isif>
                     </isloop>
                 </isif>
-                <isinclude url="${URLUtils.url('Account-Header', 'mobile', true, 'brand', session.custom.brand)}" />
+                <isinclude url="${brandHelper.getBrandSpecificURL('Account-Header').append('mobile', true)}" />
                 <isinclude url="${URLUtils.url('Page-Locale', 'mobile', true)}" />
             </ul>
         </div>

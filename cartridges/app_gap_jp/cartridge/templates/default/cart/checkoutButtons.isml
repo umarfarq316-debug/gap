@@ -7,10 +7,9 @@
 </div>
 
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
-<isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
 
 <div class="mb-sm-3">
-    <a href="${URLUtils.url('Home-Show', 'brand', activeBrandID)}"
+    <a href="${brandHelper.getBrandSpecificURL('Home-Show')}"
         class="btn btn-primary btn-block checkout-btn" role="button"
         >
         ${Resource.msg('link.continue.shopping', 'cart', null)}
