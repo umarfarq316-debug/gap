@@ -30,6 +30,12 @@
             margin-bottom: rem-calc(20);
         }
     }
+
+    .html-slot-container {
+        @include media-breakpoint-down(lg) {
+            padding-left: rem-calc(16);
+        }        
+    }
 }
 
 .container {
