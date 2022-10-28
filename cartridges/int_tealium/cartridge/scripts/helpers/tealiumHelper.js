@@ -13,6 +13,7 @@ var Money = require("dw/value/Money");
 var MessageDigest = require("dw/crypto/MessageDigest");
 var Bytes = require("dw/util/Bytes");
 var Encoding = require("dw/crypto/Encoding");
+var Resource = require("dw/web/Resource");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
@@ -347,6 +348,7 @@ function buildDataLayer(httpParameterMap) {
     var category;
     var productCategory;
     var productBrand;
+    var pageTitle;
 
     try {
         var brandPreferences = preferences.getBrandValueFromJson("brandSpecificTealiumPreferences");
@@ -356,6 +358,7 @@ function buildDataLayer(httpParameterMap) {
         dl.page_type = "" + enc(httpParameterMap.pagecontexttype);
         dl.sfcc = "true";
 
+        pageTitle = (httpParameterMap.pagecontexttitle && httpParameterMap.pagecontexttitle.value !== "null") ? ("" + enc(httpParameterMap.pagecontexttitle)) : dl.page_type;
         // Setting to null when value is an empty string
         productId = "" + httpParameterMap.productid.value || null;
         pageCategoryId = "" + httpParameterMap.pagecgid.value || null;
@@ -370,7 +373,11 @@ function buildDataLayer(httpParameterMap) {
         if (dl.page_type === "Profile") {
             dl.page_name = dl.page_name + ":" + dl.page_type;
             dl.channel = brandCode + ":profile";
-            // dl.event_name = "";
+        }
+
+        if (dl.page_type === "Error_Page") {
+            dl.page_name = dl.page_name + ":" + pageTitle;
+            dl.channel = brandCode + ":" + pageTitle;
         }
 
         // cookies
@@ -587,6 +594,8 @@ function buildDataLayer(httpParameterMap) {
 
         if (httpParameterMap.error_message && httpParameterMap.error_message.value) {
             dl.error_message = httpParameterMap.error_message.value;
+        } else if (dl.page_type === "Error_Page") {
+            dl.error_message = Resource.msg("page.not.found.error", "error", null);
         } else {
             dl.error_message = "";
         }

@@ -38,7 +38,9 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
 
     if (!(showProductPageHelperResult.product.online && showProductPageHelperResult.orderable) && productType !== "set" && productType !== "bundle") {
         res.setStatusCode(404);
-        res.render("error/notFound");
+        res.render("error/notFound", {
+            pageType: "Product"
+        });
     } else {
         var pageLookupResult = productHelper.getPageDesignerProductPage(showProductPageHelperResult.product);
 
@@ -178,4 +180,5 @@ server.get("GetUpdatedChart", function (req, res, next) {
     res.render("product/components/sizeguidechartdetails", model);
     next();
 });
+
 module.exports = server.exports();

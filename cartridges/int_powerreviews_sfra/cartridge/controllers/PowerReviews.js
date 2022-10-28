@@ -10,7 +10,9 @@ server.get("WriteReviewPage", function (req, res, next) {
 
     if (!libPR.getOnlineStatus()) {
         res.setStatusCode(404);
-        res.render("error/notFound");
+        res.render("error/notFound", {
+            pageType: "PowerReviews"
+        });
         next();
     } else {
         if (!req.currentCustomer.raw.registered && libPR.getLoginRequired()) {
@@ -41,7 +43,9 @@ server.get("Analytics.js", function (req, res, next) {
 
     if (!libPR.getOnlineStatus() || !order) {
         res.setStatusCode(404);
-        res.render("error/notFound");
+        res.render("error/notFound", {
+            pageType: "PowerReviews"
+        });
         next();
     } else {
         var orderItems = [];

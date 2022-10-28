@@ -1,6 +1,14 @@
 <isdecorate template="common/layout/page">
     <isinclude template="/components/modules" sf-toolkit="off" />
 
+    <isscript>
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: pdict.pageType || "Error_Page",
+            type: "Error_Page",
+            ns: "Error_Page"
+        };
+    </isscript>
+
     <div class="page-not-found-container">
         <div class="page-not-found-header">
             <div class="slant-down error-hero">

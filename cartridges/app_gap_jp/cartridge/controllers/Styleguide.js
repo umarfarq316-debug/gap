@@ -7,7 +7,9 @@ server.get("Show", function (req, res, next) {
 
     if (system.getInstanceType() === system.PRODUCTION_SYSTEM) {
         res.setStatusCode(404);
-        res.render("error/notFound");
+        res.render("error/notFound", {
+            pageType: "Styleguide"
+        });
     } else {
         const viewData = res.getViewData();
         const template = "/styleguide/styleguide";

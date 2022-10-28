@@ -50,4 +50,14 @@ server.replace("Show", consentTracking.consent, cache.applyDefaultCache, functio
     next();
 }, pageMetaData.computedPageMetaData);
 
+server.replace("ErrorNotFound", function (req, res, next) {
+    res.setStatusCode(404);
+
+    res.render("error/notFound", {
+        pageType: "Home"
+    });
+
+    next();
+});
+
 module.exports = server.exports();
