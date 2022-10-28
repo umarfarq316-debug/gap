@@ -96,22 +96,22 @@ is not recommended as it may interfere with expected server behavior.
                     </div>
                     
                     <div class="ping-row">
-                        <div class="field-wrapper">
+                        <div class="field-wrapper required">
                             <input id="username" name="$name" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, "usernameTitle")" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
                             <label for="pingLoginEmail">
-                                <span>$templateMessages.getMessage($messageKeyPrefix, "usernameTitle")</span>
+                                <span>メールアドレス</span>
                             </label>
-                            <div class="error-message" style="display: none;">Please enter a valid email address.</div>
+                            <div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div>
                         </div>
                     </div>
 
                     <div class="ping-row">
-                        <div class="field-wrapper">
+                        <div class="field-wrapper required">
                             <input id="password" name="$pass" required placeholder="$templateMessages.getMessage($messageKeyPrefix, "passwordTitle")" type="password" onKeyPress="return postOnReturn(event)" />
                             <label for="pingLoginPassword">
-                                <span>$templateMessages.getMessage($messageKeyPrefix, "passwordTitle")</span>
+                                <span>パスワード</span>
                             </label>
-                            <div class="error-message" style="display: none;">Please fill out this field.</div>
+                            <div class="error-message" style="display: none;">こちらの項目に入力してください。</div>
                         </div>
                     </div>
 
@@ -120,7 +120,7 @@ is not recommended as it may interfere with expected server behavior.
                         <input type="hidden" name="$cancel" value=""/>
 
                         <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "signInButtonTitle")">
-                            $templateMessages.getMessage($messageKeyPrefix, "signInButtonTitle")
+                            ログイン
                         </button>
                     </div><!-- .ping-buttons -->
 

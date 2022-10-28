@@ -19,8 +19,13 @@ function checkFromValid (form) {
 }
 
 $(document).ready(function() {
-    if ($.urlParam("brand")) {
-        $("body").addClass($.urlParam("brand"));
+    var brand = $.urlParam("brand");
+    if (brand) {
+        $("body").addClass(brand);
+        if ($("form").length) {
+            var url = $("form").attr("action") + "?brand=" + brand;
+            $("form").attr("action", url);
+        }
     }
 
     $(".ping-button").on("click", function () {

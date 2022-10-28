@@ -15,7 +15,7 @@
     <script src="assets/scripts/ecom-jp-script.js"></script>
 </head>
 
-<body style="margin: 0px !important;" onload="onErrorMessage();">
+<body onload="onErrorMessage();">
 
 <div class="ping-container ping-signin login-template">
     <div class="ping-header">
@@ -31,10 +31,10 @@
                     #end
                 </div>
 				<div class="ping-row">
-					<div class="field-wrapper">
+					<div class="field-wrapper required">
 						<input type="email" id="email" name="email" size="36" required autocorrect="off" autocapitalize="off" placeholder="$templateMessages.getMessage($messageKeyPrefix, "email")" onKeyPress="return postOnReturn(event)" onfocusout="phChange()" onfocus="phColorChange()"/>
-						<label for="pingGuestLoginEmail"><span>Email Address</span></label>
-						<div class="error-message" style="display: none;">Please enter a valid email address.</div> 
+						<label for="pingGuestLoginEmail"><span>メールアドレス</span></label>
+						<div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div> 
 					</div>
 				</div>
 
@@ -43,7 +43,7 @@
                     <input type="hidden" name="adapterState" value="email" />
 
                     <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "buttonsubmit")">
-                    	Continue
+                    	お届け先の指定に進む
 					</button>
                 </div>
             </form>

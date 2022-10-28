@@ -92,8 +92,12 @@
     color: inherit;
     font-size: 12px;
     line-height: 16px;
-    top: -8px;
     padding: 0 4px;
+    top: -8px;
+}
+.field-wrapper.required label::after {
+    content: "*";
+    display: inline-block;
 }
 .field-wrapper .bar {
     display: none;
