@@ -136,10 +136,10 @@
                         >
                     <input type="text" class="form-control" id="address1"
                         <isprint value="${pdict.addressForm.address1.attributes}" encoding="off" />
-                        placeholder="${pdict.addressForm.address1.label}"
+                        placeholder="${Resource.msg("field.address1.placeholder", "address", null)}"
                         autocomplete="address-line1">
                     <label class="form-control-label" for="address1">
-                        <isprint value="${pdict.addressForm.address1.label}" encoding="off" />
+                        <isprint value="${Resource.msg('field.billing.address.one','address',null)}" encoding="off" />
                     </label>
                     <div class="invalid-feedback"></div>
                 </div>
