@@ -184,6 +184,7 @@ module.exports = {
                 // Hide Address selector Div
                 $(".addressSelector:not(.billingState)").hide();
                 $("#billingLabel").hide();
+                $(".js-add-new-address").hide();
             } else {
                 // Handle shipping address case
                 var $newEl = $el.parents("form").find(".addressSelector option[value=new]");

@@ -450,6 +450,7 @@ module.exports = {
                 var $newEl = $el.parents("#dwfrm_billing").find(".addressSelector option[value='"+ $el.attr("shipping-add-uuid")+"']");
                 $newEl.prop("selected", "selected");
                 $newEl.parent().trigger("change");
+                $(".js-add-new-address").show();
                 $(".addressSelector").show();
                 $("#billingLabel").show();
             }

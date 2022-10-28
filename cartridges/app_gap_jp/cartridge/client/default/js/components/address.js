@@ -56,6 +56,7 @@ module.exports = {
         $(document).on("click", ".js-address-validate button", function (e) {
             e.preventDefault();
 
+            $(".js-add-new-address").show();
             // Get the form id and the address validation URL
             var _url = $(this).data("href");
             var $form = $("#" + $(this).data("form-id"));
