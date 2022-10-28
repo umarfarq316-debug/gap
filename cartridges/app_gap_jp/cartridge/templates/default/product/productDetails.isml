@@ -32,14 +32,12 @@
                 </div>
             </div>
 
-            <div class="row product-details-section">
-                <!-- Product Images Carousel -->
-                <isinclude template="product/components/imageCarousel" />
-
-                <div class="col-12 col-lg product-details-block">
-                    <!-- Product Name -->
-                    <div class="product-name-container">
-                        <h1 class="product-name hidden-sm-down">
+            <isset name="visitingBRWithMobileDevice" value="${brandHelper.getActiveBrandId() === "br" && request.httpUserAgent.indexOf("Mobi") > -1}" scope="page"/>
+            <!-- Product Name -->
+            <isif condition="${visitingBRWithMobileDevice}">
+                <div class="row">
+                    <div class="d-md-none col-sm-12">
+                        <h1 class="product-name">
                             <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
                             <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
                                 <isprint value="${pdict.tzaAttributes.h1}"/>
@@ -48,7 +46,26 @@
                             </isif>
                         </h1>
                     </div>
+                </div>
+            </isif>
+            <div class="row product-details-section">
+                <!-- Product Images Carousel -->
+                <isinclude template="product/components/imageCarousel" />
 
+                <div class="col-12 col-lg product-details-block">
+                    <!-- Product Name -->
+                    <isif condition="${!visitingBRWithMobileDevice}">
+                        <div class="product-name-container">
+                            <h1 class="product-name hidden-sm-down">
+                                <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                                <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                                    <isprint value="${pdict.tzaAttributes.h1}"/>
+                                <iselse>
+                                    <isprint value="${product.productName}"/>
+                                </isif>
+                            </h1>
+                        </div>
+                    </isif>
                     <div class="pricing-rating-container">
                         <!-- Prices -->
                         <div class="prices">
