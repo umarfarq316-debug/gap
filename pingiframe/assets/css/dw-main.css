@@ -1,0 +1,254 @@
+/* Eric Meyer's Reset CSS v2.0 - http://cssreset.com */
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video {
+  border: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  margin: 0;
+  padding: 0;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after, q:before, q:after {
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.clearfix {
+  *zoom: 1;
+}
+.clearfix:before, .clearfix:after {
+  content: " ";
+  /* 1 */
+  display: table;
+  /* 2 */
+}
+.clearfix:after {
+  clear: both;
+}
+
+input[type='submit'] {
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+}
+
+input {
+  width: 100%;
+}
+
+.ping-buttons {
+  padding-top: 8px;
+}
+
+.ping-button {
+  width: 100%;
+  max-width: 360px;
+  display: block;
+  box-sizing: border-box;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: all .25s ease-in-out;
+  padding: .5rem;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  font-weight: 700;
+  margin: 0 auto;
+  color: #fff;
+  background-color: #333;
+  border: 2px solid transparent;
+}
+.ping-error {
+  font-size: 0.9375rem;
+  color: #D00000;
+  padding-top: .5rem;
+}
+
+.ping-row {
+  padding: .5rem 0;
+  width: 100%;
+}
+.field-wrapper {
+  position: relative;
+}
+.field-wrapper select ~ label {
+  display: none;
+}
+.field-wrapper select,
+.field-wrapper input {
+  border: 0;
+  border-bottom: 1px solid #666;
+}
+.field-wrapper input {
+  height: 36px;
+  line-height: 36px;
+  background: transparent;
+  color: #666;
+  font-size: 1rem;
+  margin-top: 1rem;
+  padding: 0;  
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.field-wrapper input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.field-wrapper input:focus ~ label {
+  color: #0466CA;
+  font-size: 0.75rem;
+}
+.field-wrapper input ~ label,
+.field-wrapper input ~ .error {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  display: block;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.field-wrapper input ~ .error {
+  font-size: 0.75rem;
+}
+.field-wrapper input.error {
+  border: 1px solid #D00000;
+}
+.field-wrapper input.error ~ label {
+  display: none;
+}
+.field-wrapper input::-webkit-input-placeholder {
+  opacity: 0;
+}
+.field-wrapper input::-moz-placeholder {
+  opacity: 0;
+}
+.field-wrapper input:-ms-input-placeholder {
+  opacity: 0;
+}
+.field-wrapper input::placeholder {
+  opacity: 0;
+}
+.field-wrapper input::-webkit-input-placeholder:not(:focus) {
+  opacity: 1;
+  color: #fff;
+}
+.field-wrapper input::-moz-placeholder:not(:focus) {
+  opacity: 1;
+  color: #fff;
+}
+.field-wrapper input:-ms-input-placeholder:not(:focus) {
+  opacity: 1;
+  color: #fff;
+}
+.field-wrapper input::placeholder:not(:focus) {
+  opacity: 1;
+  color: #fff;
+}
+.field-wrapper input::-webkit-input-placeholder ~ label {
+  top: 1.5rem;
+  text-transform: none;
+}
+.field-wrapper input::-moz-placeholder ~ label {
+  top: 1.5rem;
+  text-transform: none;
+}
+.field-wrapper input:-ms-input-placeholder ~ label {
+  top: 1.5rem;
+  text-transform: none;
+}
+.field-wrapper input::placeholder ~ label {
+  top: 1.5rem;
+  text-transform: none;
+}
+.field-wrapper input:placeholder-shown:not(:focus) ~ label {
+  top: 1.5rem;
+  text-transform: none;
+}
+.field-wrapper input:not(:placeholder-shown) ~ label {
+  font-size: 0.75rem;
+}
+.field-wrapper label {
+  color: #666;
+  transition: 0.2s ease all;
+  -moz-transition: 0.2s ease all;
+  -webkit-transition: 0.2s ease all;
+  text-transform: none;
+  width: 100%;
+}
+.field-wrapper .not-required {
+  right: 0;
+  position: absolute;
+  color: #CCC;
+}
+.field-wrapper .bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  bottom: -1px;
+}
+.field-wrapper .bar:before, .field-wrapper .bar:after {
+  content: '';
+  height: 2px;
+  width: 0;
+  bottom: 1px;
+  position: absolute;
+  background: #0466CA;
+  transition: 0.2s ease all;
+  -moz-transition: 0.2s ease all;
+  -webkit-transition: 0.2s ease all;
+}
+.field-wrapper .bar:before {
+  left: 50%;
+}
+.field-wrapper .bar:after {
+  right: 50%;
+}
+.field-wrapper input:focus ~ .bar:before,
+.field-wrapper input:focus ~ .bar:after {
+  width: 50%;
+}
+.label-inline .field-wrapper {
+  float: left;
+  padding-left: 0;
+  width: auto;
+}
+.label-above .field-wrapper {
+  float: none;
+  padding-left: 0;
+  width: auto;
+}
+
+/* EDGE workaround */
+@supports (-ms-ime-align:auto) {
+  .field-wrapper input ~ label {
+    top: 24px;
+    text-transform: none;
+  }
+  .field-wrapper input:focus ~ label,
+  .field-wrapper input.has-value ~ label {
+    top: -4px;
+    text-transform: uppercase;
+  }
+}

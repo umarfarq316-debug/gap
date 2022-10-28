@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+#*
+The server renders this HTML page in an end-user's browser when
+needed authentication credentials may be obtained via HTTP Basic
+Authentication or an HTML form.
+
+Velocity variables (identified by the $ character) are generated
+at runtime by the server.
+
+The following variables are available on this page, but not used by default:
+
+$entityId       - The entity id (connection id) of the SP Connection used in this SSO transaction
+$connectionName - The name of the SP Connection used in this SSO transaction
+$client_id      - The id of the OAuth client used in this transaction
+
+It is recommended to sanitize the values that are displayed using $escape.escape() for example $escape.escape($client_id).
+
+Change text or formatting as needed. Modifying Velocity statements
+is not recommended as it may interfere with expected server behavior.
+*#
+
+<!-- template name: demandware.html.form.login.template.html -->
+
+#set( $messageKeyPrefix = "html.form.login.template." )
+
+<!-- Configurable default behavior for the Remember Username checkbox -->
+#set ($enableCheckboxByDefault = false)
+#if($rememberUsernameCookieExists)
+    #set ($rememberUsernameChecked = "checked")
+#else
+    #if($enableCheckboxByDefault)
+        <!-- allow the checkbox to be enabled by default -->
+        #set ($rememberUsernameChecked = "checked")
+    #else
+        <!-- set the checkbox to unchecked -->
+        #set ($rememberUsernameChecked = "")
+    #end
+#end
+
+
+
+<html lang="$locale.getLanguage()" dir="ltr">
+<head>
+    <title>$templateMessages.getMessage($messageKeyPrefix, "title")</title>
+    <base href="$PingFedBaseURL"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <link rel="stylesheet" type="text/css" href="assets/css/dw-main.css"/>
+    <link rel="stylesheet" type="text/css" href="assets/css/ecom-jp-style.css"/>
+    <script type='text/javascript' src='//qnajplxtvz-a.akamaihd.net/GA4D28O5Y.js'></script>
+    <script src="assets/scripts/jquery-2.2.0.min.js"></script>
+    <script src="assets/scripts/ecom-jp-script.js"></script>
+</head>
+
+<body>
+    
+    <!-- v6.32 -->
+
+    #*
+    Including transmit module for device profile 
+    *#
+	#if($transmitEnabled)
+        <script src="assets/scripts/xm_api_no_requirejs.js"></script>
+        <script>
+            $(document).ready(function captureTransmitSystem() {
+                var xm = window.tsModules['xm/xm_api'];
+                xm.preCollect();
+                xm.promiseCollectionResults().then(function (receivedCollectionResults) {
+                        document.getElementById('$transmitData').value=JSON.stringify(receivedCollectionResults);
+                });
+            });
+        </script>
+	#end
+	
+	<div class="ping-container ping-signin">
+        
+        <div class="ping-body-container">
+            <div>
+                <form method="POST" action="$url">
+                    <div class="ping-messages">
+
+                        #if($authnMessageKey)
+                            <div class="ping-error">$templateMessages.getMessage($authnMessageKey)</div>
+                        #end
+                        #if($errorMessageKey)
+                            <div class="ping-error">$templateMessages.getMessage($messageKeyPrefix, $errorMessageKey)</div>
+                        #end
+
+                        ## Uncomment below to display any additional server error:
+                        #*
+                        #if($serverError)
+                            <div class="ping-error">$serverError</div>
+                        #end
+                        *#
+                    </div>
+                    
+                    <div class="ping-row">
+                        <div class="field-wrapper">
+                            <input id="username" name="$name" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, "usernameTitle")" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
+                            <label for="pingLoginEmail">
+                                <span>$templateMessages.getMessage($messageKeyPrefix, "usernameTitle")</span>
+                            </label>
+                            <div class="error-message" style="display: none;">Please enter a valid email address.</div>
+                        </div>
+                    </div>
+
+                    <div class="ping-row">
+                        <div class="field-wrapper">
+                            <input id="password" name="$pass" required placeholder="$templateMessages.getMessage($messageKeyPrefix, "passwordTitle")" type="password" onKeyPress="return postOnReturn(event)" />
+                            <label for="pingLoginPassword">
+                                <span>$templateMessages.getMessage($messageKeyPrefix, "passwordTitle")</span>
+                            </label>
+                            <div class="error-message" style="display: none;">Please fill out this field.</div>
+                        </div>
+                    </div>
+
+                    <div class="ping-buttons">
+                        <input type="hidden" name="$ok" value=""/>
+                        <input type="hidden" name="$cancel" value=""/>
+
+                        <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "signInButtonTitle")">
+                            $templateMessages.getMessage($messageKeyPrefix, "signInButtonTitle")
+                        </button>
+                    </div><!-- .ping-buttons -->
+
+                    #if($transmitEnabled)
+                	<input type="hidden" name="$transmitData" id="$transmitData"/>
+                	#end
+                </form>
+            </div><!-- .ping-body -->
+        </div><!-- .ping-body-container -->
+
+    </div><!-- .ping-container -->
+
+    <script src="assets/scripts/iframe-resizer-window.js"></script>
+    <script type="text/javascript">
+        function postOk() {
+            document.forms[0]['$ok'].value = 'clicked';
+            document.forms[0].submit();
+        }
+        function postOnReturn(e) {
+            var keycode;
+            if (window.event) keycode = window.event.keyCode;
+            else if (e) keycode = e.which;
+            else return true;
+
+            if (keycode == 13) {
+                document.forms[0].submit();
+                return false;
+            } else {
+                return true;
+            }
+        }
+        $(document).ready(function() {
+            if (window.navigator.userAgent.indexOf("Edge") > -1) {
+                $(document).on('blur', '.field-wrapper input', function (e) {
+                    if (this.value != '') {
+                        $(this).addClass('has-value');
+                    } else {
+                        $(this).removeClass('has-value');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
