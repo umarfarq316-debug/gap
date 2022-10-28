@@ -221,6 +221,16 @@
             padding: rem-calc(16 0);
         }
     }
+
+    .recently-viewed {
+        .slick-arrow {
+            top: 16rem;
+
+            @include media-breakpoint-down(lg) {
+                top: 7rem;
+            }
+        }
+    }
 }
 
 .video-block {
