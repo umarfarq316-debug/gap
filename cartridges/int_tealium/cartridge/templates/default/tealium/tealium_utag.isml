@@ -7,9 +7,11 @@
 <iscomment> Tealium (Begin) </iscomment>
 
 <script type="text/javascript">
-<isscript>
-    out.print("var utag_data = " + pdict.tealiumDataLayer + ";");
-</isscript>
+    <isscript>
+        out.print("var utag_data = " + pdict.tealiumDataLayer + ";");
+    </isscript>
+
+    window.TealiumCookieConfig = <isprint value="${JSON.stringify(pdict.cookiePreferences)}" encoding="off" />
 </script>
 
 <script type="text/javascript">

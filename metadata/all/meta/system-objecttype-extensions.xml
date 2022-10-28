@@ -6401,6 +6401,37 @@
                 <min-length>0</min-length>
                 <field-length>0</field-length>
             </attribute-definition>
+            <attribute-definition attribute-id="tealium_cookie_sync_header_enabled">
+                <display-name xml:lang="x-default">Tealium Cookie Sync Headers Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="tealium_cookie_sync_header">
+                <display-name xml:lang="x-default">Tealium Cookie Sync Headers</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tealium_partner_cookie_maxAge">
+                <display-name xml:lang="x-default">Max Age of Tealium Partner Cookie</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="tealium_cross_domain_urls">
+                <display-name xml:lang="x-default">Tealium Cross Domain URLs</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="tealium_referrers">
+                <display-name xml:lang="x-default">Tealium Referrers</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="variationAttrOrder">
                 <display-name xml:lang="x-default">Variation Attribute Order</display-name>
                 <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
@@ -6599,6 +6630,11 @@
                 <attribute attribute-id="tealium_env"/>
                 <attribute attribute-id="tealium_enabled_flag"/>
                 <attribute attribute-id="brandSpecificTealiumPreferences"/>
+                <attribute attribute-id="tealium_cookie_sync_header_enabled"/>
+                <attribute attribute-id="tealium_cookie_sync_header"/>
+                <attribute attribute-id="tealium_cross_domain_urls"/>
+                <attribute attribute-id="tealium_referrers"/>
+                <attribute attribute-id="tealium_partner_cookie_maxAge"/>
             </attribute-group>
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>

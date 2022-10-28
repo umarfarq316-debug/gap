@@ -510,6 +510,18 @@
                     "entry_brand": "GAP_JP"
                 }
             }</preference>
+            <preference preference-id="tealium_referrers">[
+                {
+                    "url":"www.google.com",
+                    "code":"GOGONS1"
+                },
+                {
+                    "url":"www.yahoo.com",
+                    "code":"GOYSNS1"
+                }
+            ]</preference>
+            <preference preference-id="tealium_cross_domain_urls">["development-sfcc.gap.co.jp", "development-sfcc.bananarepublic.gap.co.jp"]</preference>
+            <preference preference-id="tealium_cookie_sync_header">storefront:gapbr01</preference>
             <preference preference-id="variationAttrOrder">color,size,size2,fit</preference>
             <preference preference-id="contactUsConfigs">{
                 "gap": {

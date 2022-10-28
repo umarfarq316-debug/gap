@@ -7,6 +7,7 @@
 var server = require("server");
 
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
 
 /*
  * This code below is invoked from Commerce Cloud footer.isml via URLUtils call to the "RenderTealium" function.
@@ -25,14 +26,23 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
  */
 server.get("RenderTealium", consentTracking.consent, function (req, res, next) {
     var Site = require("dw/system/Site");
+    var URLUtils = require("dw/web/URLUtils");
+
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
 
     var tealiumEnabledFlag = Site.getCurrent().getCustomPreferenceValue("tealium_enabled_flag");
     var tealiumAccount = preferenceHelper.getValue("tealium_account");
     var tealiumProfile = preferenceHelper.getValue("tealium_profile");
     var tealiumEnv = preferenceHelper.getValue("tealium_env");
+    var tealiumCookiePreferences =  {
+        CROSS_DOMAIN_URLS: preferenceHelper.getValue("tealium_cross_domain_urls"),
+        REFERRERS: preferenceHelper.getValue("tealium_referrers"),
+        COOKIE_SYNC_HEADER_ENABLED: preferenceHelper.getValue("tealium_cookie_sync_header_enabled"),
+        COOKIE_SYNC_HEADER_VALUE: preferenceHelper.getValue("tealium_cookie_sync_header"),
+        PARTNER_COOKIE_URL: URLUtils.https("Tealium_utag-SetPartnerCookie").toString(),
+        CROSS_DOMAIN_COOKIE_URL: URLUtils.url("Tealium_utag-SetCrossDomainCookie").toString(),
+    };
 
     if (tealiumEnabledFlag && tealiumAccount && tealiumProfile) {
         var params = req.httpParameterMap;
@@ -42,12 +52,58 @@ server.get("RenderTealium", consentTracking.consent, function (req, res, next) {
             tealiumDataLayer : JSONHelper.stringify(tealiumDataLayer),
             tealiumAccount: tealiumAccount,
             tealiumProfile: tealiumProfile,
-            tealiumEnv: tealiumEnv
+            tealiumEnv: tealiumEnv,
+            cookiePreferences: tealiumCookiePreferences
         });
     } else {
         res.setContentType("text/html");
         res.print("<!-- Tealium not enabled -->");
     }
+
+    return next();
+});
+
+/**
+ * Tealium_utag-SetPartnerCookie : This endpoint is used to set the PARTNER cookie
+ * @name Tealium/Tealium_utag-SetPartnerCookie
+ * @function
+ * @memberof Tealium_utag
+ * @param {renders} - json
+ * @param {serverfunction} - post
+ */
+server.post("SetPartnerCookie", function (req, res, next) {
+    var cookieResponse = tealiumHelper.setPartnerCookie(req);
+    res.json(cookieResponse);
+
+    return next();
+});
+
+/**
+ * Tealium_utag-SetCrossDomainCookie : This endpoint is used to set the other brand domain PARTNER cookie
+ * @name Tealium/Tealium_utag-SetCrossDomainCookie
+ * @function
+ * @memberof Tealium_utag
+ * @param {renders} - json
+ * @param {serverfunction} - post
+ */
+server.post("SetCrossDomainCookie", function (req, res, next) {
+    var params = req.httpParameterMap;
+    var cookieResponse = { success: false };
+
+    if (params != null && !empty(params) && params.url && params.url.stringValue) {
+        var domainURL = params.url.submitted ? params.url.stringValue : "*";
+        var sfResponse = res.base;
+
+        sfResponse.addHttpHeader(sfResponse.ACCESS_CONTROL_ALLOW_ORIGIN, domainURL);
+        sfResponse.addHttpHeader(sfResponse.ACCESS_CONTROL_ALLOW_CREDENTIALS, "true");
+        sfResponse.addHttpHeader(sfResponse.ACCESS_CONTROL_ALLOW_METHODS, "POST");
+        sfResponse.addHttpHeader(sfResponse.ACCESS_CONTROL_ALLOW_HEADERS, "content-type, *");
+
+        // set the PARTNER cookie
+        cookieResponse = tealiumHelper.setPartnerCookie(req);
+    }
+
+    res.json(cookieResponse);
 
     return next();
 });

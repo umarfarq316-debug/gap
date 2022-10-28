@@ -78,5 +78,26 @@ module.exports = {
         }.bind(this));
 
         return _url;
+    },
+
+    /**
+     * getCookie
+     *
+     * Get the value of a cookie
+     * @param {String} key
+     * @returns
+     */
+    getCookie: function (key) {
+        var cookies = document.cookie.split(";");
+        for (var i = 0; i < cookies.length; i++) {
+            var tokens = cookies[i].split("=");
+            var cookieKey = tokens[0].trim();
+
+            if (cookieKey === key) {
+                return tokens[1];
+            }
+        }
+
+        return "";
     }
 };

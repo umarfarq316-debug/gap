@@ -5,6 +5,8 @@
  * @description Tealium Analytics
  */
 
+var utils = require("../utils");
+
 // Formats the page name
 function sliceAndConcat(data, fit) {
     var slice = data.split(":");
@@ -20,6 +22,104 @@ function formatRefinementText(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+// populate needed cookie fetched from other domains
+function populateCookieFromOtherDomain(partner, domains) {
+    var domain;
+    var queryParams = {format: "ajax"};
+    var protocol = window.location.protocol + "//";
+
+    if (domains && domains.length > 0) {
+        // get domain to access
+        domain = domains[0];
+
+        // remove domain from list to avoid from re-accessing
+        domains.shift();
+
+        if (domain == window.location.hostname) {
+            populateCookieFromOtherDomain(partner, domains);
+        }
+    }
+
+    var _url = protocol + domain + window.TealiumCookieConfig.CROSS_DOMAIN_COOKIE_URL;
+    var _data = {
+        url: protocol + window.location.hostname, // current URL
+        partner: partner
+    };
+
+    if (domain && partner) {
+        $.ajax({
+            // check the PARTNER cookie from each domain
+            url: utils.appendParamsToUrl(_url, queryParams),
+            type: "POST",
+            dataType: "json",
+            crossDomain: true,
+            xhrFields: {
+                withCredentials: true
+            },
+            data: _data,
+            complete: function () {
+                // do recursive function to prevent from setting the same cookie if cookie already exists in multiple domains
+                populateCookieFromOtherDomain(partner, domains);
+            }
+        });
+    }
+}
+
+// create partner cookie
+function setPartnerCookie(tid, ap, index, domains) {
+    var queryParams = {format: "ajax"};
+
+    if (tid || ap) {
+        queryParams.tid = tid ? tid : "";
+        queryParams.ap = ap ? ap : "";
+    } else {
+        queryParams.index = index;
+    }
+
+    var _url = utils.appendParamsToUrl(window.TealiumCookieConfig.PARTNER_COOKIE_URL, queryParams);
+
+    // add format to prevent custom current site from being overwritten
+    var options = {
+        url: _url,
+        type: "POST",
+        dataType: "json",
+        crossDomain: true,
+        timeout: 5000,
+        xhrFields: {
+            withCredentials: false
+        },
+        success:function (data) {
+            if (data.success) {
+                populateCookieFromOtherDomain(utils.getCookie("PARTNER"), domains);
+            }
+        }
+    };
+
+    if (window.TealiumCookieConfig.COOKIE_SYNC_HEADER_ENABLED) {
+        options.headers = {
+            Authorization: "Basic " + window.btoa(window.TealiumCookieConfig.COOKIE_SYNC_HEADER_VALUE)
+        };
+    }
+
+    $.ajax(options);
+}
+
+// get url search param
+// @param {string} query - query string
+// @return {string} - url search param
+function getUrlSearchParam(query) {
+    var _urlParam = "";
+
+    if (typeof URLSearchParams != "undefined") {
+        var url = new URLSearchParams(window.location.search);
+        _urlParam = url.get(query);
+    } else {
+        var results = new RegExp("[?&]" + query + "=([^&#]*)").exec(window.location.href);
+        _urlParam = (results && results[1]) ? window.decodeURI(results[1]) : null;
+    }
+
+    return _urlParam;
+}
 
 module.exports = {
     // page view
@@ -302,5 +402,40 @@ module.exports = {
 
             window.utag.link(productLine);
         });
+    },
+
+    // Sets PARTNER Cookie
+    setPartnerCookie: function () {
+        try {
+            if (window.TealiumCookieConfig == "undefined") {
+                return;
+            }
+
+            var tid = getUrlSearchParam("tid");
+            var ap = getUrlSearchParam("ap");
+
+            // Check if referer is equal to  tealium referer sitepref
+            var crossDomains = JSON.parse(window.TealiumCookieConfig.CROSS_DOMAIN_URLS);
+            var tealiumReferrers = JSON.parse(window.TealiumCookieConfig.REFERRERS);
+            var referrer = document.referrer;
+            var index = -1;
+
+            if (referrer) {
+                for (var i = 0; i < tealiumReferrers.length ; i++) {
+                    if (referrer.indexOf(tealiumReferrers[i].url) >= 0) {
+                        index = i;
+                        break;
+                    }
+                }
+            }
+
+            // check if we need to set a partner cookie with given tid ap and index of referer
+            if (tid || ap || index != -1) {
+                // always overwrite partner cookie if needed parameters are present
+                setPartnerCookie(tid, ap, index, crossDomains);
+            }
+        } catch (error) {
+            console.error("Error in tealium.js: " + error);
+        }
     }
 };

@@ -17,6 +17,7 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
 var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 // Shouldn't be needed, but here for someone who requested
 var encodeHttpParameterMapFlag = false;
@@ -267,6 +268,70 @@ function getMinicartLineItemsData(basket) {
     getProductLineItemsData(lines, basket.getAllProductLineItems().toArray());
 
     return lines;
+}
+
+// Sets the partner cookie
+function setPartnerCookie(req) {
+    var Site = require("dw/system/Site");
+    var Logger = require("dw/system/Logger");
+
+    var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+    var success = false;
+
+    if (Site.getCurrent().getCustomPreferenceValue("tealium_enabled_flag")) {
+        var httpParams = req.httpParameterMap;
+        var naturalSearchHit = null;
+
+        var referrers = JSONHelper.parse(preferences.getValue("tealium_referrers"));
+        var cookieData = {
+            name:"PARTNER",
+            maxAge: preferences.getValue("tealium_partner_cookie_maxAge"),
+            domain: req.host
+        };
+
+        try {
+
+            if (referrers[httpParams.index]) {
+                naturalSearchHit = referrers[httpParams.index].code;
+            }
+
+            if (httpParams.isParameterSubmitted("TID") ||
+                httpParams.isParameterSubmitted("tid") || naturalSearchHit) {
+
+                var tid, ap = "";
+                if (httpParams.isParameterSubmitted("TID") && httpParams.get("TID").getValue())  {
+                    tid = httpParams.get("TID").getValue();
+                } else if (httpParams.isParameterSubmitted("tid") && httpParams.get("tid").getValue()) {
+                    tid = httpParams.get("tid").getValue();
+                } else {
+                    tid = naturalSearchHit;
+                }
+
+                if (httpParams.isParameterSubmitted("AP")) {
+                    ap = httpParams.get("AP").getValue();
+                } else if (httpParams.isParameterSubmitted("ap")) {
+                    ap = httpParams.get("ap").getValue();
+                }
+
+                var brandCode = BrandHelper.isGAPBrand() ? 1 : 2;
+                var expDate = new Date().getTime() + 7*24*60*60*1000;
+                var clickDate = new Date().getTime() + 24*60*60*1000;
+                var cookieValue = [brandCode, tid, ap, expDate, clickDate];
+
+                cookieData.value = cookieValue.join("|||");
+            } else if (httpParams.get("partner").getValue()) {
+                cookieData.value = httpParams.get("partner").getValue();
+            }
+
+            cookieUtil.setCookie(cookieData);
+
+            success = true;
+        } catch (error) {
+            Logger.error("Unable to set partner cookie due to " + error.getMessage());
+        }
+    }
+
+    return { success: success };
 }
 
 // Constructs the data layer to be sent to utag
@@ -536,5 +601,6 @@ function buildDataLayer(httpParameterMap) {
 module.exports = {
     buildDataLayer: buildDataLayer,
     getProductData: getProductData,
-    getMinicartLineItemsData: getMinicartLineItemsData
+    getMinicartLineItemsData: getMinicartLineItemsData,
+    setPartnerCookie: setPartnerCookie
 };
