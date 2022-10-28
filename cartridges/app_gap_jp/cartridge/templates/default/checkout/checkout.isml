@@ -27,7 +27,14 @@
                 </h2>
             </div>
             <span class="grand-total-price">
-                <p class="tax-text">${Resource.msg("cart.total.tax", "cart", null)}</p>
+                <div class="total-heading d-flex align-items-center">
+                    <p class="total-text">
+                        <isprint value="${Resource.msg("cart.total.text", "cart", null)}" />
+                    </p>
+                    <p class="tax-text">
+                        <isprint value="${Resource.msg("cart.total.tax", "cart", null)}" />
+                    </p>
+                </div>
                 <p class="merchant-total">
                     <isprint value="${pdict.order.totals.subTotal}" />
                 </p>

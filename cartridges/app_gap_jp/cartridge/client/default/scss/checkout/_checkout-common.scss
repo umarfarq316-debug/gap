@@ -579,8 +579,19 @@
                 right: rem-calc(15);
             }
 
+            .total-text {
+                color: $tundora;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                font-weight: 400;
+                margin-bottom: 0;
+            }
+
             .tax-text {
-                font-weight: normal;
+                color: $tundora;
+                font-size: rem-calc(9);
+                line-height: rem-calc(12);
+                font-weight: 400;
                 margin-bottom: 0;
             }
 
@@ -609,7 +620,9 @@
             }
 
             .merchant-total {
+                font-size: rem-calc(16);
                 margin-bottom: rem-calc(4);
+                font-weight: 500;
             }
         }
     }

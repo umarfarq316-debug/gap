@@ -73,6 +73,27 @@
             margin: rem-calc(16 0);
         }
     }
+
+    .order-summary-main {
+        .grand-total-price {
+            .total-text,
+            .tax-text {
+                color: $onyx;
+            }
+
+            .merchant-total {
+                color: $ivory;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .order-summary-title {
+        .card-header-custom {
+            color: $onyx;
+            font-weight: 600;
+        }
+    }
 }
 
 .checkout-page {
