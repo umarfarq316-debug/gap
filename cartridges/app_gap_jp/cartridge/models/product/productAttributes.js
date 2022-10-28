@@ -136,6 +136,9 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
                 var attrValues = defaultVariationValues[attr.attributeID];
                 hideAttribute = attrValues.indexOf(values[0].value) !== -1;
             }
+            if (attr.attributeID === "fit") {
+                hideAttribute = true;
+            }
         }
 
         if ((Array.isArray(attrConfig.attributes)
