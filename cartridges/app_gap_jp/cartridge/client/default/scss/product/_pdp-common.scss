@@ -15,7 +15,7 @@
         padding-top: rem-calc(8);
 
         @include media-breakpoint-down(lg) {
-            padding: rem-calc(8 0 16 16);
+            padding: rem-calc(8 0 16);
         }
 
         .slick-list {
