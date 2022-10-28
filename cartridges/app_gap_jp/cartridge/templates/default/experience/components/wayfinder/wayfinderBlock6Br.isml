@@ -1,5 +1,5 @@
 <isif condition="${pdict.primaryWayFinderTitle}">
-    <div class="way-finder-title text-center py-2">
+    <div class="way-finder-title way-finder-title-6 text-center py-2">
         <h4>
             <isprint value="${pdict.primaryWayFinderTitle}" encoding="off" />
         </h4>
