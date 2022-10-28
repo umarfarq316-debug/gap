@@ -64,7 +64,9 @@
 
     .billing-address {
         .save-address-error {
-            margin-top: rem-calc(16);
+            .show {
+                margin-top: rem-calc(24);
+            }
         }
     }
 
