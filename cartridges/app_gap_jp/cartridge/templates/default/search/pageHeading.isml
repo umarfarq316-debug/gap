@@ -2,11 +2,11 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="IsCategoryPage" value="${pdict.productSearch.isCategorySearch}" scope="page" />
 <isobject object="${pdict.apiProductSearch}" view="none">
-    <div class="search-result-section ${IsCategoryPage ? 'row' : ''}">
+    <div class="${IsCategoryPage ? 'row' : 'search-result-section'}">
         <isif condition="${!brandHelper.isGAPBrand()}">
-            <div class="br-section p-0">
-                <!--- only for search result page and for BR --->
-                <isif condition="${!IsCategoryPage}">
+            <isif condition="${!IsCategoryPage}">
+                <div class="br-section p-0">
+                    <!--- only for search result page and for BR --->
                     <div class="heading-section ${pdict.productSearch.productIds.length ? '' : 'no-results-header'} col-12">
                         <h3 class="result-heading text-center">
                             <span class="search-result-header">
@@ -28,10 +28,9 @@
                             </div>
                         </div>
                     </isif>
-
                     <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9"></div>
-                </isif>
-            </div>
+                </div>
+            </isif>
         </isif>
         <isif condition="${brandHelper.isGAPBrand()}">
             <div class="col-12">
