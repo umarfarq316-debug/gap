@@ -119,6 +119,7 @@
                                             <input type="text" name="contactFirstNameKANA"
                                                 required class="form-control required" aria-describedby="form-contact-firstname-kana-error" id="contactFirstNameKana"
                                                 data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                                                pattern="([\u3000-\u303F]|[\u3040-\u309F]|[\u30A0-\u30FF]|[\uFF00-\uFFEF]|[\u4E00-\u9FAF]|[\u2605-\u2606]|[\u2190-\u2195]|\u203B)*"
                                                 minlength="2" maxlength="60" placeholder="${contactUsConfig.kana_name_label}" >
                                             <label class="form-control-label" for="contactFirstNameKana">
                                                 <isprint value="${Resource.msg('label.contact-us-family-name-kana', 'contactUs', null)}" encoding="off" />
