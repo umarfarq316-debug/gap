@@ -12884,7 +12884,7 @@ will be back soon !!&lt;/h2&gt;&#13;
 &amp;nbsp;&lt;/h2&gt;</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="home-promo-banner-position-2-gap">
+    <content content-id="home-promo-banner-position-1-gap">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
@@ -12895,8 +12895,8 @@ will be back soon !!&lt;/h2&gt;&#13;
             <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="pages-promo-banner-position-2-gap">
-        <display-name xml:lang="x-default">Ticker Promo Banner for GAP pages position 2</display-name>
+    <content content-id="pages-promo-banner-position-1-gap">
+        <display-name xml:lang="x-default">Ticker Promo Banner for GAP pages position 1</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
@@ -12905,59 +12905,59 @@ will be back soon !!&lt;/h2&gt;&#13;
             <custom-attribute attribute-id="bannerTextContent">Height Flexible in relation to the uploaded image.</custom-attribute>
             <custom-attribute attribute-id="bannerTitle">Ticker Banner Position</custom-attribute>
             <custom-attribute attribute-id="bannerTitleLink">https://en.wikipedia.org/wiki/Gap_Inc.</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (pages-promo-banner-position-2-gap)</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (pages-promo-banner-position-1-gap)</custom-attribute>
             <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
             <custom-attribute attribute-id="countDownEventType">2</custom-attribute>
             <custom-attribute attribute-id="countDownTimerEnabled">false</custom-attribute>
             <custom-attribute attribute-id="promotionID">TEST-PROMO 3</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="home-promo-banner-position-2-br">
+    <content content-id="home-promo-banner-position-1-br">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (home-promo-banner-position-2-br)</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (home-promo-banner-position-1-br)</custom-attribute>
             <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
             <custom-attribute attribute-id="countDownEventType">1</custom-attribute>
             <custom-attribute attribute-id="countDownTimerEnabled">true</custom-attribute>
             <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="pages-promo-banner-position-2-br">
+    <content content-id="pages-promo-banner-position-1-br">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (pages-promo-banner-position-2-br)</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (pages-promo-banner-position-1-br)</custom-attribute>
             <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
             <custom-attribute attribute-id="countDownEventType">1</custom-attribute>
             <custom-attribute attribute-id="countDownTimerEnabled">true</custom-attribute>
             <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="home-promo-banner-position-1-gap">
+    <content content-id="home-promo-banner-position-2-gap">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (home-promo-banner-position-1-gap)</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (home-promo-banner-position-2-gap)</custom-attribute>
             <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
             <custom-attribute attribute-id="countDownEventType">1</custom-attribute>
             <custom-attribute attribute-id="countDownTimerEnabled">true</custom-attribute>
             <custom-attribute attribute-id="promotionID">TEST-PROMO</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="pages-promo-banner-position-1-gap">
+    <content content-id="pages-promo-banner-position-2-gap">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (pages-promo-banner-position-1-gap)</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Content Body (pages-promo-banner-position-2-gap)</custom-attribute>
             <custom-attribute attribute-id="countDownBackgroundColor">#ffffe6</custom-attribute>
             <custom-attribute attribute-id="countDownEventType">1</custom-attribute>
             <custom-attribute attribute-id="countDownTimerEnabled">true</custom-attribute>

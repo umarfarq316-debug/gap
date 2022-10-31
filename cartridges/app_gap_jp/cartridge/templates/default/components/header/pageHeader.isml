@@ -35,13 +35,13 @@
     <iscomment> Ticker banner position 2 </iscomment>
     <div class="ticker-banner-main">
         <isif condition="${isGAPBrand && isHome}">
-            <isslot id="home-promo-banner-position-2-gap" context="global" description="GAP Home - Ticker banner position 2" />
+            <isslot id="home-promo-banner-position-1-gap" context="global" description="GAP Home - Ticker banner position 1" />
         <iselseif condition="${isGAPBrand && !isHome}">
-            <isslot id="pages-promo-banner-position-2-gap" context="global" description="GAP Storefront - Ticker banner position 2" />
+            <isslot id="pages-promo-banner-position-1-gap" context="global" description="GAP Storefront - Ticker banner position 1" />
         <iselseif condition="${isHome}">
-            <isslot id="home-promo-banner-position-2-br" context="global" description="BR Home - Ticker banner position 2" />
+            <isslot id="home-promo-banner-position-1-br" context="global" description="BR Home - Ticker banner position 1" />
         <iselse>
-            <isslot id="pages-promo-banner-position-2-br" context="global" description="BR Storefront - Ticker banner position 2" />
+            <isslot id="pages-promo-banner-position-1-br" context="global" description="BR Storefront - Ticker banner position 1" />
         </isif>
     </div>
 
@@ -111,9 +111,9 @@
     <iscomment> Ticker banner position 1 </iscomment>
     <div class="ticker-banner-main">
         <isif condition="${isGAPBrand && isHome}">
-            <isslot id="home-promo-banner-position-1-gap" context="global" description="GAP Home - Ticker banner position 1" />
+            <isslot id="home-promo-banner-position-2-gap" context="global" description="GAP Home - Ticker banner position 2" />
         <iselseif condition="${isGAPBrand && !isHome}">
-            <isslot id="pages-promo-banner-position-1-gap" context="global" description="GAP Storefront - Ticker banner position 1" />
+            <isslot id="pages-promo-banner-position-2-gap" context="global" description="GAP Storefront - Ticker banner position 2" />
         </isif>
     </div>
 </div>

@@ -191,32 +191,32 @@
         </custom-attributes>
     </slot-configuration>
 
-    <slot-configuration slot-id="home-promo-banner-position-2-br" context="global" configuration-id="Ticker(Home)-Position2-BR" assigned-to-site="false">
+    <slot-configuration slot-id="home-promo-banner-position-1-br" context="global" configuration-id="Ticker(Home)-Position1-BR" assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
             <content-assets>
-                <content-asset content-id="home-promo-banner-position-2-br"/>
+                <content-asset content-id="home-promo-banner-position-1-br"/>
             </content-assets>
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="Ticker(pages)-Position2-BR"  assigned-to-site="false">
+    <slot-configuration slot-id="pages-promo-banner-position-1-br" context="global" configuration-id="Ticker(pages)-Position1-BR"  assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
             <content-assets>
-                <content-asset content-id="pages-promo-banner-position-2-br"/>
+                <content-asset content-id="pages-promo-banner-position-1-br"/>
             </content-assets>
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP"  assigned-to-site="false">
+    <slot-configuration slot-id="home-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Home)-Position1-GAP"  assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
             <content-assets>
-                <content-asset content-id="home-promo-banner-position-2-gap"/>
+                <content-asset content-id="home-promo-banner-position-1-gap"/>
             </content-assets>
         </content>
     </slot-configuration>
@@ -357,32 +357,32 @@
         </custom-attributes>
     </slot-configuration>
 
-    <slot-configuration slot-id="home-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Home)-Position1-GAP"  assigned-to-site="true">
+    <slot-configuration slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP"  assigned-to-site="true">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>false</enabled-flag>
         <content>
             <content-assets>
-                <content-asset content-id="home-promo-banner-position-1-gap"/>
+                <content-asset content-id="home-promo-banner-position-2-gap"/>
             </content-assets>
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP"  assigned-to-site="true">
+    <slot-configuration slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP"  assigned-to-site="true">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>
         <content>
             <content-assets>
-                <content-asset content-id="pages-promo-banner-position-2-gap"/>
+                <content-asset content-id="pages-promo-banner-position-1-gap"/>
             </content-assets>
         </content>
     </slot-configuration>
 
-    <slot-configuration slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP"  assigned-to-site="false">
+    <slot-configuration slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP"  assigned-to-site="false">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>false</enabled-flag>
         <content>
             <content-assets>
-                <content-asset content-id="pages-promo-banner-position-1-gap"/>
+                <content-asset content-id="pages-promo-banner-position-2-gap"/>
             </content-assets>
         </content>
     </slot-configuration>
@@ -391,16 +391,16 @@
 
     <slot-configuration-campaign-assignment slot-id="home-promotional-main-banner-gap" context="global" configuration-id="Main(Home)-banner-GAP" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP" campaign-id="TEST CAMPAIGN"/>
-
     <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Home)-Position1-GAP" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP" campaign-id="TEST CAMPAIGN"/>
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Home)-Position2-GAP" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-2-br" context="global" configuration-id="Ticker(Home)-Position2-BR" campaign-id="TEST CAMPAIGN"/>
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-br" context="global" configuration-id="Ticker(pages)-Position2-BR" campaign-id="TEST CAMPAIGN"/>
+    <slot-configuration-campaign-assignment slot-id="home-promo-banner-position-1-br" context="global" configuration-id="Ticker(Home)-Position1-BR" campaign-id="TEST CAMPAIGN"/>
 
-    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-2-gap" context="global" configuration-id="Ticker(Storefront)-Position2-GAP" campaign-id="TEST CAMPAIGN 3"/>
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-br" context="global" configuration-id="Ticker(pages)-Position1-BR" campaign-id="TEST CAMPAIGN"/>
+
+    <slot-configuration-campaign-assignment slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP" campaign-id="TEST CAMPAIGN 3"/>
 
 </slot-configurations>
