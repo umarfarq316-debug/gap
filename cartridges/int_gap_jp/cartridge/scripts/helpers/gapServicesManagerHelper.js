@@ -157,7 +157,7 @@ function filterLogMessageByService(msg, serviceName) {
     var APIConstants = require("*/cartridge/scripts/APIConstants");
 
     try {
-        var msgObj = JSON.parse(msg);
+        var msgObj = require("*/cartridge/scripts/helpers/json").parse(msg);
     } catch (e) {} // eslint-disable-line no-empty
 
     if (msgObj) {

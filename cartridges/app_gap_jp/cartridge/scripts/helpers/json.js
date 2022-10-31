@@ -1,6 +1,6 @@
 "use strict";
 
-var Logger = require("dw/system/Logger");
+var Logger = require("dw/system/Logger").getLogger("JSONParser");
 var Resource = require("dw/web/Resource");
 
 module.exports = {

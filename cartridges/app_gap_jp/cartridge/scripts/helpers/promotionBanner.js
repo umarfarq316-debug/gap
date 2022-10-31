@@ -124,7 +124,7 @@ PromoBannerUtil.prototype.getBannerImage = function () {
 PromoBannerUtil.prototype.getBannerCTALinks = function () {
     try {
         if (!empty(this.getAttrValue("bannerCallToActionLinks"))) {
-            return JSON.parse(this.attrs.bannerCallToActionLinks).links;
+            return require("*/cartridge/scripts/helpers/json").parse(this.attrs.bannerCallToActionLinks).links;
         }
         return [];
     } catch (error) {

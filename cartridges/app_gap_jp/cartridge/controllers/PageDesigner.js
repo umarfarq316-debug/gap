@@ -28,7 +28,7 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
     var context = {};
     try {
         if (req.querystring.data) {
-            context = JSON.parse(req.querystring.data);
+            context = require("*/cartridge/scripts/helpers/json").parse(req.querystring.data);
         } else if (req.querystring.pview && req.querystring.productID) {
             context.pview = req.querystring.pview;
             context.productID = req.querystring.productID;

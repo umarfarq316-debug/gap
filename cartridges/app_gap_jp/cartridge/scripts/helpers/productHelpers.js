@@ -5,6 +5,7 @@ var ProductVariationModel = require("dw/catalog/ProductVariationModel");
 var base = module.superModule;
 var Logger = require("dw/system/Logger");
 var Site = require("dw/system/Site");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 // Range price calculation for variation products
 function getRangePrice(product) {
@@ -285,9 +286,9 @@ base.getSizeChartHtml = function (sizeChartId) {
         sizeChartJSON = defaultSizeGuide.sizeChartJSON;
         sizeChartVariables = defaultSizeGuide.sizeChartVariables;
     }
-    model.sizeChartJSON = sizeChartJSON ? JSON.parse(sizeChartJSON) : {};
-    model.sizeChartVariables = sizeChartVariables ? JSON.parse(sizeChartVariables) : {};
-    model.SizeGuideDropDown = SizeGuideDropDown ? JSON.parse(SizeGuideDropDown) : {};
+    model.sizeChartJSON = sizeChartJSON ? JSONHelper.parse(sizeChartJSON) : {};
+    model.sizeChartVariables = sizeChartVariables ? JSONHelper.parse(sizeChartVariables) : {};
+    model.SizeGuideDropDown = SizeGuideDropDown ? JSONHelper.parse(SizeGuideDropDown) : {};
     model.activeBrand = activeBrand ? activeBrand : Resource.msg("global.brand.gap", "common", null); //session.custom.currentSite
     model.getUpdatedSizeChartLink = URLUtils.url("Product-GetUpdatedChart").toString();
 
@@ -296,7 +297,7 @@ base.getSizeChartHtml = function (sizeChartId) {
 
 base.getUpdateChart = function (req) {
     var sizeGuideJson = req.querystring.sizeGuideJson;
-    var sizeGuideJsonParse = JSON.parse(sizeGuideJson);
+    var sizeGuideJsonParse = JSONHelper.parse(sizeGuideJson);
     var sizeChartJSON = "";
     var model = {};
     var defaultSizeGuide = {};
@@ -311,7 +312,7 @@ base.getUpdateChart = function (req) {
             sizeGuide = sizeGuides.next();
             sizeChartVariables = sizeGuide.custom.sizeChartVariables;
             if (sizeChartVariables) {
-                sizeChartVariablesParse = JSON.parse(sizeChartVariables);
+                sizeChartVariablesParse = JSONHelper.parse(sizeChartVariables);
                 if (sizeChartVariablesParse.division === sizeGuideJsonParse.division && sizeChartVariablesParse.category === sizeGuideJsonParse.category) {
                     sizeChartJSON = sizeGuide.custom.sizeChartJSON;
                     break;
@@ -330,7 +331,7 @@ base.getUpdateChart = function (req) {
         defaultSizeGuide = getDefaultSizeGuide();
         sizeChartJSON = defaultSizeGuide.sizeChartJSON;
     }
-    model.sizeChartJSON = sizeChartJSON ? JSON.parse(sizeChartJSON) : {};
+    model.sizeChartJSON = sizeChartJSON ? JSONHelper.parse(sizeChartJSON) : {};
     return model;
 };
 

@@ -5,6 +5,7 @@ var Site = require("dw/system/Site");
 var Logger = require("dw/system/Logger");
 var Cache = require("dw/system/Cache");
 var CacheMgr = require("dw/system/CacheMgr");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 // script modules
 var BrandHelper = require("*/cartridge/scripts/helpers/brand");
@@ -36,7 +37,7 @@ function getProductCarouselSize() {
     var productCarouselSize = null;
     productCarouselSize = BrandHelper.isGAPBrand() ? getValue("productCarouselSizeForGAP") : getValue("productCarouselSizeForBR");
     if (productCarouselSize != null && typeof productCarouselSize !== "undefined") {
-        productCarouselSize = JSON.parse(productCarouselSize);
+        productCarouselSize = JSONHelper.parse(productCarouselSize);
     } else {
         // set default value if there is no value in the preference
         productCarouselSize = {
@@ -114,7 +115,7 @@ function getBrandValueFromJson(preferenceID) {
     if (prefValue != null && typeof prefValue !== "undefined") {
         // checking if prefValue is not null and undefined
         try {
-            prefValue = JSON.parse(prefValue);
+            prefValue = JSONHelper.parse(prefValue);
             var brand = BrandHelper.getActiveBrandId();
             prefValue = brand in prefValue ? prefValue[brand] : null;
         } catch (e) {

@@ -41,7 +41,7 @@ function getMarketingFlags(product) {
             var flagValue = flagObject[key].marketingFlag;
 
             // Get color value to style the flag from product attribute or fallback to default color code if no color configured
-            var colorConfig = flagColorConfig ? JSON.parse(flagColorConfig)[brand] : null;
+            var colorConfig = flagColorConfig ? JSONHelper.parse(flagColorConfig)[brand] : null;
             var textColor = colorConfig != null && !empty(colorConfig[flagValue]) && !empty(colorConfig[flagValue].fontColor)
                 ? colorConfig[flagValue].fontColor : Resource.msg("product.flag.color.default", "product", null);
 

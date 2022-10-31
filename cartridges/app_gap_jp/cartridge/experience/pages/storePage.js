@@ -25,7 +25,7 @@ module.exports.render = function (context, modelIn) {
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
 
     if (context.renderParameters) {
-        var action = JSON.parse(context.renderParameters)["action"];
+        var action = require("*/cartridge/scripts/helpers/json").parse(context.renderParameters)["action"];
         model.isHome = action == "Home-Show" || action == "Default-Start";
     }
 

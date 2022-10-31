@@ -23,7 +23,7 @@ module.exports = {
                 after: (querystring.after || 0)
             };
             var orderHistoryResponse = OrderHistoryService.callOrderHistoryService(orderHistoryHelper.getRequestHeaders(), orderHistoryHelper.getOrderHistoryRequestBody(currentCustomer.raw, pageConfig));
-            var orderHistoryResponseBody = orderHistoryResponse.response ? JSON.parse(orderHistoryResponse.response) : null;
+            var orderHistoryResponseBody = orderHistoryResponse.response ? require("*/cartridge/scripts/helpers/json").parse(orderHistoryResponse.response) : null;
 
             if (orderHistoryResponse.error) {
                 Logger.error("Order history API Failed. Some error occured.");

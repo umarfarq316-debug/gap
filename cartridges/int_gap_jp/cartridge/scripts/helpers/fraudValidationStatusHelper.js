@@ -11,7 +11,7 @@ function getCCFraudValidationStatus(order, ccAuthResBody) {
         var authorization = ccAuthResBody && ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0] : {};
         var ccFraudServices = require("*/cartridge/scripts/services/CCFraudServices");
         var fvResponse = ccFraudServices.callFraudValidationService(order, authorization);
-        var fvResponseBody = fvResponse.response ? JSON.parse(fvResponse.response) : null;
+        var fvResponseBody = fvResponse.response ? require("*/cartridge/scripts/helpers/json").parse(fvResponse.response) : null;
 
         if (fvResponseBody && fvResponseBody.fraudValidationResponseDetail && fvResponseBody.fraudValidationResponseDetail.validationCode !== Enums.CC_FRAUD_VALIDATION_CODE.Accept) {
             Logger.info("CC fraud validation is not Accept for Order- {0}, responseCode- {1}, fraudStatusCode - {2}", order.getOrderNo(), fvResponseBody.fraudValidationResponseDetail.responseCode, fvResponseBody.fraudValidationResponseDetail.validationCode);

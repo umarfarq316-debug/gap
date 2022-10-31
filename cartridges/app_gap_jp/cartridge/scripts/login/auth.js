@@ -167,8 +167,8 @@ module.exports = {
                     }
                 });
                 if (responseObj && responseObj.response) {
-                    accessToken = JSON.parse(responseObj.response).access_token;
-                    this.setAnonymousAccessToken(JSON.parse(responseObj.response));
+                    accessToken = JSONHelper.parse(responseObj.response).access_token;
+                    this.setAnonymousAccessToken(JSONHelper.parse(responseObj.response));
                 }
             }
             return accessToken;

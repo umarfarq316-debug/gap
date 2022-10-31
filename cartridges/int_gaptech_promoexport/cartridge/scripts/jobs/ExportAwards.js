@@ -24,13 +24,13 @@ var promotionsMap: dw.util.HashMap;
 var GapImpexConstants = require('./PromoDataConstants');
 /**
  * Venus Promotions Processing will happen in 5 steps
- * 
- *  1 - From Promotion XML - what all tags need to processed add all of them to processPromotionElements. 
+ *
+ *  1 - From Promotion XML - what all tags need to processed add all of them to processPromotionElements.
  *  2 - Fetch active Promotions
  *  3 - export Promotions from BM using SFCC Pipeline.
- *  4 - Read exported Promotions and prepare data object. 
+ *  4 - Read exported Promotions and prepare data object.
  *  5 - write data to csv
- * 
+ *
  * @param pdict
  * @returns
  */
@@ -43,7 +43,7 @@ function execute(pdict) {
 	 * Step-2 : fetch active promotions for processing.
 	 */
 	promotionsMap = new HashMap();
-	//Get only the Active Promotions   
+	//Get only the Active Promotions
 	var allPromotions = PromotionMgr.getActivePromotions().getPromotions().iterator();
 	var SitePrefsHelper = require('./SitePrefsHelper');
 	var brand = pdict.brand;
@@ -69,11 +69,11 @@ function execute(pdict) {
 		}
 	}
 	/**
-	 * Step-3 : Export Promotions 
+	 * Step-3 : Export Promotions
 	 */
 	var promotionExportPath = pdict.promotionExportFolder + File.SEPARATOR + pdict.promotionFileName;
 	var venusExportPath = pdict.venusExportFolder + File.SEPARATOR + pdict.venusFileName + "_" + StringUtils.formatCalendar(System.getCalendar(), GapImpexConstants.DATE_SUFFIX_FORMAT) + ".csv";
-	
+
 	/**
 	 * Step-4 : Read Promotion XML. Each Promotion details will be added to Map. Finally it is list  of Promotions Map.
 	 */
@@ -87,12 +87,12 @@ function execute(pdict) {
 
 function fetchPromotionXMLData(exportPath) {
 	var promotionDataList = new dw.util.ArrayList();
-	var sourceFile = new File(File.IMPEX + "/src" + exportPath);	
+	var sourceFile = new File(File.IMPEX + "/src" + exportPath);
 
 	if (!sourceFile.exists()) {
 		Logger.error("ERROR:File not found");
 		return false;
-	}	
+	}
 
 	var fileReader = null;
 	var xmlReader = null;
@@ -197,26 +197,26 @@ function processPromotionElement(xmlReader) {
 	return promoMap;
 }
 function processPromotionRules(xmlReader, promoID, promoMap) {
-	
+
 	try {
-		var localName = xmlReader.getLocalName();		
-		if (localName) {			
+		var localName = xmlReader.getLocalName();
+		if (localName) {
 			switch (localName) {
 				case "product-promotion-rule":
-					var prodDiscount = getDiscount(xmlReader, promoID);					
+					var prodDiscount = getDiscount(xmlReader, promoID);
 					promoMap.put("awrdName", "Product Disount");
 					promoMap.put("discount", prodDiscount);
-					
+
 					break;
 
 				case "order-promotion-rule":
-					var orderDiscount = getDiscount(xmlReader, promoID);					
+					var orderDiscount = getDiscount(xmlReader, promoID);
 					promoMap.put("awrdName", "Order Disount");
 					promoMap.put("discount", orderDiscount);
 					break;
 
 				case "shipping-promotion-rule":
-					var shipDiscount = getDiscount(xmlReader, promoID);					
+					var shipDiscount = getDiscount(xmlReader, promoID);
 					promoMap.put("awrdName", "Shipping Disount");
 					promoMap.put("discount", shipDiscount);
 					break;
@@ -226,7 +226,7 @@ function processPromotionRules(xmlReader, promoID, promoMap) {
 		Logger.error("ExportVenusPromotions.processPromotionRules() Error while processing Promotion Rule for promotion" + promoID + " error is " + error);
 	}
 }
-function getDiscount(xmlReader, promotionID) {	
+function getDiscount(xmlReader, promotionID) {
 	try {
 		var content = "";
 		while (xmlReader.hasNext()) {
@@ -236,7 +236,7 @@ function getDiscount(xmlReader, promotionID) {
 			if (xmlReader.getEventType() == XMLStreamConstants.START_ELEMENT) {
 				localName = xmlReader.getLocalName();
 			}
-			if (localName) {				
+			if (localName) {
 				switch (localName) {
 
 					case "percentage":
@@ -250,7 +250,7 @@ function getDiscount(xmlReader, promotionID) {
 						break;
 				}
 			}
-			if (content) {				
+			if (content) {
 				break;
 			}
 		}
@@ -261,7 +261,7 @@ function getDiscount(xmlReader, promotionID) {
 }
 
 /**
- * add Promotion Elements to individual lists, which will be used during XML reading. 
+ * add Promotion Elements to individual lists, which will be used during XML reading.
  * When XML reading line by line element , element name will be checked with processPromotionElements lists,
  * if name exist in these lists and  xmlReader.getLocalName matching then particular element will be processed.
  * @returns
@@ -272,7 +272,7 @@ function processPromotionElements() {
 	promotionRuleText.add("product-promotion-rule");
 	promotionRuleText.add("order-promotion-rule");
 	promotionRuleText.add("shipping-promotion-rule");
-	//Promotion elements will be processed 
+	//Promotion elements will be processed
 	promotionTagsText = new dw.util.ArrayList();
 	promotionTagsText.add("callout-msg");
 	promotionTagsText.add("details");
@@ -308,10 +308,10 @@ function writePromotion(promotionDetailsList, venusExportPath, folderPath) {
 				//2. EC_PMOTN_ID or EC_AWRD_ID
 				line.push(promoMap.get("promoID"));
 
-				//3. PMOTN_MKT_NM or AWRD_DESC 
+				//3. PMOTN_MKT_NM or AWRD_DESC
 				line.push(promoMap.get("name"));
 
-				//4. PMOTN_MKT_DESC or AWRD_TYP_DESC  
+				//4. PMOTN_MKT_DESC or AWRD_TYP_DESC
 				line.push(promoMap.get("details"));
 
 				//5.AWRD_VAL_AMT

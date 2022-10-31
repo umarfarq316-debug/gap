@@ -22,7 +22,7 @@ function createToken(paymentInformation) {
     // && only tokenize if we dont have a saved card, which should already have a token attached
     var tokenService = ccTokenHelper.getTokenService();
     var ccTokenResponse = tokenService.send({"body": ccTokenHelper.getVaultIDRequestBody(paymentInformation)});
-    ccTokenResponse.response = ccTokenResponse.response ? JSON.parse(ccTokenResponse.response) : null;
+    ccTokenResponse.response = ccTokenResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccTokenResponse.response) : null;
 
     return ccTokenResponse;
 }
@@ -222,7 +222,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var ccAuthRequestBody = ccAuthHelper.getCCAuthRequestBody(order);
         var ccAuthResponse = ccAuthHelper.getCCAuthService().send({"body": ccAuthRequestBody});
-        ccAuthResBody = ccAuthResponse.response ? JSON.parse(ccAuthResponse.response) : null;
+        ccAuthResBody = ccAuthResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthResponse.response) : null;
 
         setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthResBody, order, externalCustomerID);
 

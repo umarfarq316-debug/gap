@@ -81,7 +81,7 @@ function setBrandWithRequestHost() {
 
 function setBrandInPageDesigner(context) {
     var renderParams = context.renderParameters;
-    var renderParamsObj = renderParams ? JSON.parse(renderParams) : null;
+    var renderParamsObj = renderParams ? require("*/cartridge/scripts/helpers/json").parse(renderParams) : null;
     var qString = renderParamsObj ? renderParamsObj.queryString : null;
     var brand = null;
     if (qString && qString.indexOf("&") == -1 && qString.indexOf("brand=") > -1) {

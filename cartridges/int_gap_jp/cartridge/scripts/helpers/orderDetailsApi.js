@@ -18,7 +18,7 @@ module.exports = {
 
         try {
             var orderDetailsResponse = OrderDetailsService.callOrderDetailsService(orderDetailsHelper.getRequestHeaders(req), orderDetailsHelper.getOrderDetailsRequestBody(req));
-            var orderDetailsResponseBody = orderDetailsResponse.response ? JSON.parse(orderDetailsResponse.response) : null;
+            var orderDetailsResponseBody = orderDetailsResponse.response ? require("*/cartridge/scripts/helpers/json").parse(orderDetailsResponse.response) : null;
 
             if (orderDetailsResponse.error) {
                 Logger.error("Order details API failed for customer {0}. Some error occured.", req.currentCustomer.profile.email);

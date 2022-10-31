@@ -16,7 +16,7 @@ module.exports = {
 
         try {
             var cancelAuthStatusResp = CancelAuthService.callCancelAuthService(cancelAuthHelper.getHeaders(), cancelAuthHelper.getCancelAuthRequestBody(order));
-            var cancelAuthRespBody = cancelAuthStatusResp.response ? JSON.parse(cancelAuthStatusResp.response) : null;
+            var cancelAuthRespBody = cancelAuthStatusResp.response ? require("*/cartridge/scripts/helpers/json").parse(cancelAuthStatusResp.response) : null;
             if (cancelAuthStatus.error) {
                 Logger.error("Cancel Auth Failed for Order: {0}. Some error occured.", order.getOrderNo());
             } else if (cancelAuthRespBody && cancelAuthRespBody.authCancel) {

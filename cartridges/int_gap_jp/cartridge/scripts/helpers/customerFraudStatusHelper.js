@@ -68,7 +68,7 @@ function getCustomerFraudStatus(order, customer) {
         try {
             var customerFraudStatusServices = require("*/cartridge/scripts/services/CustomerFraudStatusServices");
             var customerFraudResp = customerFraudStatusServices.callCustomerFraudService(customer);
-            var customerFraudResBody = customerFraudResp.response ? JSON.parse(customerFraudResp.response) : null;
+            var customerFraudResBody = customerFraudResp.response ? require("*/cartridge/scripts/helpers/json").parse(customerFraudResp.response) : null;
 
             if (customerFraudResBody && customerFraudResBody.fraudStatusCode) {
                 fraudStatusCode = customerFraudResBody.fraudStatusCode;

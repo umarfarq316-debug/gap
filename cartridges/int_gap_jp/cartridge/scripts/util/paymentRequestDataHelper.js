@@ -22,7 +22,7 @@ function getPaymentApiAttributes(order) {
     }
 
     try {
-        paymentApiAttributes = paymentApiAttributes ? JSON.parse(paymentApiAttributes) : {};
+        paymentApiAttributes = paymentApiAttributes ? require("*/cartridge/scripts/helpers/json").parse(paymentApiAttributes) : {};
         paymentApiAttributes.brand = order && "brandCode" in order.custom ? order.custom.brandCode : Enums.Brand.BRAND_CODE_DEFAULT;
     } catch (error) {
         Logger.error(error);
@@ -96,7 +96,7 @@ function getExternalCustomerAuth() {
     var auth = null;
 
     if (session.privacy.auth) { // for the guest user and loggedin users external ID is stored in session
-        auth = JSON.parse(session.privacy.auth);
+        auth = require("*/cartridge/scripts/helpers/json").parse(session.privacy.auth);
     }
 
     return auth;

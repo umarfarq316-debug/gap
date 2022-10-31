@@ -239,7 +239,7 @@ server.post("EditPayment", userLoggedIn.validateLoggedInAjax, function (req, res
     // prepare the billing address object from the request.
     try {
         if (req.form && !empty(req.form.billingAddress)) {
-            var billingAddressObj = JSON.parse(req.form.billingAddress);
+            var billingAddressObj = require("*/cartridge/scripts/helpers/json").parse(req.form.billingAddress);
 
             Object.keys(billingAddressObj).map(function (key) {
                 var formValue = {

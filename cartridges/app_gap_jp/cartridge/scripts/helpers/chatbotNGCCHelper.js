@@ -52,7 +52,7 @@ function checkApplicableBusinessHours() {
 }
 
 function getBusinessHours() {
-    var businessHourObject = JSON.parse(preferenceHelper.getValue("applicableBusinessHoursForNGCCChat"));
+    var businessHourObject = require("*/cartridge/scripts/helpers/json").parse(preferenceHelper.getValue("applicableBusinessHoursForNGCCChat"));
     var Enums = require("*/cartridge/scripts/helpers/enum");
 
     var today = new Date();
