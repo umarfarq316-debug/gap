@@ -5,14 +5,18 @@
     <div class="row">
         <div class="col-12 px-0 px-lg-3">
             <isif condition="${pdict.productSearch.isCategorySearch}">
-                <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+                <div class="top-category-content d-flex flex-column">
+                    <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
+                    <div class="order-1 breadcrumbs-container">
+                        <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+                    </div>
+                </div>
                 <iscomment>  main category banner   </iscomment>
                 <isif condition="${categoryCustomAttributes.mainBannerImage }">
                     <a href="${categoryCustomAttributes.mainBannerUrl}" class="main-banner-image">
                         <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
                     </a>
                 </isif>
-                <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
                 <iscomment>
                     <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${pdict.apiProductSearch.category}"/>
                 </iscomment>

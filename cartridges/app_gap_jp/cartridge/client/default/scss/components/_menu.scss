@@ -244,7 +244,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
 
         .navbar {
             display: block;
-            height: 100%;
+            height: 100vh;
             overflow-y: scroll;
         }
     }

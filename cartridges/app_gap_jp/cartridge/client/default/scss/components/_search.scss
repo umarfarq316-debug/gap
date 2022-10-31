@@ -14,21 +14,40 @@
     }
 }
 
+.top-category-content {
+    .content-asset-slot,
+    .html-slot-container {
+        order: 2;
+        margin-top: rem-calc(8);
+
+        ~ .breadcrumbs-container {
+            .breadcrumbs-title {
+                display: none !important;
+            }
+        }
+    }
+}
+
 .search-results {
     .main-banner-image {
         display: block;
+        line-height: 0;
 
         @include media-breakpoint-down(lg) {
-            margin: 0 -2.4rem 1.6rem;
+            margin: 0 0 1.6rem;
         }
+    }
 
-        @include media-breakpoint-down(md) {
-            margin: 0 -1.6rem 1.6rem;
-        }
+    .breadcrumbs {
+        margin-bottom: 0;
 
-        img {
-            margin-bottom: rem-calc(20);
+        @include media-breakpoint-up(lg) {
+            padding-left: 0;
         }
+    }
+
+    .tab-content {
+        margin-top: rem-calc(16);
     }
 
     .html-slot-container {
