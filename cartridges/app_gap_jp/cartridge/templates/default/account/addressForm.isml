@@ -30,7 +30,9 @@
                     <input type="text" class="form-control" id="lastName"
                         <isprint value="${pdict.addressForm.lastName.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.lastName.label}"
-                        autocomplete="family-name">
+                        autocomplete="family-name"
+                        data-missing-error="${Resource.msg('address.lastname.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                     <label class="form-control-label" for="lastName">
                         <isprint value="${pdict.addressForm.lastName.label}" encoding="off" />
                     </label>
@@ -47,7 +49,9 @@
                     <input type="text" class="form-control" id="firstName"
                         <isprint value="${pdict.addressForm.firstName.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.firstName.label}"
-                        autocomplete="given-name">
+                        autocomplete="given-name"
+                        data-missing-error="${Resource.msg('address.firstname.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                     <label class="form-control-label" for="firstName">
                         <isprint value="${pdict.addressForm.firstName.label}" encoding="off" />
                     </label>
@@ -74,7 +78,10 @@
                     <input type="text" class="form-control addressZipCode" id="zipCode"
                         <isprint value="${pdict.addressForm.postalCode.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.postalCode.label}"
-                        autocomplete="postal-code">
+                        autocomplete="postal-code"
+                        data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
+                        data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
                     <label class="form-control-label" for="zipCode">
                         <isprint value="${pdict.addressForm.postalCode.label}" encoding="off" />
                     </label>
@@ -93,6 +100,8 @@
                     <select class="form-control custom-select svg-bg-icon-arrow-down select-state addressSelector" id="state"
                         <isprint value="${pdict.addressForm.states.stateCode.attributes}" encoding="off" />
                         autocomplete="region"
+                        data-missing-error="${Resource.msg('error.message.prefecture.required', 'forms', null)}"
+                        data-value-error="${Resource.msg('address.state.missing', 'forms', null)}"
                         >
                         <isloop items=${pdict.addressForm.states.stateCode.options} var="state">
                             <option id="${state.id}" value="${state.htmlValue}" <isif condition="${state.selected}">selected</isif>>
@@ -118,7 +127,9 @@
                     <input type="text" class="form-control" id="city"
                         <isprint value="${pdict.addressForm.city.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.city.label}"
-                        autocomplete="locality">
+                        autocomplete="locality"
+                        data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.between2and50', 'forms', null)}">
                     <label class="form-control-label" for="city">
                         <isprint value="${pdict.addressForm.city.label}" encoding="off" />
                     </label>
@@ -137,7 +148,9 @@
                     <input type="text" class="form-control" id="address1"
                         <isprint value="${pdict.addressForm.address1.attributes}" encoding="off" />
                         placeholder="${Resource.msg("field.address1.placeholder", "address", null)}"
-                        autocomplete="address-line1">
+                        autocomplete="address-line1"
+                        data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
                     <label class="form-control-label" for="address1">
                         <isprint value="${Resource.msg('field.billing.address.one','address',null)}" encoding="off" />
                     </label>
@@ -156,7 +169,9 @@
                     <input type="text" class="form-control" id="address2"
                         <isprint value="${pdict.addressForm.address2.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.address2.label}"
-                        autocomplete="billing address-line2">
+                        autocomplete="billing address-line2"
+                        data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
                     <label class="form-control-label" for="address2">
                         <isprint value="${pdict.addressForm.address2.label}" encoding="off" />
                     </label>
@@ -175,7 +190,10 @@
                     <input type="text" class="form-control" id="phone"
                         <isprint value="${pdict.addressForm.phone.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.phone.label}"
-                        autocomplete="tel">
+                        autocomplete="tel"
+                        data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.between10and20', 'forms', null)}"
+                        data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}">
                     <label class="form-control-label" for="phone">
                         <isprint value="${pdict.addressForm.phone.label}" encoding="off" />
                     </label>
@@ -218,7 +236,7 @@
                         autocomplete="country"
                         readonly
                         value="${defaultCountryCode}"
-                        >
+                        data-missing-error="${Resource.msg('address.country.missing', 'forms', null)}">
                     <label class="form-control-label" for="country">
                         <isprint value="${Resource.msg("field.shipping.address.country","address",null)}" />
                     </label>
