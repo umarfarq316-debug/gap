@@ -35,6 +35,7 @@ server.replace(
         var URLUtils = require("dw/web/URLUtils");
         var Resource = require("dw/web/Resource");
         var reentryRedirectUrls = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
+        var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
         var target = req.querystring.rurl || 1;
 
@@ -67,7 +68,9 @@ server.replace(
             breadcrumbs: breadcrumbs,
             oAuthReentryEndpoint: 1,
             continueLoginUrl: URLUtils.https(continueLoginUrl),
-            createAccountUrl: createAccountUrl
+            createAccountUrl: createAccountUrl,
+            privacyPolicyUrl : preferenceHelper.getValueFromBrandSpecificJson("privacyPolicyUrl"),
+            termsUrl: preferenceHelper.getValueFromBrandSpecificJson("termsUrl")
         });
 
         next();

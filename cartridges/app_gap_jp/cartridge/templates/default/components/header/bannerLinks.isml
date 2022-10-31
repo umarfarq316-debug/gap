@@ -4,7 +4,7 @@
     </a>
 </li>
 <li>
-    <a href="${URLUtils.url('Page-Show', 'cid', 'press-release')}" title="${Resource.msg('link.header.banner.news', 'common', null)}">
+    <a href="${newsLink}" title="${Resource.msg('link.header.banner.news', 'common', null)}">
         ${Resource.msg('link.header.banner.news', 'common', null)}
     </a>
 </li>

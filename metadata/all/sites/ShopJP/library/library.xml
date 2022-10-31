@@ -4593,7 +4593,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
 				&lt;li title="Store locator"&gt;&lt;a href="$url('Stores-Find','brand','br')$"&gt;店舗検索&lt;/a&gt;&#13;
 &#13;
 				&lt;/li&gt;&#13;
-				&lt;li title="Banana Republic news"&gt;&lt;a href=""&gt;バナナ・リパブリック ニュース&lt;/a&gt;&#13;
+				&lt;li title="Banana Republic news"&gt;&lt;a href="https://bananarepublic.us/japan/category/home"&gt;バナナ・リパブリック ニュース&lt;/a&gt;&#13;
 &#13;
 				&lt;/li&gt;&#13;
 				&lt;li title="About the brand"&gt;&lt;a href=""&gt;ブランドについて&lt;/a&gt;&#13;
@@ -7145,7 +7145,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
     &lt;a href="$url('Page-Show', 'cid', 'staff-styling')$" class="dropdown-link" role="button"&gt;スタッフスタイリング&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'news-blog')$" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
+    &lt;a href="https://bananarepublic.us/japan/category/home" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="nav-item d-lg-none dropdown-item dropdown collapsed" role="menuitem"&gt;&#13;
     &lt;span class="dropdown-link dropdown-collapse" role="button"&gt; &#13;
@@ -7195,7 +7195,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;ul&gt;&#13;
 	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'staff-styling')$" role="button"&gt;スタッフスタイリング&lt;/a&gt;&lt;/li&gt;&#13;
-	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="$url('Page-Show', 'cid', 'news-blog')$" role="button"&gt;ニュース / ブログ&lt;/a&gt;&lt;/li&gt;&#13;
+	&lt;li class="dropdown-item" role="menuitem"&gt;&lt;a class="dropdown-link" href="https://gapnews.jp/" role="button"&gt;ニュース / ブログ&lt;/a&gt;&lt;/li&gt;&#13;
 	&lt;li class="d-lg-none dropdown-item dropdown collapsed" role="menuitem"&gt;&#13;
          &lt;span class="dropdown-link dropdown-collapse" role="button"&gt; &#13;
         マイアカウント&#13;
@@ -7231,7 +7231,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
     &lt;a href="$url('Page-Show', 'cid', 'staff-styling')$" class="dropdown-link" role="button"&gt;スタッフスタイリング&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'news-blog')$" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
+    &lt;a href="https://bananarepublic.us/japan/category/home" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="nav-item d-lg-none" role="menuitem"&gt;&#13;
     &lt;a href="$httpsURL('Login-Show')$" class="nav-link"&gt;&#13;
@@ -7264,7 +7264,7 @@ Per utilizzare un certificato regalo, specifica il codice di 16 cifre nella pagi
     &lt;a href="$url('Page-Show', 'cid', 'staff-styling')$" class="dropdown-link" role="button"&gt;スタッフスタイリング&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="dropdown-item" role="menuitem"&gt;&#13;
-    &lt;a href="$url('Page-Show', 'cid', 'news-blog')$" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
+    &lt;a href="https://gapnews.jp/" class="dropdown-link" role="button"&gt;ニュース / ブログ&lt;/a&gt;&#13;
 &lt;/li&gt;&#13;
 &lt;li class="nav-item d-lg-none" role="menuitem"&gt;&#13;
     &lt;a href="$httpsURL('Login-Show')$" class="nav-link"&gt;&#13;
