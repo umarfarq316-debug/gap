@@ -9,12 +9,6 @@
     <script> var resetCampaignBannerSessionToken = true; </script>
 </isif>
 
-<isscript>
-    var assets = require("*/cartridge/scripts/assets.js");
-    assets.addCss("/css/experience/components/commerceAssets/campaignBanner.css");
-    assets.addJs("/js/campaignBanner.js");
-</isscript>
-
 <!DOCTYPE html>
 <html lang="${require('dw/util/Locale').getLocale(request.getLocale()).getLanguage()}">
     <head>
