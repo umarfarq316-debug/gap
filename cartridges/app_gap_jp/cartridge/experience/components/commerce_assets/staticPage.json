@@ -57,6 +57,13 @@
                     "description": "Upload the js file",
                     "type": "file",
                     "required": false
+                },
+                {
+                    "id": "contentAssetId",
+                    "name": "Content Asset ID",
+                    "description": "Enter content asset id",
+                    "type": "text",
+                    "required": false
                 }
             ]
         }

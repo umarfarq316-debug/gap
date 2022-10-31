@@ -1,6 +1,7 @@
 <isif condition="${pdict.cssFile}">
     <link rel="stylesheet" href="${pdict.cssFile}"/>
 </isif>
+<isinclude template="/components/modules" sf-toolkit="off" />
 
 <div class="static-page-main">
     <isif condition="${pdict.header}">
@@ -36,6 +37,11 @@
         </div>
     </isif>
 </div>
+
+<isif condition="${pdict.contentAssetId}">
+    <iscontentasset aid="${pdict.contentAssetId}"/>
+</isif>
+
 
 <isif condition="${pdict.jsFile}">
     <script type="text/javascript" defer src="${pdict.jsFile}"></script>

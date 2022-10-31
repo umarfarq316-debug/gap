@@ -49,6 +49,7 @@ module.exports.render = function (context) {
     model.textAllignment = content.textAllignment || "left";
     model.cssFile = content.cssFile ? content.cssFile.getURL() : null;
     model.jsFile = content.jsFile ? content.jsFile.getURL() : null;
+    model.contentAssetId = content.contentAssetId ? content.contentAssetId : null;
 
     return new Template("experience/components/commerce_assets/staticPage").render(model).text;
 };
