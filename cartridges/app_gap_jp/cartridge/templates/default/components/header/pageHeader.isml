@@ -10,7 +10,7 @@
     <div class="header-banner">
         <div class="container">
             <div class="row">
-                <div class="col-6 col-lg-auto col-xl-4 order-lg-0 brand-switch-container">
+                <div class="col-6 col-lg-auto col-xl-2 order-lg-0 brand-switch-container">
                     <isinclude template="/components/header/brandSwitch" />
                 </div>
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-2 header-banner-links d-flex align-items-center justify-content-end">
