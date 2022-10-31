@@ -5467,7 +5467,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
                         "店舗でのサービスに関するご意見・ご要望",&#13;
                         "GAPメンバーシップについて",&#13;
                         "ブラナンクラブについて",&#13;
-                        "会員登録プログラム（My Republic)/メールニュースについて",&#13;
+                        "会員登録プログラム(MY REPUBLIC)/メールニュースについて",&#13;
                         "オンラインストアでのお買い物についてのお問い合わせ"&#13;
                     ]&#13;
                 }</custom-attribute>
@@ -5502,7 +5502,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
                         "店舗でのサービスに関するご意見・ご要望",&#13;
                         "GAPメンバーシップについて",&#13;
                         "ブラナンクラブについて",&#13;
-                        "会員登録プログラム（My Republic)/メールニュースについて",&#13;
+                        "会員登録プログラム(MY REPUBLIC)/メールニュースについて",&#13;
                         "オンラインストアでのお買い物についてのお問い合わせ"&#13;
                     ]&#13;
                 }</custom-attribute>
@@ -13005,14 +13005,17 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;table role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
-    &lt;tr&gt;&#13;
-        &lt;td class="content-block" style="padding: 0"&gt;&#13;
-            &lt;p style="margin: 0"&gt;This is a placeholder for contact us mail footer, for GAP brand.&#13;
-            &lt;br&gt;Copyright (c) Banana Republic Japan K. K. All Rights Reserved&lt;/p&gt;&#13;
-        &lt;/td&gt;&#13;
-    &lt;/tr&gt;&#13;
-&lt;/table&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p data-renderer-start-pos="765"&gt;---------------------------------------------------------&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="824"&gt;&amp;lt;&amp;lt;ご連絡・お問合わせ&amp;gt;&amp;gt;&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="839"&gt;このメールはシステムで自動送信しています。&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="862"&gt;このメールアドレスに直接返信、もしくはメールを送信しても回答できません。&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="900"&gt;このメールに心当たりのない方は、恐れ入りますが&lt;a data-renderer-mark="true" href="mailto:br_info@bananarepublic.co.jp" title="mailto:br_info@bananarepublic.co.jp"&gt;br_info@bananarepublic.co.jp&lt;/a&gt;までご連絡ください。&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="963"&gt;&amp;nbsp;&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="966"&gt;*このメールに記載された記事を許可なく転載することを禁じます。&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="999"&gt;*このメールは等幅フォントでの表示に最適化されています。&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="1029"&gt;---------------------------------------------------------&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="1088"&gt;■発行: バナナ・リパブリック&lt;/p&gt;&#13;
+&lt;p data-renderer-start-pos="1105"&gt;Copyright (c) Gap Japan K.K. All Rights Reserved.&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="contact-us-mail-footer-gap">
@@ -13020,14 +13023,27 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;table role="presentation" border="0" cellpadding="0" cellspacing="0"&gt;&#13;
-    &lt;tr&gt;&#13;
-        &lt;td class="content-block" style="padding: 0"&gt;&#13;
-            &lt;p style="margin: 0"&gt;This is a placeholder for contact us mail footer, for GAP brand.&#13;
-            &lt;br&gt;Copyright (c) GAP Japan K. K. All Rights Reserved&lt;/p&gt;&#13;
-        &lt;/td&gt;&#13;
-    &lt;/tr&gt;&#13;
-&lt;/table&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p data-renderer-start-pos="372"&gt;---------------------------------------------------------&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="431"&gt;&amp;lt;&amp;lt;ご連絡・お問合わせ&amp;gt;&amp;gt;&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="446"&gt;このメールはシステムで自動送信しています。&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="469"&gt;このメールアドレスに直接返信、もしくはメールを送信しても回答できません。&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="507"&gt;このメールに心当たりのない方は、恐れ入りますが&lt;a data-renderer-mark="true" href="mailto:gap_info@gap.co.jp" title="mailto:gap_info@gap.co.jp"&gt;gap_info@gap.co.jp&lt;/a&gt;までご連絡ください。&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="560"&gt;&amp;nbsp;&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="563"&gt;*このメールに記載された記事を許可なく転載することを禁じます。&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="596"&gt;*このメールは等幅フォントでの表示に最適化されています。&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="626"&gt;---------------------------------------------------------&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="685"&gt;■発行: ギャップ ジャパン&lt;/p&gt;&#13;
+&#13;
+&lt;p data-renderer-start-pos="701"&gt;Copyright (c) Gap Japan K.K. All Rights Reserved.&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
 </library>
