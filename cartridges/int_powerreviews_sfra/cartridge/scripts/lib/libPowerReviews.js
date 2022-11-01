@@ -33,6 +33,7 @@ function PRSitePrefs(locale) {
     this.orderFeedFileName = Site.getCurrent().getCustomPreferenceValue("PROrderFeedFileName");
     this.defaultLocaleValue = Site.getCurrent().getCustomPreferenceValue("PRDefaultLocale");
     this.onlineStatus = Site.getCurrent().getCustomPreferenceValue("PR_Online_Status");
+    this.allowedPages = Site.getCurrent().getCustomPreferenceValue("PR_Allowed_Pages");
     this.apiKey = Site.getCurrent().getCustomPreferenceValue("PRApiKey");
     this.sellerRatingWidgetType = Site.getCurrent().getCustomPreferenceValue("PRSellerRatingType");
     this.sellerRatingApiKey = Site.getCurrent().getCustomPreferenceValue("PRSellerRatingApiKey");
@@ -178,6 +179,14 @@ PRSitePrefs.prototype.getShowVariants = function () {
  */
 PRSitePrefs.prototype.getOnlineStatus = function () {
     return !empty(this.onlineStatus) ? this.onlineStatus : false;
+};
+
+/**
+ *    Getter for allowed pages for PR
+ *    @return {boolean} Site Pref value
+ */
+PRSitePrefs.prototype.getAllowedPages = function () {
+    return !empty(this.allowedPages) ? this.allowedPages : "";
 };
 
 /**
@@ -406,6 +415,10 @@ module.exports = function (locale) {
 
         getApiKey: function () {
             return sitePrefs.getApiKey();
+        },
+
+        isPageAllowed: function (currentPage) {
+            return sitePrefs.getAllowedPages().indexOf(currentPage) > -1;
         },
 
         getGroupId: function () {

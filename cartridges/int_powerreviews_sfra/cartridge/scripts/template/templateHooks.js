@@ -9,10 +9,10 @@ var PowerReviews = require("*/cartridge/scripts/lib/libPowerReviews");
  * Should be executed after page footer
  * Renders a powerreviews/include template. No value return is expected.
  */
-function afterFooter() {
+function afterFooter(pdict) {
     var libPR = new PowerReviews(request.locale);
 
-    if (libPR.getOnlineStatus()) {
+    if (libPR.getOnlineStatus() && libPR.isPageAllowed(pdict.action)) {
         ISML.renderTemplate("powerreviews/include", {
             libPR: libPR
         });

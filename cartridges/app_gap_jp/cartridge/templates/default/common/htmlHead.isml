@@ -80,7 +80,7 @@
 ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
 <isset name="PowerReviews" value="${require('*/cartridge/scripts/lib/libPowerReviews')}" scope="page"/>
 <isset name="libraryPowerReviews" value="${PowerReviews(request.locale)}" scope="page"/>
-<isif condition="${libraryPowerReviews.getOnlineStatus()}">
+<isif condition="${libraryPowerReviews.getOnlineStatus() && libraryPowerReviews.isPageAllowed(pdict.action)}">
     <script>
         window.powerreviewsBasePath = "${URLUtils.httpsStatic('/js/powerreviews/')}";
     </script>

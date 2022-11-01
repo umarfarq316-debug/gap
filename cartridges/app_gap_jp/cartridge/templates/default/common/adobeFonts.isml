@@ -1,5 +1,6 @@
 <isset name="preferences" value="${require('*/cartridge/scripts/helpers/preference')}" scope="page" />
-<isset name="fontsID" value="${preferences.getValue('includeAdobeFonts');}" scope="page" />
+<isset name="JSONHelper" value="${require("*/cartridge/scripts/helpers/json")}" scope="page"/>
+<isset name="fontsID" value="${preferences.getBrandValueFromJson("includeAdobeFonts")}" scope="page" />
 
 <isif condition="${fontsID}">
     <script>

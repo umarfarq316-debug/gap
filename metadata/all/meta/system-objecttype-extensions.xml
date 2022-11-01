@@ -5514,6 +5514,15 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="PR_Allowed_Pages">
+                <display-name xml:lang="x-default">PowerReviews Allowed Pages</display-name>
+                <description xml:lang="x-default">Add pages(endpoints) for which power ratings and reviews are to be displayed. values separated by a comma. ex: Product-Show,Search-Show,Cart-Show</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>Product-Show,Search-Show,Cart-Show</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="PRSellerRatingType">
                 <display-name xml:lang="x-default">Seller Rating Widget Type</display-name>
                 <type>enum-of-string</type>
@@ -6005,11 +6014,10 @@
             </attribute-definition>
             <attribute-definition attribute-id="includeAdobeFonts">
                 <display-name xml:lang="x-default">Adobe fonts ID</display-name>
-                <type>string</type>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
-                <default-value>cej0eao</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="listPriceDefault">
                 <display-name xml:lang="x-default">Default List Price Book ID's</display-name>
@@ -6605,6 +6613,7 @@
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>
                 <attribute attribute-id="PR_Online_Status"/>
+                <attribute attribute-id="PR_Allowed_Pages"/>
                 <attribute attribute-id="PRApiKey"/>
                 <attribute attribute-id="PRID"/>
                 <attribute attribute-id="PRLocalesConfigs"/>
