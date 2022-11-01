@@ -24,6 +24,16 @@
     }
 }
 
+.search-results {
+    .product-list-section {
+        .html-slot-container {
+            @include media-breakpoint-down(lg) {
+                padding-left: 0;
+            }
+        }
+    }
+}
+
 .refinements {
     @include media-breakpoint-up(lg) {
         padding-right: rem-calc(24);
