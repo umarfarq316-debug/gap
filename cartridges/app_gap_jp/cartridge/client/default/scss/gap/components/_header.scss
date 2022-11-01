@@ -6,10 +6,6 @@ header {
         min-height: rem-calc(112);
     }
 
-    @include media-breakpoint-between(xl, xxl) {
-        min-height: rem-calc(270);
-    }
-
     a {
         color: inherit;
     }
@@ -17,6 +13,7 @@ header {
     .navbar-header {
         .header-logo {
             padding-right: 0;
+            padding-left: 0;
 
             img.light {
                 display: none;
@@ -60,6 +57,18 @@ header {
             .container {
                 --bs-gutter-x: 0;
                 margin: 0 auto;
+            }
+        }
+
+        .container {
+            padding: 0;
+
+            @include media-breakpoint-down(lg) {
+                padding: 0 rem-calc(16);
+            }
+
+            @include media-breakpoint-up(xxxl) {
+                max-width: 90vw;
             }
         }
     }
@@ -116,6 +125,19 @@ header {
     }
 }
 
+.main-menu-container {
+    .dropdown-menu.show > .dropdown-menu-inner {
+        @include media-breakpoint-between(xl, xxl) {
+            padding: rem-calc(20 46 20 25);
+        }
+
+        @include media-breakpoint-up(xxxl) {
+            max-width: 90vw;
+            padding: rem-calc(20 46 20 25);
+        }
+    }
+}
+
 .navbar-header {
     font-size: rem-calc(14);
     height: 72px;
@@ -124,6 +146,12 @@ header {
     @include media-breakpoint-down(lg) {
         box-shadow: inset 0 -1px 0 $bright-gray;
         height: 62px;
+    }
+
+    .container {
+        @include media-breakpoint-up(xxxl) {
+            max-width: 90vw;
+        }
     }
 
     .row {
@@ -291,7 +319,11 @@ header {
 
         @include media-breakpoint-up(lg) {
             width: rem-calc(80);
-            margin: 0 rem-calc(20);
+            margin: 0 0 0 rem-calc(20);
+        }
+
+        @include media-breakpoint-between(xxl, xxxl) {
+            width: rem-calc(70);
         }
     }
 
@@ -396,6 +428,51 @@ header {
                 width: rem-calc(14);
                 text-align: center;
             }
+        }
+    }
+
+    .navbar-nav {
+        display: inline-block;
+        width: 65vw;
+        white-space: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        @include media-breakpoint-down(lg) {
+            display: flex;
+            width: auto;
+            white-space: normal;
+        }
+
+        @include media-breakpoint-between(xl, xxl) {
+            display: flex;
+            width: auto;
+            white-space: normal;
+        }
+
+        @include media-breakpoint-between(xxl, xxxl) {
+            width: 60vw;
+        }
+
+        @include media-breakpoint-up(xxxl) {
+            width: 56vw;
+        }
+
+        &::-webkit-scrollbar {
+            height: 0.5rem;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: $gray80;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $prussian-blue;
+            border-radius: rem-calc(100);
+        }
+
+        .main-nav-link {
+            display: inline-block;
         }
     }
 }
