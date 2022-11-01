@@ -10,8 +10,13 @@
 @import "account/register";
 
 .login-page {
-    margin-top: 1rem;
+    margin-top: 1.6rem;
     line-height: 2.4rem;
+    margin-bottom: rem-calc(88);
+
+    @include media-breakpoint-down(lg) {
+        margin-bottom: rem-calc(56);
+    }
 
     .card {
         border: 0;

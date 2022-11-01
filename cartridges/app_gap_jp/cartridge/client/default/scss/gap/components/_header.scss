@@ -229,6 +229,10 @@ header {
             width: rem-calc(230);
         }
 
+        @include media-breakpoint-down(lg) {
+            height: rem-calc(30);
+        }
+
         .site-search {
             input {
                 color: $nickel;
