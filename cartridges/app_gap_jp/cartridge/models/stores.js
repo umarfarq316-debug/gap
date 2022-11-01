@@ -15,7 +15,7 @@ var brandHelper = require("*/cartridge/scripts/helpers/brand");
 function createStoresObject(storesObject, distanceFromSearch) {
     var results = [];
     Object.keys(storesObject).map(function (key) {
-        if (brandHelper.getActiveBrandId() == storesObject[key].custom.brand.toLowerCase()) {
+        if (!empty(storesObject[key].custom.brand) && brandHelper.getActiveBrandId() == storesObject[key].custom.brand.toLowerCase()) {
             var store = storesObject[key];
             var distance = distanceFromSearch[key];
             var storeModel = new StoreModel(store, distance);
@@ -37,7 +37,7 @@ function createGeoLocationObject(storesObject) {
     var results=[];
     var template = "storeLocator/storeMarkerContent";
     Object.keys(storesObject).map(function (key) {
-        if (brandHelper.getActiveBrandId() == storesObject[key].custom.brand.toLowerCase()) {
+        if (!empty(storesObject[key].custom.brand) && brandHelper.getActiveBrandId() == storesObject[key].custom.brand.toLowerCase()) {
             var store = storesObject[key];
             var storeModel = new StoreModel(store);
             context = { store: storeModel };
