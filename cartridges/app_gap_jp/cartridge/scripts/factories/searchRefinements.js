@@ -128,19 +128,18 @@ function get(productSearch, refinementDefinition, refinementValues) {
 
     //Filter the category refinement value list based on the main category's immediate subcategories
     if (refinementDefinition.attributeID == "assignedCategoryIds") {
-        var onlineSubCategories = productSearch.category.getOnlineSubCategories();
-        var subcategoryIDs = collections.map(onlineSubCategories, function (subcat) {
-            return subcat.ID;
-        });
-        subcategoryIDs = new ArrayList(subcategoryIDs);
         var result = new ArrayList();
+        var onlineSubCategories = productSearch.category ? productSearch.category.getOnlineSubCategories() : new ArrayList();
+        collections.forEach(onlineSubCategories, function (subcat) {
+            var categoryRefinement = collections.find(refinementValues, function (ref) {
+                return ref.value == subcat.ID;
+            });
 
-        //filter all the category refinements based on the subcategories of the category
-        refinementValues.toArray().forEach(function (refinementValue) {
-            if (subcategoryIDs.contains(refinementValue.value)) {
-                result.add(refinementValue);
+            if (subcat.custom && subcat.custom.showInMenu && categoryRefinement != null) {
+                result.add(categoryRefinement);
             }
         });
+
         refinementValues = result;
     }
 
