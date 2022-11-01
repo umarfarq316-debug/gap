@@ -354,13 +354,17 @@ base.sortedVariationAttributes = function (variationAttributes) {
 
     var variationAttrOrder = preferences.getValue("variationAttrOrder") || Resource.msg("product.variation.attributes.order", "product", null);
     var variationAttrArrayID = variationAttrOrder.split(",");
-
+    var defaultVariationPref = preferences.getValue("defaultVariationValues");
+    var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
 
     //Filter out 'Not applicable'
     variationAttributes = variationAttributes.filter(function (variationAttribute) {
         var variationAttributeDisplayValue = variationAttribute.displayValue || "";
+        if (!empty(defaultVariationValues) && !empty(defaultVariationValues[variationAttribute.attributeId])) {
+            var attrValues = defaultVariationValues[variationAttribute.attributeId].toString().replace(/ /g, "").toLowerCase();
+        }
         variationAttributeDisplayValue = variationAttributeDisplayValue.replace(/ /g, "").toLowerCase();
-        return !(variationAttributeDisplayValue.match(/notapplicable|noapplicable/g));
+        return !(variationAttributeDisplayValue.match(attrValues));
     });
 
     //Sort attribute values

@@ -3,14 +3,18 @@
 var VariationAttributesModel = require("*/cartridge/models/product/productAttributes");
 
 function getSizeWithLength(variationModel) {
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var sizeVariationAttribute = variationModel.getProductVariationAttribute("size");
     var sizeVariationAttributeLength = variationModel.getProductVariationAttribute("size2");
     var selectedSize = sizeVariationAttribute ? variationModel.getSelectedValue(sizeVariationAttribute) : null;
     var selectedSizeLength = sizeVariationAttributeLength ? variationModel.getSelectedValue(sizeVariationAttributeLength) : null;
     var sizeFilteredValue = selectedSize ? (selectedSize.displayValue).replace(/ /g, "").toLowerCase() : null;
     var lengthFilteredValue = selectedSizeLength ? (selectedSizeLength.displayValue).replace(/ /g, "").toLowerCase() : null;
-    var sizeCheck = sizeFilteredValue ? (sizeFilteredValue.match(/notapplicable|noapplicable/g) ? null : selectedSize.displayValue) : null;
-    var lengthCheck = lengthFilteredValue ? (lengthFilteredValue.match(/notapplicable|noapplicable/g) ? null : selectedSizeLength.displayValue) : null;
+    var defaultVariationPref = preferences.getValue("defaultVariationValues");
+    var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
+    var sizeCheck = sizeFilteredValue ? (sizeFilteredValue.match(defaultVariationValues["size"].toString().toLowerCase()) ? null : selectedSize.displayValue) : null;
+    var lengthCheck = lengthFilteredValue ? (lengthFilteredValue.match(defaultVariationValues["size2"].toString().toLowerCase()) ? null : selectedSizeLength.displayValue) : null;
     selectedSize = sizeCheck;
     selectedSizeLength = lengthCheck;
 
