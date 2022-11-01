@@ -168,6 +168,24 @@
             background-color: $light-gray;
         }
     }
+
+    
+    .navbar {
+        @include media-breakpoint-down(lg) {
+            &.opened-level-2 {
+                .logo-item {
+                    position: absolute;
+                    width: 100%;
+                    top: 0;
+                    left: 0;
+                }
+
+                .navbar-nav {
+                    min-height: 98vh;
+                }
+            }
+        }
+    }
 }
 
 .static-links {

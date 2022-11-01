@@ -1,15 +1,32 @@
 "use strict";
 var breakpointUtil = require("../util/breakpoints");
+var breakpointSize  = breakpointUtil.breakpoints.lg;
+var windowWidth = $(window).width();
 
 function collapseSubcateg() {
-    var breakpointSize  = breakpointUtil.breakpoints.lg;
-    var windowWidth = $(window).width();
-
     if (windowWidth < breakpointSize) {
         $(".dropdown-collapse").on("click", function (e) {
             e.preventDefault();
 
             $(this).parent().toggleClass("collapsed");
+        });
+    }
+}
+
+function getNavHeight() {
+    if (windowWidth < breakpointSize) {
+        $(document).on("click", ".dropdown-toggle", function () {
+            if ($(".main-nav-link").hasClass("show")) {
+                $(".navbar").addClass("opened-level-2");
+            } else {
+                $(".navbar").removeClass("opened-level-2");
+            }
+        });
+
+        $(document).on("click", ".js-mobile-back-btn, .js-button-close", function () {
+            if ($(".navbar").hasClass("opened-level-2")) {
+                $(".navbar").removeClass("opened-level-2");
+            }
         });
     }
 }
@@ -35,6 +52,8 @@ module.exports = function () {
         }
         lastScrollTop = position;
     });
+
+    getNavHeight();
 
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
         event.preventDefault();
