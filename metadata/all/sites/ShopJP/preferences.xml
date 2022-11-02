@@ -232,7 +232,9 @@
                         "text": "My Republic | Banana Republic"
                     },
                     "customerServiceAssetName": "customer-service-br",
-                    "showOldPrice": false
+                    "showOldPrice": false,
+                    "privacyPolicyUrl":"https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+                    "termsUrl":"https://www.gapinc.com/ja-jp/policy/terms-of-use"
                 }
             }</preference>
             <preference preference-id="brandSpecificTealiumPreferences">{
