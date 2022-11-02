@@ -37,6 +37,24 @@
     @include media-breakpoint-up(lg) {
         margin-bottom: rem-calc(88);
     }
+
+    .membership-banner {
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(0 16);
+        }
+
+        a {
+            margin: 0 auto;
+            height: auto;
+            text-align: center;
+
+            img {
+                @include media-breakpoint-down(lg) {
+                    width: 100%;
+                }
+            }
+        }
+    }
 }
 
 .account-page {

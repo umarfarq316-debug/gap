@@ -61,7 +61,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var productListHelper = require("*/cartridge/scripts/productList/productListHelpers");
 
     var accountModel = accountHelpers.getAccountModel(req);
-    var marketingBannerContentName = brandHelper.getContentId("membership-marketing-banner");
+    var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
 
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
@@ -74,7 +74,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
         getDefaultAddressUrl: URLUtils.url("Address-GetDefaultAddress").toString(),
         serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
-        marketingBannerContentName: marketingBannerContentName,
+        marketingBannerContentID: marketingBannerContentID,
         wishlistCount: wishlistCount
     });
 

@@ -7502,7 +7502,7 @@ The possibilities are endless, not to mention the extensive benefits package, tr
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="text-center d-block"&gt;&#13;
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;&#13;
     &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;&#13;
 &lt;/a&gt;</custom-attribute>
         </custom-attributes>
@@ -7514,7 +7514,7 @@ The possibilities are endless, not to mention the extensive benefits package, tr
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="text-center d-block"&gt;&#13;
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;&#13;
     &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;&#13;
 &lt;/a&gt;</custom-attribute>
         </custom-attributes>

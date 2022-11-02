@@ -19,6 +19,30 @@
 .account-register {
     background-color: $light-bg;
 
+    .account-success {
+        padding-bottom: rem-calc(56);
+        
+        @include media-breakpoint-up(lg) {
+            max-width: rem-calc(1118);
+            padding: 0 0 rem-calc(88);
+        }
+    }
+
+    .success-register {
+        flex-direction: column;
+        
+        @include media-breakpoint-up(lg) {
+            flex-direction: row;
+            justify-content: center;
+        }
+
+        .account-container {
+            @include media-breakpoint-up(lg) {
+                padding: 0;
+            }
+        }
+    }
+
     .register-form {
         background-color: $white;
         padding: rem-calc(16 16 24);
@@ -289,13 +313,37 @@
         margin-right: rem-calc(11);
     }
 
+    .login-btn {
+        margin: rem-calc(16) auto;
+        
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(0 16);
+        }
+    }
+
     .link-to-account {
         width: calc(100% - rem-calc(96));
-        margin: rem-calc(16) auto;
+        height: rem-calc(48);
+        padding: rem-calc(12 16);
+
+        @include media-breakpoint-down(lg) {
+            width: 100%;
+        }
     }
 
     .link-continue {
         width: calc(100% - rem-calc(48));
+
+        @include media-breakpoint-down(lg) {
+            width: 100%;
+            padding: rem-calc(16);
+        }
+
+        a {
+            width: 100%;
+            height: rem-calc(48);
+            padding: rem-calc(12 16);
+        }
     }
 
 }

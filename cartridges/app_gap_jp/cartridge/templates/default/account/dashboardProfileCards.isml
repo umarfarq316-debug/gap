@@ -54,8 +54,8 @@
         <isinclude template="account/onlineOrderReturn" sf-toolkit="on" />
 
         <!---Membership marketing banner--->
-        <div class="mt-2">
-            <iscontentasset aid="${pdict.marketingBannerContentName}"/>
+        <div class="membership-banner">
+            <iscontentasset aid="${pdict.marketingBannerContentID}"/>
         </div>
     </div>
 

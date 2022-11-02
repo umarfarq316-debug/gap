@@ -73,6 +73,10 @@
                         <isinclude template="account/components/trackOrderForm" />
                     </div>
                 </div>
+                <!---Membership marketing banner--->
+                <div class="col-12 col-md-6 membership-banner">
+                    <iscontentasset aid="${pdict.marketingBannerContentID}" />
+                </div>
             </div>
         </div>
     </div>
@@ -82,9 +86,9 @@
     </div>
 
     <div class="account-register ${pdict.navTabValue === 'success' ? '' : 'd-none'}" id="success">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-lg-7 mx-auto">
+        <div class="container account-success">
+            <div class="row success-register">
+                <div class="col-lg-8 account-container">
                     <div class="card card-summary">
                         <div class="card-header d-flex align-items-center justify-content-between">
                             <h2 class="card-header-custom  email-title">
@@ -93,16 +97,20 @@
                             </h2>
                         </div>
                         <div class="card-body email-card text-center link-continue">
-                            <a class="btn btn-outline-primary w-100" href="${URLUtils.url("Home-Show")}">
+                            <a class="btn btn-outline-primary" href="${URLUtils.url("Home-Show")}">
                                 <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" encoding="on" />
                             </a>
                         </div>
                     </div>
+                    <div class="text-center login-btn">
+                        <a class="btn btn-primary link-to-account" href="${pdict.continueLoginUrl}">
+                            <isprint value="${Resource.msg('link.sucess.account.creation', 'account', null)}" encoding="on" />
+                        </a>
+                    </div>
                 </div>
-                <div class="col-12 col-lg-7 text-center mx-auto">
-                    <a class="btn btn-primary link-to-account" href="${pdict.continueLoginUrl}">
-                        <isprint value="${Resource.msg('link.sucess.account.creation', 'account', null)}" encoding="on" />
-                    </a>
+                <!---Membership marketing banner--->
+                <div class="col-lg-4 col-md-12 membership-banner">
+                    <iscontentasset aid="${pdict.marketingBannerContentID}" />
                 </div>
             </div>
         </div>

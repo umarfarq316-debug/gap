@@ -130,6 +130,46 @@
     }
 }
 
+.membership-banner {
+    a {
+        margin: 0 auto;
+        height: auto;
+    }
+
+    img {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: auto;
+        }
+    }
+}
+
+.account-register {
+    .membership-banner {
+        margin-top: rem-calc(16);
+        
+        @include media-breakpoint-up(lg) {
+            margin-top: rem-calc(24);
+            padding-left: rem-calc(16);
+        }
+    }
+}
+
+.login-page {
+    .membership-banner {
+        margin-top: 0;
+        
+        @include media-breakpoint-up(lg) {
+            margin-top: rem-calc(8);
+        }
+
+        a {
+            text-align: center;
+        }
+    }
+}
+
 .registration-page {
     .privacy-policy {
         margin-top: 1rem;
