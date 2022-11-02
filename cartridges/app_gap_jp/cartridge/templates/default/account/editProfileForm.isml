@@ -8,7 +8,9 @@
         <div class="fields">
             <div class="form-group <isif condition="${pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
                 <input type="text" class="form-control" id="lastName"
-                    <isprint value="${pdict.profileForm.customer.lastname.attributes}" encoding="off" />>
+                    <isprint value="${pdict.profileForm.customer.lastname.attributes}" encoding="off" />
+                    data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                 <label class="form-control-label" for="lastName">
                     <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
                 </label>
@@ -17,7 +19,9 @@
 
             <div class="form-group <isif condition="${pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
                 <input type="text" class="form-control" id="firstName"
-                    <isprint value="${pdict.profileForm.customer.firstname.attributes}" encoding="off" />>
+                    <isprint value="${pdict.profileForm.customer.firstname.attributes}" encoding="off" />
+                    data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                 <label class="form-control-label" for="firstName">
                     <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
                 </label>
@@ -32,7 +36,10 @@
         </legend>
         <div class="form-group <isif condition="${pdict.profileForm.customer.email.mandatory === true}">required</isif>">
             <input type="email" class="form-control" id="email"
-                <isprint value="${pdict.profileForm.customer.email.attributes}" encoding="off" />>
+                <isprint value="${pdict.profileForm.customer.email.attributes}" encoding="off" />
+                data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.parse.email.profile.form', 'forms', null)}">
             <label class="form-control-label" for="email">
                 <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
             </label>
@@ -46,7 +53,10 @@
         </legend>
         <div class="form-group <isif condition="${pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
             <input type="text" class="form-control" id="postalCode"
-                <isprint value="${pdict.profileForm.customer.postalCode.attributes}" encoding="off" />>
+                <isprint value="${pdict.profileForm.customer.postalCode.attributes}" encoding="off" />
+                data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
             <label class="form-control-label" for="postalCode">
                 <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />
             </label>
