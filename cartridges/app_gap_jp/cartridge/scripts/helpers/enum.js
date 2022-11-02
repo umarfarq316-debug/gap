@@ -47,6 +47,21 @@ module.exports = Object.assign((module.superModule || {}), {
             id: "gapInclengthTags",
             name: "Height",
             model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
+        },
+        gapIncsleeve: {
+            id: "gapIncsleeve",
+            name: "Sleeve",
+            model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
+        },
+        gapIncnecklineTags: {
+            id: "gapIncnecklineTags",
+            name: "NeckLine",
+            model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
+        },
+        gapIncsustainabilityTags: {
+            id: "gapIncsustainabilityTags",
+            name: "Sustainability",
+            model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
         }
     },
     OAuthProviders: {
