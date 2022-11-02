@@ -200,6 +200,10 @@
 
     .product-tile {
         min-height: 0;
+
+        .tile-body {
+            padding-bottom: 0;
+        }
     }
 }
 
