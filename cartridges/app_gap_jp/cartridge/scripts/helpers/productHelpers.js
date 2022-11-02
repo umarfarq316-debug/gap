@@ -198,7 +198,7 @@ base.getAllImages = function (product, type) {
         }
 
         // If more than one images are available for the current product-variation-group, then return those images
-        if (currentVariationGroup && currentVariationGroup.getImages(type) <= 1) {
+        if (currentVariationGroup && currentVariationGroup.getImages(type).length > 1) {
             images = currentVariationGroup.getImages(type);
         } else {
             // Else, fallback to alternate images
