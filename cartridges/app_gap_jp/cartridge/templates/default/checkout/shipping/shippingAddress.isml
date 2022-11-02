@@ -168,7 +168,7 @@
                 ${addressFields.address2.htmlName}"
                 >
             <input type="text" class="form-control shippingAddressTwo shipping-address-two form-field-address" id="shippingAddressTwo${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}AddressLine2"
-                placeholder="${Resource.msg("field.address2.placeholder", "address", "")}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
+                placeholder="${Resource.msg("field.shipping.address.two", "address", "")}" <isprint value="${addressFields.address2.attributes}" encoding="off"/>
                 autocomplete="shipping address-line2"
                 data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
                 data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">

@@ -328,17 +328,6 @@
                 left: 94%;
             }
         }
-
-        .form-label-address-second {
-            visibility: hidden;
-        }
-
-        .form-field-address::placeholder {
-            color: $davy;
-            background-color: transparent;
-            text-indent: rem-calc(10);
-            font-weight: 400;
-        }
     }
 }
 
