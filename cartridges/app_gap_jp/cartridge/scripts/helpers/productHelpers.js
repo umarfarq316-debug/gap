@@ -181,7 +181,7 @@ base.getOrderableStatus = function (productID) {
 base.getAllImages = function (product, type) {
     var images = product.getImages(type);
 
-    //Get alternate images from master product, if product has less than one image or one image
+    // Get alternate images from master product, if product has less than one image or one image
     if (images.length <= 1) {
         var ProductMgr = require("dw/catalog/ProductMgr");
         var object = require("*/cartridge/scripts/util/object");
@@ -197,19 +197,44 @@ base.getAllImages = function (product, type) {
             currentVariationGroup = ProductMgr.getProduct(selectedColor.ID);
         }
 
-        //If more than one images are available for the current product-variation-group, then return those images
+        // If more than one images are available for the current product-variation-group, then return those images
         if (currentVariationGroup && currentVariationGroup.getImages(type) <= 1) {
             images = currentVariationGroup.getImages(type);
-        }
-        //Else, Fallback to master product's images
-        else {
+        } else {
+            // Else, fallback to alternate images
+            var Resource = require("dw/web/Resource");
             var preferences = require("*/cartridge/scripts/helpers/preference");
-            var masterProduct = object.safeGet(product, "master");
+            var alternateImages;
 
-            if (masterProduct) {
-                var Resource = require("dw/web/Resource");
-                var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP")
-                    || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
+            var masterProduct = object.safeGet(product, "master");
+            var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP") || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
+
+            // Get the alternate images from the product-variation-group if there is any
+            if (currentVariationGroup) {
+                alternateImages = base.getCustomAttribute(currentVariationGroup, "gapIncAlternateImages");
+            }
+
+            // Get the alternate images from the master product if there is any
+            if ((!alternateImages || alternateImages.length === 0) && masterProduct) {
+                alternateImages = base.getCustomAttribute(masterProduct, "gapIncAlternateImages");
+            }
+
+            // Generate the objects for alternate images
+            if (alternateImages && alternateImages.length > 0) {
+                var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+
+                alternateImages = alternateImages.map(function (alternateImage) {
+                    return {
+                        alt: product.selectedVariant ? product.selectedVariant.name : product.master.name,
+                        URL: urlPrefix + alternateImage,
+                        title: product.selectedVariant ? product.selectedVariant.name : product.master.name,
+                        absURL: urlPrefix + alternateImage
+                    };
+                });
+
+                images = images.concat(alternateImages.slice(0, maxAlternateImages));
+            } else if (masterProduct) {
+                // If there are no alternate images, use the master product's images
                 images = images.concat(masterProduct.getImages(type).slice(0, maxAlternateImages));
             }
         }

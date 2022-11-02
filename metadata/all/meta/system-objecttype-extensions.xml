@@ -3175,6 +3175,18 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncAlternateImages">
+                <display-name xml:lang="x-default">Alternate Images</display-name>
+                <description xml:lang="x-default">Alternate Images</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncBaseColor">
                 <display-name xml:lang="x-default">Inc Base Color</display-name>
                 <display-name xml:lang="ja-JP">株式会社ベースカラー</display-name>
@@ -4266,6 +4278,7 @@
                 <attribute attribute-id="image" system="true"/>
                 <attribute attribute-id="template" system="true"/>
                 <attribute attribute-id="customCSSFile"/>
+                <attribute attribute-id="gapIncAlternateImages"/>
             </attribute-group>
             <attribute-group group-id="SearchRanking">
                 <display-name xml:lang="x-default">Search Ranking</display-name>
