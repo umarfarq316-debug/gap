@@ -153,12 +153,23 @@ server.replace(
                 if (apiResponse.error) {
                     var JSONHelper = require("*/cartridge/scripts/helpers/json");
                     var error = JSONHelper.parse(apiResponse.error.message);
+                    var statusCode = !empty(apiResponse.svc) && apiResponse.svc.client && apiResponse.svc.client.statusCode ? apiResponse.svc.client.statusCode : "";
 
-                    var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
-                    if (error.errorCode && registrationForm.customer[errorField]) {
-                        registrationForm.customer[errorField].valid = false;
-                        registrationForm.customer[errorField].error = Resource.msg("error.service.registration." + errorField, "account", error.userMessage);
+                    // if the error is a 400 error, then we will set the error message to the field that is causing the issue
+                    // otherwise, set the generic error message
+                    if (statusCode == 400) {
+                        var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
+                        var errorMessage = Resource.msg("error.service.registration." + errorField, "account", error.userMessage);
+
+                        if (error.errorCode && registrationForm.customer[errorField]) {
+                            registrationForm.customer[errorField].valid = false;
+                            registrationForm.customer[errorField].error = errorMessage;
+                        } else if (error.errorCode && registrationForm.login[errorField]) {
+                            registrationForm.login[errorField].valid = false;
+                            registrationForm.login[errorField].error = errorMessage;
+                        }
                     }
+
                     registrationForm.valid = false;
                 }
             }

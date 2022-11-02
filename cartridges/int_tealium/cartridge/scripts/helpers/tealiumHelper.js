@@ -292,7 +292,7 @@ function setPartnerCookie(req) {
 
         try {
 
-            if (referrers[httpParams.index]) {
+            if (httpParams && referrers && referrers[httpParams.index]) {
                 naturalSearchHit = referrers[httpParams.index].code;
             }
 
@@ -328,7 +328,7 @@ function setPartnerCookie(req) {
 
             success = true;
         } catch (error) {
-            Logger.error("Unable to set partner cookie due to " + error.getMessage());
+            Logger.error("Unable to set partner cookie due to " + error.toString());
         }
     }
 
