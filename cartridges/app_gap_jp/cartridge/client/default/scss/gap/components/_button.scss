@@ -71,7 +71,8 @@
     &:disabled,
     .disabled {
         background-color: $bright-gray !important;
-        color: $gray42;
+        color: $gray42 !important;
+        opacity: 1 !important;
     }
 }
 
@@ -81,6 +82,7 @@ a {
     .disabled {
         background-color: $bright-gray !important;
         color: $gray42 !important;
+        opacity: 1 !important;
     }
 }
 
