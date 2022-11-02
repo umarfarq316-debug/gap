@@ -33,8 +33,8 @@ module.exports = Object.assign((module.superModule || {}), {
             name: "Wash",
             model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
         },
-        gapIncFabricBullets: {
-            id: "gapIncFabricBullets",
+        gapIncfabricTags: {
+            id: "gapIncfabricTags",
             name: "Fabric",
             model: "*/cartridge/models/search/attributeRefinementValue/checkbox"
         },
