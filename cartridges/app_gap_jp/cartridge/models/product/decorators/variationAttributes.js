@@ -13,8 +13,8 @@ function getSizeWithLength(variationModel) {
     var lengthFilteredValue = selectedSizeLength ? (selectedSizeLength.displayValue).replace(/ /g, "").toLowerCase() : null;
     var defaultVariationPref = preferences.getValue("defaultVariationValues");
     var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
-    var sizeCheck = sizeFilteredValue ? (sizeFilteredValue.match(defaultVariationValues["size"].toString().toLowerCase()) ? null : selectedSize.displayValue) : null;
-    var lengthCheck = lengthFilteredValue ? (lengthFilteredValue.match(defaultVariationValues["size2"].toString().toLowerCase()) ? null : selectedSizeLength.displayValue) : null;
+    var sizeCheck = sizeFilteredValue ? (sizeFilteredValue.match(defaultVariationValues["size"].toString().replace(/ /g, "").toLowerCase()) ? null : selectedSize.displayValue) : null;
+    var lengthCheck = lengthFilteredValue ? (lengthFilteredValue.match(defaultVariationValues["size2"].toString().replace(/ /g, "").toLowerCase()) ? null : selectedSizeLength.displayValue) : null;
     selectedSize = sizeCheck;
     selectedSizeLength = lengthCheck;
 
