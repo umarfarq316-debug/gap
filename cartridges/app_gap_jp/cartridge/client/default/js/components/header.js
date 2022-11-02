@@ -16,16 +16,34 @@ function collapseSubcateg() {
 function getNavHeight() {
     if (windowWidth < breakpointSize) {
         $(document).on("click", ".dropdown-toggle", function () {
+            var $logoItem  = $(".logo-item");
+            var logoItemHeight = $logoItem.length ? $logoItem.innerHeight() : 0;
+            var $memberItem = $(".member-item");
+            var memberItemHeight = $memberItem.length ? $memberItem.innerHeight() : 0;
+            var topNavHeight = logoItemHeight + memberItemHeight;
+            var heightScreenVisible = window.innerHeight;
+            var heightScreen = window.innerHeight - topNavHeight;
+            var $menuInner = $(this).siblings(".dropdown-menu").find(".dropdown-menu-inner");
+            var menuHeight = $menuInner.height();
+
             if ($(".main-nav-link").hasClass("show")) {
-                $(".navbar").addClass("opened-level-2");
+                $(".navbar").addClass("opened-level-2").css("height", heightScreenVisible);
             } else {
-                $(".navbar").removeClass("opened-level-2");
+                $(".navbar").removeClass("opened-level-2").removeAttr("css");
+            }
+
+            if (menuHeight < heightScreen) {
+                $(this).parents(".header-nav").addClass("no-scroll-hamburger");
             }
         });
 
         $(document).on("click", ".js-mobile-back-btn, .js-button-close", function () {
             if ($(".navbar").hasClass("opened-level-2")) {
                 $(".navbar").removeClass("opened-level-2");
+            }
+
+            if ($(".header-nav").hasClass("no-scroll-hamburger")) {
+                $(".header-nav").removeClass("no-scroll-hamburger");
             }
         });
     }

@@ -248,6 +248,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             display: block;
             height: 100vh;
             overflow-y: scroll;
+
             @supports (-webkit-overflow-scrolling: touch) {
                 height: -webkit-fill-available;
             }
@@ -260,7 +261,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                 }
 
                 .navbar-nav {
-                    min-height: 98vh;
+                    min-height: 100vh;
                     
                     @supports (-webkit-overflow-scrolling: touch) {
                         min-height: -webkit-fill-available;
