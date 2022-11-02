@@ -31,7 +31,7 @@
             <div class="arrow-controls"></div>
         </div>
         <isif condition="${pdict.ctaText && pdict.ctaLink && pdict.ctaAppearance == "Button"}">
-            <div class="d-block d-md-none d-lg-none">
+            <div class="d-block d-md-none d-lg-none mt-2">
                 <a class="text-center d-block m-auto ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
                     <isprint value="${pdict.ctaText}" encoding="on" />
                 </a>

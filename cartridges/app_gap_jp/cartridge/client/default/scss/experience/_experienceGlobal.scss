@@ -171,7 +171,11 @@
             }
 
             .tile-body {
-                padding: rem-calc(4) 0 rem-calc(20);
+                padding: rem-calc(4) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem-calc(4) 0 rem-calc(20);
+                }
             }
         }
 
@@ -194,6 +198,10 @@
                 &.slick-prev {
                     left: rem-calc(2);
                 }
+            }
+
+            @include media-breakpoint-down(xl) {
+                top: calc((50% - rem-calc(70)));
             }
         }
     }
