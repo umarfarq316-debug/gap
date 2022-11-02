@@ -18,6 +18,10 @@
     </div>
     <div class="refinements">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
+            <isif condition="${refinement.values.length == 0}">
+                <iscomment> skip the refinement, if there is no refinement values </iscomment>
+                <iscontinue/>
+            </isif>
             <isset name="refinementHtmlName" value="${'refinement-' + refinement.displayName.toLowerCase().replace(/ /g, '-')}" scope="page" />
             <div class="collapsible-sm refinement ${refinementHtmlName} ${refinement.isPriceRefinement ? "price-refinement" : ""}">
                 <div class="col-sm-12 d-flex justify-content-between align-items-center">
