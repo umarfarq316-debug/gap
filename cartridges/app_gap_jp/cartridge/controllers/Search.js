@@ -22,7 +22,7 @@ server.extend(module.superModule);
 server.append("UpdateGrid", function (req, res, next) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var viewData = res.getViewData();
-    // category only when in PLP without refinements
+    // category only when in PLP without refinements 
     var cgid = req.querystring.cgid;
     if (viewData.productSearch.isCategorySearch && !req.querystring.preferences) {
         viewData.category = CatalogMgr.getCategory(cgid);
@@ -54,13 +54,10 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     viewData.apiProductSearch = result.apiProductSearch;
     viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
     // plpSubCategoryModel while showing plpProductTiles
-    if (!viewData.query && viewData.productSearch.count == 0) {
+    if (!viewData.query && result.apiProductSearch) {
         var plpProductSearch = searchHelper.getPlpProductSearch(result.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
-    } else {
-        viewData.productSearchCategories = [{productSearch: viewData.productSearch, category: viewData.apiProductSearch.category}];
-        viewData.plpCount = viewData.productSearch.count;
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
@@ -87,13 +84,10 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
 
     viewData.query = req.querystring.q || null;
     // plpSubCategoryModel while showing plpProductTiles
-    if (!viewData.query && viewData.productSearch.count == 0) {
+    if (!viewData.query && viewData.apiProductSearch) {
         var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
-    } else {
-        viewData.productSearchCategories = [{productSearch: viewData.productSearch, category: viewData.apiProductSearch.category}];
-        viewData.plpCount = viewData.productSearch.count ;
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
