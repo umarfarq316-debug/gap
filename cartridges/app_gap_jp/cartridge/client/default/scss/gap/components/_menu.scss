@@ -48,7 +48,13 @@
                 margin: rem-calc(0 10);
 
                 .dropdown-menu {
-                    top: 57px;
+                    top: 54.5px;
+                }
+            }
+
+            @include media-breakpoint-between(xxl, xxxl) {
+                .dropdown-menu {
+                    top: 52px;
                 }
             }
 
