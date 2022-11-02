@@ -452,10 +452,12 @@ header {
 
         @include media-breakpoint-between(xxl, xxxl) {
             width: 60vw;
+            padding-bottom: rem-calc(2);
         }
 
         @include media-breakpoint-up(xxxl) {
             width: 56vw;
+            padding-bottom: rem-calc(2);
         }
 
         &::-webkit-scrollbar {
