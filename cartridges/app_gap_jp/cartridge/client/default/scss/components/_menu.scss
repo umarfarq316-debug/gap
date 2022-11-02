@@ -256,8 +256,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
             &.opened-level-2 {
                 .main-nav-link:not(.show, .logo-item),
                 .static-links {
-                    display: none;
-                    transition: $slide-out-animation;
+                    visibility: hidden;
                 }
 
                 .navbar-nav {
