@@ -4384,6 +4384,7 @@
                 <attribute attribute-id="gapIncFitCopy"/>
                 <attribute attribute-id="gapIncFitBullets"/>
                 <attribute attribute-id="gapIncFabricCopy"/>
+                <attribute attribute-id="gapIncfabricTags"/>
                 <attribute attribute-id="gapIncFabricBullets"/>
                 <attribute attribute-id="gapIncCare"/>
                 <attribute attribute-id="gapIncFlammabilityWarning"/>

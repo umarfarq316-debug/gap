@@ -64,7 +64,7 @@
                 <sort-direction>ascending</sort-direction>
                 <cutoff-threshold>0</cutoff-threshold>
             </refinement-definition>
-            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncFabricBullets" system="false">
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncfabricTags" system="false">
                 <display-name xml:lang="x-default">Fabric</display-name>
                 <display-name xml:lang="ja-JP">布地</display-name>
                 <value-set>search-result</value-set>
