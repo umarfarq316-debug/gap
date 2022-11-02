@@ -1,6 +1,6 @@
-<div class="container">
+<div class="container-fluid">
     <div class="row">
-        <div class="col-12 px-0 px-lg-3 text-center">
+        <div class="col-12 px-0 text-center">
             <isinclude template="experience/components/commerce_assets/bannerVideo"/>
         </div>
     </div>

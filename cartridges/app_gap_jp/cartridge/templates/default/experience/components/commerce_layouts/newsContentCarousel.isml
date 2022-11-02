@@ -4,8 +4,8 @@
 </isscript>
 
 <div class="content-carousel news-carousel">
-    <div class="container px-2 px-lg-6">
-        <div class="carousel-title">
+    <div class="container-full-nolimit">
+        <div class="carousel-title ps-1">
             <isif condition="${pdict.title}">
                 <h4>
                     <isprint value="${pdict.title}" encoding="on" />
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div class="container-full pt-1 pt-lg-2">
+    <div class="container-full-nolimit pt-1 pt-lg-2">
         <div id="${pdict.id}"
             class="carousel slick-carousel"
             data-slick="${JSON.stringify(pdict.carouselConfig)}"

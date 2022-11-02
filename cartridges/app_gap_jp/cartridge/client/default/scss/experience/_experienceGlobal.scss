@@ -20,20 +20,8 @@
 
     .slick-carousel {
         .slick-list {
-            padding-left: calc($grid-gutter-width / 2);
+            padding-left: 0;
             padding-right: calc($grid-gutter-width / 2);
-
-            @include media-breakpoint-up(lg) {
-                padding-left: calc($container-empty-space-lg + 2.4rem);
-            }
-
-            @include media-breakpoint-up(xl) {
-                padding-left: calc($container-empty-space-xl + 2.4rem);
-            }
-
-            @include media-breakpoint-up(xxl) {
-                padding-left: calc($container-empty-space-xxl + 2.4rem);
-            }
 
             .slick-slide {
                 padding: 0 rem-calc(12);
@@ -187,17 +175,7 @@
         }
 
         .slick-list {
-            @include media-breakpoint-up(lg) {
-                padding-left: calc($container-empty-space-lg + 2.4rem);
-            }
-
-            @include media-breakpoint-up(xl) {
-                padding-left: calc($container-empty-space-xl + 2.4rem);
-            }
-
-            @include media-breakpoint-up(xxl) {
-                padding-left: calc($container-empty-space-xxl + 2.4rem);
-            }
+            padding-left: 0;
 
             .slick-track {
                 margin-left: 0;
@@ -206,6 +184,20 @@
 
         .slick-arrow {
             top: calc((50% - rem-calc(90)));
+
+            @include media-breakpoint-down(xl) {
+                top: 0;
+                bottom: 0;
+                margin: auto;
+
+                &.slick-next {
+                    right: rem-calc(2);
+                }
+
+                &.slick-prev {
+                    left: rem-calc(2);
+                }
+            }
         }
     }
 }
@@ -323,5 +315,12 @@
                 padding: rem-calc(7) rem-calc(16);
             }
         }
+    }
+}
+
+.container-full-nolimit {
+    @include media-breakpoint-down(xxxl) {
+        padding-left: rem-calc(16);
+        padding-right: rem-calc(16);
     }
 }

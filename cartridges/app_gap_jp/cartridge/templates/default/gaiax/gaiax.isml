@@ -1,5 +1,5 @@
 <isset name="gaiaxContentAsset" value="${require('*/cartridge/scripts/helpers/brand').getContentId('gaiax-div')}" scope="page" />
-<div class="gaiax-container container">
+<div class="gaiax-container container-fluid">
     <isif condition="${(pdict.isHome || (pdict.page && pdict.page.ID.includes("homepage")))}">
         <div class="gaiax-header">
             <p class="text-left">
