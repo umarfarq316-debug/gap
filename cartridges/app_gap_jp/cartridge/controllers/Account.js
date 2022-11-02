@@ -157,7 +157,7 @@ server.replace(
                     var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
                     if (error.errorCode && registrationForm.customer[errorField]) {
                         registrationForm.customer[errorField].valid = false;
-                        registrationForm.customer[errorField].error = error.userMessage;
+                        registrationForm.customer[errorField].error = Resource.msg("error.service.registration." + errorField, "account", error.userMessage);
                     }
                     registrationForm.valid = false;
                 }
