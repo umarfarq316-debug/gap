@@ -67,6 +67,21 @@
     &:active:focus {
         box-shadow: none;
     }
+
+    &:disabled,
+    .disabled {
+        background-color: $bright-gray !important;
+        color: $gray42;
+    }
+}
+
+button,
+a {
+    &:disabled,
+    .disabled {
+        background-color: $bright-gray !important;
+        color: $gray42 !important;
+    }
 }
 
 .request-password-modal {
