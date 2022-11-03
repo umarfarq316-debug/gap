@@ -432,22 +432,17 @@ header {
     }
 
     .navbar-nav {
-        display: inline-block;
+        display: flex;
         width: 65vw;
-        white-space: nowrap;
+        flex-wrap: nowrap;
         overflow-x: auto;
-        overflow-y: hidden;
 
         @include media-breakpoint-down(lg) {
-            display: flex;
             width: auto;
-            white-space: normal;
         }
 
         @include media-breakpoint-between(xl, xxl) {
-            display: flex;
             width: auto;
-            white-space: normal;
         }
 
         @include media-breakpoint-between(xxl, xxxl) {
