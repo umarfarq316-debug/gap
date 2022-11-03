@@ -1,5 +1,4 @@
 <isif condition="${pdict.addressList.length > 0}">
-    <option disabled>${Resource.msg('msg.account.addresses', 'checkout', null)}</option>
     <isloop items="${pdict.addressList}" var="address" >
         <isset name="stateCode" value="${parseInt(address.state)}" scope="page" />
         <option value="${'ab_'+address.id}"
