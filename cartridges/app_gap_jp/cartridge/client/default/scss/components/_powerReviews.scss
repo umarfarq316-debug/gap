@@ -8,7 +8,6 @@
             /* stylelint-disable selector-max-id */
             #pr-reviewsnippet {
                 margin-bottom: 0;
-                margin-top: rem-calc(-23);
             }
             /* stylelint-enable selector-max-id */
         }
@@ -69,11 +68,6 @@
         
         .pr-header-product-img {
             width: auto;
-    
-            img {
-                width: 8.4rem;
-                height: 12rem;
-            }
         }
     }
 
@@ -333,7 +327,15 @@
         }
 
         div.pr-snippet-read-and-write {
-            display: none;
+            float: right;
+
+            div.pr-snippet-review-count {
+                margin: 0;
+            }
+
+            .pr-snippet-write-review-link.pr-underline {
+                display: none;
+            }
         }
 
         .pr-snippet-stars-reco-reco {
@@ -353,6 +355,10 @@
         }
     }
 
+    div.pr-ggl {
+        display: none;
+    }
+
     .pr-review-snapshot.pr-review-enhanced.pr-snapshot-mobile {
         header.pr-review-snapshot-header {
             div.pr-review-snapshot-header-intro {
@@ -367,6 +373,12 @@
                 }
             }
         }
+
+        .pr-review-snapshot-simple {
+            .pr-snippet-rating-decimal {
+                display: none;
+            }
+        }
     }
 
     .pr-review-snapshot.pr-review-enhanced {
@@ -378,8 +390,7 @@
 
             div.pr-review-snapshot-header-intro {
                 h1.pr-headline {
-                    font-size: rem-calc(14);
-                    text-transform: uppercase;
+                    display: none;
                 }
 
                 .pr-subheadline {
@@ -476,7 +487,6 @@
             }
 
             .pr-rd-side-content-block {
-                .pr-rd-author-nickname,
                 .pr-rd-author-location {
                     display: none;
                 }
@@ -528,12 +538,26 @@
             }
         }
 
+        .pr-filter-btn--button {
+            .pr-filter-btn__icon {
+                vertical-align: baseline;
+            }
+        }
+
         .pr-rd-main-header {
+            h2.pr-rd-review-total {
+                display: none;
+            }
+
             .pr-rd-search-reviews-icon-button {
                 .pr-search-icon {
                     vertical-align: text-bottom;
                 }
             }
+        }
+
+        .pr-review .pr-rd-images {
+            margin-bottom: 4rem;
         }
 
         .pr-rd-search-reviews-input {
