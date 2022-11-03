@@ -289,6 +289,10 @@
 .pdp-carousel-modal {
     .carousel-item {
         position: relative;
+
+        img {
+            width: 100%;
+        }
     }
 
     .thumbnails {
