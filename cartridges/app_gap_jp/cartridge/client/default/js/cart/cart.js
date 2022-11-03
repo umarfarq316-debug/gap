@@ -1014,6 +1014,7 @@ module.exports = function () {
                         $(".empty-cart-wrapper").addClass("d-none");
                         $(".totals").addClass("d-none");
                         $(".card-product-info-wrapper").append(data.emptyCartMessageHtml);
+                        $(".cart-wrapper").addClass("justify-content-md-center");
                     } else {
                         //If item is not removed as part of 'save for later', then reload the page.
                         location.reload();
