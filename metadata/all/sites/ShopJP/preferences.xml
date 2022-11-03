@@ -434,7 +434,7 @@
             }</preference>
             <preference preference-id="mapAPI">AIzaSyC7LoiqHQHYl0DYYt9PyWU_GLy0l7CzsIU</preference>
             <preference preference-id="maxAlternateImagesPDP">7.0</preference>
-            <preference preference-id="orderConfirmationNotificationsEnabled">true</preference>
+            <preference preference-id="orderConfirmationNotificationsEnabled">false</preference>
             <preference preference-id="paymentApiAttributes">{
                 "marketCode": "JP",
                 "clientApp": "ECOM",
