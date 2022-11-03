@@ -49,7 +49,7 @@
             <strong class="total-label">${Resource.msg('label.estimatedtotal','cart',null)}</strong>
             <p class="tax-text">${Resource.msg('label.tax.included','cart',null)}</p>
         </div>
-        <div class="col-5">
+        <div class="col-5 cart-total">
             <p class="text-right label-value grand-total">${pdict.totals ? pdict.totals.grandTotal : ""}</p>
         </div>
     </div>

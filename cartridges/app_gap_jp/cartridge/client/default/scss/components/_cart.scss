@@ -20,21 +20,19 @@
 }
 
 .cart-title {
+    padding: 0;
+    margin: 0 auto;
+    max-width: rem-calc(1118);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: rem-calc(0 145);
 
     @include media-breakpoint-down(lg) {
         padding: rem-calc(8 16);
     }
 
-    @include media-breakpoint-up(lg) {
-        max-width: 100%;
-    }
-
-    @include media-breakpoint-up(xl) {
-        max-width: rem-calc(1440);
+    @include media-breakpoint-between(lg, xxl) {
+        padding: rem-calc(0 24);
     }
 
     .grand-total {
@@ -84,18 +82,16 @@
 }
 
 .cart-page {
-    padding: rem-calc(0 145);
+    padding: 0;
+    margin: 0 auto;
+    max-width: rem-calc(1118);
 
     @include media-breakpoint-down(lg) {
         padding: rem-calc(0 16);
     }
 
-    @include media-breakpoint-up(lg) {
-        max-width: 100%;
-    }
-
-    @include media-breakpoint-up(xl) {
-        max-width: rem-calc(1440);
+    @include media-breakpoint-between(lg, xxl) {
+        padding: rem-calc(0 24);
     }
 
     .product-info {
@@ -123,6 +119,10 @@
             padding-right: rem-calc(40);
             cursor: pointer;
             white-space: normal;
+
+            @include media-breakpoint-down(lg) {
+                padding-right: rem-calc(40);
+            }
         }
 
         .line-item-attributes {
@@ -325,7 +325,7 @@
                 }
 
                 .custom-select {
-                    width: 100%;
+                    width: auto;
                     appearance: auto;
                     background: none;
                     padding: rem-calc(6);
@@ -406,7 +406,6 @@
         }
     
         .products-card-wrapper {
-            width: 77.8rem;
             padding: 0;
 
             @include media-breakpoint-down(lg) {
@@ -433,6 +432,7 @@
         }
 
         @include media-breakpoint-down(lg) {
+            width: 100%;
             display: flex;
             flex-direction: column;
         }
@@ -576,6 +576,10 @@
                     margin-bottom: rem-calc(-4);
                     margin-left: rem-calc(4);
                 }
+            }
+
+            .cart-total {
+                padding-left: 0;
             }
 
             .label-name {

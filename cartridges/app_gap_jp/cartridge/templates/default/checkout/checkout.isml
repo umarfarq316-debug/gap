@@ -194,7 +194,7 @@
                     <div class="card-body order-total-summary">
                         <isinclude template="checkout/orderTotalSummary" />
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 continue-checkout">
                         <button type="submit" class="btn btn-primary btn-block continue-checkout-btn">
                             ${Resource.msg('button.continue.checkout','checkout',null)}
                         </button>

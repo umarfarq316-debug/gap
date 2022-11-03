@@ -167,6 +167,10 @@
             margin: rem-calc(0 18 0 12);
         }
 
+        .continue-checkout {
+            padding: rem-calc(0 16);
+        }
+
         .continue-checkout-btn {
             display: none;
 
@@ -175,10 +179,9 @@
                 color: $nero;
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
-                width: 90%;
+                width: 100%;
                 background-color: $white;
                 padding: rem-calc(12 30);
-                margin: rem-calc(0 16 20);
             }
         }
     }
