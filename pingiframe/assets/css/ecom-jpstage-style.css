@@ -87,6 +87,9 @@
     white-space: nowrap;
     width: auto;
 }
+.field-wrapper input:-webkit-autofill ~ label,
+.field-wrapper input:-webkit-autofill:hover ~ label,
+.field-wrapper input:-webkit-autofill:focus ~ label,
 .field-wrapper input:focus + label,
 .field-wrapper input:not(:placeholder-shown) ~ label {
     color: inherit;

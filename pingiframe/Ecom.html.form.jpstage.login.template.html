@@ -97,9 +97,9 @@ is not recommended as it may interfere with expected server behavior.
                     
                     <div class="ping-row">
                         <div class="field-wrapper required">
-                            <input id="username" name="$name" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, "usernameTitle")" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
+                            <input id="username" name="$name" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'usernameTitle') *" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
                             <label for="pingLoginEmail">
-                                <span>メールアドレス</span>
+                                <span>メールアドレス *</span>
                             </label>
                             <div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div>
                         </div>
@@ -107,9 +107,9 @@ is not recommended as it may interfere with expected server behavior.
 
                     <div class="ping-row">
                         <div class="field-wrapper required">
-                            <input id="password" name="$pass" required placeholder="$templateMessages.getMessage($messageKeyPrefix, "passwordTitle")" type="password" onKeyPress="return postOnReturn(event)" />
+                            <input id="password" name="$pass" required placeholder="$templateMessages.getMessage($messageKeyPrefix, 'passwordTitle') *" type="password" onKeyPress="return postOnReturn(event)" />
                             <label for="pingLoginPassword">
-                                <span>パスワード</span>
+                                <span>パスワード *</span>
                             </label>
                             <div class="error-message" style="display: none;">こちらの項目に入力してください。</div>
                         </div>
