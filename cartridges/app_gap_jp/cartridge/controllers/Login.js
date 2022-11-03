@@ -105,9 +105,7 @@ server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent
         if (result) { // checks if external login iframe url available and renders iframe.
             var activeBrandID = brandHelper.getActiveBrandId() || Resource.msg("global.brand.gap", "common", null);
 
-            if (!Site.current.preferences.custom.enableBrandSwitchByHostname) {
-                result.location = result.location + "&brand=" + activeBrandID;
-            }
+            result.location = result.location + "&brand=" + activeBrandID;
 
             res.redirect(result.location);
 
