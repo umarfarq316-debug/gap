@@ -51,29 +51,27 @@ function parseResults(response, updateRefinementBarOnly) {
         ".refinements": handleRefinements
     };
 
-    // Update DOM elements that do not require special handling
-    var updateDomElements = [
-        ".grid-header",
-        ".applied-filters-chips",
-        ".header-bar",
-        ".sort-container",
-        ".header.page-title",
-        ".product-grid",
-        ".show-more",
-        ".matching-result-count",
-        ".search-applied-container"
-    ];
-
-    if (updateRefinementBarOnly) {
-        // for mobile refinements, update only refinement bar not product grid
-        updateDomElements = [
+    if (!updateRefinementBarOnly) {
+        // Update DOM elements that do not require special handling
+        var updateDomElements = [
+            ".grid-header",
             ".applied-filters-chips",
             ".header-bar",
+            ".sort-container",
+            ".header.page-title",
+            ".product-grid",
+            ".show-more",
+            ".matching-result-count",
+            ".search-applied-container"
         ];
+        updateDomElements.forEach(function (selector) {
+            updateDom($results, selector);
+        });
     }
-    updateDomElements.forEach(function (selector) {
-        updateDom($results, selector);
-    });
+
+    // for mobile refinements, update only refinement bar not product grid
+    var $updates = $results.find(".applied-filters-chips");
+    $(".mobile-applied-filter-chips").empty().html($updates.html());
 
     Object.keys(specialHandlers).forEach(function (selector) {
         specialHandlers[selector]($results);
@@ -85,7 +83,7 @@ function parseResults(response, updateRefinementBarOnly) {
  *
  * @param {String} selectedUrl - Selected filter url
  */
-function showOrHideResetLink(selectedUrl) {
+function showOrHideResetLink(selectedUrl, plpResetLink) {
     var $resetButton = $(".search-results-top button.reset");
     var selectedQueryParams = selectedUrl.split("?")[1];
     var resetLink = $resetButton.data("href");
@@ -97,14 +95,15 @@ function showOrHideResetLink(selectedUrl) {
         },
         method: "GET",
         success: function (res) {
-            //Updates the DOM with new reset button content
+            //Updates the DOM with new reset button content & sets the original reset link url to the reset button
             var newButton = $(res).filter(".clear-filters").html();
             $(".refinement-bar .clear-filters").empty().html(newButton);
-            $(".no-result-clear-filter .clear-filters").empty().html(newButton);
-
-            //sets the original reset link url to the reset button
             $(".refinement-bar button.reset").data("href", resetLink);
-            $(".no-result-clear-filter button.reset").data("href", resetLink);
+
+            if (plpResetLink) {
+                $(".no-result-clear-filter .clear-filters").empty().html(newButton);
+                $(".no-result-clear-filter button.reset").data("href", resetLink);
+            }
         }
     });
 }
@@ -115,7 +114,7 @@ function showOrHideResetLink(selectedUrl) {
  * @param {Object} jQuery this object/target element
  * @param {Event} event
  */
-function updateProductGrids($this, event, updateRefinementBarOnly) {
+function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink) {
     event.preventDefault();
     event.stopPropagation();
 
@@ -138,7 +137,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly) {
         },
         method: "GET",
         success: function (response) {
-            showOrHideResetLink($url);
+            showOrHideResetLink($url, plpResetLink);
             parseResults(response, updateRefinementBarOnly);
             initPriceFilterSlider();
             $.spinner().stop();
@@ -233,7 +232,7 @@ function updatePriceRefinementUrl($this, event, IsMobile) {
     var newUrl =  utils.appendParamsToUrl(url, params); // adding the params back with updated values of pmin and pmax
     $this.data("href", newUrl);
 
-    return updateProductGrids($this, event, IsMobile);
+    return updateProductGrids($this, event, IsMobile, false);
 }
 
 /**
@@ -263,7 +262,7 @@ Object.assign(search, {
                 $(".refinements").before($(".search-results-top .clear-filters").html());
             }
 
-            if (appliedFiltersChips.length) {
+            if (appliedFiltersChips.length > 1) {
                 $(".mobile-applied-filter-chips").html(appliedFiltersChips.html());
                 $(".search-results-top").removeClass("updated-position");
             }
@@ -290,16 +289,29 @@ Object.assign(search, {
         // Handle refinement value selection and reset click
         $(".container")
             .on("click",
-                ".refinements li button, .tab-content button.reset, .filter-value button, .swatch-filter button, .selected-refinement",
+                ".refinements li button,.filter-value button, .swatch-filter button",
                 function (e) {
 
-                    return updateProductGrids($(this), e, IsMobile);
+                    return updateProductGrids($(this), e, IsMobile, false);
+                })
+            .on("click",
+                ".selected-refinement",
+                function (e) {
+
+                    return updateProductGrids($(this), e, IsMobile, true);
+                })
+            .on("click",
+                ".tab-content button.reset",
+                function (e) {
+
+                    $(".mobile-applied-filter-chips").empty();
+                    return updateProductGrids($(this), e, IsMobile, true);
                 })
             // Handle checkbox and radio refinement selection
             .on("change",
                 ".refinements [type=\"checkbox\"], .refinements [type=\"radio\"]",
                 function (e) {
-                    return updateProductGrids($(this), e, IsMobile);
+                    return updateProductGrids($(this), e, IsMobile, false);
                 })
             // Handle price refinement selection
             .on("change",
@@ -313,7 +325,7 @@ Object.assign(search, {
                 function (e) {
                     e.preventDefault();
                     if ($(this).data("href")) {
-                        return updateProductGrids($(this), e, false);
+                        return updateProductGrids($(this), e, false, true);
                     }
 
                     $("body").removeClass("no-scroll");
