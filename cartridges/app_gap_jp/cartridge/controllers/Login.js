@@ -94,7 +94,6 @@ server.replace(
  */
 server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent, function (req, res, next) {
     var Resource = require("dw/web/Resource");
-    var Site = require("dw/system/Site");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var oauthProvider = req.querystring.oauthProvider;
 
