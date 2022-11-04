@@ -163,6 +163,8 @@ var address = require("../components/address");
                                         "</button>" + errorMsg + "</div>";
                                     $(".shipping-error").append(errorHtml);
                                     scrollAnimate($(".shipping-error"));
+
+                                    $(document).trigger("utag:checkoutError", { errorMessage: errorMsg });
                                     defer.reject();
                                 } else if (data.redirectUrl) {
                                     window.location.href = data.redirectUrl;
@@ -214,6 +216,10 @@ var address = require("../components/address");
                                     $(".error-message").show();
                                     $(".error-message-text").text(data.customer.paymentCardListError);
                                     scrollAnimate($(".error-message"));
+
+                                    $(document).trigger("utag:checkoutError", {
+                                        errorMessage: data.customer.paymentCardListError
+                                    });
                                 }
 
                                 toolTip.tooltipFunctionality();
@@ -329,11 +335,17 @@ var address = require("../components/address");
                                 }
 
                                 if (data.serverErrors.length) {
+                                    var errText = "";
+
                                     data.serverErrors.forEach(function (error) {
                                         $(".error-message").show();
                                         $(".error-message-text").text(error);
                                         scrollAnimate($(".error-message"));
+
+                                        errText += error;
                                     });
+
+                                    $(document).trigger("utag:checkoutError", { errorMessage: errText});
                                 }
 
                                 if (data.cartError) {
@@ -388,6 +400,8 @@ var address = require("../components/address");
                                     window.location.href = data.redirectUrl;
                                     defer.reject();
                                 } else {
+                                    $(document).trigger("utag:checkoutError", { errorMessage: data.errorMessage });
+
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
                                 }
@@ -584,6 +598,8 @@ var address = require("../components/address");
                         if (data.errorMessage) {
                             $(".error-message").show();
                             $(".error-message-text").text(data.errorMessage);
+
+                            $(document).trigger("utag:checkoutError", { errorMessage: data.errorMessage});
                         }
                     }
                 });

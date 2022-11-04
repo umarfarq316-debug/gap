@@ -437,5 +437,27 @@ module.exports = {
         } catch (error) {
             console.error("Error in tealium.js: " + error);
         }
+    },
+
+    errorPage: function () {
+        $(document).on("utag:checkoutError", function (event, data) {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var viewData = {
+                business_unit_id : utagData.business_unit_id,
+                channel : utagData.channel,
+                page_name : utagData.page_name,
+                page_type : "Error_Page",
+                sfcc: utagData.sfcc,
+                customer_uuid: utagData.customer_uuid || "",
+                hashed_customer_email: utagData.hashed_customer_email || "",
+                error_message: data.errorMessage
+            };
+
+            window.utag.view(viewData);
+        });
     }
 };
