@@ -154,7 +154,7 @@
 }
 
 .page[data-action="Wishlist-Show"] {
-    .container {
+    .account-page {
         margin-bottom: rem-calc(88);
 
         @include media-breakpoint-down(lg) {
