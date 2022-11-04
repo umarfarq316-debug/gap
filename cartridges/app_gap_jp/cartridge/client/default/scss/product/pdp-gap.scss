@@ -8,6 +8,11 @@
     .product-image-container {
         gap: 3.2rem;
         justify-content: space-between;
+        max-width: 100%;
+
+        @include media-breakpoint-down(xl) {
+            gap: 1rem;
+        }
 
         @include media-breakpoint-down(lg) {
             flex-direction: column;
@@ -15,16 +20,9 @@
         }
     }
 
-    .main-images {
-        width: 100%;
-    }
-
     .thumbnails {
-        width: 100%;
-
         @include media-breakpoint-up(lg) {
             padding: 0;
-            width: 10.7rem;
             flex: 1 1 100%;
         }
 
@@ -36,6 +34,10 @@
 
             li {
                 display: block !important;
+
+                img {
+                    width: 100%;
+                }
             }
 
             &::after {
@@ -60,7 +62,7 @@
                 padding-bottom: 3rem;
             }
 
-            @media only screen and (min-width:1024px) and (max-width:1179px) {
+            @media only screen and (min-width:992px) and (max-width:1179px) {
                 height: 650px !important;
             }
         }
@@ -94,18 +96,6 @@
     }
 
     .pdp-main-carousel {
-        @include media-breakpoint-up(lg) {
-            &.slick-initialized {
-                width: 65.5rem;
-            }
-        }
-
-        @media only screen and (min-width:1024px) and (max-width:1179px) {
-            &.slick-initialized {
-                width: 50rem;
-            }
-        }
-
         .slick-arrow {
             background-color: rgba(255, 255, 255, 0.5);
         }

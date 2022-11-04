@@ -40,7 +40,7 @@ function updateWishlistIcon(response) {
 
 
 function initPdpImageEvents() {
-    var breakpointSize  = breakpointUtil.breakpoints.md;
+    var breakpointSize  = breakpointUtil.breakpoints.lg;
     var windowWidth = $(window).width();
     var IsMobile = windowWidth < breakpointSize;
 
@@ -145,7 +145,7 @@ function initCarousel() {
             focusOnSelect: true,
             responsive: [
                 {
-                    breakpoint: 1024,
+                    breakpoint: 992,
                     settings: {
                         slidesToShow: 6.5,
                         vertical: false
@@ -190,6 +190,16 @@ $(document).ready(function () {
         } else {
             video.get(0).pause();
             $(".video-play-button").show();
+        }
+    });
+
+    $(window).on("orientationchange resize", function () {
+        if ($(".br-carousel").hasClass("slick-initialized")) {
+            $(".br-carousel").slick("resize");
+        }
+
+        if ($(window).width() < 993 &&  !$(".br-carousel").hasClass("slick-initialized")) {
+            $(".br-carousel").slick();
         }
     });
 });

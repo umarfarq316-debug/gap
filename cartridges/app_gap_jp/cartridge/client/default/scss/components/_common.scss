@@ -131,3 +131,9 @@ body {
 *:focus:not(.focus-visible) {
     outline: none;
 }
+
+.col-xl {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 0 0%;
+    flex: 1 0 0%;
+}

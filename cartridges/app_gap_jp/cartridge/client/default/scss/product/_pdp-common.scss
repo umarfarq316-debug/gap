@@ -309,7 +309,9 @@
         }
 
         .slick-highlight {
-            border: rem-calc(1) solid $tundora;
+            li {
+                border: rem-calc(1) solid $tundora;
+            }
         }
     }
 }
