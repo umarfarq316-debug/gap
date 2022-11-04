@@ -153,6 +153,16 @@
     }
 }
 
+.page[data-action="Wishlist-Show"] {
+    .container {
+        margin-bottom: rem-calc(88);
+
+        @include media-breakpoint-down(lg) {
+            margin-bottom: rem-calc(56);
+        }
+    }
+}
+
 .favourites-box {
     margin-bottom: rem-calc(16);
 }
