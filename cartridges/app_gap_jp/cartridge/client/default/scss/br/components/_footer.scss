@@ -84,12 +84,10 @@ footer {
             }
 
             .promo-btn {
-                padding: 0 rem-calc(16);
                 height: rem-calc(48);
                 align-items: center;
                 justify-content: space-between;
                 display: flex;
-                background: $citrine-white;
             }
 
             .code-btn {
@@ -108,7 +106,6 @@ footer {
                 font-size: rem-calc(12);
                 font-weight: 400;
                 line-height: rem-calc(16);
-                padding: rem-calc(8);
                 margin-bottom: 0;
                 background: transparent;
             }

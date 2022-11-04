@@ -144,6 +144,35 @@ footer {
                 }
             }
         }
+
+        .promotion-tiles-drawer {
+            .global-overlay-content {
+                position: relative;
+            }
+
+            .promo-tile-image {
+                width: rem-calc(280);
+                height: rem-calc(231);
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    text-align: center;
+                    object-fit: cover;
+                }
+            }
+
+            .promo-btn {
+                padding: 0 rem-calc(8);
+                position: absolute;
+                width: 100%;
+                bottom: 0;
+            }
+
+            .promo-overlay {
+                padding: rem-calc(7);
+            }
+        }
     }
 
     .footer-brand-switcher {
