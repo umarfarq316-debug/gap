@@ -39,6 +39,9 @@
     }
 
     .membership-banner {
+        display: flex;
+        justify-content: center;
+        
         @include media-breakpoint-down(lg) {
             padding: rem-calc(0 16);
         }

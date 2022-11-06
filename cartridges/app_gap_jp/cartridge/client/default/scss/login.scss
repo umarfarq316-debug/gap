@@ -131,6 +131,9 @@
 }
 
 .membership-banner {
+    display: flex;
+    justify-content: center;
+    
     a {
         margin: 0 auto;
         height: auto;
