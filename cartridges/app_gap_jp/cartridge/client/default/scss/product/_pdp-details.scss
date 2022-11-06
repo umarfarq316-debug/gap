@@ -101,6 +101,10 @@
                         height: auto;
                         margin-bottom: 0;
                     }
+
+                    @include media-breakpoint-up(lg) {
+                        width: 100% !important;
+                    }
                 }
 
                 .slick-arrow {
