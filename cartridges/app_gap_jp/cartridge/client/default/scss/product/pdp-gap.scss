@@ -20,6 +20,14 @@
         }
     }
 
+    .main-images {
+        .pdp-main-carousel {
+            @include media-breakpoint-up(lg) {
+                max-width: rem-calc(655) !important;
+            }
+        }
+    }
+
     .thumbnails {
         @include media-breakpoint-up(lg) {
             padding: 0;

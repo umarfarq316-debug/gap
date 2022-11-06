@@ -94,6 +94,10 @@
             }
 
             .carousel-indicators {
+                @include media-breakpoint-up(lg) {
+                    max-width: rem-calc(105);
+                }
+
                 .slick-slide {
                     margin-bottom: rem-calc(8);
 
