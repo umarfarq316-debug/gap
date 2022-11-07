@@ -96,6 +96,11 @@
             .carousel-indicators {
                 @include media-breakpoint-up(lg) {
                     max-width: rem-calc(105);
+
+                    img {
+                        min-width: rem-calc(103);
+                        min-height: rem-calc(137);
+                    }
                 }
 
                 .slick-slide {
@@ -108,7 +113,6 @@
 
                     @include media-breakpoint-up(lg) {
                         width: 100% !important;
-                        min-width: rem-calc(105);
                     }
                 }
 
