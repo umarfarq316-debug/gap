@@ -127,6 +127,16 @@
         }
     }
 
+    .carousel-indicators {
+        .slick-slide {
+            @include media-breakpoint-up(lg) {
+                li {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+
 
     .prices {
         text-align: left;
