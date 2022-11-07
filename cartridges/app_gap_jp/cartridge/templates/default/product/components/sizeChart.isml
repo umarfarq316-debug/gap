@@ -1,13 +1,13 @@
 <a href="${URLUtils.url('Product-SizeChart', 'cid', product.sizeChartId)}"
     data-bs-toggle="modal"
-    data-bs-target="#testProductSizeModal"
+    data-bs-target="${"#" + modalTarget}"
     class="view-size-chart-link"
 >
     ${Resource.msg('link.size_chart', 'product', null)}
 </a>
 
 
-<div class="modal fade" id="testProductSizeModal" tabindex="-1" role="dialog" aria-labelledby="testProductSizeModalTitle">
+<div class="modal fade" id="${modalTarget}" tabindex="-1" role="dialog" aria-labelledby="productSizeModalTitle">
     <div class="modal-dialog modal-dialog-centered modal-position-mobile size-chart-modal-dialog">
         <div class="modal-content">
             <div class="modal-header size-confirmation-header">

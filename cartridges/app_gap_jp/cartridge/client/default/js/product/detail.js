@@ -320,7 +320,7 @@ module.exports = {
 
             $prodSizeChart.addClass("active");
 
-            $("body").on("hidden.bs.modal", "#testProductSizeModal", function () {
+            $("body").on("hidden.bs.modal", "#productSizeModal, #productDetailSizeModal", function () {
                 $prodSizeChart.removeClass("active");
             });
         });
