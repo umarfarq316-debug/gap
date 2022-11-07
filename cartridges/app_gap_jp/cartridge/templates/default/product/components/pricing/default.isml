@@ -28,7 +28,7 @@
                     </span>
                 </del>
             </isif>
-        <iselse>
+        <iselseif condition="${empty(isLowPrice)}">
             <span>
                 ${Resource.msg('label.sale.price', 'pricing', null)}
             </span>

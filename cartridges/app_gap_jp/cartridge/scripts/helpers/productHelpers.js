@@ -7,32 +7,14 @@ var Logger = require("dw/system/Logger");
 var Site = require("dw/system/Site");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
-// Range price calculation for variation products
-function getRangePrice(product) {
-    var RangePrice = require("*/cartridge/models/price/range");
-    var rangePrice;
-    var priceModel;
-
-    if (product && (product.master || product.variationGroup)) {
-        priceModel = product.getPriceModel();
-    } else if (product && product.variant) {
-        priceModel = product.masterProduct.getPriceModel();
-    }
-
-    if (priceModel && priceModel.priceRange) {
-        rangePrice = new RangePrice(priceModel.minPrice, priceModel.maxPrice);
-    }
-
-    return rangePrice;
-}
-
 base.getCustomAttribute = function (product, attr) {
-
     if (!empty(product.custom) && product.custom.hasOwnProperty(attr)) { //eslint-disable-line
         return product.custom[attr];
     }
+
     return null;
 };
+
 // to get the carouselObject when if we have the video custom attribute or else it will be images
 base.getCarouselObject = function (req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
@@ -86,13 +68,15 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
 
     var params = querystring;
-    var product = ProductMgr.getProduct(params.pid);
-    var rangePrice = getRangePrice(product);
+    var product = ProductFactory.get(params);
 
-    product = ProductFactory.get(params);
+    if (product.productType === "variant" || product.productType === "variationGroup") {
+        var prd = ProductMgr.getProduct(params.pid);
+        var masterProduct = ProductFactory.get({pid: prd.masterProduct.ID});
 
-    if (rangePrice) {
-        product.rangePrice = rangePrice;
+        if (masterProduct && masterProduct.price && masterProduct.price.type === "range") {
+            product.rangePrice = masterProduct.price;
+        }
     }
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");

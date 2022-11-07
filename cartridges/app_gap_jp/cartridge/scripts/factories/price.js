@@ -64,6 +64,41 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
 
     // RANGE
     if ((product.master || product.variationGroup) && priceModel.priceRange) {
+        var variationModel = product.master ? product.getVariationModel() : product.masterProduct.getVariationModel();
+        var variants = variationModel.getVariants();
+
+        if (!empty(variants)) {
+            var ProductFactory = require("*/cartridge/scripts/factories/product");
+            var minPrice = money.NOT_AVAILABLE;
+            var maxPrice = money.NOT_AVAILABLE;
+            var minPriceVariant;
+            var maxPriceVariant;
+
+            // Get the range price from the minimum variant sale price and maximum variant sale price
+            collections.forEach(variants, function (variantPrd) {
+                var variant = ProductFactory.get({ pid: variantPrd.ID });
+
+                if (variant && variant.available && (minPrice.valueOrNull === null || (variant.price.sales.value < minPrice.value))) {
+                    minPrice = variant.price.sales;
+                    minPriceVariant = variant;
+                }
+
+                if (variant && variant.available && (maxPrice.valueOrNull === null || (variant.price.sales.value > maxPrice.value))) {
+                    maxPrice = variant.price.sales;
+                    maxPriceVariant = variant;
+                }
+            });
+
+            if (minPriceVariant && maxPriceVariant && minPrice.valueOrNull !== null && maxPrice.valueOrNull !== null) {
+                return {
+                    type: "range",
+                    min: minPriceVariant.price,
+                    max: maxPriceVariant.price
+                };
+            }
+        }
+
+        // Fallback range price
         rangePrice = new RangePrice(priceModel.minPrice, priceModel.maxPrice);
 
         if (rangePrice && rangePrice.min.sales.value !== rangePrice.max.sales.value) {
