@@ -60,7 +60,7 @@ server.replace(
 
         var profileForm = server.forms.getForm("profile");
 
-        session.custom.oauthRedirect = URLUtils.url("Account-Show", "sign_in", true).toString();
+        session.custom.oauthRedirect = req.querystring.rurl || URLUtils.url("Account-Show", "sign_in", true).toString();
 
         res.render("/account/login", {
             navTabValue: navTabValue || "login",
