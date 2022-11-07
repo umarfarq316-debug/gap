@@ -487,7 +487,8 @@
             }
 
             .pr-rd-side-content-block {
-                .pr-rd-author-location {
+                .pr-rd-author-location,
+                .pr-rd-review-disclosure {
                     display: none;
                 }
             }
@@ -548,7 +549,9 @@
             height: auto !important;
             
             h2.pr-rd-review-total {
-                display: none;
+                @include media-breakpoint-down(lg) {
+                    display: none;
+                }
             }
 
             .pr-rd-search-reviews-icon-button {
