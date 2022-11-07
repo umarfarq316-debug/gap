@@ -47,8 +47,6 @@ function initPdpImageEvents() {
     // remove the previously attached event, if any
     $(".main-images").off("click");
 
-    initCarousel();
-
     if (!IsMobile) {
         var zoomConfig = {
             selectorWidth: 236,
@@ -354,13 +352,25 @@ module.exports = {
     image: function () {
         $(window).on("orientationchange", function () {
             initPdpImageEvents();
+            initCarousel();
         });
 
         $("body").on("pdpUpdated", function () {
             initPdpImageEvents();
+            initCarousel();
         });
 
-        initPdpImageEvents();
+        window.addEventListener("load", function () {
+            if ($(".pdp-main-carousel .slick-slide:first").find("img").hasClass("lazy")) {
+                $(this).removeClass("lazy");
+            }
+            
+            initPdpImageEvents();
+
+            if (!$(".pdp-main-carousel").hasClass("slick-initialized")) {
+                initCarousel();
+            }
+        });
     },
 
     powerReviews: function () {

@@ -20,10 +20,48 @@
         }
     }
 
+
     .main-images {
         .pdp-main-carousel {
             @include media-breakpoint-up(lg) {
                 max-width: rem-calc(655) !important;
+            }
+        }
+    }
+
+    .pdp-main-carousel,
+    .carousel-indicators {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 1s ease;
+        -webkit-transition: opacity 1s ease;
+
+        img {
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        &.slick-initialized {
+            visibility: visible;
+            opacity: 1;
+
+            img {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+    }
+
+    .pdp-main-carousel {
+        img {
+            min-width: 100%;
+
+            @include media-breakpoint-up(lg) {
+                min-width: rem-calc(500);
+            }
+
+            @include media-breakpoint-up(xl) {
+                min-width: rem-calc(655);
             }
         }
     }
