@@ -1,6 +1,7 @@
 "use strict";
 var base = require("./base");
 var breakpointUtil = require("../util/breakpoints");
+var debounce = require("lodash/debounce");
 
 require("../thirdParty/jquery.jqZoom");
 
@@ -355,18 +356,14 @@ module.exports = {
             initCarousel();
         });
 
-        $("body").on("pdpUpdated", function () {
+        $("body").on("pdpUpdated", debounce(function () {
             initPdpImageEvents();
             initCarousel();
-        });
+        }, 500));
 
         window.addEventListener("load", function () {
             if ($(".pdp-main-carousel .slick-slide:first").find("img").hasClass("lazy")) {
                 $(this).removeClass("lazy");
-            }
-
-            if (!$(".pdp-main-carousel, .carousel-indicators, .glide-slides").hasClass("slick-initialized")) {
-                initCarousel();
             }
         });
     },
