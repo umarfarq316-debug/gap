@@ -31,24 +31,8 @@
 
     .pdp-main-carousel,
     .carousel-indicators {
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 1s ease;
-        -webkit-transition: opacity 1s ease;
-
-        img {
+        img:not([src]) {
             visibility: hidden;
-            opacity: 0;
-        }
-
-        &.slick-initialized {
-            visibility: visible;
-            opacity: 1;
-
-            img {
-                visibility: visible;
-                opacity: 1;
-            }
         }
     }
 
