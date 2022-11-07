@@ -364,10 +364,8 @@ module.exports = {
             if ($(".pdp-main-carousel .slick-slide:first").find("img").hasClass("lazy")) {
                 $(this).removeClass("lazy");
             }
-            
-            initPdpImageEvents();
 
-            if (!$(".pdp-main-carousel").hasClass("slick-initialized")) {
+            if (!$(".pdp-main-carousel, .carousel-indicators, .glide-slides").hasClass("slick-initialized")) {
                 initCarousel();
             }
         });
