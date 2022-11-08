@@ -493,6 +493,13 @@
                 }
             }
 
+            .pr-rd-author-submission-date,
+            .pr-rd-author-nickname {
+                .pr-rd-bold {
+                    display: none;
+                }
+            }
+
             .pr-rd-review-headline {
                 margin: rem-calc(10) 0 0;
             }
