@@ -209,6 +209,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
     .modal-dialog {
         max-width: none;
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - var(--#{$prefix}modal-margin) * 2);
     }
 }
 
