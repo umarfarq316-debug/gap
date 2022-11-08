@@ -82,7 +82,7 @@ $("body").on("change", ".divisionDropdown", function () {
 
 $("body").on("change", ".categoryDropdown", function () {
     // show child category dropdown
-    var parentData = sizechartNowShowing.division;
+    var parentData = sizechartNowShowing.division || $(".divisionDropdown").val();
     var catData = $(this).find(":selected").data("category");
     wcdShowSizeChart(parentData, catData);
 });
