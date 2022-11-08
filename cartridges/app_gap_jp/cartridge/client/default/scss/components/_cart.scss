@@ -131,6 +131,7 @@
             font-size: rem-calc(14);
             line-height: rem-calc(20);
             margin-bottom: rem-calc(4);
+            padding-right: rem-calc(20);
 
             .attribute-name {
                 width: rem-calc(60);
@@ -224,7 +225,7 @@
 
             .promotion-callout {
                 @include media-breakpoint-down(lg) {
-                    width: 70%;
+                    width: 100%;
                 }
             }
 
@@ -235,7 +236,8 @@
                 color: $nero;
 
                 @include media-breakpoint-down(lg) {
-                    width: 65%;
+                    width: 100%;
+                    word-break: break-all;
                 }
             }
 
