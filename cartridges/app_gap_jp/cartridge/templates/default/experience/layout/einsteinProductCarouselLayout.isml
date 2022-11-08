@@ -1,5 +1,5 @@
 <div class="product-carousel" data-sm-slides="${pdict.carouselSizeMobile}" data-lg-slides="${pdict.carouselSizeDesktop}"
-    <isif condition="${pdict.imageDesktop}">style="background-image: url(${pdict.imageDesktop.src.desktop})"</isif>
+    <isif condition="${!empty(pdict.imageDesktop) && !empty(pdict.imageDesktop.src)}">style="background-image: url(${pdict.imageDesktop.src.desktop})"</isif>
 >
     <isif condition="${pdict.title || (pdict.ctaText && pdict.ctaLink)}">
         <div class="container-full-nolimit">

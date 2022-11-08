@@ -173,7 +173,7 @@ function copyAddressToObject(apiAddress, email, emailKey) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
-    address.addressLine2 = apiAddress.address2;
+    address.addressLine2 = apiAddress.address2 || "";
     address.addressLine3 = "";
     address.addressLine4 = "";
     address.cityName = apiAddress.city;

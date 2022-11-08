@@ -1,5 +1,5 @@
 <li>
-    <a href="${brandHelper.getBrandSpecificURL('Stores-Find'))}" title="${Resource.msg('link.header.banner.storelocator', 'common', null)}">
+    <a href="${brandHelper.getBrandSpecificURL('Stores-Find')}" title="${Resource.msg('link.header.banner.storelocator', 'common', null)}">
         ${Resource.msg('link.header.banner.storelocator', 'common', null)}
     </a>
 </li>
