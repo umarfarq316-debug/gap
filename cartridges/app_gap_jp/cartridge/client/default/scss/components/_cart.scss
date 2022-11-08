@@ -238,6 +238,7 @@
                 @include media-breakpoint-down(lg) {
                     width: 100%;
                     word-break: break-all;
+                    padding-right: rem-calc(20);
                 }
             }
 
