@@ -157,7 +157,7 @@ server.replace(
 
                     // if the error is a 400 error, then we will set the error message to the field that is causing the issue
                     // otherwise, set the generic error message
-                    if (statusCode == 400) {
+                    if (statusCode == 400 || statusCode == 409) {
                         var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
                         var errorMessage = Resource.msg("error.service.registration." + errorField, "account", error.userMessage);
 
