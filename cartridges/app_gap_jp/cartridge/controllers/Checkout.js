@@ -33,6 +33,7 @@ server.replace(
     consentTracking.consent,
     csrfProtection.generateToken,
     function (req, res, next) {
+        var Money = require("dw/value/Money");
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
         var BasketMgr = require("dw/order/BasketMgr");
         var Resource = require("dw/web/Resource");
@@ -184,6 +185,7 @@ server.replace(
         }
 
         var totalShippingCost = parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10);
+        var totalShippingCostMoney = new Money(totalShippingCost, session.currency.currencyCode);
 
         res.render("checkout/checkout", {
             order: orderModel,
@@ -203,7 +205,7 @@ server.replace(
             },
             totals: totalsModel,
             addressList: addressList,
-            totalShippingCost: totalShippingCost
+            totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney)
         });
 
         return next();
