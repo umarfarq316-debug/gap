@@ -108,7 +108,7 @@ textarea {
 
     .custom-select.svg-bg-icon-arrow-down {
         background-repeat: no-repeat;
-        background-position: 95%;
+        background-position: 90%;
         background-size: rem-calc(15);
         font-weight: 400;
         
@@ -116,9 +116,21 @@ textarea {
             background-image: url($icon-arrow-up-black);
         }
 
-        .checkout-page & { 
-            background-position: 95%;
+        .checkout-page & {
+            background-position: 98%;
             padding-right: rem-calc(40) !important;
+
+            @include media-breakpoint-down(lg) {
+                background-position: 95%;
+            }
+
+            @media only screen and (min-width:520px) and (max-width:780px) {
+                background-position: 98%;
+            }
+        }
+
+        .credit-card-form & {
+            background-position: 95%;
         }
     }
 }
