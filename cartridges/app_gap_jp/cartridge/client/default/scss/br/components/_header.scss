@@ -1,5 +1,5 @@
 .homepage-br {
-    header {
+    header:not(.sidebarHeader) { // stylelint-disable-line
         color: $white;
 
         .navbar-header {
@@ -110,7 +110,7 @@
     }
 }
 
-header {
+header:not(.sidebarHeader) { // stylelint-disable-line
     color: $menu-link-color;
 
     a {

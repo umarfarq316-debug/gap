@@ -1,4 +1,4 @@
-header {
+header:not(.sidebarHeader) { // stylelint-disable-line
     color: $menu-link-color;
     min-height: rem-calc(134);
 

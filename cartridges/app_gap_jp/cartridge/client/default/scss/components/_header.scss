@@ -1,6 +1,6 @@
 @import "menu";
 
-header {
+header:not(.sidebarHeader) { // stylelint-disable-line
     position: relative;
 
     @include media-breakpoint-down(lg) {

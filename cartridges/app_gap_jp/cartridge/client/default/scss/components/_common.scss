@@ -137,3 +137,9 @@ body {
     -ms-flex: 1 0 0%;
     flex: 1 0 0%;
 }
+
+.sidebarHeader { // stylelint-disable-line
+    h2 {
+        line-height: normal;
+    }
+}
