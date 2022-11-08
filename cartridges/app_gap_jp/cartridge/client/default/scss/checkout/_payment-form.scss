@@ -303,6 +303,25 @@
     }
 }
 
+.security-code-field {    
+    input[type=number] {
+        -moz-appearance: textfield;
+        
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+    }
+
+    .info-icon {
+        margin-top: 1rem;
+
+        @include media-breakpoint-up(lg) {
+            margin-top: 1.4rem;
+        }
+    }
+}
+
 .stored-payments {
     .saved-payment-instrument {
         .tooltip {
