@@ -72,6 +72,10 @@
             .track-order-header-text {
                 line-height: rem-calc(20);
             }
+
+            .form-control {
+                padding: rem-calc(11 16);
+            }
         }
 
         .form-group {
@@ -83,7 +87,7 @@
                 line-height: rem-calc(24);
 
                 @include media-breakpoint-down(lg) {
-                    top: rem-calc(9);
+                    top: rem-calc(11);
                 }
             }
 
@@ -97,6 +101,10 @@
                         font-size: rem-calc(12);
                     }
                 }
+            }
+
+            .btn-secondary {
+                padding: rem-calc(11 16) !important;
             }
         }
     }
