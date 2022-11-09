@@ -219,6 +219,7 @@
     .address-selector-block {
         .custom-select {
             padding-right: rem-calc(35);
+            text-overflow: ellipsis;
         }
     }
 

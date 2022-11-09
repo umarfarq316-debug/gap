@@ -429,6 +429,7 @@
 
         .custom-select {
             padding: rem-calc(11 16);
+            text-overflow: ellipsis;
         }
 
         .select-address-label {
