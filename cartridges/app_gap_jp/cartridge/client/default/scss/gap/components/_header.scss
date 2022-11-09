@@ -205,18 +205,17 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
     .header-links-right {
         order: 3;
+        align-items: center;
 
         @include media-breakpoint-down(lg) {
             width: rem-calc(100);
             justify-content: space-between;
-            align-items: center;
         }
 
         @include media-breakpoint-up(lg) {
             order: 4;
             margin-left: auto;
             padding: 0;
-            align-items: baseline;
         }
 
         @include media-breakpoint-between(lg, xl) {
