@@ -228,6 +228,12 @@
             padding: rem-calc(0 0 12);
         }
     }
+
+    .header-links-right {
+        .header-links {
+            height: rem-calc(52);
+        }
+    }
 }
 
 .suggestions {
