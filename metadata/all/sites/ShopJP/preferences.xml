@@ -246,7 +246,7 @@
                 "br": {
                     "id": "br",
                     "businessUnitID": "25",
-                    "entry_brand": "GAP_JP"
+                    "entry_brand": "BR_JP"
                 }
             }</preference>
             <preference preference-id="contactUsConfigs">{
