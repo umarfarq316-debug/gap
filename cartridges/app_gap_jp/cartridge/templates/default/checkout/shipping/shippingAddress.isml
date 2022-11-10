@@ -217,7 +217,7 @@
                 placeholder="${shippingAddress && shippingAddress.phone ? shippingAddress.phone : Resource.msg('field.shipping.address.phone','address',null)}" <isprint value="${addressFields.phone.attributes}" encoding="off"/>
                 autocomplete="shipping tel"
                 data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between10and20', 'forms', null)}"
+                data-range-error="${Resource.msg('error.message.between10and11', 'forms', null)}"
                 data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}">
             <label class="form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.phone','address',null)}" />
