@@ -332,6 +332,30 @@ server.post("OAuthGuestReentry", function (req, res, next) {
 });
 
 /**
+ * Login-OAuthAnonyReentry : This endpoint is called by the GAP Anonymous page Provider (ping)
+ * @name Base/Login-OAuthAnonyReentry
+ * @function
+ * If the user has been authenticated by the external provider and the provider returns an authentication code,
+ * @memberof Login
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - consentTracking.consent
+ * @param {querystringparameter} - code - given by OAuth provider
+ * @param {querystringparameter} - state - given by OAuth provider
+ * @param {renders} - isml only if there is a error
+ * @param {serverfunction} - post
+ */
+server.post("OAuthAnonyReentry", function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+
+    // This is a dummy end point, to address mandatory param redirect_uri for gap anonymous oAuth call
+    // We are not using this end point on storefront at the moment.
+    // If needed this can be leveraged in the future based on requirement for Anonymous oAuth
+    res.redirect(URLUtils.url("Account-Show"));
+
+    return next();
+});
+
+/**
  * Login-Logout : This endpoint is called by the GAP Login Provider to Logout (ping)
  * @name Base/Login-Logout
  * @function
