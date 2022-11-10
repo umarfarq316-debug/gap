@@ -3643,6 +3643,18 @@
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncclassName">
+                <display-name xml:lang="x-default">gapIncclassName</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapInccollarTags">
                 <display-name xml:lang="x-default">gapInccollarTags</display-name>
                 <description xml:lang="x-default">gapInccollarTags</description>
@@ -3678,6 +3690,31 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncdepartmentName">
+                <display-name xml:lang="x-default">gapIncdepartmentName</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncdivisionName">
+                <display-name xml:lang="x-default">gapIncdivisionName</display-name>
+                <description xml:lang="x-default">gapIncdivisionName</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="gapIncfabricTags">
                 <display-name xml:lang="x-default">Fabric Tags</display-name>
@@ -3810,6 +3847,18 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncsubClassName">
+                <display-name xml:lang="x-default">gapIncsubClassName</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncsustainabilityTags">
                 <display-name xml:lang="x-default">Sustainability Tags</display-name>
                 <description xml:lang="x-default">Sustainability Tags. Search Refinement attributes</description>
@@ -3833,6 +3882,18 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gapIncwebProductType">
+                <display-name xml:lang="x-default">gapIncwebProductType</display-name>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="gapincProductName">
                 <display-name xml:lang="x-default">Default Product Name</display-name>
@@ -4308,19 +4369,18 @@
                 <attribute attribute-id="pinterestEnabled" system="true"/>
                 <attribute attribute-id="facebookEnabled" system="true"/>
             </attribute-group>
-            <attribute-group group-id="inStorePickup">
-                <display-name xml:lang="x-default">In Store Pickup</display-name>
-                <attribute attribute-id="availableForInStorePickup"/>
-            </attribute-group>
-            <attribute-group group-id="storefrontAttributes">
-                <display-name xml:lang="x-default">Storefront Attributes</display-name>
-                <attribute attribute-id="tabDescription"/>
-                <attribute attribute-id="tabDetails"/>
-                <attribute attribute-id="refinementColor"/>
-            </attribute-group>
-            <attribute-group group-id="searchRefinements">
-                <display-name xml:lang="x-default">Search Refinements</display-name>
-                <attribute attribute-id="isSale"/>
+            <attribute-group group-id="ProductDetails">
+                <display-name xml:lang="x-default">Product Details</display-name>
+                <attribute attribute-id="gapIncFitCopy"/>
+                <attribute attribute-id="gapIncFitBullets"/>
+                <attribute attribute-id="gapIncFabricCopy"/>
+                <attribute attribute-id="gapIncfabricTags"/>
+                <attribute attribute-id="gapIncFabricBullets"/>
+                <attribute attribute-id="gapIncCare"/>
+                <attribute attribute-id="gapIncFlammabilityWarning"/>
+                <attribute attribute-id="gapIncisWaterResistant"/>
+                <attribute attribute-id="gapIncOverviewCopy"/>
+                <attribute attribute-id="gapIncOverviewBullets"/>
             </attribute-group>
             <attribute-group group-id="GAPCustomAttributes">
                 <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
@@ -4351,7 +4411,6 @@
                 <attribute attribute-id="gapIncVideoURL"/>
                 <attribute attribute-id="gapIncItemSizeCode"/>
                 <attribute attribute-id="isBackorderable"/>
-                <attribute attribute-id="xtmAlwaysTranslate"/>
                 <attribute attribute-id="gapIncProductStatus"/>
                 <attribute attribute-id="gapIncItemGiftWrappable"/>
                 <attribute attribute-id="gapIncImported"/>
@@ -4360,6 +4419,14 @@
                 <attribute attribute-id="gapIncSEOProductname"/>
                 <attribute attribute-id="onlineExclusive"/>
                 <attribute attribute-id="gapincProductName"/>
+            </attribute-group>
+            <attribute-group group-id="searchRefinements">
+                <display-name xml:lang="x-default">Search Refinements</display-name>
+                <attribute attribute-id="isSale"/>
+            </attribute-group>
+            <attribute-group group-id="inStorePickup">
+                <display-name xml:lang="x-default">In Store Pickup</display-name>
+                <attribute attribute-id="availableForInStorePickup"/>
             </attribute-group>
             <attribute-group group-id="tza_attributes">
                 <display-name xml:lang="x-default">Altezza</display-name>
@@ -4372,6 +4439,12 @@
                 <attribute attribute-id="tza_opengraph"/>
                 <attribute attribute-id="tza_schema_org"/>
             </attribute-group>
+            <attribute-group group-id="xtm">
+                <display-name xml:lang="x-default">XTM Group</display-name>
+                <attribute attribute-id="xtmLastModified"/>
+                <attribute attribute-id="xtmLastTranslated"/>
+                <attribute attribute-id="xtmAlwaysTranslate"/>
+            </attribute-group>
             <attribute-group group-id="variationattributes">
                 <display-name xml:lang="x-default">Variation attributes</display-name>
                 <attribute attribute-id="size2"/>
@@ -4379,24 +4452,11 @@
                 <attribute attribute-id="color"/>
                 <attribute attribute-id="fit"/>
             </attribute-group>
-            <attribute-group group-id="ProductDetails">
-                <display-name xml:lang="x-default">Product Details</display-name>
-                <attribute attribute-id="gapIncFitCopy"/>
-                <attribute attribute-id="gapIncFitBullets"/>
-                <attribute attribute-id="gapIncFabricCopy"/>
-                <attribute attribute-id="gapIncfabricTags"/>
-                <attribute attribute-id="gapIncFabricBullets"/>
-                <attribute attribute-id="gapIncCare"/>
-                <attribute attribute-id="gapIncFlammabilityWarning"/>
-                <attribute attribute-id="gapIncisWaterResistant"/>
-                <attribute attribute-id="gapIncOverviewCopy"/>
-                <attribute attribute-id="gapIncOverviewBullets"/>
-            </attribute-group>
-            <attribute-group group-id="xtm">
-                <display-name xml:lang="x-default">XTM Group</display-name>
-                <attribute attribute-id="xtmLastModified"/>
-                <attribute attribute-id="xtmLastTranslated"/>
-                <attribute attribute-id="xtmAlwaysTranslate"/>
+            <attribute-group group-id="storefrontAttributes">
+                <display-name xml:lang="x-default">Storefront Attributes</display-name>
+                <attribute attribute-id="tabDescription"/>
+                <attribute attribute-id="tabDetails"/>
+                <attribute attribute-id="refinementColor"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

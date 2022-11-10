@@ -40,6 +40,7 @@
         <pipeline-alias pipeline="Account-EditPassword">editpassword</pipeline-alias>
         <pipeline-alias pipeline="Page-Show">page</pipeline-alias>
         <pipeline-alias pipeline="Address-List">addresses</pipeline-alias>
+        <pipeline-alias pipeline="ContactUs-Landing">contactus</pipeline-alias>
         <pipeline-alias pipeline="Product-Show">product</pipeline-alias>
         <pipeline-alias pipeline="Account-DoSetNewPassword">resetpassword</pipeline-alias>
         <pipeline-alias pipeline="PaymentInstruments-List">paymentcards</pipeline-alias>
