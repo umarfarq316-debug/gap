@@ -21,7 +21,8 @@
                 aria-describedby="form-number-error"
                 id="trackorder-form-number"
                 name="trackOrderNumber"
-                placeholder="${Resource.msg('label.input.trackorder.ordernumber', 'login', null)}">
+                placeholder="${Resource.msg('label.input.trackorder.ordernumber', 'login', null)}"
+                data-missing-error="${Resource.msg('track.order.missing', 'forms', null)}">
             <label class="form-control-label" for="trackorder-form-number">
                 ${Resource.msg('label.input.trackorder.ordernumber', 'login', null)}
             </label>
@@ -37,7 +38,8 @@
                 aria-describedby="form-email-error"
                 name="trackOrderEmail"
                 pattern="^[\w.%+-]+@[\w.-]+\.[\w]{2,6}$"
-                maxlength="50" placeholder="${Resource.msg('label.input.trackorder.orderemail', 'login', null)}">
+                maxlength="50" placeholder="${Resource.msg('label.input.trackorder.orderemail', 'login', null)}"
+                data-missing-error="${Resource.msg('track.order.missing', 'forms', null)}">
             <label class="form-control-label" for="trackorder-form-email">
                 ${Resource.msg('label.input.trackorder.orderemail', 'login', null)}
             </label>
