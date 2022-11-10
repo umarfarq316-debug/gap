@@ -13,7 +13,7 @@
             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
         </div>
     </div>
-    <div class="d-flex justify-content-start email-card card-buttons">
+    <div class="d-flex justify-content-start email-card card-buttons address-card">
         <a href="${URLUtils.url("Address-List")}" class="btn plus-sign no-sign card-link address-list-button me-1" aria-label="${Resource.msg("label.addressbook.viewaddress","account",null)}">
             <isprint value="${Resource.msg("link.view", "account", null)}" />
         </a>

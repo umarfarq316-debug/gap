@@ -23,6 +23,10 @@
     .plus-sign {
         border-color: $bright-gray;
     }
+
+    + .email-card {
+        padding: 0;
+    }
 }
 
 .address-info {

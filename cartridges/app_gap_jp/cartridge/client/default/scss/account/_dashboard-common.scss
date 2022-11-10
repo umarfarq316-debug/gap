@@ -195,13 +195,21 @@
     }
 
     &.empty-card {
-        padding-bottom: rem-calc(16);
+        padding-bottom: rem-calc(24);
     }
 
     &.card-buttons {
         @include media-breakpoint-down(lg) {
             padding: rem-calc(24 0 32 16);
         }
+    }
+
+    &.address-card {
+        padding: rem-calc(16 0 16 24);
+    }
+
+    &.fav-card {
+        padding: rem-calc(16 0 24 24);
     }
 
 }
@@ -273,6 +281,10 @@
 
 .profile-detail {
     margin-bottom: rem-calc(16);
+
+    &.password-card {
+        margin-bottom: 0;
+    }
 
     span {
         font-size: rem-calc(14);

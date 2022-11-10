@@ -15,7 +15,7 @@
     <div class="account-login ${(!pdict.navTabValue || pdict.navTabValue === 'login') ? '' : 'd-none'}" id="login" >
         <div class="container login-page">
             <div class="row equal-height">
-                <div class="col-12 col-md-6 text-center">
+                <div class="col-12 col-md-6 text-center login-frame">
                     <div class="card">
                         <div class="card-header">
                             <h2>${Resource.msg('link.header.login.module', 'login', null)}</h2>
@@ -68,7 +68,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-6">
+                <div class="col-12 col-md-6 order-track">
                     <div class="card">
                         <isinclude template="account/components/trackOrderForm" />
                     </div>

@@ -40,10 +40,17 @@
         }
 
         .modal-footer {
-            justify-content: center;
+            justify-content: space-between;
             flex-wrap: nowrap;
             border: 0;
             padding-top: 0;
+            padding-bottom: rem-calc(16);
+
+            .btn {
+                width: 48%;
+                margin: 0;
+                border-radius: 0;
+            }
         }
 
         .payment-to-remove,

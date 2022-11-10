@@ -33,7 +33,7 @@
                     </a>
                 </isif>
             </div>
-            <div class="card-body email-card">
+            <div class="card-body email-card fav-card">
                 <isif condition="${pdict.wishlistCount != 0}" >
                     <a href="${URLUtils.url('Wishlist-Show')}" class="card-link btn plus-sign arrow-sign">
                         <isprint value="${Resource.msg('dashboard.favourites.view.link','account',null)}" encoding="off"/>

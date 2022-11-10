@@ -22,8 +22,6 @@
         <h2 class="account-main-title">
             ${Resource.msg('dashboard.header.title','account',null)}
         </h2>
-        <!---Breadcrumbs--->
-        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
         <isinclude template="account/dashboardProfileCards"/>
     </div>
 </isdecorate>
