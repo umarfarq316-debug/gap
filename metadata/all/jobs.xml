@@ -3,18 +3,26 @@
     <job job-id="ProductAssignedCategoriesFilterUpdate" priority="0">
         <description>Assigning online category ids of the products to the assignedCategoryIds custom attributeat product level for search refinements</description>
         <parameters/>
-        <flow>
-            <context site-id="ShopJP"/>
-            <step step-id="AssignCategoryIds" type="ExecuteScriptModule" enforce-restart="false">
-                <description/>
-                <parameters>
-                    <parameter name="ExecuteScriptModule.Module">app_gap_jp/cartridge/scripts/jobs/assignCategoryIdsToProduct.js</parameter>
-                    <parameter name="ExecuteScriptModule.FunctionName">assignCategoryIdsToProduct</parameter>
-                    <parameter name="ExecuteScriptModule.Transactional">true</parameter>
-                    <parameter name="ExecuteScriptModule.TimeoutInSeconds">14400</parameter>
-                </parameters>
-            </step>
-        </flow>
+        <split sequential="false">
+            <contexts template-ref="template_35">
+                <all-storefront-sites/>
+            </contexts>
+            <flow-template template-id="template_35">
+                <step step-id="AssignCategoryIds" type="custom.AssignCategoryIDsToProduct" enforce-restart="false">
+                    <description/>
+                    <parameters/>
+                </step>
+                <step step-id="ProductSearchReindexing" type="SearchReindex" enforce-restart="false">
+                    <description/>
+                    <parameters>
+                        <parameter name="Product related search indexes">true</parameter>
+                        <parameter name="Active data search index">false</parameter>
+                        <parameter name="Content search index">false</parameter>
+                        <parameter name="Indexer Type">Full Index Rebuild</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
         <rules/>
         <triggers>
             <run-once enabled="false">

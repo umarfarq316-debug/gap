@@ -30,6 +30,30 @@
                         }
                     ]
                 }
+            },
+            {
+                "@type-id": "custom.AssignCategoryIDsToProduct",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Assign product online category ids to the product custom attribute",
+                "module": "app_gap_jp/cartridge/scripts/jobs/AssignCategoryIDs.js",
+                "function": "execute",
+                "transactional": "false",
+                "parameters": {
+                    "parameter": []
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR"
+                        },
+                        {
+                            "@code": "OK"
+                        }
+                    ]
+                },
+                "timeout-in-seconds": 14400
             }
 
         ]
