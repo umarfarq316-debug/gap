@@ -170,6 +170,11 @@
                     }
                 ]
             }</preference>
+            <preference preference-id="sizeGuideDefaultChart">{
+                    "gap": "GapSizeChartDefault",
+                    "br": "BrSizeChartDefault"
+            }
+            </preference>
             <preference preference-id="akamaiPrefix">https://www2.assets-gap.com/</preference>
             <preference preference-id="applicableBusinessHoursForNGCCChat">
                 {

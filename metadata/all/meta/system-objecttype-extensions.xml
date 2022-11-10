@@ -5638,6 +5638,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="sizeGuideDefaultChart">
+                <display-name xml:lang="x-default">Size Guide Default Chart</display-name>
+                <description xml:lang="x-default">Default size guide, For product that do not have size chart configured</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="XTM_CategoryAttributes">
                 <display-name xml:lang="x-default">XTM Category Attributes</display-name>
                 <type>set-of-string</type>
@@ -6705,6 +6712,7 @@
             <attribute-group group-id="GapTechSizeGuide">
                 <display-name xml:lang="x-default">GapTech Size Guide</display-name>
                 <attribute attribute-id="SizeGuideDropDown"/>
+                <attribute attribute-id="sizeGuideDefaultChart"/>
             </attribute-group>
             <attribute-group group-id="Tealium">
                 <display-name xml:lang="x-default">Tealium</display-name>

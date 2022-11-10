@@ -33,7 +33,7 @@
 
                     <div class="size_chart_accordion mobile_axis ui-accordion ui-widget ui-helper-reset" role="tablist">
                         <isloop items="${sections.tables}" var="tables">
-                            <h3 class="d-none ${tables.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
+                            <h3 class="${tables.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
                                 <span class="ui-accordion-header-icon ui-icon icon-minus"></span>
                                 <isprint value="${tables.table}" encoding="off"/>
                             </h3>
@@ -108,7 +108,7 @@
                 <div class="${sections.elementClass} chartSection">
                     <div class="size_chart_accordion mobile_axis ui-accordion ui-widget ui-helper-reset" role="tablist">
                         <isloop items="${sections.guides}" var="guides">
-                            <h3 class="d=none ${guides.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
+                            <h3 class="${guides.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
                                 <span class="ui-accordion-header-icon ui-icon icon-minus"></span>
                                 <isprint value="${guides.guide}" encoding="off"/>
                             </h3>
@@ -184,7 +184,7 @@
                     </isif>
                     <div class="size_chart_accordion mobile_axis ui-accordion ui-widget ui-helper-reset" role="tablist">
                         <isloop items="${sections.tables}" var="tables">
-                            <h3 class="d-none ${tables.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
+                            <h3 class="${tables.elementClass}_heading heading-d ui-accordion-header ui-state-default ui-accordion-icons ui-corner-top">
                                 <span class="ui-accordion-header-icon ui-icon icon-minus"></span>
                                 <isprint value="${tables.table}" encoding="off"/>
                             </h3>
