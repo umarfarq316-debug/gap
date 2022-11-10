@@ -15,7 +15,7 @@ function getPidValue($el) {
     } else if ($(".product-set-detail").length || $(".product-set").length) {
         pid = $($el).closest(".product-detail").find(".product-id").text();
     } else {
-        pid = $(".product-detail:not(\".bundle-item\")").data("pid");
+        pid = $($el).closest(".product-detail:not(\".bundle-item\")").data("pid");
     }
 
     return pid ? pid : $el.data("pid");
