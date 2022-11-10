@@ -177,6 +177,11 @@
     .alert-remove {
         background: $ivory;
     }
+
+    .add-to-basket-alert {
+        background: $ivory;
+        border: rem-calc(1) solid $ivory;
+    }
 }
 
 .remove-coupon-toast-message {

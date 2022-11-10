@@ -75,6 +75,12 @@
         padding: rem-calc(8 16);
         word-break: keep-all;
     }
+
+    .add-to-basket-alert {
+        color: $white;
+        background: $prussian-blue;
+        border: rem-calc(1) solid $prussian-blue;
+    }
 }
 
 .remove-coupon-toast-message {
