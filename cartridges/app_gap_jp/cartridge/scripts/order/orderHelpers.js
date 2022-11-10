@@ -400,9 +400,12 @@ function getOrderDetails(req) {
         shippingModel.packages = preparePackages(orderDetails);
         orderModel.shipping.push(shippingModel);
         var summaryOfCharges = orderDetails.summaryOfCharges || {};
+        var adjustedSubTotal = summaryOfCharges.subTotal;
+        var discount = summaryOfCharges.promotion;
+        var subTotal = Math.abs(adjustedSubTotal) + Math.abs(discount); // subTotal before adjustment
         orderModel.qty = summaryOfCharges.chargedQty || "";
-        orderModel.itemTotal = getFormattedPrice(summaryOfCharges.subTotal);
-        orderModel.totalSavings = getFormattedPrice(summaryOfCharges.promotion);
+        orderModel.itemTotal = getFormattedPrice(subTotal);
+        orderModel.totalSavings = getFormattedPrice(discount);
         orderModel.shippingAmount = summaryOfCharges.shippingAndHandling ? getFormattedPrice(summaryOfCharges.shippingAndHandling) : Resource.msg("order.free.shipping", "order", "");
         orderModel.totalAmount = getFormattedPrice(summaryOfCharges.total);
         orderModel.returnURL = Resource.msg("order.return.url", "order", "");
