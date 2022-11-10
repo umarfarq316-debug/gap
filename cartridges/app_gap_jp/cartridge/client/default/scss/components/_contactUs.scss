@@ -70,8 +70,11 @@
 }
 
 .contact-us-container {
+    margin-bottom: rem-calc(88);
+
     @include media-breakpoint-down(lg) {
         padding: 0;
+        margin-bottom: rem-calc(56);
     }
 
     .contact-us-content {

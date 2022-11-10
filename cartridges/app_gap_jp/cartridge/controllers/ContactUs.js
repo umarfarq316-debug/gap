@@ -20,12 +20,15 @@ server.append("Landing", function (req, res, next) {
     var BreadcrumbHelper = require("*/cartridge/scripts/helpers/breadcrumb");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ContentMgr = require("dw/content/ContentMgr");
+    var URLUtils = require("dw/web/URLUtils");
     var viewData = res.getViewData();
     var contactUsContentAssetID = BrandHelper.getContentId("contact-us");
     var contactUsContentAsset = ContentMgr.getContent(contactUsContentAssetID);
 
     viewData.contactUsConfig = !empty(contactUsContentAsset) ? require("*/cartridge/scripts/helpers/json").parse(contactUsContentAsset.custom.body) : {};
     viewData.breadcrumbs = BreadcrumbHelper.getContactUsBreadcrumbs().reverse();
+    viewData.homeUrl = URLUtils.url("Home-Show").toString();
+
     res.setViewData(viewData);
 
     return next();

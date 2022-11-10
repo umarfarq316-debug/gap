@@ -22,9 +22,9 @@
                 </p>
                 <div class="row continue-shopping text-center">
                     <div class="form-group">
-                        <button class="btn btn-block btn-primary continue-shopping-btn" type="submit" name="submit" value="submit">
+                        <a href="${pdict.homeUrl}" class="btn btn-block btn-primary continue-shopping-btn">
                             ${Resource.msg('contact.us.continue.shopping', 'contactUs', null)}
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
