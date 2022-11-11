@@ -45,7 +45,7 @@
     </div>
     <div class="contain container-heading">
         <h1 class="page-title">
-            <isprint value="${Resource.msg("title.checkout","checkout",null)}" />
+            <isprint value="${Resource.msg("title.checkout.label","checkout",null)}" />
         </h1>
     </div>
     <div id="checkout-main" class="container contain g-0 data-checkout-stage <isif condition="${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1}">multi-ship</isif>" data-customer-type="${pdict.customer.registeredUser ? "registered" : "guest"}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https("CheckoutServices-Get")}">
@@ -109,7 +109,7 @@
                     <div class="card-header d-flex align-items-center justify-content-between">
                         <h2 class="card-header-custom email-title">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="32" />
-                            <isprint value="${Resource.msg("heading.payment", "checkout", null)}" />
+                            <isprint value="${Resource.msg("heading.payment.label", "checkout", null)}" />
                         </h2>
                         <button class="edit-button pull-right" aria-label="${Resource.msg("action.edit.step.msg.payment", "checkout", null)}">${Resource.msg("action.edit.step", "checkout", null)}</button>
                     </div>

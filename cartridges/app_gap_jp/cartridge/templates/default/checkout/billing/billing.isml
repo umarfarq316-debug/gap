@@ -4,7 +4,7 @@
             <span class="checkout-step-mark disabled-state">
                 ${Resource.msg('checkout.billing.mark', 'checkout', null)}
             </span>
-            ${Resource.msg('heading.payment', 'checkout', null)}
+            ${Resource.msg('heading.payment.label', 'checkout', null)}
         </h2>
     </div>
 </div>
@@ -15,7 +15,7 @@
             <span class="checkout-step-mark">
                 ${Resource.msg('checkout.billing.mark', 'checkout', null)}
             </span>
-            ${Resource.msg('heading.payment', 'checkout', null)}
+            ${Resource.msg('heading.payment.label', 'checkout', null)}
         </h2>
     </div>
     <div class="card-body email-card cc-card">
