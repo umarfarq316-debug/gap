@@ -180,6 +180,8 @@ module.exports = {
         $(".payment-form .card-number-wrapper").on("click", function () {
             $(this).find("p.erme").remove();
         });
+
+        require("./formHandler").clearField();
     },
 
     functions: {

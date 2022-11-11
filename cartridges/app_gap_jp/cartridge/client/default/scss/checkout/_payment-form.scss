@@ -82,48 +82,9 @@
             color: $davy;
         }
 
-        .expiration-date,
-        .security-code-field {
-            .clear-control-full {
-                left: 92%;
-            }
-        }
-
         .svg-icon-info-1 {
             path {
                 stroke: $tundora;
-            }
-        }
-
-        .expiration-date {
-            .clear-control-full {
-                @include media-breakpoint-down(sm) {
-                    left: 82%;
-                    top: rem-calc(-30);
-                }
-
-                @include media-breakpoint-between(sm, lg) {
-                    left: 87%;
-                    top: rem-calc(-30);
-                }
-            }
-        }
-
-        .security-code-field {
-            @include media-breakpoint-down(lg) {
-                position: relative;
-            }
-
-            .clear-control-full {
-                @include media-breakpoint-down(sm) {
-                    left: 90%;
-                    top: rem-calc(-28);
-                }
-
-                @include media-breakpoint-between(sm, lg) {
-                    left: 87%;
-                    top: rem-calc(-35);
-                }
             }
         }
 

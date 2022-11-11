@@ -298,36 +298,6 @@
                 }
             }
         }
-
-        .clear-control {
-            position: absolute;
-            top: rem-calc(16);
-            right: rem-calc(11);
-            padding: rem-calc(8);
-            cursor: pointer;
-        }
-
-        .clear-control-full {
-            left: 96%;
-        }
-
-        .clear-control-full-md {
-            @include media-breakpoint-between(sm, lg) {
-                left: 94%;
-            }
-
-            @include media-breakpoint-down(sm) {
-                left: 91%;
-            }
-        }
-
-        .clear-control-half {
-            left: 91%;
-
-            @include media-breakpoint-between(sm, lg) {
-                left: 94%;
-            }
-        }
     }
 }
 

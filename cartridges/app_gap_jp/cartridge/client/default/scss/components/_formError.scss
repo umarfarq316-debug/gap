@@ -1,0 +1,32 @@
+.clear-control {
+    position: absolute;
+    top: rem-calc(16);
+    right: rem-calc(13);
+    padding: rem-calc(8);
+    cursor: pointer;
+
+    @include media-breakpoint-between(sm, lg) {
+        top: rem-calc(48);
+    }
+}
+
+.clear-control-full-md {
+    @include media-breakpoint-down(lg) {
+        right: rem-calc(12);
+        top: rem-calc(16);
+    }
+}
+
+.clear-control-half {
+    top: rem-calc(15);
+    right: rem-calc(12);
+    
+    @include media-breakpoint-between(sm, lg) {
+        right: rem-calc(14);
+    }
+
+    @include media-breakpoint-down(sm) {
+        top: rem-calc(16);
+        right: rem-calc(12);
+    }
+}
