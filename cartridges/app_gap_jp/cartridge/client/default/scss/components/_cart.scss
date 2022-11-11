@@ -334,14 +334,16 @@
                 }
 
                 .custom-select {
-                    width: auto;
-                    appearance: auto;
-                    background: none;
+                    width: 9.6rem;
+                    appearance: none;
+                    background-size: rem-calc(15);
+                    background-position: 95%;
+                    background-repeat: no-repeat;
                     padding: rem-calc(6);
                     border-color: $lavender-gray;
 
-                    @include media-breakpoint-up(lg) {
-                        padding: rem-calc(6 10);
+                    &.custom-select-open {
+                        background-image: url($icon-arrow-up-black);
                     }
                 }
             }
