@@ -31,17 +31,30 @@ function enc(a) {
     return a;
 }
 
-// GETS THE PRODUCT CATEGORY INFO
-function getProductCategoryFromProduct(product) {
-    var productCategory = "";
+// Get the product category ID
+function getProductCategoryIDFromProduct(product) {
+    var productCategoryID = "";
 
     if (product.primaryCategory != null) {
-        productCategory = "" + product.primaryCategory.getID();
+        productCategoryID = product.primaryCategory.getID() || "";
     } else if (product.isMaster() == false && product.getVariationModel().master.primaryCategory != null) {
-        productCategory = product.getVariationModel().master.primaryCategory.getID();
+        productCategoryID = product.getVariationModel().master.primaryCategory.getID() || "";
     }
 
-    return "" + productCategory;
+    return "" + productCategoryID;
+}
+
+// Get the product category name
+function getProductCategoryNameFromProduct(product) {
+    var productCategoryName = "";
+
+    if (product.primaryCategory != null) {
+        productCategoryName = product.primaryCategory.getDisplayName() || "";
+    } else if (product.isMaster() == false && product.getVariationModel().master.primaryCategory != null) {
+        productCategoryName = product.getVariationModel().master.primaryCategory.getDisplayName() || "";
+    }
+
+    return "" + productCategoryName;
 }
 
 // Category channel ID
@@ -175,7 +188,7 @@ function getShippingMethodByID(order) {
 function getProductData(req) {
     var product = ProductFactory.get(req.form);
     product.productQty = parseInt(req.form.quantity, 10);
-    product.categories = getProductCategoryFromProduct(product.raw);
+    product.categories = getProductCategoryNameFromProduct(product.raw);
     product.masterId = product.raw.isVariant() || product.raw.isVariationGroup() ? product.raw.getMasterProduct().getID() : product.id;
     product.brandId = product.raw.brand ? product.raw.brand.toUpperCase() : "";
     product.fit = product.brand || "";
@@ -240,7 +253,7 @@ function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
 
             var productBrand = currentProduct.getBrand();
             dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
-            dl.product_category.push(getProductCategoryFromProduct(currentProduct));
+            dl.product_category.push(getProductCategoryNameFromProduct(currentProduct));
             dl.product_quantity.push("" + lineItem.getQuantityValue().toString());
 
             var attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
@@ -346,7 +359,7 @@ function buildDataLayer(httpParameterMap) {
     var searchTerm, searchResultsCount;
     var attributeValues;
     var category;
-    var productCategory;
+    var productCategoryID;
     var productBrand;
     var pageTitle;
 
@@ -467,8 +480,8 @@ function buildDataLayer(httpParameterMap) {
                 dl.page_name = dl.page_name + ":" + dl.page_type;
 
                 if (product.isProduct()) {
-                    productCategory = getProductCategoryFromProduct(product);
-                    category = getCategoryChannel(pageCategoryId ? pageCategoryId : productCategory);
+                    productCategoryID = getProductCategoryIDFromProduct(product);
+                    category = getCategoryChannel(pageCategoryId ? pageCategoryId : productCategoryID);
                     dl.channel = brandCode + (category ? ":" + category.displayName : "");
 
                     if (product.isVariant() ||  product.isVariationGroup()) {
@@ -482,7 +495,14 @@ function buildDataLayer(httpParameterMap) {
                     dl.product_id = ["" + masterId];
                     dl.product_name = ["" + product.getName()];
                     dl.product_brand = ["" + (productBrand ? productBrand.toUpperCase() : "")];
-                    dl.product_category = [getProductCategoryFromProduct(product)];
+
+                    if (pageCategoryId != null) {
+                        dl.product_category = [category ? ":" + category.displayName : ""];
+                        dl.product_category_id = [pageCategoryId];
+                    } else {
+                        dl.product_category = [getProductCategoryNameFromProduct(product)];
+                        dl.product_category_id = [productCategoryID];
+                    }
 
                     attributeValues = variationUtils.getAttributeValues(product.variationModel);
                     dl.product_size = ["" + attributeValues.size.join(",")];
@@ -492,6 +512,7 @@ function buildDataLayer(httpParameterMap) {
                     dl.product_name = [];
                     dl.product_brand = [];
                     dl.product_category = [];
+                    dl.product_category_id = [];
                     dl.product_size = [];
 
                     for (var index = 0; index < productSet.length; index += 1) {
@@ -501,7 +522,15 @@ function buildDataLayer(httpParameterMap) {
 
                         productBrand = currentProduct.getBrand();
                         dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
-                        dl.product_category.push(getProductCategoryFromProduct(currentProduct));
+
+                        if (pageCategoryId != null) {
+                            category = getCategoryChannel(pageCategoryId);
+                            dl.product_category.push(category ? category.displayName : "");
+                            dl.product_category_id.push(pageCategoryId);
+                        } else {
+                            dl.product_category.push(getProductCategoryNameFromProduct(currentProduct));
+                            dl.product_category_id.push(getProductCategoryIDFromProduct(currentProduct));
+                        }
 
                         attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
                         dl.product_size.push("" + attributeValues.size.join(","));
