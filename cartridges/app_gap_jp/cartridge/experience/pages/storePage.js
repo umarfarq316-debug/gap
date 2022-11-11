@@ -20,14 +20,12 @@ module.exports.render = function (context, modelIn) {
     var page = context.page;
     model.page = page;
     model.content = context.content;
-
-    var renderParameters = JSON.parse(context.renderParameters);
-    Object.assign(model, renderParameters);
+    model.isHome = page ? page.ID.includes("homepage") : false;
 
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
 
-    if (context.renderParameters) {
+    if (!model.isHome && context.renderParameters) {
         var action = require("*/cartridge/scripts/helpers/json").parse(context.renderParameters)["action"];
         model.isHome = action == "Home-Show" || action == "Default-Start";
     }
