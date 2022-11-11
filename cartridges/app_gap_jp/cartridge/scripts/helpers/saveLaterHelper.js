@@ -260,8 +260,8 @@ function getCartSummaryHtml(req) {
 
     if (currentBasket) {
 
-        if (currentBasket.merchandizeTotalPrice.available) {
-            object.merchandizeTotalPrice = parseInt(currentBasket.merchandizeTotalPrice.value, 10);
+        if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
+            object.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
             object.freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
             object.shippingPrice = parseInt(currentBasket.shippingTotalPrice.value, 10);
         }

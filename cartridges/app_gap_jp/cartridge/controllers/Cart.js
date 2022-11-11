@@ -51,8 +51,8 @@ server.append("Show", function (req, res, next) {
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;
 
     if (currentBasket) {
-        if (currentBasket.merchandizeTotalPrice.available) {
-            viewData.merchandizeTotalPrice = parseInt(currentBasket.merchandizeTotalPrice.value, 10);
+        if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
+            viewData.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
             freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
             viewData.shippingPrice = parseInt(currentBasket.shippingTotalPrice.value, 10);
