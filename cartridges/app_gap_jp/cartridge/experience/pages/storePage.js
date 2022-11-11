@@ -21,6 +21,9 @@ module.exports.render = function (context, modelIn) {
     model.page = page;
     model.content = context.content;
 
+    var renderParameters = JSON.parse(context.renderParameters);
+    Object.assign(model, renderParameters);
+
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
 
