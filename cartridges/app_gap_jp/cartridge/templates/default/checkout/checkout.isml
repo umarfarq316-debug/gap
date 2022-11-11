@@ -29,10 +29,10 @@
             <span class="grand-total-price">
                 <div class="total-heading d-flex align-items-center">
                     <p class="total-text">
-                        <isprint value="${Resource.msg("cart.total.text", "cart", null)}" />
+                        <isprint value="${Resource.msg("checkout.total.text", "checkout", null)}" />
                     </p>
                     <p class="tax-text">
-                        <isprint value="${Resource.msg("cart.total.tax", "cart", null)}" />
+                        <isprint value="${Resource.msg("checkout.total.tax", "checkout", null)}" />
                     </p>
                 </div>
                 <p class="merchant-total">
