@@ -1,5 +1,5 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
-<div class="recently-viewed-section">
+<div class="recently-viewed-section d-none d-lg-block">
     <!---recently wiewed section--->
     <isif condition="${brandHelper.isGAPBrand()}">
         <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />

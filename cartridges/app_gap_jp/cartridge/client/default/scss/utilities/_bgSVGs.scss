@@ -83,6 +83,10 @@ $icon-close-grey: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
     background-image: url("../../images/icons/line.svg");
 }
 
+.svg-icon-line-color {
+    background-image: url("../../images/icons/line.png");
+}
+
 .svg-icon-toggle {
     background-image: url($icon-plus);
 }

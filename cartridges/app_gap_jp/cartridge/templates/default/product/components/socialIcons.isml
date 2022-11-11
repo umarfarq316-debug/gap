@@ -39,7 +39,7 @@
                         aria-label="${Resource.msgf('label.social.line', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                        <i class="svg-icon svg-icon-line"></i>
+                        <i class="svg-icon svg-icon-line-color"></i>
                     </a>
                 </li>
             </isif>
