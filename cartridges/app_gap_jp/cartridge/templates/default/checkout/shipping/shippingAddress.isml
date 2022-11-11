@@ -79,7 +79,8 @@
                 autocomplete="shipping postal-code"
                 data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
                 data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
+                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
+                data-pattern-mismatch="${Resource.msg('error.message.zipcode.missing', 'forms', null)}">
             <label class="form-control-label" for="shippingZipCode${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.zip.code','address',null)}" />
             </label>

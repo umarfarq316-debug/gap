@@ -87,7 +87,8 @@
                 placeholder="${Resource.msg('field.billing.address.zip.code','address',null)}"
                 data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
                 data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
+                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
+                data-pattern-mismatch="${Resource.msg('error.message.zipcode.missing', 'forms', null)}">
             <label class="form-control-label" for="billingZipCode">${Resource.msg('field.billing.address.zip.code','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
