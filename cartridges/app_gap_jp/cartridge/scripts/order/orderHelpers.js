@@ -106,7 +106,7 @@ function getOrders(currentCustomer, querystring) {
 
         if (result.error) {
             var brandHelper = require("*/cartridge/scripts/helpers/brand");
-            var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString();
+            var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service-links")).toString();
 
             return {
                 orders: orders,
@@ -371,7 +371,7 @@ function getOrderDetails(req) {
 
         if (result.error || !result.data.orderDetails) {
             var brandHelper = require("*/cartridge/scripts/helpers/brand");
-            var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString();
+            var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service-links")).toString();
             orderModel.errorMsg = Resource.msgf("error.order.history.api", "account", "", customerServiceLink);
 
             return orderModel;

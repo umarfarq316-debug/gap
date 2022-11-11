@@ -232,7 +232,7 @@ server.replace(
         var breadcrumbs = [
             {
                 htmlValue: Resource.msg("page.title.myaccount", "account", null),
-                url: URLUtils.url("Account-Show").toString()
+                url: URLUtils.https("Login-Show").toString()
             }
         ];
 
@@ -241,10 +241,11 @@ server.replace(
 
             res.render("account/orderDetails", {
                 order: orderModel,
-                breadcrumbs: breadcrumbs
+                breadcrumbs: breadcrumbs,
+                isComingFromOrderTrack: true
             });
         } else {
-            res.redirect(URLUtils.url("Account-Show"));
+            res.redirect(URLUtils.url("Login-Show"));
         }
 
         next();
