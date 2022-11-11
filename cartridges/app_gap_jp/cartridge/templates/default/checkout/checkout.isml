@@ -124,7 +124,7 @@
                             <span class="checkout-step-mark">
                                 ${Resource.msg('checkout.review.mark', 'checkout', null)}
                             </span>
-                            <isprint value="${Resource.msg("order.review", "checkout", null)}" />
+                            <isprint value="${Resource.msg("order.review.label", "checkout", null)}" />
                         </h2>
                     </div>
                     <div class="card-body email-card">
@@ -143,7 +143,7 @@
                     <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
                         type="submit" name="submit" value="place-order"
                         >
-                        <isprint value="${Resource.msg("button.place.order", "checkout", null)}" />
+                        <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
                     </button>
                 </div>
                 <div class="js-address-validate next-step-second validate-billing-address d-none">
