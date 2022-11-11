@@ -12856,6 +12856,14 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
                     &lt;li class="svg-bg-icon-checkmark"&gt;A special character (- “ @ # $ % ^ &amp; * ( ) _ +)&lt;/li&gt;&#13;
                 &lt;/ul&gt;
             </custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;h4&gt;パスワード設定の条件:&lt;/h4&gt;&#13;
+                    &lt;ul&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;8文字以上24文字以内&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;半角数字を1文字以上含む&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;英小文字を1文字以上含む&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;英大文字を1文字以上含む&lt;/li&gt;&#13;
+                    &lt;li class="svg-bg-icon-checkmark"&gt;記号を1つ以上含む (- “ @ # $ % ^ &amp; * ( ) _ +)&lt;/li&gt;&#13;
+                &lt;/ul&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="page-not-found">
