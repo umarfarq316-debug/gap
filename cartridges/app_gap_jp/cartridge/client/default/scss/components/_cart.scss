@@ -337,9 +337,9 @@
                     width: 9.6rem;
                     appearance: none;
                     background-size: rem-calc(15);
-                    background-position: 95%;
+                    background-position: 90%;
                     background-repeat: no-repeat;
-                    padding: rem-calc(6);
+                    padding: rem-calc(6 10 6);
                     border-color: $lavender-gray;
 
                     &.custom-select-open {

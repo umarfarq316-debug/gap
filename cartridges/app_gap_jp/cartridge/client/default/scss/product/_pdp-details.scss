@@ -237,7 +237,7 @@
         box-shadow: none;
         margin-top: rem-calc(16);
         display: flex;
-        align-items: center;
+        padding: 0;
         position: static;
 
         .add-to-cart {
@@ -250,31 +250,11 @@
             }
         }
 
-        &.no-wishlist {
-            padding: 0;
-            justify-content: center;
-
-            .cart-and-ipay {
-                width: 100%;
-            }
-        }
-
-        &.wishlist-icon-on {
-            justify-content: space-between;
-            padding: 0;
-
-            .cart-and-ipay {
-                width: 88%;
-
-                @include media-breakpoint-down(lg) {
-                    width: 82%;
-                    padding-bottom: 0;
-                }
-            }
-        }
-
         .add-to-wishlist-icon {
-            .add-to-wish-list {
+            margin-right: rem-calc(8);
+
+            .add-to-wish-list,
+            .remove-from-wishlist {
                 line-height: rem-calc(24);
                 border: rem-calc(1) solid $bright-gray;
                 border-radius: 100%;
@@ -282,9 +262,14 @@
                 height: rem-calc(48);
             }
 
-            .svg-icon-heart {
+            .svg-icon-heart,
+            .svg-icon-heart-filled {
                 width: rem-calc(20) !important;
             }
+        }
+
+        .cart-and-ipay {
+            width: 100%;
         }
     }
 }
