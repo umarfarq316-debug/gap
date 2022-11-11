@@ -108,14 +108,9 @@
                             </div>
                         </div>
 
-                        <div class="prices-add-to-cart-actions ${customer.authenticated ? 'wishlist-icon-on' : 'no-wishlist'}">
-                            <isif condition="${customer.authenticated}">
-                                <isif condition="${!!!isQuickView && require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}">
-                                    <span class="add-to-wishlist-icon" data-url="${URLUtils.url('Wishlist-AddToWislistIcon')}">
-                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true)}">
-                                    </span>
-                                </isif>
-                            </isif>
+                        <div class="prices-add-to-cart-actions">
+                            <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                            <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
                             <isinclude template="product/components/addToCartProduct" />
                         </div>
                         <isif condition="${!brandHelper.isGAPBrand()}">

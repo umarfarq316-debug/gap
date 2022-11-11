@@ -1,39 +1,32 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
-<isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
+<isif condition="${pdict.isCustomerLoggedIn && pdict.isWishListEnabled && !pdict.isQuickView}">
+    <span class="add-to-wishlist-icon" data-url="${URLUtils.url('Wishlist-AddToWislistIcon')}">
 
-<isif condition="${isCustomerLoggedIn}">
-    <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-    <div class="wishlist-button product-id-${pdict.pid}">
-        <isif condition="${pdict.isItemExists}">
-            <button type="submit" class="btn link pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="${pdict.isPDP}" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', pdict.pid)}">
-                <isif condition="${IsGAPBrand}">
+        <div class="wishlist-button product-id-${pdict.pid}">
+            <isif condition="${pdict.isItemExists}">
+                <button type="submit" class="btn link pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="${pdict.isPDP}"
+                    data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', pdict.pid)}"
+                >
                     <span class="wishlist-remove-icon">
                         <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
                     </span>
                     <span hidden class="wishlist-add-icon">
                         <isinlinesvg svg_src="icon-heart" svg_width="16" />
                     </span>
-                <iselse>
-                    <span class="wishlist-remove-icon">
-                        <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
-                    </span>
-                    <span hidden class="wishlist-add-icon">
+                </button>
+            <iselse>
+                <button ${((!pdict.isVariant && pdict.isPDP) ? "disabled" : "")} type="submit" class="btn link pdp-wishlist-add-remove add-to-wish-list"
+                    data-href="${URLUtils.url('Wishlist-AddProduct')}"
+                    data-is-pdp="${pdict.isPDP}"
+                >
+                    <span class="wishlist-add-icon">
                         <isinlinesvg svg_src="icon-heart" svg_width="16" />
                     </span>
-                </isif>
-            </button>
-        <iselse>
-            <button ${((!pdict.isVariant && pdict.isPDP) ? "disabled" : "")} type="submit" class="btn link pdp-wishlist-add-remove add-to-wish-list"
-                data-href="${URLUtils.url('Wishlist-AddProduct')}"
-                data-is-pdp="${pdict.isPDP}"
-            >
-                <span class="wishlist-add-icon">
-                    <isinlinesvg svg_src="icon-heart" svg_width="16" />
-                </span>
-                <span hidden class="wishlist-remove-icon">
-                    <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
-                </span>
-            </button>
-        </isif>
-    </div>
+                    <span hidden class="wishlist-remove-icon">
+                        <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                    </span>
+                </button>
+            </isif>
+        </div>
+    </span>
 </isif>

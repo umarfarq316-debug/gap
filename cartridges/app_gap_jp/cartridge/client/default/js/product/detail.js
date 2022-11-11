@@ -30,7 +30,7 @@ function updateWishlistIcon(response) {
         },
         success: function (data) {
             $(".add-to-wishlist-icon").empty();
-            $(".add-to-wishlist-icon").append(data);
+            $(".add-to-wishlist-icon").append($(data).filter(".add-to-wishlist-icon"));
             $.spinner().stop();
         },
         error: function () {

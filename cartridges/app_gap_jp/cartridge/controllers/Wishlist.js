@@ -17,9 +17,12 @@ server.extend(module.superModule);
  * @param {serverfunction} - get
  */
 server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next) {
-    if (req.currentCustomer && !req.currentCustomer.raw.authenticated) {
+    var isWishListEnabled = require("*/cartridge/scripts/helpers/preference").isWishlistEnabled();
+
+    if (!isWishListEnabled || (req.currentCustomer && !req.currentCustomer.raw.authenticated)) {
         res.render("wishlist/components/addToWishListButton", {
-            isCustomerLoggedIn:false
+            isCustomerLoggedIn:false,
+            isWishListEnabled: isWishListEnabled
         });
 
         return next();
@@ -47,13 +50,19 @@ server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next
         isVariant = "variationModel" in product ? !!product.variationModel.selectedVariant : true;
     }
 
+    var httpParams = req.httpParameterMap;
+    var isQuickView = httpParams.isQuickView && httpParams.isQuickView.stringValue === "true";
+
     res.render("wishlist/components/addToWishListButton", {
         isItemExists : isItemExists,
         isCustomerLoggedIn:true,
         pid : pid,
         isVariant : isVariant,
-        isPDP : isPDP === "false" ? false : true
+        isPDP : isPDP === "false" ? false : true,
+        isQuickView: isQuickView,
+        isWishListEnabled: isWishListEnabled
     });
+
     next();
 });
 
