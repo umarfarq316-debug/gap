@@ -24,12 +24,28 @@
                         <isinclude template="checkout/productCard/productCardProductName" />
                     </isif>
                 </div>
-                <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(lineItem.variationAttributes)}" var="attribute">
-                    <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">
-                        <span class="attribute-name"> ${attribute.displayName}:</span>
-                        <span class="attribute-value">${attribute.displayValue}</span>
-                    </p>
+                <isloop items="${lineItem.variationAttributes}" var="attribute">
+                    <isif condition="${attribute.attributeId == "color"}">
+                        <p class="line-item-attributes">
+                            <span class="attribute-name">
+                                <isprint value="${attribute.displayName}" encoding="on" />:
+                            </span>
+                            <span class="attribute-value">
+                                <isprint value="${attribute.displayValue}" encoding="on" />
+                            </span>
+                        </p>
+                    </isif>
                 </isloop>
+                <isif condition="${lineItem.sizeWithLengthAttribute != null}">
+                    <p class="line-item-attributes">
+                        <span class="attribute-name">
+                            <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
+                        </span>
+                        <span class="attribute-value">
+                            <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
+                        </span>
+                    </p>
+                </isif>
                 <!--- quantity --->
                 <div class="col-12 line-item-quantity">
                     <isif condition=${miniCart}>

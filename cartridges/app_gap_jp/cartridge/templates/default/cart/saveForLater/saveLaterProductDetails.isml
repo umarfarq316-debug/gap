@@ -28,7 +28,7 @@
                             <!-- Attributes and Quantity -->
                             <isset name="isBundle" value="${false}" scope="page" />
                             <isset name="loopState" value="${{count: 1}}" scope="page" />
-                            <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                            <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                                 <div class="" data-attr="${attr.id}">
                                     <div class="line-item-attributes">
                                         <isinclude template="cart/saveForLater/variationAttribute" />
