@@ -236,6 +236,14 @@
                 width: 33%;
             }
 
+            .promotion-callout {
+                width: 67%;
+
+                .call-out-message {
+                    word-break: break-all;
+                }
+            }
+
             .line-item-quantity {
                 width: 100%;
 
