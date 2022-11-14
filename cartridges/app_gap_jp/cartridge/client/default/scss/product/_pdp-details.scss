@@ -257,13 +257,16 @@
             .remove-from-wishlist {
                 line-height: rem-calc(24);
                 border: rem-calc(1) solid $bright-gray;
+                background: transparent !important;
                 border-radius: 100%;
                 width: rem-calc(48);
                 height: rem-calc(48);
             }
 
             .svg-icon-heart,
-            .svg-icon-heart-filled {
+            .svg-icon-heart-filled,
+            .svg-icon-heart-black,
+            .svg-icon-heart-filled-black {
                 width: rem-calc(20) !important;
             }
         }

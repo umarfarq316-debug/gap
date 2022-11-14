@@ -1,17 +1,20 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isif condition="${pdict.isCustomerLoggedIn && pdict.isWishListEnabled && !pdict.isQuickView}">
     <span class="add-to-wishlist-icon" data-url="${URLUtils.url('Wishlist-AddToWislistIcon')}">
 
         <div class="wishlist-button product-id-${pdict.pid}">
+            <isset name="removeWishListIcon" value="${brandHelper.isGAPBrand() ? "icon-heart-filled" : "icon-heart-filled-black" }" scope="page" />
+            <isset name="addWishListIcon" value="${brandHelper.isGAPBrand() ? "icon-heart" : "icon-heart-black"}" scope="page" />
             <isif condition="${pdict.isItemExists}">
                 <button type="submit" class="btn link pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="${pdict.isPDP}"
                     data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', pdict.pid)}"
                 >
                     <span class="wishlist-remove-icon">
-                        <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                        <isinlinesvg svg_src="${removeWishListIcon}" svg_width="16" />
                     </span>
                     <span hidden class="wishlist-add-icon">
-                        <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                        <isinlinesvg svg_src="${addWishListIcon}" svg_width="16" />
                     </span>
                 </button>
             <iselse>
@@ -20,10 +23,10 @@
                     data-is-pdp="${pdict.isPDP}"
                 >
                     <span class="wishlist-add-icon">
-                        <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                        <isinlinesvg svg_src="${addWishListIcon}" svg_width="16" />
                     </span>
                     <span hidden class="wishlist-remove-icon">
-                        <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                        <isinlinesvg svg_src="${removeWishListIcon}" svg_width="16" />
                     </span>
                 </button>
             </isif>
