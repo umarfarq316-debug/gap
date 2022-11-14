@@ -38,137 +38,272 @@
             <preference preference-id="PR_Allowed_Pages">Product-Show,Search-Show,Cart-Show</preference>
             <preference preference-id="PR_Online_Status">true</preference>
             <preference preference-id="SizeGuideDropDown">{
-                "divisions": [{
-                        "name": "ウィメンズ",
-                        "key": "ウィメンズ",
-                        "category": [{
-                                "name": "トップス・アウター・ワンピース",
-                                "key": "トップス・アウター・ワンピース",
-                                "content": "WomenTopsOuterwear"
-                            },
-                            {
-                                "name": "デニム・パンツ・スカート",
-                                "key": "デニム・パンツ・スカート",
-                                "content": "WomenJeans"
-                            },
-                            {
-                                "name": "靴・小物",
-                                "key": "靴・小物",
-                                "content": "WomenShoes"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "メンズ",
-                        "key": "メンズ",
-                        "category": [{
-                                "name": "トップス・アウター",
-                                "key": "トップス・アウター",
-                                "content": "MenTopsOuterwear"
-                            },
-                            {
-                                "name": "デニム・パンツ・ボトムス",
-                                "key": "デニム・パンツ・ボトムス",
-                                "content": "MenBottoms"
-                            },
-                            {
-                                "name": "靴・小物",
-                                "key": "靴・小物",
-                                "content": "MenShoes"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "マタニティ",
-                        "key": "マタニティ",
-                        "category": [{
-                                "name": "トップス＆アウター",
-                                "key": "トップス＆アウター",
-                                "content": "MatTops"
-                            },
-                            {
-                                "name": "ボトムス",
-                                "key": "ボトムス",
-                                "content": "MatBottoms"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "赤ちゃん",
-                        "key": "赤ちゃん",
-                        "category": [{
-                                "name": "幼児・ベビー服",
-                                "key": "幼児・ベビー服",
-                                "content": "BabyApparel"
-                            },
-                            {
-                                "name": "靴・小物",
-                                "key": "靴・小物",
-                                "content": "BabyShoes"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "ボーイズ",
-                        "key": "ボーイズ",
-                        "category": [{
-                                "name": "トップス・アウター",
-                                "key": "トップス・アウター",
-                                "content": "BoyTopsOuterwear"
-                            },
-                            {
-                                "name": "デニム・パンツ",
-                                "key": "デニム・パンツ",
-                                "content": "BoyBottoms"
-                            },
-                            {
-                                "name": "靴・小物",
-                                "key": "靴・小物",
-                                "content": "BoyShoes"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "ガールズ",
-                        "key": "ガールズ",
-                        "category": [{
-                                "name": "トップス・アウター",
-                                "key": "トップス・アウター",
-                                "content": "GirlTopsOuterwear"
-                            },
-                            {
-                                "name": "デニム・パンツ",
-                                "key": "デニム・パンツ",
-                                "content": "GirlBottoms"
-                            },
-                            {
-                                "name": "靴・小物",
-                                "key": "靴・小物",
-                                "content": "GirlShoes"
-                            }
-                        ]
-                    },
-                    {
-                        "name": "Love by Gap インナー",
-                        "key": "Love",
-                        "category": [{
-                                "name": "ブラジャー",
-                                "key": "ブラジャー",
-                                "content": "Bra"
-                            },
-                            {
-                                "name": "アンディ・ショーツ",
-                                "key": "アンディ・ショーツ",
-                                "content": "Shorts"
-                            },
-                            {
-                                "name": "スイムウェア・水着",
-                                "key": "スイムウェア・水着",
-                                "content": "Swimwear"
-                            }
-                        ]
-                    }
-                ]
+                "gap": {
+                    "divisions": [{
+                            "name": "ウィメンズ",
+                            "key": "ウィメンズ",
+                            "category": [{
+                                    "name": "トップス・アウター・ワンピース",
+                                    "key": "トップス・アウター・ワンピース",
+                                    "content": "WomenTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ・スカート",
+                                    "key": "デニム・パンツ・スカート",
+                                    "content": "WomenJeans"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "WomenShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "メンズ",
+                            "key": "メンズ",
+                            "category": [{
+                                    "name": "トップス・アウター",
+                                    "key": "トップス・アウター",
+                                    "content": "MenTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ・ボトムス",
+                                    "key": "デニム・パンツ・ボトムス",
+                                    "content": "MenBottoms"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "MenShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "マタニティ",
+                            "key": "マタニティ",
+                            "category": [{
+                                    "name": "トップス＆アウター",
+                                    "key": "トップス＆アウター",
+                                    "content": "MatTops"
+                                },
+                                {
+                                    "name": "ボトムス",
+                                    "key": "ボトムス",
+                                    "content": "MatBottoms"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "赤ちゃん",
+                            "key": "赤ちゃん",
+                            "category": [{
+                                    "name": "幼児・ベビー服",
+                                    "key": "幼児・ベビー服",
+                                    "content": "BabyApparel"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "BabyShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "ボーイズ",
+                            "key": "ボーイズ",
+                            "category": [{
+                                    "name": "トップス・アウター",
+                                    "key": "トップス・アウター",
+                                    "content": "BoyTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ",
+                                    "key": "デニム・パンツ",
+                                    "content": "BoyBottoms"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "BoyShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "ガールズ",
+                            "key": "ガールズ",
+                            "category": [{
+                                    "name": "トップス・アウター",
+                                    "key": "トップス・アウター",
+                                    "content": "GirlTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ",
+                                    "key": "デニム・パンツ",
+                                    "content": "GirlBottoms"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "GirlShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Love by Gap インナー",
+                            "key": "Love",
+                            "category": [{
+                                    "name": "ブラジャー",
+                                    "key": "ブラジャー",
+                                    "content": "Bra"
+                                },
+                                {
+                                    "name": "アンディ・ショーツ",
+                                    "key": "アンディ・ショーツ",
+                                    "content": "Shorts"
+                                },
+                                {
+                                    "name": "スイムウェア・水着",
+                                    "key": "スイムウェア・水着",
+                                    "content": "Swimwear"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "br": {
+                    "divisions": [{
+                            "name": "ウィメンズ",
+                            "key": "ウィメンズ",
+                            "category": [{
+                                    "name": "トップス・アウター・ワンピース",
+                                    "key": "トップス・アウター・ワンピース",
+                                    "content": "WomenTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ・スカート",
+                                    "key": "デニム・パンツ・スカート",
+                                    "content": "WomenJeans"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "WomenShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "メンズ",
+                            "key": "メンズ",
+                            "category": [{
+                                    "name": "トップス・アウター",
+                                    "key": "トップス・アウター",
+                                    "content": "MenTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ・ボトムス",
+                                    "key": "デニム・パンツ・ボトムス",
+                                    "content": "MenBottoms"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "MenShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "マタニティ",
+                            "key": "マタニティ",
+                            "category": [{
+                                    "name": "トップス＆アウター",
+                                    "key": "トップス＆アウター",
+                                    "content": "MatTops"
+                                },
+                                {
+                                    "name": "ボトムス",
+                                    "key": "ボトムス",
+                                    "content": "MatBottoms"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "赤ちゃん",
+                            "key": "赤ちゃん",
+                            "category": [{
+                                    "name": "幼児・ベビー服",
+                                    "key": "幼児・ベビー服",
+                                    "content": "BabyApparel"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "BabyShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "ボーイズ",
+                            "key": "ボーイズ",
+                            "category": [{
+                                    "name": "トップス・アウター",
+                                    "key": "トップス・アウター",
+                                    "content": "BoyTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ",
+                                    "key": "デニム・パンツ",
+                                    "content": "BoyBottoms"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "BoyShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "ガールズ",
+                            "key": "ガールズ",
+                            "category": [{
+                                    "name": "トップス・アウター",
+                                    "key": "トップス・アウター",
+                                    "content": "GirlTopsOuterwear"
+                                },
+                                {
+                                    "name": "デニム・パンツ",
+                                    "key": "デニム・パンツ",
+                                    "content": "GirlBottoms"
+                                },
+                                {
+                                    "name": "靴・小物",
+                                    "key": "靴・小物",
+                                    "content": "GirlShoes"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Love by Gap インナー",
+                            "key": "Love",
+                            "category": [{
+                                    "name": "ブラジャー",
+                                    "key": "ブラジャー",
+                                    "content": "Bra"
+                                },
+                                {
+                                    "name": "アンディ・ショーツ",
+                                    "key": "アンディ・ショーツ",
+                                    "content": "Shorts"
+                                },
+                                {
+                                    "name": "スイムウェア・水着",
+                                    "key": "スイムウェア・水着",
+                                    "content": "Swimwear"
+                                }
+                            ]
+                        }
+                    ]
+                }
             }</preference>
             <preference preference-id="sizeGuideDefaultChart">{
                     "gap": "GapSizeChartDefault",

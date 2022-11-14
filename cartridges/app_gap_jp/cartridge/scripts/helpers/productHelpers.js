@@ -277,7 +277,7 @@ base.getSizeChartHtml = function (sizeChartId) {
     }
 
     try {
-        SizeGuideDropDown = preferenceHelper.getValue("SizeGuideDropDown");
+        SizeGuideDropDown = preferenceHelper.getBrandValueFromJson("SizeGuideDropDown");
         sizeGuide = CustomObjectMgr.getCustomObject(CUSTOM_OBJECT_SIZE_GUIDE, sizeChartId);
         if (!empty(sizeGuide) && sizeGuide.custom.sizeChartJSON) {
             sizeChartJSON = sizeGuide.custom.sizeChartJSON;
@@ -297,7 +297,7 @@ base.getSizeChartHtml = function (sizeChartId) {
     }
     model.sizeChartJSON = sizeChartJSON ? JSONHelper.parse(sizeChartJSON) : {};
     model.sizeChartVariables = sizeChartVariables ? JSONHelper.parse(sizeChartVariables) : {};
-    model.SizeGuideDropDown = SizeGuideDropDown ? JSONHelper.parse(SizeGuideDropDown) : {};
+    model.SizeGuideDropDown = SizeGuideDropDown;
     model.activeBrand = activeBrand ? activeBrand : Resource.msg("global.brand.gap", "common", null); //session.custom.currentSite
     model.getUpdatedSizeChartLink = URLUtils.url("Product-GetUpdatedChart").toString();
 
