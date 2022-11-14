@@ -30,7 +30,7 @@ module.exports = function store(storeObject, storeDistance)  {
         this.detailsUrl = preferenceHelper.getValue("storeDetailsUrl") + this.ID;
     }
     if (storeObject.stateCode) {
-        this.prefecture = getPrefectures()[parseInt(storeObject.stateCode, 10)].value;
+        this.prefecture = isNaN(parseInt(storeObject.stateCode, 10)) ? storeObject.stateCode : getPrefectures()[parseInt(storeObject.stateCode, 10)].value;
     }
 };
 

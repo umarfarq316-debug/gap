@@ -572,7 +572,7 @@
                 "gap": "jp-gap-standard-yen",
                 "br": "jp-br-standard-yen"
             }</preference>
-            <preference preference-id="mapAPI">AIzaSyC7LoiqHQHYl0DYYt9PyWU_GLy0l7CzsIU</preference>
+            <preference preference-id="mapAPI">AIzaSyAVs9HS6GWlswT6FpToO8e2gbdhWHecuNE</preference>
             <preference preference-id="maxAlternateImagesPDP">7.0</preference>
             <preference preference-id="orderConfirmationNotificationsEnabled">false</preference>
             <preference preference-id="paymentApiAttributes">{
