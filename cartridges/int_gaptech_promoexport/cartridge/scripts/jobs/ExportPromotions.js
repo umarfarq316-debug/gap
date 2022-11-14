@@ -59,7 +59,7 @@ function createCSV(pdict) {
     var csvFile = new File(exportFolder, 'promotions_' + Site.getCurrent().getID() + '_' + StringUtils.formatCalendar(System.getCalendar(), GapImpexConstants.DATE_SUFFIX_FORMAT) + '.csv');
     csvFile.createNewFile();
     
-    var fileWriter = new FileWriter(csvFile, GapImpexConstants.FILE_ENCODING);
+    var fileWriter = new FileWriter(csvFile, GapImpexConstants.UTF_FILE_ENCODING);
     var csvWriter = new CSVStreamWriter(fileWriter);
     
     // Write header
