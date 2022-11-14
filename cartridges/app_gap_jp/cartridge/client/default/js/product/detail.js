@@ -372,6 +372,7 @@ module.exports = {
         window.addEventListener("load", function () {
             if ($(".product-details-block .pr-snippet-rating-decimal").text().trim() == 0.0) {
                 $(".pr-snippet-review-count").hide();
+                $(".pr-snippet-write-review-link").show();
             }
         });
     }
