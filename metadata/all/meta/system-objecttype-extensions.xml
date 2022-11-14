@@ -6976,14 +6976,6 @@
             <attribute-definition attribute-id="storeLocatorEnabled"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
-            <attribute-definition attribute-id="TestAttribute">
-                <display-name xml:lang="en-US">Test Attribute</display-name>
-                <type>set-of-string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <field-length>0</field-length>
-            </attribute-definition>
             <attribute-definition attribute-id="brand">
                 <display-name xml:lang="x-default">brand</display-name>
                 <description xml:lang="x-default">brand</description>
@@ -7095,6 +7087,9 @@
                 <attribute attribute-id="store-specialty"/>
                 <attribute attribute-id="storeType"/>
                 <attribute attribute-id="storespecialhrs"/>
+                <attribute attribute-id="countryCodeValue"/>
+                <attribute attribute-id="inventoryListId"/>
+                <attribute attribute-id="storeInformation"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
