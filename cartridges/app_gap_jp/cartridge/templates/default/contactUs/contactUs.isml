@@ -159,7 +159,7 @@
                                     <div class="custom-control custom-radio guide-radio-1 d-flex align-items-center col-lg-6 col-md-12">
                                         <label class="container col-3">
                                             <span class="brand-text">
-                                                <isprint value="${Resource.msg('global.storename.gap', 'common', null).toUpperCase()}" encoding="off" />
+                                                <isprint value="${Resource.msg('label.global.storename.gap', 'contactUs', null)}" encoding="off" />
                                             </span>
                                             <input type="radio" class="custom-control-input" id="brand-gap" value="GAP" name="brand-radio">
                                             <span class="checkmark"></span>

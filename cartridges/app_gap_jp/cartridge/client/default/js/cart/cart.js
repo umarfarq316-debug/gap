@@ -992,7 +992,6 @@ module.exports = function () {
                         $(".cart").empty().append("<div class='col-12 text-center empty-cart-wrapper'> " +
                         "<div class='empty-cart'> " +
                         "<div class='heading-message'>" + data.basket.resources.emptyCartMsg + "</div> " +
-                        "<div class='heading-description'>" + data.emptyCartDescription + "</div> " +
                         "</div> " +
                         "</div>"
                         );

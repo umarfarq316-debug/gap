@@ -5,10 +5,6 @@
         <div class="heading-message">
             <isprint value="${Resource.msg('info.cart.empty.msg', 'cart', null)}" />
         </div>
-        <iscomment> empty cart description </iscomment>
-        <div class="heading-description">
-            <isprint value="${Resource.msg('info.cart.empty.description', 'cart', null)}" />
-        </div>
         <iscomment> continue shopping link </iscomment>
         <div class="continue-shopping-btn">
             <a class="continue-shopping-link" href="${brandHelper.getBrandSpecificURL('Home-Show')}" title="${Resource.msg('link.continue.shopping', 'cart', null)}">
