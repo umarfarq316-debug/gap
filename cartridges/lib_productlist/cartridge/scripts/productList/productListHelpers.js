@@ -264,8 +264,6 @@ function addItem(list, pid, config) {
 
         var apiProduct = ProductMgr.getProduct(pid);
 
-        if (apiProduct.variationGroup) { return false; }
-
         if (apiProduct && list && config.qty) {
             try {
                 Transaction.wrap(function () {
@@ -280,7 +278,7 @@ function addItem(list, pid, config) {
                         productlistItem.setProductOptionModel(optionModel);
                     }
 
-                    if (apiProduct.master) {
+                    if (apiProduct.master && apiProduct.variationGroup) {
                         productlistItem.setPublic(false);
                     }
 

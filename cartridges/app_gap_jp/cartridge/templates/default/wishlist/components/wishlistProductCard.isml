@@ -15,7 +15,9 @@
         <div class="product-details-block col-9 d-flex flex-column">
             <!--- product name--->
             <div class="line-item-name">
-                ${item.name}
+                <a href="${item.pdpUrl}">
+                    <isprint value="${item.name}" encoding="off" />
+                </a>
             </div>
 
             <isset name="isSizeAvailable" value="${item.variationAttributes.some(el=>el.displayName.toLowerCase().trim()==="size")}" scope="page" />
@@ -65,7 +67,18 @@
 
     <div class="buttons-block-wishlist">
         <isinclude template="wishlist/components/makePublicCheckbox">
-        <isif condition="${!item.master}">
+        <isif condition="${item.variationGroup || item.master}">
+            <!-- add to Cart from Wishlist -->
+            <div class="col-sm-12 select-attributes-wishList">
+                <a class="btn btn-outline-primary" href="${item.pdpUrl}">
+                    <isprint value="${Resource.msg('button.select_attributes', 'wishlist', null)}" encoding="off" />
+                </a>
+            </div>
+            <iscomment>
+                Phase II changes
+                <isinclude template="wishlist/components/selectAttributesButton">
+            </iscomment>
+        <iselse>
             <!-- add to Cart from Wishlist -->
             <isinclude template="wishlist/components/addToCartButton" />
         </isif>

@@ -8,6 +8,7 @@ var variationAttributes = require("*/cartridge/models/product/decorators/variati
 var preferences = require("*/cartridge/config/preferences");
 var Resource = require("dw/web/Resource");
 var collections = require("*/cartridge/scripts/util/collections");
+var URLUtils = require("dw/web/URLUtils");
 /**
  * returns an array of listItemobjects bundled into an array
  * @param {dw.customer.ProductListItem} listItem - productlist Item
@@ -135,11 +136,13 @@ function createProductListItemObject(productListItemObject) {
             imageObj: new ImageModel(productListItemObject.product, { types: ["hi-res"], quantity: "single" }),
             priceObj: priceFactory.getPrice(productListItemObject.product, null, true, promotions, null),
             master: productListItemObject.product.master,
+            variationGroup: productListItemObject.product.variationGroup,
             bundle: productListItemObject.product.bundle,
             bundleItems: productListItemObject.product.bundle ? getBundledListItems(productListItemObject) : [],
             options: options,
             selectedOptions: getSelectedOptions(options),
-            variantAttributes: getVariantAttributes(productListItemObject.product)
+            variantAttributes: getVariantAttributes(productListItemObject.product),
+            pdpUrl : URLUtils.url("Product-Show", "pid", productListItemObject.productID).toString()
         };
         readyToOrder(result, productListItemObject.product.variationModel);
         availability(result, productListItemObject.quantityValue, productListItemObject.product.minOrderQuantity.value, productListItemObject.product.availabilityModel);
