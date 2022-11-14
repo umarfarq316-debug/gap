@@ -10,7 +10,7 @@
     <!--- name and remove buttons --->
 
     <div class="row ${bonuslineitemrow}">
-        <div class="col-lg-8">
+        <div class="col-lg-8 product-main">
             <div class="row">
                 <div class="col-lg-12 d-flex flex-row product-container">
                     <div class="d-flex flex-column">

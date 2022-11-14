@@ -110,6 +110,10 @@
             margin-bottom: rem-calc(8);
         }
 
+        .product-main {
+            width: 100%;
+        }
+
         .product-container {
             padding-right: 0;
         }
@@ -122,12 +126,12 @@
             font-size: rem-calc(16);
             line-height: rem-calc(22);
             margin-bottom: rem-calc(8);
-            padding-right: rem-calc(40);
+            padding-right: rem-calc(30);
             cursor: pointer;
             white-space: normal;
 
             @include media-breakpoint-down(lg) {
-                padding-right: rem-calc(40);
+                padding-right: rem-calc(35);
             }
         }
 
@@ -1074,20 +1078,6 @@
 
     .remove-product {
         right: 0;
-    }
-
-    .line-item-name {
-        &.product-name {
-            @include media-breakpoint-down(lg) {
-                max-width: 85%;
-                font-size: rem-calc(14);
-            }
-
-            @include media-breakpoint-up(lg) {
-                width: rem-calc(350);
-                white-space: nowrap;
-            }
-        }
     }
 }
 
