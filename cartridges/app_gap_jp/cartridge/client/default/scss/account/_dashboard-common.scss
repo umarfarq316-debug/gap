@@ -154,6 +154,16 @@
             }
         }
     }
+
+    .address-form-container {
+        .address-save-button {
+            .btn {
+                background: $prussian-blue;
+                padding: rem-calc(11 16);
+                border-radius: 0;
+            }
+        }
+    }
 }
 
 .page[data-action="Wishlist-Show"] {
