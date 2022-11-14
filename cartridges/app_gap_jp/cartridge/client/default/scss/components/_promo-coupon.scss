@@ -141,6 +141,10 @@
         font-size: rem-calc(14);
         line-height: rem-calc(20);
         color: $tundora;
+
+        li {
+            word-break: break-all;
+        }
     }
 
     .delete-coupon-confirmation-btn {
