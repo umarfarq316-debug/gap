@@ -46,7 +46,7 @@
 			mandatory="true"
 			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
 			min-length="8"
-			max-length="255"
+			max-length="25"
 			range-error="error.message.8_24characters"
 			value-error="error.message.currentpasswordnomatch"
 			type="string" />
@@ -59,7 +59,7 @@
 			mandatory="true"
 			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
 			min-length="8"
-			max-length="255"
+			max-length="25"
 			range-error="error.message.8_24characters"
 			value-error="error.message.currentpasswordnomatch"/>
 			<!-- TODO value-error -->
