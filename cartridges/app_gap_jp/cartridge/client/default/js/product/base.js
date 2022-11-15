@@ -180,8 +180,8 @@ function updateAvailability(response, $productContainer) {
     if (!response.product.readyToOrder) {
         availabilityValue = "<li><div>" + response.resources.info_selectforstock + "</div></li>";
     } else {
-        availabilityMessages.forEach(function (message) {
-            availabilityValue += "<li><div>" + message + "</div></li>";
+        availabilityMessages.forEach(function (message, index) {
+            availabilityValue += (index == 0 ? "<li class=\"d-none\">" : "<li>")+ "<div>" + message + "</div></li>";
         });
     }
 

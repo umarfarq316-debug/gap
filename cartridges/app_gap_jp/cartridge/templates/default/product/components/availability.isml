@@ -1,6 +1,6 @@
 
 <ul class="list-unstyled availability-msg">
-    <li>
+    <li class="d-none">
         <isif condition="${!product.readyToOrder}">
             <div>
                 <isprint value="${Resource.msg('info.selectforstock', 'product', 'Select Styles for Availability')}" encoding="off" />
