@@ -1,14 +1,19 @@
 "use strict";
+
+var PromotionMgr = require("dw/campaign/PromotionMgr");
+var Resource = require("dw/web/Resource");
+var URLUtils = require("dw/web/URLUtils");
+
 var ImageModel = require("*/cartridge/models/product/productImages");
 var priceFactory = require("*/cartridge/scripts/factories/price");
-var PromotionMgr = require("dw/campaign/PromotionMgr");
 var availability = require("*/cartridge/models/product/decorators/availability");
 var readyToOrder = require("*/cartridge/models/product/decorators/readyToOrder");
 var variationAttributes = require("*/cartridge/models/product/decorators/variationAttributes");
 var preferences = require("*/cartridge/config/preferences");
-var Resource = require("dw/web/Resource");
 var collections = require("*/cartridge/scripts/util/collections");
-var URLUtils = require("dw/web/URLUtils");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var preferencesHelper = require("*/cartridge/scripts/helpers/preference");
+
 /**
  * returns an array of listItemobjects bundled into an array
  * @param {dw.customer.ProductListItem} listItem - productlist Item
@@ -96,6 +101,50 @@ function getVariantAttributes(product) {
 }
 
 /**
+ * Determines the product has size variant
+ * @param {dw.catalog.Product} product
+ * @returns {Boolean} sizeVariantAvailable - true if the product has size variant, else returns false
+ */
+function hasSizeVariant(product) {
+    var sizeVariantAvailable = false;
+
+    // if the product is not a variant, return false
+    if (!product.variant) {
+        return sizeVariantAvailable;
+    }
+
+    var variationModel = product.variationModel;
+
+    // additional check to make sure the product has variation model
+    if (!empty(variationModel)) {
+        var attributes = variationModel.getProductVariationAttributes().toArray();
+        var defaultVariationPref = preferencesHelper.getValue("defaultVariationValues");
+        var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
+
+        for (var i = 0; i < attributes.length; i++) {
+            var attr = attributes[i];
+
+            if (attr && attr.attributeID.toLowerCase().trim().indexOf("size") != -1) {
+
+                // if the attribute is size, check if the selected value is in the default/whitelisted values
+                if (!empty(defaultVariationValues) && !empty(defaultVariationValues[attr.attributeID])) {
+                    var attrValues = defaultVariationValues[attr.attributeID];
+                    var selectedVal = variationModel.getSelectedValue(attr);
+
+                    sizeVariantAvailable = selectedVal ? attrValues.indexOf(selectedVal.displayValue.toLowerCase()) == -1 : false;
+                } else {
+                    sizeVariantAvailable = true;
+                }
+            }
+
+            if (sizeVariantAvailable) { break; }
+        }
+    }
+
+    return sizeVariantAvailable;
+}
+
+/**
  * Restrict the qty select drop down on wish list product card page to a minimum of total instock qty or default value
  * returns max orderable qty for item on a wish list
  * @param {dw.customer.ProductListItem} productListItemObject - Item in a product list
@@ -142,7 +191,8 @@ function createProductListItemObject(productListItemObject) {
             options: options,
             selectedOptions: getSelectedOptions(options),
             variantAttributes: getVariantAttributes(productListItemObject.product),
-            pdpUrl : URLUtils.url("Product-Show", "pid", productListItemObject.productID).toString()
+            pdpUrl : URLUtils.url("Product-Show", "pid", productListItemObject.productID).toString(),
+            hasSizeVariant: hasSizeVariant(productListItemObject.product)
         };
         readyToOrder(result, productListItemObject.product.variationModel);
         availability(result, productListItemObject.quantityValue, productListItemObject.product.minOrderQuantity.value, productListItemObject.product.availabilityModel);

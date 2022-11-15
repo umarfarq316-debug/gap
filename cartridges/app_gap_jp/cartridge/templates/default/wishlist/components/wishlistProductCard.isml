@@ -20,10 +20,9 @@
                 </a>
             </div>
 
-            <isset name="isSizeAvailable" value="${item.variationAttributes.some(el=>el.displayName.toLowerCase().trim()==="size")}" scope="page" />
             <div class="item-attributes d-flex flex-column">
                 <isloop items="${item.variationAttributes}" var="attribute">
-                    <isif condition="${(attribute.displayName.toLowerCase().trim() == "color" ||  attribute.displayName.toLowerCase().trim() == "size")}" />
+                    <isif condition="${(attribute.id.toLowerCase().trim() == "color" ||  attribute.id.toLowerCase().trim() == "size")}" />
                         <p class="line-item-attributes">
                             <span class="line-item-label">
                                 <isprint value="${attribute.displayName}" encoding="off"/>
@@ -34,7 +33,7 @@
                         </p>
                     </isif>
                 </isloop>
-                <isif condition="${!isSizeAvailable}">
+                <isif condition="${!item.hasSizeVariant}">
                     <p class="line-item-attributes">
                         <span class="line-item-label">
                             <isprint value="${Resource.msg('label.item.size','cart',null)}" encoding="off"/>
