@@ -885,12 +885,9 @@ module.exports = function () {
 
         $(".qualified-text").hide();
         $(".result-error").empty();
-        $(".result-success, .result-error, .result-error-show").addClass("d-none");
+        $(".result-error, .result-error-show").addClass("d-none");
 
-        if (parseShippingValue == subTotal || subTotal > parseShippingValue) {
-            $(".result-success").removeClass("d-none");
-        }
-        else {
+        if (subTotal < parseShippingValue) {
             $(".result-error-show, .result-error").removeClass("d-none");
             formatedValue = (parseShippingValue - subTotalTrim).toLocaleString();
             $(".result-error").text(formatedValue);

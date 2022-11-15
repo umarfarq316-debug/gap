@@ -23,17 +23,10 @@
                 </p>
             </div>
             <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
-                <p class="result-success d-none">
-                    <isprint value="${Resource.msgf("free.shipping.applied", "cart", null)}" />
-                </p>
                 <div class="result-error-show d-none">
                     <isprint value="${Resource.msgf("remaining.amount.message.currency", "cart", null)}"/><span class="result-error d-none"></span><isprint value="${Resource.msgf("remaining.amount.remaining.message", "cart", null)}"/>
                 </div>
-                <isif condition="${freeShippingAmount == merchandizeTotalPrice || merchandizeTotalPrice > freeShippingAmount}">
-                    <p class="qualified-text">
-                        <isprint value="${Resource.msgf("free.shipping.applied", "cart", null)}" encoding="on" />
-                    </p>
-                <iselse>
+                <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
                     <p class="qualified-text">
                         <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
                     </p>
