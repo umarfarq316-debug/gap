@@ -1,6 +1,6 @@
 <div class="add-to-cart-wishlist">
     <input type="hidden" class="add-to-cart-url" value="${URLUtils.url('Cart-AddProduct')}">
-    <button class="add-to-cart btn btn-primary"
+    <button class="wl-add-to-cart btn btn-primary"
         data-pid="${item.pid}"
         data-url="${URLUtils.url('Cart-AddProduct')}"
         data-option="${JSON.stringify(item.selectedOptions)}"

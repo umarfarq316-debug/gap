@@ -189,7 +189,7 @@
     }
 
     .buttons-block-wishlist {
-        .add-to-cart {
+        .wl-add-to-cart {
             border-radius: 0;
             padding: rem-calc(8 16);
             letter-spacing: 8%;
@@ -263,7 +263,7 @@
 }
 
 .order-details-page {
-    .order-details-section {    
+    .order-details-section {
         &.order-status {
             .card-info-text {
                 font-weight: 400;

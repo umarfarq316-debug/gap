@@ -29,7 +29,7 @@
     .line-item-header {
         justify-content: flex-end;
     }
-    
+
     .remove-from-wishlist {
         background-color: transparent;
         border: 0;
@@ -111,7 +111,7 @@
 
         .sales {
             color: $nero;
-            
+
             .price-value {
                 font-weight: 500;
             }
@@ -157,7 +157,7 @@
             padding: rem-calc(16 0 24);
         }
 
-        .add-to-cart {
+        .wl-add-to-cart {
             width: 100%;
 
             @include media-breakpoint-up(md) {

@@ -397,7 +397,7 @@ module.exports = {
     },
 
     addToCartFromWishlist: function () {
-        $('body').on('click', '.add-to-cart', function () {
+        $('body').on('click', '.wl-add-to-cart', function () {
             var pid;
             var addToCartUrl;
             var pidsQty;
