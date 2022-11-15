@@ -28,7 +28,7 @@
                     <isif condition="${attribute.attributeId == "color"}">
                         <p class="line-item-attributes">
                             <span class="attribute-name">
-                                <isprint value="${attribute.displayName}" encoding="on" />:
+                                <isprint value="${Resource.msgf("order.product.color", "order", null)}" encoding="on" />
                             </span>
                             <span class="attribute-value">
                                 <isprint value="${attribute.displayValue}" encoding="on" />

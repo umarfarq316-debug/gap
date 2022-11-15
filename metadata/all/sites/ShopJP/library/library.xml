@@ -10827,9 +10827,8 @@ Consideriamo molto seriamente i diritti relativi alla privacy degli utenti di qu
 	&lt;div class="col-lg-6 col-12 download"&gt;&#13;
 		&lt;img alt="" src="gap/footer/gap-app.png?$staticlink$" title="" /&gt;&#13;
 		&lt;div class="info"&gt;&#13;
-			&lt;span class="info-heading"&gt;`便利な公式アプリを今すぐダウンロード&lt;/span&gt;&#13;
-			&lt;div class="info-text"&gt;Lorem ipsum dolor sit amet, consectetur&#13;
-				&lt;br /&gt;adipiscing elit&lt;/div&gt;&#13;
+			&lt;span class="info-heading"&gt;公式アプリのダウンロードはこちらから&lt;/span&gt;&#13;
+			&lt;div class="info-text"&gt;&lt;/div&gt;&#13;
 		&lt;/div&gt;&#13;
 		&lt;div class="buttons"&gt;&#13;
 &lt;a class="download-link" target="blank" href="https://apps.apple.com/jp/app/gap-japan-gong-shiapuri/id937160971"&gt;&lt;img alt="App Store" src="gap/footer/appstore.png?$staticlink$" title="" /&gt;&lt;/a&gt;&#13;
