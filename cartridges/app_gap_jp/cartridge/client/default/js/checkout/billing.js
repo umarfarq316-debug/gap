@@ -25,13 +25,15 @@ function updateBillingAddressSelector(order, customer) {
             order,
             { type: "billing" }));
 
-        // Separator -
-        $billingAddressSelector.append(addressHelpers.methods.optionValueForAddress(
-            order.resources.shippingAddresses, false, order, {
-                // className: "multi-shipping",
-                type: "billing"
-            }
-        ));
+        if (order.resources && order.resources.shippingAddresses) {
+            // Separator -
+            $billingAddressSelector.append(addressHelpers.methods.optionValueForAddress(
+                order.resources.shippingAddresses, false, order, {
+                    // className: "multi-shipping",
+                    type: "billing"
+                }
+            ));
+        }
 
         shippings.forEach(function (aShipping) {
             var isSelected = order.billing.matchingAddressId === aShipping.UUID;
