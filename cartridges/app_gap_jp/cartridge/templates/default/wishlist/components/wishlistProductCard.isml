@@ -23,9 +23,10 @@
             <div class="item-attributes d-flex flex-column">
                 <isloop items="${item.variationAttributes}" var="attribute">
                     <isif condition="${(attribute.id.toLowerCase().trim() == "color" ||  attribute.id.toLowerCase().trim() == "size")}" />
+                        <isset name="displayName" value="${attribute.displayName.toLowerCase().trim()}" scope="page" />
                         <p class="line-item-attributes">
                             <span class="line-item-label">
-                                <isprint value="${attribute.displayName}" encoding="off"/>
+                                <isprint value="${Resource.msg("label.item." + displayName, "cart", attribute.displayName)}" encoding="off"/>
                             </span>
                             <span class="line-item-value">
                                 <isprint value="${attribute.displayValue}" encoding="off"/>
