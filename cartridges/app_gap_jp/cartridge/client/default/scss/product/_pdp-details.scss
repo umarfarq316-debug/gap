@@ -100,13 +100,11 @@
                     img {
                         min-width: rem-calc(103);
                         min-height: rem-calc(137);
-                        object-fit: contain;
                     }
                 }
 
                 .slick-slide {
                     margin-bottom: rem-calc(8);
-                    overflow: hidden;
 
                     @include media-breakpoint-down(lg) {
                         height: auto;
@@ -114,7 +112,7 @@
                     }
 
                     @include media-breakpoint-up(lg) {
-                        min-width: 100% !important;
+                        width: 100% !important;
                     }
                 }
 

@@ -6,9 +6,9 @@
     <div class="store-phone">
         <isif condition="${store.phone}">
             <i class="fa fa-phone" aria-hidden="true"></i>
-            <a class="store-phone-number" href="tel:${store.phone}">
+            <span class="store-phone-number">
                 <isprint value="${store.phone}" encoding="on" />
-            </a>
+            </span>
         </isif>
     </div>
 </div>

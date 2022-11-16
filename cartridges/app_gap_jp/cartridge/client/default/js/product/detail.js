@@ -351,10 +351,10 @@ module.exports = {
     focusChooseBonusProductModal: base.focusChooseBonusProductModal(),
 
     image: function () {
-        $(window).on("orientationchange", debounce(function () {
+        $(window).on("orientationchange", function () {
             initPdpImageEvents();
             initCarousel();
-        }, 500));
+        });
 
         $("body").on("pdpUpdated", debounce(function () {
             initPdpImageEvents();

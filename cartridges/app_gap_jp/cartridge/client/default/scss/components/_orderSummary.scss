@@ -236,18 +236,11 @@
                 width: 33%;
             }
 
-            .promo-text {
-                font-size: rem-calc(12);
-            }
-
-
-            .promotion-container {
+            .promotion-callout {
                 width: 67%;
 
                 .call-out-message {
-                    font-size: rem-calc(12);
                     word-break: break-all;
-                    margin-bottom: 0;
                 }
             }
 

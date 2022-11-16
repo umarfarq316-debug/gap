@@ -67,15 +67,13 @@
                         <p class="line-item-price-info promo-text">
                             <isprint value="${Resource.msg('label.callout.message','cart',null)}" encoding="on" />
                         </p>
-                        <div class="promotion-container">
-                            <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
-                                <div class="promotion-callout d-flex flex-wrap">
-                                    <p class="call-out-message">
-                                        <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
-                                    </p>
-                                </div>
-                            </isloop>
-                        </div>
+                        <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
+                            <div class="promotion-callout d-flex flex-wrap">
+                                <p class="call-out-message">
+                                    <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
+                                </p>
+                            </div>
+                        </isloop>
                     </div>
                 </isif>
 
