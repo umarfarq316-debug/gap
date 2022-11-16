@@ -430,12 +430,8 @@ server.replace(
                 var status = profileServices.updateUserPassword(result);
 
                 if (status.error) {
-                    var object = require("*/cartridge/scripts/util/object");
-                    var JSONHelper = require("*/cartridge/scripts/helpers/json");
-                    var errorObj = object.safeGet(status.error, "message");
                     formInfo.profileForm.login.currentpassword.valid = false;
-                    formInfo.profileForm.login.currentpassword.error =
-                        JSONHelper.parse(errorObj).userMessage || Resource.msg("error.message.currentpasswordnomatch", "forms", null);
+                    formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
 
                     delete formInfo.currentPassword;
                     delete formInfo.newPassword;

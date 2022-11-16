@@ -75,5 +75,16 @@ module.exports = {
             });
             return false;
         });
+    },
+
+    validateConfirmPassword : function () {
+        $("form.change-password-form input").on("blur", function () {
+            var confirmPassword = $("#newPasswordConfirm");
+            if ($(confirmPassword).val() && $(confirmPassword).val() !== $("#newPassword").val()) {
+                $(confirmPassword).addClass("is-invalid");
+                $(confirmPassword).siblings(".invalid-feedback").text($(confirmPassword).data("mismatch-error"));
+                $("form.change-password-form").trigger("invalid");
+            }
+        });
     }
 };
