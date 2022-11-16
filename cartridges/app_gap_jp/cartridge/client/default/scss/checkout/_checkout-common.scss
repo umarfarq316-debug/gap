@@ -307,9 +307,9 @@ header {
                     color: $davy;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                    width: rem-calc(55);
+                    width: 33%;
                     display: inline-block;
-                    margin-right: rem-calc(4);
+                    margin-right: 0;
                 }
 
                 .attribute-value {
@@ -328,8 +328,13 @@ header {
 
                 .promo-text {
                     color: $davy;
+                    width: 33%;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
+                }
+
+                .promotion-container {
+                    width: 67%;
                 }
 
                 .call-out-message {
@@ -337,8 +342,8 @@ header {
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
                     width: 100%;
-                    margin-left: rem-calc(25);
                     word-break: break-all;
+                    margin-bottom: rem-calc(5);
                 }
             }
 
@@ -349,8 +354,8 @@ header {
                     color: $davy;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                    width: rem-calc(55);
-                    margin-right: rem-calc(8);
+                    width: 33%;
+                    margin-right: 0;
                     text-transform: capitalize;
                 }
 
@@ -369,8 +374,8 @@ header {
                     color: $davy;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                    width: rem-calc(55);
-                    margin-right: rem-calc(8);
+                    width: 33%;
+                    margin-right: 0;
                 }
 
                 .now-label {
