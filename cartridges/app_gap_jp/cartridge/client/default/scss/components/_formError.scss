@@ -5,28 +5,27 @@
     padding: rem-calc(8);
     cursor: pointer;
 
-    @include media-breakpoint-between(sm, lg) {
-        top: rem-calc(48);
+    @include media-breakpoint-down(lg) {
+        top: rem-calc(10);
+        right: rem-calc(5);
+        width: rem-calc(40);
+        height: rem-calc(30);
     }
 }
 
 .clear-control-full-md {
     @include media-breakpoint-down(lg) {
-        right: rem-calc(12);
-        top: rem-calc(16);
+        top: rem-calc(10);
+        right: rem-calc(5);
     }
 }
 
 .clear-control-half {
     top: rem-calc(15);
     right: rem-calc(12);
-    
-    @include media-breakpoint-between(sm, lg) {
-        right: rem-calc(14);
-    }
 
-    @include media-breakpoint-down(sm) {
-        top: rem-calc(16);
-        right: rem-calc(12);
+    @include media-breakpoint-down(lg) {
+        top: rem-calc(10);
+        right: rem-calc(5);
     }
 }
