@@ -133,6 +133,25 @@
 .br-carousel {
     touch-action: auto !important;
 
+    @include media-breakpoint-down(lg) {
+        &:not(.slick-initialized) {
+            overflow: hidden;
+            width: rem-calc(10000);
+            margin-bottom: rem-calc(8);
+
+            .carousel-item {
+                float: left;
+                width: calc(100vw - 32px);
+                text-align: center;
+                margin-right: rem-calc(16);
+            }
+        }
+    }
+
+    .slick-track {
+        flex-direction: row;
+    }
+
     .image-video-section {
         position: relative;
     }
@@ -244,6 +263,31 @@
 
 
 .carousel-indicators {
+    @include media-breakpoint-down(lg) {
+        &:not(.slick-initialized) {
+            overflow: hidden;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap;
+            
+            li {
+                width: auto;
+                max-width: rem-calc(105);
+                margin-right: rem-calc(5);
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    @include media-breakpoint-down(sm) {
+        &:not(.slick-initialized) {
+            li {
+                width: rem-calc(50);
+            }
+        }
+    }
+
     .thumbnail-video {
         height: rem-calc(150);
 
@@ -309,9 +353,7 @@
         }
 
         .slick-highlight {
-            li {
-                border: rem-calc(1) solid $tundora;
-            }
+            border: rem-calc(1) solid $tundora;
         }
     }
 }
