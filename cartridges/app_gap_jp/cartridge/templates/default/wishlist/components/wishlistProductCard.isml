@@ -22,7 +22,7 @@
 
             <div class="item-attributes d-flex flex-column">
                 <isloop items="${item.variationAttributes}" var="attribute">
-                    <isif condition="${(attribute.id.toLowerCase().trim() == "color" ||  attribute.id.toLowerCase().trim() == "size")}" />
+                    <isif condition="${!empty(attribute.displayValue) && (attribute.id.toLowerCase().trim() == "color" ||  attribute.id.toLowerCase().trim() == "size")}" />
                         <isset name="displayName" value="${attribute.displayName.toLowerCase().trim()}" scope="page" />
                         <p class="line-item-attributes">
                             <span class="line-item-label">
