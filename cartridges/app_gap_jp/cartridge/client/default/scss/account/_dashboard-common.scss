@@ -190,6 +190,21 @@
             }
         }
     }
+
+    .payment-form {
+        .form-control-label {
+            font-size: rem-calc(16);
+        }
+
+        input {
+            &:focus,
+            &:not(:placeholder-shown) {
+                + label {
+                    font-size: rem-calc(12);
+                }
+            }
+        }
+    }
 }
 
 .email-card {
