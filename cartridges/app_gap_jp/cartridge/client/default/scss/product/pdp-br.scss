@@ -114,6 +114,14 @@
     }
 }
 
+.page[data-action="Product-Show"] {
+    ~.add-to-wishlist-messages {
+        .add-to-wishlist-alert {
+            background-color: $ivory;
+        }
+    }
+}
+
 .product-details-section,
 .pdp-carousel-modal {
     .main-images {
