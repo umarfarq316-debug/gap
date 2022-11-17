@@ -58,6 +58,18 @@
                     <p>
                         <isprint value="${contactUsConfig.helptext}" encoding="off"/>
                     </p>
+                    <p>
+                        <isprint value="${contactUsConfig.helptext1}" encoding="off"/>
+                    </p>
+                    <p>
+                        <isprint value="${contactUsConfig.helptext2}" encoding="off"/>
+                    </p>
+                    <p>
+                        <isprint value="${contactUsConfig.helptext3}" encoding="off"/>
+                    </p>
+                    <p>
+                        <isprint value="${contactUsConfig.helptext4}" encoding="off"/>
+                    </p>
                 </div>
 
                 <isloop items="${contactUsConfig.links}" var="link">
