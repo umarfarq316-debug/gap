@@ -67,6 +67,12 @@
     }
 }
 
+.toggle-switch-container {
+    ~ .toggle-switch-container {
+        display: none;
+    }
+}
+
 .department-filter {
     display: flex;
     flex-direction: row;
