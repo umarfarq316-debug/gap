@@ -551,6 +551,10 @@
         overflow: hidden;
         z-index: 9;
 
+        @include media-breakpoint-down(lg) {
+            display: none;
+        }
+
         > img {
             position: absolute;
             left: 0;

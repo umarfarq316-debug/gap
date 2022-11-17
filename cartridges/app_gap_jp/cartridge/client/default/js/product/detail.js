@@ -39,14 +39,10 @@ function updateWishlistIcon(response) {
     });
 }
 
-
-function initPdpImageEvents() {
+function zoomEvents() {
     var breakpointSize  = breakpointUtil.breakpoints.lg;
     var windowWidth = $(window).width();
     var IsMobile = windowWidth < breakpointSize;
-
-    // remove the previously attached event, if any
-    $(".main-images").off("click");
 
     if (!IsMobile) {
         var zoomConfig = {
@@ -65,6 +61,15 @@ function initPdpImageEvents() {
         }
         $(".zoom-box img").jqZoom(zoomConfig);
     }
+}
+
+function initPdpImageEvents() {
+    var breakpointSize  = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+
+    // remove the previously attached event, if any
+    $(".main-images").off("click");
 
     if (IsMobile) {
         var modal = require("../components/modal");
@@ -354,17 +359,21 @@ module.exports = {
         $(window).on("orientationchange", debounce(function () {
             initPdpImageEvents();
             initCarousel();
+            zoomEvents();
         }, 500));
 
         $("body").on("pdpUpdated", debounce(function () {
             initPdpImageEvents();
             initCarousel();
+            zoomEvents();
         }, 500));
 
         window.addEventListener("load", function () {
             if ($(".pdp-main-carousel .slick-slide:first").find("img").hasClass("lazy")) {
                 $(this).removeClass("lazy");
             }
+            zoomEvents();
+            initPdpImageEvents();
         });
     },
 
