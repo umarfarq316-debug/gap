@@ -43,7 +43,7 @@
                         <isif condition="${attribute.id == "color"}">
                             <p class="line-item-attributes">
                                 <span class="attribute-label">
-                                    <isprint value="${attribute.displayName}" encoding="on" />:
+                                    <isprint value="${Resource.msgf("order.product.color", "order", null)}" encoding="on" />
                                 </span>
                                 <isprint value="${attribute.displayValue}" encoding="on" />
                             </p>
@@ -65,7 +65,7 @@
                                 <isif condition="${lineItem.price}">
                                     <p class="line-item-pricing-info attribute-label">
                                         <span class="line-item-total-text unit-price-label">
-                                            <isprint value="${Resource.msg('label.item.price','cart',null)}" encoding="on" />:
+                                            <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:
                                         </span>
                                         <isset name="price" value="${lineItem.price}" scope="page"/>
                                         <div class="unit-price">

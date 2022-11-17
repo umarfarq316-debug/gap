@@ -510,43 +510,45 @@ module.exports = function () {
             $(".coupon-missing-error").show();
             $.spinner().stop();
         }
-        var $form = $(".promo-code-form");
-        $(".promo-code-form .form-control").removeClass("is-invalid");
-        $(".coupon-error-message").empty();
-        $("body").trigger("promotion:beforeUpdate");
+        else {
+            var $form = $(".promo-code-form");
+            $(".promo-code-form .form-control").removeClass("is-invalid");
+            $(".coupon-error-message").empty();
+            $("body").trigger("promotion:beforeUpdate");
 
-        $.ajax({
-            url: $form.attr("action"),
-            type: "GET",
-            dataType: "json",
-            data: $form.serialize(),
-            success: function (data) {
-                if (data.error) {
-                    $(".promo-code-form .form-control").addClass("is-invalid");
-                    $(".promo-code-form .form-control").attr("aria-describedby", "invalidCouponCode");
-                    $(".coupon-error-message").empty().append(data.errorMessage);
-                    $("body").trigger("promotion:error", data);
-                } else {
-                    $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
-                    updateCartTotals(data);
-                    updateApproachingDiscounts(data.approachingDiscounts);
-                    validateBasket(data);
-                    updatePromoCallOutMesssage(data);
-                    $("body").trigger("promotion:success", data);
-                }
-                $(".coupon-code-field").val("");
-                $.spinner().stop();
-            },
-            error: function (err) {
-                $("body").trigger("promotion:error", err);
-                if (err.responseJSON.redirectUrl) {
-                    window.location.href = err.responseJSON.redirectUrl;
-                } else {
-                    createErrorNotification(err.errorMessage);
+            $.ajax({
+                url: $form.attr("action"),
+                type: "GET",
+                dataType: "json",
+                data: $form.serialize(),
+                success: function (data) {
+                    if (data.error) {
+                        $(".promo-code-form .form-control").addClass("is-invalid");
+                        $(".promo-code-form .form-control").attr("aria-describedby", "invalidCouponCode");
+                        $(".coupon-error-message").empty().append(data.errorMessage);
+                        $("body").trigger("promotion:error", data);
+                    } else {
+                        $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
+                        updateCartTotals(data);
+                        updateApproachingDiscounts(data.approachingDiscounts);
+                        validateBasket(data);
+                        updatePromoCallOutMesssage(data);
+                        $("body").trigger("promotion:success", data);
+                    }
+                    $(".coupon-code-field").val("");
                     $.spinner().stop();
+                },
+                error: function (err) {
+                    $("body").trigger("promotion:error", err);
+                    if (err.responseJSON.redirectUrl) {
+                        window.location.href = err.responseJSON.redirectUrl;
+                    } else {
+                        createErrorNotification(err.errorMessage);
+                        $.spinner().stop();
+                    }
                 }
-            }
-        });
+            });
+        }
         return false;
     });
 

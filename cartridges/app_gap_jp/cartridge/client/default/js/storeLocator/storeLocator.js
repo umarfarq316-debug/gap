@@ -30,7 +30,7 @@ function maps() {
     var latlng = new google.maps.LatLng(35.6762, 139.6503);
     var mapOptions = {
         scrollwheel: false,
-        zoom: 4,
+        zoom: 5.85,
         center: latlng
     };
 
