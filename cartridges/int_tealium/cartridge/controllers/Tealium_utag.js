@@ -37,7 +37,7 @@ server.get("RenderTealium", consentTracking.consent, function (req, res, next) {
     var tealiumEnv = preferenceHelper.getValue("tealium_env");
     var tealiumCookiePreferences =  {
         CROSS_DOMAIN_URLS: preferenceHelper.getValue("tealium_cross_domain_urls"),
-        REFERRERS: preferenceHelper.getValue("tealium_referrers"),
+        REFERRERS: preferenceHelper.getBrandValueFromJson("tealium_referrers"),
         COOKIE_SYNC_HEADER_ENABLED: preferenceHelper.getValue("tealium_cookie_sync_header_enabled"),
         COOKIE_SYNC_HEADER_VALUE: preferenceHelper.getValue("tealium_cookie_sync_header"),
         PARTNER_COOKIE_URL: URLUtils.https("Tealium_utag-SetPartnerCookie").toString(),

@@ -18,7 +18,6 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
 var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
-var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 // Shouldn't be needed, but here for someone who requested
 var encodeHttpParameterMapFlag = false;
@@ -296,7 +295,7 @@ function setPartnerCookie(req) {
         var httpParams = req.httpParameterMap;
         var naturalSearchHit = null;
 
-        var referrers = JSONHelper.parse(preferences.getValue("tealium_referrers"));
+        var referrers = preferences.getBrandValueFromJson("tealium_referrers");
         var cookieData = {
             name:"PARTNER",
             maxAge: preferences.getValue("tealium_partner_cookie_maxAge"),

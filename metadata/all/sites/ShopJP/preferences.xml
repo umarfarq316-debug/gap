@@ -703,6 +703,51 @@
                     "countryCode": "JP"
                 }
             }</preference>
+            <preference preference-id="tealium_referrers">{
+
+                "gap": [{
+                                "url": "google.com",
+                                "code": "GOGONS1"
+                        },
+                        {
+                                "url": "yahoo.com",
+                                "code": "GOYSNS1"
+                        },
+                        {
+                                "url": "bing.com",
+                                "code": "GOMSNS1"
+                        },
+                        {
+                                "url": "google.co.jp",
+                                "code": "GOGONS1"
+                        },
+                        {
+                                "url": "yahoo.co.jp",
+                                "code": "GOGONS1"
+                        }
+                ],
+                "br": [{
+                                "url": "google.com",
+                                "code": "BRGONS1"
+                        },
+                        {
+                                "url": "yahoo.com",
+                                "code": "BRYSNS1"
+                        },
+                        {
+                                "url": "bing.com",
+                                "code": "BRMSNS1"
+                        },
+                        {
+                                "url": "google.co.jp",
+                                "code": "BRGONS1"
+                        },
+                        {
+                                "url": "yahoo.co.jp",
+                                "code": "BRGONS1"
+                        }
+                ]
+        }</preference>
         </development>
         <staging/>
         <production/>

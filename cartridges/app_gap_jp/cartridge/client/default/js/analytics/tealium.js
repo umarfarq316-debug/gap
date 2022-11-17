@@ -416,7 +416,7 @@ module.exports = {
 
             // Check if referer is equal to  tealium referer sitepref
             var crossDomains = JSON.parse(window.TealiumCookieConfig.CROSS_DOMAIN_URLS);
-            var tealiumReferrers = JSON.parse(window.TealiumCookieConfig.REFERRERS);
+            var tealiumReferrers = window.TealiumCookieConfig.REFERRERS;
             var referrer = document.referrer;
             var index = -1;
 
