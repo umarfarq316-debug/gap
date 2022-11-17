@@ -68,7 +68,11 @@
             </p>
             <p class="products-details">
                 <isloop items="${store.productTypes}" var="productType" status="loopstatus">
-                    <isprint value="${productType}" encoding="on" />
+                    <isif condition="${loopstatus.last}">
+                        <isprint value="${productType}" encoding="on" />
+                    <iselse>
+                        <isprint value="${productType + Resource.msg("japanese.comma", "common", null)}" encoding="on" />
+                    </isif>
                 </isloop>
             </p>
         </div>
