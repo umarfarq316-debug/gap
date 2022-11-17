@@ -219,7 +219,8 @@
                 autocomplete="shipping tel"
                 data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
                 data-range-error="${Resource.msg('error.message.between10and11', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}">
+                data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}"
+                data-pattern-mismatch="${Resource.msg('error.message.pattern.mismatch','forms',null)}">
             <label class="form-control-label" for="shippingPhoneNumber${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.phone','address',null)}" />
             </label>
