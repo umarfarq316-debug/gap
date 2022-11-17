@@ -23,15 +23,16 @@ function getMarketingFlags(product) {
     if (flagConfig !== null) {
         var flagObject = JSONHelper.parse(flagConfig);
         var keys = Object.keys(flagObject);
+        var today = new Date();
         for (var i= 0; i < keys.length; i++) {
             var key = keys[i];
 
             //check for valid date
-            var startDate = flagObject[key].startDate ? new Date(flagObject[key].startDate) : new Date ();
-            var endDate = flagObject[key].endDate ? new Date(flagObject[key].endDate) : new Date ();
-            var today = new Date();
+            var startDate = flagObject[key].startDate ? new Date(flagObject[key].startDate) : today;
+            var endDate = flagObject[key].endDate ? new Date(flagObject[key].endDate) : today;
+
             if (today.getTime() < startDate.getTime() || today.getTime() > endDate.getTime()) {
-                break;
+                continue;
             }
 
             // Get position, if no position configured then shown at the last position
