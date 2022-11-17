@@ -262,6 +262,39 @@
         }
     }
 
+    label.pr-star-v4-0-filled,
+    label.pr-star-v4-25-filled,
+    label.pr-star-v4-50-filled,
+    label.pr-star-v4-75-filled {
+        position: static;
+        width: 4rem;
+        height: 4rem;
+        margin: rem-calc(10) rem-calc(5) 0 0;
+        background-image: url($icon-star-rating-empty);
+
+        &:hover {
+            position: static;
+            width: 4rem;
+            height: 4rem;
+            margin: rem-calc(10) rem-calc(5) 0 0;
+        }
+    }
+    
+    label.pr-star-v4-100-filled {
+        position: static;
+        width: 4rem;
+        height: 4rem;
+        margin: rem-calc(10) rem-calc(5) 0 0;
+        background-image: url($icon-star-rating);
+
+        &:hover {
+            position: static;
+            width: 4rem;
+            height: 4rem;
+            margin: rem-calc(10) rem-calc(5) 0 0;
+        }
+    }
+
     .pr-review-snapshot,
     .pr-review-display {
         label.pr-star-v4-0-filled,
