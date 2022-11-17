@@ -10,7 +10,7 @@ module.exports = {
      */
     clearField: function () {
         $(document).on("click", ".clear-control", function () {
-            var formInput = $(this).parent(".form-group, .card-number-wrapper").find("input.form-control");
+            var formInput = $(this).parent(".form-group, .card-number-wrapper, .security-container").find("input.form-control");
             var formSelect = $(this).parent(".form-group").find("select.form-control");
 
             // clears the field  only if field is invalid or has errors

@@ -335,18 +335,24 @@
                     margin-right: 0;
                 }
             }
+
+            .security-container {
+                position: relative;
+            }
+
+            .clear-control {
+                right: rem-calc(28);
+            }
         }
 
         .info-icon {
             display: flex;
             order: 2;
-            padding-left: rem-calc(15);
         }
     }
 }
 
 .saved-payment-security-code {
-    width: 45%;
     order: 1;
     height: rem-calc(40);
 
@@ -357,6 +363,6 @@
     + .invalid-feedback {
         position: absolute;
         top: rem-calc(40);
-        left: rem-calc(8);
+        left: rem-calc(-16);
     }
 }

@@ -13,6 +13,48 @@
             }
         }
     }
+
+    .payment-form {
+        .security-code-field {
+            @include media-breakpoint-down(lg) {
+                position: relative;
+
+                .tooltip {
+                    left: auto;
+                    right: -50%;
+                    top: 80%;
+
+                    @include media-breakpoint-between(sm, md) {
+                        &::after { // stylelint-disable-line
+                            right: 4.5%;
+                        }
+                    }
+
+                    @include media-breakpoint-between(md, lg) {
+                        &::after { // stylelint-disable-line
+                            left: calc(50% - 8px);
+                        }
+                    }
+                }
+            }
+
+            .tooltip {
+                top: 100%;
+            }
+        }
+
+        input:not(:focus) {
+            ~ .form-control-label {
+                top: rem-calc(12);
+                font-size: rem-calc(16);
+                line-height: rem-calc(24);
+
+                @include media-breakpoint-down(sm) {
+                    top: rem-calc(7);
+                }
+            }
+        }
+    }
 }
 
 .checkout-page,
@@ -92,9 +134,9 @@
             background-color: $cultured;
             border: 1px solid $lavender-gray;
             cursor: default;
-            top: 100%;
+            top: 80%;
             bottom: auto;
-            left: 50%;
+            left: 46%;
             margin: rem-calc(24) auto 0 0;
             padding: rem-calc(16 16 18);
             width: 100%;
@@ -126,10 +168,21 @@
                     left: 0;
                     right: 0;
                 }
+
+                @include media-breakpoint-between(sm, md) {
+                    right: 2.5%;
+                }
+
+                @include media-breakpoint-between(md, lg) {
+                    left: calc(50% + 24px);
+                    right: auto;
+                }
             }
 
             .svg-icon-close {
-                float: right;
+                position: absolute;
+                right: rem-calc(-5);
+                top: rem-calc(-2);
                 cursor: pointer;
 
                 path {
@@ -146,6 +199,7 @@
             border-bottom: 1px solid $lavender-gray;
             padding-bottom: rem-calc(9);
             margin: 0 0 rem-calc(8);
+            position: relative;
 
             .svg-icon {
                 margin-right: rem-calc(10);
@@ -160,6 +214,16 @@
     }
 
     .credit-card-form {
+        .tooltip::after {
+            @include media-breakpoint-between(sm, md) {
+                right: 4.5%;
+            }
+
+            @include media-breakpoint-between(md, lg) {
+                left: calc(50% - 8px);
+            }
+        }
+
         .info-icon {
             margin-top: 1rem;
 
@@ -288,7 +352,7 @@
     .saved-payment-instrument {
         .tooltip {
             @include media-breakpoint-up(lg) {
-                margin: rem-calc(20) auto 0 rem-calc(23);
+                margin: rem-calc(20) auto 0 rem-calc(10);
             }
         }
     }
@@ -298,6 +362,24 @@
     .payment-form {
         .summary-section-label {
             color: $nero;
+        }
+    }
+
+    .credit-card-form {
+        .security-code-field {
+            @include media-breakpoint-down(lg) {
+                position: relative;
+
+                .tooltip {
+                    left: 50%;
+                }
+            }
+
+            @include media-breakpoint-up(lg) {
+                .tooltip {
+                    top: 100%;
+                }
+            }
         }
     }
 }

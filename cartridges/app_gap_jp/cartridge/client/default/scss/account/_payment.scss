@@ -115,7 +115,11 @@
 
         .summary-section-label {
             margin-bottom: rem-calc(16);
-            margin-top: rem-calc(24);
+            margin-top: rem-calc(10);
+
+            @include media-breakpoint-up(sm) {
+                margin-top: rem-calc(24);
+            }
         }
     }
 
