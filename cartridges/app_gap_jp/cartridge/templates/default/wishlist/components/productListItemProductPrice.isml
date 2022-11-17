@@ -12,7 +12,7 @@
     <isinclude template="wishlist/components/wishlistProductCardAvailability" />
 
     <!--- quantity --->
-    <isif condition="${item.available}">
+    <isif condition="${item.available && !(item.variationGroup || item.master)}">
         <div class="row">
             <div class="col-12 line-item-quantity">
                 <isinclude template="wishlist/components/productCardQuantitySelector" />

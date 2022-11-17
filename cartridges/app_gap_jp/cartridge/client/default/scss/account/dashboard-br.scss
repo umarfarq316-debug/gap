@@ -189,10 +189,17 @@
     }
 
     .buttons-block-wishlist {
-        .wl-add-to-cart {
+        .select-attributes-wishlist {
+            width: 100%;
+        }
+
+        .wl-add-to-cart,
+        .wl-view-product {
             border-radius: 0;
             padding: rem-calc(8 16);
             letter-spacing: 8%;
+            color: $white;
+            background-color: $ivory;
         }
     }
 

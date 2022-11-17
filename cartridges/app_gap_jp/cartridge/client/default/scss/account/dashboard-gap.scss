@@ -80,6 +80,17 @@
     }
 }
 
+.buttons-block-wishlist {
+    .select-attributes-wishlist {
+        width: 100%;
+    }
+
+    .wl-view-product {
+        color: $white;
+        background-color: $prussian-blue;
+    }
+}
+
 .required-fields {
     color: $davy;
 }
