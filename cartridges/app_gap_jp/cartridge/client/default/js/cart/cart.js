@@ -294,24 +294,25 @@ function confirmDelete(actionUrl, productID, productName, uuid) {
  * Update promo of callout message
  * @param {Object} data - AJAX response from the server
  */
-function updatePromoCallOutMesssage(data) {
+function updatePromoCallOutMessage(data) {
     data.items.forEach(function (item) {
-        $(".promo-message-container-"+item.UUID).empty();
-        var htmlContent = "";
-        var htmlBody = "<div class='promo-main d-flex'>"
-                        + "<p class='promo-label'>"+data.promoLabel+"</p>"
-                        + "<div class='promotion-callout d-flex flex-wrap'>"
-                        + "</div>"
-                        + "</div>";
+        var $container = $(".promo-message-container-" + item.UUID + " .promo-main");
+        var $callOutBlock = $container.find(".promotion-callout");
 
-        if (item.appliedPromotions) {
-            $(".promo-message-container-"+item.UUID).append(htmlBody);
+        $callOutBlock.empty();
+        $container.removeClass("d-none");
+
+        if (item.appliedPromotions && item.appliedPromotions.length) {
+            var htmlContent = "";
             item.appliedPromotions.forEach(function (promotion) {
                 htmlContent += "<p class='call-out-message attribute-value'>"
                                + promotion.callOutMsg
                                + "</p>";
             });
-            $(".promo-message-container-"+item.UUID).find(".promotion-callout").append(htmlContent);
+
+            $callOutBlock.append(htmlContent);
+        } else {
+            $container.addClass("d-none");
         }
     });
 }
@@ -391,6 +392,7 @@ module.exports = function () {
                     $(".coupons-and-promos").empty().append(data.basket.totals.discountsHtml);
                     updateCartTotals(data.basket);
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
+                    updatePromoCallOutMessage(data);
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
                 }
@@ -440,6 +442,7 @@ module.exports = function () {
                 updateApproachingDiscounts(data.approachingDiscounts);
                 updateAvailability(data, uuid);
                 validateBasket(data);
+                updatePromoCallOutMessage(data);
                 $(this).data("pre-select-qty", quantity);
 
                 $("body").trigger("cart:update", data);
@@ -532,7 +535,7 @@ module.exports = function () {
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         validateBasket(data);
-                        updatePromoCallOutMesssage(data);
+                        updatePromoCallOutMessage(data);
                         $("body").trigger("promotion:success", data);
                     }
                     $(".coupon-code-field").val("");
@@ -592,8 +595,8 @@ module.exports = function () {
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 validateBasket(data);
+                updatePromoCallOutMessage(data);
                 $.spinner().stop();
-                updatePromoCallOutMesssage(data);
                 $("body").trigger("promotion:success", data);
             },
             error: function (err) {
@@ -767,6 +770,7 @@ module.exports = function () {
                     updateApproachingDiscounts(data.cartModel.approachingDiscounts);
                     updateAvailability(data.cartModel, uuid);
                     updateProductDetails(data, uuid);
+                    updatePromoCallOutMessage(data);
 
                     if (data.uuidToBeDeleted) {
                         $(".uuid-" + data.uuidToBeDeleted).remove();
@@ -1032,6 +1036,7 @@ module.exports = function () {
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
+                    updatePromoCallOutMessage(data);
                 }
 
                 if (isSaveLater) {
