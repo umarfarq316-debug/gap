@@ -190,17 +190,11 @@ base.getAllImages = function (product, type) {
             var preferences = require("*/cartridge/scripts/helpers/preference");
             var alternateImages;
 
-            var masterProduct = object.safeGet(product, "master");
             var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP") || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
 
             // Get the alternate images from the product-variation-group if there is any
             if (currentVariationGroup) {
                 alternateImages = base.getCustomAttribute(currentVariationGroup, "gapIncAlternateImages");
-            }
-
-            // Get the alternate images from the master product if there is any
-            if ((!alternateImages || alternateImages.length === 0) && masterProduct) {
-                alternateImages = base.getCustomAttribute(masterProduct, "gapIncAlternateImages");
             }
 
             // Generate the objects for alternate images
@@ -217,9 +211,6 @@ base.getAllImages = function (product, type) {
                 });
 
                 images = images.concat(alternateImages.slice(0, maxAlternateImages));
-            } else if (masterProduct) {
-                // If there are no alternate images, use the master product's images
-                images = images.concat(masterProduct.getImages(type).slice(0, maxAlternateImages));
             }
         }
     }
