@@ -12857,11 +12857,20 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
     </content>
     <content content-id="page-not-found">
         <display-name xml:lang="x-default">page not found</display-name>
+        <display-name xml:lang="ja-JP">page not found</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;An error occurred while displaying the page. The following causes are possible.&lt;/p&gt;&#13;&lt;ul&gt;&#13;    &lt;li&gt;An error has occurred in gap.co.jp&lt;/li&gt;&#13;    &lt;li&gt;The URL is not entered correctly&lt;/li&gt;&#13;    &lt;li&gt;File does not exist&lt;/li&gt;&#13;&lt;/ul&gt;&#13;&lt;p&gt;To continue shopping, please return to the &lt;a href=&quot;$url(Home-Show)$&quot;&gt;gap.co.jp&lt;/a&gt; homepage here.&lt;/p&gt;&#13;&lt;p&gt;&lt;button type=&quot;&quot;&gt;&lt;a href=&quot;$url(Home-Show)$&quot;&gt;TAKE ME TO HOME PAGE&lt;/a&gt;&lt;/button&gt;&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;An error occurred while displaying the page. The following causes are possible.&lt;/p&gt;&#13;&lt;ul&gt;&#13;    &lt;li&gt;An error has occurred in gap.co.jp&lt;/li&gt;&#13;    &lt;li&gt;The URL is not entered correctly&lt;/li&gt;&#13;    &lt;li&gt;File does not exist&lt;/li&gt;&#13;&lt;/ul&gt;&#13;&lt;p&gt;To continue shopping, please return to the &lt;a href="$url(Home-Show)$"&gt;gap.co.jp&lt;/a&gt; homepage here.&lt;/p&gt;&#13;&lt;p&gt;&lt;button type=""&gt;&lt;a href="$url(Home-Show)$"&gt;TAKE ME TO HOME PAGE&lt;/a&gt;&lt;/button&gt;&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p&gt;エラーが発生しました。以下の原因が考えられます。&lt;/p&gt;&#13;
+&lt;ul&gt;&#13;
+    &lt;li&gt;gap.co.jp 内でエラーが発生した&lt;/li&gt;&#13;
+    &lt;li&gt;入力したURLが無効&lt;/li&gt;&#13;
+    &lt;li&gt;アクセスしようとしているページが存在しない&lt;/li&gt;&#13;
+&lt;/ul&gt;&#13;
+&lt;p&gt;トップページに戻り、引き続きお買い物をお楽しみください.&lt;/p&gt;&#13;
+&lt;p&gt;&lt;button type=""&gt;&lt;a href="$url(Home-Show)$"&gt;トップに戻る&lt;/a&gt;&lt;/button&gt;&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="site-offline-banner">
