@@ -280,7 +280,7 @@ function preparePackages(orderDetails) {
                 packageObj.trackingNumberMap = {};
 
                 var unitStatus = itemDetail.unitStatuses[0];
-                packageObj.status = unitStatus.statusDescription || "";
+                packageObj.status = getStatusDescription(unitStatus);
                 var trackingNumber = unitStatus.shipments ? unitStatus.shipments.trackingNumber : "";
 
                 if (trackingNumber) {
@@ -415,6 +415,10 @@ function getOrderDetails(req) {
     }
 
     return orderModel;
+}
+
+function getStatusDescription(unitStatus) {
+    return (!empty(unitStatus) && !empty(unitStatus.status)) ? Resource.msg("order.status." + unitStatus.status.toLowerCase(), "order", "") : "";
 }
 
 module.exports = Object.assign(module.superModule, {
