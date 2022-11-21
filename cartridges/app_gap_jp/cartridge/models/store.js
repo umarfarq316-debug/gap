@@ -10,6 +10,17 @@ function getPrefectures() {
     return prefectures;
 }
 
+function getPhoneNumbers(phoneNumber) {
+    var phoneNumbers = [];
+
+    if (phoneNumber && phoneNumber.includes(" ") || phoneNumber.includes(",")) {
+        phoneNumbers = phoneNumber.includes(" ") ? phoneNumber.split(" ") : phoneNumber.split(",");
+    } else {
+        phoneNumbers.push(phoneNumber);
+    }
+
+    return phoneNumbers;
+}
 
 module.exports = function store(storeObject, storeDistance)  {
     base.call(this, storeObject);
@@ -32,5 +43,8 @@ module.exports = function store(storeObject, storeDistance)  {
     if (storeObject.stateCode) {
         this.prefecture = isNaN(parseInt(storeObject.stateCode, 10)) ? storeObject.stateCode : getPrefectures()[parseInt(storeObject.stateCode, 10)].value;
     }
-};
 
+    if (!empty(storeObject.phone)) {
+        this.phone = getPhoneNumbers(storeObject.phone);
+    }
+};

@@ -37,9 +37,11 @@
                     <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
                 </p>
                 <i class="fa fa-phone" aria-hidden="true"></i>
-                <span class="store-phone-number">
-                    <isprint value="${store.phone}" encoding="on" />
-                </span>
+                <isloop items="${store.phone}" var="phoneNumber" status="loopstatus">
+                    <span class="store-phone-number">
+                        <isprint value="${phoneNumber}" encoding="on" />
+                    </span>
+                </isloop>
             </isif>
         </div>
         <div class="store-hours">

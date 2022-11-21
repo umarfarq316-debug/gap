@@ -6,9 +6,11 @@
     <div class="store-phone">
         <isif condition="${store.phone}">
             <i class="fa fa-phone" aria-hidden="true"></i>
-            <a class="store-phone-number" href="tel:${store.phone}">
-                <isprint value="${store.phone}" encoding="on" />
-            </a>
+            <isloop items="${store.phone}" var="phoneNumber" status="loopstatus">
+                <a class="store-phone-number" href="tel:${phoneNumber.includes("(") ? phoneNumber.split("(")[0] : phoneNumber}">
+                    <isprint value="${phoneNumber}" encoding="on" />
+                </a>
+            </isloop>
         </isif>
     </div>
 </div>
