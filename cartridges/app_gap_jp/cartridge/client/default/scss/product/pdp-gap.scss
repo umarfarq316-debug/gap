@@ -38,7 +38,7 @@
 
     .pdp-main-carousel {
         img {
-            min-width: 100%;
+            max-width: 100%;
 
             @include media-breakpoint-up(lg) {
                 min-width: rem-calc(500);

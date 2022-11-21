@@ -263,7 +263,7 @@ function createCarousel(imgs, $productContainer) {
     }
 
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
-    gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel\"></div>");
+    gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
 
     for (var i = 0; i < imgs.length; i++) {
@@ -282,9 +282,11 @@ function createCarousel(imgs, $productContainer) {
     if (imgs.length > 1) {
         thumbnails.show();
         brCarousel.find(".product-image").addClass("col-lg-6");
+        gapCarousel.addClass("js-carousel-init");
     } else {
         thumbnails.hide();
         brCarousel.find(".product-image").removeClass("col-lg-6");
+        gapCarousel.removeClass("js-carousel-init");
     }
 
     $("body").trigger("pdpUpdated");

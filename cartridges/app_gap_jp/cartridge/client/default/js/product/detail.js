@@ -81,12 +81,12 @@ function initPdpImageEvents() {
                 touchtime = new Date().getTime();
             } else {
                 if (((new Date().getTime()) - touchtime) < 800) {
-                    $(".product-detail").trigger("slide:beforeSliderModalOpen");
+                    $(".product-detail").trigger("slick:ClearPDPImageSlides");
                     modal.open({
                         id: "pdp-carousel-modal",
                         content: $("[id^=\"pdpCarousel-\"]").clone()
                     });
-                    $(".product-detail").trigger("slide:afterSliderModalOpen");
+                    $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: true});
                     touchtime = 0;
                 } else {
                     touchtime = new Date().getTime();
@@ -96,7 +96,8 @@ function initPdpImageEvents() {
 
         $(document).on("click", "#pdp-carousel-modal button.close", function () {
             // destroy modal carousel before closes and init pdp carousel
-            $(".product-detail").trigger("slide:sliderModalClose");
+            $(".product-detail").trigger("slick:ClearPDPImageSlides");
+            $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: false});
 
             // remove modal content
             $("#pdp-carousel-modal").remove();
@@ -105,81 +106,11 @@ function initPdpImageEvents() {
 }
 
 function initCarousel() {
+
     if ($(".pdp-carousels").length) {
 
-        if ($(".pdp-main-carousel").hasClass("slick-initialized")) {
-            $(".pdp-main-carousel").slick("unslick");
-        }
-
-        if ($(".carousel-indicators").hasClass("slick-initialized")) {
-            $(".carousel-indicators").slick("unslick");
-        }
-
-        if ($(".br-carousel").hasClass("slick-initialized")) {
-            $(".br-carousel").slick("unslick");
-        }
-
-        $(".pdp-carousels .carousel-indicators").on("init reInit", function () {
-            $(this).find(".slick-slide:first-child").addClass("slick-highlight");
-        });
-
-        $("body").on("click", ".thumbnails .slick-slide", function () {
-            $(".thumbnails .slick-slide").removeClass("slick-highlight");
-            var index = $(this).data("slick-index");
-            $(this).addClass("slick-highlight");
-            $(".pdp-main-carousel").slick("slickGoTo", index);
-        });
-
-        $(".pdp-main-carousel").on("afterChange", function (event, slick, currentSlide) {
-            $(".carousel-indicators .slick-slide[data-slick-index='" + currentSlide +"']").trigger("click");
-        });
-
-        if ($(".pdp-main-carousel .carousel-item").length > 1) {
-            $(".pdp-main-carousel").slick({
-                infinite: false,
-                slidesToShow: 1
-            });
-        }
-
-        $(".pdp-carousels .carousel-indicators").slick({
-            infinite: false,
-            slidesToShow: 5.5,
-            dots: false,
-            vertical: true,
-            focusOnSelect: true,
-            responsive: [
-                {
-                    breakpoint: 992,
-                    settings: {
-                        slidesToShow: 6.5,
-                        vertical: false
-                    }
-                }
-            ]
-        });
-
-        var $slider = $(".br-carousel");
-        var $progressBar = $(".progress");
-
-        $slider.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
-            var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
-            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
-        });
-        $slider.on("init", function (event, slick) {
-            var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
-            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
-        });
-        $slider.slick({
-            infinite: false,
-            mobileFirst: true,
-            slidesToShow: 1,
-            responsive: [
-                {
-                    breakpoint: breakpointUtil.breakpoints.lg,
-                    settings: "unslick"
-                }
-            ]
-        });
+        $(".product-detail").trigger("slick:ClearPDPImageSlides");
+        $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: false});
     }
 }
 
@@ -198,11 +129,15 @@ $(document).ready(function () {
     });
 
     $(window).on("orientationchange resize", function () {
+        // remove zoom
+        $(".zoom-viewer").empty();
+        $(".zoom-box .zoom-selector").remove();
+
         if ($(".br-carousel").hasClass("slick-initialized")) {
             $(".br-carousel").slick("resize");
         }
 
-        if ($(window).width() < 993 &&  !$(".br-carousel").hasClass("slick-initialized")) {
+        if ($(window).width() < (breakpointUtil.breakpoints.lg + 1) &&  !$(".br-carousel").hasClass("slick-initialized")) {
             $(".br-carousel").slick();
         }
     });

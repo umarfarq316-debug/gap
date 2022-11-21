@@ -59,19 +59,63 @@ function glideSlider() {
     });
 }
 
-// slick slider events for PDP images
-function addPdpSliderEvents($slider) {
-    var $progressBar = $(".progress");
-    $slider.off("beforeChange").on("beforeChange", function (event, slick, currentSlide, nextSlide) {
-        var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
-        $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
-    });
-    $slider.off("init").on("init", function (event, slick) {
-        var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
-        $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
-    });
+// Returns slick slider config for PDP thumbnails
+function getThumbnailSliderConfig() {
+    var isLargeDevice = $(window).width() > breakpointUtil.breakpoints.lg;
 
-    //Thumbnails
+    return {
+        infinite: false,
+        slidesToShow: 5.65,
+        dots: false,
+        vertical: isLargeDevice,
+        focusOnSelect: true,
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 6.5
+                }
+            }
+        ]
+    };
+}
+
+// Returns Slider config for BR PDP page
+function getBrSliderConfig(isModal) {    
+    return {
+        arrows: true,
+        infinite: false,
+        mobileFirst: isModal || false,
+        slidesToShow: 1
+    };
+}
+
+// Returns main PDP image slider config
+function getMainSliderConfig() {
+    return {
+        infinite: false,
+        slidesToShow: 1
+    };
+}
+
+// slick slider events for PDP images
+function addImageSliderEvents($slider) {
+
+    if ($slider.length) {
+        var $progressBar = $(".progress");
+
+        $slider.off("beforeChange").on("beforeChange", function (event, slick, currentSlide, nextSlide) {
+            var calc = ((nextSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+
+        $slider.off("init").on("init", function (event, slick) {
+            var calc = ((slick.currentSlide + 1) / (slick.slideCount)) * 100;
+            $progressBar.css("background-size", calc + "% 100%").attr("aria-valuenow", calc);
+        });
+    }
+
+    // Thumbnails
     $(".pdp-carousels .carousel-indicators").on("init reInit", function () {
         $(this).find(".slick-slide:first-child").addClass("slick-highlight");
     });
@@ -86,6 +130,90 @@ function addPdpSliderEvents($slider) {
     $(".pdp-main-carousel").on("afterChange", function (event, slick, currentSlide) {
         $(".carousel-indicators .slick-slide[data-slick-index='" + currentSlide +"']").trigger("click");
     });
+}
+
+// Unslick the initialized PDP image slick sliders
+function destroySliders() {
+    var $slider = $(".product-details-section .pdp-carousels .carousel-indicators");
+    var $sliderModal = $("#pdp-carousel-modal .carousel-indicators");
+    var $mainSlider = $(".product-details-section .pdp-main-carousel");
+    var $mainSliderModal = $("#pdp-carousel-modal .pdp-main-carousel");
+    var $brSlider = $(".product-details-section .pdp-images");
+    var $brSliderModal = $("#pdp-carousel-modal .pdp-images");
+    var $brCarousels = $(".br-carousel");
+
+    if ($slider.hasClass("slick-initialized")) {
+        $slider.off("init reInit");
+        $slider.slick("unslick");
+    }
+
+    if ($sliderModal.hasClass("slick-initialized")) {
+        $sliderModal.off("afterChange init");
+        $sliderModal.slick("unslick");
+    }
+
+    if ($mainSlider.hasClass("slick-initialized")) {
+        $mainSlider.off("afterChange");
+        $mainSlider.slick("unslick");
+    }
+    
+    if ($mainSliderModal.hasClass("slick-initialized")) {
+        $mainSliderModal.off("afterChange");
+        $mainSliderModal.slick("unslick");
+    }
+
+    if ($brSlider.hasClass("slick-initialized")) {
+        $brSlider.slick("unslick");
+    }
+
+    if ($brSliderModal.hasClass("slick-initialized")) {
+        $brSliderModal.off("afterChange init");
+        $brSliderModal.slick("unslick");
+    }
+
+    if ($brCarousels.hasClass("slick-initialized")) {
+        $brCarousels.slick("unslick");
+    }
+}
+
+// Initializes the PDP image slick slider
+function initProductImageSliders(isModal) {
+    var isMobileDevice = $(window).width() < breakpointUtil.breakpoints.lg;
+    
+    var $brSlider, $slider, $mainSlider;
+    
+    if (isModal) {
+        $brSlider = $("#pdp-carousel-modal .pdp-images");
+        $slider = $("#pdp-carousel-modal .carousel-indicators");
+        $mainSlider = $("#pdp-carousel-modal .pdp-main-carousel");
+        
+        // Slider number position captions
+        [$brSlider, $mainSlider].forEach(function ($el) {
+            $el.on("afterChange init", function (event, slick, currentSlide) {
+                var $sliderCount = $("#pdp-carousel-modal .slider-count");
+                if (!$sliderCount.length) {
+                    $sliderCount = "<span class=\"slider-count w-100\"></div>";
+                    $("#pdp-carousel-modal .close").before($sliderCount);
+                }
+                $(".slider-count").text((currentSlide ? currentSlide + 1 : 1) +  " / " + slick.$slides.length);
+            });
+        });
+    } else {
+        $brSlider = $(".product-details-section .pdp-images");
+        $slider = $(".product-details-section .pdp-carousels .carousel-indicators");
+        $mainSlider = $(".product-details-section .pdp-main-carousel");
+    }
+
+    // slider events
+    addImageSliderEvents($brSlider);
+
+    // initialize slick
+    $mainSlider.slick(getMainSliderConfig());
+    $slider.slick(getThumbnailSliderConfig());
+
+    if (isMobileDevice && $brSlider.length && $brSlider.find(".product-image").length > 1) {
+        $brSlider.slick(getBrSliderConfig(isModal));
+    }
 }
 
 module.exports = function () {
@@ -113,107 +241,21 @@ module.exports = function () {
         });
     });
 
+    
     if ($(".pdp-carousels").length) {
-        var mainCarouselSlideConfig = {
-            infinite: false,
-            slidesToShow: 1
-        };
 
-        var gallerySliderConfig = {
-            infinite: false,
-            slidesToShow: 5.65,
-            dots: false,
-            vertical: true,
-            focusOnSelect: true,
-            responsive: [
-                {
-                    breakpoint: 1024,
-                    settings: {
-                        slidesToShow: 6.5,
-                        vertical: false
-                    }
-                }
-            ]
-        };
-
-        var brImageGalleryConfig = {
-            infinite: false,
-            mobileFirst: true,
-            slidesToShow: 1,
-            responsive: [
-                {
-                    breakpoint: breakpointUtil.breakpoints.lg,
-                    settings: "unslick"
-                }
-            ]
-        };
-
+        // Attach unslick event on initialized sliders
+        $(".product-detail").on("slick:ClearPDPImageSlides", function () {
+            destroySliders();
+        });
+        
         // Initializes the slider for PDP image modal
-        $(".product-detail").on("slide:afterSliderModalOpen", function () {
-            var $brslider = $("#pdp-carousel-modal .pdp-images");
-            var $slider = $("#pdp-carousel-modal .carousel-indicators");
-            var $mainSlider = $("#pdp-carousel-modal .pdp-main-carousel");
+        $(".product-detail").on("slick:InitPDPImageSlides", function (e, data) {
+            initProductImageSliders(data.isModal);
+        });
 
-            // slider modal events
-            addPdpSliderEvents($brslider);
-
-            // Slider number position captions
-            [$brslider, $slider].forEach(function ($el) {
-                $el.on("afterChange init", function (event, slick, currentSlide) {
-                    var $sliderCount = $("#pdp-carousel-modal .slider-count");
-                    if (!$sliderCount.length) {
-                        $sliderCount = "<span class=\"slider-count w-100\"></div>";
-                        $("#pdp-carousel-modal .close").before($sliderCount);
-                    }
-                    $(".slider-count").text((currentSlide ? currentSlide + 1 : 1) +  " / " + slick.$slides.length);
-                });
-            });
-
-            // initialize slick
-            $mainSlider.slick(mainCarouselSlideConfig);
-            $slider.slick(gallerySliderConfig);
-            $brslider.slick(brImageGalleryConfig);
-        })
-
-            // Remove the slick slider before opens the modal slider content
-            .on("slide:beforeSliderModalOpen", function () {
-                var $slider = $(".pdp-carousels .carousel-indicators");
-                var $mainSlider = $(".pdp-main-carousel");
-                var $brslider = $(".pdp-images");
-
-                if ($slider.hasClass("slick-initialized") || $brslider.hasClass("slick-initialized")) {
-                    $mainSlider.slick("destroy");
-                    $slider.slick("destroy");
-                    $brslider.slick("destroy");
-                }
-            })
-
-            // Initializes the slick for PDP image's on page load or Re-initializes the slider after mobile slider modal closes
-            .on("slide:sliderModalClose", function () {
-                var $slider = $("#pdp-carousel-modal .carousel-indicators");
-                var $mainSlider = $("#pdp-carousel-modal .pdp-main-carousel");
-
-                if ($slider.length && $slider.hasClass("slick-initialized")) {
-                    $mainSlider.slick("destroy");
-                    $slider.slick("destroy");
-                }
-
-                $(".pdp-main-carousel").slick(mainCarouselSlideConfig);
-                $(".pdp-carousels .carousel-indicators").slick(gallerySliderConfig);
-
-                var $brslider = $(".pdp-images");
-
-                var $brSliderModal = $("#pdp-carousel-modal .pdp-images");
-
-                if ($brSliderModal.length && $brSliderModal.hasClass("slick-initialized")) {
-                    $brSliderModal.slick("destroy");
-                }
-
-                addPdpSliderEvents($brslider);
-                $brslider.slick(brImageGalleryConfig);
-            });
-
-        $(".product-detail").trigger("slide:sliderModalClose");
+        $(".product-detail").trigger("slick:ClearPDPImageSlides");
+        $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: false});
     }
 
     $(".product-carousel [id^=cq_recomm_slot-]").each(function () {
