@@ -10817,47 +10817,15 @@ Consideriamo molto seriamente i diritti relativi alla privacy degli utenti di qu
         </folder-links>
     </content>
 
-    <content content-id="social-links-gap">
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="container"&gt;&#13;
-&lt;div class="row"&gt;&#13;
-	&lt;div class="col-lg-6 col-12 download"&gt;&#13;
-		&lt;img alt="" src="gap/footer/gap-app.png?$staticlink$" title="" /&gt;&#13;
-		&lt;div class="info"&gt;&#13;
-			&lt;span class="info-heading"&gt;公式アプリのダウンロードはこちらから&lt;/span&gt;&#13;
-			&lt;div class="info-text"&gt;&lt;/div&gt;&#13;
-		&lt;/div&gt;&#13;
-		&lt;div class="buttons"&gt;&#13;
-&lt;a class="download-link" target="blank" href="https://apps.apple.com/jp/app/gap-japan-gong-shiapuri/id937160971"&gt;&lt;img alt="App Store" src="gap/footer/appstore.png?$staticlink$" title="" /&gt;&lt;/a&gt;&#13;
-&#13;
-&lt;a class="download-link" target="blank" href="https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn&amp;hl=ja"&gt;&lt;img alt="Play Store" src="gap/footer/googleplay.png?$staticlink$" title="" /&gt;&lt;/a&gt;&#13;
-&#13;
-		&lt;/div&gt;&#13;
-	&lt;/div&gt;&#13;
-	&lt;div class="col-lg-6 col-12 social-links "&gt;&#13;
-		&lt;div&gt;&#13;
-			&lt;span class="social-links-heading"&gt;今すぐフォローしてお得な情報をゲット&lt;/span&gt;&#13;
-			&lt;ul&gt;&#13;
-				&lt;li&gt;&lt;a href="https://www.facebook.com/GapJapan" target="blank"&gt;&lt;i class="svg-icon svg-icon-facebook"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
-				&lt;/li&gt;&#13;
-				&lt;li&gt;&lt;a href="https://twitter.com/BRJapan" target="blank"&gt;&lt;i class="svg-icon svg-icon-twitter"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
-				&lt;/li&gt;&#13;
-				&lt;li&gt;&lt;a href="https://www.instagram.com/accounts/login/?next=/gap_jp/" target="blank"&gt;&lt;i class="svg-icon svg-icon-instagram"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
-				&lt;/li&gt;&#13;
-				&lt;li&gt;&lt;a href="https://www.youtube.com/user/GapJapanKK" target="blank"&gt;&lt;i class="svg-icon svg-icon-youtube"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
-				&lt;/li&gt;&#13;
-                &lt;li&gt;&lt;a href="https://line.me/R/ti/p/@gapinc." target="blank"&gt;&lt;i class="svg-icon svg-icon-line"&gt;&lt;/i&gt;&lt;/a&gt;&#13;
-				&lt;/li&gt;&#13;
-			&lt;/ul&gt;&#13;
-		&lt;/div&gt;&#13;
-	&lt;/div&gt;&#13;
-&lt;/div&gt;&#13;
-&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-    </content>
+  <content content-id="social-links-gap">
+    <online-flag>true</online-flag>
+    <searchable-flag>false</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;container&quot;&gt;&#13;	&lt;div class=&quot;row&quot;&gt;&#13;		&lt;div class=&quot;col-lg-6 col-12 download&quot;&gt; &#13;		&lt;img alt=&quot;&quot; src=&quot;gap/footer/gap_app.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;		&lt;div class=&quot;info&quot;&gt;&#13;			&lt;span class=&quot;info-heading&quot;&gt;公式アプリのダウンロードはこちらから&lt;/span&gt;&#13;		&lt;/div&gt;&#13;		&lt;div class=&quot;buttons&quot;&gt;&#13;			&lt;a class=&quot;download-link&quot; target=&quot;blank&quot; href=&quot;https://apps.apple.com/jp/app/gap-japan-gong-shiapuri/id937160971&quot;&gt;&lt;img alt=&quot;App Store&quot; src=&quot;gap/footer/appstore.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/a&gt;&#13;			&lt;a class=&quot;download-link&quot; target=&quot;blank&quot; href=&quot;https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn&amp;hl=ja&quot;&gt;&lt;img alt=&quot;Play Store&quot; src=&quot;gap/footer/googleplay.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/a&gt;&#13;		&lt;/div&gt;&#13;		&lt;/div&gt;&#13;		&lt;div class=&quot;col-lg-6 col-12 social-links &quot;&gt;&#13;		&lt;div&gt; &#13;			&lt;span class=&quot;social-links-heading&quot;&gt;今すぐフォローしてお得な情報をゲット&lt;/span&gt;&#13;			&#13;           &lt;ul&gt; &#13;            &lt;a href=&quot;https://www.facebook.com/GapJapan&quot; target=&quot;blank&quot;&gt;&lt;img alt=&quot;App Store&quot; src=&quot;gap/footer/gap_fb.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/a&gt; &#13;            &lt;a href=&quot;https://twitter.com/Gap_JP&quot; target=&quot;blank&quot;&gt;&lt;img alt=&quot;App Store&quot; src=&quot;gap/footer/gap_tw.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/i&gt;&lt;/a&gt; &#13;            &lt;a href=&quot;https://www.instagram.com/accounts/login/?next=/gap_jp/&quot; target=&quot;blank&quot;&gt;&lt;img alt=&quot;App Store&quot; src=&quot;gap/footer/gap_ig.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/a&gt; &#13;            &lt;a href=&quot;https://www.youtube.com/user/GapJapanKK&quot; target=&quot;blank&quot;&gt;&lt;img alt=&quot;App Store&quot; src=&quot;gap/footer/gap_yt.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/a&gt; &#13;            &lt;a href=&quot;https://line.me/R/ti/p/@gapinc.&quot; target=&quot;blank&quot;&gt;&lt;img alt=&quot;App Store&quot; src=&quot;gap/footer/gap_line.png?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/a&gt; &lt;/ul&gt;&#13;		&lt;/div&gt;&#13;		&lt;/div&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
 
     <content content-id="store-locator">
         <display-name xml:lang="x-default">Store Locator</display-name>

@@ -12,15 +12,6 @@
                     <description/>
                     <parameters/>
                 </step>
-                <step step-id="ProductSearchReindexing" type="SearchReindex" enforce-restart="false">
-                    <description/>
-                    <parameters>
-                        <parameter name="Product related search indexes">true</parameter>
-                        <parameter name="Active data search index">false</parameter>
-                        <parameter name="Content search index">false</parameter>
-                        <parameter name="Indexer Type">Full Index Rebuild</parameter>
-                    </parameters>
-                </step>
             </flow-template>
         </split>
         <rules/>

@@ -4381,6 +4381,11 @@
                 <attribute attribute-id="gapIncisWaterResistant"/>
                 <attribute attribute-id="gapIncOverviewCopy"/>
                 <attribute attribute-id="gapIncOverviewBullets"/>
+                <attribute attribute-id="gapIncdepartmentName"/>
+                <attribute attribute-id="gapIncsubClassName"/>
+                <attribute attribute-id="gapIncclassName"/>
+                <attribute attribute-id="gapIncwebProductType"/>
+                <attribute attribute-id="gapIncdivisionName"/>
             </attribute-group>
             <attribute-group group-id="GAPCustomAttributes">
                 <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
