@@ -55,7 +55,7 @@ server.append("Show", function (req, res, next) {
             viewData.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
             freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
-            viewData.shippingPrice = parseInt(currentBasket.shippingTotalPrice.value, 10);
+            viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
         }
         res.setViewData(viewData);
     }

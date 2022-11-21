@@ -82,12 +82,30 @@ function updateCartTotals(data) {
         $(".order-discount").addClass("hide-order-discount");
     }
 
-    if (data.totals.shippingLevelDiscountTotal.value > 0) {
-        $(".shipping-discount").removeClass("hide-shipping-discount");
-        $(".shipping-discount-total").empty().append("- " +
+    var shippingTotal = parseInt(data.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10);
+
+    var $shippingTotalCtnr = $(".shipping-discount");
+    var $shippingDiscountInfo = $(".shipping-discount .info");
+
+    $(".free-shipping-qualified").addClass("d-none");
+    $(".shipping-discount-total").empty();
+    $shippingDiscountInfo.removeClass("d-none");
+    $shippingDiscountInfo.empty().html(
+        "<p class=\"text-right label-value\">" +
+            data.totals.totalShippingCost +
+        "</p>"
+    );
+
+    if (data.totals.shippingLevelDiscountTotal.value > 0 && shippingTotal > 0) {
+        $shippingTotalCtnr.removeClass("hide-shipping-discount");
+        $(".shipping-discount-total").append("- " +
             data.totals.shippingLevelDiscountTotal.formatted);
     } else {
-        $(".shipping-discount").addClass("hide-shipping-discount");
+        $shippingTotalCtnr.addClass("hide-shipping-discount");
+        if (shippingTotal == 0) {
+            $(".free-shipping-qualified").removeClass("d-none");
+            $shippingDiscountInfo.addClass("d-none");
+        }
     }
 
     data.items.forEach(function (item) {
