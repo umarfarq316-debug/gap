@@ -41,11 +41,11 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
         editUrl: URLUtils.url("PaymentInstruments-EditPayment").toString(),
         breadcrumbs: [
             {
-                htmlValue: Resource.msg("global.home", "common", null),
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
                 url: URLUtils.home().toString()
             },
             {
-                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                htmlValue: Resource.msg("label.payment", "account", null),
                 url: URLUtils.url("Account-Show").toString()
             }
         ]

@@ -96,7 +96,7 @@ server.replace(
 
         var breadcrumbs = [
             {
-                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
                 url: URLUtils.url("Account-Show").toString()
             },
             {
@@ -176,7 +176,7 @@ server.replace(
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var breadcrumbs = [
             {
-                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
                 url: URLUtils.url("Account-Show").toString()
             },
             {
@@ -231,7 +231,7 @@ server.replace(
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var breadcrumbs = [
             {
-                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
                 url: URLUtils.https("Login-Show").toString()
             }
         ];

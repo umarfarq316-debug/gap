@@ -20,7 +20,7 @@
 
     <div class="contain">
         <h2 class="account-main-title">
-            ${Resource.msg('dashboard.header.title','account',null)}
+            ${Resource.msg('dashboard.header.title.main','account',null)}
         </h2>
         <isinclude template="account/dashboardProfileCards"/>
     </div>

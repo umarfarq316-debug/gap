@@ -164,3 +164,11 @@
     box-shadow: none !important;
     border: 0 !important;
 }
+
+.margin-to-footer {
+    margin-bottom: rem-calc(56);
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: rem-calc(88);
+    }
+}

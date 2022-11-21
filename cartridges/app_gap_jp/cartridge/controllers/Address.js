@@ -210,7 +210,7 @@ server.replace("AddAddress", csrfProtection.generateToken, consentTracking.conse
         saveAddressUrl: URLUtils.url("Address-SaveAddress").toString(),
         breadcrumbs: [
             {
-                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
                 url: URLUtils.url("Account-Show").toString()
             },
             {
@@ -264,7 +264,7 @@ server.replace("EditAddress", csrfProtection.generateToken, userLoggedIn.validat
         defaultAddress: defaultAddress,
         breadcrumbs: [
             {
-                htmlValue: Resource.msg("page.title.myaccount", "account", null),
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
                 url: URLUtils.url("Account-Show").toString()
             },
             {

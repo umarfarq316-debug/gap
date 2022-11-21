@@ -105,6 +105,12 @@
     @include media-breakpoint-up(md) {
         margin-top: rem-calc(24);
     }
+
+    &.payment-back-link {
+        @include media-breakpoint-up(md) {
+            margin-bottom: rem-calc(88);
+        }
+    }
 }
 
 .add-payment-page {
