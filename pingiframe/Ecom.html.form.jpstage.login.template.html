@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- version: 22.11.15 -->
+<!-- version: 22.11.16 -->
 #*
 The server renders this HTML page in an end-user's browser when
 needed authentication credentials may be obtained via HTTP Basic
@@ -79,6 +79,26 @@ is not recommended as it may interfere with expected server behavior.
         <div class="ping-body-container">
             <div>
                 <form method="POST" action="$url">
+                    <div class="ping-row">
+                        <div class="field-wrapper required">
+                            <input id="username" name="$name" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'usernameTitle') *" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
+                            <label for="pingLoginEmail">
+                                <span>メールアドレス</span>
+                            </label>
+                            <div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div>
+                        </div>
+                    </div>
+
+                    <div class="ping-row">
+                        <div class="field-wrapper required">
+                            <input id="password" name="$pass" required placeholder="$templateMessages.getMessage($messageKeyPrefix, 'passwordTitle') *" type="password" onKeyPress="return postOnReturn(event)" />
+                            <label for="pingLoginPassword">
+                                <span>パスワード</span>
+                            </label>
+                            <div class="error-message" style="display: none;">こちらの項目に入力してください。</div>
+                        </div>
+                    </div>
+
                     <div class="ping-messages">
 
                         #if($authnMessageKey)
@@ -94,26 +114,6 @@ is not recommended as it may interfere with expected server behavior.
                             <div class="ping-error">$serverError</div>
                         #end
                         *#
-                    </div>
-                    
-                    <div class="ping-row">
-                        <div class="field-wrapper required">
-                            <input id="username" name="$name" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'usernameTitle') *" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
-                            <label for="pingLoginEmail">
-                                <span>メールアドレス *</span>
-                            </label>
-                            <div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div>
-                        </div>
-                    </div>
-
-                    <div class="ping-row">
-                        <div class="field-wrapper required">
-                            <input id="password" name="$pass" required placeholder="$templateMessages.getMessage($messageKeyPrefix, 'passwordTitle') *" type="password" onKeyPress="return postOnReturn(event)" />
-                            <label for="pingLoginPassword">
-                                <span>パスワード *</span>
-                            </label>
-                            <div class="error-message" style="display: none;">こちらの項目に入力してください。</div>
-                        </div>
                     </div>
 
                     <div class="ping-buttons">

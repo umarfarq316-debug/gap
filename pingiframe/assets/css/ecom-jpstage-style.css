@@ -48,6 +48,8 @@
     outline: 0;
     padding: 11px 16px;
     width: 100%;
+    -webkit-font-smoothing: unset;
+    color: #555;
 }
 .field-wrapper input.is-valid,
 .field-wrapper input.is-invalid {
@@ -86,6 +88,8 @@
     top: 14px;
     white-space: nowrap;
     width: auto;
+    color: #555;
+    -webkit-font-smoothing: unset;
 }
 .field-wrapper input:-webkit-autofill ~ label,
 .field-wrapper input:-webkit-autofill:hover ~ label,
@@ -109,7 +113,9 @@
 .field-wrapper .error-message {
     color: #d00000;
     font-size: 14px;
-    line-height: 24px;
+    line-height: 20px;
+    padding-left: 16px;
+    padding-top: 5px;
 }
 .ping-error {
     padding: 0;
@@ -140,7 +146,6 @@
     border: 1px solid #e6e9ef;
     color: #6b6b6b;
     pointer-events: none;
-    opacity: 0.65;
 }
 
 @media only screen and (max-width: 768px) {

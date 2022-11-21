@@ -70,7 +70,6 @@ input {
   transition: all .25s ease-in-out;
   padding: .5rem;
   font-size: 1rem;
-  -webkit-font-smoothing: antialiased;
   line-height: 1.5;
   font-weight: 700;
   margin: 0 auto;
@@ -103,19 +102,16 @@ input {
   height: 36px;
   line-height: 36px;
   background: transparent;
-  color: #666;
+  color: #555;
   font-size: 1rem;
   margin-top: 1rem;
-  padding: 0;  
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
 }
 .field-wrapper input:focus {
   outline: none;
   box-shadow: none;
 }
 .field-wrapper input:focus ~ label {
-  color: #0466CA;
   font-size: 0.75rem;
 }
 .field-wrapper input ~ label,
@@ -126,8 +122,6 @@ input {
   left: 0;
   display: block;
   font-size: 1rem;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 .field-wrapper input ~ .error {
   font-size: 0.75rem;
@@ -190,7 +184,7 @@ input {
   font-size: 0.75rem;
 }
 .field-wrapper label {
-  color: #666;
+  color: #555;
   transition: 0.2s ease all;
   -moz-transition: 0.2s ease all;
   -webkit-transition: 0.2s ease all;

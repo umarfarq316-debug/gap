@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- template name: gap.rest.api.email.template.html -->
-<!-- version: 22.11.16 -->
+<!-- version: 22.11.17 -->
 #set( $messageKeyPrefix = "gap.rest.api.email.template." )
 
 <html lang="$locale.getLanguage()" dir="ltr">
@@ -34,7 +34,7 @@
 				<div class="ping-row">
 					<div class="field-wrapper required">
 						<input type="email" id="email" name="email" size="36" required autocorrect="off" autocapitalize="off" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'email') *" onKeyPress="return postOnReturn(event)" onfocusout="phChange()" onfocus="phColorChange()"/>
-						<label for="pingGuestLoginEmail"><span>メールアドレス *</span></label>
+						<label for="pingGuestLoginEmail"><span>メールアドレス </span></label>
 						<div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div> 
 					</div>
 				</div>
