@@ -25,9 +25,10 @@
                     </div>
                 </div>
             </isif>
-
-            <isinclude template="checkout/shipping/shippingSummary" />
-            <isinclude template="checkout/billing/billingSummary" />
+            <isif condition="${!pdict.isComingFromOrderTrack}">
+                <isinclude template="checkout/shipping/shippingSummary" />
+                <isinclude template="checkout/billing/billingSummary" />
+            </isif>
         </div>
     </div>
 </div>
