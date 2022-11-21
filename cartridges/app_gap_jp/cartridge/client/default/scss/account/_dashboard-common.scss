@@ -194,6 +194,18 @@
     .payment-form {
         .form-control-label {
             font-size: rem-calc(16);
+            line-height: rem-calc(24);
+            top: rem-calc(7);
+
+            @include media-breakpoint-up(md) {
+                top: rem-calc(12);
+            }
+        }
+
+        .expiration-date .form-control-label {
+            @include media-breakpoint-down(lg) {
+                top: rem-calc(-12);
+            }
         }
 
         input {
