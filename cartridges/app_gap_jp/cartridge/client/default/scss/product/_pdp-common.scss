@@ -142,7 +142,7 @@
         &:not(.slick-initialized) {
             overflow: hidden;
             width: 100%;
-            margin-bottom: rem-calc(8);
+            margin: 0 auto rem-calc(8);
             display: flex;
             flex-wrap: nowrap;
 
@@ -152,6 +152,10 @@
                 margin-right: rem-calc(16);
                 display: flex;
                 min-width: calc(100vw - 32px);
+            }
+
+            ~ .progress {
+                display: none;
             }
         }
     }
