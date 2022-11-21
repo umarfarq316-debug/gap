@@ -180,13 +180,9 @@
 
     .form-group label {
         font-size: rem-calc(16);
-        line-height: rem-calc(14);
+        line-height: rem-calc(18);
         font-weight: 400;
         top: 1.4rem;
-
-        @include media-breakpoint-up(md) {
-            top: 1.6rem;
-        }
     }
 
     .form-group {
@@ -230,7 +226,7 @@
                 margin-bottom: 0;
 
                 + label {
-                    line-height: rem-calc(14);
+                    line-height: rem-calc(16);
                 }
 
                 &:focus,
