@@ -155,9 +155,9 @@
         top: 0.4rem;
         right: 0.4rem;
 
-        @include media-breakpoint-up(lg) {
-            top: 0.8rem;
-            right: 0.8rem;
+        @include media-breakpoint-up(md) {
+            top: rem-calc(10);
+            right: rem-calc(10);
         }
     }
 }

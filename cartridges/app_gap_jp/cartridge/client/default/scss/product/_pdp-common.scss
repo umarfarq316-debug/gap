@@ -40,6 +40,10 @@
         }
 
         .slick-slide {
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem-calc(16) 0 0;
+            }
+
             div:first-child {
                 width: 100%;
             }
@@ -51,6 +55,7 @@
             .tile-image {
                 @include media-breakpoint-up(lg) {
                     width: auto;
+                    margin: 0;
                 }
             }
         }
@@ -136,14 +141,17 @@
     @include media-breakpoint-down(lg) {
         &:not(.slick-initialized) {
             overflow: hidden;
-            width: rem-calc(10000);
+            width: 100%;
             margin-bottom: rem-calc(8);
+            display: flex;
+            flex-wrap: nowrap;
 
             .carousel-item {
-                float: left;
                 width: calc(100vw - 32px);
                 text-align: center;
                 margin-right: rem-calc(16);
+                display: flex;
+                min-width: calc(100vw - 32px);
             }
         }
     }
@@ -535,6 +543,8 @@
 
 //Image magnifier
 .pdp-carousels {
+    justify-content: center;
+
     @include media-breakpoint-up(lg) {
         display: flex;
     }

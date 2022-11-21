@@ -22,7 +22,7 @@
 
 
     .main-images {
-        .pdp-main-carousel {
+        .pdp-main-carousel.slick-initialized {
             @include media-breakpoint-up(lg) {
                 max-width: rem-calc(655) !important;
             }

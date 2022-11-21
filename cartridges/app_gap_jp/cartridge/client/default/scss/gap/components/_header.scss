@@ -65,6 +65,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
             @include media-breakpoint-down(lg) {
                 padding: 0 rem-calc(16);
+                overflow: hidden;
             }
 
             @include media-breakpoint-up(xxxl) {
