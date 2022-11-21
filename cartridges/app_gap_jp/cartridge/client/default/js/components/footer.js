@@ -17,6 +17,12 @@ module.exports = function () {
         }
     });
 
+    $(window).on("load", function () {
+        if ($(".helpButton").length > 0 && $(".helpButton").is(":visible")) {
+            $(".back-to-top").addClass("show-top");
+        }
+    });
+
     $("form.newsletter-form").submit(function (e) {
         e.preventDefault();
         var form = $(this);

@@ -298,6 +298,10 @@ footer {
     &.show {
         display: block;
     }
+
+    &.show-top {
+        bottom: 9rem;
+    }
 }
 
 .page[data-action="Cart-Show"] {
@@ -333,3 +337,11 @@ footer {
         align-items: baseline;
     }
 }
+
+/* stylelint-disable selector-class-pattern */
+.embeddedServiceHelpButton {
+    .helpButton {
+        right: 0.7rem;
+    }
+}
+/* stylelint-enable selector-class-pattern */
