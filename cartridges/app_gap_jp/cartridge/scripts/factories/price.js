@@ -6,6 +6,8 @@ var DefaultPrice = require("*/cartridge/models/price/default");
 var RangePrice = require("*/cartridge/models/price/range");
 var TieredPrice = require("*/cartridge/models/price/tiered");
 var collections = require("*/cartridge/scripts/util/collections");
+var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+var activeBrand = BrandHelper.getActiveBrandId().toLowerCase();
 
 /**
  * Get list price for a product
@@ -133,10 +135,17 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
     promotionPrice = priceHelper.getPromotionPrice(product, promotions, currentOptionModel);
     listPrice = getListPrice(priceModel);
     salesPrice = priceModel.price;
+    var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
+    var fromMarkdownPricebook =  pricingHelper.fromMarkdownPricebook(priceModel, activeBrand);
+    var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(priceModel, activeBrand);
 
-    if (promotionPrice && promotionPrice.available && salesPrice.compareTo(promotionPrice)) {
-        salesPrice = promotionPrice;
+    if (promotionPrice.available || fromPromotionPricebook) {
+        salesPrice = promotionPrice && promotionPrice.available && salesPrice.compareTo(promotionPrice) ? promotionPrice : salesPrice;
         promotionPriceAvailable = true;
+    }
+
+    if (!fromMarkdownPricebook && !fromPromotionPricebook) {
+        salesPrice = listPrice;
     }
 
     if (salesPrice && listPrice && salesPrice.value === listPrice.value) {

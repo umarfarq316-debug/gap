@@ -2,6 +2,7 @@
 
 var base = module.superModule;
 
+var Resource = require("dw/web/Resource");
 /**
  * Get list price for a given product
  * @param {dw.catalog.ProductSearchHit} hit - current product returned by Search API.
@@ -59,6 +60,22 @@ base.getListPrices = function (hit, hitPrice, getSearchHit) {
     }
 
     return {};
+};
+
+
+// Check if the price definition matches of the markdown Pricebook
+base.fromMarkdownPricebook = function (hit, activeBrand) {
+    var markdownPrice = hit.getPriceBookPrice(Resource.msgf("markdown.price.book", "common", null, activeBrand));
+
+    return markdownPrice && markdownPrice.value == hit.minPrice.value ? true : false;
+};
+
+// Check if the price definition matches of the promotion Pricebook
+base.fromPromotionPricebook = function (hit, activeBrand) {
+    var promoPricebookPrice = hit.getPriceBookPrice(Resource.msgf("promotion.price.book", "common", null, activeBrand));
+
+    return promoPricebookPrice && promoPricebookPrice.value == hit.minPrice.value ? true : false;
+
 };
 
 module.exports = base;
