@@ -12,6 +12,20 @@
                 top: rem-calc(-8);
             }
         }
+
+        label {
+            font-size: rem-calc(16);
+            line-height: rem-calc(18);
+            top: rem-calc(14);
+        }
+
+        .addressSelector { // stylelint-disable-line
+            + label {
+                @include media-breakpoint-down(md) {
+                    top: rem-calc(12);
+                }
+            }
+        }
     }
 
     .payment-form {
@@ -40,18 +54,6 @@
 
             .tooltip {
                 top: 100%;
-            }
-        }
-
-        input:not(:focus) {
-            ~ .form-control-label {
-                top: rem-calc(12);
-                font-size: rem-calc(16);
-                line-height: rem-calc(24);
-
-                @include media-breakpoint-down(sm) {
-                    top: rem-calc(7);
-                }
             }
         }
     }
@@ -303,7 +305,9 @@
     }
 
     .billingAddressTwo.form-control, .shipping-address-two { // stylelint-disable-line
-        padding: rem-calc(11 16) !important;
+        @include media-breakpoint-up(md) {
+            padding: rem-calc(11 16) !important;
+        }
     }
 
     .saved-payment-custom-control-label {
