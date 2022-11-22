@@ -222,6 +222,9 @@ var address = require("../components/address");
                                     });
                                 }
 
+                                // re-init the credit card validation handler
+                                billingHelpers.handleCreditCardNumber();
+
                                 toolTip.tooltipFunctionality();
                             },
                             error: function (err) {
