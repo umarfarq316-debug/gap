@@ -213,7 +213,8 @@ module.exports = {
     },
 
     normalizePostalCode: function () {
-        $(document).on("input", "input.shippingZipCode, input.billingZipCode, input.addressZipCode, input.registration-postalCode", function () {
+        $(document).on("input", "input.shippingZipCode, input.billingZipCode," +
+        "input.addressZipCode, input.registration-postalCode, [name$=\"_phone\"]", function () {
             $(this).val($(this).val().normalize("NFKC"));
         });
     }
