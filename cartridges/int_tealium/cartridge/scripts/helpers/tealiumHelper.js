@@ -373,7 +373,7 @@ function buildDataLayer(httpParameterMap) {
         pageTitle = (httpParameterMap.pagecontexttitle && httpParameterMap.pagecontexttitle.value !== "null") ? ("" + enc(httpParameterMap.pagecontexttitle)) : dl.page_type;
         // Setting to null when value is an empty string
         productId = "" + httpParameterMap.productid.value || null;
-        pageCategoryId = "" + httpParameterMap.pagecgid.value || null;
+        pageCategoryId = !empty(httpParameterMap.pagecgid.value) ? httpParameterMap.pagecgid.value : null;
         searchResultsCount = "" + httpParameterMap.searchresultscount.value || null;
         searchTerm = "" + httpParameterMap.searchterm.value || null;
 
