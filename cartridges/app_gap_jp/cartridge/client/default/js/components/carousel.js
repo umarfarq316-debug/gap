@@ -36,13 +36,11 @@ function watchEinsteinRecommendations() {
 }
 
 function glideSlider() {
-    var isCartPage = $(".cart-page").length > 0;
     $(".glide-slides").each(function () {
         var slideContainer = $(this).closest(".product-carousel");
         $(this).not(".slick-initialized").slick({
             infinite: false,
             mobileFirst: true,
-            variableWidth: isCartPage,
             dots: slideContainer.data("dots") != undefined,
             arrows: true,
             slidesToShow: slideContainer.data("sm-slides") ? slideContainer.data("sm-slides") : 2.5,

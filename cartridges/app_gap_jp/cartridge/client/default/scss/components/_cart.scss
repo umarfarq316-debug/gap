@@ -434,16 +434,6 @@
         }
     }
 
-    .recommendations {
-        .slick-slide {
-            width: 18.9rem;
-
-            @include media-breakpoint-down(lg) {
-                width: 17.5rem;
-            }
-        }
-    }
-
     .totals {
         padding-left: rem-calc(16);
 

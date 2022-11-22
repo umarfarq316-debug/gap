@@ -40,10 +40,6 @@
         }
 
         .slick-slide {
-            @include media-breakpoint-up(lg) {
-                padding: 0 rem-calc(16) 0 0;
-            }
-
             div:first-child {
                 width: 100%;
             }
