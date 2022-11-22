@@ -39,10 +39,24 @@
             .sales {
                 font-size: rem-calc(19);
                 font-weight: 500;
+
+                @include media-breakpoint-down(lg) {
+                    font-size: rem-calc(14);
+                }
+            }
+
+            .now-label {
+                @include media-breakpoint-down(lg) {
+                    font-size: rem-calc(14);
+                }
             }
 
             .strike-through {
                 line-height: 1.6rem;
+
+                @include media-breakpoint-down(lg) {
+                    font-size: rem-calc(12);
+                }
             }
 
             .tiered {

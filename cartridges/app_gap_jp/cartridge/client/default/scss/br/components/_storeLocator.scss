@@ -69,8 +69,10 @@ div.store-detail-card.card-body {
             }
         }
 
-        .store-phone span {
-            color: $scorpion;
+        .store-phone {
+            .store-phone-number {
+                color: $scorpion;
+            }
         }
 
         .store-hours {

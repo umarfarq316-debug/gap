@@ -38,9 +38,9 @@
                 </p>
                 <i class="fa fa-phone" aria-hidden="true"></i>
                 <isloop items="${store.phone}" var="phoneNumber" status="loopstatus">
-                    <span class="store-phone-number">
+                    <a class="store-phone-number" href="tel:${phoneNumber.includes("(") ? phoneNumber.split("(")[0] : phoneNumber}">
                         <isprint value="${phoneNumber}" encoding="on" />
-                    </span>
+                    </a>
                 </isloop>
             </isif>
         </div>

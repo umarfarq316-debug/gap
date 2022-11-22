@@ -1,7 +1,7 @@
 <span class="price-block">
     <isset name="finalOrigPrice" value="${price}" scope="page" />
     <isset name="temporaryDiscount" value="${price ? price.promotionPriceAvailable : null}" scope="page" />
-    <isif condition="${temporaryDiscount}">
+    <isif condition="${temporaryDiscount && empty(isLowPrice)}">
         <span class="text-color-red now-label">
             ${Resource.msg('label.just.price', 'pricing', null)}
         </span>
@@ -18,7 +18,7 @@
         <isif condition="${temporaryDiscount}">
             <iscomment>to display price when is br product and the showOldprice is enabled </iscomment>
             <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
-            <isif condition="${brandHelper.isGAPBrand() || (pdict.isBrProduct && pdict.showOldPrice)}">
+            <isif condition="${(brandHelper.isGAPBrand() || (pdict.isBrProduct && pdict.showOldPrice)) && empty(isLowPrice) }">
                 <isset name="price" value="${finalOrigPrice.list}" scope="page" />
                 <del>
                     <span class="strike-through list">

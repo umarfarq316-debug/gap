@@ -292,9 +292,12 @@
             margin-bottom: rem-calc(4);
         }
         
-        .store-phone span {
-            color: $venice-blue;
-            font-weight: 400;
+        .store-phone {
+            .store-phone-number {
+                color: $venice-blue;
+                font-weight: 400;
+                text-decoration: none;
+            }
         }
 
         .store-hours {
