@@ -410,7 +410,7 @@ module.exports = function () {
                     $(".coupons-and-promos").empty().append(data.basket.totals.discountsHtml);
                     updateCartTotals(data.basket);
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
-                    updatePromoCallOutMessage(data);
+                    updatePromoCallOutMessage(data.basket);
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
                 }
@@ -788,7 +788,7 @@ module.exports = function () {
                     updateApproachingDiscounts(data.cartModel.approachingDiscounts);
                     updateAvailability(data.cartModel, uuid);
                     updateProductDetails(data, uuid);
-                    updatePromoCallOutMessage(data);
+                    updatePromoCallOutMessage(data.cartModel);
 
                     if (data.uuidToBeDeleted) {
                         $(".uuid-" + data.uuidToBeDeleted).remove();
@@ -1054,7 +1054,7 @@ module.exports = function () {
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
-                    updatePromoCallOutMessage(data);
+                    updatePromoCallOutMessage(data.basket);
                 }
 
                 if (isSaveLater) {
