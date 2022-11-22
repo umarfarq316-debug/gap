@@ -206,8 +206,13 @@ function initProductImageSliders(isModal) {
     addImageSliderEvents($brSlider);
 
     // initialize slick
-    $mainSlider.slick(getMainSliderConfig());
-    $slider.slick(getThumbnailSliderConfig());
+    if ($mainSlider.children().length > 1) {
+        $mainSlider.slick(getMainSliderConfig());
+    }
+
+    if ($slider.children().length > 1) {
+        $slider.slick(getThumbnailSliderConfig());
+    }
 
     if (isMobileDevice && $brSlider.length && $brSlider.find(".product-image").length > 1) {
         $brSlider.slick(getBrSliderConfig(isModal));
