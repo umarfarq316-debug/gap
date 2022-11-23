@@ -29,7 +29,9 @@
                         </div>
                         <isinclude template="cart/cartApproachingDiscount" />
                         <iscomment> save for later section </iscomment>
-                        <isinclude template="cart/saveForLater/saveForLater"  />
+                        <div class="d-none d-lg-block">
+                            <isinclude template="cart/saveForLater/saveForLater" />
+                        </div>
                     </div>
                     <!---totals, and checkout actions--->
                     <div class="col-sm-5 col-md-4 totals">
@@ -48,6 +50,9 @@
                             <iselse>
                                 <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
                             </isif>
+                        </div>
+                        <div class="d-lg-none">
+                            <isinclude template="cart/saveForLater/saveForLater" />
                         </div>
                     </div>
                     <div class="continue-shopping-main d-lg-none">

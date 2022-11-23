@@ -107,7 +107,7 @@
 
         @include media-breakpoint-down(lg) {
             padding: rem-calc(8);
-            margin-bottom: rem-calc(8);
+            margin-bottom: 0;
         }
 
         .product-main {

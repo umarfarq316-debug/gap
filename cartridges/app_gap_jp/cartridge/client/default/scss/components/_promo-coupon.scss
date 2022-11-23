@@ -6,7 +6,7 @@
     border: 1px solid $bright-gray;
 
     @include media-breakpoint-down(lg) {
-        margin: rem-calc(8 0 16);
+        margin: 0;
     }
 
 
