@@ -654,4 +654,36 @@ server.replace("SaveNewPassword", server.middleware.https, function (req, res, n
     next();
 });
 
+/**
+ * Account-EditPassword : The Account-EditPassword endpoint renders thes edit password pages. This page allows the shopper to change their password for their account
+ * @name Base/Account-EditPassword
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {middleware} - consentTracking.consent
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.append("EditPassword",
+    function (req, res, next) {
+        var viewData = res.getViewData();
+
+        viewData.breadcrumbs = [
+            {
+                htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                url: URLUtils.url("Account-Show").toString()
+            },
+            {
+                htmlValue: Resource.msg("label.profile.changepassword", "account", null),
+                url: URLUtils.url("Account-EditPassword").toString()
+            }
+        ];
+
+        next();
+    }
+);
+
 module.exports = server.exports();

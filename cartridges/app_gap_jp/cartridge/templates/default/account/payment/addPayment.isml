@@ -14,7 +14,7 @@
             ns: "profile"
         };
     </isscript>
-    <div class="container g-0">
+    <div class="container g-0 account-page">
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
         <div class="col-sm-12 col-md-7 mx-auto add-payment-page account-detail-page">

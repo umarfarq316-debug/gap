@@ -42,11 +42,11 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
         breadcrumbs: [
             {
                 htmlValue: Resource.msg("dashboard.header.title", "account", null),
-                url: URLUtils.home().toString()
+                url: URLUtils.url("Account-Show").toString()
             },
             {
                 htmlValue: Resource.msg("label.payment", "account", null),
-                url: URLUtils.url("Account-Show").toString()
+                url: URLUtils.url("PaymentInstruments-List").toString()
             }
         ]
     });
@@ -79,6 +79,16 @@ server.append("AddPayment", function (req, res, next) {
 
     viewData.addressList = addressList;
     viewData.addressForm = server.forms.getForm("address");
+    viewData.breadcrumbs = [
+        {
+            htmlValue: Resource.msg("dashboard.header.title", "account", null),
+            url: URLUtils.url("Account-Show").toString()
+        },
+        {
+            htmlValue: Resource.msg("label.payment", "account", null),
+            url: URLUtils.url("PaymentInstruments-List").toString()
+        }
+    ];
 
     res.setViewData(viewData);
 
