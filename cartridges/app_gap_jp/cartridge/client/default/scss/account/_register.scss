@@ -56,6 +56,7 @@
 
         input.form-control {
             margin-top: rem-calc(10);
+            padding: rem-calc(11 16);
         }
 
         .registration-form-password-confirm {
@@ -174,7 +175,7 @@
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
                     color: $davy;
-                    top: rem-calc(30);
+                    top: rem-calc(33);
                 }
 
                 ~ .confirm-pass-label {

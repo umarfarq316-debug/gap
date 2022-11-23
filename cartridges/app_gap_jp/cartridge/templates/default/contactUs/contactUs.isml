@@ -190,7 +190,7 @@
                                 <div class="row contact-us-field contact-us-topic">
                                     <div class="col">
                                         <div class="form-group">
-                                            <select type="text" required class="form-control contactus-topic required svg-bg-icon-arrow-down" id="contact-topic" name="contactTopic" disabled>
+                                            <select type="text" required class="form-control contactus-topic custom-select required svg-bg-icon-arrow-down" id="contact-topic" name="contactTopic" disabled>
                                                 <option value="">
                                                     <isprint value="${Resource.msg('label.input.contact-us-select-topic', 'contactUs', null)}" encoding="off" />
                                                 </option>

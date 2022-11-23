@@ -531,6 +531,13 @@
     }
 }
 
+.edit-profile-form,
+.change-password-form {
+    input {
+        padding: rem-calc(11 16);
+    }
+}
+
 .select-state {
     &:valid:not(:focus) {
         ~ label {

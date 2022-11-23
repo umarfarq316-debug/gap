@@ -13,6 +13,11 @@
             }
         }
 
+        input,
+        select {
+            padding: 1.1rem 1.6rem;
+        }
+
         label {
             font-size: rem-calc(16);
             line-height: rem-calc(18);
@@ -298,16 +303,13 @@
 
     //reset the 'Enter Security Code' input styling
     .form-control:not(.addressSelector):not(:invalid) { // stylelint-disable-line
-        background-image: none;
         border-color: $lavender-gray;
-        padding: rem-calc(8 8 8 16);
+        padding: rem-calc(11 8 11 16);
         color: $davy;
     }
 
     .billingAddressTwo.form-control, .shipping-address-two { // stylelint-disable-line
-        @include media-breakpoint-up(md) {
-            padding: rem-calc(11 16) !important;
-        }
+        padding: rem-calc(11 16) !important;
     }
 
     .saved-payment-custom-control-label {

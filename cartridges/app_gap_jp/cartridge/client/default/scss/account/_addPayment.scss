@@ -16,7 +16,11 @@
     }
 
     .custom-select.svg-bg-icon-arrow-down {
-        background-position: 98%;
+        background-position: 96%;
         text-overflow: ellipsis;
+
+        @include media-breakpoint-up(md) {
+            background-position: 98%;
+        }
     }
 }

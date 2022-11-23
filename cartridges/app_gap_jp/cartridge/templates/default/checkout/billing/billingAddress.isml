@@ -182,7 +182,7 @@
                 ${billingFields.address2.htmlName}
             "
         >
-            <input type="text" class="form-control billingAddressTwo" id="billingAddressTwo"
+            <input type="text" class="form-control billingAddressTwo no-background" id="billingAddressTwo"
                 placeholder="${Resource.msg("field.address2.placeholder", "address", "")}"
                 value="${pdict.order.billing.billingAddress.address
                     && pdict.order.billing.billingAddress.address.address2

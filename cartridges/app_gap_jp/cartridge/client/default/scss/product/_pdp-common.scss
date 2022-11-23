@@ -206,6 +206,20 @@
     }
 }
 
+.pdp-carousel-modal {
+    .pdp-main-carousel,
+    .br-carousel {
+        @include media-breakpoint-down(lg) {
+            &:not(.slick-initialized) {
+                .carousel-item {
+                    margin: 0;
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
 .pdp-main-carousel {
     .slick-arrow {
         top: calc(50% - rem-calc(16));
@@ -362,6 +376,14 @@
 
         .slick-highlight {
             border: rem-calc(1) solid $tundora;
+        }
+    }
+}
+
+.pdp-carousels {
+    .product-image-container {
+        @include media-breakpoint-up(lg) {
+            width: 100%;
         }
     }
 }

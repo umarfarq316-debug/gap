@@ -5446,7 +5446,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">{&#13;
-                &quot;helptext&quot;: &quot;GapおよびBANANA REPUBLICの商品やサービスに対するご意見・ご要望は、以下のフォームにて承ります。&quot;,&#13;                &quot;helptext1&quot;: &quot;※お送りいただいた内容はお問い合わせへの返答、商品やサービスの向上等に利用させていただく場合があります。&quot;,&#13;                &quot;helptext2&quot;: &quot;※お問い合わせいただいた内容につきましては、メールで返信いたします。ドメイン指定受信をしている場合、gap.co.jpまたはbananarepublic.co.jpからのメールを受信できるように設定をお願いします。&quot;,&#13;                &quot;helptext3&quot;: &quot;※順次返信させていただきますが、お時間をいただく場合がございます。また、お問い合わせ内容によってはお答えできかねる場合もありますので、あらかじめご了承ください。お急ぎの場合は、最寄の店舗までお問い合わせください。&quot;,&#13;                &quot;helptext4&quot;: &quot;※GAPメンバーシップ・MY REPUBLIC会員プログラム以外のお問い合わせは、土日祝日の返答が出来ません。ご了承ください。&quot;,&#13;
+                &quot;helptext&quot;: &quot;&lt;strong&gt;GapおよびBANANA REPUBLICの商品やサービスに対するご意見・ご要望は、以下のフォームにて承ります。&lt;/strong&gt;&quot;,&#13;                &quot;helptext1&quot;: &quot;お送りいただいた内容はお問い合わせへの返答、商品やサービスの向上等に利用させていただく場合があります。&quot;,&#13;                &quot;helptext2&quot;: &quot;お問い合わせいただいた内容につきましては、メールで返信いたします。ドメイン指定受信をしている場合、gap.co.jpまたはbananarepublic.co.jpからのメールを受信できるように設定をお願いします。&quot;,&#13;                &quot;helptext3&quot;: &quot;順次返信させていただきますが、お時間をいただく場合がございます。また、お問い合わせ内容によってはお答えできかねる場合もありますので、あらかじめご了承ください。お急ぎの場合は、最寄の店舗までお問い合わせください。&quot;,&#13;                &quot;helptext4&quot;: &quot;GAPメンバーシップ・MY REPUBLIC会員プログラム以外のお問い合わせは、土日祝日の返答が出来ません。ご了承ください。&quot;,&#13;
                 "full_name_label": "Enter Family name + first name",&#13;
                 "kana_name_label": "Enter Family name + first name(KANA)",&#13;
                 "links": [{&#13;
@@ -5481,7 +5481,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">{&#13;
-                &quot;helptext&quot;: &quot;GapおよびBANANA REPUBLICの商品やサービスに対するご意見・ご要望は、以下のフォームにて承ります。&quot;,&#13;                &quot;helptext1&quot;: &quot;※お送りいただいた内容はお問い合わせへの返答、商品やサービスの向上等に利用させていただく場合があります。&quot;,&#13;                &quot;helptext2&quot;: &quot;※お問い合わせいただいた内容につきましては、メールで返信いたします。ドメイン指定受信をしている場合、gap.co.jpまたはbananarepublic.co.jpからのメールを受信できるように設定をお願いします。&quot;,&#13;                &quot;helptext3&quot;: &quot;※順次返信させていただきますが、お時間をいただく場合がございます。また、お問い合わせ内容によってはお答えできかねる場合もありますので、あらかじめご了承ください。お急ぎの場合は、最寄の店舗までお問い合わせください。&quot;,&#13;                &quot;helptext4&quot;: &quot;※GAPメンバーシップ・MY REPUBLIC会員プログラム以外のお問い合わせは、土日祝日の返答が出来ません。ご了承ください。&quot;,&#13;
+                &quot;helptext&quot;: &quot;&lt;strong&gt;GapおよびBANANA REPUBLICの商品やサービスに対するご意見・ご要望は、以下のフォームにて承ります。&lt;/strong&gt;&quot;,&#13;                &quot;helptext1&quot;: &quot;お送りいただいた内容はお問い合わせへの返答、商品やサービスの向上等に利用させていただく場合があります。&quot;,&#13;                &quot;helptext2&quot;: &quot;お問い合わせいただいた内容につきましては、メールで返信いたします。ドメイン指定受信をしている場合、gap.co.jpまたはbananarepublic.co.jpからのメールを受信できるように設定をお願いします。&quot;,&#13;                &quot;helptext3&quot;: &quot;順次返信させていただきますが、お時間をいただく場合がございます。また、お問い合わせ内容によってはお答えできかねる場合もありますので、あらかじめご了承ください。お急ぎの場合は、最寄の店舗までお問い合わせください。&quot;,&#13;                &quot;helptext4&quot;: &quot;GAPメンバーシップ・MY REPUBLIC会員プログラム以外のお問い合わせは、土日祝日の返答が出来ません。ご了承ください。&quot;,&#13;
                 "full_name_label": "Enter Family name + first name",&#13;
                 "kana_name_label": "Enter Family name + first name(KANA)",&#13;
                 "links": [{&#13;

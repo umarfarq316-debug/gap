@@ -173,6 +173,10 @@
     }
 }
 
+.no-background {
+    background-image: none !important;
+}
+
 .back-layer {
     z-index: -1;
 }

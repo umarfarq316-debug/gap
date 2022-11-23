@@ -163,7 +163,7 @@
                 ${addressFields.address2.htmlName}
             "
         >
-            <input type="text" class="form-control billingAddressTwo" id="billingAddressTwo"
+            <input type="text" class="form-control billingAddressTwo no-background" id="billingAddressTwo"
                 placeholder="${Resource.msg("field.address2.placeholder", "address", "")}"
                 <isprint value=${addressFields.address2.attributes} encoding="off"/>
                 autocomplete="billing address-line2"

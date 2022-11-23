@@ -167,7 +167,7 @@
                         ${pdict.addressForm.address2.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.address2.htmlName}"
                         >
-                    <input type="text" class="form-control" id="address2"
+                    <input type="text" class="form-control no-background" id="address2"
                         <isprint value="${pdict.addressForm.address2.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.address2.label}"
                         autocomplete="billing address-line2"

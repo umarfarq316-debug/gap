@@ -1,6 +1,10 @@
 .contact-us-breadcrumb {
     margin: 0 auto;
-    width: 778px;
+    width: 100%;
+
+    @include media-breakpoint-up(lg) {
+        width: rem-calc(778);
+    }
 
     .breadcrumbs {
         margin: rem-calc(16 0 8);
@@ -207,6 +211,11 @@
                 display: none;
             }
         }
+
+        input,
+        select {
+            padding: rem-calc(11 16);
+        }
         
         input {
             &:focus,
@@ -367,12 +376,6 @@
             border-radius: 50%;
             background: $white;
         }
-    }
-
-    .contact-us-topic .svg-bg-icon-arrow-down {
-        background-position: 95%;
-        background-repeat: no-repeat;
-        background-size: rem-calc(15);
     }
 
     .contact-us-comment {

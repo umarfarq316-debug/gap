@@ -107,6 +107,7 @@ textarea {
     }
 
     .custom-select.svg-bg-icon-arrow-down {
+        background-image: url($icon-arrow-down);
         background-repeat: no-repeat;
         background-position: 90%;
         background-size: rem-calc(19);
@@ -116,7 +117,8 @@ textarea {
             background-image: url($icon-arrow-up-black);
         }
 
-        .checkout-page & {
+        .checkout-page &,
+        .contact-us-content & {
             background-position: 98%;
             padding-right: rem-calc(40) !important;
 
