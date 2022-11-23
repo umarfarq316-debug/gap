@@ -743,4 +743,149 @@
         </triggers>
     </job>
 
+    <job job-id="GenerateCustomSiteMap" priority="0">
+        <description>Custom SiteMap</description>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="Category (GAP)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">category</parameter>
+                    <parameter name="Brand">gap</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Content (GAP)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">content</parameter>
+                    <parameter name="Brand">gap</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Pipeline URL (GAP)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">pipeline</parameter>
+                    <parameter name="Brand">gap</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Product (GAP)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">product</parameter>
+                    <parameter name="Brand">gap</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Folder (GAP)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">folder</parameter>
+                    <parameter name="Brand">gap</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="Category (BR)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">category</parameter>
+                    <parameter name="Brand">br</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Content (BR)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">content</parameter>
+                    <parameter name="Brand">br</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Pipeline URL (BR)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">pipeline</parameter>
+                    <parameter name="Brand">br</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+            <step step-id="Product (BR)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">product</parameter>
+                    <parameter name="Brand">br</parameter>
+                </parameters>
+            </step>
+            <step step-id="Folder (BR)" type="custom.GenerateCustomSiteMap" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Type">folder</parameter>
+                    <parameter name="Brand">br</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="Archive Sitemap Files" type="custom.ArchiveSitemapFiles" enforce-restart="false">
+                <description/>
+                <parameters/>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-11-22Z</date>
+                <time>15:27:10.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
 </jobs>

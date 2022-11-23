@@ -747,7 +747,25 @@
                                 "code": "BRGONS1"
                         }
                 ]
-        }</preference>
+            }</preference>
+            <preference preference-id="customChangeFrequencies">{
+                "category": "daily",
+                "content": "weekly",
+                "pipeline": "daily",
+                "product": "daily",
+                "folder": "weekly"
+            }</preference>
+            <preference preference-id="customPriorities">{
+                "category": 0.5,
+                "content": 0.5,
+                "pipeline": 0.5,
+                "product": 0.5,
+                "folder": 0.5
+            }</preference>
+            <preference preference-id="customSitemapPipelines">[
+                "Home-Show"
+            ]</preference>
+            <preference preference-id="linksPerSitemapFile">10000</preference>
         </development>
         <staging/>
         <production/>

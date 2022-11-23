@@ -5,10 +5,10 @@ var Site = require("dw/system/Site");
 var Logger = require("dw/system/Logger");
 var Cache = require("dw/system/Cache");
 var CacheMgr = require("dw/system/CacheMgr");
-var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var JSONHelper = require("~/cartridge/scripts/helpers/json");
 
 // script modules
-var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+var BrandHelper = require("~/cartridge/scripts/helpers/brand");
 
 /**
 * Check if wishlist is enabled in site preference

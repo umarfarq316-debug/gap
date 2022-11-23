@@ -54,8 +54,99 @@
                     ]
                 },
                 "timeout-in-seconds": 14400
+            },
+            {
+                "@type-id": "custom.GenerateCustomSiteMap",
+                "description": "Custom SiteMap",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "module": "app_gap_jp/cartridge/scripts/jobs/GenerateCustomSiteMap.js",
+                "function": "customSiteMap",
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "Type",
+                            "description": "Sitemap type",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true
+                        },
+                        {
+                            "@name": "Brands",
+                            "description": "Brands",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.CreateSitemapIndexFile",
+                "description": "Creating Sitemap index file",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "true",
+                "module": "app_gap_jp/cartridge/scripts/jobs/CreateSitemapIndexFile.js",
+                "function": "Run",
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "Brands",
+                            "description": "Brands",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.ArchiveSitemapFiles",
+                "description": "Archive Sitemap Files",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "true",
+                "module": "app_gap_jp/cartridge/scripts/jobs/ArchiveSitemapFiles.js",
+                "function": "ArchiveSitemapFiles",
+                "transactional": "true",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
             }
-
         ]
     }
 }
