@@ -143,3 +143,21 @@ body {
         line-height: normal;
     }
 }
+
+.page[data-action="CSRF-Fail"] {
+    .slant-down {
+        display: none;
+    }
+
+    .error-page-content {
+        margin: rem-calc(88 0);
+
+        @include media-breakpoint-down(lg) {
+            margin: rem-calc(56 0);
+        }
+
+        .error-message {
+            font-size: rem-calc(24);
+        }
+    }
+}
