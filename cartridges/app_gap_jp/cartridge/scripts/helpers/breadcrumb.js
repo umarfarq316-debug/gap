@@ -44,11 +44,11 @@ function getContactUsBreadcrumbs() {
 
     var messageKey = brandHelper.isGAPBrand() ? "breadcrumb.gap.contactus" : "breadcrumb.br.contactus";
     breadcrumbs.push({
-        htmlValue: Resource.msg(messageKey, "breadcrumbs", null)
+        htmlValue: Resource.msg(messageKey, "customerService", null)
     });
 
     breadcrumbs.push({
-        htmlValue: Resource.msg("breadcrumb.home", "breadcrumbs", null),
+        htmlValue: Resource.msg("breadcrumb.home.contact.us", "customerService", null),
         url: brandHelper.getBrandSpecificURL("Home-Show")
     });
 
