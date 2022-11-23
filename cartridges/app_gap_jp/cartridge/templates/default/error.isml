@@ -1,0 +1,32 @@
+<isdecorate template="common/layout/page">
+
+    <div class="hero slant-down error-hero">
+        <h1 class="page-title">
+            <isprint value="${Resource.msg('heading.error.general','error',null)}" />
+        </h1>
+    </div>
+
+    <div class="container error-page-content">
+        <h2 class='text-center error-message'>${pdict.message}</h2>
+        <isif condition="${pdict.showError}">
+            <div class="text-center">
+                <p class=" error-text">
+                    <isprint value=${pdict.error.errorText} encoding="htmlcontent" />
+                </p>
+                <p class=" error-text">
+                    <isif condition="${pdict.error.controllerName}">
+                        <isprint value="${Resource.msg('heading.error.controller','error',null)}" />
+                        <isprint value="${pdict.error.controllerName}" />
+                    </isif>
+                </p>
+            </div>
+        </isif>
+        <div class="row">
+            <div class="col-12 text-center">
+                <a href="${URLUtils.url('Home-Show')}" class="btn btn-primary btn-block error continue-shopping" role="button" aria-pressed="true">
+                    <isprint value="${Resource.msg('button.continue.shopping','confirmation',null)}" />
+                </a>
+            </div>
+        </div>
+    </div>
+</isdecorate>
