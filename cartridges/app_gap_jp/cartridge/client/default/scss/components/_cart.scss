@@ -470,6 +470,7 @@
                 .shipping-main {
                     display: flex;
                     justify-content: center;
+                    align-items: center;
                 }
 
                 .svg-bg-icon-box {
@@ -483,12 +484,17 @@
                     font-size: rem-calc(14);
                     line-height: rem-calc(20);
                     font-weight: 700;
+                    margin-bottom: 0;
                 }
 
                 .shipping-qualified {
                     display: flex;
                     justify-content: center;
                     margin-left: rem-calc(20);
+                }
+
+                .result-error-show {
+                    margin-top: rem-calc(8);
                 }
 
                 .qualified-text {
