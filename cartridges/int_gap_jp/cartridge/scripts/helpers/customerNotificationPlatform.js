@@ -153,7 +153,7 @@ function getChargesAndPayment(order) {
                 SubTotal: formatUtil.formatMoneyValue(order.merchandizeTotalPrice),
                 TaxTotal: formatUtil.formatMoneyValue(order.totalTax),
                 Total: formatUtil.formatMoneyValue(order.totalGrossPrice),
-                ShippingHandling: formatUtil.formatMoneyValue(order.shippingTotalGrossPrice),
+                ShippingHandling: formatUtil.formatMoneyValue(order.getAdjustedShippingTotalGrossPrice()),
                 PromoTotal: getPromoTotal(order)
             },
             PaymentDetails: {

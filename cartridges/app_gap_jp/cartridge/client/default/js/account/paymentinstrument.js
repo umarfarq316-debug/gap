@@ -5,6 +5,7 @@ var cleave = require("../components/cleave");
 var toolTip = require("../components/toolTip");
 var scrollAnimate = require("base/components/scrollAnimate");
 var utils = require("../utils");
+var billing = require("../checkout/billing");
 
 var url;
 
@@ -133,12 +134,6 @@ module.exports = {
         });
     },
 
-    handleCreditCardNumber: function () {
-        if ($("#cardNumber").length && $("#cardType").length) {
-            cleave.handleCreditCardNumber("#cardNumber", "#cardType");
-        }
-    },
-
     makeDefault: function () {
         $(document). on("click", ".make-default", function (e) {
             e.preventDefault();
@@ -227,5 +222,8 @@ module.exports = {
 
     initialize: function () {
         toolTip.tooltipFunctionality();
-    }
+    },
+
+    handleCreditCardNumber: billing.handleCreditCardNumber,
+    handleSecurityCodeNumber: billing.handleSecurityCodeNumber
 };

@@ -38,7 +38,7 @@
             <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/>
         </p>
         <div class="info">
-            <isif condition="${pdict.totalShippingCost != 0}">
+            <isif condition="${pdict.order.shippingTotalPrice != 0}">
                 <p class="text-right label-value">
                     <isprint value="${pdict.totalShippingCost}" encoding="off" />
                 </p>

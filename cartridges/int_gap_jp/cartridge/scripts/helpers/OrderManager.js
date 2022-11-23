@@ -489,13 +489,22 @@ OrderManager.prototype = {
                 var shippingLineItems = shipment.getShippingLineItems().toArray();
 
                 for (var shippingLineItem of shippingLineItems) {
+                    var taxableAmount = new Money(0, apiOrder.currencyCode);
+                    var taxAmount = new Money(0, apiOrder.currencyCode);
+                    var grossPrice = shippingLineItem.adjustedGrossPrice;
+
+                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
+                        taxableAmount = shippingLineItem.adjustedNetPrice;
+                        taxAmount = shippingLineItem.tax;
+                    }
+
                     headerTaxes.push({
                         chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
                         chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
                         taxName: thisObj.pricingAttr.TAX_TYPE_VAT,
-                        taxAmount: formatUtil.formatMoneyValue(shippingLineItem.tax),
+                        taxAmount: formatUtil.formatMoneyValue(taxAmount),
                         taxPercentage: 0.00,
-                        taxableAmount: formatUtil.formatMoneyValue(shippingLineItem.adjustedNetPrice)
+                        taxableAmount: formatUtil.formatMoneyValue(taxableAmount)
                     });
                 }
             }

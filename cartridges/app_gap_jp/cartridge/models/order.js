@@ -28,6 +28,7 @@ var RESOURCES = {
 module.exports = function OrderModel(lineItemContainer, options) {
     base.call(this, lineItemContainer, options);
     this.resources = RESOURCES;
+    this.shippingTotalPrice = parseInt(lineItemContainer.adjustedShippingTotalPrice.value, 10);
 
     // Add order token to the order model
     // This is used to safe access the order in the order confirmation page and subsequent actions
