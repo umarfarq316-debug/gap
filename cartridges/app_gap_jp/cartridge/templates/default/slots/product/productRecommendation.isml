@@ -1,8 +1,8 @@
 <isif condition="${slotcontent.content.length > 0}">
     <isset name="slotCustomAttributes" value="${slotcontent.custom}" scope="page" />
     <div class="product-carousel recommendations recently-viewed"
-        data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile : '2.6'}"
-        data-lg-slides="${"carouselSizeDesktop" in slotCustomAttributes ? slotCustomAttributes.carouselSizeDesktop : '5.1'}"
+        data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile.toString() : '2.6'}"
+        data-lg-slides="${"carouselSizeDesktop" in slotCustomAttributes ? slotCustomAttributes.carouselSizeDesktop.toString() : '5.1'}"
     >
         <div class="carousel-heading">
             <div class="carousel-title d-flex justify-content-between align-items-center">
