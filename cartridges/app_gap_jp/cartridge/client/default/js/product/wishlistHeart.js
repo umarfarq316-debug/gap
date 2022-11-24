@@ -45,7 +45,7 @@ function updateWishlistIcon(url, pid) {
 
 module.exports = {
     addToWishlist: function () {
-        $("body").on("click", ".add-to-wish-list", function (e) {
+        $("body").off("click", ".add-to-wish-list").on("click", ".add-to-wish-list", function (e) {
             e.preventDefault();
             var url = $(this).data("href").split("?")[0];
             var pid = $(this).closest(".product").data("pid");

@@ -46,7 +46,7 @@ function updateWishlistIcon(url, className, pid) {
 
 module.exports = {
     addToWishlist: function () {
-        $("body").on("click", ".add-to-wish-list", function (e) {
+        $("body").off("click", ".add-to-wish-list").on("click", ".add-to-wish-list", function (e) {
             e.preventDefault();
             var url = $(this).attr("data-href").split("?")[0];
             var isPDP = $(this).data("is-pdp");

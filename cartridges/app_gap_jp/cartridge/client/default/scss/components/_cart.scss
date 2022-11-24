@@ -570,7 +570,6 @@
 
         .recently-viewed-slider {
             @include media-breakpoint-down(lg) {
-                order: 3;
                 margin-top: 0;
             }
         }
