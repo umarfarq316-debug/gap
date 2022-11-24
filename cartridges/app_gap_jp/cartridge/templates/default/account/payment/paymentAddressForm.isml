@@ -189,7 +189,7 @@
                 data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
                 data-range-error="${Resource.msg('error.message.between10and11', 'forms', null)}"
                 data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}"
-                data-pattern-mismatch="${Resource.msg('error.message.pattern.mismatch','forms',null)}">
+                data-pattern-mismatch="${Resource.msg('error.message.between10and11','forms',null)}">
             <label class="form-control-label" for="phoneNumber">${Resource.msg('field.customer.phone.number','checkout',null)}</label>
             <div class="invalid-feedback" id="phoneInvalidMessage"></div>
         </div>
