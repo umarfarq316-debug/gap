@@ -15,8 +15,8 @@ var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestD
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var Enums = require("*/cartridge/scripts/helpers/enum");
-var object = require("*/cartridge/scripts/util/object");
 var formatUtil = require("*/cartridge/scripts/util/formatting");
+var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 
 // settings
 var countryCode = preferences.getValue("countryCode");
@@ -230,17 +230,17 @@ function getProductLines(order) {
 
             shipmentProductLines.forEach(function (pli) {
                 var lineProduct = pli.product;
-                var variationModel = lineProduct.getVariationModel();
                 var brandCode = brandCodes[lineProduct.brand] || Enums.Brand.BRAND_CODE_DEFAULT;
 
                 var productDescription = lineProduct.shortDescription || lineProduct.longDescription || lineProduct.name;
                 var lineDesc = productDescription ? productDescription.toString().substr(0, 100) : "";
 
-                // Get color value from variation attribute if available or fall backs to custom attribute value
-                var colorAttr = !empty(variationModel) ? variationModel.getSelectedValue(variationModel.getProductVariationAttribute("color")) : null;
-                var colorValue = colorAttr ? colorAttr.displayValue : (object.getAttributeValue(lineProduct, "color") || "");
+                // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
+                var colorValue = productHelper.getProductVariationValue(lineProduct, "color");
+                var sizeValue = productHelper.getProductVariationValue(lineProduct, "size");
+                var size2Value = productHelper.getProductVariationValue(lineProduct, "size2");
 
-                var itemSize = object.getAttributeValue(lineProduct, "gapIncItemSizeDescription") || "";
+                var itemSize = sizeValue + " " + size2Value;
 
                 var priceModel = pli.product.priceModel;
 

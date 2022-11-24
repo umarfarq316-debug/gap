@@ -24,6 +24,7 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var object = require("*/cartridge/scripts/util/object");
 var formatUtil = require("*/cartridge/scripts/util/formatting");
 var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
+var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 
 /**
  * @function getAuthValidationCode
@@ -229,15 +230,15 @@ OrderManager.prototype = {
             var lineProduct = pli.product;
             var variationModel = lineProduct.getVariationModel();
             var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
-            var lineStyleNumber = lineProduct.variant ? lineProduct.variationModel.master.ID : pli.productID;
+            var lineStyleNumber = lineProduct.variant ? variationModel.master.ID : pli.productID;
             var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
 
-            // Get color value from variation attribute if availabe or fall backs to custom attribute value
-            var color = !empty(variationModel) ? variationModel.getProductVariationAttribute("color") : null;
-            var colorAttr = !empty(color) ? variationModel.getSelectedValue(color) : null;
-            var colorValue = colorAttr ? colorAttr.displayValue : (object.getAttributeValue(lineProduct, "color") || "");
+            // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
+            var colorValue = productHelper.getProductVariationValue(lineProduct, "color");
+            var sizeValue = productHelper.getProductVariationValue(lineProduct, "size");
+            var size2Value = productHelper.getProductVariationValue(lineProduct, "size2");
 
-            var itemDesc = object.getAttributeValue(lineProduct, "gapIncItemSizeDescription") || "";
+            var itemDesc = sizeValue + " " + size2Value;
 
             return {
                 description: lineDesc,

@@ -6,6 +6,11 @@ var base = module.superModule;
 var Logger = require("dw/system/Logger");
 var Site = require("dw/system/Site");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+
+// pref
+var defaultVariationPref = preferences.getValue("defaultVariationValues");
+var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
 
 base.getCustomAttribute = function (product, attr) {
     if (!empty(product.custom) && product.custom.hasOwnProperty(attr)) { //eslint-disable-line
@@ -187,7 +192,6 @@ base.getAllImages = function (product, type) {
         } else {
             // Else, fallback to alternate images
             var Resource = require("dw/web/Resource");
-            var preferences = require("*/cartridge/scripts/helpers/preference");
             var alternateImages;
 
             var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP") || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
@@ -350,12 +354,9 @@ base.getWishlistProducts = function (req) {
 
 base.sortedVariationAttributes = function (variationAttributes) {
     var Resource = require("dw/web/Resource");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     var variationAttrOrder = preferences.getValue("variationAttrOrder") || Resource.msg("product.variation.attributes.order", "product", null);
     var variationAttrArrayID = variationAttrOrder.split(",");
-    var defaultVariationPref = preferences.getValue("defaultVariationValues");
-    var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
 
     //Filter out 'Not applicable'
     variationAttributes = variationAttributes.filter(function (variationAttribute) {
@@ -393,7 +394,6 @@ base.sortedSwatches = function (swatches) {
 };
 
 base.sortedSizeFiltersOnPLP = function (sizeFilters) {
-    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     var sizeFiltersOrder = preferences.getValue("sizeAttributeOrder") || "";
     var sizeFiltersArray = sizeFiltersOrder.split(",");
@@ -433,6 +433,28 @@ base.generateBrandSpecificProductUrl = function (lineItem) {
     }
 
     return brandUrl;
+};
+
+/**
+ *  @description
+ *  Returns the product variation value for the given attribute
+ *  If the attribute is whitelisted, returns empty string, If the attribute is not whitelisted, returns the variation value
+ *
+ * @param {dw.catalog.Product} product
+ * @param {String} attr
+ * @returns {String} variationValue
+ */
+base.getProductVariationValue = function (product, attr) {
+    var variationModel = product.getVariationModel();
+    var variationAttr = !empty(variationModel) ? variationModel.getProductVariationAttribute(attr) : null;
+    var selectedValueOrNull = !empty(variationAttr) ? variationModel.getSelectedValue(variationAttr) : null;
+    var variationValue = selectedValueOrNull ? selectedValueOrNull.displayValue : (this.getCustomAttribute(product, attr) || "");
+
+    if (!empty(defaultVariationValues) && !empty(defaultVariationValues[attr])) {
+        variationValue = defaultVariationValues[attr].indexOf(variationValue.toLowerCase()) == -1 ? variationValue : "";
+    }
+
+    return variationValue;
 };
 
 module.exports = base;
