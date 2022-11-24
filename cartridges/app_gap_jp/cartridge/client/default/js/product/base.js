@@ -346,7 +346,7 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    $productContainer.find(".marketing-flags").empty()
+    $productContainer.closest(".marketing-flags").empty()
         .html(response.product.marketingFlagsHtml);
 }
 
