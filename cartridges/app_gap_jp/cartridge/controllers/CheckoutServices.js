@@ -42,6 +42,10 @@ server.append("SubmitPayment", function (req, res, next) {
     var billingForm = server.forms.getForm("billing");
     var viewData = res.getViewData();
 
+    if (empty(billingForm.creditCardFields.securityCode.value) && !empty(viewData.paymentInformation) && !empty(viewData.paymentInformation.securityCode.value)) {
+        billingForm.creditCardFields.securityCode.value = viewData.paymentInformation.securityCode.value;
+    }
+
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
     var billingAddress = currentBasket.billingAddress;

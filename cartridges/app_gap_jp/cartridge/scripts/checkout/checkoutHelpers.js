@@ -268,7 +268,6 @@ function placeOrder(order, fraudDetectionStatus) {
  * @returns {string|null} newly stored payment Instrument
  */
 function getRenderedPaymentInstruments(req, accountModel) {
-    var server = require("server");
     var result;
 
     if (req.currentCustomer.raw.authenticated
@@ -281,15 +280,7 @@ function getRenderedPaymentInstruments(req, accountModel) {
         accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
         accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
 
-        var billingForm = server.forms.getForm("billing");
-        billingForm.clear();
-
-        context = {
-            customer: accountModel,
-            forms: {
-                billingForm: billingForm
-            }
-        };
+        context = { customer: accountModel };
 
         result = renderTemplateHelper.getRenderedHtml(
             context,
