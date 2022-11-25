@@ -202,7 +202,7 @@ function handleContents(rootFolder, fileWriter, brand) {
 }
 
 /**
- * Handles the categories as recrusive.
+ * Handles the categories as recursive.
  * @param {dw.catalog.Category} category Current category
  * @param {dw.io.FileWriter} fileWriter
  * @param {String} brand
@@ -213,7 +213,7 @@ function handleCategories(category, fileWriter, brand) {
     for (let i = 0; i < subCategories.length; i++) {
         var subCategory = subCategories[i];
 
-        if (subCategory.online) {
+        if (subCategory.online && (category.ID !== "root" || subCategory.ID === brand)) {
             handleCategories(subCategory, fileWriter, brand);
             processObject(subCategory, fileWriter, brand);
         }
