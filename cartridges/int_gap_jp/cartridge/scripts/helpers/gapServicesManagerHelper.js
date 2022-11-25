@@ -100,6 +100,65 @@ function getLogMessageForCreditCardObj(creditCard) {
 }
 
 /**
+ * Constructs filtered credit card auth object
+ *
+ * @param {Object} authObj
+ * @returns {Object}
+ */
+function getLogMessageForCreditCardAuthObj(authObj) {
+    var creditCardAuthObj = {};
+
+    var auditData = authObj.auditData;
+
+    if (auditData) {
+        creditCardAuthObj["auditData"] = {
+            clientApp: auditData.clientApp,
+            customerId: auditData.customerId,
+            trackingId: auditData.trackingId,
+            userAgent: auditData.userAgent
+        };
+    }
+
+    var header = authObj.header;
+
+    if (header) {
+        creditCardAuthObj["header"] = {
+            brand: header.brand,
+            channel: header.channel,
+            correlationId: header.correlationId,
+            currency: header.currency,
+            marketCode: header.marketCode,
+            orderNumber: header.orderNumber
+        };
+    }
+
+    var payment = authObj.payments && authObj.payments.length > 0 ? authObj.payments[0] : null;
+
+    if (payment) {
+        creditCardAuthObj["payments"] = [
+            {
+                amount: payment.amount,
+                billingAddress: {
+                    addressLine2: payment.billingAddress ? payment.billingAddress.addressLine2 : "",
+                    cityName: payment.billingAddress ? payment.billingAddress.cityName : "",
+                    stateProvinceCode: payment.billingAddress ? payment.billingAddress.stateProvinceCode : "",
+                    stateProvinceName: payment.billingAddress ? payment.billingAddress.stateProvinceName : "",
+                    countryCode: payment.billingAddress ? payment.billingAddress.countryCode : "",
+                    countyName: payment.billingAddress ? payment.billingAddress.countyName : "",
+                    postalCode: payment.billingAddress ? payment.billingAddress.postalCode : "",
+                    isGuest: payment.billingAddress ? payment.billingAddress.isGuest : ""
+                },
+                paymentIdentifier: payment.paymentIdentifier,
+                paymentIdentifierFormat: payment.paymentIdentifierFormat,
+                paymentMode: payment.paymentMode
+            }
+        ];
+    }
+
+    return creditCardAuthObj;
+}
+
+/**
  * Returns stringified credit card object for save credit card service
  *
  * @param {Object} creditCard
@@ -109,6 +168,18 @@ function getLogMessageForSaveCreditCardService(creditCard) {
     var creditCardObj = getLogMessageForCreditCardObj(creditCard);
 
     return JSONHelper.stringify({ creditCard: creditCardObj });
+}
+
+/**
+ * Returns stringified credit card auth object for credit card auth service
+ *
+ * @param {Object} creditCardAuthServiceObj
+ * @returns {String}
+ */
+function getLogMessageForCreditCardAuthService(creditCardAuthServiceObj) {
+    var creditCardAuthObj = getLogMessageForCreditCardAuthObj(creditCardAuthServiceObj);
+
+    return JSONHelper.stringify({ creditCardAuth: creditCardAuthObj });
 }
 
 /**
@@ -194,6 +265,13 @@ function filterLogMessageByService(msg, serviceName) {
                 // Filters request and response object for save credit card service
                 if (!empty(msgObj.lastFourDigits)) {
                     return getLogMessageForSaveCreditCardService(msgObj);
+                }
+
+                break;
+            case APIConstants.CC_AUTH_SERVICE:
+                // Filters request and response object for credit card auth service
+                if (!empty(msgObj.payments)) {
+                    return getLogMessageForCreditCardAuthService(msgObj);
                 }
 
                 break;

@@ -18,7 +18,8 @@
                         </label>
                         <input type="text" class="form-control saved-payment-security-code" id="saved-payment-security-code" maxlength="4"
                             aria-describedby="savedPaymentSecurityCodeInvalidMessage"
-                            placeholder="${Resource.msg('input.security.code.title','creditCard',null)}">
+                            placeholder="${Resource.msg('input.security.code.title','creditCard',null)}"
+                            <isprint value=${pdict.forms.billingForm.creditCardFields.securityCode.attributes} encoding="off"/>>
                         <div class="invalid-feedback" id="savedPaymentSecurityCodeInvalidMessage">
                             <isprint value="${Resource.msg('error.message.security.code.required', 'checkout', null)}" encoding="off" />
                         </div>
