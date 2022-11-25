@@ -756,16 +756,17 @@
                 "folder": "weekly"
             }</preference>
             <preference preference-id="customPriorities">{
-                "category": 0.5,
-                "content": 0.5,
-                "pipeline": 0.5,
-                "product": 0.5,
-                "folder": 0.5
+                "category": 1.0,
+                "content": 1.0,
+                "pipeline": 1.0,
+                "product": 1.0,
+                "folder": 1.0
             }</preference>
             <preference preference-id="customSitemapPipelines">[
-                "Home-Show"
+                "Home-Show",
+                "Login-Show"
             ]</preference>
-            <preference preference-id="linksPerSitemapFile">10000</preference>
+            <preference preference-id="linksPerSitemapFile">50000</preference>
         </development>
         <staging/>
         <production/>
