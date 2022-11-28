@@ -263,7 +263,7 @@ function preparePackages(orderDetails) {
                 item.color = getProductAttributeDescription(lineProduct.itemColorDescription);
                 item.size = getProductAttributeDescription(lineProduct.itemSizeDescription);
                 item.qty = itemDetail.unitStatuses[0].quantity;
-                item.price = getFormattedPrice(lineProduct.pricing.paidPrice);
+                item.price = getFormattedPrice(lineProduct.pricing.currentPrice);
                 item.promotions = [];
                 item.total = getFormattedPrice(lineProduct.pricing.paidPrice);
                 item.rawPriceValue = lineProduct.pricing.paidPrice;
