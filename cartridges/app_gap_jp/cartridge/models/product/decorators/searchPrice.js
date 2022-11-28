@@ -4,7 +4,6 @@
 var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 var DefaultPrice = require("*/cartridge/models/price/default");
 var RangePrice = require("*/cartridge/models/price/range");
-var BrandHelper = require("*/cartridge/scripts/helpers/brand");
 var Resource = require("dw/web/Resource");
 
 module.exports = function (object, searchHit, activePromotions, getSearchHit) {
@@ -12,12 +11,11 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
         enumerable: true,
         value: (function () {
             var searchHitPrice = searchHit.hitType !== "master"? searchHit.firstRepresentedProduct ? searchHit.firstRepresentedProduct.priceModel : searchHit.product.priceModel : searchHit.product.priceModel;
-            var activeBrand = BrandHelper.getActiveBrandId().toLowerCase();
             var salePrice = { minPrice: searchHitPrice.minPrice, maxPrice: searchHitPrice.maxPrice };
             // check if the price definition is coming from the salespricebook
-            if (!empty(searchHitPrice.priceInfo) && searchHitPrice.priceInfo.priceBook.ID == Resource.msgf("sales.price.book", "common", null, activeBrand)) {
-                var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(searchHitPrice, activeBrand);
-                var fromMarkdownPricebook = pricingHelper.fromMarkdownPricebook(searchHitPrice, activeBrand);
+            if (!empty(searchHitPrice.priceInfo) && (searchHitPrice.priceInfo.priceBook.ID == Resource.msgf("sales.price.book.gap", "common", null) || Resource.msgf("sales.price.book.br", "common", null))) {
+                var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(searchHitPrice);
+                var fromMarkdownPricebook = pricingHelper.fromMarkdownPricebook(searchHitPrice);
             }
             var promotions = pricingHelper.getPromotions(searchHit, activePromotions);
             var promotionPriceAvailable = false;

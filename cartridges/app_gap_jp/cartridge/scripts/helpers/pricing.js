@@ -64,15 +64,17 @@ base.getListPrices = function (hit, hitPrice, getSearchHit) {
 
 
 // Check if the price definition matches of the markdown Pricebook
-base.fromMarkdownPricebook = function (hit, activeBrand) {
-    var markdownPrice = hit.getPriceBookPrice(Resource.msgf("markdown.price.book", "common", null, activeBrand));
+base.fromMarkdownPricebook = function (hit) {
+    var markdownPrice = hit.getPriceBookPrice(Resource.msgf("markdown.price.book.gap", "common", null)).value == 0 ?
+        hit.getPriceBookPrice(Resource.msgf("markdown.price.book.br", "common", null)) : hit.getPriceBookPrice(Resource.msgf("markdown.price.book.gap", "common", null));
 
     return markdownPrice && markdownPrice.value == hit.minPrice.value ? true : false;
 };
 
 // Check if the price definition matches of the promotion Pricebook
-base.fromPromotionPricebook = function (hit, activeBrand) {
-    var promoPricebookPrice = hit.getPriceBookPrice(Resource.msgf("promotion.price.book", "common", null, activeBrand));
+base.fromPromotionPricebook = function (hit) {
+    var promoPricebookPrice = hit.getPriceBookPrice(Resource.msgf("promotion.price.book.gap", "common", null)).value == 0 ?
+        hit.getPriceBookPrice(Resource.msgf("promotion.price.book.br", "common", null)) : hit.getPriceBookPrice(Resource.msgf("promotion.price.book.gap", "common", null));
 
     return promoPricebookPrice && promoPricebookPrice.value == hit.minPrice.value ? true : false;
 
