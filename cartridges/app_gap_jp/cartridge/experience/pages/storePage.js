@@ -3,6 +3,7 @@
 var Template = require("dw/util/Template");
 var HashMap = require("dw/util/HashMap");
 var PageRenderHelper = require("*/cartridge/experience/utilities/PageRenderHelper.js");
+var URLUtils = require("dw/web/URLUtils");
 
 /**
  * Render logic for the storepage.
@@ -37,6 +38,7 @@ module.exports.render = function (context, modelIn) {
     }
 
     model.CurrentPageMetaData = PageRenderHelper.getPageMetaData(page);
+    model.canonicalUrl = model.isHome ?  URLUtils.https("Home-Show").toString() : URLUtils.https(action).toString();
 
     // no pagecache setting here, this is dynamically determined by the components used within the page
 
