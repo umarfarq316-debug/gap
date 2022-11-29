@@ -193,9 +193,10 @@
                         placeholder="${pdict.addressForm.phone.label}"
                         autocomplete="tel"
                         data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.between10and11', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.between10and14', 'forms', null)}"
                         data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}"
-                        data-pattern-mismatch="${Resource.msg('error.message.between10and11','forms',null)}">
+                        data-custom-error="${Resource.msg('error.message.hyphennotallowed', 'forms', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.message.between10and14','forms',null)}">
                     <label class="form-control-label" for="phone">
                         <isprint value="${pdict.addressForm.phone.label}" encoding="off" />
                     </label>

@@ -70,6 +70,25 @@ function checkValid(form) {
     return valid;
 }
 
+
+// validates the phone number and truncates the hyphens if there is nay
+function validatePhoneNumber(el) {
+    if ($(el).val().indexOf("-") != -1) {
+        var phoneNumber = $(el).val().replace(/-/g, "");
+        $(el).val(phoneNumber);
+
+        // custom error message
+        $(el).addClass("is-invalid");
+        $(el).parents(".form-group")
+            .find(".invalid-feedback")
+            .text($(el).data("custom-error"));
+
+        return false;
+    }
+
+    return true;
+}
+
 module.exports = {
     invalid: function () {
         $("form input, form select, form textarea").on("invalid", function (e) {
@@ -78,6 +97,10 @@ module.exports = {
             if (!e.originalEvent) {
                 this.setCustomValidity("");
                 $(this).siblings(".invalid-feedback").text("");
+            }
+
+            if ($(this).is("[name$=\"_phone\"]") && !validatePhoneNumber(this)) {
+                return;
             }
 
             if (!this.validity.valid) {
@@ -116,6 +139,11 @@ module.exports = {
                 $(this).removeClass("is-invalid");
                 $(this).parents(".form-group").find(".invalid-feedback").text("");
             }
+
+            if ($(this).is("[name$=\"_phone\"]") && validatePhoneNumber(this)) {
+                return;
+            }
+
             if (account && $(this).hasClass("has-password-rules")) {
 
                 account.validatePasswordRules(this);
@@ -160,7 +188,7 @@ module.exports = {
                 $(".submit-shipping").removeAttr("disabled");
             } else if ($(this).attr("id") === "dwfrm_billing") {
                 $(".submit-payment").removeAttr("disabled");
-            } 
+            }
         });
         $("form").on("invalid", function () {
             $(this).find("[type='submit']").attr("disabled", true);
