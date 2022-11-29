@@ -723,7 +723,7 @@
                         },
                         {
                                 "url": "yahoo.co.jp",
-                                "code": "GOGONS1"
+                                "code": "GOYSNS1"
                         }
                 ],
                 "br": [{
@@ -744,7 +744,7 @@
                         },
                         {
                                 "url": "yahoo.co.jp",
-                                "code": "BRGONS1"
+                                "code": "BRYSNS1"
                         }
                 ]
             }</preference>
