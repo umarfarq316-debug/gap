@@ -7,6 +7,27 @@
         <processor-id>GAPTECH_CREDIT_CARD</processor-id>
     </payment-method>
 
+    <payment-card card-type="Discover">
+        <name xml:lang="x-default">Discover</name>
+        <enabled-flag>true</enabled-flag>
+        <card-number-settings>
+            <enable-checksum-verification>true</enable-checksum-verification>
+            <number-length>
+                <length>16</length>
+            </number-length>
+            <number-prefix>
+                <prefix>6011</prefix>
+                <prefix>622126-622925</prefix>
+                <prefix>644-649</prefix>
+                <prefix>65</prefix>
+            </number-prefix>
+        </card-number-settings>
+        <security-code-length>3</security-code-length>
+        <custom-attributes>
+            <custom-attribute attribute-id="gapTechID">DISCOVER</custom-attribute>
+        </custom-attributes>
+    </payment-card>
+
     <payment-card card-type="Visa">
         <name xml:lang="x-default">Visa</name>
         <enabled-flag>true</enabled-flag>
@@ -74,9 +95,9 @@
             </number-length>
             <number-prefix>
                 <prefix>300-305</prefix>
-                <prefix>38-39</prefix>
                 <prefix>309</prefix>
                 <prefix>36</prefix>
+                <prefix>38-39</prefix>
             </number-prefix>
         </card-number-settings>
         <security-code-length>3</security-code-length>
@@ -91,8 +112,8 @@
         <card-number-settings>
             <enable-checksum-verification>true</enable-checksum-verification>
             <number-length>
-                <length>16</length>
                 <length>15</length>
+                <length>16</length>
             </number-length>
             <number-prefix>
                 <prefix>3528-3589</prefix>
