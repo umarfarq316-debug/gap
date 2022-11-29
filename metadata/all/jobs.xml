@@ -629,6 +629,19 @@
                     <parameter name="IsDisabled">false</parameter>
                 </parameters>
             </step>
+            <step step-id="DownloadCategoryUnAssignationChanges" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description>Download the latest GAP Storefront Catalog Category UnAssignation changes from gaptech sftp location with a private key</description>
+                <parameters>
+                    <parameter name="ServiceID">gaptech.sftp</parameter>
+                    <parameter name="KeyAlias">sftp.gap.com</parameter>
+                    <parameter name="FilePattern">Product_Category_Listing*.*</parameter>
+                    <parameter name="SourceFolder">/outbound/Category_Updates</parameter>
+                    <parameter name="TargetFolder">import/staging/category-unassign</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                    <parameter name="IsDisabled">false</parameter>
+                </parameters>
+            </step>
         </flow>
         <flow>
             <context site-id="ShopJP"/>
@@ -641,11 +654,51 @@
                     <parameter name="RemoveArchivesAfterCompletion">true</parameter>
                     <parameter name="UseArchiveNameAsFolder">true</parameter>
                     <parameter name="NoFileFoundStatus">OK</parameter>
+                    <parameter name="IsDisabled">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="UnzipCategoryUnAssignationsArchives" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
+                <description>Unzip Compressed Archives</description>
+                <parameters>
+                    <parameter name="SourceFolder">import/staging/category-unassign</parameter>
+                    <parameter name="FilePattern">.*\.zip</parameter>
+                    <parameter name="TargetFolder">import/staging/category-unassign</parameter>
+                    <parameter name="RemoveArchivesAfterCompletion">true</parameter>
+                    <parameter name="UseArchiveNameAsFolder">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                    <parameter name="IsDisabled">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="PrepareCategoryUnAssignationChanges" type="custom.UnAssignProductsFromCategories" enforce-restart="false">
+                <description>Read Categories IDs from CSV and writes XML file for import in Delete Mode</description>
+                <parameters>
+                    <parameter name="CatalogID">gap-storefront-catalog-jp</parameter>
+                    <parameter name="SourceFolder">/src/import/staging/category-unassign</parameter>
+                    <parameter name="FilePattern">Product_Category_Listing*.*</parameter>
+                    <parameter name="OutputFolder">/src/import/staging/category-unassign</parameter>
+                    <parameter name="OutputFileName">Product_Category_UnAssignation_Listing_</parameter>
+                    <parameter name="Archive">true</parameter>
+                    <parameter name="DisableStep">false</parameter>
                 </parameters>
             </step>
         </flow>
         <flow>
             <context site-id="Sites"/>
+            <step step-id="ImportCategoryUnAssignationChanges" type="ImportCatalog" enforce-restart="false">
+                <description>Import latest catalog category un-assignation changes</description>
+                <parameters>
+                    <parameter name="WorkingFolder">import/staging/category-unassign</parameter>
+                    <parameter name="FileNamePattern">Product_Category_UnAssignation_Listing*.*</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Delete</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/staging/category-unassign</parameter>
+                </parameters>
+            </step>
             <step step-id="ImportCategoryChanges" type="ImportCatalog" enforce-restart="false">
                 <description>Import latest catalog category changes</description>
                 <parameters>
@@ -656,18 +709,6 @@
                     <parameter name="ImportFailedHandling">WARN</parameter>
                     <parameter name="AfterImportFileHandling">Archive</parameter>
                     <parameter name="ArchiveFolder">archive/staging/category</parameter>
-                </parameters>
-            </step>
-        </flow>
-        <flow>
-            <context site-id="ShopJP"/>
-            <step step-id="Search Reindex" type="SearchReindex" enforce-restart="false">
-                <description>Search Reindex for Product related indexes</description>
-                <parameters>
-                    <parameter name="Product related search indexes">true</parameter>
-                    <parameter name="Active data search index">false</parameter>
-                    <parameter name="Content search index">false</parameter>
-                    <parameter name="Indexer Type">Full Index Rebuild</parameter>
                 </parameters>
             </step>
         </flow>
