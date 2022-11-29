@@ -143,7 +143,7 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
         promotionPriceAvailable = true;
     }
 
-    if (!fromMarkdownPricebook && !fromPromotionPricebook) {
+    if (!fromMarkdownPricebook && !fromPromotionPricebook && promotionPrice.value == 0) {
         salesPrice = listPrice;
     }
 

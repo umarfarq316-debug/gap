@@ -5,8 +5,9 @@ var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 var DefaultPrice = require("*/cartridge/models/price/default");
 var RangePrice = require("*/cartridge/models/price/range");
 var Resource = require("dw/web/Resource");
+var PromotionMgr = require("dw/campaign/PromotionMgr");
 
-module.exports = function (object, searchHit, activePromotions, getSearchHit) {
+module.exports = function (object, searchHit, activePromotions, getSearchHit, apiProduct) {
     Object.defineProperty(object, "price", {
         enumerable: true,
         value: (function () {
@@ -17,7 +18,7 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
                 var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(searchHitPrice);
                 var fromMarkdownPricebook = pricingHelper.fromMarkdownPricebook(searchHitPrice);
             }
-            var promotions = pricingHelper.getPromotions(searchHit, activePromotions);
+            var promotions = PromotionMgr.activeCustomerPromotions.getProductPromotions(apiProduct);
             var promotionPriceAvailable = false;
             // work as promotion when price is coming from promo price book
             if (promotions.getLength() > 0 || fromPromotionPricebook) {
