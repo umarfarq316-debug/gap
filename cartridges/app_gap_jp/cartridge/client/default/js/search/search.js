@@ -20,6 +20,14 @@ function updateDom($results, selector) {
     $(selector).empty().html($updates.html());
 }
 
+// updates the sorting selector with custom UI
+function updateSortingSelector() {
+    $(".form-custom-select").each(function () {
+        $(this).wrap("<span class='custom-select-wrapper'></span>");
+        $(this).after("<span class='selected'>" + $(this).find(":selected").text() + "</span>");
+    });
+}
+
 /**
  * Keep refinement panes expanded/collapsed after Ajax refresh
  *
@@ -140,7 +148,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             showOrHideResetLink($url, plpResetLink);
             parseResults(response, updateRefinementBarOnly);
             initPriceFilterSlider();
-            $.spinner().stop();
+            updateSortingSelector();
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
             if (updateRefinementBarOnly) {
@@ -148,6 +156,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             }
             lazyInstance.update();
             $(document).trigger("utag:afterRefinementsSelected");
+            $.spinner().stop();
         },
         error: function () {
             $.spinner().stop();
