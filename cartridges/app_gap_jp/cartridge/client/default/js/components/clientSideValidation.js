@@ -72,21 +72,11 @@ function checkValid(form) {
 
 
 // validates the phone number and truncates the hyphens if there is nay
-function validatePhoneNumber(el) {
+function formatPhoneNumber(el) {
     if ($(el).val().indexOf("-") != -1) {
         var phoneNumber = $(el).val().replace(/-/g, "");
         $(el).val(phoneNumber);
-
-        // custom error message
-        $(el).addClass("is-invalid");
-        $(el).parents(".form-group")
-            .find(".invalid-feedback")
-            .text($(el).data("custom-error"));
-
-        return false;
     }
-
-    return true;
 }
 
 module.exports = {
@@ -99,8 +89,8 @@ module.exports = {
                 $(this).siblings(".invalid-feedback").text("");
             }
 
-            if ($(this).is("[name$=\"_phone\"]") && !validatePhoneNumber(this)) {
-                return;
+            if ($(this).is("[name$=\"_phone\"]")) {
+                formatPhoneNumber(this);
             }
 
             if (!this.validity.valid) {
@@ -140,8 +130,8 @@ module.exports = {
                 $(this).parents(".form-group").find(".invalid-feedback").text("");
             }
 
-            if ($(this).is("[name$=\"_phone\"]") && validatePhoneNumber(this)) {
-                return;
+            if ($(this).is("[name$=\"_phone\"]")) {
+                formatPhoneNumber(this);
             }
 
             if (account && $(this).hasClass("has-password-rules")) {
