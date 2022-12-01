@@ -301,6 +301,10 @@ footer {
 
     &.show-top {
         bottom: 9rem;
+
+        @include media-breakpoint-down(lg) {
+            bottom: 14rem;
+        }
     }
 }
 
