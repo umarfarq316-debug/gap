@@ -459,5 +459,22 @@ module.exports = {
 
             window.utag.view(viewData);
         });
+    },
+
+    checkout: function () {
+        $(document).on("utag:checkout", function (event, data) {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var pageNameChunks = utagData.page_name.split(":");
+            pageNameChunks.pop();
+
+            pageNameChunks.push(data.checkoutStage);
+            utagData.page_name = pageNameChunks.join(":");
+
+            window.utag.view(utagData);
+        });
     }
 };

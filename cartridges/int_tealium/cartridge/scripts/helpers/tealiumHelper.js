@@ -541,7 +541,7 @@ function buildDataLayer(httpParameterMap) {
             order = OrderMgr.getOrder(httpParameterMap.orderno.value);
             productLineItems = order.getProductLineItems();
 
-            dl.page_name = dl.page_name + ":" + dl.page_type;
+            dl.page_name = dl.page_name = Resource.msgf("tealium.pagename.checkout.step.confirmation", "common", null, brandCode);
             dl.channel = brandCode + ":" + dl.page_type;
             dl.bopis_enabled = "false";
             dl.bopis_order_type = "shipitemsOnly";
@@ -597,10 +597,11 @@ function buildDataLayer(httpParameterMap) {
             }
 
             if (dl.page_type == "Checkout") {
+                var checkoutStep = httpParameterMap.checkoutstep.value;
                 dl.channel = brandCode + ":checkout";
-                dl.page_name = dl.page_name + ":" + dl.page_type;
+                dl.page_name = Resource.msgf("tealium.pagename.checkout.step." + checkoutStep, "common", null, brandCode);
 
-                if (httpParameterMap.checkoutstep.value == "shipping") {
+                if (checkoutStep == "shipping") {
                     dl.event_name = "checkout";
                 }
             }

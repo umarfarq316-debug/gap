@@ -47,6 +47,13 @@ var address = require("../components/address");
             giftCode: {}
         };
 
+        var tealiumModules = [
+            "signIn",
+            "shipping",
+            "billing",
+            "orderPlacement"
+        ];
+
         //
         // The different states/stages of checkout
         //
@@ -624,6 +631,11 @@ var address = require("../components/address");
                     if (bPushState) {
                         updateUrl(members.currentStage);
                     }
+
+                    // push tealium view data to data layer on each checkout stage updates
+                    $(document).trigger("utag:checkout", {
+                        checkoutStage: tealiumModules[members.currentStage]
+                    });
                 }
 
                 // Set the next stage on the DOM
@@ -657,6 +669,11 @@ var address = require("../components/address");
                 members.currentStage = checkoutStages.indexOf(stageName);
                 updateUrl(members.currentStage);
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
+
+                // push tealium view data to data layer while editing a specific checkout step
+                $(document).trigger("utag:checkout", {
+                    checkoutStage: tealiumModules[members.currentStage]
+                });
             }
         };
 
