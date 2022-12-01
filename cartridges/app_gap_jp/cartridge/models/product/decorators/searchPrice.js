@@ -5,9 +5,8 @@ var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 var DefaultPrice = require("*/cartridge/models/price/default");
 var RangePrice = require("*/cartridge/models/price/range");
 var Resource = require("dw/web/Resource");
-var PromotionMgr = require("dw/campaign/PromotionMgr");
 
-module.exports = function (object, searchHit, activePromotions, getSearchHit, apiProduct) {
+module.exports = function (object, searchHit, activePromotions, getSearchHit) {
     Object.defineProperty(object, "price", {
         enumerable: true,
         value: (function () {
@@ -18,16 +17,10 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit, ap
                 var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(searchHitPrice);
                 var fromMarkdownPricebook = pricingHelper.fromMarkdownPricebook(searchHitPrice);
             }
-            var promotions = PromotionMgr.activeCustomerPromotions.getProductPromotions(apiProduct);
             var promotionPriceAvailable = false;
             // work as promotion when price is coming from promo price book
-            if (promotions.getLength() > 0 || fromPromotionPricebook) {
-                var promotionalPrice = pricingHelper.getPromotionPrice(searchHit.firstRepresentedProduct, promotions);
-                promotionalPrice = !promotionalPrice.available && fromPromotionPricebook ?  salePrice.minPrice : promotionalPrice ;
-                if (promotionalPrice && promotionalPrice.available) {
-                    salePrice = { minPrice: promotionalPrice, maxPrice: promotionalPrice };
-                    promotionPriceAvailable = true;
-                }
+            if (fromPromotionPricebook) {
+                promotionPriceAvailable = true;
             }
             var listPrice = pricingHelper.getListPrices(searchHit, searchHitPrice, getSearchHit);
             if (!promotionPriceAvailable && !fromPromotionPricebook && !fromMarkdownPricebook) {

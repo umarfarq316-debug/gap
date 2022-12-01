@@ -75,6 +75,11 @@ base.fromMarkdownPricebook = function (hit) {
 base.fromPromotionPricebook = function (hit) {
     var promoPricebookPrice = hit.getPriceBookPrice(Resource.msgf("promotion.price.book.gap", "common", null)).value == 0 ?
         hit.getPriceBookPrice(Resource.msgf("promotion.price.book.br", "common", null)) : hit.getPriceBookPrice(Resource.msgf("promotion.price.book.gap", "common", null));
+    var markdownPrice = hit.getPriceBookPrice(Resource.msgf("markdown.price.book.gap", "common", null)).value == 0 ?
+        hit.getPriceBookPrice(Resource.msgf("markdown.price.book.br", "common", null)) : hit.getPriceBookPrice(Resource.msgf("markdown.price.book.gap", "common", null));
+    if (promoPricebookPrice.value == markdownPrice.value) {
+        return false;
+    }
 
     return promoPricebookPrice && promoPricebookPrice.value == hit.minPrice.value ? true : false;
 
