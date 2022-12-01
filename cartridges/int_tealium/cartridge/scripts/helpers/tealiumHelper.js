@@ -546,6 +546,7 @@ function buildDataLayer(httpParameterMap) {
             dl.channel = brandCode + ":" + dl.page_type;
             dl.bopis_enabled = "false";
             dl.bopis_order_type = "shipitemsOnly";
+            dl.checkout_brand = brandPreferences["entry_brand"];
 
             dl.checkout_type = "Undecided"; // Used for checkout login/register page
             if (customer != null && (customer.authenticated || customer.externallyAuthenticated)) {
