@@ -17,6 +17,20 @@
         </div>
     </div>
 
+    <!--- Order Discount --->
+    <div class="row order-discount <isif condition="${pdict.totals.orderLevelDiscountTotal.value === 0}">hide-order-discount</isif>">
+        <div class="col-8">
+            <p>
+                <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on" />
+            </p>
+        </div>
+        <span class="col-4 text-color-red">
+            <p class="text-right order-discount-total">
+                <isprint value="${pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" />
+            </p>
+        </span>
+    </div>
+
     <!--- Shipping Discount --->
     <div class="row shipping-discount <isif condition="${pdict.totals && pdict.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
         <div class="col-6">

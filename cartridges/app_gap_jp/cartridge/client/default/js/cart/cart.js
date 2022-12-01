@@ -79,7 +79,7 @@ function updateCartTotals(data) {
         $(".order-discount-total").empty()
             .append("- " + data.totals.orderLevelDiscountTotal.formatted);
     } else {
-        $(".order-discount").addClass("hide-order-discount");
+        $(".order-discount-total").empty();
     }
 
     var shippingTotal = parseInt(data.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10);
