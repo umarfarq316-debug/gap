@@ -460,6 +460,15 @@
 
     @include media-breakpoint-up(md) {
         margin-bottom: rem-calc(24);
+
+        &::-webkit-scrollbar {
+            height: 0.3rem;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $bright-gray;
+            border-radius: rem-calc(100);
+        }
     }
 
     .chart-column {
