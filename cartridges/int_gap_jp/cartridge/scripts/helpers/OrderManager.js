@@ -449,8 +449,8 @@ OrderManager.prototype = {
                 lineCharge.chargeCategory = chargeCategory;
                 lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
                 lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-                lineCharge.chargeDesc = !empty(promotionDescription) && !empty(promotionDescription.markup)
-                                && promotionDescription.markup.length > 200 ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup;
+                lineCharge.chargeDesc = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
+                    ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
                 lineCharge.awardId = awardId;
                 lineCharge.chargePerUnit = Math.abs(lineChargePerUnit.value);
                 lineCharge.discountType = discountType;
