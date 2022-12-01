@@ -6638,6 +6638,19 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <!-- fullstory script -->
+            <attribute-definition attribute-id="fullStoryScriptEnabled">
+                <display-name xml:lang="x-default">Tealium Cookie Sync Headers Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="fullStoryScriptSettings">
+                <display-name xml:lang="x-default">Brand Specific Full Story Script Org ID</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6802,6 +6815,11 @@
             <attribute-group group-id="Pixlee">
                 <display-name xml:lang="x-default">Pixlee Configurations</display-name>
                 <attribute attribute-id="pixleeConfiguration"/>
+            </attribute-group>
+            <attribute-group group-id="FullStory">
+                <display-name xml:lang="x-default">FullStory Script Configurations</display-name>
+                <attribute attribute-id="fullStoryScriptEnabled"/>
+                <attribute attribute-id="fullStoryScriptSettings"/>
             </attribute-group>
             <attribute-group group-id="Sitemap">
                 <display-name xml:lang="x-default">Sitemap</display-name>

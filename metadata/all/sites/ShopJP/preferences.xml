@@ -767,6 +767,15 @@
                 "Login-Show"
             ]</preference>
             <preference preference-id="linksPerSitemapFile">50000</preference>
+            <preference preference-id="fullStoryScriptSettings">{
+                "gap": {
+                    "org_id": "o-1E4WM0-na1"
+                },
+                "br": {
+                    "org_id": "o-1E4WM0-na1"
+                }
+            }</preference>
+            <preference preference-id="fullStoryScriptEnabled">false</preference>
         </development>
         <staging/>
         <production/>

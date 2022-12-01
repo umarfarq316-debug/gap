@@ -77,3 +77,6 @@
             "error_message", (pdict.tealiumErrorMessage ? pdict.tealiumErrorMessage : "")
             )}"/>
 </isif>
+
+<iscomment> fullstory debugging script </iscomment>
+<isinclude template="components/fullstoryScript" />

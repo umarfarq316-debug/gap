@@ -19,3 +19,6 @@
             "checkoutstep", (pdict.currentStage ? pdict.currentStage : "")
             )}"/>
 </isif>
+
+<iscomment> fullstory debugging script </iscomment>
+<isinclude template="components/fullstoryScript" />
