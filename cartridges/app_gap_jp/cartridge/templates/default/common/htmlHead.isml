@@ -14,7 +14,7 @@
     </title>
 <iselse>
     <title>
-       <isprint value="${pdict.CurrentPageMetaData.title ? pdict.CurrentPageMetaData.title : Resource.msg('global.page.title','common',null)}" encoding="htmlcontent" />
+        <isprint value="${pdict.CurrentPageMetaData.title ? pdict.CurrentPageMetaData.title : Resource.msg('global.page.title','common',null)}" encoding="htmlcontent" />
     </title>
 </isif>
 
