@@ -22,8 +22,9 @@ module.exports.render = function (context, modelIn) {
     model.content = context.content;
 
     var content = context.content;
+    var categoryId = null;
     if (content.category) {
-        var categoryId = content.category.ID;
+        categoryId = content.category.ID;
 
         var ProductSearchModel = require("dw/catalog/ProductSearchModel");
         var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
@@ -46,6 +47,7 @@ module.exports.render = function (context, modelIn) {
 
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
+    model.cgid = categoryId;
 
     if (PageRenderHelper.isInEditMode()) {
         var HookManager = require("dw/system/HookMgr");

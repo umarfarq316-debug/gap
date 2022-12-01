@@ -407,10 +407,9 @@ function buildDataLayer(httpParameterMap) {
             dl_locale = r_locale;
         }
 
-        var entryBrand = cookieUtil.getCookie("entry_brand");
-        if (empty(cookieUtil.getCookie("entry_brand"))) {
-            entryBrand = { value: brandPreferences["entry_brand"]};
-            cookieUtil.setCookie({name: "entry_brand", value: entryBrand.value});
+        if (empty(session.custom.entryBrand) || empty(request.httpReferer)) {
+            var brandValue = brandPreferences["entry_brand"];
+            session.custom.entryBrand = brandValue;
         }
 
         var shopperID = cookieUtil.getCookie("unknownShopperId");
@@ -420,7 +419,7 @@ function buildDataLayer(httpParameterMap) {
         }
 
         dl.locale = dl_locale;
-        dl.entry_brand = entryBrand.value;
+        dl.entry_brand = session.custom.entryBrand;
         dl.unknown_shopper_id = shopperID.value;
 
         //ABseg

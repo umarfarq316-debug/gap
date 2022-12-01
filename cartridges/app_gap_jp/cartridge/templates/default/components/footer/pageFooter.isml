@@ -64,6 +64,7 @@
 </button>
 
 <isif condition="${require("*/cartridge/scripts/helpers/preference").getValue('tealium_enabled_flag')}">
+    <isset name="categoryID" value="${pdict.cgid || request.httpParameterMap.cgid.stringValue}" scope="page" />
     <isinclude url="${URLUtils.url("Tealium_utag-RenderTealium",
             "title", request.pageMetaData.title,
             "pagecontexttype", ("pageContext" in this && !empty(pageContext)) ? "" + pageContext.type : null,
@@ -71,7 +72,7 @@
             "searchterm", request.httpParameterMap.q.stringValue,
             "searchresultscount", (!empty(pdict.productSearch) ? "" + pdict.productSearch.count : null),
             "productid", (!empty(pdict.product) && !empty(pdict.product.id) ? "" + pdict.product.id : null),
-            "pagecgid", request.httpParameterMap.cgid.stringValue ? StringUtils.encodeString(request.httpParameterMap.cgid.stringValue, StringUtils.ENCODE_TYPE_HTML) : "",
+            "pagecgid", !empty(categoryID) ? StringUtils.encodeString(categoryID, StringUtils.ENCODE_TYPE_HTML) : "",
             "orderno", (!empty(pdict.order) ? pdict.order.orderNumber : null),
             "paymenttype", ((!empty(pdict.order) && !empty(pdict.order.billing) && !empty(pdict.order.billing.payment) && !empty(pdict.order.billing.payment.selectedPaymentInstruments)) ? pdict.order.billing.payment.selectedPaymentInstruments[0].type.toLowerCase() : null),
             "error_message", (pdict.tealiumErrorMessage ? pdict.tealiumErrorMessage : "")
