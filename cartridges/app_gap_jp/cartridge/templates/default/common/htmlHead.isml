@@ -12,15 +12,9 @@
     <title>
         <isprint value="${pdict.tzaAttributes.metaTitle}" encoding="htmlcontent" />
     </title>
-<iselseif condition="${System.getInstanceType() != System.PRODUCTION_SYSTEM}">
-    <title>
-        ${pdict.CurrentPageMetaData.title} |
-        ${Resource.msg('global.site.name', 'version', null)} |
-        ${Resource.msg('global.version.number', 'version', null)}
-    </title>
 <iselse>
     <title>
-        <isprint value="${pdict.CurrentPageMetaData.title}" encoding="htmlcontent" />
+       <isprint value="${pdict.CurrentPageMetaData.title ? pdict.CurrentPageMetaData.title : Resource.msg('global.page.title','common',null)}" encoding="htmlcontent" />
     </title>
 </isif>
 
@@ -28,7 +22,7 @@
 <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.metaDescription)}">
     <meta name="description" content="<isprint value="${pdict.tzaAttributes.metaDescription}" encoding="htmldoublequote" />" />
 <iselse>
-    <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.storename','common',null)}"/>
+    <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.page.description','common',null)}"/>
 </isif>
 
 <meta name="keywords" content="${pdict.CurrentPageMetaData.keywords ? pdict.CurrentPageMetaData.keywords : pdict.CurrentPageMetaData.title}"/>
