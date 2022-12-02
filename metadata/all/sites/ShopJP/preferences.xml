@@ -356,6 +356,10 @@
             }</preference>
             <preference preference-id="brandSpecificPreferences">{
                 "gap": {
+                   "contactUsConfigs": {
+                        "folderID": "customerServiceContentGap",
+                        "contactID": "contact-us-section-gap"
+                    },
                     "membershipLink": {
                         "url": "https://i.gap.co.jp/pc/index.php?lpc=2",
                         "text": "GAP Membership"
@@ -367,6 +371,10 @@
                     "newsLink": "https://gapnews.jp/"
                 },
                 "br": {
+                    "contactUsConfigs": {
+                        "folderID": "customerServiceContentBr",
+                        "contactID": "contact-us-section-br"
+                    },
                     "membershipLink": {
                         "url": "https://myrepublic.jp/pc/index.php?cmd=MYP001PC",
                         "text": "My Republic | Banana Republic"

@@ -4563,7 +4563,7 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
 		&lt;/h6&gt;&#13;
 		&lt;div class="collapse" id="links"&gt;&#13;
 			&lt;ul&gt;&#13;
-				&lt;li title="Customer service"&gt;&lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentBr', 'cid', 'contact-us-section-br')$"&gt;カスタマーサービス&lt;/a&gt;&#13;
+				&lt;li title="Customer service"&gt;&lt;a href="$url('CustomerService-HelpPage')$"&gt;カスタマーサービス&lt;/a&gt;&#13;
 &#13;
 				&lt;/li&gt;&#13;
 				&lt;li title="Shipping and delivery"&gt;&lt;a href=""&gt;配送とお届け&lt;/a&gt;&#13;

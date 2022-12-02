@@ -21,9 +21,14 @@ var Logger = require("dw/system/Logger");
  * @param {serverfunction} - get
  */
 server.get("HelpPage", function (req, res, next) {
-    var contactContentId = req.querystring.cid;
-    var contactContent = ContentMgr.getContent(contactContentId);
-    var rootFolder = ContentMgr.getFolder(req.querystring.fid);
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var contactUsConfigs = preferences.getValueFromBrandSpecificJson("contactUsConfigs");
+
+    var contactFolderID = req.querystring.fid ||  contactUsConfigs.folderID;
+    var contactContentID = req.querystring.cid || contactUsConfigs.contactID;
+
+    var contactContent = ContentMgr.getContent(contactContentID);
+    var rootFolder = ContentMgr.getFolder(contactFolderID);
     var subFolders;
     var rootFolderId;
     var landingTemplate;
@@ -47,11 +52,11 @@ server.get("HelpPage", function (req, res, next) {
         }
     }
 
-    var landingUrl = URLUtils.url("CustomerService-HelpPage", "fid", req.querystring.fid, "cid", req.querystring.cid).toString();
+    var landingUrl = URLUtils.url("CustomerService-HelpPage", "fid", contactFolderID, "cid", contactContentID).toString();
 
     if (landingTemplate) {
         res.render(landingTemplate, {
-            folders: folders, contactContent: contactContent, contactContentId: contactContentId, rootFolderId: rootFolderId, breadcrumbs: [
+            folders: folders, contactContent: contactContent, contactContentId: contactContentID, rootFolderId: rootFolderId, breadcrumbs: [
                 {
                     htmlValue: Resource.msg("breadcrumb.home", "customerService", null),
                     url: URLUtils.url("Home-Show").toString()
@@ -80,11 +85,14 @@ server.get("HelpPage", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.get("ShowContent", function (req, res, next) {
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var contactUsConfigs = preferences.getValueFromBrandSpecificJson("contactUsConfigs");
+
     var ContentModel = require("*/cartridge/models/content");
-    var contactContentId = req.querystring.csid;
-    var contactContent = ContentMgr.getContent(contactContentId);
+    var contactContentID = req.querystring.csid || contactUsConfigs.contactID;
+    var contactContent = ContentMgr.getContent(contactContentID);
     var apiContent = ContentMgr.getContent(req.querystring.cid);
-    var landingUrl = URLUtils.url("CustomerService-HelpPage", "fid", req.querystring.fid, "cid", contactContentId).toString();
+    var landingUrl = URLUtils.url("CustomerService-HelpPage", "fid", req.querystring.fid, "cid", contactContentID).toString();
     var rootFolder = ContentMgr.getFolder(req.querystring.fid);
     var subFolders;
     var rootFolderId;
@@ -112,7 +120,7 @@ server.get("ShowContent", function (req, res, next) {
 
         if (content.template) {
             res.render(content.template, {
-                content: content, url: landingUrl, contactContent: contactContent, contactContentId: contactContentId, rootFolderId: rootFolderId, folders: folders, breadcrumbs: [
+                content: content, url: landingUrl, contactContent: contactContent, contactContentId: contactContentID, rootFolderId: rootFolderId, folders: folders, breadcrumbs: [
                     {
                         htmlValue: Resource.msg("breadcrumb.home", "customerService", null),
                         url: URLUtils.url("Home-Show").toString()
