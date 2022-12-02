@@ -121,12 +121,75 @@ function getUrlSearchParam(query) {
     return _urlParam;
 }
 
+// Returns the saved product category data from browser storage
+function getTealiumProductData(productID) {
+    var tealiumProductData = window.localStorage.getItem("tealiumProductData");
+
+    if (tealiumProductData) {
+        var products = JSON.parse(tealiumProductData);
+        return products[productID];
+    }
+
+    return null;
+}
+
+// sets new data to the given product id to the browser storage
+// @param {string} productID - product id
+// @param {object} productData - product data
+// @return {void}
+function setTealiumProductData(productID, productData) {
+    var tealiumProductData = window.localStorage.getItem("tealiumProductData");
+
+    var products = {};
+    if (tealiumProductData) {
+        products = JSON.parse(tealiumProductData);
+    }
+
+    products[productID] = productData;
+    window.localStorage.removeItem("tealiumProductData");
+    window.localStorage.setItem("tealiumProductData", JSON.stringify(products));
+}
+
+// Removes the category data from the browser storage for the given product id
+// @param {string} productID - The product ID
+// @returns {void}
+function removeTealiumProductData(productID) {
+    if (window.localStorage.getItem("tealiumProductData")) {
+        var products = JSON.parse(window.localStorage.getItem("tealiumProductData")) || {};
+        delete products[productID];
+
+        window.localStorage.removeItem("tealiumProductData");
+        window.localStorage.setItem("tealiumProductData", JSON.stringify(products));
+    }
+}
+
 module.exports = {
     // page view
     viewData: function () {
         window.addEventListener("load", function () {
             if (window.utag) {
-                window.utag.view(window.utag_data);
+                var utagData = window.utag_data;
+
+                if (utagData.product_category && utagData.product_category.length) {
+                    var newProductCategory = [];
+                    var newCategoryIDs = [];
+
+                    // iterate through the product category and category id arrays and replace with the product category data persisted in the browser storage
+                    for (var i=0; i < utagData.product_sku.length; i++) {
+                        var productData = getTealiumProductData(utagData.product_sku[i]);
+
+                        var category = productData && productData.product_category ? productData.product_category : utagData.product_category[i];
+                        var categoryID = productData && productData.product_category_id ? productData.product_category_id : utagData.product_category_id[i];
+                        newProductCategory.push(category);
+                        newCategoryIDs.push(categoryID);
+                    }
+
+                    // set new value to product category and category id arrays
+                    utagData.product_category = newProductCategory;
+                    utagData.product_category_id = newCategoryIDs;
+                }
+
+                window.utag.view(utagData);
             }
         });
     },
@@ -204,7 +267,7 @@ module.exports = {
                     business_unit_id : utagData.business_unit_id,
                     event_name : "move_to_bag",
                     product_brand : [product.brandId],
-                    product_category : [product.categories],
+                    product_category : [product.categories.name],
                     product_gross_merchandise_bag : [(product_unit_price * product.productQty).toFixed(2)],
                     product_markdown_amount_bag : product_markdown_amount,
                     product_id : [product.masterId],
@@ -223,7 +286,7 @@ module.exports = {
                     page_name : pageName,
                     page_type : "InlineBagAdd",
                     product_brand : utagData.product_brand,
-                    product_category : [product.categories],
+                    product_category : [product.categories.name],
                     product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
                     product_markdown_amount : product_markdown_amount,
                     product_id : [product.masterId],
@@ -234,6 +297,14 @@ module.exports = {
                 };
 
                 window.utag.view(viewData);
+
+                // add PDP category info to browser storage after added to bag, if available
+                if (getUrlSearchParam("cid") != "undefined") {
+                    setTealiumProductData(product.id, {
+                        product_category: product.categories.name,
+                        product_category_id: product.categories.ID
+                    });
+                }
             }
         });
     },
@@ -401,6 +472,9 @@ module.exports = {
             };
 
             window.utag.link(productLine);
+
+            // removes the saved product category info from the browser storage
+            removeTealiumProductData(productID);
         });
     },
 

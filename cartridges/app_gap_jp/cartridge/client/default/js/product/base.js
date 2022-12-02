@@ -1,5 +1,6 @@
 "use strict";
 var focusHelper = require("base/components/focus");
+var utils = require("../utils");
 require("slick-carousel/slick/slick");
 
 /**
@@ -435,7 +436,18 @@ function attributeSelect(selectedValueUrl, $productContainer) {
  * @return {string} - The provided URL to use when adding a product to the cart
  */
 function getAddToCartUrl() {
-    return $(".add-to-cart-url").val();
+    var _url = $(".add-to-cart-url").val();
+
+    if (typeof URLSearchParams != "undefined") {
+        var url = new URLSearchParams(window.location.search);
+        var cid = url.get("cid");
+
+        if (cid != "undefined") {
+            _url = utils.appendParamToURL(_url, "cgid", cid);
+        }
+    }
+
+    return _url;
 }
 
 /**

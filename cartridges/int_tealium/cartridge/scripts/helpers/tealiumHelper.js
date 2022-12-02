@@ -14,6 +14,8 @@ var MessageDigest = require("dw/crypto/MessageDigest");
 var Bytes = require("dw/util/Bytes");
 var Encoding = require("dw/crypto/Encoding");
 var Resource = require("dw/web/Resource");
+var Logger = require("dw/system/Logger");
+
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
@@ -30,30 +32,76 @@ function enc(a) {
     return a;
 }
 
-// Get the product category ID
-function getProductCategoryIDFromProduct(product) {
-    var productCategoryID = "";
+// Get the product category name and ID's
+function getProductCategoryInfo(product, cgid) {
+    var categoryInfo = {name: "", ID: ""};
 
-    if (product.primaryCategory != null) {
-        productCategoryID = product.primaryCategory.getID() || "";
-    } else if (product.isMaster() == false && product.getVariationModel().master.primaryCategory != null) {
-        productCategoryID = product.getVariationModel().master.primaryCategory.getID() || "";
+    try {
+        var ArrayList = require("dw/util/ArrayList");
+        var productCategory = null;
+
+        if (!empty(cgid)) {
+            productCategory = CatalogMgr.getCategory(cgid);
+
+            return {
+                ID: productCategory ? productCategory.ID : "",
+                name: productCategory ? productCategory.displayName : ""
+            };
+        }
+
+        if (product.primaryCategory != null) {
+            productCategory = product.getPrimaryCategory();
+        } else if (!product.isMaster() && product.getVariationModel().master != null) {
+            productCategory = product.getVariationModel().master.getPrimaryCategory();
+        }
+
+        if (!empty(productCategory) && !empty(productCategory.getID())) {
+            var categoryName = "";
+            var categoryID = "";
+            var category = productCategory;
+            var categories = new ArrayList();
+
+            while (!empty(category) && Object.hasOwnProperty.call(category, "parent")) {
+                if (category.isOnline()) {
+                    categories.addAt(0, category);
+                }
+
+                if (category.parent.isRoot()) {
+                    break;
+                }
+
+                category = category.getParent();
+            }
+
+            for (var i=0; i < categories.size(); i++) {
+                if (i != 0) {
+                    categoryName += ":" + categories[i].displayName;
+                    categoryID += ":" + categories[i].ID;
+                } else {
+                    categoryName = categories[i].displayName;
+                    categoryID = categories[i].ID;
+                }
+            }
+
+            return {
+                ID: categoryID,
+                name: categoryName
+            };
+
+        } else if (!empty(product.custom.assignedCategoryIds)) {
+            var assignedCategories = new ArrayList(product.custom.assignedCategoryIds);
+            var assignedCategory = CatalogMgr.getCategory(assignedCategories[0]);
+
+            return {
+                ID: assignedCategory ? assignedCategory.ID : "",
+                name: assignedCategory ? assignedCategory.displayName : ""
+            };
+        }
+    } catch (error) {
+        Logger.error("Error while fetching category information: " + error.toString());
     }
 
-    return "" + productCategoryID;
-}
-
-// Get the product category name
-function getProductCategoryNameFromProduct(product) {
-    var productCategoryName = "";
-
-    if (product.primaryCategory != null) {
-        productCategoryName = product.primaryCategory.getDisplayName() || "";
-    } else if (product.isMaster() == false && product.getVariationModel().master.primaryCategory != null) {
-        productCategoryName = product.getVariationModel().master.primaryCategory.getDisplayName() || "";
-    }
-
-    return "" + productCategoryName;
+    return categoryInfo;
 }
 
 // Category channel ID
@@ -187,7 +235,7 @@ function getShippingMethodByID(order) {
 function getProductData(req) {
     var product = ProductFactory.get(req.form);
     product.productQty = parseInt(req.form.quantity, 10);
-    product.categories = getProductCategoryNameFromProduct(product.raw);
+    product.categories = getProductCategoryInfo(product.raw, req.querystring.cgid);
     product.masterId = product.raw.isVariant() || product.raw.isVariationGroup() ? product.raw.getMasterProduct().getID() : product.id;
     product.brandId = product.raw.brand ? product.raw.brand.toUpperCase() : "";
     product.fit = product.brand || "";
@@ -202,6 +250,7 @@ function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
     dl.product_brand = [];
     dl.product_size = [];
     dl.product_category = [];
+    dl.product_category_id = [];
     dl.product_sku = [];
     dl.product_quantity = [];
     dl.product_markdown_amount_bag = dl.product_markdown_amount_bag || [];
@@ -252,7 +301,10 @@ function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
 
             var productBrand = currentProduct.getBrand();
             dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
-            dl.product_category.push(getProductCategoryNameFromProduct(currentProduct));
+
+            var productCategory = getProductCategoryInfo(currentProduct);
+            dl.product_category.push(productCategory.name);
+            dl.product_category_id.push(productCategory.ID);
             dl.product_quantity.push("" + lineItem.getQuantityValue().toString());
 
             var attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
@@ -286,8 +338,6 @@ function getMinicartLineItemsData(basket) {
 // Sets the partner cookie
 function setPartnerCookie(req) {
     var Site = require("dw/system/Site");
-    var Logger = require("dw/system/Logger");
-
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var success = false;
 
@@ -478,7 +528,7 @@ function buildDataLayer(httpParameterMap) {
                 dl.page_name = dl.page_name + ":" + dl.page_type;
 
                 if (product.isProduct()) {
-                    productCategoryID = getProductCategoryIDFromProduct(product);
+                    var productCategory = getProductCategoryInfo(product);
                     category = getCategoryChannel(pageCategoryId ? pageCategoryId : productCategoryID);
                     dl.channel = brandCode + (category ? ":" + category.displayName : "");
 
@@ -498,8 +548,8 @@ function buildDataLayer(httpParameterMap) {
                         dl.product_category = [category ? ":" + category.displayName : ""];
                         dl.product_category_id = [pageCategoryId];
                     } else {
-                        dl.product_category = [getProductCategoryNameFromProduct(product)];
-                        dl.product_category_id = [productCategoryID];
+                        dl.product_category = [productCategory.name];
+                        dl.product_category_id = [productCategory.ID];
                     }
 
                     attributeValues = variationUtils.getAttributeValues(product.variationModel);
@@ -526,8 +576,9 @@ function buildDataLayer(httpParameterMap) {
                             dl.product_category.push(category ? category.displayName : "");
                             dl.product_category_id.push(pageCategoryId);
                         } else {
-                            dl.product_category.push(getProductCategoryNameFromProduct(currentProduct));
-                            dl.product_category_id.push(getProductCategoryIDFromProduct(currentProduct));
+                            var productSetCategory = getProductCategoryInfo(product);
+                            dl.product_category.push(productSetCategory.name);
+                            dl.product_category_id.push(productSetCategory.ID);
                         }
 
                         attributeValues = variationUtils.getAttributeValues(currentProduct.variationModel);
