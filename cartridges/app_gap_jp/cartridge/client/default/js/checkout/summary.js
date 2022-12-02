@@ -117,7 +117,33 @@ function updateOrderProductSummaryInformation(order) {
         }
     });
 }
+/**
+ * updates the totals summary
+ * @param {Array} totals - the totals data
+ */
+function updateTotals(totals) {
+    $(".shipping-total-cost").text(totals.totalShippingCost);
+    $(".tax-total").text(totals.totalTax);
+    $(".sub-total").text(totals.subTotal);
+    $(".grand-total-sum").text(totals.grandTotal);
+
+    if (totals.orderLevelDiscountTotal.value > 0) {
+        $(".order-discount").removeClass("d-none");
+        $(".order-discount-total").text("- " + totals.orderLevelDiscountTotal.formatted);
+    } else {
+        $(".order-discount").addClass("d-none");
+    }
+
+    if (totals.shippingLevelDiscountTotal.value > 0) {
+        $(".shipping-discount").removeClass("hide-shipping-discount");
+        $(".shipping-discount-total").text("- " +
+            totals.shippingLevelDiscountTotal.formatted);
+    } else {
+        $(".shipping-discount").addClass("hide-shipping-discount");
+    }
+}
 
 module.exports = Object.assign(base, {
-    updateOrderProductSummaryInformation: updateOrderProductSummaryInformation
+    updateOrderProductSummaryInformation: updateOrderProductSummaryInformation,
+    updateTotals : updateTotals
 });

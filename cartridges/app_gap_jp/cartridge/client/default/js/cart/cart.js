@@ -75,11 +75,11 @@ function updateCartTotals(data) {
         title: data.resources.minicartCountOfItems
     });
     if (data.totals.orderLevelDiscountTotal.value > 0) {
-        $(".order-discount").removeClass("hide-order-discount");
+        $(".order-discount").removeClass("d-none");
         $(".order-discount-total").empty()
             .append("- " + data.totals.orderLevelDiscountTotal.formatted);
     } else {
-        $(".order-discount-total").empty();
+        $(".order-discount").addClass("d-none");
     }
 
     var shippingTotal = parseInt(data.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10);
