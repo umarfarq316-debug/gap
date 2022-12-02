@@ -111,7 +111,7 @@ function getColorAttrGroupsByPrice(product) {
                 priceGroups.forEach(function (element) {
                     var group = element;
 
-                    if (group.listValue === variationColor.listValue && group.saleValue === variationColor.saleValue) {
+                    if (group.listValue === variationColor.listValue && group.saleValue === variationColor.saleValue && group.promotionPriceAvailable == variationColor.promotionPriceAvailable) {
                         group.colors.push(attrValue.ID);
                         foundExistingGroup = true;
                     }
