@@ -236,6 +236,7 @@
             .promotion-callout {
                 @include media-breakpoint-down(lg) {
                     width: 100%;
+                    padding-right: rem-calc(30);
                 }
             }
 

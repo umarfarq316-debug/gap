@@ -73,7 +73,7 @@
                                 <p class="promo-label">
                                     <isprint value="${Resource.msg('label.item.promo','cart',null)}" encoding="off"/>
                                 </p>
-                                <div class="promotion-callout d-flex flex-wrap">
+                                <div class="promotion-callout">
                                     <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
                                         <p class="call-out-message attribute-value ${appliedPromotion.name}">
                                             <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
