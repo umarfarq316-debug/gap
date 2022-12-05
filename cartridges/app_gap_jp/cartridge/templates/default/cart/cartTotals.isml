@@ -25,7 +25,7 @@
             </p>
         </div>
         <span class="col-4 text-color-red">
-            <p class="text-right order-discount-total">
+            <p class="text-right order-discount-total fw-bold">
                 <isprint value="${pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" />
             </p>
         </span>
