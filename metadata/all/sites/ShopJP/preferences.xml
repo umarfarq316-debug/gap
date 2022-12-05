@@ -784,6 +784,14 @@
                 }
             }</preference>
             <preference preference-id="fullStoryScriptEnabled">false</preference>
+            <preference preference-id="displayFreeShippingInfo">{
+                "gap": {
+                    "enabled": true
+                },
+                "br": {
+                    "enabled": true
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>

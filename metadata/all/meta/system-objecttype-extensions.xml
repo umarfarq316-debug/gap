@@ -6272,6 +6272,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="displayFreeShippingInfo">
+                <display-name xml:lang="x-default">Show Free Shipping Info</display-name>
+                <description xml:lang="x-default">Brand specific config, controls the visibility of free shipping info block in cart page</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="sizeAttributeOrder">
                 <display-name xml:lang="x-default">Size Attribute Order</display-name>
                 <description xml:lang="x-default">Size Attribute Order</description>
@@ -6682,6 +6689,7 @@
                 <attribute attribute-id="defaultVariationValues"/>
                 <attribute attribute-id="storeDetailsUrl"/>
                 <attribute attribute-id="variationAttrOrder"/>
+                <attribute attribute-id="displayFreeShippingInfo"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>

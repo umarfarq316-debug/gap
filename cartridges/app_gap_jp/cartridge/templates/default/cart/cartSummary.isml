@@ -10,30 +10,32 @@
         </div>
         <hr class="line-header-divider">
         <!---Free shipping countdown--->
-        <div class="shipping-indicator">
-            <isset name="merchandizeTotalPrice" value="${pdict.merchandizeTotalPrice}" scope="page" />
-            <isset name="freeShippingAmount" value="${pdict.freeShippingAmount}" scope="page" />
+        <isif condition="${empty(pdict.showFreeShippingInfo) || (pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.enabled)}">
+            <div class="shipping-indicator">
+                <isset name="merchandizeTotalPrice" value="${pdict.merchandizeTotalPrice}" scope="page" />
+                <isset name="freeShippingAmount" value="${pdict.freeShippingAmount}" scope="page" />
 
-            <div class="shipping-main">
-                <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
-                    <isinlinesvg svg_src="icon-box" svg_width="24" />
-                </span>
-                <p class="shipping-text">
-                    <isprint value="${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}" encoding="on" />
-                </p>
-            </div>
-            <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
-                <div class="result-error-show d-none">
-                    <isprint value="${Resource.msgf("remaining.amount.message.currency", "cart", null)}"/><span class="result-error d-none"></span><isprint value="${Resource.msgf("remaining.amount.remaining.message", "cart", null)}"/>
-                </div>
-                <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
-                    <p class="qualified-text">
-                        <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
+                <div class="shipping-main">
+                    <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
+                        <isinlinesvg svg_src="icon-box" svg_width="24" />
+                    </span>
+                    <p class="shipping-text">
+                        <isprint value="${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}" encoding="on" />
                     </p>
-                </isif>
+                </div>
+                <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
+                    <div class="result-error-show d-none">
+                        <isprint value="${Resource.msgf("remaining.amount.message.currency", "cart", null)}"/><span class="result-error d-none"></span><isprint value="${Resource.msgf("remaining.amount.remaining.message", "cart", null)}"/>
+                    </div>
+                    <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
+                        <p class="qualified-text">
+                            <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
+                        </p>
+                    </isif>
+                </div>
             </div>
-        </div>
-        <hr class="line-header-divider">
+            <hr class="line-header-divider">
+        </isif>
         <isinclude template="cart/cartTotals" />
     </div>
     <div class="row shipping-contain d-none">

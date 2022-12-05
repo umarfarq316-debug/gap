@@ -36,9 +36,11 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 
 server.append("Show", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
-    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var URLUtils = require("dw/web/URLUtils");
     var ShippingMgr = require("dw/order/ShippingMgr");
+
+    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
@@ -49,6 +51,7 @@ server.append("Show", function (req, res, next) {
     viewData.saveLaterObjects = saveLaterObjects ;
     viewData.addToCartUrl = addToCartUrl;
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;
+    viewData.showFreeShippingInfo = preferences.getBrandValueFromJson("displayFreeShippingInfo");
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
