@@ -17,7 +17,6 @@
     <title>
         <isprint value="${pdict.CurrentPageMetaData.title ? pdict.CurrentPageMetaData.title : Resource.msg(activeBrandID ? 'global.page.title.' + activeBrandID : 'global.page.title.gap' ,'common',null)}" encoding="htmlcontent" />
     </title>
-    <pre>${activeBrandID}</pre>
 </isif>
 
 <iscomment>The page meta description will be replaced by Altezza content otherwise will default to SFCC rule based content</iscomment>
