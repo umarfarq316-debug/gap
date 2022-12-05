@@ -75,10 +75,10 @@
                         ${pdict.addressForm.postalCode.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.postalCode.htmlName}"
                         >
-                    <input type="text" class="form-control addressZipCode" id="zipCode"
+                    <input type="tel" class="form-control addressZipCode" id="zipCode"
                         <isprint value="${pdict.addressForm.postalCode.attributes}" encoding="off" />
                         placeholder="${pdict.addressForm.postalCode.label}"
-                        autocomplete="postal-code"
+                        autocomplete="off"
                         data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
                         data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
                         data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"

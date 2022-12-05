@@ -76,7 +76,7 @@
                 ${billingFields.postalCode.htmlName}
             "
         >
-            <input type="text" class="form-control billingZipCode" id="billingZipCode"
+            <input type="tel" class="form-control billingZipCode" id="billingZipCode"
                 value="${pdict.order.billing.billingAddress.address
                     && pdict.order.billing.billingAddress.address.postalCode
                     ? pdict.order.billing.billingAddress.address.postalCode

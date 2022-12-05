@@ -77,7 +77,7 @@
                 ${addressFields.postalCode.htmlName}
             "
         >
-            <input type="text" class="form-control billingZipCode" id="billingZipCode"
+            <input type="tel" class="form-control billingZipCode" id="billingZipCode"
                 <isprint value=${addressFields.postalCode.attributes} encoding="off"/>
                 autocomplete="billing postal-code"
                 placeholder="${Resource.msg('field.billing.address.zip.code','address',null)}"

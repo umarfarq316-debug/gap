@@ -74,7 +74,7 @@
         <div class="form-group ${addressFields.postalCode.mandatory === true ? 'required' : ''}
                 ${addressFields.postalCode.htmlName}"
                 >
-            <input type="text" class="form-control shippingZipCode" id="shippingZipCode${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}ZipCode"
+            <input type="tel" class="form-control shippingZipCode" id="shippingZipCode${lineItem ? lineItem.UUID : 'default'}" aria-describedby="${lineItem ? lineItem.UUID : 'default'}ZipCode"
                 placeholder="${shippingAddress && shippingAddress.postalCode ? shippingAddress.postalCode : Resource.msg('field.shipping.address.zip.code','address',null)}" <isprint value="${addressFields.postalCode.attributes}" encoding="off"/>
                 autocomplete="shipping postal-code"
                 data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
