@@ -22,10 +22,10 @@ var Logger = require("dw/system/Logger");
  */
 server.get("HelpPage", function (req, res, next) {
     var preferences = require("*/cartridge/scripts/helpers/preference");
-    var contactUsConfigs = preferences.getValueFromBrandSpecificJson("contactUsConfigs");
+    var customerServiceConfigs = preferences.getValueFromBrandSpecificJson("customerServiceConfigs");
 
-    var contactFolderID = req.querystring.fid ||  contactUsConfigs.folderID;
-    var contactContentID = req.querystring.cid || contactUsConfigs.contactID;
+    var contactFolderID = req.querystring.fid ||  customerServiceConfigs.folderID;
+    var contactContentID = req.querystring.cid || customerServiceConfigs.contactID;
 
     var contactContent = ContentMgr.getContent(contactContentID);
     var rootFolder = ContentMgr.getFolder(contactFolderID);
@@ -86,7 +86,7 @@ server.get("HelpPage", function (req, res, next) {
  */
 server.get("ShowContent", function (req, res, next) {
     var preferences = require("*/cartridge/scripts/helpers/preference");
-    var contactUsConfigs = preferences.getValueFromBrandSpecificJson("contactUsConfigs");
+    var contactUsConfigs = preferences.getValueFromBrandSpecificJson("customerServiceConfigs");
 
     var ContentModel = require("*/cartridge/models/content");
     var contactContentID = req.querystring.csid || contactUsConfigs.contactID;

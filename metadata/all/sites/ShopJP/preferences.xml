@@ -356,7 +356,7 @@
             }</preference>
             <preference preference-id="brandSpecificPreferences">{
                 "gap": {
-                   "contactUsConfigs": {
+                   "customerServiceConfigs": {
                         "folderID": "customerServiceContentGap",
                         "contactID": "contact-us-section-gap"
                     },
@@ -371,7 +371,7 @@
                     "newsLink": "https://gapnews.jp/"
                 },
                 "br": {
-                    "contactUsConfigs": {
+                    "customerServiceConfigs": {
                         "folderID": "customerServiceContentBr",
                         "contactID": "contact-us-section-br"
                     },
