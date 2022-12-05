@@ -210,12 +210,5 @@ module.exports = {
                 document.body.appendChild(scriptElement);
             }
         }
-    },
-
-    normalizePostalCode: function () {
-        $(document).on("input", "input.shippingZipCode, input.billingZipCode," +
-        "input.addressZipCode, input.registration-postalCode, [name$=\"_phone\"]", function () {
-            $(this).val($(this).val().normalize("NFKC"));
-        });
     }
 };

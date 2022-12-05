@@ -11,8 +11,9 @@ module.exports = {
         // Postal code format
         [".shippingZipCode", ".billingZipCode", ".addressZipCode", ".registration-postalCode"].forEach(function ($el) {
             if ($($el).length) {
-                $($el).on("keyup change", function () {
-                    var newVal = $(this).val().replace("-", "");
+                $($el).on("keyup keypress keydown change input", function () {
+                    var newVal = $(this).val().normalize("NFKC").replace("-", "");
+
                     if (newVal.length > 3) {
                         newVal = newVal.slice(0, 3) + "-" + newVal.slice(3, 7);
                     }
