@@ -4,6 +4,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, maximum-scale=5">
 <isset name="System" value="${require('dw/system/System')}" scope="page" />
+<isset name="activeBrandID" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
 
 <iscomment>
     The page meta title will be replaced by Altezza content otherwise will default to SFCC rule based content
@@ -14,15 +15,16 @@
     </title>
 <iselse>
     <title>
-        <isprint value="${pdict.CurrentPageMetaData.title ? pdict.CurrentPageMetaData.title : Resource.msg('global.page.title','common',null)}" encoding="htmlcontent" />
+        <isprint value="${pdict.CurrentPageMetaData.title ? pdict.CurrentPageMetaData.title : Resource.msg(activeBrandID ? 'global.page.title.' + activeBrandID : 'global.page.title.gap' ,'common',null)}" encoding="htmlcontent" />
     </title>
+    <pre>${activeBrandID}</pre>
 </isif>
 
 <iscomment>The page meta description will be replaced by Altezza content otherwise will default to SFCC rule based content</iscomment>
 <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.metaDescription)}">
     <meta name="description" content="<isprint value="${pdict.tzaAttributes.metaDescription}" encoding="htmldoublequote" />" />
 <iselse>
-    <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg('global.page.description','common',null)}"/>
+    <meta name="description" content="${pdict.CurrentPageMetaData.description ? pdict.CurrentPageMetaData.description : Resource.msg(activeBrandID ? 'global.page.description.' + activeBrandID : 'global.page.description.gap','common',null)}"/>
 </isif>
 
 <meta name="keywords" content="${pdict.CurrentPageMetaData.keywords ? pdict.CurrentPageMetaData.keywords : pdict.CurrentPageMetaData.title}"/>
