@@ -34,6 +34,22 @@
     }
 }
 
+.no-result-container {
+    +footer {
+        margin-top: rem-calc(338);
+    }
+
+    .tab-content {
+        margin-top: rem-calc(60);
+    }
+    
+    .no-result-reset-link {
+        @include media-breakpoint-down(lg) {
+            margin-top: rem-calc(100);
+        }
+    }
+}
+
 .refinements {
     @include media-breakpoint-up(lg) {
         padding-right: rem-calc(24);

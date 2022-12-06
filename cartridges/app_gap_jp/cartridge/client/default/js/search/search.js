@@ -156,6 +156,10 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             }
             lazyInstance.update();
             $(document).trigger("utag:afterRefinementsSelected");
+
+            var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
+            $("#maincontent")[containerAction]("no-result-container");
+
             $.spinner().stop();
         },
         error: function () {
