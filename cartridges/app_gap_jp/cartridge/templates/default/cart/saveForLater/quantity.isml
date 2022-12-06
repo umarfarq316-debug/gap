@@ -1,5 +1,5 @@
 <span class="attribute-name">
-    <isprint value="${Resource.msg('label.total.quantity', 'cart', null)}" />
+    <isprint value="${Resource.msg('label.total.quantity.save.later', 'cart', null)}" />
 </span>
 
 <select class="attribute-value d-inline no-border p-0 quantity-select form-control" id="quantity-${loopstatus && loopstatus.count ? loopstatus.count : '1' }">

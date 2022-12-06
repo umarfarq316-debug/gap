@@ -7,7 +7,16 @@
             <isprint value="${product.sizeWithLengthAttribute}"  />
         </span>
     </p>
-<iselseif condition="${attr.id != "size2" && attr.id != "fit"}">
+<iselseif condition="${attr.id == "color"}">
+    <p class="line-item-attributes ${attr.displayName}">
+        <span class="attribute-name">
+            <isprint value="${Resource.msg("display.name.attribute.color","cart",null)}" />
+        </span>
+        <span class="attribute-value">
+            <isprint value="${attr.displayValue}"/>
+        </span>
+    </p>
+<iselseif condition="${attr.id != "size2" && attr.id != "fit" && attr.id != "color"}">
     <p class="line-item-attributes ${attr.displayName}">
         <span class="attribute-name">
             <isprint value="${Resource.msgf("display.name.attribute","cart",null,attr.displayName)}" />
