@@ -41,6 +41,7 @@
 .field-wrapper input {
     background-color: #fff;
     border: 1px solid #c5c7d0;
+    border-radius: 0;
     font-size: 16px;
     height: auto;
     line-height: 24px;
@@ -116,9 +117,6 @@
     line-height: 20px;
     padding-left: 16px;
     padding-top: 5px;
-}
-.ping-error {
-    padding: 0;
 }
 .ping-button {
     background-color: #002554;
