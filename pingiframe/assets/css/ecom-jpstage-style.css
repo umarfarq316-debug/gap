@@ -50,6 +50,7 @@
     width: 100%;
     -webkit-font-smoothing: unset;
     color: #555;
+    border-radius: 0;
 }
 .field-wrapper input.is-valid,
 .field-wrapper input.is-invalid {
@@ -116,9 +117,6 @@
     line-height: 20px;
     padding-left: 16px;
     padding-top: 5px;
-}
-.ping-error {
-    padding: 0;
 }
 .ping-button {
     background-color: #002554;
