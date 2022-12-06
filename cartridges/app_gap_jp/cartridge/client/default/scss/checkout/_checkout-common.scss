@@ -434,6 +434,12 @@ header {
     .order-total-summary {
         padding: rem-calc(16);
 
+        .order-discount {
+            .order-discount-total {
+                font-size: rem-calc(16);
+            }
+        }
+
         .start-lines {
             &::before {
                 content: "";

@@ -28,8 +28,8 @@
 
 <!--- Order Discount --->
 <div class="row order-discount <isif condition="${pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
-    <div class="col-8">
-        <p>
+    <div class="col-8 start-lines">
+        <p class="order-receipt-label">
             <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on"/>
         </p>
     </div>
