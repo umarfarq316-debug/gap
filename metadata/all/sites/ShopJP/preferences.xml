@@ -350,6 +350,8 @@
                 <value>cart</value>
             </preference>
             <preference preference-id="brHostName">demo-ap01-gap.demandware.net</preference>
+            <preference preference-id="whitelistedHostnamesGAP">development-sfcc.gap.co.jp, staging-sfcc.gap.co.jp, production-sfcc.gap.co.jp, bananarepublic.gap.co.jp, www.gap.co.jp, gap.co.jp</preference>
+            <preference preference-id="whitelistedHostnamesBR">development-sfcc.bananarepublic.gap.co.jp, staging-sfcc.bananarepublic.gap.co.jp, production-sfcc.bananarepublic.gap.co.jp, bananarepublic.gap.co.jp</preference>
             <preference preference-id="brandCodeMap">{
                 "gap": "GP",
                 "br": "BR"

@@ -6557,6 +6557,22 @@
                 <min-length>0</min-length>
                 <default-value>https://player.vimeo.com/video/</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="whitelistedHostnamesBR">
+                <display-name xml:lang="x-default">BR Whitelisted Hostnames</display-name>
+                <description xml:lang="x-default">Comma-separated hostnames to identify BR brand-specific request</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="whitelistedHostnamesGAP">
+                <display-name xml:lang="x-default">GAP Whitelisted Hostnames</display-name>
+                <description xml:lang="x-default">Comma-separated hostnames to identify GAP brand-specific request</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="xtmAttributeMapping">
                 <display-name xml:lang="x-default">XTM Attribute mapping</display-name>
                 <type>text</type>
@@ -6694,6 +6710,8 @@
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
+                <attribute attribute-id="whitelistedHostnamesGAP"/>
+                <attribute attribute-id="whitelistedHostnamesBR"/>
                 <attribute attribute-id="gapHostName"/>
                 <attribute attribute-id="brHostName"/>
                 <attribute attribute-id="enableWishlistForGAP"/>

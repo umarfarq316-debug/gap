@@ -306,25 +306,33 @@ function getPageMetaData(pageMetaData) {
 function setSessionBrandFlag(httpParameterMap) {
     var Site = require("dw/system/Site");
     var Resource = require('dw/web/Resource');
-    var brHostName = Site.current.preferences.custom.brHostName;
     var gapBrandName = Resource.msg('global.brand.gap', 'common', null);
     var brBrandName = Resource.msg('global.brand.bananarepublic', 'common', null);
+
     // Setting brand flag in session on brand switch url request
-    if (httpParameterMap.isParameterSubmitted('brand') && 'brand' in session.custom) {
+    if (httpParameterMap.isParameterSubmitted('brand')) {
         if (httpParameterMap.brand.stringValue == brBrandName) {
             session.custom.brand = brBrandName;
         } else {
             session.custom.brand = gapBrandName;
         }
     }
-    // Add check System.getInstanceType for PROD instance before go-live
+
+    // Get whitelisted hostnames from site preferences
+    // and split them into array
+    // e.g. "www.gap.com,www.gap.eu,www.gapcanada.ca" => ["www.gap.com", "www.gap.eu", "www.gapcanada.ca"]
+    var whitelistedHostnamesBR = Site.current.preferences.custom.whitelistedHostnamesBR;
+    whitelistedHostnamesBR = whitelistedHostnamesBR && whitelistedHostnamesBR.replace(/\s/g, "").split(",");
+
+   // Setting brand flag in session on hostname match
     if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
-        if (!empty(brHostName) && request.httpHost == brHostName) {
+        if (whitelistedHostnamesBR && whitelistedHostnamesBR.indexOf(request.httpHost) > -1) {
             session.custom.brand = brBrandName;
         } else {
             session.custom.brand = gapBrandName;
         }
     }
+
     // Setting brand flag in session for first time
     if (empty(session.custom.brand)) {
         session.custom.brand = gapBrandName;

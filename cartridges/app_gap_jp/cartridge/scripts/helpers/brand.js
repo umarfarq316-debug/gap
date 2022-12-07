@@ -68,10 +68,16 @@ function setBrandWithRequestHost() {
     var Site = require("dw/system/Site");
     var gapBrandName = Resource.msg("global.brand.gap", "common", null);
     var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
-    var brHostName = Site.current.preferences.custom.brHostName;
-    // Add check System.getInstanceType for PROD instance before go-live
+
+    // Get whitelisted hostnames from site preferences
+    // and split them into array
+    // e.g. "www.gap.com,www.gap.eu,www.gapcanada.ca" => ["www.gap.com", "www.gap.eu", "www.gapcanada.ca"]
+    var whitelistedHostnamesBR = Site.current.preferences.custom.whitelistedHostnamesBR;
+    whitelistedHostnamesBR = whitelistedHostnamesBR && whitelistedHostnamesBR.replace(/\s/g, "").split(",");
+
+    // Setting brand flag in session on hostname match
     if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
-        if (brHostName && request.httpHost == brHostName) {
+        if (whitelistedHostnamesBR && whitelistedHostnamesBR.indexOf(request.httpHost) > -1) {
             session.custom.brand = brBrandName;
         } else {
             session.custom.brand = gapBrandName;
