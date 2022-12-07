@@ -24,75 +24,88 @@ function appendToUrl(url, params) {
  */
 function maps() {
     var map;
-    var infowindow = new google.maps.InfoWindow();
+    try {
+        var infowindow = new google.maps.InfoWindow();
+        // Init Japan Map in the center of the viewport
+        var latlng = new google.maps.LatLng(35.6762, 139.6503);
+        var mapOptions = {
+            scrollwheel: false,
+            zoom: 5.85,
+            center: latlng
+        };
 
-    // Init Japan Map in the center of the viewport
-    var latlng = new google.maps.LatLng(35.6762, 139.6503);
-    var mapOptions = {
-        scrollwheel: false,
-        zoom: 5.85,
-        center: latlng
-    };
+        map = new google.maps.Map($(".map-canvas")[0], mapOptions);
+        var mapdiv = $(".map-canvas").attr("data-locations");
 
-    map = new google.maps.Map($(".map-canvas")[0], mapOptions);
-    var mapdiv = $(".map-canvas").attr("data-locations");
+        mapdiv = JSON.parse(mapdiv);
 
-    mapdiv = JSON.parse(mapdiv);
+        var bounds = new google.maps.LatLngBounds();
 
-    var bounds = new google.maps.LatLngBounds();
+        var gapSvgIcon = `<svg width='24' height='30' viewBox='0 0 24 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path fill-rule='evenodd' clip-rule='evenodd'
+                    d='M24 12.333C24 21.6663 12 29.6663 12 29.6663C12 29.6663 0 21.6663 0 12.333C9.87562e-08 5.70559 5.37258 0.333008 12 0.333008C18.6274 0.333008 24 5.70559 24 12.333Z'
+                    fill='#002554' />
+                <path fill-rule='evenodd' clip-rule='evenodd'
+                    d='M12 16.333C14.2091 16.333 16 14.5421 16 12.333C16 10.1239 14.2091 8.33301 12 8.33301C9.79086 8.33301 8 10.1239 8 12.333C8 14.5421 9.79086 16.333 12 16.333Z'
+                    fill='white' />
+                </svg>`;
 
-    var gapSvgIcon = `<svg width='24' height='30' viewBox='0 0 24 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
-            <path fill-rule='evenodd' clip-rule='evenodd'
-                d='M24 12.333C24 21.6663 12 29.6663 12 29.6663C12 29.6663 0 21.6663 0 12.333C9.87562e-08 5.70559 5.37258 0.333008 12 0.333008C18.6274 0.333008 24 5.70559 24 12.333Z'
-                fill='#002554' />
-            <path fill-rule='evenodd' clip-rule='evenodd'
-                d='M12 16.333C14.2091 16.333 16 14.5421 16 12.333C16 10.1239 14.2091 8.33301 12 8.33301C9.79086 8.33301 8 10.1239 8 12.333C8 14.5421 9.79086 16.333 12 16.333Z'
-                fill='white' />
-            </svg>`;
-    
-    var brSvgIcon = `<svg width='25' height='30' viewBox='0 0 25 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
-            <path fill-rule='evenodd' clip-rule='evenodd'
-                d='M24.5 12.333C24.5 21.6663 12.5 29.6663 12.5 29.6663C12.5 29.6663 0.5 21.6663 0.5 12.333C0.5 5.70559 5.87258 0.333008 12.5 0.333008C19.1274 0.333008 24.5 5.70559 24.5 12.333Z'
-                fill='#231F20' />
-            <path fill-rule='evenodd' clip-rule='evenodd'
-                d='M12.5 16.333C14.7091 16.333 16.5 14.5421 16.5 12.333C16.5 10.1239 14.7091 8.33301 12.5 8.33301C10.2909 8.33301 8.5 10.1239 8.5 12.333C8.5 14.5421 10.2909 16.333 12.5 16.333Z'
-                fill='white' />
-            </svg>`;
+        var brSvgIcon = `<svg width='25' height='30' viewBox='0 0 25 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path fill-rule='evenodd' clip-rule='evenodd'
+                    d='M24.5 12.333C24.5 21.6663 12.5 29.6663 12.5 29.6663C12.5 29.6663 0.5 21.6663 0.5 12.333C0.5 5.70559 5.87258 0.333008 12.5 0.333008C19.1274 0.333008 24.5 5.70559 24.5 12.333Z'
+                    fill='#231F20' />
+                <path fill-rule='evenodd' clip-rule='evenodd'
+                    d='M12.5 16.333C14.7091 16.333 16.5 14.5421 16.5 12.333C16.5 10.1239 14.7091 8.33301 12.5 8.33301C10.2909 8.33301 8.5 10.1239 8.5 12.333C8.5 14.5421 10.2909 16.333 12.5 16.333Z'
+                    fill='white' />
+                </svg>`;
 
-    var svgIcon = $("header.gap").length ? gapSvgIcon : brSvgIcon;
+        var svgIcon = $("header.gap").length ? gapSvgIcon : brSvgIcon;
 
-    var url = "data:image/svg+xml;charset=UTF-8;base64," + window.btoa(svgIcon);
+        var url = "data:image/svg+xml;charset=UTF-8;base64," + window.btoa(svgIcon);
 
-    // Customized google map marker icon with svg format
-    var markerImg = {
-        url: url,
-        anchor: new google.maps.Point(13, 30),
-        labelOrigin: new google.maps.Point(12, 12)
-    };
+        // Customized google map marker icon with svg format
+        var markerImg = {
+            url: url,
+            anchor: new google.maps.Point(13, 30),
+            labelOrigin: new google.maps.Point(12, 12)
+        };
 
-    Object.keys(mapdiv).forEach(function (key) {
-        var item = mapdiv[key];
-        var storeLocation = new google.maps.LatLng(item.latitude, item.longitude);
-        var marker = new google.maps.Marker({
-            position: storeLocation,
-            map: map,
-            title: item.name,
-            icon: markerImg
-        });
-
-        marker.addListener("click", function () {
-            infowindow.setOptions({
-                content: item.infoWindowHtml
+        Object.keys(mapdiv).forEach(function (key) {
+            var item = mapdiv[key];
+            var storeLocation = new google.maps.LatLng(item.latitude, item.longitude);
+            var marker = new google.maps.Marker({
+                position: storeLocation,
+                map: map,
+                title: item.name,
+                icon: markerImg
             });
-            infowindow.open(map, marker);
-        });
 
-        // Create a minimum bound based on a set of storeLocations
-        bounds.extend(marker.position);
-    });
-    // Fit the all the store marks in the center of a minimum bounds when any store has been found.
-    if (mapdiv && mapdiv.length !== 0) {
-        map.fitBounds(bounds);
+            marker.addListener("click", function () {
+                infowindow.setOptions({
+                    content: item.infoWindowHtml
+                });
+                infowindow.open(map, marker);
+            });
+
+            // Create a minimum bound based on a set of storeLocations
+            bounds.extend(marker.position);
+        });
+        // Fit the all the store marks in the center of a minimum bounds when any store has been found.
+        if (mapdiv && mapdiv.length !== 0) {
+            map.fitBounds(bounds);
+        }
+        window.localStorage.setItem("mapsErrorReload", true);
+    } catch (error) {
+        var mapcanvas = $(".map-canvas") ;
+        var mapsErrorReload = window.localStorage.getItem("mapsErrorReload");
+        $.spinner().start();
+
+        if (!mapsErrorReload || mapsErrorReload == null) {
+            window.localStorage.setItem("mapsErrorReload", true);
+            window.location.reload();
+        }
+        mapcanvas.find(".store-locator-no-apiKey").empty().append(maps.data("error-message"));
+        $.spinner().stop();
     }
 }
 

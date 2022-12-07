@@ -14,7 +14,7 @@
                 <isprint value="${Resource.msg('find.store.locator','storeLocator',null)}" encoding="off" />
             </h1>
 
-            <div class="jumbotron map-canvas" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}">
+            <div class="jumbotron map-canvas" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
                 <div class="container">
                     <div class="row">
                         <p class="store-locator-no-apiKey alert alert-danger">
