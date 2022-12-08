@@ -96,7 +96,7 @@ function maps() {
         }
         window.localStorage.setItem("mapsErrorReload", true);
     } catch (error) {
-        var mapcanvas = $(".map-canvas") ;
+        var errordiv = $(".map-canvas").find("store-locator-no-apiKey") ;
         var mapsErrorReload = window.localStorage.getItem("mapsErrorReload");
         $.spinner().start();
 
@@ -104,7 +104,8 @@ function maps() {
             window.localStorage.setItem("mapsErrorReload", true);
             window.location.reload();
         }
-        mapcanvas.find(".store-locator-no-apiKey").empty().append(maps.data("error-message"));
+        errordiv.empty().append($(".map-canvas").data("error-message"));
+        errordiv.removeClass("d-none");
         $.spinner().stop();
     }
 }
@@ -134,7 +135,7 @@ function updateStoresResults(data) {
     if ($mapDiv.data("has-google-api")) {
         maps();
     } else {
-        $(".store-locator-no-apiKey").show();
+        $(".store-locator-no-apiKey").removeClass("d-none");
     }
 
     if (data.storesResultsHtml) {
@@ -224,7 +225,7 @@ module.exports = {
         if ($(".map-canvas").data("has-google-api")) {
             maps();
         } else {
-            $(".store-locator-no-apiKey").show();
+            $(".store-locator-no-apiKey").removeClass("d-none");
         }
     },
 

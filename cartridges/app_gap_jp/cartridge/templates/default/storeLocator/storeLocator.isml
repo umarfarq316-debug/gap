@@ -17,7 +17,7 @@
             <div class="jumbotron map-canvas" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
                 <div class="container">
                     <div class="row">
-                        <p class="store-locator-no-apiKey alert alert-danger">
+                        <p class="store-locator-no-apiKey alert alert-danger d-none">
                             <isprint value="${Resource.msg('error.no.api.key','storeLocator',null)}" encoding="off" />
                         </p>
                     </div>
