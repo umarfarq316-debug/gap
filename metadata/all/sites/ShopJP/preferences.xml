@@ -358,7 +358,8 @@
             }</preference>
             <preference preference-id="brandSpecificPreferences">{
                 "gap": {
-                   "customerServiceConfigs": {
+                    "showMemberHamburgerDetails": true,
+                    "customerServiceConfigs": {
                         "folderID": "customerServiceContentGap",
                         "contactID": "contact-us-section-gap"
                     },
@@ -373,6 +374,7 @@
                     "newsLink": "https://gapnews.jp/"
                 },
                 "br": {
+                    "showMemberHamburgerDetails": false,
                     "customerServiceConfigs": {
                         "folderID": "customerServiceContentBr",
                         "contactID": "contact-us-section-br"

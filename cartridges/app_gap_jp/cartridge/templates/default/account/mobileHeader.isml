@@ -2,12 +2,13 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="storeName" value="${brandHelper.getResourceMsg('global.storename', 'common')}" scope="page"/>
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
+<isset name="showMemberHamburgerDetails" value="${require('*/cartridge/scripts/helpers/preference').getValueFromBrandSpecificJson("showMemberHamburgerDetails")}" scope="page" />
 <li class="dropdown-item d-lg-none logo-item" role="menuitem">
     <a class="logo-home" href="${brandHelper.getBrandSpecificURL('Home-Show')}" title="${ Resource.msgf('global.homepage.tooltip', 'common', null, storeName, Resource.msg('global.home', 'common', null)) }">
         <img src="${URLUtils.staticURL('/images/logo/' + activeBrandID + '.svg')}" alt="${storeName}" />
     </a>
 </li>
-<isif condition="${brandHelper.isGAPBrand()}">
+<isif condition="${showMemberHamburgerDetails}">
     <li class="dropdown-item d-lg-none member-item font-primary-regular bg-color-cyan">
         <a href="${URLUtils.url('Account-Show')}" class="member-link no-underline text-color-white">
             <span class="member-title font-primary-medium">${Resource.msg('global.membership.title', 'common', null)}</span>
