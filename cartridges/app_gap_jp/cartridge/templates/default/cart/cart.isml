@@ -51,6 +51,10 @@
                         <div class="d-lg-none">
                             <isinclude template="cart/saveForLater/saveForLater" />
                         </div>
+                        <!---Membership marketing banner--->
+                        <div class="membership-banner">
+                            <iscontentasset aid="${pdict.marketingBannerContentID}"/>
+                        </div>
                     </div>
                     <div class="continue-shopping-main d-lg-none">
                         <a href="${brandHelper.getBrandSpecificURL('Home-Show')}"

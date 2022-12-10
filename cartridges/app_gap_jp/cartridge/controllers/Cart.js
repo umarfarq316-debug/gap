@@ -39,6 +39,7 @@ server.append("Show", function (req, res, next) {
     var URLUtils = require("dw/web/URLUtils");
     var ShippingMgr = require("dw/order/ShippingMgr");
 
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
 
@@ -52,6 +53,7 @@ server.append("Show", function (req, res, next) {
     viewData.addToCartUrl = addToCartUrl;
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;
     viewData.showFreeShippingInfo = preferences.getBrandValueFromJson("displayFreeShippingInfo");
+    viewData.marketingBannerContentID = brandHelper.getContentId("cart-membership-marketing-banner");
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
