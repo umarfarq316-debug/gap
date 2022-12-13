@@ -274,9 +274,9 @@ function createCarousel(imgs, $productContainer) {
             brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
         }
         else {
-            thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
-            gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-            brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + " image number " + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
+            gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
         }
     }
 
