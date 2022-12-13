@@ -19,6 +19,7 @@ var promotionRuleText: dw.util.ArrayList;
 var promotionDiscountText: dw.util.ArrayList;
 var promotionTagsText: dw.util.ArrayList;
 var promotionsMap: dw.util.HashMap;
+var promotionCustomTagsText: dw.util.ArrayList;
 
 
 var GapImpexConstants = require('./PromoDataConstants');
@@ -175,6 +176,23 @@ function processPromotionElement(xmlReader) {
 							promoMap.put(localName, content);
 						}
 					}
+					if (localName && promotionCustomTagsText.contains(localName)&& xmlReader.hasNext()) {
+
+						var customAttrId="";
+						try {
+							customAttrId = xmlReader.getAttributeValue(0);
+						} catch (error) {
+							Logger.debug(" error while fetching attribute " + error);
+						}
+
+						xmlReader.next();
+						var content = xmlReader.getText();
+						if (!customAttrId || customAttrId.equalsIgnoreCase("awardID")) {
+
+							promoMap.put("awardID", content);
+						}
+
+					}
 					break;
 				case XMLStreamConstants.END_ELEMENT:
 					localName = xmlReader.getLocalName();
@@ -281,8 +299,11 @@ function processPromotionElements() {
 	promotionDiscountText = new dw.util.ArrayList();
 	promotionDiscountText.add("percentage");
 	promotionDiscountText.add("amount");
-
+	//Promotion custom attributes
+	promotionCustomTagsText = new dw.util.ArrayList();
+	promotionCustomTagsText.add("custom-attribute");
 }
+
 function writePromotion(promotionDetailsList, venusExportPath, folderPath) {
 	try {
 		var csvFile = new File(File.IMPEX + "/src" + venusExportPath);
@@ -306,7 +327,8 @@ function writePromotion(promotionDetailsList, venusExportPath, folderPath) {
 				line.push(awrdName);
 
 				//2. EC_PMOTN_ID or EC_AWRD_ID
-				line.push(promoMap.get("promoID"));
+				//line.push(promoMap.get("promoID"));
+				line.push(promoMap.get("awardID"));
 
 				//3. PMOTN_MKT_NM or AWRD_DESC
 				line.push(promoMap.get("name"));
