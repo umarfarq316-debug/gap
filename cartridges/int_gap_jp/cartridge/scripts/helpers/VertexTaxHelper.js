@@ -272,6 +272,7 @@ function setTaxes(basket, taxSummary) {
 
                 // Add updated tax to lineitem
                 lineItem.updateTaxAmount(productLineItemTax);
+                lineItem.setTaxRate(taxObject.itemTaxRate);
             }
             // calculate the tax of the line item
             taxes.push({ uuid: lineItem.UUID, value: lineItem.taxRate, amount: false });
