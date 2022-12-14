@@ -31,10 +31,12 @@ module.exports = {
         var requestString = {};
 
         try {
+            var marketCode = require("*/cartridge/scripts/helpers/preference").getValue("countryCode");
             var email = customer && customer.authenticated ? customer.profile.email : ""; // this API is only used for loggedin customer
             var first = pageConfig.start || 10; //total number of order that should be fetched
             var after = pageConfig.after || 0; //index of order from which you want to fetch the order
-            var inputDeclarations = "\r\n    emailAddress: \"emailIDAttribute\"\r\n    first: firstPageAttribute\r\n    after: afterPageAttribute\r\n";
+            var inputDeclarations = "\r\n    emailAddress: \"emailIDAttribute\"\r\n    first: firstPageAttribute\r\n    after: afterPageAttribute\r\n    market: \"marketAttribute\"\r\n";
+            inputDeclarations = inputDeclarations.replace("marketAttribute", marketCode);
             inputDeclarations = inputDeclarations.replace("emailIDAttribute", email);
             inputDeclarations = inputDeclarations.replace("firstPageAttribute", first);
             inputDeclarations = inputDeclarations.replace("afterPageAttribute", after);
