@@ -157,7 +157,7 @@ function updateAddress(addressObj) {
         headers["externalCustomerId"] = externalCustomerID;
 
         // HTTP call to Address service
-        return GapServicesManager.post(APIConstants.ADDRESS_UPDATE_SERVICE)
+        return GapServicesManager.put(APIConstants.ADDRESS_UPDATE_SERVICE)
             .setPath(path)
             .setHeaders(headers)
             .send({ body: addressObj });
