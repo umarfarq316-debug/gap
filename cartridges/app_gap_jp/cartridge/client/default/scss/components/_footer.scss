@@ -346,6 +346,18 @@ footer {
 .embeddedServiceHelpButton {
     div.helpButton {
         right: 0.7rem;
+
+        &.bottom-space {
+            bottom: rem-calc(105);
+            -webkit-transition: all 0.2s linear;
+            -moz-transition: all 0.2s linear;
+            -o-transition: all 0.2s linear;
+            transition: all 0.2s linear;
+
+            @include media-breakpoint-up(lg) {
+                bottom: rem-calc(70);
+            }
+        }
     }
 }
 /* stylelint-enable selector-class-pattern */
