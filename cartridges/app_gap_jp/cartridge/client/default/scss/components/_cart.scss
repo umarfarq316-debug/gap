@@ -569,6 +569,23 @@
             }
         }
 
+        .promos-coupons {
+            @include media-breakpoint-down(lg) {
+                margin-bottom: 0;
+            }
+        }
+
+        .membership-banner {
+            background: $white;
+            padding: rem-calc(16);
+            border-radius: rem-calc(4);
+            border: 1px solid $bright-gray;
+
+            @include media-breakpoint-down(lg) {
+                margin-bottom: rem-calc(56);
+            }
+        }
+
         .recently-viewed-slider {
             @include media-breakpoint-down(lg) {
                 margin-top: 0;
