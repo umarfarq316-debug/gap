@@ -5,7 +5,7 @@
     <div class="row">
         <div class="col-12 px-0 px-lg-3">
             <isif condition="${pdict.productSearch.isCategorySearch}">
-                <div class="top-category-content d-flex flex-column">
+                <div class="top-category-content d-flex flex-column d-none">
                     <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
                     <div class="order-1 breadcrumbs-container">
                         <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />

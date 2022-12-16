@@ -387,6 +387,12 @@ Object.assign(search, {
                 }
             });
         });
+    },
+
+    showResult: function () {
+        $(document).ready(function () {
+            $(".top-category-content").removeClass("d-none");
+        });
     }
 });
 
