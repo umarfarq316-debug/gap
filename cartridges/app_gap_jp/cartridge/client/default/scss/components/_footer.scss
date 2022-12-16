@@ -170,6 +170,8 @@ footer {
             }
 
             .promo-overlay {
+                position: absolute;
+                right: rem-calc(8);
                 padding: rem-calc(7);
             }
         }

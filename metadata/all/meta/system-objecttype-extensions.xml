@@ -1223,6 +1223,15 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="showText1">
+                <display-name xml:lang="x-default">Text1</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="customCSSFile">
                 <display-name xml:lang="x-default">Custom CSS File</display-name>
                 <description xml:lang="x-default">Use this attribute to apply custom styles for this content asset.</description>
@@ -1344,6 +1353,7 @@
                 <attribute attribute-id="ctaLink2"/>
                 <attribute attribute-id="imagesrc"/>
                 <attribute attribute-id="imageLink"/>
+                <attribute attribute-id="showText1"/>
             </attribute-group>
             <attribute-group group-id="Promotion Banner">
                 <display-name xml:lang="x-default">Promotion Banner</display-name>
