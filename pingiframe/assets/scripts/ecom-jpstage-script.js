@@ -55,6 +55,12 @@ $(document).ready(function() {
         checkFromValid($(this).closest("form"));
     });
 
+    $("form input").on("focus", function () {
+        if ($(".ping-error").length) {
+            $(".ping-error").hide();
+        }
+    });
+
     $("form").on("form-valid", function () {
         $(this).find(".ping-button").removeAttr("disabled");
     });
