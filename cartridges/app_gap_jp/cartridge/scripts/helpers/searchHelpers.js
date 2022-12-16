@@ -95,4 +95,31 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     }
     return result;
 };
+
+/**
+ * Set search configuration values
+ *
+ * @param {dw.catalog.ProductSearchModel} apiProductSearch - API search instance
+ * @param {Object} params - Provided HTTP query parameters
+ * @return {dw.catalog.ProductSearchModel} - API search instance
+ * @param {Object} httpParameterMap - Query params
+ */
+base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var searchModelHelper = require("*/cartridge/scripts/search/search");
+
+    var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
+    var defaultSortingRule = selectedCategory && selectedCategory.defaultSortingRule ? selectedCategory.defaultSortingRule: null;
+    var sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : defaultSortingRule;
+
+    searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
+
+    if (params.preferences) {
+        searchModelHelper.addRefinementValues(apiProductSearch, params.preferences);
+    }
+
+    return apiProductSearch;
+};
+
 module.exports = base;
