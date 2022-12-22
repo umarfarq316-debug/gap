@@ -63,7 +63,7 @@ function getOrderLines(orderLines, order) {
 
         item.marketCode = country;
         item.brand = paymentRequestDataHelper.getProductBrand(product);
-        item.enterpriseCode = item.brand !== "" ? item.brand + "OL" : ""; //enterprise code here is brand value + OL ie. online. Sample value- GPOL or BROL
+        item.enterpriseCode = item.brand !== "" ? (item.brand === "GP" ? "GOL_JP" : "BROL_JP") : "";
         item.itemColorCode = colorCode;
         item.itemColorDescription = itemColorDes;
         item.itemId = product.ID;
