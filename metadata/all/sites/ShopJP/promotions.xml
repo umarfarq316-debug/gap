@@ -48,6 +48,16 @@
         </customer-groups>
     </campaign>
 
+    <campaign campaign-id="Promotion-Campaign">
+        <enabled-flag>true</enabled-flag>
+        <campaign-scope>
+            <applicable-online/>
+        </campaign-scope>
+        <customer-groups match-mode="any">
+            <customer-group group-id="Everyone"/>
+        </customer-groups>
+    </campaign>
+
     <promotion promotion-id="TEST-PROMO">
         <enabled-flag>true</enabled-flag>
         <archived-flag>false</archived-flag>
@@ -143,6 +153,118 @@
         </product-promotion-rule>
     </promotion>
 
+    <promotion promotion-id="30%off">
+        <enabled-flag>true</enabled-flag>
+        <archived-flag>false</archived-flag>
+        <searchable-flag>true</searchable-flag>
+        <refinable-flag>false</refinable-flag>
+        <prevent-requalifying-flag>false</prevent-requalifying-flag>
+        <prorate-across-eligible-items-flag>false</prorate-across-eligible-items-flag>
+        <exclusivity>no</exclusivity>
+        <name xml:lang="x-default">30% off</name>
+        <callout-msg xml:lang="x-default">BUY 1 GET 30% OFF</callout-msg>
+        <custom-attributes>
+            <custom-attribute attribute-id="awardID">53233432</custom-attribute>
+        </custom-attributes>
+        <product-promotion-rule>
+            <qualifying-products>
+                <included-products>
+                    <condition-group>
+                        <product-id-condition operator="is equal">
+                            <product-id>307819886</product-id>
+                            <product-id>000100003</product-id>
+                            <product-id>000102027</product-id>
+                            <product-id>000102168</product-id>
+                            <product-id>000111650</product-id>
+                            <product-id>000111650001</product-id>
+                            <product-id>000102027001</product-id>
+                            <product-id>000100003001</product-id>
+                            <product-id>000102168005</product-id>
+                            <product-id>000111650002</product-id>
+                            <product-id>000111650026</product-id>
+                        </product-id-condition>
+                    </condition-group>
+                </included-products>
+            </qualifying-products>
+            <discounts condition-type="product-amount">
+                <discount>
+                    <threshold>1.0</threshold>
+                    <percentage>30.0</percentage>
+                </discount>
+            </discounts>
+        </product-promotion-rule>
+    </promotion>
+
+    <promotion promotion-id="threshold-offer">
+        <enabled-flag>true</enabled-flag>
+        <archived-flag>false</archived-flag>
+        <searchable-flag>true</searchable-flag>
+        <refinable-flag>false</refinable-flag>
+        <prevent-requalifying-flag>false</prevent-requalifying-flag>
+        <prorate-across-eligible-items-flag>false</prorate-across-eligible-items-flag>
+        <exclusivity>no</exclusivity>
+        <name xml:lang="x-default">Threshold offer</name>
+        <custom-attributes>
+            <custom-attribute attribute-id="awardID">53233432</custom-attribute>
+        </custom-attributes>
+        <order-promotion-rule>
+            <qualifying-products>
+                <included-products>
+                    <condition-group>
+                        <category-condition catalog-id="gap-storefront-catalog-jp" operator="is equal">
+                            <category-id>gap</category-id>
+                            <category-id>br</category-id>
+                            <category-id>1010878</category-id>
+                            <category-id>all-products</category-id>
+                        </category-condition>
+                    </condition-group>
+                </included-products>
+            </qualifying-products>
+            <discount-only-qualifying-products>false</discount-only-qualifying-products>
+            <discounts condition-type="order-total">
+                <discount>
+                    <threshold>6000.0</threshold>
+                    <amount>1000.0</amount>
+                </discount>
+                <discount>
+                    <threshold>8000.0</threshold>
+                    <amount>2000.0</amount>
+                </discount>
+            </discounts>
+            <exclude-discounted-products>false</exclude-discounted-products>
+        </order-promotion-rule>
+    </promotion>
+
+    <promotion promotion-id="20%OFF">
+        <enabled-flag>true</enabled-flag>
+        <archived-flag>false</archived-flag>
+        <searchable-flag>true</searchable-flag>
+        <refinable-flag>false</refinable-flag>
+        <prevent-requalifying-flag>false</prevent-requalifying-flag>
+        <prorate-across-eligible-items-flag>false</prorate-across-eligible-items-flag>
+        <exclusivity>no</exclusivity>
+        <name xml:lang="x-default">20% off</name>
+        <callout-msg xml:lang="x-default">BUY 1 GET 20% OFF</callout-msg>
+        <custom-attributes>
+            <custom-attribute attribute-id="awardID">53233432</custom-attribute>
+        </custom-attributes>
+        <product-promotion-rule>
+            <discounted-products>
+                <included-products>
+                    <condition-group>
+                        <category-condition catalog-id="gap-storefront-catalog-jp" operator="is equal">
+                            <category-id>gap</category-id>
+                            <category-id>br</category-id>
+                        </category-condition>
+                    </condition-group>
+                </included-products>
+            </discounted-products>
+            <simple-discount>
+                <percentage>20.0</percentage>
+            </simple-discount>
+        </product-promotion-rule>
+    </promotion>
+
     <promotion-campaign-assignment promotion-id="TEST-PROMO" campaign-id="TEST CAMPAIGN">
         <qualifiers match-mode="any">
             <customer-groups/>
@@ -169,6 +291,30 @@
             <start-date>2022-08-20T15:00:00.000Z</start-date>
             <end-date>2022-11-30T15:00:00.000Z</end-date>
         </schedule>
+    </promotion-campaign-assignment>
+
+    <promotion-campaign-assignment promotion-id="30%off" campaign-id="Promotion-Campaign">
+        <qualifiers match-mode="any">
+            <customer-groups/>
+            <source-codes/>
+            <coupons/>
+        </qualifiers>
+    </promotion-campaign-assignment>
+
+    <promotion-campaign-assignment promotion-id="threshold-offer" campaign-id="Promotion-Campaign">
+        <qualifiers match-mode="any">
+            <customer-groups/>
+            <source-codes/>
+            <coupons/>
+        </qualifiers>
+    </promotion-campaign-assignment>
+
+    <promotion-campaign-assignment promotion-id="20%OFF" campaign-id="Promotion-Campaign">
+        <qualifiers match-mode="any">
+            <customer-groups/>
+            <source-codes/>
+            <coupons/>
+        </qualifiers>
     </promotion-campaign-assignment>
 
 </promotions>
