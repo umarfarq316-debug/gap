@@ -177,7 +177,7 @@ server.replace(
             }
         }
 
-        if (currentStage === "payment" && currentCustomer.authenticated) {
+        if (currentCustomer.authenticated) {
             var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
 
             accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;

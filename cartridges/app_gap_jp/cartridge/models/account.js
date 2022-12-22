@@ -22,6 +22,10 @@ function getUserProfile() {
 module.exports = function account(currentCustomer)  {
     base.call(this, currentCustomer);
 
+    // Skip customer profile Wallet fetching for accountModel
+    this.payment = null;
+    this.customerPaymentInstruments = null;
+
     if (currentCustomer.raw.authenticated) {
         this.profile = getUserProfile();
     }
