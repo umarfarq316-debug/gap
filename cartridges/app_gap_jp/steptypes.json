@@ -17,6 +17,12 @@
                             "@type": "long",
                             "@required": "false",
                             "@description": "Limit for the number of orders to be processed. Limit should not be more than 1000"
+                        },
+                        {
+                            "@name": "orderPastDaysLimit",
+                            "@type": "long",
+                            "@required": "false",
+                            "@description": "Limits the number of orders in the past by days."
                         }
                     ]
                 },

@@ -13,14 +13,21 @@ function exportOrders(params) {
     try {
         var Order = require("dw/order/Order");
         var OrderMgr = require("dw/order/OrderMgr");
+        var Site = require("dw/system/Site");
+        var Calendar = require("dw/util/Calendar");
         var successExportCount = 0;
 
         var orderProcessLimit = params.orderProcessLimit || 1000; //limits the number of orders that can be procressed in a single job run. By default it can process 1000 orders.
         var count = 0;
         var order;
 
+        var orderPastDaysLimit = params.orderPastDaysLimit || 20; //Limits the number of orders in the past by days
+        var ordersProcessStartDate = Site.getCalendar();
+        ordersProcessStartDate.add(Calendar.DAY_OF_YEAR, (-1 * (orderPastDaysLimit)));
+
+        var ordersProcessDayTime = ordersProcessStartDate.getTime();
         // Quries orders for which Order Confirmation Status = Confirmed AND Order Status != Failed AND (Export Status = EXPORT FAILED OR EXPORT READY)
-        var orderIterator = OrderMgr.searchOrders("confirmationStatus = {0} AND status != {1} AND (exportStatus = {2} OR exportStatus = {3})", "creationDate asc", Order.CONFIRMATION_STATUS_CONFIRMED, Order.ORDER_STATUS_FAILED, Order.EXPORT_STATUS_FAILED, Order.EXPORT_STATUS_READY);
+        var orderIterator = OrderMgr.searchOrders("confirmationStatus = {0} AND status != {1} AND (exportStatus = {2} OR exportStatus = {3}) AND creationDate > {4}", "creationDate asc", Order.CONFIRMATION_STATUS_CONFIRMED, Order.ORDER_STATUS_FAILED, Order.EXPORT_STATUS_FAILED, Order.EXPORT_STATUS_READY, ordersProcessDayTime);
         Logger.info("Export orders job started. Order count - {0}", orderIterator.count);
         while (orderIterator.hasNext() && count < orderProcessLimit) {
             order = orderIterator.next();
