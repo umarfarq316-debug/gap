@@ -151,9 +151,11 @@ function getCCPaymentInstrument(order) {
  */
 function getHeaders(header, order, paymentApiAttributes) {
     var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
 
     header.marketCode = paymentApiAttributes.marketCode;
     header.brand = paymentApiAttributes.brand;
+    header.enterpriseCode = brandHelper.isGAPBrand() ? "GOL_JP" : "BROL_JP";
     header.channel = PaymentApiConst.CHANNEL;
     header.currency = PaymentApiConst.CURRENCY;
     header.correlationId = order.getOrderNo();
