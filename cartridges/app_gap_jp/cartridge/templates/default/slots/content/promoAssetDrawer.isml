@@ -51,8 +51,8 @@
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
                                             <isprint value="${promoTileAssetCustomAttributes.ctaText1}" encoding="on" />
                                         </a>
-                                    <iselseif condition="${promoTileAssetCustomAttributes.showText1}">
-                                        <isprint value="${promoTileAssetCustomAttributes.showText1}" encoding="on" />
+                                    <iselseif condition="${promoTileAssetCustomAttributes.textOnlyCTA1}">
+                                        <isprint value="${promoTileAssetCustomAttributes.textOnlyCTA1}" encoding="on" />
                                     </isif>
                                     <isif condition="${promoTileAssetCustomAttributes.ctaLink2 && promoTileAssetCustomAttributes.ctaText2}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink2}">
