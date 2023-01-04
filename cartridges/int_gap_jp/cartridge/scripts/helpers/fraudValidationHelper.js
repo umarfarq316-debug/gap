@@ -143,6 +143,7 @@ function getOrderInfo(orderInfo, order) {
     var entryType = paymentApiAttributes && paymentApiAttributes.entryType ? paymentApiAttributes.entryType : "Web"; //default is Web
     var StringUtils = require("dw/util/StringUtils");
     var Calendar = require("dw/util/Calendar");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
 
     orderInfo.orderNumber = order.getOrderNo();
     orderInfo.orderDate = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
@@ -150,6 +151,7 @@ function getOrderInfo(orderInfo, order) {
     orderInfo.shippingMethod = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
     orderInfo.countryCode = country;
     orderInfo.entryType = entryType;
+    orderInfo.enterpriseCode = brandHelper.isGAPBrand() ? "GOL_JP" : "BROL_JP";
     orderInfo.shipChargeAmount = order.getAdjustedShippingTotalNetPrice().getDecimalValue().round(2).toString();
     orderInfo.totalTaxAmount = order.getAdjustedMerchandizeTotalTax().add(order.getShippingTotalTax()).getDecimalValue().round(2).toString();
 
