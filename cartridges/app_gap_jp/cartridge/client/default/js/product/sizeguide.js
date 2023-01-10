@@ -87,10 +87,42 @@ $("body").on("change", ".categoryDropdown", function () {
     wcdShowSizeChart(parentData, catData);
 });
 
+function sizeChart() {
+    $(".size-chart a").on("click", function (e) {
+        e.preventDefault();
+
+        $(document).trigger("utag:sizeChart");
+
+        var url = $(this).attr("href");
+        var $prodSizeChart = $(this).closest(".size-chart").find(".size-chart-collapsible");
+        $.ajax({
+            url: url,
+            type: "get",
+            dataType: "json",
+            success: function (data) {
+                $prodSizeChart.empty().append(data.content);
+            }
+        });
+
+        $prodSizeChart.addClass("active");
+
+        $("body").on("hidden.bs.modal", "#productSizeModal, #productDetailSizeModal", function () {
+            $prodSizeChart.removeClass("active");
+        });
+    });
+
+    var $sizeChart = $(".size-chart-collapsible");
+    $("body").on("click touchstart", function (e) {
+        if ($(".size-chart").has(e.target).length <= 0) {
+            $sizeChart.removeClass("active");
+        }
+    });
+}
 /**
  * @description Handles the size guide popup
  **/
 module.exports = function () {
     initializeEvents();
     wcdShowSizeChart();
+    sizeChart();
 };

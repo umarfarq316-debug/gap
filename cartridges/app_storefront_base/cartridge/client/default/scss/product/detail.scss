@@ -161,25 +161,6 @@ label.availability {
     margin-top: 1.25em;
 }
 
-.size-chart {
-    .size-chart-collapsible {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.5s;
-        transition-timing-function: cubic-bezier(0, 1, 0, 1);
-
-        &.active {
-            max-height: 100%;
-            transition-timing-function: ease-in-out;
-        }
-
-        h3 {
-            font-size: 2rem;
-            line-height: 4rem;
-        }
-    }
-}
-
 .color-attribute {
     border: none;
     padding: 0;
