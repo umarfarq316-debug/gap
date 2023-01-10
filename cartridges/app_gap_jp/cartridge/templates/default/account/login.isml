@@ -74,9 +74,14 @@
                     </div>
                 </div>
                 <!---Membership marketing banner--->
-                <div class="col-12 col-md-6 membership-banner">
-                    <iscontentasset aid="${pdict.marketingBannerContentID}" />
-                </div>
+                <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+                <isset name="marketingID" value="${pdict.marketingBannerContentID}" scope="page" />
+                <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
+                <isif condition="${marketingBannerStatus.isOnline()}">
+                    <div class="col-12 col-md-6 membership-banner">
+                        <iscontentasset aid="${marketingID}" />
+                    </div>
+                </isif>
             </div>
         </div>
     </div>

@@ -59,9 +59,14 @@
                             </a>
                         </div>
                         <!---Membership marketing banner--->
-                        <div class="membership-banner d-flex justify-content-center shadow-sm">
-                            <iscontentasset aid="${pdict.marketingBannerContentID}"/>
-                        </div>
+                        <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+                        <isset name="marketingID" value="${pdict.marketingBannerContentID}" scope="page" />
+                        <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
+                        <isif condition="${marketingBannerStatus.isOnline()}">
+                            <div class="membership-banner d-flex justify-content-center shadow-sm">
+                                <iscontentasset aid="${marketingID}"/>
+                            </div>
+                        </isif>
                     </div>
                 </div>
                 <isset name="modalScope" value="Cart" scope="page" />
