@@ -84,7 +84,9 @@
                             </span>
                         </p>
                         <p class="text-right grand-total">
-                            <isprint value="${pdict.totals.grandTotal}"/>
+                            <isif condition="${pdict.totals && pdict.totals.grandTotal}">
+                                <isprint value="${pdict.totals.grandTotal}"/>
+                            </isif>
                         </p>
                     </div>
                     <span class="sticky-promo-code">

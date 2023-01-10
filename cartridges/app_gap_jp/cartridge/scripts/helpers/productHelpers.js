@@ -157,7 +157,7 @@ base.getOrderableStatus = function (productID) {
     var ProductAvailabilityModel = require("dw/catalog/ProductAvailabilityModel");
 
     var product = ProductMgr.getProduct(productID);
-    var productMaster = product.master ? product : product.getVariationModel().getMaster();
+    var productMaster = product && product.master ? product : product.getVariationModel().getMaster();
     var availabilityStatus = productMaster ? productMaster.availabilityModel.availabilityStatus : product.availabilityModel.availabilityStatus;
 
     if (availabilityStatus && availabilityStatus == ProductAvailabilityModel.AVAILABILITY_STATUS_NOT_AVAILABLE) {

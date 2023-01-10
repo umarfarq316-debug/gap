@@ -6,7 +6,7 @@ server.extend(module.superModule);
 
 server.append("Confirm", function (req, res, next) {
     var viewData = res.getViewData();
-    var orderNo = viewData.order.orderNumber;
+    var orderNo = viewData.order && viewData.order.orderNumber;
 
     assets.addJs("/js/powerreviews/js/tracker.js");
     

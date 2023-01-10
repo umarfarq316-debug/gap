@@ -69,7 +69,7 @@ server.append("SubmitPayment", function (req, res, next) {
 
         // checks if the billing address is equivalent to the shipping address,
         // get the verification status from shipping address if it is same as billing address
-        if (billingAddress.isEquivalentAddress(shippingAddress)) {
+        if (billingAddress && billingAddress.isEquivalentAddress(shippingAddress)) {
             addressVerified = "verificationStatus" in shippingAddress.custom && shippingAddress.custom.verificationStatus;
         }
 

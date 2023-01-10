@@ -2,7 +2,7 @@
     <isset name="assets" value="${require("*/cartridge/scripts/assets")}" scope="page"/>
     <isset name="PowerReviews" value="${require('*/cartridge/scripts/lib/libPowerReviews')}" scope="page"/>
     <isset name="libraryPowerReviews" value="${PowerReviews(request.locale)}" scope="page"/>
-    <isset name="productId" value="${require("pdict.Product.ID")}" scope="page"/>
+    <isset name="productId" value="${pdict.Product.ID}" scope="page"/>
     <div class="row pr-displaywrite">
         <div class="col-sm-12">
             <div id="pr-write"></div>
