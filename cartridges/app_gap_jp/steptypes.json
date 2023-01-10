@@ -226,6 +226,28 @@
                         }
                     ]
                 }
+            },
+            {
+                "@type-id": "custom.removeCustomerPayments",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Get All CustomerData",
+                "module": "app_gap_jp/cartridge/scripts/jobs/emptyCustomerWallet.js",
+                "function": "execute",
+                "transactional": "false",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
             }
         ]
     }
