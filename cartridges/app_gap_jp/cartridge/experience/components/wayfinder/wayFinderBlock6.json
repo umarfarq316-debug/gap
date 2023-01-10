@@ -313,14 +313,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay7",
+                "name": "Title overlay 7",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor7",
                 "name": "Title color 7",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay7",
+                "name": "Title color overlay 7",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay7",
+                "name": "Title color background overlay 7",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl7",
                 "name": "Link URL 7",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay7",
+                "name": "Link URL Overlay 7",
                 "type": "url",
                 "required": false
             },
@@ -338,8 +362,26 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay8",
+                "name": "Title overlay 8",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor8",
                 "name": "Title color 8",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleColorOverlay8",
+                "name": "Title color overlay 8",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay8",
+                "name": "Title color background overlay 8",
                 "type": "string",
                 "required": false
             },
@@ -348,7 +390,13 @@
                 "name": "Link URL 8",
                 "type": "url",
                 "required": false
-            }
+            },
+            {
+                "id": "linkUrlOverlay8",
+                "name": "Link URL Overlay 8",
+                "type": "url",
+                "required": false
+            },
         ]
     }],
     "region_definitions": []
