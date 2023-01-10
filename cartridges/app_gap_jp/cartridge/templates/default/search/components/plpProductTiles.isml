@@ -25,7 +25,7 @@
         </isif>
         <iscomment>  looping subcategories products  </iscomment>
         <isloop items="${productSearch.productIds}" var="product">
-            <div class="col-6 col-sm-3">
+            <div class="col-6 col-sm-3 plp-category">
                 <isobject object="${product.productSearchHit}" view="searchhit">
                     <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid)}" />
                 </isobject>

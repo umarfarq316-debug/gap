@@ -390,8 +390,11 @@ Object.assign(search, {
     },
 
     showResult: function () {
-        $(document).ready(function () {
-            $(".top-category-content").removeClass("d-none");
+        $(window).on("load", function () {
+            var $this = $(".plp-category").last();
+            $this.ready(function () {
+                $(".top-category-content").removeClass("d-none");
+            });
         });
     }
 });
