@@ -396,7 +396,7 @@
                 "name": "Link URL Overlay 8",
                 "type": "url",
                 "required": false
-            },
+            }
         ]
     }],
     "region_definitions": []
