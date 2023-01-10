@@ -210,10 +210,15 @@
 
         .marketing-heading {
             color: $nero;
-            font-size: rem-calc(32);
-            line-height: rem-calc(40);
+            font-size: rem-calc(23);
+            line-height: rem-calc(32);
             font-weight: 400;
             padding: 0.8rem 0;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem-calc(32);
+                line-height: rem-calc(40);
+            }
         }
 
         .marketing-description {
@@ -225,7 +230,17 @@
 }
 
 .grid-footer {
-    padding-top: rem-calc(30);
+    .show-more {
+        padding-top: rem-calc(43);
+    }
+}
+
+.container {
+    .product-grid {
+        .grid-footer {
+            padding-bottom: rem-calc(12);
+        }
+    }
 }
 
 .show-more {
@@ -238,6 +253,16 @@
 
     .btn {
         padding: rem-calc(12 16);
+    }
+}
+
+.page[data-action="Search-Show"] {
+    footer {
+        margin-top: rem-calc(32);
+
+        @include media-breakpoint-up(lg) {
+            margin-top: rem-calc(64);
+        }
     }
 }
 
