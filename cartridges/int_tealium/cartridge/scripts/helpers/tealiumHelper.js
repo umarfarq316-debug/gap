@@ -315,6 +315,8 @@ function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
     if (httpParameterMap && !empty(httpParameterMap.orderno.value) && dl.page_type == "OrderConfirmation") {
         var brand_mix = [];
 
+        dl.product_brand = dl.product_brand.map(brand => brand + "_JP"); // Add _JP suffix as per business need
+
         dl.product_brand.forEach(function (brand) {
             if (brand_mix.indexOf(brand) === -1) {
                 brand_mix.push(brand);
