@@ -140,7 +140,7 @@
                 <description/>
                 <parameters>
                     <parameter name="orderProcessLimit"/>
-                    <parameter name="orderProcessDaysLimit"/>
+                    <parameter name="orderPastDaysLimit"/>
                 </parameters>
             </step>
         </flow>
