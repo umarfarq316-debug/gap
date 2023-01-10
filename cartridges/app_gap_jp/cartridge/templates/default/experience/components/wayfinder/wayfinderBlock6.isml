@@ -5,25 +5,59 @@
             <isloop items="${pdict.items}" var="item" >
                 <div class="col-6 col-lg-3 photo-tile">
                     <figure class="photo-tile-figure m-0">
-                        <picture>
-                            <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
-                            <source srcset="${item.image.src.tablet}" media="(min-width: 768px)"/>
-                            <source srcset="${item.image.src.desktop}" media="(min-width: 1024px)"/>
-                            <img
-                                class="photo-tile-image image-fluid"
-                                src="${item.image.src.mobile}"
-                                style="--focal-point-x:${item.image.focalPointX}; --focal-point-y:${item.image.focalPointY}"
-                                <isif condition="${item.image.alt}">alt="${item.image.alt}" title="${item.image.alt}"</isif>
-                            />
-                        </picture>
-                    </figure>
-                    <div class="title text-center">
-                        <h5>
-                            <a class="fw-normal" href="${item.linkUrl}" style="color:${item.titleColor};">
-                                <isprint value="${item.imageTitle}" encoding="off" />
+                        <isif condition="${item.linkUrlOverlay}">
+                            <a class="fw-normal position-relative" href="${item.linkUrlOverlay}">
+                                <picture>
+                                    <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
+                                    <source srcset="${item.image.src.tablet}" media="(min-width: 768px)"/>
+                                    <source srcset="${item.image.src.desktop}" media="(min-width: 1024px)"/>
+                                    <img
+                                        class="photo-tile-image image-fluid"
+                                        src="${item.image.src.mobile}"
+                                        style="--focal-point-x:${item.image.focalPointX}; --focal-point-y:${item.image.focalPointY}"
+                                        <isif condition="${item.image.alt}">alt="${item.image.alt}" title="${item.image.alt}"</isif>
+                                    />
+                                </picture>
+                                <isif condition="${item.imageTitleOverlay}">
+                                    <span class="wf-link-overlay position-absolute">
+                                        <span style="color:${item.titleColorOverlay};background-color:${item.titleBgColorOverlay};">
+                                            <isprint value="${item.imageTitleOverlay}" encoding="off" />
+                                        </span>
+                                    </span>
+                                </isif>
                             </a>
-                        </h5>
-                    </div>
+                        <iselse>
+                            <span class="fw-normal position-relative">
+                                <picture>
+                                    <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
+                                    <source srcset="${item.image.src.tablet}" media="(min-width: 768px)"/>
+                                    <source srcset="${item.image.src.desktop}" media="(min-width: 1024px)"/>
+                                    <img
+                                        class="photo-tile-image image-fluid"
+                                        src="${item.image.src.mobile}"
+                                        style="--focal-point-x:${item.image.focalPointX}; --focal-point-y:${item.image.focalPointY}"
+                                        <isif condition="${item.image.alt}">alt="${item.image.alt}" title="${item.image.alt}"</isif>
+                                    />
+                                </picture>
+                                <isif condition="${item.imageTitleOverlay}">
+                                    <span class="wf-link-overlay position-absolute">
+                                        <span style="color:${item.titleColorOverlay};background-color:${item.titleBgColorOverlay};">
+                                            <isprint value="${item.imageTitleOverlay}" encoding="off" />
+                                        </span>
+                                    </span>
+                                </isif>
+                            </span>
+                        </isif>
+                    </figure>
+                    <isif condition="${item.imageTitle}">
+                        <div class="title text-center">
+                            <h5>
+                                <a class="fw-normal" href="${item.linkUrl}" style="color:${item.titleColor};">
+                                    <isprint value="${item.imageTitle}" encoding="off" />
+                                </a>
+                            </h5>
+                        </div>
+                    </isif>
                 </div>
             </isloop>
         </div>

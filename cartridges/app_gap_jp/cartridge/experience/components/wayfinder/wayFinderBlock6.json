@@ -19,14 +19,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay1",
+                "name": "Title overlay 1",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor1",
                 "name": "Title color 1",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay1",
+                "name": "Title color overlay 1",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay1",
+                "name": "Title color background overlay 1",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl1",
                 "name": "Link URL 1",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay1",
+                "name": "Link URL Overlay 1",
                 "type": "url",
                 "required": false
             },
@@ -44,14 +68,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay2",
+                "name": "Title overlay 2",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor2",
                 "name": "Title color 2",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay2",
+                "name": "Title color overlay 2",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay2",
+                "name": "Title color background overlay 2",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl2",
                 "name": "Link URL 2",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay2",
+                "name": "Link URL Overlay 2",
                 "type": "url",
                 "required": false
             },
@@ -69,14 +117,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay3",
+                "name": "Title overlay 3",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor3",
                 "name": "Title color 3",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay3",
+                "name": "Title color overlay 3",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay3",
+                "name": "Title color background overlay 3",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl3",
                 "name": "Link URL 3",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay3",
+                "name": "Link URL Overlay 3",
                 "type": "url",
                 "required": false
             },
@@ -94,14 +166,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay4",
+                "name": "Title overlay 4",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor4",
                 "name": "Title color 4",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay4",
+                "name": "Title color overlay 4",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay4",
+                "name": "Title color background overlay 4",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl4",
                 "name": "Link URL 4",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay4",
+                "name": "Link URL Overlay 4",
                 "type": "url",
                 "required": false
             },
@@ -119,14 +215,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay5",
+                "name": "Title overlay 5",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor5",
                 "name": "Title color 5",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay5",
+                "name": "Title color overlay 5",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay5",
+                "name": "Title color background overlay 5",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl5",
                 "name": "Link URL 6",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay5",
+                "name": "Link URL Overlay 5",
                 "type": "url",
                 "required": false
             },
@@ -144,14 +264,38 @@
                 "required": false
             },
             {
+                "id": "imageTitleOverlay6",
+                "name": "Title overlay 6",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "titleColor6",
                 "name": "Title color 6",
                 "type": "string",
                 "required": false
             },
             {
+                "id": "titleColorOverlay6",
+                "name": "Title color overlay 6",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "titleBgColorOverlay6",
+                "name": "Title color background overlay 6",
+                "type": "string",
+                "required": false
+            },
+            {
                 "id": "linkUrl6",
                 "name": "Link URL 6",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "linkUrlOverlay6",
+                "name": "Link URL Overlay 6",
                 "type": "url",
                 "required": false
             },
