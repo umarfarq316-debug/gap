@@ -7,13 +7,15 @@
         <iscomment> marketing banner heading and description </iscomment>
         <isif condition="${Site.getCurrent().getCustomPreferenceValue("enablePLPCategoryMarketingBanner")}">
             <div class="marketing-banner">
-                <h4 class="marketing-heading">
-                    <isif condition="${subCategoryCustom.marketingBannerHeading}">
-                        <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
-                    <iselse>
-                        <isprint value="${subCategory.displayName}" encoding="on" />
-                    </isif>
-                </h4>
+                <isif condition="${!subCategoryCustom.hideSubCategoryLabel}">
+                    <h4 class="marketing-heading">
+                        <isif condition="${subCategoryCustom.marketingBannerHeading}">
+                            <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
+                        <iselse>
+                            <isprint value="${subCategory.displayName}" encoding="on" />
+                        </isif>
+                    </h4>
+                </isif>
                 <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
             </div>
         </isif>
@@ -25,7 +27,7 @@
         </isif>
         <iscomment>  looping subcategories products  </iscomment>
         <isloop items="${productSearch.productIds}" var="product">
-            <div class="col-6 col-sm-3 plp-category">
+            <div class="col-6 col-sm-3">
                 <isobject object="${product.productSearchHit}" view="searchhit">
                     <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid)}" />
                 </isobject>

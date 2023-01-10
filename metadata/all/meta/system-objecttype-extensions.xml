@@ -483,6 +483,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="hideSubCategoryLabel">
+                <display-name xml:lang="x-default">Hide Sub Category Label</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="mainBannerImage">
                 <display-name xml:lang="x-default">Main Banner Image</display-name>
                 <description xml:lang="x-default">Enter Image for Main Banner</description>
@@ -756,6 +762,7 @@
                 <attribute attribute-id="disableClickOnCategory"/>
                 <attribute attribute-id="marketingBannerHeading"/>
                 <attribute attribute-id="gapIncCategoryName"/>
+                <attribute attribute-id="hideSubCategoryLabel"/>
             </attribute-group>
             <attribute-group group-id="mainBannerConfigs">
                 <display-name xml:lang="x-default">Main Banner Configs</display-name>
