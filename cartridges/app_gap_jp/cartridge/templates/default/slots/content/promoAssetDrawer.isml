@@ -34,12 +34,12 @@
                         <isloop items="${promotionTiles}" var="promotionTileId" begin="0" end="4">
                             <isset name="promoTileIdBrand" value="${contentHelper.getAssetID(promotionTileId)}" scope="page" />
                             <isset name="promoTileAsset" value="${contentMgr.getContent(promoTileIdBrand)}" scope="page" />
-                            <isset name="promoTileAssetCustomAttributes" value="${promoTileAsset.custom}" scope="page" />
+                            <isset name="promoTileAssetCustomAttributes" value="${promoTileAsset && promoTileAsset.custom}" scope="page" />
                             <isset name="bannerOverlayContentAssetId"
                                 value="${'bannerOverlayContentAssetId' in promoTileAssetCustomAttributes && !empty(promoTileAssetCustomAttributes.bannerOverlayContentAssetId) ? promoTileAssetCustomAttributes.bannerOverlayContentAssetId  : null}"
                                 scope="page" />
                             <div class="${promotionTileId} global-overlay-content" >
-                                <isif condition="${promoTileAssetCustomAttributes.imagesrc.absURL}">
+                                <isif condition="${promoTileAssetCustomAttributes.imagesrc && promoTileAssetCustomAttributes.imagesrc.absURL}">
                                     <div class="promo-tile-image">
                                         <a href="${promoTileAssetCustomAttributes.imageLink}">
                                             <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
@@ -47,19 +47,19 @@
                                     </div>
                                 </isif>
                                 <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
-                                    <isif condition="${promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
+                                    <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
                                             <isprint value="${promoTileAssetCustomAttributes.ctaText1}" encoding="on" />
                                         </a>
                                     <iselseif condition="${promoTileAssetCustomAttributes.showText1}">
                                         <isprint value="${promoTileAssetCustomAttributes.showText1}" encoding="on" />
                                     </isif>
-                                    <isif condition="${promoTileAssetCustomAttributes.ctaLink2 && promoTileAssetCustomAttributes.ctaText2}">
+                                    <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink2 && promoTileAssetCustomAttributes.ctaText2}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink2}">
                                             <isprint value="${promoTileAssetCustomAttributes.ctaText2}" encoding="on" />
                                         </a>
                                     </isif>
-                                    <isif condition="${promoTileAssetCustomAttributes.overlayButtonText}">
+                                    <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.overlayButtonText}">
                                         <p class="promo-overlay btn btn-primary">
                                             <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
                                         </p>

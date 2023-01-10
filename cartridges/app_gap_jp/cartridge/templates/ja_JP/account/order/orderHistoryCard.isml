@@ -50,7 +50,7 @@
                     </p>
                 </div>
             </div>
-            <isif condition="${order.trackingNumberMap.length > 0}">
+            <isif condition="${order.trackingNumberMap && order.trackingNumberMap.length > 0}">
                 <div class="card-header card-track-parcel pt-2">
                     <div class="tracking-links">
                         <p class="card-note m-0">

@@ -222,7 +222,7 @@ server.post('AddProduct', function (req, res, next) {
 
 server.get('RemoveProduct', function (req, res, next) {
     var list = productListHelper.removeItem(req.currentCustomer.raw, req.querystring.pid, { req: req, type: 10 });
-    var listIsEmpty = list.prodList.items.empty;
+    var listIsEmpty = list.prodList && list.prodList.items && list.prodList.items.empty;
 
     res.json({
         success: true,
