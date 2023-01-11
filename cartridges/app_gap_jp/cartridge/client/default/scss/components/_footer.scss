@@ -148,11 +148,14 @@ footer {
         .promotion-tiles-drawer {
             .global-overlay-content {
                 position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
             }
 
             .promo-tile-image {
                 width: rem-calc(280);
-                height: rem-calc(185);
+                max-height: rem-calc(185);
 
                 img {
                     width: 100%;
