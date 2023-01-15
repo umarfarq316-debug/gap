@@ -28,6 +28,9 @@ const JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {serverfunction} - get
  */
 server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "paymentInstruments.list");
+
     var gapCreditCardsList = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
     var creditCardsList = gapCreditCardsList.creditCardsList;
 
@@ -65,6 +68,8 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
  */
 server.append("AddPayment", function (req, res, next) {
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "paymentInstruments.addPayment");
 
     var viewData = res.getViewData();
     var addressList = [];

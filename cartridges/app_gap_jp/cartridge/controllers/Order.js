@@ -88,6 +88,9 @@ server.replace(
     userLoggedIn.validateLoggedIn,
     function (req, res, next) {
         var OrderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "order.history");
+
         var ordersResult = OrderHelpers.getOrders(
             req.currentCustomer,
             req.querystring,
@@ -174,6 +177,9 @@ server.replace(
     userLoggedIn.validateLoggedIn,
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
+
         var breadcrumbs = [
             {
                 htmlValue: Resource.msg("dashboard.header.title", "account", null),
@@ -229,6 +235,9 @@ server.replace(
     csrfProtection.generateToken,
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "order.track");
+
         var breadcrumbs = [
             {
                 htmlValue: Resource.msg("dashboard.header.title", "account", null),
@@ -267,6 +276,8 @@ server.replace(
  */
 server.append("Confirm", function (req, res, next) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
 
     var viewData = res.getViewData();
     viewData.gaiaxOrderData = COHelpers.getGaiaxOrderData(viewData.order);

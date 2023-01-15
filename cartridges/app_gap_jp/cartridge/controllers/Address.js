@@ -141,6 +141,8 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
     var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var contentHelper = require("*/cartridge/scripts/helpers/content");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "address.list");
 
     var actionUrls = {
         addActionUrl: URLUtils.url("Address-AddAddress").toString(),
@@ -202,6 +204,9 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
  * @param {serverfunction} - get
  */
 server.replace("AddAddress", csrfProtection.generateToken, consentTracking.consent, userLoggedIn.validateLoggedIn, function (req, res, next) {
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "address.addAddress");
+
     var addressForm = server.forms.getForm("address");
     addressForm.clear();
 
@@ -241,6 +246,8 @@ server.replace("EditAddress", csrfProtection.generateToken, userLoggedIn.validat
     var addressHelper = require("*/cartridge/scripts/helpers/addressHelper");
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var contentHelper = require("*/cartridge/scripts/helpers/content");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "address.editAddress");
 
     var serviceErrorMessage;
     var defaultAddress = false;

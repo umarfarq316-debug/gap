@@ -49,6 +49,9 @@ server.replace(
         var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
         var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
+
         var currentBasket = BasketMgr.getCurrentBasket();
         if (!currentBasket) {
             res.redirect(URLUtils.url("Cart-Show"));

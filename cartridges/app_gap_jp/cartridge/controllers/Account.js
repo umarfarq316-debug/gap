@@ -59,6 +59,8 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var contentHelper = require("*/cartridge/scripts/helpers/content");
     var productListHelper = require("*/cartridge/scripts/productList/productListHelpers");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
 
     var accountModel = accountHelpers.getAccountModel(req);
     var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
@@ -240,6 +242,8 @@ server.replace(
         var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
         var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "account.editProfile");
 
         var accountModel = accountHelpers.getAccountModel(req);
         var profileForm = server.forms.getForm("profile");
@@ -669,6 +673,9 @@ server.replace("SaveNewPassword", server.middleware.https, function (req, res, n
  */
 server.append("EditPassword",
     function (req, res, next) {
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "account.editPassword");
+
         var viewData = res.getViewData();
 
         viewData.breadcrumbs = [

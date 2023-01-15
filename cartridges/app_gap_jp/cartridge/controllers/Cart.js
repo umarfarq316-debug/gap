@@ -42,8 +42,11 @@ server.append("Show", function (req, res, next) {
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "cart.show");
 
     var viewData = res.getViewData();
+
     var currentBasket = BasketMgr.getCurrentBasket();
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
     var removeSaveLaterUrl = URLUtils.url("Cart-RemoveSaveLater");

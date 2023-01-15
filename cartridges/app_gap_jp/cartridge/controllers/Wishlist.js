@@ -67,6 +67,9 @@ server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next
 });
 
 server.append("Show", function (req, res, next) {
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "wishlist.show");
+
     var viewData = res.getViewData();
     viewData.breadcrumbs = [];
 

@@ -21,6 +21,9 @@ server.append("Landing", function (req, res, next) {
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ContentMgr = require("dw/content/ContentMgr");
     var URLUtils = require("dw/web/URLUtils");
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    seoHelper.getSeoPageTitle(req.pageMetaData, "contactus.landing");
+
     var viewData = res.getViewData();
     var contactUsContentAssetID = BrandHelper.getContentId("contact-us");
     var contactUsContentAsset = ContentMgr.getContent(contactUsContentAssetID);

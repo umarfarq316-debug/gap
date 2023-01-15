@@ -38,6 +38,8 @@ server.replace(
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
         var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+        var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        seoHelper.getSeoPageTitle(req.pageMetaData, "login.show");
 
         var target = req.querystring.rurl || 1;
 
