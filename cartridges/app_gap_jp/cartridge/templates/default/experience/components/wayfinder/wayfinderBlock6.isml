@@ -41,10 +41,10 @@
                             </figure>
                             <span class="wf-link-overlay position-absolute">
                                 <div class="btn-list">
-                                    <a href="${'#ctaCollapse' +loopstatus.index}" class="btn d-block d-lg-inline-block collapsed" data-bs-toggle="collapse">
+                                    <a href="${'#ctaCollapse' +loopstatus.index}" class="btn d-block d-lg-inline-block collapsed" style="color:${item.titleColorOverlay};background-color:${item.titleBgColorOverlay};" data-bs-toggle="collapse">
                                         ${item.imageTitleOverlay}
                                         <isif condition="${item.multiLinkUrl.links.length}">
-                                            <i class="svg-icon svg-icon-toggle"></i>
+                                            <i class="svg-icon svg-icon-toggle" style="color:${item.titleColorOverlay};"></i>
                                         </isif>
                                     </a>
                                     <div class="collapse links" id="${'ctaCollapse' + loopstatus.index}">

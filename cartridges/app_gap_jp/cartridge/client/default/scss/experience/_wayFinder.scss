@@ -163,6 +163,34 @@
         }
     }
 
+    .btn-list {
+        .btn {
+            .svg-icon-toggle {
+                color: $white;
+                background: none;
+
+                &::after {
+                    content: "-";
+                    display: inline-block;
+                    font-weight: 700;
+                    font-style: normal;
+                    font-family: $font-primary;
+                    font-size: rem-calc(16);
+                    height: rem-calc(10);
+                    width: rem-calc(10);
+                }
+            }
+    
+            &.collapsed {
+                .svg-icon-toggle {
+                    &::after {
+                        content: "+";
+                    }
+                }
+            }
+        }
+    }
+
     &.br-version {
         .photo-tile {
             padding: 0;
