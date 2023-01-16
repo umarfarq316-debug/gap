@@ -138,14 +138,22 @@
         }
     }
 
+    .overlay-container {
+        position: relative;
+    }
+
     .wf-link-overlay {
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        margin: auto;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
         width: auto;
-        display: inline-block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        @include media-breakpoint-down(lg) {
+            min-width: 80%;
+        }
 
         span {
             padding: rem-calc(8 16);

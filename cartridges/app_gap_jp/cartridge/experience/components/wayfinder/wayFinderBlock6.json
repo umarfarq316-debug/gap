@@ -3,401 +3,485 @@
     "description": "Wayfinder Block version 6 ",
     "group": "wayfinder",
     "attribute_definition_groups": [{
-        "id": "imageTiles",
-        "name": "Image Tiles",
-        "attribute_definitions": [{
-                "id": "image1",
-                "name": "Image 1",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle1",
-                "name": "Title 1",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay1",
-                "name": "Title overlay 1",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor1",
-                "name": "Title color 1",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay1",
-                "name": "Title color overlay 1",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay1",
-                "name": "Title color background overlay 1",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl1",
-                "name": "Link URL 1",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay1",
-                "name": "Link URL Overlay 1",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image2",
-                "name": "Image 2",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle2",
-                "name": "Title 2",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay2",
-                "name": "Title overlay 2",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor2",
-                "name": "Title color 2",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay2",
-                "name": "Title color overlay 2",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay2",
-                "name": "Title color background overlay 2",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl2",
-                "name": "Link URL 2",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay2",
-                "name": "Link URL Overlay 2",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image3",
-                "name": "Image 3",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle3",
-                "name": "Title 3",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay3",
-                "name": "Title overlay 3",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor3",
-                "name": "Title color 3",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay3",
-                "name": "Title color overlay 3",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay3",
-                "name": "Title color background overlay 3",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl3",
-                "name": "Link URL 3",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay3",
-                "name": "Link URL Overlay 3",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image4",
-                "name": "Image 4",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle4",
-                "name": "Title 4",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay4",
-                "name": "Title overlay 4",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor4",
-                "name": "Title color 4",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay4",
-                "name": "Title color overlay 4",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay4",
-                "name": "Title color background overlay 4",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl4",
-                "name": "Link URL 4",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay4",
-                "name": "Link URL Overlay 4",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image5",
-                "name": "Image 5",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle5",
-                "name": "Title 5",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay5",
-                "name": "Title overlay 5",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor5",
-                "name": "Title color 5",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay5",
-                "name": "Title color overlay 5",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay5",
-                "name": "Title color background overlay 5",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl5",
-                "name": "Link URL 6",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay5",
-                "name": "Link URL Overlay 5",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image6",
-                "name": "Image 6",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle6",
-                "name": "Title 6",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay6",
-                "name": "Title overlay 6",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor6",
-                "name": "Title color 6",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay6",
-                "name": "Title color overlay 6",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay6",
-                "name": "Title color background overlay 6",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl6",
-                "name": "Link URL 6",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay6",
-                "name": "Link URL Overlay 6",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image7",
-                "name": "Image 7",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle7",
-                "name": "Title 7",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay7",
-                "name": "Title overlay 7",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor7",
-                "name": "Title color 7",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay7",
-                "name": "Title color overlay 7",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay7",
-                "name": "Title color background overlay 7",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl7",
-                "name": "Link URL 7",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay7",
-                "name": "Link URL Overlay 7",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "image8",
-                "name": "Image 8",
-                "description": "Select a photo to be displayed",
-                "type": "image",
-                "required": false
-            },
-            {
-                "id": "imageTitle8",
-                "name": "Title 8",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "imageTitleOverlay8",
-                "name": "Title overlay 8",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColor8",
-                "name": "Title color 8",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleColorOverlay8",
-                "name": "Title color overlay 8",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "titleBgColorOverlay8",
-                "name": "Title color background overlay 8",
-                "type": "string",
-                "required": false
-            },
-            {
-                "id": "linkUrl8",
-                "name": "Link URL 8",
-                "type": "url",
-                "required": false
-            },
-            {
-                "id": "linkUrlOverlay8",
-                "name": "Link URL Overlay 8",
-                "type": "url",
-                "required": false
-            }
-        ]
-    }],
+            "id": "imageTil1",
+            "name": "Image Tile 1",
+            "attribute_definitions": [{
+                    "id": "image1",
+                    "name": "Image 1",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle1",
+                    "name": "Title 1",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay1",
+                    "name": "Title overlay 1",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor1",
+                    "name": "Title color 1",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay1",
+                    "name": "Title color overlay 1",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay1",
+                    "name": "Title color background overlay 1",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl1",
+                    "name": "Link URL 1",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay1",
+                    "name": "Link URL Overlay 1",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl1",
+                    "name": "Multiple Link URL",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil2",
+            "name": "Image Tile 2",
+            "attribute_definitions": [{
+                    "id": "image2",
+                    "name": "Image 2",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle2",
+                    "name": "Title 2",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay2",
+                    "name": "Title overlay 2",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor2",
+                    "name": "Title color 2",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay2",
+                    "name": "Title color overlay 2",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay2",
+                    "name": "Title color background overlay 2",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl2",
+                    "name": "Link URL 2",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay2",
+                    "name": "Link URL Overlay 2",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl2",
+                    "name": "Multiple Link URL2",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil3",
+            "name": "Image Tile 3",
+            "attribute_definitions": [{
+                    "id": "image3",
+                    "name": "Image 3",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle3",
+                    "name": "Title 3",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay3",
+                    "name": "Title overlay 3",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor3",
+                    "name": "Title color 3",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay3",
+                    "name": "Title color overlay 3",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay3",
+                    "name": "Title color background overlay 3",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl3",
+                    "name": "Link URL 3",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay3",
+                    "name": "Link URL Overlay 3",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl3",
+                    "name": "Multiple Link URL3",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil4",
+            "name": "Image Tile 4",
+            "attribute_definitions": [{
+                    "id": "image4",
+                    "name": "Image 4",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle4",
+                    "name": "Title 4",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay4",
+                    "name": "Title overlay 4",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor4",
+                    "name": "Title color 4",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay4",
+                    "name": "Title color overlay 4",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay4",
+                    "name": "Title color background overlay 4",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl4",
+                    "name": "Link URL 4",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay4",
+                    "name": "Link URL Overlay 4",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl4",
+                    "name": "Multiple Link URL4",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil5",
+            "name": "Image Tile 5",
+            "attribute_definitions": [{
+                    "id": "image5",
+                    "name": "Image 5",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle5",
+                    "name": "Title 5",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay5",
+                    "name": "Title overlay 5",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor5",
+                    "name": "Title color 5",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay5",
+                    "name": "Title color overlay 5",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay5",
+                    "name": "Title color background overlay 5",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl5",
+                    "name": "Link URL 5",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay5",
+                    "name": "Link URL Overlay 5",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl5",
+                    "name": "Multiple Link URL5",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil6",
+            "name": "Image Tile 6",
+            "attribute_definitions": [{
+                    "id": "image6",
+                    "name": "Image 6",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle6",
+                    "name": "Title 6",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay6",
+                    "name": "Title overlay 6",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor6",
+                    "name": "Title color 6",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay6",
+                    "name": "Title color overlay 6",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay6",
+                    "name": "Title color background overlay 6",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl6",
+                    "name": "Link URL 6",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay6",
+                    "name": "Link URL Overlay 6",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl6",
+                    "name": "Multiple Link URL6",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil7",
+            "name": "Image Tile 7",
+            "attribute_definitions": [{
+                    "id": "image7",
+                    "name": "Image 7",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle7",
+                    "name": "Title 7",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay7",
+                    "name": "Title overlay 7",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor7",
+                    "name": "Title color 7",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay7",
+                    "name": "Title color overlay 7",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay7",
+                    "name": "Title color background overlay 7",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl7",
+                    "name": "Link URL 7",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay7",
+                    "name": "Link URL Overlay 7",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl7",
+                    "name": "Multiple Link URL8",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageTil8",
+            "name": "Image Tile 8",
+            "attribute_definitions": [{
+                    "id": "image8",
+                    "name": "Image 8",
+                    "description": "Select a photo to be displayed",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageTitle8",
+                    "name": "Title 8",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageTitleOverlay8",
+                    "name": "Title overlay 8",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColor8",
+                    "name": "Title color 8",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleColorOverlay8",
+                    "name": "Title color overlay 8",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBgColorOverlay8",
+                    "name": "Title color background overlay 8",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "linkUrl8",
+                    "name": "Link URL 8",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "linkUrlOverlay8",
+                    "name": "Link URL Overlay 8",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "multiLinkUrl8",
+                    "name": "Multiple Link URL8",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        }
+    ],
     "region_definitions": []
 }

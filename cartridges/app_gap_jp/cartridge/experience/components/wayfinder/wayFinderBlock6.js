@@ -5,6 +5,7 @@ var Template = require("dw/util/Template");
 var HashMap = require("dw/util/HashMap");
 var experienceImage = require("dw/experience/image/Image");
 var ImageTransformation = require("*/cartridge/experience/utilities/ImageTransformation.js");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 function exists(collection, key) {
     var filtered = collection.filter(function (item) {
@@ -39,6 +40,11 @@ module.exports.render = function (context, modelIn) {
                 itemObject[key.replace("" + i, "")] = attr instanceof experienceImage?  ImageTransformation.getScaledImage(attr) : attr;
                 processedUnits.push(key);
             });
+
+            if (itemObject.multiLinkUrl) {
+                itemObject.multiLinkUrl = JSONHelper.parse(itemObject.multiLinkUrl);
+            }
+
             items.push(itemObject);
         }
     }

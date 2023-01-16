@@ -1,11 +1,64 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="urlHelper" value="${require('*/cartridge/scripts/helpers/url')}" scope="page" />
+
 <div class="photo-tile-container way-finder-block-6">
     <div class="container-fluid px-0">
         <div class="row m-0 px-0 px-lg-2">
-            <isloop items="${pdict.items}" var="item" >
+            <isloop items="${pdict.items}" var="item" status="loopstatus">
                 <div class="col-6 col-lg-3 photo-tile">
-                    <figure class="photo-tile-figure m-0">
-                        <isif condition="${item.linkUrlOverlay}">
+                    <isif condition="${item.multiLinkUrl && item.imageTitleOverlay}">
+                        <div class="overlay-container">
+                            <figure class="photo-tile-figure m-0">
+                                <isif condition="${item.linkUrlOverlay}">
+                                    <a class="fw-normal position-relative" href="${item.linkUrlOverlay}">
+                                        <picture>
+                                            <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
+                                            <source srcset="${item.image.src.tablet}" media="(min-width: 768px)"/>
+                                            <source srcset="${item.image.src.desktop}" media="(min-width: 1024px)"/>
+                                            <img
+                                                class="photo-tile-image image-fluid"
+                                                src="${item.image.src.mobile}"
+                                                style="--focal-point-x:${item.image.focalPointX}; --focal-point-y:${item.image.focalPointY}"
+                                                <isif condition="${item.image.alt}">alt="${item.image.alt}" title="${item.image.alt}"</isif>
+                                            />
+                                        </picture>
+                                    </a>
+                                <iselse>
+                                    <span class="fw-normal position-relative">
+                                        <picture>
+                                            <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
+                                            <source srcset="${item.image.src.tablet}" media="(min-width: 768px)"/>
+                                            <source srcset="${item.image.src.desktop}" media="(min-width: 1024px)"/>
+                                            <img
+                                                class="photo-tile-image image-fluid"
+                                                src="${item.image.src.mobile}"
+                                                style="--focal-point-x:${item.image.focalPointX}; --focal-point-y:${item.image.focalPointY}"
+                                                <isif condition="${item.image.alt}">alt="${item.image.alt}" title="${item.image.alt}"</isif>
+                                            />
+                                        </picture>
+                                    </span>
+                                </isif>
+                            </figure>
+                            <span class="wf-link-overlay position-absolute">
+                                <div class="btn-list">
+                                    <a href="${'#ctaCollapse' +loopstatus.index}" class="btn d-block d-lg-inline-block collapsed" data-bs-toggle="collapse">
+                                        ${item.imageTitleOverlay}
+                                        <isif condition="${item.multiLinkUrl.links.length}">
+                                            <i class="svg-icon svg-icon-toggle"></i>
+                                        </isif>
+                                    </a>
+                                    <div class="collapse links" id="${'ctaCollapse' + loopstatus.index}">
+                                        <isloop items="${item.multiLinkUrl.links}" var="cta" begin="0" end="9">
+                                            <a class="card" href="${urlHelper.buildUrl(cta.link)}">
+                                                <isprint value="${cta.name}" encoding="off" />
+                                            </a>
+                                        </isloop>
+                                    </div>
+                                </div>
+                            </span>
+                        </div>
+                    <iselseif condition="${item.linkUrlOverlay}">
+                        <figure class="photo-tile-figure m-0">
                             <a class="fw-normal position-relative" href="${item.linkUrlOverlay}">
                                 <picture>
                                     <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
@@ -26,7 +79,9 @@
                                     </span>
                                 </isif>
                             </a>
-                        <iselse>
+                        </figure>
+                    <iselse>
+                        <figure class="photo-tile-figure m-0">
                             <span class="fw-normal position-relative">
                                 <picture>
                                     <source srcset="${item.image.src.mobile}" media="(min-width: 300px)"/>
@@ -47,8 +102,8 @@
                                     </span>
                                 </isif>
                             </span>
-                        </isif>
-                    </figure>
+                        </figure>
+                    </isif>
                     <isif condition="${item.imageTitle}">
                         <div class="title text-center">
                             <h5>
