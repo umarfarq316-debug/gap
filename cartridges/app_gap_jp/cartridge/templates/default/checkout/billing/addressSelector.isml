@@ -35,8 +35,11 @@
             <isprint value="${billingAddress.address2 || ''}" encoding="off" />
         </option>
     </isif>
-    <isinclude template="checkout/billing/addressSelectorShipping">
-    <isinclude template="checkout/billing/addressSelectorPayment">
+    <isif condition="${pdict.currentStage === "shipping"}">
+        <isinclude template="checkout/billing/addressSelectorShipping" />
+    <iselse>
+        <isinclude template="checkout/billing/addressSelectorPayment" />
+    </isif>
     <isif condition="${pdict.customer.addresses && pdict.customer.addresses.length > 1}">
         <isloop items="${pdict.customer.addresses}" var="address">
             <option value="${address.ID}"
@@ -59,4 +62,3 @@
         </isloop>
     </isif>
 </select>
-
