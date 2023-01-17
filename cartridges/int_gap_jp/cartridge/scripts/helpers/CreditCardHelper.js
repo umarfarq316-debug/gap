@@ -313,7 +313,6 @@ function getCreditCardsListObj(creditCardsList) {
 function getBillingAddressObj(card) {
     var billingAddress = null;
     var billingAddressRaw = card.billingAddress;
-
     if (billingAddressRaw) {
         billingAddress = {
             addressId: billingAddressRaw.addressId,
@@ -324,7 +323,7 @@ function getBillingAddressObj(card) {
             city: billingAddressRaw.city,
             stateCode: addressHelper.getPrefectureName(billingAddressRaw.state),
             countryCode: billingAddressRaw.countryCode,
-            postalCode: billingAddressRaw.zipCode,
+            postalCode: billingAddressRaw.zipCode.includes("-") ? billingAddressRaw.zipCode : billingAddressRaw.zipCode.slice(0, 3) + "-" + billingAddressRaw.zipCode.slice(3),
             phone: billingAddressRaw.dayPhone
         };
     }
