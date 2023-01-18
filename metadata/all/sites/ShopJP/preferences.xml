@@ -598,7 +598,8 @@
                 "productBrandGAP": "GP",
                 "productBrandBR": "BR",
                 "shippingMethod": "Standard Shipping",
-                "specialCareFlag": "N"
+                "specialCareFlag": "N",
+                "ACIFraudScript":"https://ci-mpsnare.iovation.com/snare.js"
             }</preference>
             <preference preference-id="pixleeConfiguration">{
                 "br": {

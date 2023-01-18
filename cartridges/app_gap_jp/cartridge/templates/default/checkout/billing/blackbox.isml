@@ -4,7 +4,7 @@
     Used by the fraud check service
 </iscomment>
 
-<script language="javascript" src="https://ci-mpsnare.iovation.com/snare.js"></script>
+<script language="javascript" src="${pdict.ACIFraudScript}"></script>
 
 <script type="text/javascript">
     //Subscriber supplied variables for snare Snare operation to perform

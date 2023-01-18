@@ -48,6 +48,11 @@ server.replace(
         var TotalsModel = require("*/cartridge/models/totals");
         var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
         var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+        var preferences = require("*/cartridge/scripts/helpers/preference");
+        var JSONHelper = require("*/cartridge/scripts/helpers/json");
+
+        var paymentApiAttributes = preferences.getValue("paymentApiAttributes");
+        var ACIFraudScript = paymentApiAttributes && paymentApiAttributes.ACIFraudScript ? JSONHelper.parse(paymentApiAttributes) : Resource.msg("checkout.ACIFraud.script", "checkout", null);
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
@@ -208,7 +213,8 @@ server.replace(
             },
             totals: totalsModel,
             addressList: addressList,
-            totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney)
+            totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+            ACIFraudScript: ACIFraudScript
         });
 
         return next();
