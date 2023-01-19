@@ -167,13 +167,13 @@ function getOrderLevelDiscounts(order) {
         var proratedCouponTotal = new Money(0.00, order.currencyCode);
 
         // prorated prices on each line item
-        var proratedPriceAdjustments = proratedPromos ? proratedPromos.keySet().toArray() : [];
-        for (var pa of proratedPriceAdjustments) {
+        var promotionEntries= proratedPromos.entrySet().toArray();
+        for (var promoEntry of promotionEntries) {
+            if (promoEntry.key.promotion.promotionClass == Promotion.PROMOTION_CLASS_ORDER) {
+                proratedTotal = proratedTotal.add(promoEntry.value);
 
-            if (pa.promotion.promotionClass == Promotion.PROMOTION_CLASS_ORDER) {
-                proratedTotal = proratedTotal.add(pa.price);
-                if (pa.isBasedOnCoupon()) {
-                    proratedCouponTotal.add(pa.price);
+                if (promoEntry.key.isBasedOnCoupon()) {
+                    proratedCouponTotal = proratedCouponTotal.add(promoEntry.value);
                 }
             }
         }
