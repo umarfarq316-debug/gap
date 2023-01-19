@@ -1,5 +1,5 @@
 <isset name="productId" value="${pdict.product.id}" scope="page"/>
-<isif condition="${pdict.product.productType === "variant"}">
+<isif condition="${pdict.product && pdict.product.productType != "master"}">
     <isset name="apiProduct" value="${require("dw/catalog/ProductMgr").getProduct(productId)}" scope="page"/>
     <isset name="productId" value="${apiProduct.masterProduct.ID}" scope="page"/>
 </isif>

@@ -16,7 +16,7 @@
     <isscript>
         var productId = product.id;
         var apiProduct = require("dw/catalog/ProductMgr").getProduct(productId);
-        if (product.productType === "variant") {
+        if (product.productType != "master") {
             productId = apiProduct.masterProduct.ID;
             apiProduct = apiProduct.masterProduct;
         }
