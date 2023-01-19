@@ -632,8 +632,8 @@ function buildDataLayer(httpParameterMap) {
             dl.order_plcc_level_discount = orderLevelDiscounts.proratedCouponTotalAmt;
             dl.product_order_level_discount = orderLevelDiscounts.proratedTotalAmt;
             dl.product_line_and_brand_discount = lineLevelDisocunts.lineDiscount;
-            dl.product_plcc_level_discount = lineLevelDisocunts.lineCouponDiscount;
-            // dl.product_pwp_level_discount = [],
+            // dl.product_plcc_level_discount = lineLevelDisocunts.lineCouponDiscount;
+            // dl.product_pwp_level_discount = [];
 
             var shippingOptions = getShippingMethodByID(order);
             dl.shipping_options = shippingOptions ? (shippingOptions.description || shippingOptions.displayName) : "";
