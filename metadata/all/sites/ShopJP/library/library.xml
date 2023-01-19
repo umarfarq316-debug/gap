@@ -10267,8 +10267,8 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="ctaLink1">#</custom-attribute>
             <custom-attribute attribute-id="imageLink">https://myrepublic.jp/pc/index.php?cmd=REG000PC&amp;si&amp;mlink=55299,PD_MyRepublic</custom-attribute>
             <custom-attribute attribute-id="imageLink2">https://www.gap.co.jp/</custom-attribute>
-            <custom-attribute attribute-id="imagesrc">images/image 3-split.png</custom-attribute>
-            <custom-attribute attribute-id="imagesrc2">images/image 3-split2.png</custom-attribute>
+            <custom-attribute attribute-id="imagesrc">images/promo-br-tile2-split.png</custom-attribute>
+            <custom-attribute attribute-id="imagesrc2">images/promo-br-tile2-split2.png</custom-attribute>
             <custom-attribute attribute-id="overlayButtonText">詳細</custom-attribute>
         </custom-attributes>
         <folder-links>
