@@ -1258,9 +1258,28 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="imageLink2">
+                <display-name xml:lang="x-default">URL for second image on the right</display-name>
+                <description xml:lang="x-default">URL for the image on the right</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="imagesrc">
                 <display-name xml:lang="x-default">Image source</display-name>
                 <description xml:lang="x-default">promotion tiles image source</description>
+                <type>image</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="imagesrc2">
+                <display-name xml:lang="x-default">Second image on the right source</display-name>
+                <description xml:lang="x-default">Add second image on the right</description>
                 <type>image</type>
                 <localizable-flag>false</localizable-flag>
                 <site-specific-flag>false</site-specific-flag>
@@ -1361,6 +1380,8 @@
                 <attribute attribute-id="ctaLink2"/>
                 <attribute attribute-id="imagesrc"/>
                 <attribute attribute-id="imageLink"/>
+                <attribute attribute-id="imagesrc2"/>
+                <attribute attribute-id="imageLink2"/>
                 <attribute attribute-id="textOnlyCTA1"/>
             </attribute-group>
             <attribute-group group-id="Promotion Banner">

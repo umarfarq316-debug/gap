@@ -41,9 +41,20 @@
                             <div class="${promotionTileId} global-overlay-content" >
                                 <isif condition="${promoTileAssetCustomAttributes.imagesrc && promoTileAssetCustomAttributes.imagesrc.absURL}">
                                     <div class="promo-tile-image">
-                                        <a href="${promoTileAssetCustomAttributes.imageLink}">
-                                            <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
-                                        </a>
+                                        <isif condition="${promoTileAssetCustomAttributes.imageLink2}">
+                                            <div class="split-images d-flex justify-content-center">
+                                                <a class="left-image-block" href="${promoTileAssetCustomAttributes.imageLink}">
+                                                    <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
+                                                </a>
+                                                <a class="right-image-block" href="${promoTileAssetCustomAttributes.imageLink2}">
+                                                    <img src="${promoTileAssetCustomAttributes.imagesrc2.absURL}" alt=""/>
+                                                </a>
+                                            </div>
+                                        <iselse>
+                                            <a href="${promoTileAssetCustomAttributes.imageLink}">
+                                                <img src="${promoTileAssetCustomAttributes.imagesrc.absURL}" alt=""/>
+                                            </a>
+                                        </isif>
                                     </div>
                                 </isif>
                                 <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
