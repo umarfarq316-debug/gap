@@ -51,8 +51,8 @@ server.replace(
         var preferences = require("*/cartridge/scripts/helpers/preference");
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
-        var paymentApiAttributes = preferences.getValue("paymentApiAttributes");
-        var ACIFraudScript = paymentApiAttributes && paymentApiAttributes.ACIFraudScript ? JSONHelper.parse(paymentApiAttributes) : Resource.msg("checkout.ACIFraud.script", "checkout", null);
+        var paymentApiAttributes = JSONHelper.parse(preferences.getValue("paymentApiAttributes"));
+        var ACIFraudScript = paymentApiAttributes && paymentApiAttributes.ACIFraudScript ? paymentApiAttributes.ACIFraudScript : Resource.msg("checkout.ACIFraud.script", "checkout", null);
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
