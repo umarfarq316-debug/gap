@@ -174,19 +174,21 @@ module.exports = {
                     var newProductCategory = [];
                     var newCategoryIDs = [];
 
-                    // iterate through the product category and category id arrays and replace with the product category data persisted in the browser storage
-                    for (var i=0; i < utagData.product_sku.length; i++) {
-                        var productData = getTealiumProductData(utagData.product_sku[i]);
+                    if (utagData.product_sku && utagData.product_sku.length) {
+                        // iterate through the product category and category id arrays and replace with the product category data persisted in the browser storage
+                        for (var i=0; i < utagData.product_sku.length; i++) {
+                            var productData = getTealiumProductData(utagData.product_sku[i]);
 
-                        var category = productData && productData.product_category ? productData.product_category : utagData.product_category[i];
-                        var categoryID = productData && productData.product_category_id ? productData.product_category_id : utagData.product_category_id[i];
-                        newProductCategory.push(category);
-                        newCategoryIDs.push(categoryID);
+                            var category = productData && productData.product_category ? productData.product_category : utagData.product_category[i];
+                            var categoryID = productData && productData.product_category_id ? productData.product_category_id : utagData.product_category_id[i];
+                            newProductCategory.push(category);
+                            newCategoryIDs.push(categoryID);
+                        }
+
+                        // set new value to product category and category id arrays
+                        utagData.product_category = newProductCategory;
+                        utagData.product_category_id = newCategoryIDs;
                     }
-
-                    // set new value to product category and category id arrays
-                    utagData.product_category = newProductCategory;
-                    utagData.product_category_id = newCategoryIDs;
                 }
 
                 window.utag.view(utagData);
