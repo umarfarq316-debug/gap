@@ -295,7 +295,8 @@ module.exports = {
                     product_name : [product.productName],
                     product_quantity : prod_qty,
                     product_sku : [product.id],
-                    sfcc: utagData.sfcc
+                    sfcc: utagData.sfcc,
+                    hashed_customer_email: utagData.hashed_customer_email
                 };
 
                 window.utag.view(viewData);
