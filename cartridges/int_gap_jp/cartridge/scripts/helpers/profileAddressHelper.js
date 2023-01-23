@@ -434,7 +434,7 @@ function getAddressListObj(addressList) {
             city: address.city,
             state: address.state,
             country: address.countryCode,
-            zip: address.zipCode,
+            zip: address.zipCode.includes("-") ? address.zipCode : address.zipCode.slice(0, 3) + "-" + address.zipCode.slice(3),
             type: address.addressType,
             default: address.defaultAddress,
             phone: address.dayPhone,
