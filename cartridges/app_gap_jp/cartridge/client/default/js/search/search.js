@@ -7,7 +7,11 @@ var LazyLoad = require("vanilla-lazyload");
 var lazyInstance = new LazyLoad({
     use_native: true
 });
-
+const observerConfig = {
+    attributes: false,
+    childList: true,
+    subtree: true
+};
 /**
  * Update DOM elements with Ajax results
  *
@@ -390,8 +394,26 @@ Object.assign(search, {
     },
 
     showResult: function () {
-        window.addEventListener("load", function () {
-            $(".top-category-content").removeClass("d-none");
+        var $this = $(".plp-category").last();
+        $this.addClass("plp-category-last");
+        $(".plp-category-last").each(function () {
+            if ($(this).data("observed")) {
+                return;
+            }
+
+            var $item = $(this);
+            // Create an observer instance
+            var observer = new MutationObserver(function () {
+                if ($item.hasClass(".loaded")) {
+                    return;
+                }
+
+                $(".top-category-content").removeClass("d-none");
+                observer.disconnect();
+            });
+
+            $(this).data("observed", true);
+            observer.observe(this, observerConfig);
         });
     }
 });
