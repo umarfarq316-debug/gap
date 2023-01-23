@@ -470,6 +470,7 @@ function buildDataLayer(httpParameterMap) {
             cookieUtil.setCookie({name: "unknownShopperId", value: shopperID.value});
         }
 
+        dl.language_code = dl_locale;
         dl.locale = dl_locale;
         dl.entry_brand = session.custom.entryBrand;
         dl.unknown_shopper_id = shopperID.value;
