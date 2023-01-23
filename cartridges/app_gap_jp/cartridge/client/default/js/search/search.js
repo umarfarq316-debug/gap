@@ -391,10 +391,7 @@ Object.assign(search, {
 
     showResult: function () {
         window.addEventListener("load", function () {
-            var $this = $(".plp-category").last();
-            $this.ready(function () {
-                $(".top-category-content").removeClass("d-none");
-            });
+            $(".top-category-content").removeClass("d-none");
         });
     }
 });
