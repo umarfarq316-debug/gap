@@ -55,12 +55,37 @@
 
 .page[data-action="CustomerService-ShowContent"] {
     .view-size-chart-link {
-        color: $lochmara;
-        text-decoration: none;
-    
-        &:hover {
+        color: $nero;
+        font-weight: 400;
+    }
+
+    .content-section {
+        .brand-name {
+            color: $tundora;
+            font-size: rem-calc(17);
+            line-height: rem-calc(25);
             font-weight: 700;
-            color: $lochmara;
+
+            &::before {
+                content: "";
+                background-image: url("../../images/icons/BR.gif");
+                background-repeat: no-repeat;
+                display: inline-block;
+                width: rem-calc(30);
+                height: rem-calc(20);
+                position: relative;
+                top: rem-calc(5);
+            }
+
+            &.gap::before {
+                background-image: url("../../images/icons/GAP.gif");
+                height: rem-calc(25);
+            }
+        }
+
+        .size-chart {
+            margin-top: 0;
+            margin-left: rem-calc(30);
         }
     }
 }
