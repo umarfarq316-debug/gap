@@ -8,6 +8,7 @@ var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 function getNGCCConfigData(req) {
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
+    var Resource = require("dw/web/Resource");
 
     var userProfile;
     if (req.currentCustomer && req.currentCustomer.raw.authenticated) {
@@ -26,7 +27,16 @@ function getNGCCConfigData(req) {
 
     /* global request */
     configData.pagetype = request.pageMetaData.title;
-
+    var currentRequest = request.httpParameterMap.currentRequest.stringValue.split("/");
+    currentRequest.forEach(function (params) {
+        if (params.includes("CustomerService")) {
+            configData.pagetype = Resource.msg("NGCC.page.title.customerService.helpPage", "common", null);
+        } else if (params.includes("Product")) {
+            configData.pagetype = Resource.msg("NGCC.page.title.product.show", "common", null);
+        } else if (params.includes("Account")) {
+            configData.pagetype = Resource.msg("NGCC.page.title.account.show", "common", null);
+        }
+    });
     return configData;
 }
 
