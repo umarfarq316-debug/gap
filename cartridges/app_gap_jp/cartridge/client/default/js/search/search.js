@@ -388,19 +388,24 @@ Object.assign(search, {
         });
     },
 
-    showResult: function () {
+    /**
+     * This is to ensure that the images are loaded before showing the section
+     * This is to avoid the scroll to wrong anchor issue
+     */
+    showEBBSection: function () {
         window.addEventListener("load", function () {
-            var images = document.querySelectorAll(".tile-image");
+            var images = document.querySelectorAll(".plp-category img.tile-image");
             var imagesLoaded = 0;
+
             for (var i = 0; i < images.length; i++) {
                 var img = new window.Image();
                 img.src = images[i].src;
-                if (img.complete) {
+                img.onload = function () {
                     imagesLoaded++;
-                }
-            }
-            if (imagesLoaded === images.length) {
-                $(".top-category-content").removeClass("d-none");
+                    if (imagesLoaded === images.length) {
+                        $(".top-category-content").removeClass("d-none");
+                    }
+                };
             }
         });
     }
