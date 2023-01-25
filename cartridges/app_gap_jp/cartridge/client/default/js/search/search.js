@@ -7,11 +7,6 @@ var LazyLoad = require("vanilla-lazyload");
 var lazyInstance = new LazyLoad({
     use_native: true
 });
-const observerConfig = {
-    attributes: false,
-    childList: true,
-    subtree: true
-};
 /**
  * Update DOM elements with Ajax results
  *
@@ -394,26 +389,19 @@ Object.assign(search, {
     },
 
     showResult: function () {
-        var $this = $(".plp-category").last();
-        $this.addClass("plp-category-last");
-        $(".plp-category-last").each(function () {
-            if ($(this).data("observed")) {
-                return;
-            }
-
-            var $item = $(this);
-            // Create an observer instance
-            var observer = new MutationObserver(function () {
-                if ($item.hasClass(".loaded")) {
-                    return;
+        window.addEventListener("load", function () {
+            var images = document.querySelectorAll(".tile-image");
+            var imagesLoaded = 0;
+            for (var i = 0; i < images.length; i++) {
+                var img = new window.Image();
+                img.src = images[i].src;
+                if (img.complete) {
+                    imagesLoaded++;
                 }
-
+            }
+            if (imagesLoaded === images.length) {
                 $(".top-category-content").removeClass("d-none");
-                observer.disconnect();
-            });
-
-            $(this).data("observed", true);
-            observer.observe(this, observerConfig);
+            }
         });
     }
 });
