@@ -95,6 +95,8 @@ function sizeChart() {
 
         var url = $(this).attr("href");
         var $prodSizeChart = $(this).closest(".size-chart").find(".size-chart-collapsible");
+        $prodSizeChart = $prodSizeChart.length ? $prodSizeChart : $(".size-chart-collapsible");
+
         $.ajax({
             url: url,
             type: "get",
