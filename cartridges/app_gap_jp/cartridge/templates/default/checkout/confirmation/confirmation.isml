@@ -109,13 +109,18 @@
                             </div>
                         </div>
                         <!---Membership marketing banner--->
-                        <div class="col-12">
-                            <div class="card">
-                                <div class="card-body p-2">
-                                    <iscontentasset aid="${brandHelper.getContentId("membership-marketing-banner")}"/>
+                        <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+                        <isset name="marketingID" value="${brandHelper.getContentId("membership-marketing-banner")}" scope="page" />
+                        <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
+                        <isif condition="${marketingBannerStatus.isOnline()}">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body p-2">
+                                        <iscontentasset aid="${marketingID}"/>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </isif>
                     </div>
                 </div>
             </div>
