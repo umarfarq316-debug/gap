@@ -297,6 +297,7 @@ function getRenderedPaymentInstruments(req, accountModel) {
  */
 function getGaiaxOrderData(orderModel) {
     var gaiaxConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration");
+    var gaiaxLogger = require("dw/system/Logger").getLogger("Gaiax", "Gaiax");
 
     if (gaiaxConfiguration && gaiaxConfiguration.enable) {
         var lineItems = [];
@@ -314,6 +315,8 @@ function getGaiaxOrderData(orderModel) {
             order_id : orderModel.orderNumber,
             item : lineItems
         };
+
+        gaiaxLogger.info("Gaiax Order Data: {0}", JSON.stringify(gaiaxOrderData));
 
         return gaiaxOrderData;
     }
