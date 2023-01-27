@@ -65,6 +65,7 @@
             font-size: rem-calc(17);
             line-height: rem-calc(25);
             font-weight: 700;
+            padding-top: rem-calc(12);
 
             &::before {
                 content: "";
@@ -86,6 +87,10 @@
         .size-chart {
             margin-top: 0;
             margin-left: rem-calc(30);
+
+            &:last-of-type {
+                padding-bottom: rem-calc(16);
+            }
         }
     }
 }
