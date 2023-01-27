@@ -12859,7 +12859,7 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         <page-attributes/>
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">By clicking the "Place Order" button, you confirm that you have read, understand, and accept our &lt;a href=""&gt;Terms of Use&lt;/a&gt;, &lt;a href=""&gt;Terms of Sale&lt;/a&gt; , &lt;a href=""&gt;Privacy Policy&lt;/a&gt; , and &lt;a href=""&gt;Return Policy&lt;/a&gt; .</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p data-pm-slice="1 1 []"&gt;以下の「注文を確定する」ボタンをクリックすることで、&lt;a href="https://www.gapinc.com/ja-jp/policy/terms-of-use"&gt;利用規約&lt;/a&gt; および &lt;a href="https://www.gapinc.com/ja-jp/consumer-privacy-policy"&gt;プライバシーポリシー&lt;/a&gt; を読み、理解し、同意します。&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p data-pm-slice="1 1 []"&gt;以下の「注文を確定する」ボタンをクリックすることで、&lt;a href="https://www.gapinc.com/ja-jp/policy/terms-of-use" target="-blank"&gt;利用規約&lt;/a&gt; および &lt;a href="https://www.gapinc.com/ja-jp/consumer-privacy-policy" target="_blank"&gt;プライバシーポリシー&lt;/a&gt; を読み、理解し、同意します。&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="password-guidelines">
