@@ -797,6 +797,7 @@
                     "enabled": true
                 }
             }</preference>
+            <preference preference-id="OrderTypeList">SALES,RETURN</preference>
         </development>
         <staging/>
         <production/>

@@ -6713,6 +6713,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="OrderTypeList">
+                <display-name xml:lang="x-default">Order History Type List</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>SALES,RETURN</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6745,6 +6753,7 @@
                 <attribute attribute-id="storeDetailsUrl"/>
                 <attribute attribute-id="variationAttrOrder"/>
                 <attribute attribute-id="displayFreeShippingInfo"/>
+                <attribute attribute-id="OrderTypeList"/>
             </attribute-group>
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
