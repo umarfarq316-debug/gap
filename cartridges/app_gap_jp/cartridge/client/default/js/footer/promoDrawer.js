@@ -78,20 +78,15 @@ module.exports = function () {
         $(document).on("click", ".promo-overlay", function (event) {
             event.preventDefault();
             $.spinner().start();
-            if ($("body").find("#promotion-overlay").length !== 0) {
-                $("#promotion-overlay").modal("show");
+            var contentUrl = $(this).parent().data("url");
+            if (typeof (contentUrl) != "undefined") {
+                modal.open({
+                    id: "promotion-overlay",
+                    url: contentUrl
+                });
                 $.spinner().stop();
-            } else {
-                var contentUrl = $(this).parent().data("url");
-                if (typeof (contentUrl) != "undefined") {
-                    modal.open({
-                        id: "promotion-overlay",
-                        url: contentUrl
-                    });
-                    $.spinner().stop();
-                }
             }
-            
+
             $("#promotion-overlay").on("shown.bs.modal", function () {
                 $("#promotion-overlay .modal-dialog").addClass("modal-dialog-centered");
                 $(".promo-backdrop").addClass("d-none");
