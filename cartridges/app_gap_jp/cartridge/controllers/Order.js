@@ -280,7 +280,7 @@ server.append("Confirm", function (req, res, next) {
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
 
     var viewData = res.getViewData();
-    viewData.gaiaxOrderData = COHelpers.getGaiaxOrderData(viewData.order);
+    viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     res.setViewData(viewData);
 
     next();

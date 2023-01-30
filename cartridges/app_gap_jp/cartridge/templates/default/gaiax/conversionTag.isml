@@ -1,7 +1,8 @@
-<isset name="gaiaxOrderData" value="${pdict.gaiaxOrderData}" scope="page"/>
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/orderGaiax.js");
+</isscript>
 
-<script>
-    window.snapboard_itemData = window.snapboard_itemData || {};
-    window.snapboard_itemData = '${gaiaxOrderData}';
-</script>
-<script id="sb-conversion-tracker" type="text/javascript" src="${gaiaxConfiguration.conversionScriptUrl}" async="true"></script>
+<isset name="gaiaxOrderData" value="${pdict.gaiaxOrderData}" scope="page"/>
+<div class="snapboard-conversion" data-gaiaxorderdata="${gaiaxOrderData}" data-scriptsrc="${gaiaxConfiguration.conversionScriptUrl}">
+</div>
