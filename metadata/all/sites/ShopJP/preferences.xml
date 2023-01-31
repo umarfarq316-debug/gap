@@ -798,6 +798,7 @@
                 }
             }</preference>
             <preference preference-id="OrderTypeList">SALES,RETURN</preference>
+            <preference preference-id="defaultSortingRuleID">best-matches</preference>
         </development>
         <staging/>
         <production/>
