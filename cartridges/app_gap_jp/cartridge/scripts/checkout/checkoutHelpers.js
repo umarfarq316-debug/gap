@@ -304,7 +304,7 @@ function getGaiaxOrderData(orderModel) {
 
         orderModel.items.items.forEach(function (lineItem) {
             var lineItemData = {
-                id: lineItem.id,
+                id: lineItem.id.length > 9 ? lineItem.id.substring(0, 9) : lineItem.id,
                 quantity: lineItem.quantity,
                 price:lineItem.priceTotal.unitPrice
             };
