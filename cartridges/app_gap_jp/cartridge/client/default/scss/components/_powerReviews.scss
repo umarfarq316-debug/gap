@@ -50,6 +50,10 @@
 
                 .pr-rating-stars {
                     margin-bottom: 0;
+
+                    label::before { // stylelint-disable-line
+                        visibility: hidden;
+                    }
                 }
             }
         }
@@ -89,6 +93,10 @@
         top: rem-calc(-22);
         left: 0;
         z-index: 1;
+    }
+
+    .pr-rating-input-container {
+        clear: both;
     }
 
     legend.pr-control-label {
