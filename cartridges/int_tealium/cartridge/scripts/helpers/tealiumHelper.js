@@ -514,7 +514,7 @@ function buildDataLayer(httpParameterMap) {
 
             dl.channel = brandCode + (categoryName ? ":" + categoryName : "");
             dl.page_type = "Category";
-            dl.category_id = category ? category.ID : "";
+            dl.category_id = enc(pageCategoryId);
             dl.page_name = dl.page_name + ":" + dl.page_type;
             dl.category_name = enc(categoryName);
         }
@@ -531,7 +531,7 @@ function buildDataLayer(httpParameterMap) {
                 dl.page_name = dl.page_name + ":" + dl.page_type;
 
                 if (product.isProduct()) {
-                    var productCategory = getProductCategoryInfo(product);
+                    var productCategory = getProductCategoryInfo(product, pageCategoryId);
                     category = getCategoryChannel(pageCategoryId ? pageCategoryId : productCategoryID);
                     dl.channel = brandCode + (category ? ":" + category.displayName : "");
 
