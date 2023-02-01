@@ -138,6 +138,10 @@
                 <isinclude template="product/components/socialIcons" />
             </div>
 
+            <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
+                <isinclude template="gaiax/gaiax"/>
+            </isif>
+
             <div class="recommendations mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
@@ -152,10 +156,6 @@
             <div class="row">
                 <isinclude template="product/components/reviews" />
             </div>
-
-            <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
-                <isinclude template="gaiax/gaiax"/>
-            </isif>
         </div>
     </isobject>
 </isdecorate>
