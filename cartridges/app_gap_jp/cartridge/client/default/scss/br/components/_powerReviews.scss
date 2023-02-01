@@ -15,14 +15,20 @@
                     margin-right: 0;
                 }
 
-                div.pr-star-v4-75-filled,
                 div.pr-star-v4-100-filled {
                     background-image: url($icon-star-rating-br);
                 }
 
-                div.pr-star-v4-25-filled,
+                div.pr-star-v4-75-filled {
+                    background-image: url($icon-star-rating-br-three-quarter);
+                }
+
                 div.pr-star-v4-50-filled {
                     background-image: url($icon-star-rating-half-br);
+                }
+
+                div.pr-star-v4-25-filled {
+                    background-image: url($icon-star-rating-br-quarter);
                 }
 
                 .pr-snippet-rating-decimal {
@@ -41,14 +47,20 @@
 .p-w-r {
     .pr-snippet-stars-container,
     .pr-snippet-stars {
-        div.pr-star-v4-75-filled,
         div.pr-star-v4-100-filled {
             background-image: url($icon-star-rating-br);
         }
 
-        div.pr-star-v4-25-filled,
+        div.pr-star-v4-75-filled {
+            background-image: url($icon-star-rating-br-three-quarter);
+        }
+
         div.pr-star-v4-50-filled {
             background-image: url($icon-star-rating-half-br);
+        }
+
+        div.pr-star-v4-25-filled {
+            background-image: url($icon-star-rating-br-quarter);
         }
     }
 
@@ -125,14 +137,20 @@
 .pr-review-snapshot.pr-review-enhanced {
     .pr-snippet {
         .pr-snippet-stars {
-            .pr-star-v4-75-filled,
             .pr-star-v4-100-filled {
                 background-image: url($icon-star-rating-br) !important;
             }
+
+            .pr-star-v4-75-filled {
+                background-image: url($icon-star-rating-br-three-quarter) !important;
+            }
     
-            .pr-star-v4-25-filled,
             .pr-star-v4-50-filled {
                 background-image: url($icon-star-rating-half-br) !important;
+            }
+
+            .pr-star-v4-25-filled {
+                background-image: url($icon-star-rating-br-quarter) !important;
             }
         }
     }

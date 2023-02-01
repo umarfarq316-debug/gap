@@ -133,21 +133,12 @@
                 </div>
             </isif>
 
-            <!-- Rating and Reviews -->
-            <div class="row">
-                <isinclude template="product/components/reviews" />
-            </div>
-
             <!-- Social Sharing Icons -->
             <div class="row">
                 <isinclude template="product/components/socialIcons" />
             </div>
 
-            <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
-                <isinclude template="gaiax/gaiax"/>
-            </isif>
-
-            <div class="recommendations">
+            <div class="recommendations mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
                     <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
@@ -156,6 +147,15 @@
                     <isslot id="product-recommendations-liked-br" context="global" description="Liked products for BR PDP" context-object="${pdict.product.raw}" />
                 </isif>
             </div>
+
+            <!-- Rating and Reviews -->
+            <div class="row">
+                <isinclude template="product/components/reviews" />
+            </div>
+
+            <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
+                <isinclude template="gaiax/gaiax"/>
+            </isif>
         </div>
     </isobject>
 </isdecorate>

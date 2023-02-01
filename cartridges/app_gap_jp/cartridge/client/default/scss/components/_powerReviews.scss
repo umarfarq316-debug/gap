@@ -341,14 +341,20 @@
 
     .pr-snippet-stars-container,
     .pr-snippet-stars {
-        div.pr-star-v4-75-filled,
         div.pr-star-v4-100-filled {
             background-image: url($icon-star-rating);
         }
 
-        div.pr-star-v4-25-filled,
+        div.pr-star-v4-75-filled {
+            background-image: url($icon-star-rating-three-quarter);
+        }
+
         div.pr-star-v4-50-filled {
             background-image: url($icon-star-rating-half);
+        }
+
+        div.pr-star-v4-25-filled {
+            background-image: url($icon-star-rating-quarter);
         }
 
         div.pr-star-v4-0-filled {
@@ -442,18 +448,26 @@
 
         .pr-snippet {
             .pr-snippet-stars {
+                .pr-star-v4-100-filled,
                 .pr-star-v4-75-filled,
-                .pr-star-v4-100-filled {
+                .pr-star-v4-25-filled {
                     width: 3.2rem;
                     height: 3.2rem;
                     background-image: url($icon-star-rating-brown);
                 }
 
-                .pr-star-v4-25-filled,
+                .pr-star-v4-75-filled {
+                    background-image: url($icon-star-rating-brown-three-quarter);
+                }
+
                 .pr-star-v4-50-filled {
                     width: 3.2rem;
                     height: 3.2rem;
                     background-image: url($icon-star-rating-half-brown);
+                }
+
+                .pr-star-v4-25-filled {
+                    background-image: url($icon-star-rating-brown-quarter);
                 }
 
                 .pr-star-v4-0-filled {
