@@ -137,6 +137,8 @@ function getPaymentObject(order, paymentInstrument, authorization) {
  * @returns
  */
 function getOrderInfo(orderInfo, order) {
+    var server = require("server");
+    var blackboxForm = server.forms.getForm("blackbox");
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
     var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var country = paymentApiAttributes && paymentApiAttributes.country ? paymentApiAttributes.country : "JP"; //default is JP
@@ -163,7 +165,7 @@ function getOrderInfo(orderInfo, order) {
     //clientInfo
     var clientInfo = orderInfo.clientInfo = {};
     clientInfo.ipAddress = request.getHttpRemoteAddress();
-    clientInfo.blackBoxId = session.privacy.blackboxdeviceid;
+    clientInfo.blackBoxId = blackboxForm.blackboxDeviceID.value;
 
     //orderLines
     orderInfo.orderLines = getOrderLines([], order);

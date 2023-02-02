@@ -158,7 +158,12 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
     if (ccToken) {
 
         try {
-            session.privacy.blackboxdeviceid = request.httpParameterMap.blackboxdeviceid.stringValue || "";
+            var server = require("server");
+            var blackboxform = server.forms.getForm("blackbox");
+            blackboxform.clear();
+
+            blackboxform.blackboxDeviceID.value = request.httpParameterMap.blackboxdeviceid.stringValue || "";
+
             Transaction.wrap(function () {
                 var paymentInstruments = currentBasket.getPaymentInstruments(
                     PaymentInstrument.METHOD_CREDIT_CARD
