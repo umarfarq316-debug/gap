@@ -57,10 +57,9 @@ function OrderManager(order) {
     var brandCodeMap = preferences.getValue("brandCodeMap");
 
     var emailAddress = order.getCustomerEmail();
-
     // If customer email not found in the order
     // try to get it from the customer profile associated with the order
-    if (!emailAddress) {
+    if (!emailAddress || emailAddress === "undefined") {
         var customer = order.getCustomer();
         emailAddress = customer && customer.profile ? customer.profile.email : "";
     }
