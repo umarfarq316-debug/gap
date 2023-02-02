@@ -20,4 +20,4 @@
 </script>
 
 <iscomment>form input hidden variable</iscomment>
-<input type="hidden" id="blackboxdeviceid" name="blackboxdeviceid" value="" />
+<input type="hidden" id="blackboxdeviceid" name="blackboxdeviceid" value=""/>
