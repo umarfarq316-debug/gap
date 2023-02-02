@@ -1,6 +1,7 @@
 "use strict";
 
 var search = require("base/search/search");
+var wishlistHeart = require("../product/wishlistHeart");
 var breakpointUtil = require("../util/breakpoints");
 var utils = require("../utils");
 var LazyLoad = require("vanilla-lazyload");
@@ -75,6 +76,8 @@ function parseResults(response, updateRefinementBarOnly) {
     Object.keys(specialHandlers).forEach(function (selector) {
         specialHandlers[selector]($results);
     });
+
+    wishlistHeart.updateWishlistIconPLP();
 }
 
 /**
