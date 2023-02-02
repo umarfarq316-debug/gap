@@ -6,15 +6,15 @@
 
             <!-- Japanese Prefectures -->
 
-			<option value="北海道" optionid="1">北海道</option>
-			<option value="青森県" optionid="2">青森県</option>
-			<option value="岩手県" optionid="3">岩手県</option>
-			<option value="宮城県" optionid="4">宮城県</option>
-			<option value="秋田県" optionid="5">秋田県</option>
-			<option value="山形県" optionid="6">山形県</option>
-			<option value="福島県" optionid="7">福島県</option>
-			<option value="茨城県" optionid="8">茨城県</option>
-			<option value="栃木県" optionid="9">栃木県</option>
+			<option value="北海道" optionid="01">北海道</option>
+			<option value="青森県" optionid="02">青森県</option>
+			<option value="岩手県" optionid="03">岩手県</option>
+			<option value="宮城県" optionid="04">宮城県</option>
+			<option value="秋田県" optionid="05">秋田県</option>
+			<option value="山形県" optionid="06">山形県</option>
+			<option value="福島県" optionid="07">福島県</option>
+			<option value="茨城県" optionid="08">茨城県</option>
+			<option value="栃木県" optionid="09">栃木県</option>
 			<option value="群馬県" optionid="10">群馬県</option>
 			<option value="埼玉県" optionid="11">埼玉県</option>
 			<option value="千葉県" optionid="12">千葉県</option>
