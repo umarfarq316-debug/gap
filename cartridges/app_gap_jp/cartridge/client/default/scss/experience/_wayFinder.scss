@@ -105,11 +105,7 @@
 .way-finder-block-6 {
     .photo-tile {
         position: relative;
-        padding: rem-calc(24 0 0);
-
-        @include media-breakpoint-up(lg) {
-            padding: rem-calc(24 0);
-        }
+        padding: 0;
     }
 
     figure {
@@ -150,14 +146,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        z-index: 2;
         
         @include media-breakpoint-down(lg) {
-            min-width: 80%;
+            min-width: 98%;
         }
 
         span {
-            padding: rem-calc(8 16);
-            line-height: rem-calc(24);
+            padding: rem-calc(5 8);
+            line-height: rem-calc(22);
             display: inline-block;
             min-width: 50%;
         }
@@ -165,6 +162,16 @@
 
     .btn-list {
         .btn {
+            line-height: rem-calc(21);
+            padding: rem-calc(2 8);
+
+            &::before {
+                content: "";
+                display: inline-block;
+                height: rem-calc(21);
+                vertical-align: middle;
+            }
+
             .svg-icon-toggle {
                 color: $white;
                 background: none;
@@ -172,11 +179,12 @@
                 &::after {
                     content: "-";
                     display: inline-block;
-                    font-weight: 700;
+                    font-weight: 400;
                     font-style: normal;
                     font-family: $font-primary;
-                    font-size: rem-calc(16);
-                    height: rem-calc(10);
+                    font-size: rem-calc(24);
+                    height: rem-calc(21);
+                    line-height: rem-calc(21);
                     width: rem-calc(10);
                 }
             }
