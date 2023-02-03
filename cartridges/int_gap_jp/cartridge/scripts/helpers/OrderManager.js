@@ -62,6 +62,10 @@ function OrderManager(order) {
     if (!emailAddress || emailAddress === "undefined") {
         var customer = order.getCustomer();
         emailAddress = customer && customer.profile ? customer.profile.email : "";
+
+        require("dw/system/Transaction").wrap(function () { //  Update order email address as well
+            order.setCustomerEmail(emailAddress);
+        });
     }
 
     this.dwOrder = order;
