@@ -275,30 +275,30 @@
     label.pr-star-v4-50-filled,
     label.pr-star-v4-75-filled {
         position: static;
-        width: 4rem;
-        height: 4rem;
+        width: 40px;
+        height: 40px;
         margin: rem-calc(10) rem-calc(5) 0 0;
         background-image: url($icon-star-rating-empty);
 
         &:hover {
             position: static;
-            width: 4rem;
-            height: 4rem;
+            width: 40px;
+            height: 40px;
             margin: rem-calc(10) rem-calc(5) 0 0;
         }
     }
     
     label.pr-star-v4-100-filled {
         position: static;
-        width: 4rem;
-        height: 4rem;
+        width: 40px;
+        height: 40px;
         margin: rem-calc(10) rem-calc(5) 0 0;
         background-image: url($icon-star-rating);
 
         &:hover {
             position: static;
-            width: 4rem;
-            height: 4rem;
+            width: 40px;
+            height: 40px;
             margin: rem-calc(10) rem-calc(5) 0 0;
         }
     }
@@ -310,30 +310,30 @@
         label.pr-star-v4-50-filled,
         label.pr-star-v4-75-filled {
             position: static;
-            width: 4rem;
-            height: 4rem;
+            width: 40px;
+            height: 40px;
             margin: rem-calc(10) rem-calc(5) 0 0;
             background-image: url($icon-star-rating-empty);
 
             &:hover {
                 position: static;
-                width: 4rem;
-                height: 4rem;
+                width: 40px;
+                height: 40px;
                 margin: rem-calc(10) rem-calc(5) 0 0;
             }
         }
         
         label.pr-star-v4-100-filled {
             position: static;
-            width: 4rem;
-            height: 4rem;
+            width: 40px;
+            height: 40px;
             margin: rem-calc(10) rem-calc(5) 0 0;
             background-image: url($icon-star-rating);
 
             &:hover {
                 position: static;
-                width: 4rem;
-                height: 4rem;
+                width: 40px;
+                height: 40px;
                 margin: rem-calc(10) rem-calc(5) 0 0;
             }
         }
@@ -451,8 +451,8 @@
                 .pr-star-v4-100-filled,
                 .pr-star-v4-75-filled,
                 .pr-star-v4-25-filled {
-                    width: 3.2rem;
-                    height: 3.2rem;
+                    width: 32px;
+                    height: 32px;
                     background-image: url($icon-star-rating-brown);
                 }
 
@@ -461,8 +461,8 @@
                 }
 
                 .pr-star-v4-50-filled {
-                    width: 3.2rem;
-                    height: 3.2rem;
+                    width: 32px;
+                    height: 32px;
                     background-image: url($icon-star-rating-half-brown);
                 }
 
@@ -471,8 +471,8 @@
                 }
 
                 .pr-star-v4-0-filled {
-                    width: 3.2rem;
-                    height: 3.2rem;
+                    width: 32px;
+                    height: 32px;
                 }
             }
 
@@ -641,16 +641,16 @@
             div.pr-star-v4-50-filled,
             div.pr-star-v4-75-filled {
                 position: static;
-                width: 2rem;
-                height: 2rem;
+                width: 20px;
+                height: 20px;
                 margin-top: 0;
                 background-image: url($icon-star-rating-empty);
             }
             
             div.pr-star-v4-100-filled {
                 position: static;
-                width: 2rem;
-                height: 2rem;
+                width: 20px;
+                height: 20px;
                 margin-top: 0;
                 background-image: url($icon-star-rating);
             }
@@ -685,6 +685,7 @@
     .tile-body {
         .ratings {
             padding: 0;
+            margin-bottom: rem-calc(4);
         }
 
         .p-w-r {
@@ -694,8 +695,8 @@
                 .pr-star-v4-50-filled,
                 .pr-star-v4-75-filled,
                 .pr-star-v4-100-filled {
-                    width: 1.4rem;
-                    height: 1.4rem;
+                    width: 14px;
+                    height: 14px;
                     margin-right: 0;
                 }
 
