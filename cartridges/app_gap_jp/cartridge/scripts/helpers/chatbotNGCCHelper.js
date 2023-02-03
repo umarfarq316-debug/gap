@@ -23,7 +23,7 @@ function getNGCCConfigData(req) {
     configData.firstname = userProfile && userProfile.firstName ? userProfile.firstName : "";
     configData.lastname = userProfile && userProfile.lastName ? userProfile.lastName : "";
     configData.signedin = userProfile ? true : false;
-    configData.brand = BrandHelper.getActiveBrandId();
+    configData.brand = BrandHelper.getActiveBrandId() === Resource.msg("global.brand.bananarepublic", "common", null) ? BrandHelper.getActiveBrandId().toUpperCase() : BrandHelper.getActiveBrandId();
 
     /* global request */
     configData.pagetype = request.pageMetaData.title;
