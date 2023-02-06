@@ -152,7 +152,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
 
             var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
             $("#maincontent")[containerAction]("no-result-container");
-            wishlistHeart.updateWishlistIconPLP();
+            $(document).trigger("refresh:wishlistIcon");
 
             $.spinner().stop();
         },
@@ -355,9 +355,9 @@ Object.assign(search, {
                 method: "GET",
                 success: function (response) {
                     $(".product-grid").empty().html(response);
-                    wishlistHeart.updateWishlistIconPLP();
                     $.spinner().stop();
                     lazyInstance.update();
+                    $(document).trigger("refresh:wishlistIcon");
                 },
                 error: function () {
                     $.spinner().stop();
@@ -383,9 +383,9 @@ Object.assign(search, {
                 success: function (response) {
                     containerRef.replaceWith(response);
                     updateSortOptions(response);
-                    wishlistHeart.updateWishlistIconPLP();
                     $.spinner().stop();
                     lazyInstance.update();
+                    $(document).trigger("refresh:wishlistIcon");
                 },
                 error: function () {
                     $.spinner().stop();

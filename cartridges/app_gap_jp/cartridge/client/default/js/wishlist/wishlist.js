@@ -49,6 +49,7 @@ output.removeFromWishlist = function () {
                     } else {
                         className = ".wishlist-button.product-id-" + pid;
                         updateWishlistIcon(url, className);
+                        removeItemFromWishListData(pid);
                     }
                 },
                 error: function () {
@@ -121,6 +122,20 @@ function displayErrorMessage($elementAppendTo, msg) {
     setTimeout(function () {
         $(".remove-from-wishlist-messages").remove();
     }, 1000);
+}
+
+/**
+     * Remove an item from the wishlist data
+     * @param {string} pid - The product ID to remove
+     */
+function removeItemFromWishListData(pid) {
+    var wishListData = $(".wishlist-items").data("wishlistItems") || [];
+    
+    var newWishList = wishListData.filter(function (item) {
+        return item !== pid.toString();
+    });
+    
+    $(".wishlist-items").data("wishlistItems", newWishList);
 }
 
 module.exports = output;

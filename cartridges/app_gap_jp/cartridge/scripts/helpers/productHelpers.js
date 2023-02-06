@@ -349,7 +349,7 @@ base.getWishlistProducts = function (req) {
         wishlistItems.push(item.productID);
     });
 
-    return wishlistItems;
+    return JSON.stringify(wishlistItems);
 };
 
 base.sortedVariationAttributes = function (variationAttributes) {

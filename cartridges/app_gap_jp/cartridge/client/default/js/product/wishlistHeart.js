@@ -43,6 +43,22 @@ function updateWishlistIcon(url, pid) {
     $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
 }
 
+/**
+     * Add a product to the wishlist data
+     *
+     * @param {int} pid The product ID
+     */
+function addProductToWishlistData(pid) {
+    var wishListData = $(".wishlist-items").data("wishlistItems") || [];
+    var productID = pid.toString();
+
+    if (wishListData.indexOf(productID) === -1) {
+        wishListData.push(productID);
+    }
+    
+    $(".wishlist-items").data("wishlistItems", wishListData);
+}
+
 module.exports = {
     addToWishlist: function () {
         $("body").off("click", ".add-to-wish-list").on("click", ".add-to-wish-list", function (e) {
@@ -70,6 +86,7 @@ module.exports = {
                 success: function (data) {
                     displayMessageAndChangeIcon(data);
                     updateWishlistIcon(url, pid);
+                    addProductToWishlistData(pid);
                 },
                 error: function (err) {
                     displayMessageAndChangeIcon(err);
@@ -79,20 +96,23 @@ module.exports = {
     },
     // For PLP page wishlist icons
     updateWishlistIconPLP: function () {
-        if ($(".wishlist-items").length > 0) {
-            $(".wishlist-button").find(".add-to-wish-list").attr("hidden", false);
-            var items = $(".wishlist-items").data("wishlistItems");
-
-            if (items.length > 0) {
-                var wishlistItems = items.slice(1, -1).toString().split(",");
-                wishlistItems.forEach(function (item) {
-                    var pid = item.trim();
-                    if ($(".wishlist-button.product-id-"+pid).length > 0) {
-                        var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").data("href");
-                        updateWishlistIcon(url, pid);
-                    }
-                });
+        $(document).on("refresh:wishlistIcon", function () {
+            if ($(".wishlist-items").length > 0) {
+                $(".wishlist-button").find(".add-to-wish-list").attr("hidden", false);
+                var items = $(".wishlist-items").data("wishlistItems");
+    
+                if (items.length > 0) {
+                    items.forEach(function (item) {
+                        var pid = item.trim();
+                        if ($(".wishlist-button.product-id-"+pid).length > 0) {
+                            var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").data("href");
+                            updateWishlistIcon(url, pid);
+                        }
+                    });
+                }
             }
-        }
+        });
+
+        $(document).trigger("refresh:wishlistIcon");
     }
 };
