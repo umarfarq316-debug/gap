@@ -188,6 +188,8 @@
                     height: rem-calc(21);
                     line-height: rem-calc(21);
                     width: rem-calc(10);
+                    position: relative;
+                    right: rem-calc(8);
                 }
             }
     
@@ -195,6 +197,8 @@
                 .svg-icon-toggle {
                     &::after {
                         content: "+";
+                        position: relative;
+                        right: rem-calc(8);
                     }
                 }
             }
