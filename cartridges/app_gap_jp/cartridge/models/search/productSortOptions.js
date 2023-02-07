@@ -10,10 +10,15 @@ var base = module.superModule;
  * @return {string} - Sort rule ID or null if no default sorting rule specified
  */
 function getSortRuleDefault(productSearch, rootCategory) {
-    var Site = require("dw/system/Site");
-    var defaultSortingRuleID = Site.getCurrent().getCustomPreferenceValue("defaultSortingRuleID");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var Resource = require("dw/web/Resource");
+
+    var defaultSortingRuleID = preferences.getValueFromBrandSpecificJson("defaultSortingRuleID");
+
+    var sortingRuleID = defaultSortingRuleID != null ? defaultSortingRuleID : Resource.msg("default.brand.specific.sorting.id", "product", null);
     var category = productSearch.category ? productSearch.category : rootCategory;
-    return category.defaultSortingRule ? category.defaultSortingRule.ID : defaultSortingRuleID;
+
+    return category.defaultSortingRule ? category.defaultSortingRule.ID : sortingRuleID;
 }
 
 /**
