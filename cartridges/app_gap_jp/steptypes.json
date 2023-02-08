@@ -248,6 +248,28 @@
                         }
                     ]
                 }
+            },
+            {
+                "@type-id": "custom.orderEmailUpdate",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "update the email ID of orders with undefined Email",
+                "module": "app_gap_jp/cartridge/scripts/jobs/orderEmailUpdate.js",
+                "function": "execute",
+                "transactional": "false",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
             }
         ]
     }

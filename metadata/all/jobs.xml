@@ -886,4 +886,32 @@
         </triggers>
     </job>
 
+    <job job-id="updateEmail" priority="0">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="orderEmailUpdate" type="custom.orderEmailUpdate" enforce-restart="false">
+                <description>update orders email</description>
+                <parameters/>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-once enabled="false">
+                <date>2023-02-07Z</date>
+                <time>12:51:20.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
 </jobs>
