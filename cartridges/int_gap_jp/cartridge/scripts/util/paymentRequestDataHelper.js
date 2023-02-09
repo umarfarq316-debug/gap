@@ -144,6 +144,23 @@ function getCCPaymentInstrument(order) {
 }
 
 /**
+ * @description Get the Gap credit card type
+ * @param {dw.order.PaymentInstrument} PaymentInstrument - The payment instrument
+ * @param {string} requestedCardType - The requested card type
+ * @returns {string} The Gap credit card type
+ */
+function getGapCreditCardType(PaymentInstrument, requestedCardType) {
+    var paymentMethod = require("dw/order/PaymentMgr").getPaymentMethod(PaymentInstrument.METHOD_CREDIT_CARD);
+    var allPaymentCards = paymentMethod ? paymentMethod.getActivePaymentCards().toArray() : [];
+
+    var requestedCard = allPaymentCards.filter(function (paymentCard) {
+        return  requestedCardType == paymentCard.cardType;
+    });
+
+    return requestedCard.length > 0 ? requestedCard[0].custom.gapTechID : requestedCardType.toUpperCase();
+}
+
+/**
  * Builds header object for payment API request body
  * @param {Object} header
  * @param {dw.order.Order} order
@@ -246,6 +263,7 @@ function getProductBrand(product) {
 module.exports = {
     getPaymentApiAttributes: getPaymentApiAttributes,
     getDeviceType: getDeviceType,
+    getGapCreditCardType: getGapCreditCardType,
     getAuditData: getAuditData,
     getExternalCustomerAuth: getExternalCustomerAuth,
     getExternalCustomerID: getExternalCustomerID,
