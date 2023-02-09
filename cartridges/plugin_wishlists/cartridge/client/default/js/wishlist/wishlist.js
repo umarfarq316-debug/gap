@@ -19,7 +19,7 @@ function handlePostCartAdd(response) {
 
     $('.add-to-cart-messages').append(
         '<div class="alert ' + messageType + ' add-to-basket-alert text-center" role="alert">'
-        + response.message
+        + response.wishlistMessge
         + '</div>'
     );
 

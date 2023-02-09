@@ -180,9 +180,11 @@ server.append("AddProduct", function (req, res, next) {
     var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var isSaveLater = req.form.isSaveLater ;
+    var Resource = require("dw/web/Resource");
 
     var viewData = res.getViewData();
     viewData.tealiumProduct = tealiumHelper.getProductData(req);
+    viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
 
     res.setViewData(viewData);
 
