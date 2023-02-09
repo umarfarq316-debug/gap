@@ -17,6 +17,18 @@
     }
 }
 
+.wishlist-container {
+    .my-account {
+        .more-wl-items {
+            &:focus,
+            &:active {
+                color: $nero;
+                background: $white;
+            }
+        }
+    }
+}
+
 .wishlist-product-card {
     position: relative;
     margin: rem-calc(16) 0 0;

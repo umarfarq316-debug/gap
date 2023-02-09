@@ -183,6 +183,21 @@
     }
 }
 
+.wishlist-container {
+    .my-account {
+        .more-wl-items {
+            padding: rem-calc(11 16);
+            border-radius: 0;
+
+            &:focus,
+            &:active {
+                color: $white;
+                background: $ivory;
+            }
+        }
+    }
+}
+
 .wishlist-product-card {
     .line-item-name {
         color: $ivory;
