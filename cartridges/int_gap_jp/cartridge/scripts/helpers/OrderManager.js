@@ -25,6 +25,7 @@ var object = require("*/cartridge/scripts/util/object");
 var formatUtil = require("*/cartridge/scripts/util/formatting");
 var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 
 /**
  * @function getAuthValidationCode
@@ -290,6 +291,9 @@ OrderManager.prototype = {
 
             var priceModel = pli.product.priceModel;
 
+            var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(priceModel);
+            var fromMarkdownPricebook = pricingHelper.fromMarkdownPricebook(priceModel);
+
             // Unit price of the product for the sale pricebook
             var unitSalePrice = priceModel.getPriceBookPrice(salePricebook.ID);
 
@@ -299,15 +303,15 @@ OrderManager.prototype = {
             var priceType = "";
 
             // Determines the price type based on the unit price of the product line item
-            switch (pli.getBasePrice().value) {
-                case unitSalePrice.value:
-                    priceType = this.pricingAttr.PRICE_TYPE_REGULAR;
+            switch (true) {
+                case fromPromotionPricebook:
+                    priceType = this.pricingAttr.PRICE_TYPE_PROMOTION;
                     break;
-                case unitStandardPrice.value:
+                case fromMarkdownPricebook:
                     priceType = this.pricingAttr.PRICE_TYPE_MARKDOWN;
                     break;
                 default:
-                    priceType = this.pricingAttr.PRICE_TYPE_PROMOTION;
+                    priceType = this.pricingAttr.PRICE_TYPE_REGULAR;
                     break;
             }
 
