@@ -692,38 +692,57 @@ OrderManager.prototype = {
             for (var currentPaymentInstrument of ccPaymentInstruments) {
                 var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                 var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
+
+                // If Auth call throws error or in case of timeout, send basic details for reauthorization
                 if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.authorizations)) {
-                    continue;
-                }
 
-                var authHeader = paymentGatewayResponse.header;
-                var paymentAuthorization = paymentGatewayResponse.authorizations[0];
-                var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
-                    ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
-                var transactionGuid = paymentAuthorization.paymentTransactionGUID;
-                var requestedAmount = paymentTransaction.amount.value;
+                    var failedAuthCard = {
+                        cardIdentifier: currentPaymentInstrument.creditCardToken,
+                        cardIdentifierFormat: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                        cardHolderName: currentPaymentInstrument.creditCardHolder,
+                        expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
+                        expiryYear: currentPaymentInstrument.creditCardExpirationYear,
+                        cardType: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                        displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
+                        paymentStatus: this.paymentStatus.SOFTDECLINE,
+                        creditCardAuthorization:  [
+                            {
+                                "requestedAmount": paymentTransaction.amount.value
+                            }
+                        ]
+                    };
 
-                // payment card/payment instrument details
-                var creditcard = {
-                    cardIdentifier: paymentAuthorization.paymentIdentifier,
-                    cardIdentifierFormat: paymentAuthorization.paymentIdentifierFormat,
-                    cardHolderName: currentPaymentInstrument.creditCardHolder,
-                    expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
-                    expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                    cardType: paymentAuthorization.cardType,
-                    displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
-                    paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
-                    creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
-                };
+                    creditcards.push(failedAuthCard);
+                } else {
+                    var authHeader = paymentGatewayResponse.header;
+                    var paymentAuthorization = paymentGatewayResponse.authorizations[0];
+                    var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
+                        ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
+                    var transactionGuid = paymentAuthorization.paymentTransactionGUID;
+                    var requestedAmount = paymentTransaction.amount.value;
 
-                creditcards.push(creditcard);
+                    // payment card/payment instrument details
+                    var creditcard = {
+                        cardIdentifier: paymentAuthorization.paymentIdentifier,
+                        cardIdentifierFormat: paymentAuthorization.paymentIdentifierFormat,
+                        cardHolderName: currentPaymentInstrument.creditCardHolder,
+                        expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
+                        expiryYear: currentPaymentInstrument.creditCardExpirationYear,
+                        cardType: paymentAuthorization.cardType,
+                        displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
+                        paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
+                        creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
+                    };
 
-                if (!empty(transactionGuid)) {
-                    var transaction = {};
-                    transaction.id = transactionGuid;
-                    transaction.status = paymentStatus;
+                    creditcards.push(creditcard);
 
-                    transactions.push(transaction);
+                    if (!empty(transactionGuid)) {
+                        var transaction = {};
+                        transaction.id = transactionGuid;
+                        transaction.status = paymentStatus;
+
+                        transactions.push(transaction);
+                    }
                 }
             }
 
@@ -812,6 +831,5 @@ OrderManager.prototype = {
     }
 
 };
-
 
 module.exports = OrderManager;
