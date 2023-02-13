@@ -1,0 +1,38 @@
+#bluefin-frame { // stylelint-disable-line
+    height: 70px;
+}
+
+.payment-iframe {
+    .wrapper {
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .field-template-container {
+        width: 100%;
+    }
+
+    .field-template {
+        padding: 0;
+    }
+
+    .card-container {
+        padding: 0 0 0 10px;
+        margin: 0 1px 0 0;
+    }
+
+    .field-group-card {
+        margin-bottom: 0;
+    }
+
+    .card-container .field-group-card input {
+        border: 0;
+        padding-bottom: 8px;
+    }
+
+    footer {
+        display: none;
+    }
+}
