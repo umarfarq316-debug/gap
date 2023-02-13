@@ -14,7 +14,7 @@ const observerConfig = {
  * When recommendations markup is loaded, fire off Mutation Observer callback
  * - Init glideSlider on Recommendation Product Tiles
  */
-function watchEinsteinRecommendations() {
+function watchEinsteinRecommendations() { // eslint-disable-line
     $(".glide-slides").each(function () {
         if ($(this).data("observed")) {
             return;
@@ -301,5 +301,5 @@ module.exports = function () {
         });
     }
 
-    watchEinsteinRecommendations();
+    glideSlider();
 };
