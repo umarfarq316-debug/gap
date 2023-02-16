@@ -24,8 +24,10 @@
     .field-group-card {
         margin-bottom: 0;
 
-        .error {
-            display: none !important;
+        label {
+            &.error {
+                display: none !important;
+            }
         }
     }
 
