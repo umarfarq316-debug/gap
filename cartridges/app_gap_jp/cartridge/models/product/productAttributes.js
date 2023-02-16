@@ -131,7 +131,7 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
         if (values.length == 1) {
             var defaultVariationPref = preferences.getValue("defaultVariationValues");
             var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
-            values[0].selected = values[0].selectable;
+            values[0].selected = values[0].selectable && values[0].selected;
             if (!empty(defaultVariationValues) && !empty(defaultVariationValues[attr.attributeID])) {
                 var attrValues = defaultVariationValues[attr.attributeID];
                 hideAttribute = attrValues.indexOf(values[0].value) !== -1;
@@ -139,7 +139,6 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
             if (attr.attributeID === "fit") {
                 hideAttribute = true;
             }
-            variationModel.setSelectedAttributeValue(attr.ID, values[0].id);
         }
 
         if ((Array.isArray(attrConfig.attributes)
