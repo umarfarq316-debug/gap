@@ -199,7 +199,7 @@ function getShowMoreUrl(productSearch, httpParams) {
     var paging = getPagingModel(
         productSearch.productSearchHits,
         hitsCount,
-        DEFAULT_PAGE_SIZE,
+        pageSize,
         currentStart
     );
 
@@ -277,7 +277,7 @@ function ProductSearch(productSearch, httpParams, sortingRule, sortingOptions, r
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     // Different page size for PLP v1 and v2 and search result page 
     if (productSearch.categorySearch && !httpParams.q && !httpParams.preferences) {
-        DEFAULT_PAGE_SIZE = Site.getCurrent().getCustomPreferenceValue("plpGridSize") || DEFAULT_PAGE_SIZE ;
+        DEFAULT_PAGE_SIZE = productSearch.category && productSearch.category.custom.categoryGridSize ? productSearch.category.custom.categoryGridSize : (Site.getCurrent().getCustomPreferenceValue("plpGridSize") || DEFAULT_PAGE_SIZE) ;
     }
 
     this.pageSize = parseInt(httpParams.sz, 10) || DEFAULT_PAGE_SIZE;
