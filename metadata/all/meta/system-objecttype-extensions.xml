@@ -403,6 +403,12 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="categoryGridSize">
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="customCSSFile">
                 <display-name xml:lang="x-default">Custom CSS File</display-name>
                 <description xml:lang="x-default">Use this attribute to apply custom styles for this category.</description>
@@ -777,6 +783,7 @@
                 <attribute attribute-id="marketingBannerHeading"/>
                 <attribute attribute-id="gapIncCategoryName"/>
                 <attribute attribute-id="hideSubCategoryLabel"/>
+                <attribute attribute-id="categoryGridSize"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
