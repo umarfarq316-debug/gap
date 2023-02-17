@@ -139,6 +139,10 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
             if (attr.attributeID === "fit") {
                 hideAttribute = true;
             }
+
+            if (!hideAttribute) {
+                values[0].clientSelectable = true;
+            }
         }
 
         if ((Array.isArray(attrConfig.attributes)

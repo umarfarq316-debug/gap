@@ -390,7 +390,7 @@ function updateColorSwatches(selectedColor, $productContainer) {
 
 // Updates default/whitelisted variation values selection
 function updateDefaultVariationSelection() {
-    $(".default-attr:not(.selected)").each(function () {
+    $(".default-attr:not(.selected), .client-selectable:not(.selected)").each(function () {
         if ($(this).hasClass("selectable")) {
             $(this).trigger("click");
         }

@@ -100,7 +100,7 @@
             <button type="button" value="${attrValue.url}" data-attr-value="${attrValue.value}"
                 ${!attrValue.selectable ? "disabled" : ""}
                 class="js-attribute-selector attribute-selector-button ${attrValue.selectable ? "selectable" : "unselectable"}
-                    ${attr.hideAttribute ? "d-none default-attr": ""} ${attrValue.selected ? "selected" : ""}"
+                    ${attr.hideAttribute ? "d-none default-attr": ""} ${attrValue.selected ? "selected" : ""} ${attrValue.clientSelectable ? "client-selectable" : ""}"
             >
                 <isprint value="${attrValue.displayValue}" encoding="off" />
             </button>
