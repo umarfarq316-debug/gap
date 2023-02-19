@@ -22,7 +22,7 @@ server.extend(module.superModule);
 server.append("UpdateGrid", function (req, res, next) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var viewData = res.getViewData();
-    // category only when in PLP without refinements 
+    // category only when in PLP without refinements
     var cgid = req.querystring.cgid;
     if (viewData.productSearch.isCategorySearch && !req.querystring.preferences) {
         viewData.category = CatalogMgr.getCategory(cgid);
@@ -61,6 +61,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
+    viewData.cgid = req.querystring.cgid;
     res.setViewData(viewData);
 
     next();
