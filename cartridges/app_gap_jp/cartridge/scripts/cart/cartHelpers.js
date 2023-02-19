@@ -16,7 +16,7 @@ function checkStock(product) {
     if (product.online && product.product && product.variant) {
         perpetual = inventoryRecord && inventoryRecord.perpetual;
         canBeAdded = (perpetual || (inventoryRecord ? inventoryRecord.ATS.value : 0) > 0);
-    } else if (product.online && product.master) {
+    } else if (product.online && (product.master || product.variationGroup)) {
         var inStockVariants = product.variants.toArray().filter(function (variationProduct) {
             return checkStock(variationProduct);
         });
