@@ -52,7 +52,7 @@
             <isprint value="${Resource.msg("label.input.postalCode.profile", "forms", null)}" encoding="on" />
         </legend>
         <div class="form-group <isif condition="${pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
-            <input type="tel" class="form-control" id="postalCode"
+            <input type="tel" class="form-control registration-postalCode" id="postalCode"
                 <isprint value="${pdict.profileForm.customer.postalCode.attributes}" encoding="off" />
                 data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
                 data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
