@@ -728,7 +728,7 @@ OrderManager.prototype = {
                         cardHolderName: currentPaymentInstrument.creditCardHolder,
                         expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
                         expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                        cardType: paymentAuthorization.cardType,
+                        cardType: paymentAuthorization.cardType || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
                         displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
                         paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
                         creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
