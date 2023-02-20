@@ -14,8 +14,8 @@ const observerConfig = {
  * When recommendations markup is loaded, fire off Mutation Observer callback
  * - Init glideSlider on Recommendation Product Tiles
  */
-function watchEinsteinRecommendations() { // eslint-disable-line
-    $(".glide-slides").each(function () {
+function watchEinsteinRecommendations($slides) {
+    $slides.each(function () {
         if ($(this).data("observed")) {
             return;
         }
@@ -261,7 +261,7 @@ module.exports = function () {
         $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: false});
     }
 
-    $(".product-carousel [id^=cq_recomm_slot-]").each(function () {
+    $("[id^=cq_recomm_slot-]").each(function () {
         $(this).slick({
             infinite: false,
             mobileFirst: true,
@@ -277,6 +277,8 @@ module.exports = function () {
                 }
             ]
         });
+
+        watchEinsteinRecommendations($(this));
     });
 
     if ($(".wayfinder-carousel").length) {
