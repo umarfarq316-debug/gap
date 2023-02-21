@@ -403,12 +403,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="categoryGridSize">
-                <type>double</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="customCSSFile">
                 <display-name xml:lang="x-default">Custom CSS File</display-name>
                 <description xml:lang="x-default">Use this attribute to apply custom styles for this category.</description>
@@ -483,14 +477,14 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="isSaleCategory">
-                <display-name xml:lang="x-default">Is it a sale category</display-name>
+            <attribute-definition attribute-id="hideSubCategoryLabel">
+                <display-name xml:lang="x-default">Hide Sub Category Label</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="hideSubCategoryLabel">
-                <display-name xml:lang="x-default">Hide Sub Category Label</display-name>
+            <attribute-definition attribute-id="isSaleCategory">
+                <display-name xml:lang="x-default">Is it a sale category</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -715,6 +709,20 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="xtmAlwaysTranslate">
+                <display-name xml:lang="x-default">XTM Always Translate</display-name>
+                <description xml:lang="x-default">XTM Always Translate</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="xtmLastModified">
+                <display-name xml:lang="x-default">xtmLastModified</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="xtmLastTranslated">
                 <display-name xml:lang="x-default">XTM Last Translated</display-name>
                 <type>datetime</type>
@@ -769,7 +777,9 @@
                 <attribute attribute-id="marketingBannerHeading"/>
                 <attribute attribute-id="gapIncCategoryName"/>
                 <attribute attribute-id="hideSubCategoryLabel"/>
-                <attribute attribute-id="categoryGridSize"/>
+                <attribute attribute-id="xtmLastTranslated"/>
+                <attribute attribute-id="xtmLastModified"/>
+                <attribute attribute-id="xtmAlwaysTranslate"/>
             </attribute-group>
             <attribute-group group-id="mainBannerConfigs">
                 <display-name xml:lang="x-default">Main Banner Configs</display-name>
@@ -794,6 +804,14 @@
                 <attribute attribute-id="productGridBannerCtaText2"/>
                 <attribute attribute-id="productGridBannerImageUrl2"/>
             </attribute-group>
+            <attribute-group group-id="productGridBannerConfigs">
+                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
+                <attribute attribute-id="productGridBannerImage"/>
+                <attribute attribute-id="productGridBannerPosition"/>
+                <attribute attribute-id="productGridBannerCtaLink"/>
+                <attribute attribute-id="productGridBannerCtaText"/>
+                <attribute attribute-id="productGridBannerOverlayText"/>
+            </attribute-group>
             <attribute-group group-id="tza_attributes">
                 <display-name xml:lang="x-default">Altezza</display-name>
                 <description xml:lang="x-default">Altezza provided attributes</description>
@@ -804,14 +822,6 @@
                 <attribute attribute-id="tza_noindex"/>
                 <attribute attribute-id="tza_opengraph"/>
                 <attribute attribute-id="tza_schema_org"/>
-            </attribute-group>
-            <attribute-group group-id="productGridBannerConfigs">
-                <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
-                <attribute attribute-id="productGridBannerImage"/>
-                <attribute attribute-id="productGridBannerPosition"/>
-                <attribute attribute-id="productGridBannerCtaLink"/>
-                <attribute attribute-id="productGridBannerCtaText"/>
-                <attribute attribute-id="productGridBannerOverlayText"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
