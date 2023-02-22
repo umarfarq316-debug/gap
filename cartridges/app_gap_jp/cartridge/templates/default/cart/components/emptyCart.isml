@@ -10,6 +10,15 @@
                 </div>
             </isif>
             <isinclude template="cart/components/emptyCartMessage"  />
+
+            <!---recently wiewed section--->
+            <div class="recently-viewed-section">
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
+                <iselse>
+                    <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
+                </isif>
+            </div>
             <isinclude template="cart/saveForLater/saveForLater"  />
         </div>
         <!---totals, and checkout actions--->
@@ -22,13 +31,6 @@
                 <div class="coupons-and-promos">
                     <isinclude template="cart/cartCouponDisplay" />
                 </div>
-            </div>
-            <div class=" recently-viewed-slider d-lg-none">
-                <isif condition="${brandHelper.isGAPBrand()}">
-                    <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
-                <iselse>
-                    <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
-                </isif>
             </div>
         </div>
     </div>
