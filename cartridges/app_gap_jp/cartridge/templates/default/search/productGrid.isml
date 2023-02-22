@@ -1,6 +1,7 @@
 <iscomment>  If there are any query or refinements go to productTiles or else go to plpProductTiles version  </iscomment>
 <isinclude template="${pdict.query ? 'search/components/productTiles' : 'search/components/plpProductTiles'}" />
-
+<div class="persistence-link" data-persistenceurl="${pdict.persistenceUrl}">
+</div>
 <iscomment> More button for query an refinements  </iscomment>
 <isif condition="${pdict.query}">
     <div class="col-12 grid-footer"

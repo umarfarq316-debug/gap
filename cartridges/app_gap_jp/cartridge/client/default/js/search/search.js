@@ -142,6 +142,9 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             showOrHideResetLink($url, plpResetLink);
             parseResults(response, updateRefinementBarOnly);
             initPriceFilterSlider();
+            var params = $url.split("?")[1];
+            var persistenceurl = $(".persistence-link").data("persistenceurl");
+            window.history.pushState("", "", persistenceurl+"?"+params);
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
             if (updateRefinementBarOnly) {
@@ -349,12 +352,17 @@ Object.assign(search, {
 
             $.spinner().start();
             $(this).trigger("search:sort", this.value);
+            var updateUrl = this.value;
             $.ajax({
                 url: this.value,
                 data: { selectedUrl: this.value },
                 method: "GET",
                 success: function (response) {
-                    $(".product-grid").empty().html(response);
+                    var params = updateUrl.split("?")[1];
+                    var persistenceUrl = $(".persistence-link").data("persistenceurl");
+                    window.history.pushState("", "", persistenceUrl+"?"+params);
+                    $(".product-grid").empty().html($(response).find(".product-grid"));
+                    $(".refinements").empty().html($(response).find(".refinements"));
                     $.spinner().stop();
                     lazyInstance.update();
                     $(document).trigger("refresh:wishlistIcon");
@@ -381,8 +389,8 @@ Object.assign(search, {
                 data: { selectedUrl: showMoreUrl },
                 method: "GET",
                 success: function (response) {
-                    containerRef.replaceWith(response);
-                    updateSortOptions(response);
+                    containerRef.replaceWith($(response).find(".product-grid"));
+                    updateSortOptions($(response).find(".product-grid"));
                     $.spinner().stop();
                     lazyInstance.update();
                     $(document).trigger("refresh:wishlistIcon");
