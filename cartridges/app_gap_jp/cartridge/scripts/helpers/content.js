@@ -26,18 +26,25 @@ function getAsset(cid) {
 }
 
 /**
+ * Returns Customer Service URL
+ * @returns
+ */
+function getCustomerServiceURL() {
+    var URLUtils = require("dw/web/URLUtils");
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var customerServiceConfig = preferenceHelper.getValueFromBrandSpecificJson("customerServiceConfigs");
+
+    return customerServiceConfig ? URLUtils.url("CustomerService-HelpPage", "fid", customerServiceConfig.folderID, "cid", customerServiceConfig.contactID).toString() : "";
+}
+
+/**
  * Get generic unavailable service error message
  * @returns {String}
  */
 function getUnavailableServiceErrorMessage() {
-    var URLUtils = require("dw/web/URLUtils");
     var Resource = require("dw/web/Resource");
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
-    var customerServiceAssetName = preferenceHelper.getValueFromBrandSpecificJson("customerServiceAssetName");
-    var customerServiceUrl = customerServiceAssetName ? URLUtils.url("Page-Show", "cid", customerServiceAssetName).toString() : "";
-
-    return Resource.msgf("service.nodata.warning.message", "common", null, customerServiceUrl);
+    return Resource.msgf("service.nodata.warning.message", "common", null, getCustomerServiceURL());
 }
 
 /**
@@ -69,5 +76,6 @@ module.exports = {
     getAssetID: getAssetID,
     getAsset: getAsset,
     getUnavailableServiceErrorMessage: getUnavailableServiceErrorMessage,
-    getReplacedBodyForContactUsMail: getReplacedBodyForContactUsMail
+    getReplacedBodyForContactUsMail: getReplacedBodyForContactUsMail,
+    getCustomerServiceURL: getCustomerServiceURL
 };

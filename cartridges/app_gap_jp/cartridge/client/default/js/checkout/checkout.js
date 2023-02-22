@@ -349,7 +349,7 @@ var address = require("../components/address");
 
                                     data.serverErrors.forEach(function (error) {
                                         $(".error-message").show();
-                                        $(".error-message-text").text(error);
+                                        $(".error-message-text").html(error);
                                         scrollAnimate($(".error-message"));
 
                                         errText += error;

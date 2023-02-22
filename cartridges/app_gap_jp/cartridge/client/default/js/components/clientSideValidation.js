@@ -79,6 +79,17 @@ function formatPhoneNumber(el) {
     }
 }
 
+// validates the invalid form fields and removes the invalid class and error message if the field is valid
+// @param {element} form
+function validateInvalidFields($form) {
+    $form.find("input.is-invalid, select.is-invalid, textarea.is-invalid").each(function () {
+        if (this.validity.valid) {
+            $(this).removeClass("is-invalid");
+            $(this).siblings(".invalid-feedback").text("");
+        }
+    });
+}
+
 module.exports = {
     invalid: function () {
         $("form input, form select, form textarea").on("invalid", function (e) {
@@ -144,13 +155,16 @@ module.exports = {
     blur: function () {
         $("form").find("input, select, textarea").on("blur", function () {
             var element = $(this);
+            var $form = element.closest("form");
+
             if (!this.validity.valid) {
                 element.trigger("invalid", this.validity);
             } else {
                 element.trigger("valid", this.validity);
+                validateInvalidFields($form);
             }
-            var form = element.closest("form");
-            checkValid(form);
+
+            checkValid($form);
         });
 
         $("form").on("change", function () {
