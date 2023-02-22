@@ -126,9 +126,12 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
         var values = getAllAttrValues(variationModel, selectedValue, attr, attrConfig.endPoint,
             selectedOptionsQueryParams, quantity);
         var resetUrl = getAttrResetUrl(values, attr.ID);
+        var selectableValues = values.filter(function (value) {
+            return value.selectable;
+        });
 
         var hideAttribute = false;
-        if (values.length == 1) {
+        if (values.length == 1 || selectableValues.length == 1) {
             var defaultVariationPref = preferences.getValue("defaultVariationValues");
             var defaultVariationValues = JSONHelper.parse(defaultVariationPref);
             values[0].selected = values[0].selectable && values[0].selected;
@@ -136,12 +139,17 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
                 var attrValues = defaultVariationValues[attr.attributeID];
                 hideAttribute = attrValues.indexOf(values[0].value) !== -1;
             }
+
             if (attr.attributeID === "fit") {
                 hideAttribute = true;
             }
 
+            var valueIndex = selectableValues.length == 1 ? values.findIndex(function (value) {
+                return value.selectable;
+            }) : 0;
+
             if (!hideAttribute) {
-                values[0].clientSelectable = true;
+                values[valueIndex].clientSelectable = true;
             }
         }
 
