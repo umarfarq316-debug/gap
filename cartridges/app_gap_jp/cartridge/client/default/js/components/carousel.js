@@ -20,7 +20,7 @@ function watchEinsteinRecommendations($slides) {
             return;
         }
 
-        var $item = $(this);
+        var $item = $(this).find(".glide-slides");
         // Create an observer instance
         var observer = new MutationObserver(function () {
             if ($item.hasClass(".slick-initialized")) {
@@ -79,7 +79,7 @@ function getThumbnailSliderConfig() {
 }
 
 // Returns Slider config for BR PDP page
-function getBrSliderConfig(isModal) {    
+function getBrSliderConfig(isModal) {
     return {
         arrows: true,
         infinite: false,
@@ -154,7 +154,7 @@ function destroySliders() {
         $mainSlider.off("afterChange");
         $mainSlider.slick("unslick");
     }
-    
+
     if ($mainSliderModal.hasClass("slick-initialized")) {
         $mainSliderModal.off("afterChange");
         $mainSliderModal.slick("unslick");
@@ -177,14 +177,14 @@ function destroySliders() {
 // Initializes the PDP image slick slider
 function initProductImageSliders(isModal) {
     var isMobileDevice = $(window).width() < breakpointUtil.breakpoints.lg;
-    
+
     var $brSlider, $slider, $mainSlider;
-    
+
     if (isModal) {
         $brSlider = $("#pdp-carousel-modal .pdp-images");
         $slider = $("#pdp-carousel-modal .carousel-indicators");
         $mainSlider = $("#pdp-carousel-modal .pdp-main-carousel");
-        
+
         // Slider number position captions
         [$brSlider, $mainSlider].forEach(function ($el) {
             $el.on("afterChange init", function (event, slick, currentSlide) {
@@ -244,14 +244,14 @@ module.exports = function () {
         });
     });
 
-    
+
     if ($(".pdp-carousels").length) {
 
         // Attach unslick event on initialized sliders
         $(".product-detail").on("slick:ClearPDPImageSlides", function () {
             destroySliders();
         });
-        
+
         // Initializes the slider for PDP image modal
         $(".product-detail").on("slick:InitPDPImageSlides", function (e, data) {
             initProductImageSliders(data.isModal);
@@ -262,22 +262,6 @@ module.exports = function () {
     }
 
     $("[id^=cq_recomm_slot-]").each(function () {
-        $(this).slick({
-            infinite: false,
-            mobileFirst: true,
-            dots: false,
-            arrows: true,
-            slidesToShow: 2.5,
-            responsive: [
-                {
-                    breakpoint: breakpointUtil.breakpoints.lg,
-                    settings: {
-                        slidesToShow: 5.1
-                    }
-                }
-            ]
-        });
-
         watchEinsteinRecommendations($(this));
     });
 
