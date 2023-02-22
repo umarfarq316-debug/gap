@@ -132,7 +132,8 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
     if (paymentForm.valid && !creditCardHelpers.verifyCard(req, paymentForm)) {
         res.setViewData({
             paymentForm: paymentForm,
-            addressID: req.form.addressId
+            addressID: req.form.addressId,
+            bfid: req.form.bfid
         });
 
         this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
@@ -162,14 +163,26 @@ server.replace("SavePayment", csrfProtection.validateAjaxRequest, function (req,
                 }
             }
 
+            var token, tokenResponse;
             var paymentInfoForm = viewData.paymentForm;
-            var tokenResponse = creditCardHelpers.createToken(paymentInfoForm);
+
+            // validates the payment processor, checks if it is bluefin and call the new vault endpoint to get the vault id
+            // if it is not bluefin, it will call the old create token endpoint to get the vault id
+            if (require("*/cartridge/scripts/helpers/paymentHelper").isBluefinProcessorEnabled()) {
+                var bluefinServices = require("*/cartridge/scripts/services/BluefinServices");
+                tokenResponse = bluefinServices.getCreditCardVaultID(paymentInfoForm.cardNumber.value, viewData.bfid);
+
+                var tokenObj =  tokenResponse.parseJSON();
+                token = tokenObj.length && !empty(tokenObj[0].responseData) ? tokenObj[0].responseData : "";
+            } else {
+                tokenResponse = creditCardHelpers.createToken(paymentInfoForm);
+                token = tokenResponse && tokenResponse.response.length > 0 ? tokenResponse.response[0].vaultId : "";
+            }
+
             var error = tokenResponse.error;
             var serviceUnavailable = tokenResponse.serviceUnavailable;
 
-            if (!error) {
-                var token = tokenResponse && tokenResponse.response.length > 0 ? tokenResponse.response[0].vaultId : "";
-
+            if (!error && token) {
                 var saveResponse = creditCardHelpers.saveCreditCard(token, _req.currentCustomer, addressForm, paymentInfoForm);
                 error = !saveResponse.valid;
                 serviceUnavailable = saveResponse.serviceUnavailable;

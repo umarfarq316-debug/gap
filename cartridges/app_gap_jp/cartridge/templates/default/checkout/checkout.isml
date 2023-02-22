@@ -66,6 +66,12 @@
                     <p class="error-message-text"></p>
                 </div>
 
+                <div class="alert alert-danger service-error-message d-none" role="alert">
+                    <p>
+                        <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+                    </p>
+                </div>
+
                 <!-- Step 1: Customer -->
                 <iscomment>We only allow edits for non-registered customers</iscomment>
                 <isif condition="${!pdict.customer.registeredUser}">

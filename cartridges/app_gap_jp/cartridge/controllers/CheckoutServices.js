@@ -337,4 +337,37 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     return next();
 });
 
+
+/**
+ * CheckoutServices-ReadToken : The CheckoutServices-ReadToken endpoint reads the bluefin token id and post it to ShieldConex endpoints to returns the tokenized card number
+ * @name Base/CheckoutServices-ReadToken
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.post("ReadToken", server.middleware.https, function (req, res, next) {
+    var token = req.form.token || req.querystring.Token;
+
+    var bluefinServices = require("*/cartridge/scripts/services/BluefinServices");
+
+    var payload = {
+        body: {
+            bfid: token
+        }
+    };
+
+    var HmacAuthHeader = bluefinServices.createHMACAuthString(payload);
+    var result = bluefinServices.getPaymentToken(payload, HmacAuthHeader);
+
+    res.json({
+        result: result.parseJSON(),
+        success: !result.error
+    });
+
+    next();
+});
+
 module.exports = server.exports();

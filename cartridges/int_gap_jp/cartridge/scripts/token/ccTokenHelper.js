@@ -27,7 +27,9 @@ module.exports = {
             headers.ApiKey = gapApigeeApiKey;
         }
 
-        return GapServicesManager.post(APIConstants.CC_TOKEN_SERVICE).setHeaders(headers);
+        return GapServicesManager.post(APIConstants.CC_TOKEN_SERVICE)
+            .setPath(APIConstants.CREDIT_CARD_VAULT_IDS_ENDPOINT)
+            .setHeaders(headers);
     },
 
     /**

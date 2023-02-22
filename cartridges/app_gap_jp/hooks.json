@@ -7,6 +7,14 @@
         {
             "name": "app.payment.form.processor.gaptech_credit_card",
             "script": "./cartridge/scripts/hooks/payment/processor/gaptech_credit_form_processor"
+        },
+        {
+            "name": "app.payment.processor.gaptech_credit_card_bluefin",
+            "script": "./cartridge/scripts/hooks/payment/processor/GAPTECH_CREDIT_CARD_BLUEFIN"
+        },
+        {
+            "name": "app.payment.form.processor.gaptech_credit_card_bluefin",
+            "script": "./cartridge/scripts/hooks/payment/processor/gaptech_credit_form_processor"
         }
     ]
 }

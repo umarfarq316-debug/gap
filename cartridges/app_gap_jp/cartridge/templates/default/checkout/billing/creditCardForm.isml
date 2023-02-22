@@ -1,4 +1,5 @@
 <isset name="creditFields" value="${pdict.forms.billingForm.creditCardFields}" scope="page"/>
+<isset name="paymentHelper" value="${require("*/cartridge/scripts/helpers/paymentHelper")}" scope="page" />
 
 <label class="summary-section-label" for="billingAddressSelector">
     <isprint value="${Resource.msg('heading.billing.card.details', 'checkout', null)}" encoding="on" />
@@ -17,6 +18,9 @@
             "
         >
             <div class="card-number-wrapper">
+                <isif condition="${paymentHelper.isBluefinProcessorEnabled()}">
+                    <div id="bluefin-frame" class=""></div>
+                </isif>
                 <input type="text" class="form-control cardNumber form-card-number" id="cardNumber"
                     placeholder="${Resource.msg('field.credit.card.number','creditCard',null)}"
                     value="${pdict.order.billing.payment.selectedPaymentInstruments
@@ -155,3 +159,10 @@
         </button>
     </isif>
 </div>
+
+<isif condition="${paymentHelper.isBluefinProcessorEnabled()}">
+    <isset name="iFrameConfigs" value="${paymentHelper.getIframeConfig()}" scope="page" />
+
+    <script src="${iFrameConfigs.shieldConexLibUrl}"></script>
+    <input type="hidden" name="bluefin-data" value="${JSON.stringify(iFrameConfigs)}">
+</isif>

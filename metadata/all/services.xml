@@ -32,7 +32,7 @@
     </service-credential>
 
     <service-credential service-credential-id="gaptech.vault.vaultid.post.credential">
-        <url>https://stage.api.gap.com/commerce/vault/vault-ids</url>
+        <url>https://stage.api.gap.com/commerce/vault</url>
         <user-id/>
         <password masked="true">********</password>
     </service-credential>
@@ -130,6 +130,12 @@
         <url>https://wstest2.xtm-intl.com/project-manager-api/services/v2/projectmanager/xop/XTMWebService</url>
         <user-id/>
         <password encrypted="true" encryption-type="common.export">aDXYtIiiZR9b7Il6ihL1d3ISv+P+7ZR7twvGNVVZ2s4=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="gaptech.bluefin.token.credential">
+        <url>https://secure-cert.shieldconex.com/api/tokenization/read</url>
+        <user-id/>
+        <password/>
     </service-credential>
 
     <service-profile service-profile-id="gaptech.sftp.profile">
@@ -405,6 +411,16 @@
 
     <service-profile service-profile-id="xtm.service.profile">
         <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.bluefin.token.profile">
+        <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
         <rate-limit-millis>0</rate-limit-millis>
@@ -741,6 +757,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>xtm.service.profile</profile-id>
         <credential-id/>
+    </service>
+
+    <service service-id="gaptech.bluefin.token.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>bluefin</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.bluefin.token.profile</profile-id>
+        <credential-id>gaptech.bluefin.token.credential</credential-id>
     </service>
 
 </services>

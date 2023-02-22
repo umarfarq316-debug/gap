@@ -2,21 +2,21 @@
 
 var Cleave = require("cleave.js").default;
 
+var creditCardTypes = {
+    visa: "Visa",
+    mastercard: "Master",
+    jcb: "JCB",
+    amex: "Amex",
+    diners: "Diners",
+    discover: "Discover",
+    unknown: "Unknown"
+};
+
 module.exports = {
     handleCreditCardNumber: function (cardFieldSelector, cardTypeSelector) {
         var cleave = new Cleave(cardFieldSelector, {
             creditCard: true,
             onCreditCardTypeChanged: function (type) {
-                var creditCardTypes = {
-                    visa: "Visa",
-                    mastercard: "Master",
-                    jcb: "JCB",
-                    amex: "Amex",
-                    diners: "Diners",
-                    discover: "Discover",
-                    unknown: "Unknown"
-                };
-
                 var cardType = creditCardTypes[Object.keys(creditCardTypes).indexOf(type) > -1
                     ? type
                     : "unknown"];
@@ -31,6 +31,16 @@ module.exports = {
         });
 
         $(cardFieldSelector).data("cleave", cleave);
+    },
+
+    getCreditCardType: function (cardNumber) {
+        if (!cardNumber) {
+            return null;
+        }
+
+        var info = Cleave.CreditCardDetector.getInfo(cardNumber);
+
+        return creditCardTypes[info.type] ? creditCardTypes[info.type] : "unknown";
     },
 
     serializeData: function (form) {
