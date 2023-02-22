@@ -90,6 +90,11 @@ function processForm(req, paymentForm, viewFormData) {
         viewData.paymentInformation.expirationMonth.value = Number(req.form.creditCardExpirationMonth);
         viewData.paymentInformation.expirationYear.value = Number(req.form.creditCardExpirationYear);
         viewData.paymentInformation.creditCardToken = req.form.storedPaymentUUID;
+
+    }
+
+    if (req.form.bfid) {
+        viewData.paymentInformation.bluefintokenId = req.form.bfid;
     }
 
     return {

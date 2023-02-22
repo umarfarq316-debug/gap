@@ -69,7 +69,9 @@ function verifyCard(req, form) {
         error = true;
     }
 
-    if (creditCardStatus && creditCardStatus.error) {
+    var isBluefinPaymentEnabled = require("*/cartridge/scripts/helpers/paymentHelper").isBluefinProcessorEnabled();
+    if (creditCardStatus && creditCardStatus.error
+        && (!isBluefinPaymentEnabled || (creditCardStatus.message != PaymentStatusCodes.CREDITCARD_INVALID_CARD_NUMBER))) {
         collections.forEach(creditCardStatus.items, function (item) {
             switch (item.code) {
                 case PaymentStatusCodes.CREDITCARD_INVALID_CARD_NUMBER:

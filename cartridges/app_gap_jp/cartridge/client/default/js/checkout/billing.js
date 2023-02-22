@@ -227,13 +227,17 @@ function clearCreditCardForm() {
 }
 
 function updatePaymentCardForm(newCard) {
-    var creditCardFormFields = $("input[name$='_cardNumber'], select[name$='_expirationMonth']," +
-    "select[name$='_expirationYear'], input[name$='_securityCode']");
+    var bluefinIframe = $("#bluefin-frame");
+    var creditCardFormFields = (newCard && bluefinIframe.length ? "" : "input[name$='_cardNumber'], ") +
+        "select[name$='_expirationMonth'], select[name$='_expirationYear'], input[name$='_securityCode']";
+
     if (newCard) {
-        creditCardFormFields.attr("required", true);
+        $(creditCardFormFields).attr("required", true);
     } else {
-        creditCardFormFields.removeAttr("required");
+        $(creditCardFormFields).removeAttr("required");
     }
+
+    $(".next-step-second:not(.d-none) .submit-payment").prop("disabled", true);
 }
 
 /**
@@ -294,7 +298,8 @@ module.exports = {
         updateBillingAddress: updateBillingAddress,
         validateAndUpdateBillingPaymentInstrument: validateAndUpdateBillingPaymentInstrument,
         updateBillingAddressSummary: updateBillingAddressSummary,
-        updateShippingUUID: updateShippingUUID
+        updateShippingUUID: updateShippingUUID,
+        getCreditCardType: cleave.getCreditCardType
     },
 
     showBillingDetails: function () {
@@ -401,6 +406,11 @@ module.exports = {
         $(document).on("click", ".saved-payment-security-code", function (e) {
             e.stopPropagation();
         });
+
+        var $selectedPaymentCard = $(".user-payment-instruments .selected-payment");
+        if ($selectedPaymentCard.length) {
+            $selectedPaymentCard.trigger("click");
+        }
     },
 
     addNewPaymentInstrument: function () {
@@ -410,6 +420,7 @@ module.exports = {
             clearCreditCardForm();
             updatePaymentCardForm(true);
             $(".saved-payment-security-code").removeAttr("required");
+            $(".saved-payment-security-code").val("");
             $(".credit-card-form").removeClass("checkout-hidden");
             $(".user-payment-instruments").addClass("checkout-hidden");
         });
@@ -420,6 +431,7 @@ module.exports = {
             e.preventDefault();
             $(".payment-information").data("is-new-payment", false);
             clearCreditCardForm();
+            $(".selected-payment").trigger("click");
             $(".user-payment-instruments").removeClass("checkout-hidden");
             $(".credit-card-form").addClass("checkout-hidden");
         });

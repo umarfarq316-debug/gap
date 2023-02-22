@@ -818,6 +818,22 @@
             }</preference>
             <preference preference-id="OrderTypeList">SALES,RETURN</preference>
             <preference preference-id="defaultSortingRuleID">best-matches</preference>
+            <preference preference-id="bluefin_api_config">
+            {
+                "baseURL": "https://secure-cert.shieldconex.com",
+                "hmacKey": "NzkyYWNmNjgzNTEwZmVlYzU1NGRkNjcxOWVhOWU5MDc=",
+                "libraryURL": "https://secure-cert.shieldconex.com/js/iframe.api.v1.js",
+                "partnerID": "gap_hmac",
+                "partnerKey": "792acf683510feec554dd6719ea9e907",
+                "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
+                "templateID": "48d522d7f3b20846fe40660fecb23ffc",
+                "templateName": "SFCC_UI_HMAC",
+                "iframeStyle": {
+                    "width": "100%",
+                    "height": "58px",
+                    "frameborder": 0
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>

@@ -4,7 +4,7 @@
     <payment-method method-id="CREDIT_CARD">
         <name xml:lang="x-default">Credit Card</name>
         <enabled-flag>true</enabled-flag>
-        <processor-id>GAPTECH_CREDIT_CARD</processor-id>
+        <processor-id>GAPTECH_CREDIT_CARD_BLUEFIN</processor-id>
     </payment-method>
 
     <payment-card card-type="Discover">

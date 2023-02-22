@@ -87,37 +87,51 @@ module.exports = {
             $.spinner().start();
             $("form.payment-form").trigger("payment:submit", e);
 
-            var formData = cleave.serializeData($form);
+            $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
+                if (creditCardData) {
+                    var values = creditCardData.values;
+                    var dataToken = values.length ? values[0].value : "";
+                    var cardType = cleave.getCreditCardType(dataToken);
 
-            // checks if address is selected from the address book and add addressID to the form data
-            // the address fields will be validated only if the address is not selected from the address book
-            if (!$("#paymentAddressSelector option:selected").is(":disabled") && $("#paymentAddressSelector").val()) {
-                formData+= "&addressId=" + $("#paymentAddressSelector").val().replace("ab_", "");
-            }
-
-            $.ajax({
-                url: url,
-                type: "post",
-                dataType: "json",
-                data: formData,
-                success: function (data) {
-                    $.spinner().stop();
-                    if (!data.success) {
-                        formValidation($form, data);
-                        $(".save-address-error").html(data.invalidAddressMessage);
-                        $("form.payment-form").trigger("payment:submit:error", data);
-                    } else {
-                        $(".save-address-error").empty();
-                        location.href = data.redirectUrl;
-                    }
-                },
-                error: function (err) {
-                    if (err.redirectUrl) {
-                        window.location.href = err.responseJSON.redirectUrl;
-                    }
-                    $.spinner().stop();
+                    $(".cardNumber").val(dataToken);
+                    $("#cardType").val(cardType);
                 }
+
+                var formData = cleave.serializeData($form);
+
+                // checks if address is selected from the address book and add addressID to the form data
+                // the address fields will be validated only if the address is not selected from the address book
+                if (!$("#paymentAddressSelector option:selected").is(":disabled") && $("#paymentAddressSelector").val()) {
+                    formData+= "&addressId=" + $("#paymentAddressSelector").val().replace("ab_", "");
+                }
+
+                $.ajax({
+                    url: url,
+                    type: "post",
+                    dataType: "json",
+                    data: formData,
+                    success: function (data) {
+                        $.spinner().stop();
+                        if (!data.success) {
+                            formValidation($form, data);
+                            $(".save-address-error").html(data.invalidAddressMessage);
+                            $("form.payment-form").trigger("payment:submit:error", data);
+                        } else {
+                            $(".save-address-error").empty();
+                            location.href = data.redirectUrl;
+                        }
+                    },
+                    error: function (err) {
+                        if (err.redirectUrl) {
+                            window.location.href = err.responseJSON.redirectUrl;
+                        }
+                        $.spinner().stop();
+                    }
+                });
             });
+
+            $(document).trigger("get:dataToken");
+
             return false;
         }).on("payment:submit:error", function(e, data) { // eslint-disable-line
             var serviceError = $(".service-error");
@@ -222,6 +236,7 @@ module.exports = {
 
     initialize: function () {
         toolTip.tooltipFunctionality();
+        require("../components/bluefin").init();
     },
 
     handleCreditCardNumber: billing.handleCreditCardNumber,

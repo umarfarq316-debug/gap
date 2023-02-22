@@ -214,7 +214,8 @@ server.replace(
             totals: totalsModel,
             addressList: addressList,
             totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
-            ACIFraudScript: ACIFraudScript
+            ACIFraudScript: ACIFraudScript,
+            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage()
         });
 
         return next();

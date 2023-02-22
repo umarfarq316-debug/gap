@@ -9,4 +9,13 @@
             <production/>
         </preferences>
     </payment-processor>
+    <payment-processor processor-id="GAPTECH_CREDIT_CARD_BLUEFIN">
+        <description>Gaptech credit card bluefin Processor</description>
+        <preferences>
+            <all-instances/>
+            <development/>
+            <staging/>
+            <production/>
+        </preferences>
+    </payment-processor>
 </payment-processors>
