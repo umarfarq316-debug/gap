@@ -683,6 +683,27 @@
     }
 }
 
+@include media-breakpoint-up(lg) {
+    .grid-rows {
+        display: grid;
+        grid-template-columns: 67% 33%;
+        align-items: start;
+
+        .cart-wrapper {
+            grid-column: 1/2;
+        }
+
+        .totals {
+            grid-row: 1/4;
+            grid-column: 2/2;
+        }
+
+        .cart-recommended-section {
+            grid-row: 2/2;
+        }
+    }
+}
+
 .sticky-footer {
     width: 100%;
     background: $white;
@@ -837,6 +858,10 @@
 
 .cart-page {
     .recently-viewed {
+        @include media-breakpoint-down(lg) {
+            margin-top: rem-calc(16);
+        }
+
         .title {
             margin-left: 0;
 
