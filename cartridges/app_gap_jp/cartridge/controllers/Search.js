@@ -12,6 +12,28 @@ var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 server.extend(module.superModule);
 
 /**
+ * Search-UpdateGrid : This endpoint is called when the shopper changes the "Sort Order" or clicks "More Results" on the Product List page
+ * @name Base/Search-UpdateGrid
+ * @function
+ * @memberof Search
+ * {query} - Indicates whether there is any search keyword or at least one refinement is part of the query or sort rule or load more action.
+ * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
+ */
+server.append("UpdateGrid", function (req, res, next) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var viewData = res.getViewData();
+    // category only when in PLP without refinements
+    var cgid = req.querystring.cgid;
+    if (viewData.productSearch.isCategorySearch && !req.querystring.preferences) {
+        viewData.category = CatalogMgr.getCategory(cgid);
+    }
+    viewData.query = req.querystring || null;
+    res.setViewData(viewData);
+
+    next();
+});
+
+/**
  * Search-ShowAjax : This endpoint is called when a shopper click on any of the refinement eg. color, size, categories
  * @memberof Search
  * @param {middleware} - cache.applyShortPromotionSensitiveCache
