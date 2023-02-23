@@ -391,6 +391,23 @@
                     "defaultSortingRuleID":"best-matches"
                 }
             }</preference>
+            <preference preference-id="enableOptimizely">true</preference>
+            <preference preference-id="optimizelyScripts">{
+                "gap": {
+                    "scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/gapjp.js"
+                },
+                "br": {
+                    "scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/brjp.js"
+                }
+            }</preference>
+            <preference preference-id="notApplicablePageTypesForOptimizely">
+                <value>Cart</value>
+                <value>Checkout</value>
+                <value>Account</value>
+                <value>Address</value>
+                <value>Order</value>
+                <value>PaymentInstruments</value>
+            </preference>
             <preference preference-id="brandSpecificTealiumPreferences">{
                 "gap": {
                     "id": "gp",
