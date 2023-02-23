@@ -222,7 +222,7 @@ var address = require("../components/address");
 
                                 if (data.customer.paymentCardListError) {
                                     $(".error-message").show();
-                                    $(".error-message-text").text(data.customer.paymentCardListError);
+                                    $(".error-message-text").html(data.customer.paymentCardListError);
                                     scrollAnimate($(".error-message"));
 
                                     $(document).trigger("utag:checkoutError", {
@@ -359,7 +359,7 @@ var address = require("../components/address");
 
                                         data.serverErrors.forEach(function (error) {
                                             $(".error-message").show();
-                                            $(".error-message-text").text(error);
+                                            $(".error-message-text").html(error);
                                             scrollAnimate($(".error-message"));
 
                                             errText += error;
@@ -620,7 +620,7 @@ var address = require("../components/address");
 
                         if (data.errorMessage) {
                             $(".error-message").show();
-                            $(".error-message-text").text(data.errorMessage);
+                            $(".error-message-text").html(data.errorMessage);
 
                             $(document).trigger("utag:checkoutError", { errorMessage: data.errorMessage});
                         }
