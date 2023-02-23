@@ -422,7 +422,14 @@ Object.assign(search, {
                 };
             }
         });
-    }
+    },
+    //show the reset link even when there is noajax call and have preferences
+    reloadOnNavigation : function () {
+        window.onpopstate = function () {
+            location.reload();
+        };
+        showOrHideResetLink(window.location.href);
+    },
 });
 
 module.exports = search;
