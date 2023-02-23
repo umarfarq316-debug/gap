@@ -6031,6 +6031,18 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableOptimizely">
+                <display-name xml:lang="x-default">Enable Optimizely</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="notApplicablePageTypesForOptimizely">
+                <display-name xml:lang="x-default">Not Applicable Page Types For Optimizely</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
                 <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
                 <type>boolean</type>
@@ -6192,6 +6204,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>7.0</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="optimizelyScripts">
+                <display-name xml:lang="x-default">Optimizely Scripts</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="orderConfirmationNotificationsEnabled">
                 <display-name xml:lang="x-default">Enable/Disable Order Confirmation Email/Notification</display-name>
@@ -6790,6 +6808,14 @@
                 <attribute attribute-id="OrderTypeList"/>
                 <attribute attribute-id="defaultSortingRuleID"/>
             </attribute-group>
+
+            <attribute-group group-id="Optimizely">
+                <display-name xml:lang="x-default">Optimizely Configurations</display-name>
+                <attribute attribute-id="enableOptimizely"/>
+                <attribute attribute-id="optimizelyScripts"/>
+                <attribute attribute-id="notApplicablePageTypesForOptimizely"/>
+            </attribute-group>
+
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
