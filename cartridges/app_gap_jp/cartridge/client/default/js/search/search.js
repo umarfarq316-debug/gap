@@ -359,8 +359,10 @@ Object.assign(search, {
                 method: "GET",
                 success: function (response) {
                     var params = updateUrl.split("?")[1];
-                    var persistenceUrl = $(".persistence-link").data("persistenceurl");
-                    window.history.pushState("", "", persistenceUrl+"?"+params);
+                    var persistenceUrl = $(".persistence-link").data("sortpersistenceurl");
+                    if (persistenceUrl != null) {
+                        window.history.pushState("", "", persistenceUrl+"?"+params);
+                    }
                     $(".product-grid").empty().html($(response).find(".product-grid"));
                     $(".refinements").empty().html($(response).find(".refinements"));
                     $.spinner().stop();
@@ -430,6 +432,7 @@ Object.assign(search, {
         };
         showOrHideResetLink(window.location.href);
     },
+
 });
 
 module.exports = search;

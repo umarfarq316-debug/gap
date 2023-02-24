@@ -208,7 +208,7 @@ server.replace("UpdateGrid", function (req, res, next) {
         maxSlots: result.maxSlots,
         reportingURLs: result.reportingURLs,
         refineurl: result.refineurl,
-        persistenceUrl : persistenceUrl,
+        persistenceLink: persistenceUrl,
         query : req.querystring || null
     });
 
