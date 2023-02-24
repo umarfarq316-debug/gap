@@ -83,8 +83,9 @@ exports.init = function () {
             $.spinner().stop();
 
             validation.errors.forEach(function (error) {
+                var errorMsg = bluefinConfig.errors[error.code] || error.message;
                 $(".cardNumber").addClass("is-invalid");
-                $(".cardNumber ~ .invalid-feedback").removeClass("d-none").text(error.message);
+                $(".cardNumber ~ .invalid-feedback").removeClass("d-none").text(errorMsg);
             });
             return;
         }
