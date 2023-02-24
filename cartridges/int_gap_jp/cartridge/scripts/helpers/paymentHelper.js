@@ -51,6 +51,7 @@ function getBluefinApiConfig() {
  */
 function getIframeConfig() {
     var URLUtils = require("dw/web/URLUtils");
+    var Resource = require("dw/web/Resource");
     var config = getBluefinApiConfig();
 
     return {
@@ -59,7 +60,12 @@ function getIframeConfig() {
         templateName: config.templateName,
         shieldConexLibUrl: config.libraryURL,
         iframeStyle: config.iframeStyle,
-        tokenUrl: URLUtils.url("CheckoutServices-ReadToken").toString()
+        tokenUrl: URLUtils.url("CheckoutServices-ReadToken").toString(),
+        errors: {
+            required: Resource.msg("error.bluefin.field.required", "error", null),
+            minlength: Resource.msg("error.bluefin.field.minlength", "error", null),
+            creditcard: Resource.msg("error.bluefin.field.creditcard", "error", null)
+        }
     };
 }
 
