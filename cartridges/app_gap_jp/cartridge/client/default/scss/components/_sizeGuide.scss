@@ -44,6 +44,23 @@
             background-image: url($icon-arrow-up-black);
         }
     }
+
+    .size-chart-collapsible {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s;
+        transition-timing-function: cubic-bezier(0, 1, 0, 1);
+
+        &.active {
+            max-height: 100%;
+            transition-timing-function: ease-in-out;
+        }
+
+        h3 {
+            font-size: 2rem;
+            line-height: 4rem;
+        }
+    }
 }
 
 .view-size-chart-link {
@@ -185,23 +202,4 @@
     line-height: rem-calc(24);
     font-weight: 400;
     padding-left: rem-calc(8);
-}
-
-.size-chart {
-    .size-chart-collapsible {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.5s;
-        transition-timing-function: cubic-bezier(0, 1, 0, 1);
-
-        &.active {
-            max-height: 100%;
-            transition-timing-function: ease-in-out;
-        }
-
-        h3 {
-            font-size: 2rem;
-            line-height: 4rem;
-        }
-    }
 }
