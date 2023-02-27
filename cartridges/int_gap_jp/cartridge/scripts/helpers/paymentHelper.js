@@ -61,6 +61,7 @@ function getIframeConfig() {
         shieldConexLibUrl: config.libraryURL,
         iframeStyle: config.iframeStyle,
         tokenUrl: URLUtils.url("CheckoutServices-ReadToken").toString(),
+        genericError: Resource.msg("error.bluefin.generic.error", "error", null),
         errors: {
             required: Resource.msg("error.bluefin.field.required", "error", null),
             minlength: Resource.msg("error.bluefin.field.minlength", "error", null),
