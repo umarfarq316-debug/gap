@@ -223,6 +223,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     try {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthHelper = require("*/cartridge/scripts/ccAuth/ccAuthHelper");
+        var ccFraudValidationStatusHelper = require("*/cartridge/scripts/helpers/fraudValidationStatusHelper");
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var ccAuthRequestBody = ccAuthHelper.getCCAuthRequestBody(order);
         var ccAuthResponse = ccAuthHelper.getCCAuthService().send({"body": ccAuthRequestBody});
@@ -237,11 +238,12 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
             //let the order get placed. Do not throw error
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
+            hasFraudCheckResult = true;
+            fraudValidationCode = ccFraudValidationStatusHelper.getCCFraudValidationStatus(order, ccAuthResBody);
             Logger.info("Credit Card is not authorized for order - {0}. Authorization status - {1}. Header Status - {2}", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result);
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Success) {
             //Do fraud validation when Authorization is SUCCESS.
             //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status.
-            var ccFraudValidationStatusHelper = require("*/cartridge/scripts/helpers/fraudValidationStatusHelper");
             hasFraudCheckResult = true;
             fraudValidationCode = ccFraudValidationStatusHelper.getCCFraudValidationStatus(order, ccAuthResBody);
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline) {
