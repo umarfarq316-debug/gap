@@ -100,6 +100,12 @@ function processSwatchValues(attr, $productContainer, msgs) {
             $attrValue.addClass("unselectable");
         }
 
+        if (attrValue.clientSelectable) {
+            $attrValue.addClass("client-selectable");
+        } else {
+            $attrValue.removeClass("client-selectable");
+        }
+
         // Disable if selected
         if (attrValue.selected) {
             $attrValue.removeClass("selectable");
@@ -142,6 +148,12 @@ function processNonSwatchValues(attr, $productContainer) {
 
         if (attrValue.selected) {
             $attrValue.addClass("selected");
+        }
+
+        $attrValue.removeClass("client-selectable");
+
+        if (attrValue.clientSelectable) {
+            $attrValue.addClass("client-selectable");
         }
     });
 }
