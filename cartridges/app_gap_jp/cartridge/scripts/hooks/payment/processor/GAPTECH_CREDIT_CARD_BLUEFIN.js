@@ -9,8 +9,6 @@ var PaymentStatusCodes = require("dw/order/PaymentStatusCodes");
 var Resource = require("dw/web/Resource");
 var Transaction = require("dw/system/Transaction");
 var Logger = require("dw/system/Logger").getLogger("GapCCPayment");
-var URLUtils = require("dw/web/URLUtils");
-
 
 var GAPTECH_CREDITCARD = require("./GAPTECH_CREDIT_CARD");
 
@@ -25,8 +23,8 @@ var GAPTECH_CREDITCARD = require("./GAPTECH_CREDIT_CARD");
  */
 function Handle(basket, paymentInformation, paymentMethodID, req) {
     //scripts Includes
-    var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var collections = require("*/cartridge/scripts/util/collections");
+    var customerServiceLink = require("*/cartridge/scripts/helpers/content").getCustomerServiceURL();
 
     var currentBasket = basket;
     var cardErrors = {};
@@ -117,7 +115,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
 
             if (ccTokenResponse.error) {
                 serverErrors.push(
-                    Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
+                    Resource.msgf("error.technical.contact.customer.service", "checkout", null, customerServiceLink)
                 );
 
                 return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
@@ -126,7 +124,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
             } else {
                 Logger.error("GetVaultIds Service: Credit Card Token not found");
                 serverErrors.push(
-                    Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
+                    Resource.msgf("error.technical.contact.customer.service", "checkout", null, customerServiceLink)
                 );
 
                 return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
@@ -134,7 +132,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
         } catch (e) {
             Logger.error("Error while making service call to get the Credit Card token. Error message: {0}, Stack trace: {1}", e.message, e.stack);
             serverErrors.push(
-                Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
+                Resource.msgf("error.technical.contact.customer.service", "checkout", null, customerServiceLink)
             );
 
             return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
@@ -175,7 +173,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
         } catch (e) {
             Logger.error("Error while creating payment instrument. Error message: {0}, Stack trace: {1}", e.message, e.stack);
             serverErrors.push(
-                Resource.msgf("error.technical.contact.customer.service", "checkout", null, URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service")).toString())
+                Resource.msgf("error.technical.contact.customer.service", "checkout", null, customerServiceLink)
             );
 
             return { fieldErrors: [cardErrors], serverErrors: serverErrors, error: true };
