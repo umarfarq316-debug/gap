@@ -237,7 +237,8 @@ function getTaxSummary(resultObject) {
                 "itemTaxRate" : quote.taxRate/100,
                 "shippingTax" : quote.taxOnProratedShippingCharge,
                 "itemRebate" : quote.rebateOnLineItem,
-                "shippingRebate" : quote.rebateOnProratedShippingCharge
+                "shippingRebate" : quote.rebateOnProratedShippingCharge,
+                "itemTaxable": quote.vatExclusivePrice
             };
             productLineItems[lineItemPosition.toString()] = productLineItem;
         }
@@ -273,6 +274,29 @@ function setTaxes(basket, taxSummary) {
                 // Add updated tax to lineitem
                 lineItem.updateTaxAmount(productLineItemTax);
                 lineItem.setTaxRate(taxObject.itemTaxRate);
+
+                var proratedTaxLines = [];
+                var taxAmount = 0;
+                var taxableAmount = 0;
+                var unitTaxable = Math.floor((Number(taxObject.itemTaxable))/lineItem.quantityValue);
+                var unitTax = Math.floor((Number(taxObject.itemTax))/lineItem.quantityValue);
+
+                for (var j=0; j < lineItem.quantityValue; j++) {
+                    var proratedTaxLine = {};
+                    if (j == lineItem.quantityValue - 1) {
+                        unitTaxable = taxObject.itemTaxable - taxableAmount;
+                        unitTax = taxObject.itemTax - taxAmount;
+                    }
+
+                    proratedTaxLine.unitTaxable = unitTaxable;
+                    proratedTaxLine.unitTax = unitTax;
+                    proratedTaxLines.push(proratedTaxLine);
+
+                    taxAmount += unitTax;
+                    taxableAmount += unitTaxable;
+                }
+
+                lineItem.custom.proratedTaxLines = JSON.stringify(proratedTaxLines);
             }
             // calculate the tax of the line item
             taxes.push({ uuid: lineItem.UUID, value: lineItem.taxRate, amount: false });

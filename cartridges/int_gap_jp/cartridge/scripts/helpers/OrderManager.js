@@ -199,6 +199,11 @@ OrderManager.prototype = {
 
         for (var pli of this.dwAllProductLines) {
             var proratedLineCharges = this.getProratedLineCharges(pli);
+            var proratedTaxLines = [];
+            if ("proratedTaxLines" in pli.custom && !empty(pli.custom.proratedTaxLines)) {
+                proratedTaxLines = JSONHelper.parse(pli.custom.proratedTaxLines);
+            }
+
             var quantities = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
 
             for (var i = 0; i < quantities; i++) {
@@ -212,7 +217,7 @@ OrderManager.prototype = {
 
                 productLine.product = this.getProductInfo(pli);
 
-                productLine.linePriceInfo = this.getLinePriceInfo(pli, proratedLineCharge);
+                productLine.linePriceInfo = this.getLinePriceInfo(pli, proratedLineCharge, proratedTaxLines[i]);
 
                 productLines.push(productLine);
                 lineNumber++;
@@ -281,7 +286,7 @@ OrderManager.prototype = {
      * @param {dw.order.ProductLineItem} pli
      * @returns {Object}
      */
-    getLinePriceInfo: function (pli, proratedLineCharge) {
+    getLinePriceInfo: function (pli, proratedLineCharge, taxLine) {
         try {
             var currencyCode = this.dwOrder.getCurrencyCode();
 
@@ -316,11 +321,20 @@ OrderManager.prototype = {
             }
 
             var currentPriceValue = proratedLineCharge.currentPrice;
-            var unitTax = proratedLineCharge.tax;
-            var uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
-            var taxAmount = new Money(unitTax, currencyCode);
             var currentPrice = new Money(currentPriceValue, currencyCode);
-            var taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
+            var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
+
+            if (taxLine) {
+                unitTax = taxLine.unitTax;
+                uniTaxBasis = taxLine.unitTaxable;
+                taxAmount = new Money(unitTax, currencyCode);
+                taxBasisAmount = new Money(uniTaxBasis, currencyCode);
+            } else {
+                unitTax = proratedLineCharge.tax;
+                uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
+                taxAmount = new Money(unitTax, currencyCode);
+                taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
+            }
 
             return {
                 currentPrice: formatUtil.formatMoneyValue(currentPrice),
