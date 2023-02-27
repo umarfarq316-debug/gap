@@ -144,7 +144,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             initPriceFilterSlider();
             var params = $url.split("?")[1];
             var persistenceurl = $(".persistence-link").data("persistenceurl");
-            window.history.pushState("", "", persistenceurl+"?"+params);
+            window.router.update("", "", persistenceurl + "?" + params);
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
             if (updateRefinementBarOnly) {
@@ -275,7 +275,88 @@ function updateSortOptions(response) {
     });
 }
 
+// load more results on the search page
+function loadMore($target, async, event, trackSessionClick) {
+    var showMoreUrl = $target.data("url");
+    var containerRef = $target.closest(".grid-footer");
+
+    $.spinner().start();
+    $target.trigger("search:showMore", event);
+
+    var options = {
+        url: showMoreUrl,
+        async: async,
+        data: { selectedUrl: showMoreUrl },
+        method: "GET",
+        success: function (response) {
+            if (trackSessionClick) {
+                window.session.clickStream.current.addClick({
+                    url: showMoreUrl,
+                    selector: $target && $target[0] ? "." + $target[0].classList[$target[0].classList.length -1] : "",
+                    page: "search",
+                    action: "loadMore"
+                });
+            }
+            containerRef.replaceWith($(response).find(".product-grid"));
+            updateSortOptions($(response).find(".product-grid"));
+            $.spinner().stop();
+            lazyInstance.update();
+            $(document).trigger("refresh:wishlistIcon");
+        },
+        error: function () {
+            $.spinner().stop();
+        }
+    };
+
+    $.ajax(options);
+
+    return true;
+}
+
+// process the clcik stream to load more results on the search page
+function processClicks() {
+    window.session.clickStream.current.processClicks(function (click) {
+        if (click.page !== "search") {
+            return false;
+        }
+
+        if (click.action === "loadMore") {
+            var url = click.url;
+            var $loadMoreBtn = $(click.selector + "[data-url='" + url + "']");
+
+            if ($loadMoreBtn.length === 0) {
+                return true;
+            }
+
+            loadMore($loadMoreBtn, false, null);
+        }
+    });
+}
+
 Object.assign(search, {
+    initPage: function () {
+        var scrollTop = window.session && window.session.current.get("scrollTop");
+        window.addEventListener("route:popped", function () {
+            if (scrollTop) {
+                document.addEventListener("clickStream:processed", function () {
+                    $(window).scrollTop(scrollTop);
+                });
+
+                processClicks();
+            }
+        });
+
+        window.addEventListener("route:reloaded", function () {
+            if (window.session && window.session.clickStream) {
+                window.session.clickStream.current.clear();
+            }
+        });
+
+        $(window).on("scroll", function () {
+            window.session.current.set("scrollTop", $(window).scrollTop());
+        });
+    },
+
     filter: function () {
         var inputFields = require("../components/inputFields");
         inputFields.customSelect();
@@ -377,7 +458,7 @@ Object.assign(search, {
                     var params = updateUrl.split("?")[1];
                     var persistenceUrl = $(".persistence-link").data("sortpersistenceurl");
                     if (persistenceUrl != null) {
-                        window.history.pushState("", "", persistenceUrl+"?"+params);
+                        window.router.update("", "", persistenceUrl + "?" + params);
                     }
                     $(".product-grid").empty().html($(response).find(".product-grid"));
                     $(".refinements").empty().html($(response).find(".refinements"));
@@ -396,27 +477,10 @@ Object.assign(search, {
         // Show more products
         $(".container").on("click", ".show-more button", function (e) {
             e.stopPropagation();
-            var showMoreUrl = $(this).data("url");
-            var containerRef = $(this).closest(".grid-footer");
             e.preventDefault();
 
-            $.spinner().start();
-            $(this).trigger("search:showMore", e);
-            $.ajax({
-                url: showMoreUrl,
-                data: { selectedUrl: showMoreUrl },
-                method: "GET",
-                success: function (response) {
-                    containerRef.replaceWith($(response).find(".product-grid"));
-                    updateSortOptions($(response).find(".product-grid"));
-                    $.spinner().stop();
-                    lazyInstance.update();
-                    $(document).trigger("refresh:wishlistIcon");
-                },
-                error: function () {
-                    $.spinner().stop();
-                }
-            });
+            var $this = $(this);
+            loadMore($this, true, e, true);
         });
     },
 
