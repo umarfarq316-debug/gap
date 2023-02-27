@@ -44,7 +44,7 @@
             <refinement-definition type="attribute" bucket-type="none" attribute-id="gapIncSizeFacetValues" system="false">
                 <display-name xml:lang="x-default">Size</display-name>
                 <display-name xml:lang="ja-JP">サイズ</display-name>
-                <value-set>search-result</value-set>
+                <value-set>refinement-category</value-set>
                 <sort-mode>value-name</sort-mode>
                 <sort-direction>ascending</sort-direction>
                 <cutoff-threshold>5</cutoff-threshold>

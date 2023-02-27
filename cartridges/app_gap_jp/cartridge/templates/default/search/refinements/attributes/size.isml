@@ -22,7 +22,7 @@
                 <isloop items="${productHelpers.sortedSizeFiltersOnPLP(refinementCategories.refinementValues)}" var="refinementValue">
                     <li class="size-list">
                         <div class="size-btn">
-                            <input type="checkbox" id="gapIncSizeFacetIds_${refinementValue.id}"
+                            <input type="checkbox" class="size-input-filter" id="gapIncSizeFacetIds_${refinementValue.id}"
                                 name="${refinementValue.value}"
                                 data-href="${refinementValue.url}"
                                 value="${refinementValue.value}"

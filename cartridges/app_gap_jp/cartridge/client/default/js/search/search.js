@@ -130,7 +130,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
     $this.trigger("search:filter", event);
     var attributeId = "#" + $this.find("span").last().attr("id");
     var $url = $this.data("href");
-
+    const sizeFilterReplace = $(".size-attribute");
     $.ajax({
         url: $url,
         data: {
@@ -156,6 +156,22 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
             $("#maincontent")[containerAction]("no-result-container");
             $(document).trigger("refresh:wishlistIcon");
+            //to retain all the size filters in the refinement bar
+            sizeFilterReplace.each(function (i, el) {
+                $("#"+$(el).attr("id")).empty();
+                $("#"+$(el).attr("id")).html($(el).html());
+            });
+            //to update the data href of size filter
+            $(".size-input-filter").each(function (i, el) {
+                var update= $(response).find("#"+$(el).attr("id"));
+                $(el).data("href", update.data("href"));
+                if (update.attr("checked")) {
+                    $(el).attr("checked", "checked");
+                } else {
+                    $(el).attr("checked", false);
+                }
+            });
+
 
             $.spinner().stop();
         },
@@ -432,7 +448,15 @@ Object.assign(search, {
         };
         showOrHideResetLink(window.location.href);
     },
+    // remove the filter that are disabled
+    hideDisabledSizeFilter: function () {
+        $(".size-input-filter").each(function (i, el) {
+            if ($(el).attr("disabled")) {
+                $(el).parent().remove();
+            }
+        });
 
+    }
 });
 
 module.exports = search;
