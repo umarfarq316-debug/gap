@@ -403,6 +403,12 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="categoryGridSize">
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="customCSSFile">
                 <display-name xml:lang="x-default">Custom CSS File</display-name>
                 <description xml:lang="x-default">Use this attribute to apply custom styles for this category.</description>
@@ -777,9 +783,7 @@
                 <attribute attribute-id="marketingBannerHeading"/>
                 <attribute attribute-id="gapIncCategoryName"/>
                 <attribute attribute-id="hideSubCategoryLabel"/>
-                <attribute attribute-id="xtmLastTranslated"/>
-                <attribute attribute-id="xtmLastModified"/>
-                <attribute attribute-id="xtmAlwaysTranslate"/>
+                <attribute attribute-id="categoryGridSize"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
@@ -4721,12 +4725,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="proratedTaxLines">
-                <display-name xml:lang="x-default">Prorated Tax Lines</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
         </custom-attribute-definitions>
     </type-extension>
 
@@ -6033,18 +6031,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
-            <attribute-definition attribute-id="enableOptimizely">
-                <display-name xml:lang="x-default">Enable Optimizely</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="notApplicablePageTypesForOptimizely">
-                <display-name xml:lang="x-default">Not Applicable Page Types For Optimizely</display-name>
-                <type>set-of-string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
                 <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
                 <type>boolean</type>
@@ -6206,12 +6192,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>7.0</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="optimizelyScripts">
-                <display-name xml:lang="x-default">Optimizely Scripts</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="orderConfirmationNotificationsEnabled">
                 <display-name xml:lang="x-default">Enable/Disable Order Confirmation Email/Notification</display-name>
@@ -6775,13 +6755,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <!-- Bluefin -->
-            <attribute-definition attribute-id="bluefin_api_config">
-                <display-name xml:lang="x-default">Bluefin API Configurations</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6817,14 +6790,6 @@
                 <attribute attribute-id="OrderTypeList"/>
                 <attribute attribute-id="defaultSortingRuleID"/>
             </attribute-group>
-
-            <attribute-group group-id="Optimizely">
-                <display-name xml:lang="x-default">Optimizely Configurations</display-name>
-                <attribute attribute-id="enableOptimizely"/>
-                <attribute attribute-id="optimizelyScripts"/>
-                <attribute attribute-id="notApplicablePageTypesForOptimizely"/>
-            </attribute-group>
-
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
@@ -6971,10 +6936,6 @@
                 <attribute attribute-id="customSitemapPipelines"/>
                 <attribute attribute-id="customPriorities"/>
                 <attribute attribute-id="linksPerSitemapFile"/>
-            </attribute-group>
-            <attribute-group group-id="Bluefin">
-                <display-name xml:lang="x-default">Bluefin</display-name>
-                <attribute attribute-id="bluefin_api_config"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
