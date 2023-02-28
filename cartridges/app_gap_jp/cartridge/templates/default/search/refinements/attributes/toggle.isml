@@ -1,6 +1,6 @@
 <li class="col-sm-4 col-md-12 toggle-switch-container ${!refinementValue.selectable ? 'disabled' : ''}" title="${refinementValue.title}">
     <div class="toggle-switch">
-        <input class="toggle-button" type="checkbox" id="${refinementValue.inputId}"
+        <input class="toggle-button" autocomplete="off" autofill="off" type="checkbox" id="${refinementValue.inputId}"
             name="toggle-button"
             data-href="${refinementValue.url}"
             <isif condition="${!refinementValue.selectable}">disabled</isif>

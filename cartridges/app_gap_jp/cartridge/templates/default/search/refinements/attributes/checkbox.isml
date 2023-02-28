@@ -1,5 +1,5 @@
 <li class="col-sm-4 col-md-12 ${!refinementValue.selectable ? 'disabled' : ''}" title="${refinementValue.title}">
-    <input type="checkbox" id="${refinementValue.inputId}"
+    <input type="checkbox" autocomplete="off" autofill="off" id="${refinementValue.inputId}"
         name="${refinementValue.inputName}"
         data-href="${refinementValue.url}" class="${!refinementValue.selectable ? 'disabled' : ''}"
         <isif condition="${!refinementValue.selectable}">disabled</isif>

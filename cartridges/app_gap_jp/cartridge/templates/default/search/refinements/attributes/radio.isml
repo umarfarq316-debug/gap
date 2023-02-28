@@ -1,5 +1,5 @@
 <li class="department-filter col-sm-4 col-md-12 ${!refinementValue.selectable ? 'disabled' : ''}" title="${refinementValue.title}">
-    <input class="radio-btn" type="radio" id="${refinementValue.inputId}"
+    <input class="radio-btn" autocomplete="off" autofill="off" type="radio" id="${refinementValue.inputId}"
         name="${refinementValue.inputName}"
         data-href="${refinementValue.url}" class="${!refinementValue.selectable ? 'disabled' : ''}"
         <isif condition="${!refinementValue.selectable}">disabled</isif>
