@@ -830,7 +830,7 @@
                 "templateName": "SFCC_UI_HMAC",
                 "iframeStyle": {
                     "width": "100%",
-                    "height": "58px",
+                    "height": "65px",
                     "frameborder": 0
                 }
             }</preference>
