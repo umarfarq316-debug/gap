@@ -40,9 +40,14 @@ exports.init = function () {
 
         document.querySelector(".cardNumber").required = false;
 
-        setTimeout(function () { // delay spinner until input feild appear to the user
+        if ($(".credit-card-form:visible, .payment-form:visible").length) {
+            setTimeout(function () { // delay spinner until input feild appear to the user
+                $.spinner().stop();
+            }, 500);
+        }
+        else {
             $.spinner().stop();
-        }, 500);
+        }
     };
 
     scfr.onError = function (echo, err) { // eslint-disable-line
