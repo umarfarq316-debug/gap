@@ -699,7 +699,9 @@ module.exports = {
             attributeSelect(e.currentTarget.value, $productContainer);
         });
 
-        updateDefaultVariationSelection();
+        window.addEventListener("load", function () {
+            updateDefaultVariationSelection();
+        });
     },
 
     availability: function () {
