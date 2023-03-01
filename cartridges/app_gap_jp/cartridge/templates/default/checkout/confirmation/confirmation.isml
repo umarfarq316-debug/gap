@@ -113,9 +113,9 @@
                         <isset name="marketingID" value="${brandHelper.getContentId("membership-marketing-banner")}" scope="page" />
                         <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
                         <isif condition="${marketingBannerStatus.isOnline()}">
-                            <div class="col-12">
+                            <div class="col-12 d-flex justify-content-center">
                                 <div class="card">
-                                    <div class="card-body p-2">
+                                    <div class="card-body p-3 text-center">
                                         <iscontentasset aid="${marketingID}"/>
                                     </div>
                                 </div>
