@@ -402,12 +402,10 @@ function updateColorSwatches(selectedColor, $productContainer) {
 
 // Updates default/whitelisted variation values selection
 function updateDefaultVariationSelection() {
-    window.addEventListener("load", function () {
-        $(".default-attr:not(.selected), .client-selectable:not(.selected)").each(function () {
-            if ($(this).hasClass("selectable")) {
-                $(this).trigger("click");
-            }
-        });
+    $(".default-attr:not(.selected), .client-selectable:not(.selected)").each(function () {
+        if ($(this).hasClass("selectable")) {
+            $(this).trigger("click");
+        }
     });
 }
 
