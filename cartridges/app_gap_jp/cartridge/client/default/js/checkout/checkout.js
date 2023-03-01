@@ -213,6 +213,7 @@ var address = require("../components/address");
                                     $(".cancel-new-payment").trigger("click");
                                     $(".cancel-new-payment").removeClass("checkout-hidden");
                                     $(".btn-choose-saved-cards").removeClass("d-none");
+                                    $(".selected-payment").trigger("click");
                                 } else {
                                     $(".btn-choose-saved-cards").addClass("d-none");
                                 }
@@ -250,150 +251,162 @@ var address = require("../components/address");
                     //
                     // Submit the Billing Address Form
                     //
+                    $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
+                        if (creditCardData) {
+                            var values = creditCardData.values;
+                            var dataToken = values.length ? values[0].value : "";
+                            var cardType = billingHelpers.methods.getCreditCardType(dataToken);
 
-                    formHelpers.clearPreviousErrors(".payment-form");
+                            $(".cardNumber").val(dataToken);
+                            $("#cardType").val(cardType);
+                        }
 
-                    var billingAddressForm = $("#dwfrm_billing .billing-address-block :input").serialize();
+                        formHelpers.clearPreviousErrors(".payment-form");
 
-                    $("body").trigger("checkout:serializeBilling", {
-                        form: $("#dwfrm_billing .billing-address-block"),
-                        data: billingAddressForm,
-                        callback: function (data) {
-                            if (data) {
-                                billingAddressForm = data;
+                        var billingAddressForm = $("#dwfrm_billing .billing-address-block :input").serialize();
+
+                        $("body").trigger("checkout:serializeBilling", {
+                            form: $("#dwfrm_billing .billing-address-block"),
+                            data: billingAddressForm,
+                            callback: function (data) {
+                                if (data) {
+                                    billingAddressForm = data;
+                                }
+                            }
+                        });
+
+                        var activeTabId = $(".tab-pane.active").attr("id");
+                        var paymentInfoSelector = "#dwfrm_billing ." + activeTabId + " .payment-form-fields :input";
+                        var paymentInfoForm = $(paymentInfoSelector).serialize();
+
+                        $("body").trigger("checkout:serializeBilling", {
+                            form: $(paymentInfoSelector),
+                            data: paymentInfoForm,
+                            callback: function (data) {
+                                if (data) {
+                                    paymentInfoForm = data;
+                                }
+                            }
+                        });
+
+                        var paymentForm = billingAddressForm + "&" + paymentInfoForm;
+
+                        if ($(".data-checkout-stage").data("customer-type") === "registered") {
+                            // if payment method is credit card
+                            if ($(".payment-information").data("payment-method-id") === "CREDIT_CARD") {
+                                if (!($(".payment-information").data("is-new-payment"))) {
+                                    var cvvCode = $(".saved-payment-instrument." +
+                                        "selected-payment .saved-payment-security-code").val();
+
+                                    if (cvvCode === "") {
+                                        var cvvElement = $(".saved-payment-instrument." +
+                                            "selected-payment " +
+                                            ".form-control");
+                                        cvvElement.addClass("is-invalid");
+                                        scrollAnimate(cvvElement);
+                                        defer.reject();
+                                        return defer;
+                                    }
+
+                                    var $savedPaymentInstrument = $(".saved-payment-instrument.selected-payment");
+
+                                    // selected credit card data
+                                    var ccNumber = $savedPaymentInstrument.data("card-number");
+                                    var creditCardType = $savedPaymentInstrument.data("card-type");
+                                    var expirationMonth = $savedPaymentInstrument.data("expiry-month");
+                                    var expirationYear = $savedPaymentInstrument.data("expiry-year");
+                                    var addressID = $savedPaymentInstrument.data("address-id");
+                                    var selectedAddressID = $("#billingAddressSelector option:selected").val();
+                                    var updatePaymentCard = addressID !== selectedAddressID;
+
+                                    // if selected address and payment card address are different, update payment card info
+                                    if (updatePaymentCard) {
+                                        paymentForm += "&updatePaymentCard=" + updatePaymentCard + "&addressId=" + addressID;
+                                    }
+
+                                    paymentForm += "&storedPaymentUUID=" +
+                                        $savedPaymentInstrument.data("uuid");
+
+                                    paymentForm += "&securityCode=" + cvvCode + "&creditCardNumber=" + ccNumber + "&creditCardType=" + creditCardType.toUpperCase() +
+                                                "&creditCardExpirationYear=" + expirationYear + "&creditCardExpirationMonth=" + expirationMonth;
+                                }
                             }
                         }
-                    });
+                        // disable the next:Place Order button here
+                        $("body").trigger("checkout:disableButton", ".next-step-button button");
 
-                    var activeTabId = $(".tab-pane.active").attr("id");
-                    var paymentInfoSelector = "#dwfrm_billing ." + activeTabId + " .payment-form-fields :input";
-                    var paymentInfoForm = $(paymentInfoSelector).serialize();
+                        $.ajax({
+                            url: $("#dwfrm_billing").attr("action"),
+                            method: "POST",
+                            data: paymentForm,
+                            success: function (data) {
+                                // enable the next:Place Order button here
+                                $("body").trigger("checkout:enableButton", ".next-step-button button");
+                                //clear invalid-feedback div if any previous errors
+                                formHelpers.clearPreviousErrors(".payment-form");
+                                // look for field validation errors
+                                if (data.error) {
+                                    if (data.fieldErrors.length) {
+                                        data.fieldErrors.forEach(function (error) {
+                                            if (Object.keys(error).length) {
+                                                formHelpers.loadFormErrors(".payment-form", error);
+                                            }
+                                        });
+                                    }
 
-                    $("body").trigger("checkout:serializeBilling", {
-                        form: $(paymentInfoSelector),
-                        data: paymentInfoForm,
-                        callback: function (data) {
-                            if (data) {
-                                paymentInfoForm = data;
-                            }
-                        }
-                    });
+                                    if (data.serverErrors.length) {
+                                        var errText = "";
 
-                    var paymentForm = billingAddressForm + "&" + paymentInfoForm;
+                                        data.serverErrors.forEach(function (error) {
+                                            $(".error-message").show();
+                                            $(".error-message-text").html(error);
+                                            scrollAnimate($(".error-message"));
 
-                    if ($(".data-checkout-stage").data("customer-type") === "registered") {
-                        // if payment method is credit card
-                        if ($(".payment-information").data("payment-method-id") === "CREDIT_CARD") {
-                            if (!($(".payment-information").data("is-new-payment"))) {
-                                var cvvCode = $(".saved-payment-instrument." +
-                                    "selected-payment .saved-payment-security-code").val();
+                                            errText += error;
+                                        });
 
-                                if (cvvCode === "") {
-                                    var cvvElement = $(".saved-payment-instrument." +
-                                        "selected-payment " +
-                                        ".form-control");
-                                    cvvElement.addClass("is-invalid");
-                                    scrollAnimate(cvvElement);
+                                        $(document).trigger("utag:checkoutError", { errorMessage: errText});
+                                    }
+
+                                    if (data.cartError) {
+                                        window.location.href = data.redirectUrl;
+                                    }
+
                                     defer.reject();
-                                    return defer;
+                                } else {
+                                    //
+                                    // Populate the Address Summary
+                                    //
+                                    $("body").trigger("checkout:updateCheckoutView",
+                                        { order: data.order, customer: data.customer });
+
+                                    if (data.renderedPaymentInstruments) {
+                                        $(".stored-payments").empty().html(
+                                            data.renderedPaymentInstruments
+                                        );
+                                    }
+
+                                    if (data.customer.registeredUser
+                                        && data.customer.customerPaymentInstruments.length
+                                    ) {
+                                        $(".cancel-new-payment").removeClass("checkout-hidden");
+                                    }
+
+                                    scrollAnimate();
+                                    defer.resolve(data);
                                 }
-
-                                var $savedPaymentInstrument = $(".saved-payment-instrument.selected-payment");
-
-                                // selected credit card data
-                                var ccNumber = $savedPaymentInstrument.data("card-number");
-                                var creditCardType = $savedPaymentInstrument.data("card-type");
-                                var expirationMonth = $savedPaymentInstrument.data("expiry-month");
-                                var expirationYear = $savedPaymentInstrument.data("expiry-year");
-                                var addressID = $savedPaymentInstrument.data("address-id");
-                                var selectedAddressID = $("#billingAddressSelector option:selected").val();
-                                var updatePaymentCard = addressID !== selectedAddressID;
-
-                                // if selected address and payment card address are different, update payment card info
-                                if (updatePaymentCard) {
-                                    paymentForm += "&updatePaymentCard=" + updatePaymentCard + "&addressId=" + addressID;
+                            },
+                            error: function (err) {
+                                // enable the next:Place Order button here
+                                $("body").trigger("checkout:enableButton", ".next-step-button button");
+                                if (err.responseJSON && err.responseJSON.redirectUrl) {
+                                    window.location.href = err.responseJSON.redirectUrl;
                                 }
-
-                                paymentForm += "&storedPaymentUUID=" +
-                                    $savedPaymentInstrument.data("uuid");
-
-                                paymentForm += "&securityCode=" + cvvCode + "&creditCardNumber=" + ccNumber + "&creditCardType=" + creditCardType.toUpperCase() +
-                                            "&creditCardExpirationYear=" + expirationYear + "&creditCardExpirationMonth=" + expirationMonth;
                             }
-                        }
-                    }
-                    // disable the next:Place Order button here
-                    $("body").trigger("checkout:disableButton", ".next-step-button button");
-
-                    $.ajax({
-                        url: $("#dwfrm_billing").attr("action"),
-                        method: "POST",
-                        data: paymentForm,
-                        success: function (data) {
-                            // enable the next:Place Order button here
-                            $("body").trigger("checkout:enableButton", ".next-step-button button");
-                            //clear invalid-feedback div if any previous errors
-                            formHelpers.clearPreviousErrors(".payment-form");
-                            // look for field validation errors
-                            if (data.error) {
-                                if (data.fieldErrors.length) {
-                                    data.fieldErrors.forEach(function (error) {
-                                        if (Object.keys(error).length) {
-                                            formHelpers.loadFormErrors(".payment-form", error);
-                                        }
-                                    });
-                                }
-
-                                if (data.serverErrors.length) {
-                                    var errText = "";
-
-                                    data.serverErrors.forEach(function (error) {
-                                        $(".error-message").show();
-                                        $(".error-message-text").html(error);
-                                        scrollAnimate($(".error-message"));
-
-                                        errText += error;
-                                    });
-
-                                    $(document).trigger("utag:checkoutError", { errorMessage: errText});
-                                }
-
-                                if (data.cartError) {
-                                    window.location.href = data.redirectUrl;
-                                }
-
-                                defer.reject();
-                            } else {
-                                //
-                                // Populate the Address Summary
-                                //
-                                $("body").trigger("checkout:updateCheckoutView",
-                                    { order: data.order, customer: data.customer });
-
-                                if (data.renderedPaymentInstruments) {
-                                    $(".stored-payments").empty().html(
-                                        data.renderedPaymentInstruments
-                                    );
-                                }
-
-                                if (data.customer.registeredUser
-                                    && data.customer.customerPaymentInstruments.length
-                                ) {
-                                    $(".cancel-new-payment").removeClass("checkout-hidden");
-                                }
-
-                                scrollAnimate();
-                                defer.resolve(data);
-                            }
-                        },
-                        error: function (err) {
-                            // enable the next:Place Order button here
-                            $("body").trigger("checkout:enableButton", ".next-step-button button");
-                            if (err.responseJSON && err.responseJSON.redirectUrl) {
-                                window.location.href = err.responseJSON.redirectUrl;
-                            }
-                        }
+                        });
                     });
+
+                    $(document).trigger("get:dataToken");
 
                     return defer;
                 } else if (stage === "placeOrder") {
@@ -695,6 +708,7 @@ var exports = {
         //Forgot password link
         require("../login/login").resetPassword();
         require("../login/login").reloadOnClose();
+        require("../components/bluefin").init();
     },
 
     updateCheckoutView: function () {
