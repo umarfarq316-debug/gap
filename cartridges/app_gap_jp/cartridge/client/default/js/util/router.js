@@ -31,17 +31,17 @@ Router.prototype = {
 
         var padding = cachedRoutes ? cachedRoutes.padding : window.history.length;
         var history = cachedRoutes ? cachedRoutes.history : [];
-        var routeIndex = 0;
+        var routeIndex = history.findIndex(function (h) {
+            return h.url == window.location.href;
+        });
+
         if (!cachedRoutes || (cachedRoutes
             && cachedRoutes.current.url !== window.location.href)) {
-            if (window.history.length >= history.length + padding) {
+            if (routeIndex < 0 || window.history.length >= history.length + padding) {
                 history.push(this.current);
                 this.triggeredEvent = "route:pushed";
                 routeIndex = history.length - 1;
             } else {
-                routeIndex = history.findIndex(function (h) {
-                    return h.url == window.location.href;
-                });
                 this.triggeredEvent = "route:popped";
             }
         }

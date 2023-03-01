@@ -52,6 +52,7 @@ exports.init = function () {
 
     scfr.onError = function (echo, err) { // eslint-disable-line
         $(".service-error-message").removeClass("d-none");
+        $.spinner().stop();
     };
 
     scfr.onToken = function (echo, token, state) { // eslint-disable-line
@@ -84,8 +85,9 @@ exports.init = function () {
     };
 
     scfr.onValidating = function (echo, validation) { // eslint-disable-line
+        $.spinner().stop();
+
         if (validation.errors && validation.errors.length) {
-            $.spinner().stop();
 
             validation.errors.forEach(function (error) {
                 var errorMsg = bluefinConfig.errors[error.code] || bluefinConfig.genericError + error.code;

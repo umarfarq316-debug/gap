@@ -286,7 +286,10 @@ function loadMore($target, async, event, trackSessionClick) {
     var showMoreUrl = $target.data("url");
     var containerRef = $target.closest(".grid-footer");
 
-    $.spinner().start();
+    if (trackSessionClick) {
+        $.spinner().start();
+    }
+
     $target.trigger("search:showMore", event);
 
     var options = {
@@ -305,12 +308,17 @@ function loadMore($target, async, event, trackSessionClick) {
             }
             containerRef.replaceWith($(response).find(".product-grid"));
             updateSortOptions($(response).find(".product-grid"));
-            $.spinner().stop();
             lazyInstance.update();
             $(document).trigger("refresh:wishlistIcon");
+
+            if (trackSessionClick) {
+                $.spinner().stop();
+            }
         },
         error: function () {
-            $.spinner().stop();
+            if (trackSessionClick) {
+                $.spinner().stop();
+            }
         }
     };
 
@@ -344,8 +352,24 @@ Object.assign(search, {
         var scrollTop = window.session && window.session.current.get("scrollTop");
         window.addEventListener("route:popped", function () {
             if (scrollTop) {
+                var pid = window.session.current.get("selectedProduct");
+
+                document.addEventListener("clickStream:processing", function () {
+                    $.spinner().start();
+                });
+
                 document.addEventListener("clickStream:processed", function () {
-                    $(window).scrollTop(scrollTop);
+                    if (pid) {
+                        $.onRendered(".product[data-pid='" + pid + "']", function () {
+                            $(window).scrollTop(scrollTop);
+                        });
+                    } else {
+                        $(window).scrollTop(scrollTop);
+                    }
+
+                    setTimeout(function () {
+                        $.spinner().stop();
+                    }, 500);
                 });
 
                 processClicks();
@@ -360,6 +384,10 @@ Object.assign(search, {
 
         $(window).on("scroll", function () {
             window.session.current.set("scrollTop", $(window).scrollTop());
+        });
+
+        $(document).on("click", ".product", function () {
+            window.session.current.set("selectedProduct", $(this).data("pid"));
         });
     },
 

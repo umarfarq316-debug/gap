@@ -86,6 +86,7 @@
         "jquery": "^3.5.0",
         "lodash": "^4.17.21",
         "popper.js": "^1.16.1",
+        "promise": "^8.3.0",
         "slick-carousel": "^1.8.1",
         "vanilla-lazyload": "^17.8.3"
     },

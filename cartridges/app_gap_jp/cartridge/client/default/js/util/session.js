@@ -39,7 +39,7 @@ function CurrentSession() {
 CurrentSession.prototype = {
     get: function () {
         var data = parseJSON(cache.getItem(this.pageID)) || {};
-        return data[arguments[0]];
+        return arguments.length ? data[arguments[0]] : data;
     },
 
     set: function () {

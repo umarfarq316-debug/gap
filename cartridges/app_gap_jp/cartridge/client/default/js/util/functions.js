@@ -1,5 +1,7 @@
 "use strict";
 
+var Promise = require("promise");
+
 $.fn.isInViewport = function () {
     var elementTop = $(this).offset().top;
     var elementBottom = elementTop + $(this).outerHeight();
@@ -26,4 +28,26 @@ $.fn.setCursorPosition = function (pos) {
     });
 
     return this;
+};
+
+$.onRendered = function (selector, callback) {
+    var findElement = new Promise(function (resolve, reject) { // eslint-disable-line
+        if (document.querySelector(selector)) {
+            return resolve(document.querySelector(selector));
+        }
+
+        var observer = new MutationObserver(function (mutations) { // eslint-disable-line
+            if (document.querySelector(selector)) {
+                resolve(document.querySelector(selector));
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    });
+
+    return findElement.then(callback);
 };
