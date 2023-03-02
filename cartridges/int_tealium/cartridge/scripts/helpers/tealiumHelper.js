@@ -11,8 +11,6 @@ var UUIDUtils = require("dw/util/UUIDUtils");
 var Promotion = require("dw/campaign/Promotion");
 var Money = require("dw/value/Money");
 var MessageDigest = require("dw/crypto/MessageDigest");
-var Bytes = require("dw/util/Bytes");
-var Encoding = require("dw/crypto/Encoding");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger");
 
@@ -486,9 +484,9 @@ function buildDataLayer(httpParameterMap) {
 
         var digest = new MessageDigest(MessageDigest.DIGEST_SHA_256);
         if (customer.registered && customer.authenticated) {
-            dl.hashed_customer_email =  Encoding.toBase64(digest.digestBytes(new Bytes(customer.getProfile().getEmail(), "UTF-8")));
+            dl.hashed_customer_email =  digest.digest(customer.getProfile().getEmail());
         } else if (basket && basket.getCustomerEmail()) {
-            dl.hashed_customer_email =  Encoding.toBase64(digest.digestBytes(new Bytes(basket.getCustomerEmail(), "UTF-8")));
+            dl.hashed_customer_email =  digest.digest(basket.getCustomerEmail());
         }
 
         dl.customer_uuid = "";
