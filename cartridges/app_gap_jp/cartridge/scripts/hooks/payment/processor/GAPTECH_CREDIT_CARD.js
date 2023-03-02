@@ -217,6 +217,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     var order = OrderMgr.getOrder(orderNumber);
     var ccAuthResBody;
     var hasFraudCheckResult = false;
+    var checkFraudResult = false;
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
     //Payment Authorization
@@ -233,22 +234,26 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
 
         if (ccAuthResponse.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
+            checkFraudResult = true;
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
             //let the order get placed. Do not throw error
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
-            hasFraudCheckResult = true;
-            fraudValidationCode = ccFraudValidationStatusHelper.getCCFraudValidationStatus(order, ccAuthResBody);
+            checkFraudResult = true;
             Logger.info("Credit Card is not authorized for order - {0}. Authorization status - {1}. Header Status - {2}", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result);
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && (ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Success || ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline)) {
             //Do fraud validation when Authorization is SUCCESS or Soft Decline.
             //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status.
-            hasFraudCheckResult = true;
-            fraudValidationCode = ccFraudValidationStatusHelper.getCCFraudValidationStatus(order, ccAuthResBody);
+            checkFraudResult = true;
         } else {
             error = true;
             Logger.error("No authorizations object found in authorization response for order - {0}", orderNumber);
+        }
+
+        if (checkFraudResult) {
+            hasFraudCheckResult = true;
+            fraudValidationCode = ccFraudValidationStatusHelper.getCCFraudValidationStatus(order, ccAuthResBody);
         }
 
     } catch (e) {
