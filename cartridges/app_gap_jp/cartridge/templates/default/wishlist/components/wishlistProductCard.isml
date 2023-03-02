@@ -29,7 +29,11 @@
                                 <isprint value="${Resource.msg("label.item." + displayName, "cart", attribute.displayName)}" encoding="off"/>
                             </span>
                             <span class="line-item-value">
-                                <isprint value="${attribute.displayValue}" encoding="off"/>
+                                <isif condition="${attribute.id.toLowerCase().trim() == "size"}">
+                                    <isprint value="${item.sizeWithLengthAttribute}" encoding="off"/>
+                                <iselse>
+                                    <isprint value="${attribute.displayValue}" encoding="off"/>
+                                </isif>
                             </span>
                         </p>
                     </isif>
