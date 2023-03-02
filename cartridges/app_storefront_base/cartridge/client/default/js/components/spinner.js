@@ -65,6 +65,10 @@ $.fn.spinner = function () {
 $.spinner = function () {
     var Fn = function () {
         this.start = function () {
+            if ($('.veil').length) {
+                return;
+            }
+
             addSpinner($('body'));
         };
         this.stop = function () {

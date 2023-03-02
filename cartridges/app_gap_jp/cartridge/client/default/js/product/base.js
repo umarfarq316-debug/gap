@@ -2,6 +2,7 @@
 var focusHelper = require("base/components/focus");
 var utils = require("../utils");
 require("slick-carousel/slick/slick");
+var Promise = require("promise");
 
 /**
  * Retrieves the relevant pid value
@@ -402,11 +403,23 @@ function updateColorSwatches(selectedColor, $productContainer) {
 
 // Updates default/whitelisted variation values selection
 function updateDefaultVariationSelection() {
-    $(".default-attr:not(.selected), .client-selectable:not(.selected)").each(function () {
-        if ($(this).hasClass("selectable")) {
-            $(this).trigger("click");
+    return Promise.all([].map.call([document.querySelector(".default-attr.selectable:not(.selected), .client-selectable.selectable:not(.selected)")], function (el) {
+        if (!el) {
+            return new Promise(function (resolve) {
+                $.spinner().stop();
+                resolve(1);
+            });
         }
-    });
+
+        var $productContainer = $(el).closest(".set-item");
+        if (!$productContainer.length) {
+            $productContainer = $(el).closest(".product-detail");
+        }
+
+        return new Promise(function (resolve) {
+            resolve(attributeSelect($(el).val(), $productContainer)); // eslint-disable-line
+        });
+    }));
 }
 
 /**
@@ -433,13 +446,14 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     { data: data, container: $productContainer });
 
                 updateDefaultVariationSelection();
-                $.spinner().stop();
             },
             error: function () {
                 $.spinner().stop();
             }
         });
     }
+
+    return true;
 }
 
 /**
