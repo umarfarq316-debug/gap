@@ -16,17 +16,16 @@
                 </span>
             </isif>
         </span>
-
         <div class="swatches swatches_size facet_swatches pe-2 pb-2 pe-lg-0" data-component="size-swatches" aria-labeledby="label-for-size">
             <ul>
                 <isloop items="${productHelpers.sortedSizeFiltersOnPLP(refinementCategories.refinementValues)}" var="refinementValue">
-                    <li class="size-list">
-                        <div class="size-btn">
+                    <li class="size-list ">
+                        <div class="size-btn ${!pdict.sizeFilterForm.persistenceSizeFilter.value.includes(refinementValue.id) ? "d-none": ""}">
                             <input type="checkbox" autocomplete="off" autofill="off" class="size-input-filter" id="gapIncSizeFacetIds_${refinementValue.id}"
                                 name="${refinementValue.value}"
                                 data-href="${refinementValue.url}"
                                 value="${refinementValue.value}"
-                                <isif condition="${!refinementValue.selectable}">disabled</isif>
+                                <isif condition="${!(pdict.sizeFilterForm.persistenceSizeFilter.value.includes(refinementValue.id))}">disabled</isif>
                                 <isif condition="${refinementValue.selected}">checked</isif>>
 
                             <label class="size-label ${refinementValue.selected ? "selected": ""}" for="gapIncSizeFacetIds_${refinementValue.id}">
@@ -44,3 +43,4 @@
         </div>
     </div>
 </isloop>
+

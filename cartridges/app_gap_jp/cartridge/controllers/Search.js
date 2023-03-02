@@ -86,7 +86,8 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     var viewData = res.getViewData();
 
-    viewData.query = req.querystring.q ||req.querystring.preferences || null;
+    viewData.query = req.querystring.q ||req.querystring.preferences || req.querystring.srule || null;
+
     // plpSubCategoryModel while showing plpProductTiles
     if (!viewData.query && viewData.apiProductSearch) {
         var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch, req, res);
@@ -132,8 +133,11 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
  * @param {serverfunction} - append - to send extra required data in template for getting refine url for apply filter button
  */
 server.append("Refinebar", cache.applyDefaultCache, function (req, res, next) {
+    var sizeFilterForm = server.forms.getForm("sizeFilter");
+    var query = req.querystring.q ||req.querystring.preferences || null;
     var viewData = res.getViewData();
 
+    viewData.sizeFilterForm = getFacetIdValues(query, sizeFilterForm, viewData.productSearch);
     viewData.applyFilterUrl = require("*/cartridge/scripts/helpers/search").createApplyFilterUrl(req.querystring);
     res.setViewData(viewData);
 
@@ -309,5 +313,32 @@ function replaceBreadcrumbPlaceholders(text, category) {
         return JSON.stringify(breadcrumb);
     });
 }
+
+function getFacetIdValues(query, sizeFilterForm, productSearch) {
+    if (!query) {
+        sizeFilterForm.clear();
+        var facetIdValues = [];
+        var refinements = productSearch.refinements;
+        refinements.forEach(refinement => {
+            if (refinement.isSizeValueRefinement) {
+                var sizeRefinements = refinement.values ;
+                sizeRefinements.forEach(sizeRefinement => {
+                    var sizeRefinementCategories = sizeRefinement.refinementCategories;
+                    sizeRefinementCategories.forEach(sizeRefinementCategory => {
+                        var sizeRefinementValues = sizeRefinementCategory.refinementValues ;
+                        sizeRefinementValues.forEach(sizeRefinementValue => {
+                            if (sizeRefinementValue.selectable) {
+                                facetIdValues.push(sizeRefinementValue.id);
+                            }
+                        });
+                    });
+                });
+            }
+        });
+        sizeFilterForm.persistenceSizeFilter.value = facetIdValues.toString();
+    }
+    return sizeFilterForm;
+}
+
 
 module.exports = server.exports();
