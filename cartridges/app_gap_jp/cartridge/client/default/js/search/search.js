@@ -350,13 +350,13 @@ function processClicks() {
 Object.assign(search, {
     initPage: function () {
         var scrollTop = window.session && window.session.current.get("scrollTop");
+        if (window.session && window.session.clickStream && window.session.clickStream.current.size()) {
+            $.spinner().start();
+        }
+
         window.addEventListener("route:popped", function () {
             if (scrollTop) {
                 var pid = window.session.current.get("selectedProduct");
-
-                document.addEventListener("clickStream:processing", function () {
-                    $.spinner().start();
-                });
 
                 document.addEventListener("clickStream:processed", function () {
                     if (pid) {
@@ -372,15 +372,24 @@ Object.assign(search, {
                     }, 500);
                 });
 
+                document.addEventListener("clickStream:processFailed", function () {
+                    $.spinner().stop();
+                });
+
                 processClicks();
             }
         });
 
-        window.addEventListener("route:reloaded", function () {
+        var clearClickstream = function () {
             if (window.session && window.session.clickStream) {
                 window.session.clickStream.current.clear();
             }
-        });
+
+            $.spinner().stop();
+        };
+
+        window.addEventListener("route:reloaded", clearClickstream);
+        window.addEventListener("route:pushed", clearClickstream);
 
         $(window).on("scroll", function () {
             window.session.current.set("scrollTop", $(window).scrollTop());
@@ -388,6 +397,8 @@ Object.assign(search, {
 
         $(document).on("click", ".product", function () {
             window.session.current.set("selectedProduct", $(this).data("pid"));
+            $("html").addClass("no-scroll");
+            $.spinner().start();
         });
     },
 

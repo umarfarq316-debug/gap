@@ -172,28 +172,33 @@ CurrentClickStream.prototype.size =function () {
 };
 
 CurrentClickStream.prototype.processClicks = function (callback) {
-    var clicks = this.clicks;
-    var processing = window.session.prop("clickProcessing") || false;
+    try {
+        var clicks = this.clicks;
+        var processing = window.session.prop("clickProcessing") || false;
 
-    if (!processing) {
-        document.dispatchEvent(new CustomEvent("clickStream:processing"));
-        window.session.prop("clickProcessing", true);
-    }
-
-    if (clicks.length > 0) {
-        for (var click of clicks) {
-            callback(click);
-            click.count--;
-
-            clicks = clicks.filter(function (cl) {
-                return cl.count > 0;
-            });
+        if (!processing) {
+            document.dispatchEvent(new CustomEvent("clickStream:processing"));
+            window.session.prop("clickProcessing", true);
         }
-    }
 
-    if (clicks.length == 0) {
+        if (clicks.length > 0) {
+            for (var click of clicks) {
+                callback(click);
+                click.count--;
+
+                clicks = clicks.filter(function (cl) {
+                    return cl.count > 0;
+                });
+            }
+        }
+
+        if (clicks.length == 0) {
+            window.session.remove("clickProcessing");
+            document.dispatchEvent(new CustomEvent("clickStream:processed"));
+        }
+    } catch (error) {
         window.session.remove("clickProcessing");
-        document.dispatchEvent(new CustomEvent("clickStream:processed"));
+        document.dispatchEvent(new CustomEvent("clickStream:processFailed", { detail: error }));
     }
 };
 

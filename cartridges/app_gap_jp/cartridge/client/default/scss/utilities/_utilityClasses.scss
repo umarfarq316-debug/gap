@@ -103,9 +103,9 @@
 }
 
 .no-scroll {
-    @include media-breakpoint-down(lg) {
-        overflow: hidden !important;
+    overflow: hidden !important;
 
+    @include media-breakpoint-down(lg) {
         .sticky-footer {
             z-index: 0;
         }
