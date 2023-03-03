@@ -229,6 +229,59 @@ function getShippingMethodByID(order) {
     }
 }
 
+/**
+ * Returns the customer's zip code.
+ *
+ * @param {dw.order.Order} order - the order object
+ * @return {string} the customer's zip code
+ */
+function getCustomerZipCode(order) {
+    var shipment = order.getDefaultShipment();
+    var postalCode = "";
+
+    if (shipment) {
+        var shippingAddress = shipment.getShippingAddress();
+        if (shippingAddress) {
+            postalCode = shippingAddress.postalCode;
+        }
+    }
+
+    return postalCode;
+}
+
+/**
+ * Returns the ID of the variation group that the given product belongs to.
+ *
+ * @param {dw.catalog.Product} product - The product to get the variation group ID for.
+ * @returns {string} The ID of the variation group.
+ */
+function getVariationGroupID(product) {
+    var variationGroupID = "";
+    var variationModel = product.getVariationModel();
+
+    if (!product || product.isMaster()) {
+        return variationGroupID;
+    }
+
+    if (product.isVariationGroup()) {
+        return product.getID();
+    }
+
+    var variationGroups = variationModel ? variationModel.getVariationGroups().toArray() : [];
+
+    for (var variationGroup of variationGroups) {
+        var variants = variationGroup.getVariants().toArray();
+        variants.forEach(function (variant) {
+            if (variant.getID() === product.getID()) {
+                variationGroupID = variationGroup.getID();
+                return;
+            }
+        });
+    }
+
+    return variationGroupID;
+}
+
 // Product info which is added to bag
 function getProductData(req) {
     var product = ProductFactory.get(req.form);
@@ -542,6 +595,7 @@ function buildDataLayer(httpParameterMap) {
                     productBrand = product.getBrand();
                     // Product values always an array, even when just one item in there
                     dl.product_id = ["" + masterId];
+                    dl.product_cc_id  = ["" + getVariationGroupID(product)];
                     dl.product_name = ["" + product.getName()];
                     dl.product_brand = ["" + (productBrand ? productBrand.toUpperCase() : "")];
 
@@ -636,6 +690,7 @@ function buildDataLayer(httpParameterMap) {
 
             var shippingOptions = getShippingMethodByID(order);
             dl.shipping_options = shippingOptions ? (shippingOptions.description || shippingOptions.displayName) : "";
+            dl.customer_shipping_zip = getCustomerZipCode(order);
         }
 
         if ((dl.page_type == "Checkout" || dl.page_type == "ShoppingBag") && productId == null) {
