@@ -130,6 +130,14 @@
         }
     }
 
+    .product-details-block {
+        .line-item-attributes {
+            .line-item-label {
+                width: rem-calc(50);
+            }
+        }
+    }
+
     .line-item-label,
     .line-item-price-info,
     .quantity-label {
