@@ -3,6 +3,8 @@
 //API Includes
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 
+var AuthHelper = require("*/cartridge/scripts/login/auth");
+
 /**
  * Creates the GraphQL query for Order List API
  * @param {String} inputDeclarations
@@ -33,12 +35,12 @@ module.exports = {
         try {
             var orderHistoryTypeList = require("*/cartridge/scripts/helpers/preference").getValue("OrderTypeList");
             var marketCode = require("*/cartridge/scripts/helpers/preference").getValue("countryCode");
-            var email = customer && customer.authenticated ? customer.profile.email : ""; // this API is only used for loggedin customer
+            var externalCustomerID = AuthHelper.getExternalCustomerID();
             var first = pageConfig.start || 10; //total number of order that should be fetched
             var after = pageConfig.after || 0; //index of order from which you want to fetch the order
-            var inputDeclarations = "\r\n    emailAddress: \"emailIDAttribute\"\r\n    first: firstPageAttribute\r\n    after: afterPageAttribute\r\n    market: \"marketAttribute\"\r\n    orderTypeList: orderAttribute\r\n";
+            var inputDeclarations = "\r\n    externalCustomerId: \"customerIdAttr\"\r\n    first: firstPageAttribute\r\n    after: afterPageAttribute\r\n    market: \"marketAttribute\"\r\n    orderTypeList: orderAttribute\r\n";
             inputDeclarations = inputDeclarations.replace("marketAttribute", marketCode);
-            inputDeclarations = inputDeclarations.replace("emailIDAttribute", email);
+            inputDeclarations = inputDeclarations.replace("customerIdAttr", externalCustomerID);
             inputDeclarations = inputDeclarations.replace("firstPageAttribute", first);
             inputDeclarations = inputDeclarations.replace("afterPageAttribute", after);
             inputDeclarations = inputDeclarations.replace("orderAttribute", orderHistoryTypeList);
@@ -57,7 +59,6 @@ module.exports = {
      */
     getRequestHeaders: function () {
         var APIConstants = require("*/cartridge/scripts/APIConstants");
-        var AuthHelper = require("*/cartridge/scripts/login/auth");
         var headers = {
             "Content-Type": APIConstants.CONTENT_TYPE_JSON
         };
