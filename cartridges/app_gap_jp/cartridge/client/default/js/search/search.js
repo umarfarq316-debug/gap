@@ -8,6 +8,8 @@ var LazyLoad = require("vanilla-lazyload");
 var lazyInstance = new LazyLoad({
     use_native: true
 });
+var throttle = require("lodash/throttle");
+
 /**
  * Update DOM elements with Ajax results
  *
@@ -349,27 +351,29 @@ function processClicks() {
 
 Object.assign(search, {
     initPage: function () {
+        // prevent auto scroll position on page load
+        if (history.scrollRestoration) {
+            history.scrollRestoration = "manual";
+        }
+
         var scrollTop = window.session && window.session.current.get("scrollTop");
-        if (window.session && window.session.clickStream && window.session.clickStream.current.size()) {
+        var previousSelectedProductID = window.session && window.session.current.get("selectedProduct");
+
+        if (scrollTop || (window.session && window.session.clickStream
+            && window.session.clickStream.current.size())) {
             $.spinner().start();
         }
 
         window.addEventListener("route:popped", function () {
-            if (scrollTop) {
-                var pid = window.session.current.get("selectedProduct");
-
+            if (scrollTop && previousSelectedProductID) {
                 document.addEventListener("clickStream:processed", function () {
-                    if (pid) {
-                        $.onRendered(".product[data-pid='" + pid + "']", function () {
-                            $(window).scrollTop(scrollTop);
-                        });
-                    } else {
-                        $(window).scrollTop(scrollTop);
-                    }
-
-                    setTimeout(function () {
+                    $.onRendered(".product[data-pid='" + previousSelectedProductID + "']", function (el) {
+                        scrollTop = window.session.isMobile()
+                            && $(window).width() <breakpointUtil.breakpoints.lg
+                            ? $(el).position().top : scrollTop;
+                        $(window).scrollTop(scrollTop - 50);
                         $.spinner().stop();
-                    }, 500);
+                    });
                 });
 
                 document.addEventListener("clickStream:processFailed", function () {
@@ -377,6 +381,9 @@ Object.assign(search, {
                 });
 
                 processClicks();
+            } else if (scrollTop) {
+                $(window).scrollTop(scrollTop);
+                $.spinner().stop();
             }
         });
 
@@ -391,12 +398,15 @@ Object.assign(search, {
         window.addEventListener("route:reloaded", clearClickstream);
         window.addEventListener("route:pushed", clearClickstream);
 
-        $(window).on("scroll", function () {
-            window.session.current.set("scrollTop", $(window).scrollTop());
-        });
+        window.addEventListener("scroll", throttle(function () {
+            if (window.session && window.session.current) {
+                window.session.current.set("scrollTop", $(window).scrollTop());
+            }
+        }, 500));
 
         $(document).on("click", ".product", function () {
             window.session.current.set("selectedProduct", $(this).data("pid"));
+
             $("html").addClass("no-scroll");
             $.spinner().start();
         });

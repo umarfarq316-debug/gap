@@ -80,7 +80,11 @@ Session.prototype = {
 
     remove: function () {
         cache.removeItem(arguments[0]);
-    }
+    },
+
+    isMobile: function () {
+        return (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Windows Phone/i).test(navigator.userAgent);
+    },
 };
 
 window.session = new Session() || {};
