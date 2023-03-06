@@ -360,8 +360,7 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    $productContainer.closest(".marketing-flags").empty()
-        .html(response.product.marketingFlagsHtml);
+    $(".pdp-flag").empty().html(response.product.marketingFlagsHtml);
 }
 
 /**
