@@ -25,16 +25,21 @@
                     <isif condition="${!empty(attribute.displayValue) && (attribute.id.toLowerCase().trim() == "color" ||  attribute.id.toLowerCase().trim() == "size")}" />
                         <isset name="displayName" value="${attribute.displayName.toLowerCase().trim()}" scope="page" />
                         <p class="line-item-attributes">
-                            <span class="line-item-label">
-                                <isprint value="${Resource.msg("label.item." + displayName, "cart", attribute.displayName)}" encoding="off"/>
-                            </span>
-                            <span class="line-item-value">
-                                <isif condition="${attribute.id.toLowerCase().trim() == "size"}">
+                            <isif condition="${attribute.id.toLowerCase().trim() == "size"}">
+                                <span class="line-item-label">
+                                    <isprint value="${Resource.msg("label.item.size" , "cart", null)}" encoding="off"/>
+                                </span>
+                                <span class="line-item-value">
                                     <isprint value="${item.sizeWithLengthAttribute}" encoding="off"/>
-                                <iselse>
+                                </span>
+                            <iselse>
+                                <span class="line-item-label">
+                                    <isprint value="${Resource.msg("label.item." + displayName, "cart", attribute.displayName)}" encoding="off"/>
+                                </span>
+                                <span class="line-item-value">
                                     <isprint value="${attribute.displayValue}" encoding="off"/>
-                                </isif>
-                            </span>
+                                </span>
+                            </isif>
                         </p>
                     </isif>
                 </isloop>
