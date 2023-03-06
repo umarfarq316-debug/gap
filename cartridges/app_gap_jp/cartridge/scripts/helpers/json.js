@@ -8,7 +8,7 @@ module.exports = {
         try {
             return JSON.parse(str);
         } catch (error) {
-            Logger.error(Resource.msgf("error.json.parse", "common", "Error parsing JSON: {0}", error.message));
+            Logger.info(Resource.msgf("error.json.parse", "common", "Error parsing JSON: {0}", error.message));
             return {};
         }
     },
@@ -16,7 +16,7 @@ module.exports = {
         try {
             return JSON.stringify(obj);
         } catch (error) {
-            Logger.error(Resource.msgf("error.json.stringify", "common", "Error stringifying JSON: {0}", error.message));
+            Logger.info(Resource.msgf("error.json.stringify", "common", "Error stringifying JSON: {0}", error.message));
             return "{}";
         }
     }
