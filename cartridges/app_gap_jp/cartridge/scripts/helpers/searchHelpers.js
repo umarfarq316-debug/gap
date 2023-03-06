@@ -62,9 +62,13 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
+    var srule = req.querystring.srule;
     subCategories.forEach(function (subCategory) {
         var apiSubCategoryProductSearch = new ProductSearchModel();
         var params = { cgid:subCategory.ID};
+        if (srule) {
+            params.srule = srule;
+        }
         apiSubCategoryProductSearch = base.setupSearch(apiSubCategoryProductSearch, params);
         var sortingRule = apiSubCategoryProductSearch.category.defaultSortingRule;
         apiSubCategoryProductSearch.search();

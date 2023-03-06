@@ -18,6 +18,7 @@ var throttle = require("lodash/throttle");
  * @return {undefined}
  */
 function updateDom($results, selector) {
+    $results = $results.length > 1 ? $("<div></div>").append($results) : $results;
     var $updates = $results.find(selector);
     $(selector).empty().html($updates.html());
 }
@@ -511,17 +512,21 @@ Object.assign(search, {
                 data: { selectedUrl: this.value },
                 method: "GET",
                 success: function (response) {
+                    showOrHideResetLink(updateUrl, true);
+                    parseResults(response, false);
+                    initPriceFilterSlider();
                     var params = updateUrl.split("?")[1];
                     var persistenceUrl = $(".persistence-link").data("sortpersistenceurl");
                     if (persistenceUrl != null) {
                         window.router.update("", "", persistenceUrl + "?" + params);
                     }
-                    $(".product-grid").empty().html($(response).find(".product-grid"));
-                    $(".refinements").empty().html($(response).find(".refinements"));
-                    sizeFilterUpdate(sizeFilter, response);
-                    $.spinner().stop();
+                    var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
+                    $("#maincontent")[containerAction]("no-result-container");
                     lazyInstance.update();
+                    sizeFilterUpdate(sizeFilter, response);
                     $(document).trigger("refresh:wishlistIcon");
+
+                    $.spinner().stop();
                 },
                 error: function () {
                     $.spinner().stop();

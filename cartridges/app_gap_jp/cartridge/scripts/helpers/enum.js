@@ -80,5 +80,12 @@ module.exports = Object.assign((module.superModule || {}), {
         4:"thursday",
         5:"friday",
         6:"saturday"
+    },
+    Controller: {
+        Search: {
+            Show: "Search-Show",
+            ShowAjax: "Search-ShowAjax",
+            UpdateGrid: "Search-UpdateGrid"
+        }
     }
 });

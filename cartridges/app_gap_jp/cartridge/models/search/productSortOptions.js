@@ -2,6 +2,8 @@
 
 var base = module.superModule;
 
+var Enum = require("*/cartridge/scripts/helpers/enum");
+
 /**
  * Retrieves refined or default category sort ID
  *
@@ -40,6 +42,11 @@ function ProductSortOptions(
 ) {
     base.call(this, productSearch, sortingRuleId, sortingOptions, rootCategory, pagingModel);
     this.ruleId = sortingRuleId || getSortRuleDefault(productSearch, rootCategory);
+
+    var Search = Enum.Controller.Search;
+    [].forEach.call(this.options, function (option) {
+        option.url = option.url.replace(Search.UpdateGrid, Search.ShowAjax);
+    }, this);
 }
 
 module.exports = ProductSortOptions;
