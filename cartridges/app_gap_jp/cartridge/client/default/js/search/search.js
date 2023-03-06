@@ -516,7 +516,7 @@ Object.assign(search, {
                     parseResults(response, false);
                     initPriceFilterSlider();
                     var params = updateUrl.split("?")[1];
-                    var persistenceUrl = $(".persistence-link").data("sortpersistenceurl");
+                    var persistenceUrl = $(".persistence-link").data("persistenceurl");
                     if (persistenceUrl != null) {
                         window.router.update("", "", persistenceUrl + "?" + params);
                     }

@@ -86,7 +86,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     var viewData = res.getViewData();
 
-    viewData.query = req.querystring.q ||req.querystring.preferences || req.querystring.srule || null;
+    viewData.query = req.querystring.q || null;
 
     // plpSubCategoryModel while showing plpProductTiles
     if (!viewData.query && viewData.apiProductSearch) {
