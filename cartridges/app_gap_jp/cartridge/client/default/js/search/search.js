@@ -309,7 +309,8 @@ function loadMore($target, async, event, trackSessionClick) {
                     action: "loadMore"
                 });
             }
-            containerRef.replaceWith($(response).find(".product-grid"));
+            $(".persistence-link").remove();
+            containerRef.replaceWith($(response).find(".product-grid").children());
             updateSortOptions($(response).find(".product-grid"));
             lazyInstance.update();
             $(document).trigger("refresh:wishlistIcon");
