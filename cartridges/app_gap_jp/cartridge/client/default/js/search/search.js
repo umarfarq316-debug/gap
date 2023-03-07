@@ -181,6 +181,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             $("#maincontent")[containerAction]("no-result-container");
             $(document).trigger("refresh:wishlistIcon");
             sizeFilterUpdate(sizeFilterReplace, response);
+            removeEmptySizeFilters();
 
             $.spinner().stop();
         },
@@ -347,6 +348,26 @@ function processClicks() {
             }
 
             loadMore($loadMoreBtn, false, null);
+        }
+    });
+}
+
+function removeEmptySizeFilters() {
+    $(".size-input-filter").each(function (i, el) {
+        if ($(el).attr("disabled")) {
+            $(el).parent().parent().remove();
+        }
+    });
+    //remove the size label
+    $(".size-category").each(function (i, el) {
+        if ($(el).find(".swatches").find(".size-list").length == 0) {
+            $(el).remove();
+        }
+    });
+    //remove the size variant description
+    $(".size-attribute").each(function (i, el) {
+        if ($(el).find(".size-category").length == 0) {
+            $(el).remove();
         }
     });
 }
@@ -525,6 +546,7 @@ Object.assign(search, {
                     lazyInstance.update();
                     sizeFilterUpdate(sizeFilter, response);
                     $(document).trigger("refresh:wishlistIcon");
+                    removeEmptySizeFilters();
 
                     $.spinner().stop();
                 },
@@ -584,12 +606,7 @@ Object.assign(search, {
     },
     // remove the filter that are disabled
     hideDisabledSizeFilter: function () {
-        $(".size-input-filter").each(function (i, el) {
-            if ($(el).attr("disabled")) {
-                $(el).parent().remove();
-            }
-        });
-
+        removeEmptySizeFilters();
     }
 });
 
