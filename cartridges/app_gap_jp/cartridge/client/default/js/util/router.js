@@ -25,7 +25,7 @@ Router.prototype = {
         if (cachedRoutes && cachedRoutes.current.url == this.current.url) {
             this.routes = cachedRoutes.routes;
             this.prev = cachedRoutes.prev;
-            this.triggeredEvent = "route:reloaded";
+            this.routeStatus = "route:reloaded";
             return;
         }
 
@@ -39,10 +39,10 @@ Router.prototype = {
             && cachedRoutes.current.url !== window.location.href)) {
             if (routeIndex < 0 || window.history.length >= history.length + padding) {
                 history.push(this.current);
-                this.triggeredEvent = "route:pushed";
+                this.routeStatus = "route:pushed";
                 routeIndex = history.length - 1;
             } else {
-                this.triggeredEvent = "route:popped";
+                this.routeStatus = "route:popped";
             }
         }
 
@@ -109,14 +109,13 @@ Router.prototype = {
     },
 
     initEvents: function () {
-        var router = this;
         window.addEventListener("beforeunload", function () {
             window.dispatchEvent(new CustomEvent("route:change", {}));
         });
 
         var pushEvents = function () {
             if (document.readyState === "complete") {
-                window.dispatchEvent(new CustomEvent(router.triggeredEvent, {}));
+                window.dispatchEvent(new CustomEvent("route:complete", {}));
             }
         };
 

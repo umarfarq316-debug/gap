@@ -366,15 +366,22 @@ Object.assign(search, {
             $.spinner().start();
         }
 
-        window.addEventListener("route:popped", function () {
-            if (scrollTop && previousSelectedProductID) {
+        if (window.router) {
+            if (window.router.routeStatus == "route:popped" && scrollTop && previousSelectedProductID) {
+
+                document.addEventListener("clickStream:processing", function () {
+                    $.spinner().start();
+                });
+
                 document.addEventListener("clickStream:processed", function () {
                     $.onRendered(".product[data-pid='" + previousSelectedProductID + "']", function (el) {
                         scrollTop = window.session.isMobile()
                             && $(window).width() <breakpointUtil.breakpoints.lg
                             ? $(el).position().top : scrollTop;
                         $(window).scrollTop(scrollTop - 50);
-                        $.spinner().stop();
+                        setTimeout(function () {
+                            $.spinner().stop();
+                        }, 1000);
                     });
                 });
 
@@ -383,22 +390,14 @@ Object.assign(search, {
                 });
 
                 processClicks();
-            } else if (scrollTop) {
-                $(window).scrollTop(scrollTop);
+            } else {
+                if (window.session && window.session.clickStream) {
+                    window.session.clickStream.current.clear();
+                }
+
                 $.spinner().stop();
             }
-        });
-
-        var clearClickstream = function () {
-            if (window.session && window.session.clickStream) {
-                window.session.clickStream.current.clear();
-            }
-
-            $.spinner().stop();
-        };
-
-        window.addEventListener("route:reloaded", clearClickstream);
-        window.addEventListener("route:pushed", clearClickstream);
+        }
 
         window.addEventListener("scroll", throttle(function () {
             if (window.session && window.session.current) {
