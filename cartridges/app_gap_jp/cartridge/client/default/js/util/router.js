@@ -114,11 +114,13 @@ Router.prototype = {
             window.dispatchEvent(new CustomEvent("route:change", {}));
         });
 
-        document.addEventListener("readystatechange", function () {
+        var pushEvents = function () {
             if (document.readyState === "complete") {
                 window.dispatchEvent(new CustomEvent(router.triggeredEvent, {}));
             }
-        });
+        };
+
+        document.onreadystatechange = pushEvents;
     }
 };
 
