@@ -408,7 +408,9 @@ base.sortedSizeFiltersOnPLP = function (sizeFilters) {
         });
     }
 
-    return sizeFilters;
+    return sizeFilters.filter(function (filter) {
+        return !!filter.value;
+    });
 };
 
 base.generateBrandSpecificProductUrl = function (lineItem) {

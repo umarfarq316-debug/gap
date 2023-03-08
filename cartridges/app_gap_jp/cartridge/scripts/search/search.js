@@ -54,7 +54,7 @@ function setProductProperties(productSearch, httpParams, selectedCategory, sorti
  */
 function addRefinementValues(search, preferences) {
     Object.keys(preferences).forEach(function (key) {
-        search.addRefinementValues(key, preferences[key]);
+        search.addRefinementValues(key, decodeURI(preferences[key]));
     });
 }
 

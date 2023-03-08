@@ -85,8 +85,9 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     var viewData = res.getViewData();
+    var isRefinedCategorySearch = viewData.productSearch ? viewData.productSearch.isRefinedCategorySearch : false;
 
-    viewData.query = req.querystring.q || null;
+    viewData.query = req.querystring.q || isRefinedCategorySearch || null;
 
     // plpSubCategoryModel while showing plpProductTiles
     if (!viewData.query && viewData.apiProductSearch) {
