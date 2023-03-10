@@ -134,7 +134,7 @@ module.exports = {
             }
 
             if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
-                headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+                headers["Profile-Api-Version"] = profileServiceHeaders.apiVersion;
             }
 
             // HTTP call to AVS service

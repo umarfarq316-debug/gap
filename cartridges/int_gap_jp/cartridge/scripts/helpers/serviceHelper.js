@@ -46,7 +46,7 @@ function getProfileServiceHeaders(serviceName) {
     }
 
     if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
-        headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+        headers["Profile-Api-Version"] = profileServiceHeaders.apiVersion;
     }
 
     return headers;
