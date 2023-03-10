@@ -217,6 +217,19 @@ function getLogMessageForSaveUserProfileService(profile) {
     return JSONHelper.stringify({ profile: profileObj });
 }
 
+function getLogMessageForPaymentInfoObj(cardInfo) {
+    return {
+        cardType: cardInfo.type,
+        cardNumber: cardInfo.plaintext.replace(/.(?=([0-9]{4}))/g, "*"),
+        index: cardInfo.index
+    };
+}
+
+function getLogMessageForCreditCardInfoService(info) {
+    var cardDetails = getLogMessageForPaymentInfoObj(info[0]);
+    return JSONHelper.stringify({ cardInfo: cardDetails });
+}
+
 /**
  * Filters the log messages to prevent to log sensitive data
  *
@@ -272,6 +285,13 @@ function filterLogMessageByService(msg, serviceName) {
                 // Filters request and response object for credit card auth service
                 if (!empty(msgObj.payments)) {
                     return getLogMessageForCreditCardAuthService(msgObj);
+                }
+
+                break;
+            case APIConstants.CC_TOKEN_SERVICE:
+                // Filters request and response object for credit card auth service
+                if (msgObj.length > 0 && msgObj[0].type && msgObj[0].plaintext) {
+                    return getLogMessageForCreditCardInfoService(msgObj);
                 }
 
                 break;
