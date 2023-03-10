@@ -67,6 +67,10 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
         var params = { cgid:subCategory.ID};
         if (req.querystring) {
             Object.keys(req.querystring).forEach(function (key) {
+                if (key === "cgid") {
+                    return;
+                }
+
                 params[key] = req.querystring[key];
             });
         }
