@@ -276,7 +276,7 @@ module.exports = {
             }
 
             if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
-                headers["Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+                headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
             }
 
             var service = GapServicesManager.get(ApiConstants.OAUTH_USER_INFO_SERVICE)
@@ -493,7 +493,7 @@ module.exports = {
         }
 
         if (profileServiceHeaders && profileServiceHeaders.apiVersion) {
-            headers["Profile-Api-Version"] = profileServiceHeaders.apiVersion;
+            headers["X-Profile-Api-Version"] = profileServiceHeaders.apiVersion;
         }
 
         var response = GapServicesManager.post(ApiConstants.OAUTH_USER_INFO_SERVICE)
