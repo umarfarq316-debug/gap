@@ -194,14 +194,16 @@ function getLogMessageForUserProfileObj(profile) {
         customerAccountId: profile.customerAccountId,
         zipCode: profile.zipCode,
         registrationBrand: profile.registrationBrand,
+        locale: profile.locale,
         marketCode: profile.marketCode,
+        customerProfile: profile.customerProfile,
         accountType: profile.accountType,
-        isActive: profile.isActive,
+        active: profile.active,
         createdBy: profile.createdBy,
         creationDate: profile.creationDate,
         updatedDate: profile.updatedDate,
         updatedBy: profile.updatedBy,
-        isSpecialCare: profile.isSpecialCare
+        specialCare: profile.specialCare
     };
 }
 

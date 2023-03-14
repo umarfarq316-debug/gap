@@ -173,7 +173,8 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
         //      1. OAuth Provider ID
         //      2. Customer Profile (UserInfo)
         //      3. User ID (external customer ID)
-        if (!oauthProviderID || empty(externalProfile) || !userID) {
+        if (!oauthProviderID || empty(externalProfile)
+            || (externalProfile && !externalProfile.active) || !userID) {
             res.redirect(URLUtils.url("Login-OAuthLoginInclude", "oauthProvider", oauthProvider));
 
             return next();
