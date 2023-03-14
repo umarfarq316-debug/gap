@@ -79,6 +79,12 @@ function updateUserProfile(profile) {
             invalidFields : invalidFields,
             profileInfo : profileObj
         };
+    } else if (updateProfileResult.responseCode != 200) {
+        return {
+            valid : false,
+            invalidFields : [],
+            profileInfo : profileObj
+        };
     }
 
     // Clean the session object

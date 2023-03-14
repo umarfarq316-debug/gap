@@ -433,7 +433,7 @@ server.replace(
                 var formInfo = res.getViewData();
                 var status = profileServices.updateUserPassword(result);
 
-                if (status.error) {
+                if (status.error || status.responseCode != 200) {
                     formInfo.profileForm.login.currentpassword.valid = false;
                     formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
 
