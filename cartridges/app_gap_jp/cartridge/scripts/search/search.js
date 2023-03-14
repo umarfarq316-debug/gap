@@ -16,7 +16,7 @@ function setProductProperties(productSearch, httpParams, selectedCategory, sorti
     var searchPhrase;
 
     if (httpParams.q) {
-        searchPhrase = httpParams.q;
+        searchPhrase = decodeURIComponent(httpParams.q);
         productSearch.setSearchPhrase(searchPhrase);
     }
     if (selectedCategory) {
