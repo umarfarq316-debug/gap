@@ -136,6 +136,9 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
 server.append("Refinebar", cache.applyDefaultCache, function (req, res, next) {
     var sizeFilterForm = server.forms.getForm("sizeFilter");
     var query = req.querystring.q ||req.querystring.preferences || null;
+    if (!query) {
+        sizeFilterForm.clear();
+    }
     var viewData = res.getViewData();
 
     viewData.sizeFilterForm = getFacetIdValues(query, sizeFilterForm, viewData.productSearch);
