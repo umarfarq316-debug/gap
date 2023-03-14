@@ -192,7 +192,7 @@ server.replace(
             accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
         }
 
-        var totalShippingCost = parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10);
+        var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = new Money(totalShippingCost, session.currency.currencyCode);
 
         res.render("checkout/checkout", {

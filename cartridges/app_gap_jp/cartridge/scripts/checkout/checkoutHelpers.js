@@ -301,15 +301,16 @@ function getGaiaxOrderData(orderModel) {
 
     if (gaiaxConfiguration && gaiaxConfiguration.enable) {
         var lineItems = [];
-
-        orderModel.items.items.forEach(function (lineItem) {
-            var lineItemData = {
-                id: lineItem.id.length > 9 ? lineItem.id.substring(0, 9) : lineItem.id,
-                quantity: lineItem.quantity,
-                price:lineItem.priceTotal.unitPrice
-            };
-            lineItems.push(lineItemData);
-        });
+        if (orderModel.items && orderModel.items.items.length > 0) {
+            orderModel.items.items.forEach(function (lineItem) {
+                var lineItemData = {
+                    id: lineItem.id.length > 9 ? lineItem.id.substring(0, 9) : lineItem.id,
+                    quantity: lineItem.quantity,
+                    price:lineItem.priceTotal.unitPrice
+                };
+                lineItems.push(lineItemData);
+            });
+        }
 
         var gaiaxOrderData = {
             order_id : orderModel.orderNumber,

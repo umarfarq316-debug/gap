@@ -6,9 +6,11 @@
                 <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
                     <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
                         <isprint value="${Resource.msg("label.color", "common", null)}" />:
-                        <span class="selected-color">
-                            <isprint value="${pdict.colorSwatches.selectedColor.displayValue}" />
-                        </span>
+                        <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
+                            <span class="selected-color">
+                                <isprint value="${pdict.colorSwatches.selectedColor.displayValue}" />
+                            </span>
+                        </isif>
                     </div>
                 </isif>
             <iselse>

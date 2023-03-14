@@ -7,7 +7,7 @@
         <a href="${URLUtils.url('Account-EditProfile')}" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
     </div>
     <div class="card-body email-card profile-card">
-        <isif condition="${empty(pdict.account.profile)}">
+        <isif condition="${pdict.account.profile && empty(pdict.account.profile)}">
             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
         <iselse>
             <div class="profile-detail">

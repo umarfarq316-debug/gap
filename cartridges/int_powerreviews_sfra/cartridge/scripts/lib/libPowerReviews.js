@@ -351,11 +351,12 @@ function getVariants(product) {
     var iterator = masterProduct.variants.iterator();
     while (iterator.hasNext()) {
         var variationProduct = iterator.next();
+        var imageUrl = variationProduct.getImage("hi-res") ? encodeURI(variationProduct.getImage("hi-res").getAbsURL()) : "";
         variants.push({
             name: variationProduct.getName(),
             description: getProductDescription(variationProduct),
             url: encodeURI(URLUtils.http("Product-Show", "pid", variationProduct.getID())),
-            image_url: encodeURI(variationProduct.getImage("hi-res").getAbsURL()),
+            image_url: imageUrl,
             upc: variationProduct.getUPC(),
             page_id_variant: variationProduct.getID()
             // put here other variation product attributes

@@ -24,7 +24,7 @@ function setProductProperties(productSearch, httpParams, selectedCategory, sorti
     } else {
         productSearch.setCategoryID(BrandHelper.getActiveBrandId());
     }
-    if (httpParams.pid) {
+    if (httpParams.pid && typeof httpParams.pid === "string") {
         productSearch.setProductIDs([httpParams.pid]);
     }
     if (httpParameterMap) {

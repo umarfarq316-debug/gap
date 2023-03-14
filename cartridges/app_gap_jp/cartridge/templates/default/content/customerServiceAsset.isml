@@ -59,9 +59,11 @@
                     </div>
 
                     <!-- Contact Content assets  -->
-                    <div class="contact-section">
-                        <isprint value="${pdict.contactContent.custom.body}" encoding="off" />
-                    </div>
+                    <isif condition="${pdict.contactContent.custom}">
+                        <div class="contact-section">
+                            <isprint value="${pdict.contactContent.custom.body}" encoding="off" />
+                        </div>
+                    </isif>
                 </div>
             </div>
         </div>

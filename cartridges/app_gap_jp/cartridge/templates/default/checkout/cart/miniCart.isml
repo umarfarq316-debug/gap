@@ -28,7 +28,10 @@
             </isloop>
 
             <isset name="tealiumHelper" value="${require("*/cartridge/scripts/helpers/tealiumHelper")}" scope="page" />
-            <input type="hidden" name="tealium-cart-data" value="${JSON.stringify(tealiumHelper.getMinicartLineItemsData(pdict.raw))}">
+
+            <isif condition="${pdict.raw}">
+                <input type="hidden" name="tealium-cart-data" value="${JSON.stringify(tealiumHelper.getMinicartLineItemsData(pdict.raw))}">
+            </isif>
         </div>
     </div>
 

@@ -276,7 +276,7 @@ function replaceBreadcrumbPlaceholders(text, product) {
         var itemList = [];
         if (product) {
             itemList.push({name: product.name, url: URLUtils.https("Product-Show", "pid", product.ID).toString()});
-            var category = product.variant ? product.masterProduct.primaryCategory : product.primaryCategory;
+            var category = product.variant && product.masterProduct ? product.masterProduct.primaryCategory : product.primaryCategory;
             while (category && category.ID !== "root") {
                 itemList.push({ name: category.displayName, url: URLUtils.https("Search-Show", "cgid", category.ID).toString()});
                 category = category.parent;

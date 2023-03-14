@@ -125,7 +125,7 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
         }
 
         // If there is no available variant get the first variant in the variation model
-        product = variantProduct || product.variationModel.variants[0] || product;
+        product = variantProduct || (product.variationModel.variants.length > 0 && product.variationModel.variants[0]) || product;
         priceModel = product.priceModel;
     }
 

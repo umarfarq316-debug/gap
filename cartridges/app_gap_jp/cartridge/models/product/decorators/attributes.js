@@ -18,8 +18,9 @@ function getAttributes(product) {
     var materialsAndCare = [];
 
     product = ProductMgr.getProduct(product.id);
+    var masterProduct = product && product.isMaster() ? product.ID : product.masterProduct.ID;
 
-    var ItemNumber = Resource.msgf("product.id.prefix", "product", null, product.isMaster() ? product.ID : product.masterProduct.ID);
+    var ItemNumber = Resource.msgf("product.id.prefix", "product", null, masterProduct);
     var FitAndSizeCopy = productHelpers.getCustomAttribute(product, "gapIncFitCopy") || null;
     var FitAndSizeBullets = productHelpers.getCustomAttribute(product, "gapIncFitBullets") || null;
     var fabricCopy = productHelpers.getCustomAttribute(product, "gapIncFabricCopy") || null;

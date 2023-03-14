@@ -48,7 +48,7 @@ server.append("SubmitPayment", function (req, res, next) {
 
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
-    var billingAddress = currentBasket.billingAddress;
+    var billingAddress = currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
     if (empty(viewData.phone && viewData.phone.value)) {
@@ -69,13 +69,15 @@ server.append("SubmitPayment", function (req, res, next) {
 
         // checks if the billing address is equivalent to the shipping address,
         // get the verification status from shipping address if it is same as billing address
-        if (billingAddress && billingAddress.isEquivalentAddress(shippingAddress)) {
+        if (!empty(billingAddress) && !empty(shippingAddress) && shippingAddress && billingAddress.isEquivalentAddress(shippingAddress)) {
             addressVerified = "verificationStatus" in shippingAddress.custom && shippingAddress.custom.verificationStatus;
         }
 
-        Transaction.wrap(function () {
-            billingAddress.custom.verificationStatus = addressVerified;
-        });
+        if (billingAddress && billingAddress.custom) {
+            Transaction.wrap(function () {
+                billingAddress.custom.verificationStatus = addressVerified;
+            });
+        }
 
         // Save credit card for registered user
         if (req.currentCustomer.raw.authenticated && billingForm.creditCardFields.saveCard && billingForm.creditCardFields.saveCard.checked) {
