@@ -77,7 +77,7 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
 
     if (product.productType === "variant" || product.productType === "variationGroup") {
         var prd = ProductMgr.getProduct(params.pid);
-        var masterProduct = ProductFactory.get({pid: prd.masterProduct.ID});
+        var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
 
         if (masterProduct && masterProduct.price && masterProduct.price.type === "range") {
             product.rangePrice = masterProduct.price;
