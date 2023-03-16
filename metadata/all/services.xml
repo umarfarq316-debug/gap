@@ -4,7 +4,7 @@
     <service-credential service-credential-id="gaptech.sftp.credential">
         <url>52.152.197.218</url>
         <user-id>f-jp-ecom-dev</user-id>
-        <password encrypted="true" encryption-type="common.export">NvPlxewYIrm1GEmM26lseYIusdQ8w8wf2Jv7Gb6+etQ=</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.credentials.https.post.credential">
@@ -16,7 +16,7 @@
     <service-credential service-credential-id="gaptech.vertex.post.credentials">
         <url>https://stage.api.gap.com/commerce/orders/taxes</url>
         <user-id></user-id>
-        <password encrypted="true" encryption-type="common.export"></password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.profile.customers.credential">
@@ -34,7 +34,7 @@
     <service-credential service-credential-id="gaptech.vault.vaultid.post.credential">
         <url>https://stage.api.gap.com/commerce/vault</url>
         <user-id/>
-        <password masked="true">********</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.avs.https.post.credential">
@@ -46,7 +46,7 @@
     <service-credential service-credential-id="gaptech.cc.auth.post.credential">
         <url>https://stage.api.gap.com/commerce/payments/authorizations/v2/card-authorizations</url>
         <user-id/>
-        <password masked="true">********</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.cc.fraud.validation.post.credential">
@@ -64,7 +64,7 @@
     <service-credential service-credential-id="gaptech.place.order.post.credential">
         <url>https://stage.api.gap.com/commerce/orders/</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">KrsHiKmCxOFitIbzNDj3ZxuChotg6OqEnx3xaUyFYoU=</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.cc.cancel.auth.post.credentials">
@@ -93,43 +93,43 @@
     <service-credential service-credential-id="gaptech.payment.transactions.credentials">
         <url>https://stage.api.gap.com/commerce/payments/transactions</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">JmfSK93+sZoAZ4/EkZzj/pJvugTpBSVze2H6eDb0gLk=</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.customer.notification.credentials">
         <url>https://stage.api.gap.com/commerce/customer-notification</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">p8VCwNYrjWrW6t9x8HZtn2GxN2YHPZ3vLpWG1MwRRmo=</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="xtm.auth.cred">
         <url>https://wstest2.xtm-intl.com/rest-api/auth/token</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">gcNXqS3Lyj9+W1SfoAEliiXUHVt0AYLkZLc6pUhyB0o=</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="xtm.ocapi.token.get.credentials.live">
         <url>https://account.demandware.com/dw/oauth2/access_token</url>
         <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
-        <password encrypted="true" encryption-type="common.export">yMWXtqxPL+s3r5C7g93qrra4XKIZOO/X4l8vE+xHxUJ72Bf7scx/HLI341S36TS9X/xxoyuSbDsY5lJQpP/sQQ==</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="xtm.ocapi.token.get.credentials.test">
         <url>https://account.demandware.com/dw/oauth2/access_token</url>
         <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
-        <password encrypted="true" encryption-type="common.export">riXX3ZtxmvJhiHlKa/+Vj7a4XKIZOO/X4l8vE+xHxULcFHLCp/VfMqyMKDHdP9qm5gFY3WKFnwjw0uTNikYr8g==</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="xtm.project.cred">
         <url>https://wstest2.xtm-intl.com/rest-api/projects</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">T0vuYE6GfPmzhMdxCzvb5eY9MNdeJa8dBjQd2EJ0rvg=</password>
+        <password/>
     </service-credential>
 
 	<service-credential service-credential-id="xtm.cred.servicesoap">
         <url>https://wstest2.xtm-intl.com/project-manager-api/services/v2/projectmanager/xop/XTMWebService</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">aDXYtIiiZR9b7Il6ihL1d3ISv+P+7ZR7twvGNVVZ2s4=</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.bluefin.token.credential">
