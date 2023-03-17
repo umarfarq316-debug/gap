@@ -12,6 +12,9 @@ function Router() {
     this.prev = {};
     this.init();
     this.initEvents();
+
+    // Fix encoded URI
+    this.replace({ url: this.current.url });
 }
 
 Router.prototype = {
@@ -19,7 +22,7 @@ Router.prototype = {
         var cachedRoutes = this.getRoutes();
 
         this.current = {
-            url: window.location.href
+            url: decodeURI(window.location.href)
         };
 
         if (cachedRoutes && cachedRoutes.current.url == this.current.url) {
@@ -32,11 +35,11 @@ Router.prototype = {
         var padding = cachedRoutes ? cachedRoutes.padding : window.history.length;
         var history = cachedRoutes ? cachedRoutes.history : [];
         var routeIndex = history.findIndex(function (h) {
-            return h.url == window.location.href;
+            return h.url == decodeURI(window.location.href);
         });
 
         if (!cachedRoutes || (cachedRoutes
-            && cachedRoutes.current.url !== window.location.href)) {
+            && cachedRoutes.current.url !== decodeURI(window.location.href))) {
             if (routeIndex < 0 || window.history.length >= history.length + padding) {
                 history.push(this.current);
                 this.routeStatus = "route:pushed";
@@ -73,8 +76,10 @@ Router.prototype = {
     },
 
     update: function () {
-        window.history.pushState.apply(window.history, arguments);
-        if (window.location.href == this.current.url) {
+        var props = this.getStateProps(arguments);
+
+        window.history.pushState.apply(window.history, props);
+        if (decodeURI(window.location.href) == this.current.url) {
             return;
         }
 
@@ -86,6 +91,28 @@ Router.prototype = {
 
         window.session.pageURL = this.current.url;
         window.session.pageID = (this.current.url || "").toHash();
+    },
+
+    replace: function () {
+        var props = this.getStateProps(arguments);
+
+        window.history.replaceState.apply(window.history, props);
+
+        window.dispatchEvent(new CustomEvent("route:replaced", {
+            detail: arguments
+        }));
+    },
+
+    getStateProps: function (args) {
+        if (args.length === 1 && typeof args[0] === "object") {
+            var state = args[0].state || {};
+            var title = args[0].title || "";
+            var url = args[0].url || "";
+
+            return [state, title, decodeURI(url)];
+        }
+
+        return args;
     },
 
     route: function () {

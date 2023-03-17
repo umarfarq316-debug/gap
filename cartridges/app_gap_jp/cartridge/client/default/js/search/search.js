@@ -146,7 +146,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             initPriceFilterSlider();
             var params = $url.split("?")[1];
             var persistenceurl = $(".persistence-link").data("persistenceurl");
-            window.router.update("", "", persistenceurl + "?" + params);
+            window.router.update({url: persistenceurl + "?" + params});
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
             if (updateRefinementBarOnly) {
@@ -515,7 +515,7 @@ Object.assign(search, {
                     var params = updateUrl.split("?")[1];
                     var persistenceUrl = $(".persistence-link").data("persistenceurl");
                     if (persistenceUrl != null) {
-                        window.router.update("", "", persistenceUrl + "?" + params);
+                        window.router.update({url: persistenceUrl + "?" + params });
                     }
                     var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
                     $("#maincontent")[containerAction]("no-result-container");

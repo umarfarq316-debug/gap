@@ -31,7 +31,7 @@ function parseJSON() {
  * @property {ClickStream} clickStream - The current click stream.
  */
 function CurrentSession() {
-    this.pageURL = window.location.href;
+    this.pageURL = decodeURI(window.location.href);
     this.pageID = (this.pageURL || "").toHash();
     this.clickStream = new ClickStream().current;
 }

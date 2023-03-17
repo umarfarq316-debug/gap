@@ -25,7 +25,7 @@ SessionClickStream.prototype = {
     },
 
     save: function () {
-        var pageURL = this.pageURL || window.location.href;
+        var pageURL = this.pageURL || decodeURI(window.location.href);
         var cacheKey = this.pageID || pageURL.toHash();
         var stream = this.get() || {};
         var curretStream = stream[cacheKey];
@@ -52,7 +52,7 @@ SessionClickStream.prototype = {
  * @param {array} clicks - The array of clicks on the current page.
  */
 function CurrentClickStream(obj) {
-    this.pageURL = obj ? obj.pageURL : window.location.href;
+    this.pageURL = obj ? obj.pageURL : decodeURI(window.location.href);
     this.pageID = obj ? obj.pageID : (this.pageURL || "").toHash();
     this.clicks = obj ? obj.clicks : this.getClicks();
     this.save();
