@@ -48,6 +48,12 @@
         align-items: center;
     }
 
+    .shipping-section {
+        .pull-left {
+            color: $davy;
+        }
+    }
+
     .svg-icon {
         margin-right: rem-calc(16);
     }
