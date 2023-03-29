@@ -13,7 +13,8 @@ module.exports = function (product, quantity, minOrderQuantity, availabilityMode
         configurable: false,
         get: function () {
             let isVariant = !empty(product.raw) && product.raw.isVariant();
-            let thresholdQty = object.getAttributeValue(product.raw, "lowStockThreshold");
+            //adding check for lowStockThreshold
+            let thresholdQty = product.raw ? object.getAttributeValue(product.raw, "lowStockThreshold"): null;
             let itemInStock = availabilityModel.inStock;
             let inventoryRecord = availabilityModel.inventoryRecord || {};
             let itemStockLevel = inventoryRecord.stockLevel || { value: 0 };
