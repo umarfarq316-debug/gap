@@ -29,6 +29,11 @@
                         </span>
                     </span>
                 </del>
+                <isif condition="${(markdownDiscount && pdict.EnableWasPriceMarkdown && brandHelper.isGAPBrand())}">
+                    <span>
+                        ${Resource.msg('label.sale.price', 'pricing', null)}
+                    </span>
+                </isif>
             </isif>
         <iselseif condition="${empty(isLowPrice)}">
             <span>

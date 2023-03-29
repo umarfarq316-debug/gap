@@ -43,6 +43,11 @@
                                         <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
                                             <isprint value="${colorAttrGroup.listPrice}" />
                                         </div>
+                                        <isif condition="${(colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
+                                            <span>
+                                                <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                            </span>
+                                        </isif>
                                     </isif>
                                 <iselse>
                                     <span>
