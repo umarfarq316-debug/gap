@@ -194,6 +194,20 @@
                         margin-left: rem-calc(15);
                     }
                 }
+
+                .price-value {
+                    color: $dark-red;
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                    font-weight: 500;
+                }
+
+                del {
+                    color: $gray42;
+                    font-size: rem-calc(10);
+                    line-height: rem-calc(14);
+                    font-weight: 500;
+                }
             }
 
             .product-move {

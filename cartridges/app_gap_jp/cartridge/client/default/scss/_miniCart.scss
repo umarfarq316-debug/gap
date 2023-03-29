@@ -303,10 +303,20 @@
 .line-item-unit-price {
     display: flex;
 
-    .unit-price .price-value {
-        font-weight: 500;
-        font-size: rem-calc(14);
-        line-height: rem-calc(20);
+    .unit-price {
+        .price-value {
+            color: $dark-red;
+            font-weight: 500;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+        }
+    
+        del {
+            color: $gray42;
+            font-size: rem-calc(10);
+            line-height: rem-calc(14);
+            font-weight: 500;
+        }
     }
 
     .line-item-pricing-info .unit-price-label {

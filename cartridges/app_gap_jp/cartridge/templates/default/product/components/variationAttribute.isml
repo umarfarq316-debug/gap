@@ -38,7 +38,7 @@
                             </isif>
 
                             <isif condition="${colorAttrGroup && colorAttrGroup.listPrice !== null}">
-                                <isif condition="${colorAttrGroup.promotionPriceAvailable}">
+                                <isif condition="${colorAttrGroup.promotionPriceAvailable || (colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
                                     <isif condition="${colorAttrGroup.listPrice && brandHelper.isGAPBrand()}" >
                                         <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
                                             <isprint value="${colorAttrGroup.listPrice}" />

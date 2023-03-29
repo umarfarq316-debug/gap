@@ -130,6 +130,7 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
     }
 
     var promotionPriceAvailable = false;
+    var markdownPriceAvailable = false;
     listPrice = getListPrice(priceModel);
     salesPrice = priceModel.price;
     var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
@@ -138,6 +139,10 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
 
     if (fromPromotionPricebook) {
         promotionPriceAvailable = true;
+    }
+
+    if (fromMarkdownPricebook) {
+        markdownPriceAvailable = true;
     }
 
     if (!fromMarkdownPricebook && !fromPromotionPricebook) {
@@ -152,7 +157,7 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
         salesPrice = listPrice;
         listPrice = {};
     }
-    return new DefaultPrice(salesPrice, listPrice, promotionPriceAvailable);
+    return new DefaultPrice(salesPrice, listPrice, promotionPriceAvailable, markdownPriceAvailable);
 }
 
 module.exports = {

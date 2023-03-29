@@ -8,7 +8,6 @@ var server = require("server");
 var cache = require("*/cartridge/scripts/middleware/cache");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
-var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 
 server.extend(module.superModule);
@@ -76,6 +75,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
  */
 server.append("Show", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
     viewData.carouselObjects = productHelper.getCarouselObject(req);
@@ -117,7 +117,7 @@ server.append("Show", function (req, res, next) {
     } catch (e) {
         tzaAttributes.error = e.name + " - " + e.message;
     }
-
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tzaAttributes = tzaAttributes;
     res.setViewData(viewData);
     return next();
@@ -133,6 +133,7 @@ server.append("Show", function (req, res, next) {
 server.append("Variation", function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
     var carouselObjects = productHelper.getCarouselObject(req);
 
     var viewData = res.getViewData();
@@ -150,6 +151,7 @@ server.append("Variation", function (req, res, next) {
 
     var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
     var marketingFlagsTemplate = "product/components/marketingFlags";
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
     viewData.product.marketingFlagsHtml = renderTemplateHelper.getRenderedHtml(
         marketingFlagsContext,
