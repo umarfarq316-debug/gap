@@ -1,4 +1,5 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="isSummaryProductCard" value="true" scope="page" />
 <div class="product-line-item" data-product-line-item="${lineItem.UUID}">
 
     <isif condition="${lineItem.productType === 'bundle'}">
@@ -63,19 +64,8 @@
                 </div>
 
                 <isif condition="${!empty(lineItem.appliedPromotions)}">
-                    <div class="promo-main d-flex">
-                        <p class="line-item-price-info promo-text">
-                            <isprint value="${Resource.msg('label.callout.message','cart',null)}" encoding="on" />
-                        </p>
-                        <div class="promotion-container">
-                            <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
-                                <div class="promotion-callout d-flex flex-wrap">
-                                    <p class="call-out-message">
-                                        <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
-                                    </p>
-                                </div>
-                            </isloop>
-                        </div>
+                    <div class="promo-main-${lineItem.UUID} d-flex">
+                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null, lineItem.priceTotal.grossPromotionPrice)}" encoding="on" />
                     </div>
                 </isif>
 
@@ -93,7 +83,7 @@
                             ${Resource.msg('label.total.price','cart',null)}
                         </span>
                     </p>
-                    <div class="col-12 item-total-${lineItem.UUID} price">
+                    <div class="col-12 item-total-${lineItem.UUID} price" data-ischeckout ="${isSummaryProductCard}">
                         <isinclude template="checkout/productCard/productCardProductTotalPrice" />
                     </div>
                 </div>

@@ -78,6 +78,7 @@ function updateCartTotals(data) {
         $(".order-discount").removeClass("d-none");
         $(".order-discount-total").empty()
             .append("- " + data.totals.orderLevelDiscountTotal.formatted);
+        $(".order-level-callout").empty().append(data.totals.orderLevelPromoCallout);
     } else {
         $(".order-discount").addClass("d-none");
     }
@@ -120,6 +121,10 @@ function updateCartTotals(data) {
         $(".uuid-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".line-item-price-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".item-total-" + item.UUID).empty().append(item.priceTotal.renderedPrice);
+        if ($(".item-total-" + item.UUID).data("ischeckout")) {
+            $(".promo-main-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
+            $(".total-promotion-price-" + item.UUID).empty();
+        }
     });
 }
 

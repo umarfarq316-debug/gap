@@ -4,6 +4,7 @@ var formatMoney = require("dw/util/StringUtils").formatMoney;
 
 var collections = require("*/cartridge/scripts/util/collections");
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
+var Money = require("dw/value/Money");
 
 /**
  * get the total price for the product line item
@@ -15,6 +16,7 @@ function getTotalPrice(lineItem) {
     var price;
     var result = {};
     var template = "checkout/productCard/productCardProductRenderedTotalPrice";
+    var grossPromotionPrice = null;
 
     if (lineItem.priceAdjustments.getLength() > 0) {
         result.nonAdjustedPrice = formatMoney(lineItem.getPrice());
@@ -28,12 +30,20 @@ function getTotalPrice(lineItem) {
         price = price.add(item.adjustedPrice);
     });
 
+    collections.forEach(lineItem.priceAdjustments, function (priceAdjustment) {
+        if (priceAdjustment.promotion && priceAdjustment.promotion.active) {
+            grossPromotionPrice += priceAdjustment.grossPrice;
+        }
+    });
+    grossPromotionPrice = new Money(parseInt(grossPromotionPrice, 10), session.currency.currencyCode);
+    result.grossPromotionPrice = formatMoney(grossPromotionPrice);
     result.price = formatMoney(price);
-    context = { lineItem: { priceTotal: result } };
+    context = { lineItem: { priceTotal: result, UUID :lineItem.UUID} };
 
     result.renderedPrice = renderTemplateHelper.getRenderedHtml(context, template);
 
     result.unitPrice = lineItem.basePrice.value;
+
 
     return result;
 }

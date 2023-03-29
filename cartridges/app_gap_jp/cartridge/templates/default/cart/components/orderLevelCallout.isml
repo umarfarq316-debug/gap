@@ -1,0 +1,5 @@
+<isloop items="${pdict.totals.orderPromotions}" var="discount" status="loopstatus">
+    <p class="">
+        <isprint value="${discount.callOutMsg}" />
+    </p>
+</isloop>

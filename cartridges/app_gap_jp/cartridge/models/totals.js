@@ -12,6 +12,7 @@ var base = module.superModule;
 var HashMap = require("dw/util/HashMap");
 var Template = require("dw/util/Template");
 var StringUtils = require("dw/util/StringUtils");
+var collections = require("*/cartridge/scripts/util/collections");
 
 function getDiscountsHtml(discounts) {
     var context = new HashMap();
@@ -28,6 +29,27 @@ function getDiscountsHtml(discounts) {
     var template = new Template("cart/cartCouponDisplay");
     return template.render(context).text;
 }
+function getOrderPromotions(lineItemContainer) {
+    var result=[];
+    var collection = lineItemContainer.priceAdjustments;
+    if (lineItemContainer.priceAdjustments) {
+        collections.forEach(collection, function (item) {
+            var discountMsg = {callOutMsg :(typeof item.promotion !== "undefined" && item.promotion !== null) ? item.promotion.calloutMsg : " "};
+            result.push(discountMsg);
+        });
+    }
+    return result;
+}
+
+function getOrderLevelCallouts(orderPromotions) {
+    var context = new HashMap();
+    var object = { totals: { orderPromotions: orderPromotions }};
+    Object.keys(object).forEach(function (key) {
+        context.put(key, object[key]);
+    });
+    var template = new Template("cart/components/orderLevelCallout");
+    return template.render(context).text;
+}
 
 
 module.exports = function totals(lineItemContainer)  {
@@ -37,4 +59,6 @@ module.exports = function totals(lineItemContainer)  {
 
     this.totalShippingCost = shippingTotalPrice.isAvailable() ? StringUtils.formatMoney(shippingTotalPrice) : "-";
     this.discountsHtml = getDiscountsHtml(this.discounts);
+    this.orderPromotions = getOrderPromotions(lineItemContainer);
+    this.orderLevelPromoCallout = getOrderLevelCallouts(getOrderPromotions(lineItemContainer));
 };
