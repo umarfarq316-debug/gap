@@ -30,14 +30,16 @@ function getTotalPrice(lineItem) {
     collections.forEach(lineItem.optionProductLineItems, function (item) {
         price = price.add(item.adjustedPrice);
     });
+    if (lineItem.priceAdjustments) {
+        collections.forEach(lineItem.priceAdjustments, function (priceAdjustment) {
+            if (priceAdjustment.promotion && priceAdjustment.promotion.active) {
+                grossPromotionPrice += priceAdjustment.grossPrice;
+            }
+        });
+    }
 
-    collections.forEach(lineItem.priceAdjustments, function (priceAdjustment) {
-        if (priceAdjustment.promotion && priceAdjustment.promotion.active) {
-            grossPromotionPrice += priceAdjustment.grossPrice;
-        }
-    });
-    grossPromotionPrice = new Money(parseInt(grossPromotionPrice, 10), session.currency.currencyCode);
-    result.grossPromotionPrice = formatMoney(grossPromotionPrice);
+    grossPromotionPrice = grossPromotionPrice ? new Money(parseInt(grossPromotionPrice, 10), session.currency.currencyCode): null;
+    result.grossPromotionPrice = grossPromotionPrice ? formatMoney(grossPromotionPrice): null;
     result.savingLabel = Resource.msgf("promotion.savings.item", "cart", null);
     result.price = formatMoney(price);
     context = { lineItem: { priceTotal: result, UUID :lineItem.UUID} };
