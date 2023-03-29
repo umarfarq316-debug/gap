@@ -60,6 +60,16 @@
     }
 }
 
+.product-details-block {
+    .product-availability {
+        .low-stock-warning {
+            background: $cultured;
+            padding: rem-calc(8);
+            border-radius: rem-calc(20);
+        }
+    }
+}
+
 .product-breadcrumb {
     .breadcrumbs {
         @include media-breakpoint-down(lg) {

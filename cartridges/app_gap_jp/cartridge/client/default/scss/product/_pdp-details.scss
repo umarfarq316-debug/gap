@@ -342,6 +342,24 @@
         font-size: rem-calc(12);
         line-height: rem-calc(16);
         color: $tundora;
+
+        .low-stock-warning {
+            display: flex;
+            align-items: center;
+            gap: rem-calc(9);
+            margin-top: rem-calc(2);
+
+            &::before {
+                content: "";
+                position: relative;
+                top: 0.2rem;
+                width: 1.8rem;
+                height: 2.5rem;
+                background-image: url($icon-alarm);
+                background-repeat: no-repeat;
+                background-size: rem-calc(18);
+            }
+        }
     }
 
     .cart-and-ipay {

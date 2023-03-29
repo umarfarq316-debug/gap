@@ -4384,6 +4384,18 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="lowStockThreshold">
+                <display-name xml:lang="x-default">Low Stcok Threshold Quantity</display-name>
+                <description xml:lang="x-default">The value used to determine when a product inventory goes below the value, a warning message to display on the storefront page.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -4525,6 +4537,7 @@
             </attribute-group>
             <attribute-group group-id="storefrontAttributes">
                 <display-name xml:lang="x-default">Storefront Attributes</display-name>
+                <attribute attribute-id="lowStockThreshold"/>
                 <attribute attribute-id="tabDescription"/>
                 <attribute attribute-id="tabDetails"/>
                 <attribute attribute-id="refinementColor"/>

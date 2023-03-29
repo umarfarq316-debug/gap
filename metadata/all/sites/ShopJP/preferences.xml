@@ -372,7 +372,8 @@
                     "privacyPolicyUrl":"https://www.gapinc.com/ja-jp/consumer-privacy-policy",
                     "termsUrl":"https://www.gapinc.com/ja-jp/policy/terms-of-use",
                     "newsLink": "https://gapnews.jp/",
-                    "defaultSortingRuleID":"best-matches"
+                    "defaultSortingRuleID":"best-matches",
+                    "lowStockThreshold": 5
                 },
                 "br": {
                     "showMemberHamburgerDetails": false,
@@ -388,7 +389,8 @@
                     "showOldPrice": false,
                     "privacyPolicyUrl":"https://www.gapinc.com/ja-jp/consumer-privacy-policy",
                     "termsUrl":"https://www.gapinc.com/ja-jp/policy/terms-of-use",
-                    "defaultSortingRuleID":"best-matches"
+                    "defaultSortingRuleID":"best-matches",
+                    "lowStockThreshold": 5
                 }
             }</preference>
             <preference preference-id="enableOptimizely">true</preference>
