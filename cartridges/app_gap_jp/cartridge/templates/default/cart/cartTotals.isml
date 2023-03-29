@@ -23,7 +23,7 @@
             <p class="label-name">
                 <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on" />
             </p>
-            <div class="order-level-callout">
+            <div class="order-level-callout my-1">
                 <isinclude template="cart/components/orderLevelCallout" />
             </div>
         </div>

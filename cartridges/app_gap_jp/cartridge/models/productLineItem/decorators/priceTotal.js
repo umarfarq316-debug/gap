@@ -5,6 +5,7 @@ var formatMoney = require("dw/util/StringUtils").formatMoney;
 var collections = require("*/cartridge/scripts/util/collections");
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 var Money = require("dw/value/Money");
+var Resource = require("dw/web/Resource");
 
 /**
  * get the total price for the product line item
@@ -37,6 +38,7 @@ function getTotalPrice(lineItem) {
     });
     grossPromotionPrice = new Money(parseInt(grossPromotionPrice, 10), session.currency.currencyCode);
     result.grossPromotionPrice = formatMoney(grossPromotionPrice);
+    result.savingLabel = Resource.msgf("promotion.savings.item", "cart", null);
     result.price = formatMoney(price);
     context = { lineItem: { priceTotal: result, UUID :lineItem.UUID} };
 

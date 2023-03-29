@@ -121,8 +121,11 @@ function updateCartTotals(data) {
         $(".uuid-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".line-item-price-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".item-total-" + item.UUID).empty().append(item.priceTotal.renderedPrice);
+        $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
+        $(".gross-saving-cart-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
         if ($(".item-total-" + item.UUID).data("ischeckout")) {
-            $(".promo-main-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
+            $(".label-saving-" + item.UUID).empty().append(item.priceTotal.savingLabel);
+            $(".gross-saving-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
             $(".total-promotion-price-" + item.UUID).empty();
         }
     });

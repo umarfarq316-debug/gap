@@ -6,14 +6,23 @@
             <div class="col-5 col-lg-6 line-item-quantity">
                 <isinclude template="checkout/productCard/productCardQuantitySelector" />
             </div>
-
             <!--- line item total price --->
             <div class="col-4 line-item-total-price">
-                <div class="line-item-price-info">
-                    ${Resource.msg('label.total.price','cart',null)}
+                <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
+                    <div class="line-item-price-info attribute-name label-saving-cart-${lineItem.UUID}">
+                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
+                    </div>
+                    <div class="fw-bold text-color-red saving-amount gross-saving-cart-${lineItem.UUID}">
+                        <isprint value="${lineItem.priceTotal.grossPromotionPrice}" encoding="on" />
+                    </div>
                 </div>
-                <div class="item-total-${lineItem.UUID} price">
-                    <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+                <div class="line-item-total-price-inner">
+                    <div class="line-item-price-info">
+                        ${Resource.msg('label.total.price','cart',null)}
+                    </div>
+                    <div class="item-total-${lineItem.UUID} price">
+                        <isinclude template="checkout/productCard/productCardProductTotalPrice" />
+                    </div>
                 </div>
             </div>
 

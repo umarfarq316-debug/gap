@@ -56,7 +56,7 @@
                     </isif>
                 </div>
                 <div class="col-12 product-price line-item-price-${lineItem.UUID}">
-                    <p class="line-item-price-info">${Resource.msg('label.each.item.price','checkout',null)}</p>
+                    <p class="line-item-price-info mb-0">${Resource.msg('label.each.item.price','checkout',null)}</p>
                     <isset name="price" value="${lineItem.price}" scope="page"/>
                     <div class="unit-price">
                         <isinclude template="/product/components/pricing/main" />
@@ -64,8 +64,13 @@
                 </div>
 
                 <isif condition="${!empty(lineItem.appliedPromotions)}">
-                    <div class="promo-main-${lineItem.UUID} d-flex">
-                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null, lineItem.priceTotal.grossPromotionPrice)}" encoding="on" />
+                    <div class="line-item-attributes promo-main-${lineItem.UUID} d-flex">
+                        <div class="line-item-price-info attribute-name label-saving-${lineItem.UUID}">
+                            <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
+                        </div>
+                        <div class="fw-bold text-color-red saving-amount gross-saving-${lineItem.UUID}">
+                            <isprint value="${lineItem.priceTotal.grossPromotionPrice}" encoding="on" />
+                        </div>
                     </div>
                 </isif>
 

@@ -64,6 +64,8 @@
             width: 64%;
             padding-left: 0.8rem;
             display: flex;
+            flex-direction: column;
+            align-items: flex-end;
 
             .price {
                 display: flex;
@@ -143,7 +145,7 @@
         width: 37.5rem;
         border: 0;
         color: $nero;
-        z-index: 1;
+        z-index: 10;
 
         &::before {
             left: auto;
@@ -153,6 +155,24 @@
         &::after {
             left: auto;
             right: 16px;
+        }
+    }
+
+    .total-promotion-price-minicart {
+        display: flex;
+        width: 100%;
+
+        .line-item-price-info,
+        .saving-amount {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .saving-amount {
+            font-size: rem-calc(16);
+            font-weight: 500;
+            justify-content: flex-end;
         }
     }
 
@@ -304,7 +324,7 @@
     display: flex;
 
     .unit-price {
-        .price-value {
+        .text-color-red .price-value {
             color: $dark-red;
             font-weight: 500;
             font-size: rem-calc(16);

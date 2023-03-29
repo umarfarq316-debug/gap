@@ -2,7 +2,4 @@
     ${Resource.msg('label.total.price', 'cart', null)}:
 </span>
 
-<div class="total-promotion-price-${lineItem.UUID} ${isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
-    <isprint value="${Resource.msgf('promotion.savings.item','cart', null, lineItem.priceTotal.grossPromotionPrice)}" encoding="on" />
-</div>
 <div class="pricing line-item-total-price-amount item-total-${lineItem.UUID}">${lineItem.priceTotal.price}</div>

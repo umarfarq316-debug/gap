@@ -319,7 +319,7 @@ header {
                 }
 
                 .line-item-divider {
-                    margin: rem-calc(0 0 4);
+                    margin: rem-calc(8 0 4);
                 }
 
                 .line-item-quantity {
@@ -401,6 +401,16 @@ header {
                 font-size: rem-calc(12);
                 line-height: rem-calc(16);
                 margin-bottom: rem-calc(4);
+
+                .line-item-price-info.attribute-name {
+                    &::after {
+                        content: ":";
+                    }
+                }
+
+                .saving-amount {
+                    font-size: rem-calc(14);
+                }
             }
 
             .line-item-total-price {
