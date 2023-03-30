@@ -7083,6 +7083,15 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="wrapperClasses">
+                <display-name xml:lang="x-default">Slot Wrapper Classes</display-name>
+                <description xml:lang="x-default">Add classes with spaces that should be part of the slot wrapper</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="xtmLastTranslated">
                 <display-name xml:lang="x-default">XTM Last Translated</display-name>
                 <type>datetime</type>
@@ -7099,6 +7108,7 @@
                 <attribute attribute-id="textHeading"/>
                 <attribute attribute-id="carouselSizeDesktop"/>
                 <attribute attribute-id="carouselSizeMobile"/>
+                <attribute attribute-id="wrapperClasses"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

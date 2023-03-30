@@ -74,14 +74,8 @@
                     </div>
                 </div>
                 <!---Membership marketing banner--->
-                <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
-                <isset name="marketingID" value="${pdict.marketingBannerContentID}" scope="page" />
-                <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
-                <isif condition="${marketingBannerStatus && marketingBannerStatus.isOnline()}">
-                    <div class="col-12 col-md-6 membership-banner">
-                        <iscontentasset aid="${marketingID}" />
-                    </div>
-                </isif>
+                <isslot id="login-membership-marketing-banner" context="global" description="Membership Marketing Banner for Login Page" />
+
             </div>
         </div>
     </div>
@@ -114,9 +108,7 @@
                     </div>
                 </div>
                 <!---Membership marketing banner--->
-                <div class="col-lg-4 col-md-12 membership-banner">
-                    <iscontentasset aid="${pdict.marketingBannerContentID}" />
-                </div>
+                <isslot id="account-membership-marketing-banner" context="global" description="Membership Marketing Banner for Account Page" />
             </div>
         </div>
     </div>

@@ -7574,6 +7574,162 @@ The possibilities are endless, not to mention the extensive benefits package, tr
         </custom-attributes>
     </content>
 
+    <content content-id="account-membership-marketing-banner-br">
+        <display-name xml:lang="x-default">Membership marketing banner for account page(BR)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="account-membership-marketing-banner-gap">
+        <display-name xml:lang="x-default">Membership marketing banner for account page(GAP)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="cart-membership-marketing-banner-br">
+        <display-name xml:lang="x-default">Membership marketing banner for Cart page(BR)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="cart-membership-marketing-banner-gap">
+        <display-name xml:lang="x-default">Membership marketing banner for Cart page(GAP)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="cart-mobile-membership-marketing-banner-br">
+        <display-name xml:lang="x-default">Membership marketing banner for Cart page mobile(BR)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="cart-mobile-membership-marketing-banner-gap">
+        <display-name xml:lang="x-default">Membership marketing banner for Cart page mobile(GAP)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="dashboard-membership-marketing-banner-br">
+        <display-name xml:lang="x-default">Membership marketing banner for Dashboard page(BR)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="dashboard-membership-marketing-banner-gap">
+        <display-name xml:lang="x-default">Membership marketing banner for Dashboard page(GAP)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="login-membership-marketing-banner-br">
+        <display-name xml:lang="x-default">Membership marketing banner for Login page(BR)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="login-membership-marketing-banner-gap">
+        <display-name xml:lang="x-default">Membership marketing banner for Login page(GAP)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="order-membership-marketing-banner-br">
+        <display-name xml:lang="x-default">Membership marketing banner for Order Confirmation page(BR)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="order-membership-marketing-banner-gap">
+        <display-name xml:lang="x-default">Membership marketing banner for Order Confirmation page(GAP)</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href="$url('Search-Show','cgid','womens-clothing-dresses')$" class="d-block"&gt;
+                &lt;img src="images/account/Gap-membership.png?$staticlink$" alt="" /&gt;
+            &lt;/a&gt;
+            </custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="mens-clothing">
         <display-name xml:lang="x-default">Men's Clothing Size Chart</display-name>
         <display-name xml:lang="fr-FR">Guide des tailles mode homme</display-name>

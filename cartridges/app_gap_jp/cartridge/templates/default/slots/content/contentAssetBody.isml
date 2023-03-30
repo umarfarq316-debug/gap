@@ -1,7 +1,7 @@
-<div class="content-asset-slot">
-    <isif condition="${slotcontent != null}">
+<isif condition="${slotcontent != null}">
+    <div class="content-asset-slot ${slotcontent.custom.wrapperClasses}">
         <isloop items="${slotcontent.content}" var="contentAsset">
             <isprint value="${contentAsset.custom.body}" encoding="off"/>
         </isloop>
-    </isif>
-</div>
+    </div>
+</isif>

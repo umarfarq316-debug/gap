@@ -41,14 +41,7 @@
                             </div>
                         </div>
                         <!---Membership marketing banner--->
-                        <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
-                        <isset name="marketingID" value="${pdict.marketingBannerContentID}" scope="page" />
-                        <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
-                        <isif condition="${marketingBannerStatus.isOnline()}">
-                            <div class="membership-banner d-none d-lg-flex justify-content-center shadow-sm">
-                                <iscontentasset aid="${marketingID}"/>
-                            </div>
-                        </isif>
+                        <isslot id="cart-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Desktop)" />
                     </div>
 
                     <div class="cart-recommended-section">
@@ -70,11 +63,7 @@
                                 <isprint value="${Resource.msg("cart.continue.shopping", "cart", null)}"/>
                             </a>
                         </div>
-                        <isif condition="${marketingBannerStatus.isOnline()}">
-                            <div class="membership-banner d-flex d-lg-none justify-content-center shadow-sm margin-to-footer">
-                                <iscontentasset aid="${marketingID}"/>
-                            </div>
-                        </isif>
+                        <isslot id="cart-mobile-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Mobile)" />
                     </div>
                 </div>
                 <isset name="modalScope" value="Cart" scope="page" />
