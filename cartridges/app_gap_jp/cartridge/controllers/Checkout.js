@@ -193,7 +193,7 @@ server.replace(
         }
 
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
-        var totalShippingCostMoney = new Money(totalShippingCost, session.currency.currencyCode);
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
 
         res.render("checkout/checkout", {
             order: orderModel,

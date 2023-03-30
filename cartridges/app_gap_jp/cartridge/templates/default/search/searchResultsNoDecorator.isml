@@ -28,7 +28,7 @@
                     <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
                         <isprint value="${pdict.tzaAttributes.h1}"/>
                     <iselse>
-                        <isprint value="${pdict.productSearch.category.name}"/>
+                        <isprint value="${pdict.productSearch.category && pdict.productSearch.category.name}"/>
                     </isif>
                 </h1>
             </isif>

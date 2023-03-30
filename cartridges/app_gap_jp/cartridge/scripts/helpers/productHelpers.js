@@ -29,7 +29,7 @@ base.getCarouselObject = function (req) {
     var params = req.querystring;
     var product = ProductFactory.get(params);
     var apiProduct = ProductMgr.getProduct(product.id);
-    var images = product.images["hi-res"];
+    var images = product.images ? product.images["hi-res"] : [];
 
     var carouselObjectList= [];
     if (apiProduct && apiProduct.custom.gapIncVideoURL) {

@@ -339,7 +339,9 @@ function getFacetIdValues(query, sizeFilterForm, productSearch) {
                 });
             }
         });
+
         sizeFilterForm.persistenceSizeFilter.value = facetIdValues.toString();
+        sizeFilterForm.base.persistenceSizeFilter.setValue(facetIdValues.toString());
     }
     return sizeFilterForm;
 }

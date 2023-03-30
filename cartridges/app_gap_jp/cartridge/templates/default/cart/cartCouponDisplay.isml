@@ -11,7 +11,7 @@
                 <div class="coupon-price-adjustment coupon-uuid-${discount.UUID}"
                     data-uuid="${discount.UUID}"
                     >
-                    <isif condition="${loopStatus.index == 0 && discount.applied}">
+                    <isif condition="${loopStatus && loopStatus.index == 0 && discount.applied}">
                         <div class="applied-coupon-heading">
                             <isprint value="${Resource.msg('promotion.header.applied.promo','cart', null)}" encoding="on" />
                         </div>

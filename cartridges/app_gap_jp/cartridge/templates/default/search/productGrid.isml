@@ -25,7 +25,7 @@
 
         <input type="hidden" class="permalink" value="${pdict.productSearch.permalink}" />
         <isif condition="${pdict.productSearch.category != null}">
-            <input type="hidden" class="category-id" value="${pdict.productSearch.category.id}" />
+            <input type="hidden" class="category-id" value="${pdict.productSearch.category && pdict.productSearch.category.id}" />
         </isif>
     </div>
 </isif>
