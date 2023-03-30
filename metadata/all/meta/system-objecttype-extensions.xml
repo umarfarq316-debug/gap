@@ -7002,6 +7002,13 @@
                 <display-name xml:lang="x-default">Bluefin</display-name>
                 <attribute attribute-id="bluefin_api_config"/>
             </attribute-group>
+            <attribute-group group-id="OMS">
+                <display-name xml:lang="x-default">OMS</display-name>
+                <attribute attribute-id="brandCodeMap"/>
+                <attribute attribute-id="shipmentPreferences"/>
+                <attribute attribute-id="OrderTypeList"/>
+                <attribute attribute-id="eligibleReturnLocationCode"/>
+            </attribute-group>
         </group-definitions>
     </type-extension>
 
