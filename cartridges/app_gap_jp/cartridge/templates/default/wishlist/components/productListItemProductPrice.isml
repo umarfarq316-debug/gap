@@ -5,6 +5,7 @@
             <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="off" />
         </p>
         <isset name="price" value="${item.priceObj}" scope="page"/>
+        <isset name="brand" value="${item.brand}" scope="page" />
         <isinclude template="/product/components/pricing/main" />
     </div>
 

@@ -68,6 +68,8 @@
                                             <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:
                                         </span>
                                         <isset name="price" value="${lineItem.price}" scope="page"/>
+                                        <isset name="brand" value="${lineItem.brand}" scope="page" />
+
                                         <div class="unit-price">
                                             <isinclude template="/product/components/pricing/main" />
                                         </div>
