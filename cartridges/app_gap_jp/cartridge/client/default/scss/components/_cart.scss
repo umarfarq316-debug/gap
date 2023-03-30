@@ -186,12 +186,14 @@
 
                 .price-block {
                     margin-left: rem-calc(12);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
                 }
 
                 .strike-through {
                     @include media-breakpoint-down(lg) {
                         display: block;
-                        margin-left: rem-calc(15);
                     }
                 }
 
@@ -200,6 +202,12 @@
                     font-size: rem-calc(10);
                     line-height: rem-calc(14);
                     font-weight: 500;
+                }
+            }
+
+            .price-block {
+                > span {
+                    margin-right: rem-calc(8);
                 }
             }
 
