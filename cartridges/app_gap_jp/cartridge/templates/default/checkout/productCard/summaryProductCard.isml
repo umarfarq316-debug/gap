@@ -63,16 +63,14 @@
                     </div>
                 </div>
 
-                <isif condition="${!empty(lineItem.appliedPromotions)}">
-                    <div class="line-item-attributes promo-main-${lineItem.UUID} d-flex">
-                        <div class="line-item-price-info attribute-name label-saving-${lineItem.UUID}">
-                            <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
-                        </div>
-                        <div class="fw-bold text-color-red saving-amount gross-saving-${lineItem.UUID}">
-                            <isprint value="${lineItem.priceTotal.grossPromotionPrice}" encoding="on" />
-                        </div>
+                <div class="line-item-attributes promo-main-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice?"d-none":""}">
+                    <div class="line-item-price-info attribute-name label-saving-${lineItem.UUID}">
+                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
                     </div>
-                </isif>
+                    <div class="fw-bold text-color-red saving-amount gross-saving-${lineItem.UUID}">
+                        <isprint value="${lineItem.priceTotal.grossPromotionPrice}" encoding="on" />
+                    </div>
+                </div>
 
                 <div class="item-options">
                     <isloop items="${lineItem.options}" var="option">

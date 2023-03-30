@@ -7,8 +7,8 @@
                 <isinclude template="checkout/productCard/productCardQuantitySelector" />
             </div>
             <!--- line item total price --->
-            <div class="col-4 line-item-total-price">
-                <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
+            <div class="col-4 line-item-total-price ">
+                <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
                     <div class="line-item-price-info attribute-name label-saving-cart-${lineItem.UUID}">
                         <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
                     </div>

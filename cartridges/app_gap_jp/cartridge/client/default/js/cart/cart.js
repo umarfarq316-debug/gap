@@ -121,12 +121,19 @@ function updateCartTotals(data) {
         $(".uuid-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".line-item-price-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".item-total-" + item.UUID).empty().append(item.priceTotal.renderedPrice);
-        $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
-        $(".gross-saving-cart-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
-        if ($(".item-total-" + item.UUID).data("ischeckout")) {
-            $(".label-saving-" + item.UUID).empty().append(item.priceTotal.savingLabel);
-            $(".gross-saving-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
-            $(".total-promotion-price-" + item.UUID).empty();
+        if (item.priceTotal.grossPromotionPrice) {
+            $(".total-promotion-price-" + item.UUID).removeClass("d-none");
+            $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
+            $(".gross-saving-cart-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
+            if ($(".item-total-" + item.UUID).data("ischeckout")) {
+                $(".promo-main-" + item.UUID).removeClass("d-none");
+                $(".label-saving-" + item.UUID).empty().append(item.priceTotal.savingLabel);
+                $(".gross-saving-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
+                $(".total-promotion-price-" + item.UUID).empty();
+            }
+        } else {
+            $(".total-promotion-price-" + item.UUID).addClass("d-none");
+            $(".promo-main-" + item.UUID).addClass("d-none");
         }
     });
 }
