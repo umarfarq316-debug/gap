@@ -821,6 +821,7 @@
                 }
             }</preference>
             <preference preference-id="OrderTypeList">SALES,RETURN</preference>
+            <preference preference-id="eligibleReturnLocationCode">Online</preference>
             <preference preference-id="defaultSortingRuleID">best-matches</preference>
             <preference preference-id="bluefin_api_config">
             {

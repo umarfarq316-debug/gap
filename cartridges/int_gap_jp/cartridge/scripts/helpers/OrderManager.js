@@ -212,7 +212,7 @@ OrderManager.prototype = {
                 productLine.lineNumber = lineNumber;
                 productLine.orderedQuantity = 1;
                 productLine.intentionalBackorder = false; // true for backorder. Setting it to default for OMS API
-                productLine.eligibleReturnLocationCode = this.orderAttrs.ELIGIBLE_RETURN_LOCATION;
+                productLine.eligibleReturnLocationCode = preferences.getValue("eligibleReturnLocationCode") || "";
                 productLine.parentLine = false;
 
                 productLine.product = this.getProductInfo(pli);

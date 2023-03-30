@@ -5994,6 +5994,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="eligibleReturnLocationCode">
+                <display-name xml:lang="x-default">eligibleReturnLocationCode Flag</display-name>
+                <description xml:lang="x-default">eligibleReturnLocationCode flag config for OMS API Call</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
                 <type>boolean</type>
@@ -6832,6 +6840,7 @@
                 <attribute attribute-id="variationAttrOrder"/>
                 <attribute attribute-id="displayFreeShippingInfo"/>
                 <attribute attribute-id="OrderTypeList"/>
+                <attribute attribute-id="eligibleReturnLocationCode"/>
                 <attribute attribute-id="defaultSortingRuleID"/>
             </attribute-group>
 
