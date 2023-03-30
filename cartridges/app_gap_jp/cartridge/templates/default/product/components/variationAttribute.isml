@@ -44,13 +44,13 @@
                                             <isprint value="${colorAttrGroup.listPrice}" />
                                         </div>
                                         <isif condition="${(colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
-                                            <span class="text-color-red sale-text">
+                                            <span class="sale-text">
                                                 <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
                                             </span>
                                         </isif>
                                     </isif>
                                 <iselse>
-                                    <span class="text-color-red sale-text">
+                                    <span class="sale-text">
                                         <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
                                     </span>
                                 </isif>
