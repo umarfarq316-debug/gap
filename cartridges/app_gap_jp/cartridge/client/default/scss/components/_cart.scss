@@ -209,12 +209,17 @@
                 > span {
                     margin-right: rem-calc(8);
                 }
+
+                .now-label {
+                    font-size: rem-calc(10);
+                    line-height: rem-calc(14);
+                }
             }
 
             .text-color-red .price-value {
                 color: $dark-red;
-                font-size: rem-calc(16);
-                line-height: rem-calc(22);
+                font-size: rem-calc(14);
+                line-height: rem-calc(20);
                 font-weight: 500;
             }
 

@@ -70,15 +70,13 @@
 
             .text-color-red .price-value {
                 color: $dark-red;
-                font-size: rem-calc(16);
-                line-height: rem-calc(22);
                 font-weight: 500;
             }
 
             del {
                 color: $gray42;
-                font-size: rem-calc(10);
-                line-height: rem-calc(14);
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
                 font-weight: 500;
             }
         }
