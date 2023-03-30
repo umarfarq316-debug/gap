@@ -67,7 +67,7 @@
                                 <isinclude template="/product/components/pricing/main" />
                             </div>
                         </div>
-                        <div class="promo-message-container-${lineItem.UUID}">
+                        <div class="promo-message-wrapper promo-message-container-${lineItem.UUID}">
                             <div class="promo-main d-flex <isif condition="${empty(lineItem.appliedPromotions)}">d-none</isif>"
                                 >
                                 <p class="promo-label">

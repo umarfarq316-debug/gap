@@ -96,9 +96,6 @@
             </div>
             <!--- line item total price --->
             <div class="line-item-total-price">
-                <div class="total-promotion-price-minicart total-promotion-price-${lineItem.UUID} ${isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
-                    <isprint value="${Resource.msgf('promotion.savings.item','cart', null, lineItem.priceTotal.grossPromotionPrice)}" encoding="off" />
-                </div>
                 <div class="item-total-${lineItem.UUID} price">
                     <isinclude template="checkout/productCard/productCardProductTotalPrice" />
                 </div>

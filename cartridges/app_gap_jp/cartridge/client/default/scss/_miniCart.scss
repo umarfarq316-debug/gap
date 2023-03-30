@@ -158,24 +158,6 @@
         }
     }
 
-    .total-promotion-price-minicart {
-        display: flex;
-        width: 100%;
-
-        .line-item-price-info,
-        .saving-amount {
-            width: 50%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .saving-amount {
-            font-size: rem-calc(16);
-            font-weight: 500;
-            justify-content: flex-end;
-        }
-    }
-
     .minicart-footer {
         margin: rem-calc(0 -8 -16 -16);
         background: $white;
