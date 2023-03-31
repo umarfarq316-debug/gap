@@ -7002,6 +7002,12 @@
                 <display-name xml:lang="x-default">Bluefin</display-name>
                 <attribute attribute-id="bluefin_api_config"/>
             </attribute-group>
+            <attribute-group group-id="CRM">
+                <display-name xml:lang="x-default">CRM</display-name>
+                <attribute attribute-id="gapCrmApiKey"/>
+                <attribute attribute-id="CRMExternalLoginUrl"/>
+                <attribute attribute-id="isCRMEnabled"/>
+            </attribute-group>
             <attribute-group group-id="OMS">
                 <display-name xml:lang="x-default">OMS</display-name>
                 <attribute attribute-id="brandCodeMap"/>
