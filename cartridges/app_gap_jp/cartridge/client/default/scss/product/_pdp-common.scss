@@ -430,12 +430,6 @@
     position: relative;
     flex-direction: column;
 
-    @include media-breakpoint-down(lg) {
-        flex-direction: row;
-        justify-content: space-between;
-        gap: rem-calc(20);
-    }
-
     li {
         position: static;
 
@@ -443,11 +437,6 @@
             position: absolute;
             top: rem-calc(40);
             right: 0;
-
-            @include media-breakpoint-down(lg) {
-                position: relative;
-                top: rem-calc(20);
-            }
         }
 
         &.low-stock-warning {
