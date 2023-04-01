@@ -136,6 +136,21 @@ function updateCartTotals(data) {
             $(".promo-main-" + item.UUID).addClass("d-none");
         }
     });
+<<<<<<< Updated upstream
+=======
+
+    // Add ellipsis to promo message if promo message exceeds 17 full width letters
+    $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
+        let trimLength = $(this).data("slice-length");
+        let normalized = trimNormalizeSlice($(this).html(), trimLength ? trimLength : 17);
+
+        if (trimLength) {
+            $(this).html(normalized.length == trimLength ? normalized + "..." : normalized);
+        } else {
+            $(this).html(normalized.length > 16 ? normalized + "..." : normalized);
+        }
+    });
+>>>>>>> Stashed changes
 }
 
 /**
