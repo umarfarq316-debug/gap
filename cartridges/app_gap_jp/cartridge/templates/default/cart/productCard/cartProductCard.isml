@@ -76,7 +76,7 @@
                                 </p>
                                 <div class="promotion-callout">
                                     <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
-                                        <p class="call-out-message attribute-value ${appliedPromotion.name}">
+                                        <p class="call-out-message attribute-value ${appliedPromotion.name}" data-slice-length="${pdict.promoCalloutLength}">
                                             <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
                                         </p>
                                     </isloop>

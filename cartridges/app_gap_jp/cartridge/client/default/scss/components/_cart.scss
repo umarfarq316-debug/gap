@@ -274,10 +274,6 @@
                 line-height: rem-calc(20);
                 color: $nero;
                 white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                max-width: rem-calc(130);
-                max-width: 16ch;
 
                 @include media-breakpoint-down(lg) {
                     width: 100%;
@@ -311,7 +307,7 @@
                 max-height: 100%;
             }
         }
-        
+
         .line-item-total-price-inner {
             display: flex;
             width: 100%;
@@ -486,7 +482,7 @@
         @include media-breakpoint-down(lg) {
             margin: 0;
         }
-    
+
         .products-card-wrapper {
             padding: 0;
 
@@ -747,10 +743,6 @@
 .order-level-callout {
     p {
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: rem-calc(130);
-        max-width: 16ch;
     }
 }
 
@@ -945,17 +937,17 @@
             .slick-next {
                 right: rem-calc(9);
                 top: 10rem;
-        
+
                 @include media-breakpoint-down(lg) {
                     right: 0;
                     top: 9rem;
                 }
             }
-        
+
             .slick-prev {
                 left: rem-calc(9);
                 top: 10rem;
-        
+
                 @include media-breakpoint-down(lg) {
                     left: 0;
                     top: 9rem;
@@ -1154,7 +1146,7 @@
         width: rem-calc(150);
         text-transform: none;
         font-weight: 400;
-    
+
         @include media-breakpoint-down(lg) {
             width: rem-calc(116);
         }

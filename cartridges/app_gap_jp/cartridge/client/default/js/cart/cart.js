@@ -136,6 +136,18 @@ function updateCartTotals(data) {
             $(".promo-main-" + item.UUID).addClass("d-none");
         }
     });
+
+    // Add ellipsis to promo message if promo message exceeds 17 full width letters
+    $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
+        let trimLength = $(this).data("slice-length");
+        let normalized = trimNormalizeSlice($(this).html(), trimLength ? trimLength : 17);
+
+        if (trimLength) {
+            $(this).html(normalized.length == trimLength ? normalized + "..." : normalized);
+        } else {
+            $(this).html(normalized.length > 16 ? normalized + "..." : normalized);
+        }
+    });
 }
 
 /**
@@ -321,6 +333,16 @@ function confirmDelete(actionUrl, productID, productName, uuid) {
     });
 
     $(document).trigger("utag:removeCartItem", {productID: productID});
+}
+
+/**
+ * Trims, normalizes and slices a given text
+ * @param {string} text - the text to be trimmed, normalized and sliced
+ * @param {number} length - the desired length of the sliced text
+ * @returns {string} - the trimmed, normalized and sliced text
+ */
+function trimNormalizeSlice(text, length) {
+    return text.trim().replace(/\.\.\.$/, "").normalize("NFKC").slice(0, length);
 }
 
 /**
