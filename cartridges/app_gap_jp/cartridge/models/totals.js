@@ -13,6 +13,7 @@ var HashMap = require("dw/util/HashMap");
 var Template = require("dw/util/Template");
 var StringUtils = require("dw/util/StringUtils");
 var collections = require("*/cartridge/scripts/util/collections");
+var formatMoney = require("dw/util/StringUtils").formatMoney;
 
 /**
  * Generates HTML for discounts
@@ -67,6 +68,60 @@ function getOrderLevelCallouts(orderPromotions) {
     return template.render(context).text;
 }
 
+/**
+ * Adds discounts to a discounts object
+ * @param {dw.util.Collection} collection - a collection of price adjustments
+ * @param {Object} discounts - an object of price adjustments
+ * @returns {Object} an object of price adjustments
+ */
+function createDiscountObject(collection, discounts) {
+    var result = discounts;
+    collections.forEach(collection, function (item) {
+        if (!item.basedOnCoupon) {
+            result[item.UUID] = {
+                UUID: item.UUID,
+                lineItemText: item.lineItemText,
+                price: formatMoney(item.price),
+                type: "promotion",
+                callOutMsg: (typeof item.promotion !== "undefined" && item.promotion !== null) ? item.promotion.calloutMsg : ""
+            };
+        }
+    });
+
+    return result;
+}
+
+/**
+ * creates an array of discounts.
+ * @param {dw.order.LineItemCtnr} lineItemContainer - the current line item container
+ * @returns {Array} an array of objects containing promotion and coupon information
+ */
+function getDiscounts(lineItemContainer) {
+    var discounts = {};
+
+    collections.forEach(lineItemContainer.couponLineItems, function (couponLineItem) {
+        var priceAdjustments = collections.map(
+            couponLineItem.priceAdjustments, function (priceAdjustment) {
+                return {name: (typeof priceAdjustment.promotion !== "undefined" && priceAdjustment.promotion !== null) ? priceAdjustment.promotion.name : "", callOutMsg: (typeof priceAdjustment.promotion !== "undefined" && priceAdjustment.promotion !== null) ? priceAdjustment.promotion.calloutMsg : " " };
+            });
+        discounts[couponLineItem.UUID] = {
+            type: "coupon",
+            UUID: couponLineItem.UUID,
+            couponCode: couponLineItem.couponCode,
+            applied: couponLineItem.applied,
+            valid: couponLineItem.valid,
+            relationship: priceAdjustments
+        };
+    });
+
+    discounts = createDiscountObject(lineItemContainer.priceAdjustments, discounts);
+    discounts = createDiscountObject(lineItemContainer.allShippingPriceAdjustments, discounts);
+
+    return Object.keys(discounts).map(function (key) {
+        return discounts[key];
+    });
+}
+
 
 /**
  * Constructor for the Totals object
@@ -79,6 +134,7 @@ module.exports = function totals(lineItemContainer)  {
     var shippingTotalPrice = lineItemContainer.adjustedShippingTotalPrice;
 
     this.totalShippingCost = shippingTotalPrice.isAvailable() ? StringUtils.formatMoney(shippingTotalPrice) : "-";
+    this.discounts = getDiscounts(lineItemContainer);
     this.discountsHtml = getDiscountsHtml(this.discounts);
     this.orderPromotions = getOrderPromotions(lineItemContainer);
     this.orderLevelPromoCallout = getOrderLevelCallouts(getOrderPromotions(lineItemContainer));

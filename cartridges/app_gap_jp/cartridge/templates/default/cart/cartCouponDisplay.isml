@@ -29,7 +29,7 @@
                                         <iscomment> to show the calloutmsg once for the single coupon </iscomment>
                                         <isif condition="${relatedPromotion.callOutMsg && loopStatus.index == 0 }">
                                             <li>
-                                                <isprint value="${relatedPromotion.callOutMsg}" encoding="off"/>
+                                                <isprint value="${!empty(relatedPromotion.name) ? relatedPromotion.name : relatedPromotion.callOutMsg}" encoding="off"/>
                                             </li>
                                         </isif>
                                     </isloop>

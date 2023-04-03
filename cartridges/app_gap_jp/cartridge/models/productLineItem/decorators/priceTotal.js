@@ -33,7 +33,7 @@ function getTotalPrice(lineItem) {
     if (lineItem.priceAdjustments) {
         collections.forEach(lineItem.priceAdjustments, function (priceAdjustment) {
             if (priceAdjustment.promotion && priceAdjustment.promotion.active) {
-                grossPromotionPrice += priceAdjustment.grossPrice;
+                grossPromotionPrice += (-priceAdjustment.grossPrice);
             }
         });
     }

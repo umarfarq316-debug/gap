@@ -13,7 +13,7 @@
                         <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
                     </div>
                     <div class="fw-bold text-color-red saving-amount gross-saving-cart-${lineItem.UUID}">
-                        <isprint value="${lineItem.priceTotal.grossPromotionPrice}" encoding="on" />
+                        <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
                     </div>
                 </div>
                 <div class="line-item-total-price-inner">
