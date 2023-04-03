@@ -116,6 +116,12 @@
 
         .product-container {
             padding-right: 0;
+
+            .item-attributes {
+                @include media-breakpoint-up(lg) {
+                    margin-right: rem-calc(25);
+                }
+            }
         }
 
         .line-item-name {
@@ -658,6 +664,14 @@
             padding: rem-calc(16);
 
             .order-discount {
+                .promo-summary {
+                    padding-right: 0;
+                }
+
+                .promo-summary-value {
+                    padding-left: 0;
+                }
+
                 .order-discount-total {
                     font-size: rem-calc(16);
                 }
