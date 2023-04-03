@@ -14,6 +14,11 @@ var Template = require("dw/util/Template");
 var StringUtils = require("dw/util/StringUtils");
 var collections = require("*/cartridge/scripts/util/collections");
 
+/**
+ * Generates HTML for discounts
+ * @param {dw.util.Collection} discounts - Collection of discounts
+ * @returns {string} - HTML for discounts
+ */
 function getDiscountsHtml(discounts) {
     var context = new HashMap();
     var URLUtils = require("dw/web/URLUtils");
@@ -29,6 +34,12 @@ function getDiscountsHtml(discounts) {
     var template = new Template("cart/cartCouponDisplay");
     return template.render(context).text;
 }
+
+/**
+ * Returns an array of callout messages for the promotions applied to the order
+ * @param {dw.order.LineItemContainer} lineItemContainer - the target LineItemContainer object
+ * @returns {Array} an array of callout messages for the promotions applied to the order
+ */
 function getOrderPromotions(lineItemContainer) {
     var result=[];
     var collection = lineItemContainer.priceAdjustments;
@@ -41,6 +52,11 @@ function getOrderPromotions(lineItemContainer) {
     return result;
 }
 
+/**
+ * Generates order level callouts for the given order promotions
+ * @param {dw.util.Collection} orderPromotions - Collection of order promotions
+ * @returns {string} - HTML string of order level callouts
+ */
 function getOrderLevelCallouts(orderPromotions) {
     var context = new HashMap();
     var object = { totals: { orderPromotions: orderPromotions }};
@@ -52,6 +68,11 @@ function getOrderLevelCallouts(orderPromotions) {
 }
 
 
+/**
+ * Constructor for the Totals object
+ * @param {dw.order.LineItemCtnr} lineItemContainer - the line item container
+ * @returns {Object} - an object containing the total shipping cost, discounts HTML, order promotions, and order level promo callouts
+ */
 module.exports = function totals(lineItemContainer)  {
     base.call(this, lineItemContainer);
 

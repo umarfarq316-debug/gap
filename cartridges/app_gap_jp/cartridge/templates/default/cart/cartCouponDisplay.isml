@@ -28,7 +28,7 @@
                                     <isloop items="${discount.relationship}" var="relatedPromotion" status="loopStatus">
                                         <iscomment> to show the calloutmsg once for the single coupon </iscomment>
                                         <isif condition="${relatedPromotion.callOutMsg && loopStatus.index == 0 }">
-                                            <li data-slice-length="${pdict.promoCalloutLength}">
+                                            <li>
                                                 <isprint value="${relatedPromotion.callOutMsg}" encoding="off"/>
                                             </li>
                                         </isif>

@@ -58,7 +58,7 @@ server.append("Show", function (req, res, next) {
     viewData.showFreeShippingInfo = preferences.getBrandValueFromJson("displayFreeShippingInfo");
     viewData.marketingBannerContentID = brandHelper.getContentId("cart-membership-marketing-banner");
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
-    viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 17;
+    viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 34;
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {

@@ -17,7 +17,7 @@
         <isif condition="${pdict.items.length === 0}">
             <isinclude template="cart/components/emptyCart" />
         <iselse>
-            <div class="container cart cart-page">
+            <div class="container cart cart-page" data-promo-callout-length="${pdict.promoCalloutLength}">
                 <div class="grid-rows">
                     <div class="cart-wrapper justify-content-md-left">
                         <!---product cards--->

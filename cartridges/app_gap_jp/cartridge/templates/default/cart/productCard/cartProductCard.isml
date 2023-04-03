@@ -5,6 +5,7 @@
 <isset name="productHelpers" value="${require('*/cartridge/scripts/helpers/productHelpers')}" scope="page"/>
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
+<isset name="isSummaryProductCard" value="true" scope="page" />
 
 <div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
@@ -76,7 +77,7 @@
                                 </p>
                                 <div class="promotion-callout">
                                     <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
-                                        <p class="call-out-message attribute-value ${appliedPromotion.name}" data-slice-length="${pdict.promoCalloutLength}">
+                                        <p class="call-out-message attribute-value ${appliedPromotion.name}">
                                             <isprint value="${appliedPromotion.callOutMsg}" encoding="off"/>
                                         </p>
                                     </isloop>

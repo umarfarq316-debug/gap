@@ -139,13 +139,14 @@ function updateCartTotals(data) {
 
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
-        let trimLength = $(this).data("slice-length");
-        let normalized = trimNormalizeSlice($(this).html(), trimLength ? trimLength : 17);
+        let trimLength = $(".cart-page").data("promo-callout-length");
+        console.log(trimLength);
+        let normalized = trimNormalizeSlice($(this).html(), trimLength ? trimLength : 34);
 
         if (trimLength) {
             $(this).html(normalized.length == trimLength ? normalized + "..." : normalized);
         } else {
-            $(this).html(normalized.length > 16 ? normalized + "..." : normalized);
+            $(this).html(normalized.length > 32 ? normalized + "..." : normalized);
         }
     });
 }
@@ -373,6 +374,19 @@ function updatePromoCallOutMessage(data) {
 }
 
 module.exports = function () {
+    // Add ellipsis to promo message if promo message exceeds 17 full width letters
+    $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
+        let trimLength = $(".cart-page").data("promo-callout-length");
+        console.log(trimLength);
+        let normalized = trimNormalizeSlice($(this).html(), trimLength ? trimLength : 34);
+
+        if (trimLength) {
+            $(this).html(normalized.length == trimLength ? normalized + "..." : normalized);
+        } else {
+            $(this).html(normalized.length > 32 ? normalized + "..." : normalized);
+        }
+    });
+
     $("body").on("click", ".remove-product", function (e) {
         e.preventDefault();
 

@@ -273,7 +273,8 @@
                 margin-bottom: rem-calc(4);
                 line-height: rem-calc(20);
                 color: $nero;
-                white-space: nowrap;
+                white-space: inherit;
+                overflow: hidden;
 
                 @include media-breakpoint-down(lg) {
                     width: 100%;
@@ -742,7 +743,8 @@
 
 .order-level-callout {
     p {
-        white-space: nowrap;
+        white-space: inherit;
+        overflow: hidden;
     }
 }
 
