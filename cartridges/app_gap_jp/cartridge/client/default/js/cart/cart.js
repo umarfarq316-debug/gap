@@ -128,7 +128,7 @@ function updateCartTotals(data) {
             if ($(".item-total-" + item.UUID).data("ischeckout")) {
                 $(".promo-main-" + item.UUID).removeClass("d-none");
                 $(".label-saving-" + item.UUID).empty().append(item.priceTotal.savingLabel);
-                $(".gross-saving-" + item.UUID).empty().append(item.priceTotal.grossPromotionPrice);
+                $(".gross-saving-" + item.UUID).empty().append("- "+item.priceTotal.grossPromotionPrice);
                 $(".total-promotion-price-" + item.UUID).empty();
             }
         } else {

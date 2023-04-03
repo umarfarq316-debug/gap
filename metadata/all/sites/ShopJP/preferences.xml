@@ -375,7 +375,7 @@
                     "defaultSortingRuleID":"best-matches",
                     "lowStockThreshold": 5,
                     "EnableWasPriceMarkdown":true,
-                    "promoCalloutLength": 34
+                    "promoCalloutLength": 19
                 },
                 "br": {
                     "showMemberHamburgerDetails": false,
@@ -394,7 +394,7 @@
                     "defaultSortingRuleID":"best-matches",
                     "lowStockThreshold": 5,
                     "EnableWasPriceMarkdown":true,
-                    "promoCalloutLength": 34
+                    "promoCalloutLength": 19
                 }
             }</preference>
             <preference preference-id="enableOptimizely">true</preference>
