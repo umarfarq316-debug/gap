@@ -82,8 +82,13 @@
     color: $light-gray;
 }
 
-.error-text-large {
+.error-text-medium {
     font-size: rem-calc(14);
+    line-height: rem-calc(22);
+}
+
+.error-text-large {
+    font-size: rem-calc(16);
     line-height: rem-calc(22);
 }
 
