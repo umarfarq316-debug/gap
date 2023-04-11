@@ -1,10 +1,25 @@
-<isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-    <div class="noresult-container-carousel">
-        <isslot id="noresult-recommendations-gap" description="Slot above the site header" context="global" />
-    </div>
-<iselse>
-    <div class="noresult-container-carousel">
-        <isslot id="noresult-recommendations-br" description="Slot above the site header" context="global" />
-    </div>
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+<isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />                    
+<isif condition="${recommendationConfig.noresult > 0}">
+    <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+        <div class="noresult-container-carousel">
+            <isslot id="noresult-recommendations-gap1" description="Slot above the site header" context="global" />
+        </div>
+    <iselse>
+        <div class="noresult-container-carousel">
+            <isslot id="noresult-recommendations-br1" description="Slot above the site header" context="global" />
+        </div>
+    </isif>
+    <isif condition="${recommendationConfig.noresult === 2}">
+        <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+            <div class="noresult-container-carousel">
+                <isslot id="noresult-recommendations-gap2" description="Slot above the site header" context="global" />
+            </div>
+        <iselse>
+            <div class="noresult-container-carousel">
+                <isslot id="noresult-recommendations-br2" description="Slot above the site header" context="global" />
+            </div>
+        </isif>
+    </isif>
 </isif>
 
