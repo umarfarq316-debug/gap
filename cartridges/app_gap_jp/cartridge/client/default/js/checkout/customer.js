@@ -19,7 +19,15 @@ module.exports = {
             var target = $(this).attr("data-card");
             $(this).parents(".customer-card").addClass("d-none");
             $("#" + target).removeClass("d-none");
+            $(".ping-row #email").focus();
+            $(".ping-row #username").focus();
             $.spinner().stop();
         });
     }
+
+    
 };
+$(window).on("load", function () {
+    $(".ping-row #email").focus();
+    $(".ping-row #username").focus();
+});
