@@ -211,10 +211,11 @@ server.get("GetUpdatedChart", function (req, res, next) {
 server.get("GetPrimaryImage", function (req, res, next) {
     var ProductMgr = require("dw/catalog/ProductMgr");
     var product = ProductMgr.getProduct(req.querystring.pid);
-    var viewData = {
-        primaryImageUrl : product.getImage("hi-res") ? encodeURI(product.getImage("hi-res").getAbsURL()) : ""
-    };
-    res.setViewData(viewData);
+    var primaryImageUrl = product.getImage("hi-res") ? encodeURI(product.getImage("hi-res").getAbsURL()) : "";
+    res.json({
+        primaryImageUrl: primaryImageUrl
+    });
+    next();
 });
 
 var URLUtils = require("dw/web/URLUtils");
