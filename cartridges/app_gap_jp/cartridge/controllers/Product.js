@@ -203,6 +203,20 @@ server.get("GetUpdatedChart", function (req, res, next) {
     next();
 });
 
+/**
+ * Get information for product primary image
+ * @param {string} product - Product from the API
+ * @returns {String} - primary image url
+ */
+server.get("GetPrimaryImage", function (req, res, next) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var product = ProductMgr.getProduct(req.querystring.pid);
+    var viewData = {
+        primaryImageUrl : product.getImage("hi-res") ? encodeURI(product.getImage("hi-res").getAbsURL()) : ""
+    };
+    res.setViewData(viewData);
+});
+
 var URLUtils = require("dw/web/URLUtils");
 
 function makeCanonical(target) {
