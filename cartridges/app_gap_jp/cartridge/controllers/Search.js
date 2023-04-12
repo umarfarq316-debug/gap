@@ -122,7 +122,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     } catch (e) {
         tzaAttributes.error = e.name + " - " + e.message;
     }
-
+    viewData.persistenceUrl = URLUtils.url("Search-Show");
     viewData.tzaAttributes = tzaAttributes;
     res.setViewData(viewData);    
     next();
