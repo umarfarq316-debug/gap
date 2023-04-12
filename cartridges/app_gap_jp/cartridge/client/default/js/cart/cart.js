@@ -1214,12 +1214,15 @@ module.exports = function () {
 
     $(".plus-btn").click(function () {
         var quantity = parseInt($("input[name='quantity']").val());
-
-        if (quantity < 5) {
-            $("input[name='quantity']").val(quantity + 1);
-            $("input[name='quantity']").change();
-            errorMessage.hide();
-        }
+        var stock = $(this).data("item-stock-level");  
+         
+        if (quantity < stock) {
+            if (quantity < 5) {
+                $("input[name='quantity']").val(quantity + 1);
+                $("input[name='quantity']").change();
+                errorMessage.hide();
+            } 
+        }   
     });
       
 
