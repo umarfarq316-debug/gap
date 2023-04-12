@@ -1,6 +1,6 @@
 <div class="quantity-form">
-    <label class="line-item-pricing-info quantity-label" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
-    <select class="form-control quantity custom-select"
+    <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
+    <select class="form-control quantity custom-select d-none"
         data-uuid="${lineItem.UUID}"
         data-pid="${lineItem.id}"
         data-action="${pdict.actionUrls.updateQuantityUrl}"
@@ -20,4 +20,24 @@
             </isif>
         </isloop>
     </select>
+
+    <div class="new-quantity">
+        <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
+            data-pid="${lineItem.id}"
+            data-action="${pdict.actionUrls.updateQuantityUrl}"
+            data-pre-select-qty="${lineItem.quantity}" type="button" name="button">
+            <i class="fa fa-minus"></i> -
+        </button>
+        <input  data-uuid="${lineItem.UUID}"
+            data-pid="${lineItem.id}"
+            data-action="${pdict.actionUrls.updateQuantityUrl}"
+            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" class="q-input" type="text" name="quantity" value="1" max="5">
+        <button data-uuid="${lineItem.UUID}"
+            data-pid="${lineItem.id}"
+            data-action="${pdict.actionUrls.updateQuantityUrl}"
+            data-pre-select-qty="${lineItem.quantity}"  class=" q-btn plus-btn" type="button" name="button">
+            <i class="fa fa-plus"></i> +
+        </button>
+    </div>
+    <span class="q-error-message" style="display: none">Maximum quantity should be 5.</span>
 </div>
