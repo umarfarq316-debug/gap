@@ -19,15 +19,21 @@ module.exports = {
             var target = $(this).attr("data-card");
             $(this).parents(".customer-card").addClass("d-none");
             $("#" + target).removeClass("d-none");
-            $(".ping-row #email").focus();
-            $(".ping-row #username").focus();
             $.spinner().stop();
+            // Get the offset top position of the div to scroll to
+            var scrollPos = $(".js-gap-oauth-form").offset().top;
+
+            // Animate the scroll to the div's position over 500 milliseconds
+            $("html, body").animate({ scrollTop: scrollPos }, 500);
         });
     }
 
-    
 };
-$(window).on("load", function () {
-    $(".ping-row #email").focus();
-    $(".ping-row #username").focus();
+
+$(document).ready(function () {
+    var scrollPos = $(".js-gap-oauth-form").offset().top;
+    // Animate the scroll to the div's position over 500 milliseconds
+    $("html, body").animate({ scrollTop: scrollPos }, 500);
 });
+
+
