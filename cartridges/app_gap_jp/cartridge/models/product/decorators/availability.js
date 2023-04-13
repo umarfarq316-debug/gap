@@ -18,7 +18,6 @@ module.exports = function (product, quantity, minOrderQuantity, availabilityMode
             let itemInStock = availabilityModel.inStock;
             let inventoryRecord = availabilityModel.inventoryRecord || {};
             let itemStockLevel = inventoryRecord.stockLevel || { value: 0 };
-            
             if (empty(thresholdQty) || thresholdQty === null) {
                 thresholdQty = preferences.getValueFromBrandSpecificJson("lowStockThreshold") || 0;
             }
