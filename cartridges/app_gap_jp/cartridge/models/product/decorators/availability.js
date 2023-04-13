@@ -25,6 +25,7 @@ module.exports = function (product, quantity, minOrderQuantity, availabilityMode
 
             return {
                 show: isVariant && itemInStock && itemStockLevel.value < thresholdQty,
+                message: Resource.msg("low.stock.warning", "product", null)
             };
         }
     });
