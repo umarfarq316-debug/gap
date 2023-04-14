@@ -212,7 +212,7 @@ server.get("GetPrimaryImage", function (req, res, next) {
     var ProductMgr = require("dw/catalog/ProductMgr");
     var product = ProductMgr.getProduct(req.querystring.pid);
     var primaryImageUrl = product.getImage("hi-res") ? encodeURI(product.getImage("hi-res").getAbsURL()) : "";
-    res.json({
+    res.render("product/components/primaryImage", {
         primaryImageUrl: primaryImageUrl
     });
     next();
