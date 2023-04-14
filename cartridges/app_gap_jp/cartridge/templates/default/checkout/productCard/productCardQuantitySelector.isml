@@ -25,17 +25,17 @@
         <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
             data-pid="${lineItem.id}"
             data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  type="button" name="button">
+            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
             <i class="fa fa-minus"></i> -
         </button>
         <input  data-uuid="${lineItem.UUID}"
             data-pid="${lineItem.id}"
             data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" class="q-input" type="text" name="quantity" value="1" max="5">
+            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="1" max="5">
         <button data-uuid="${lineItem.UUID}"
             data-pid="${lineItem.id}"
             data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"   class=" q-btn plus-btn" type="button" name="button">
+            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  class=" q-btn plus-btn" type="button" name="button">
             <i class="fa fa-plus"></i> +
         </button>
     </div>

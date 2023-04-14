@@ -1134,14 +1134,15 @@ module.exports = function () {
     //  new quantity code change with - and + 
 
     var errorMessage = $(".q-error-message");
+    
 
     // Add input event handler to quantity input
     $("input[name='quantity']").on("input", function () {
         var quantity = parseInt($(this).val());
-
-        if (quantity > 5) { 
+        var maxValue = parseInt($(this).data("max-quantity"));
+        if (quantity > maxValue) { 
             errorMessage.show();
-            $(this).val(5);
+            $(this).val(maxValue);
         } else {
             errorMessage.hide();
         }
@@ -1205,19 +1206,22 @@ module.exports = function () {
     
     $(".minus-btn").click(function () {
         var quantity = parseInt($("input[name='quantity']").val());
+        var minValue = parseInt($(this).data("min-quantity"));
 
-        if (quantity > 1) {
+        if (quantity > minValue) {
             $("input[name='quantity']").val(quantity - 1);
             $("input[name='quantity']").change();
+            errorMessage.hide();
         }
     });
 
     $(".plus-btn").click(function () {
         var quantity = parseInt($("input[name='quantity']").val());
         var stock = $(this).data("item-stock-level");  
-         
+        var maxValue = parseInt($(this).data("max-quantity"));
+
         if (quantity < stock) {
-            if (quantity < 5) {
+            if (quantity < maxValue) {
                 $("input[name='quantity']").val(quantity + 1);
                 $("input[name='quantity']").change();
                 errorMessage.hide();
