@@ -39,5 +39,5 @@
             <i class="fa fa-plus"></i> +
         </button>
     </div>
-    <span class="q-error-message" style="display: none">Maximum quantity should be 5.</span>
+    <span class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </span>
 </div>
