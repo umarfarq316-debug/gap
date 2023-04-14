@@ -20,7 +20,18 @@ module.exports = {
             $(this).parents(".customer-card").addClass("d-none");
             $("#" + target).removeClass("d-none");
             $.spinner().stop();
+            // Get the offset top position of the div to scroll to
+            var scrollPos = $(".checkout-container .customer-section").offset().top;
+
+            // Animate the scroll to the div's position over 500 milliseconds
+            $("html, body").animate({ scrollTop: scrollPos }, 500);
         });
     }
 
 };
+
+$(document).ready(function () {
+    var scrollPos = $(".checkout-container .customer-section").offset().top;
+    // Animate the scroll to the div's position over 500 milliseconds
+    $("html, body").animate({ scrollTop: scrollPos }, 500);
+});

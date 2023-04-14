@@ -1130,7 +1130,6 @@ module.exports = function () {
         });
     });
 
-    
     //  new quantity code change with - and + 
 
     var errorMessage = $(".q-error-message");
@@ -1228,7 +1227,6 @@ module.exports = function () {
             } 
         }   
     });
-      
-
+  
     base.addToCart();
 };

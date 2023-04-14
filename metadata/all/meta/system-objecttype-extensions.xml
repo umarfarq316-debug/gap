@@ -384,6 +384,20 @@
             <attribute-definition attribute-id="thumbnail"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="firstGridBannerEndTime">
+                <display-name xml:lang="x-default">First Grid Banner Schedule End Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstGridBannerStartTime">
+                <display-name xml:lang="x-default">First Grid Banner Schedule Start Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="alternativeUrl">
                 <display-name xml:lang="x-default">Alternative URL</display-name>
                 <description xml:lang="x-default">Renders an alternative URL in main navigation. Uses Commerce Cloud content url notation. For example: $url('Account-Show')$ or normal URL http://xchange.demandware.com</description>
@@ -492,6 +506,20 @@
             <attribute-definition attribute-id="isSaleCategory">
                 <display-name xml:lang="x-default">Is it a sale category</display-name>
                 <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastGridBannerEndTime">
+                <display-name xml:lang="x-default">Last Grid Banner Schedule End Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastGridBannerStartTime">
+                <display-name xml:lang="x-default">Last Grid Banner Schedule Start Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
@@ -804,6 +832,8 @@
                 <attribute attribute-id="productGridBannerCtaText"/>
                 <attribute attribute-id="productGridBannerOverlayText"/>
                 <attribute attribute-id="productGridBannerImageUrl"/>
+                <attribute attribute-id="firstGridBannerStartTime"/>
+                <attribute attribute-id="firstGridBannerEndTime"/>
             </attribute-group>
             <attribute-group group-id="lastProductGridBannerConfigs">
                 <display-name xml:lang="x-default">Last Product Grid Banner Configuration</display-name>
@@ -813,6 +843,8 @@
                 <attribute attribute-id="productGridBannerCtaLink2"/>
                 <attribute attribute-id="productGridBannerCtaText2"/>
                 <attribute attribute-id="productGridBannerImageUrl2"/>
+                <attribute attribute-id="lastGridBannerStartTime"/>
+                <attribute attribute-id="lastGridBannerEndTime"/>
             </attribute-group>
             <attribute-group group-id="productGridBannerConfigs">
                 <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
@@ -6807,6 +6839,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="recommendationConfig">
+                <display-name xml:lang="x-default">Recommendation Widget Config</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6842,6 +6880,7 @@
                 <attribute attribute-id="OrderTypeList"/>
                 <attribute attribute-id="eligibleReturnLocationCode"/>
                 <attribute attribute-id="defaultSortingRuleID"/>
+                <attribute attribute-id="recommendationConfig"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">

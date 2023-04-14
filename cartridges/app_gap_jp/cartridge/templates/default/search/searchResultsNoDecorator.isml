@@ -124,9 +124,16 @@
         </div>
     </div>
     <isif condition="${pdict.productSearch.productIds.length > 0}">
+        <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+        <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
         <isif condition="${!pdict.productSearch.isCategorySearch && require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
             <iscomment> Product carousel on search result page for GAP only </iscomment>
-            <isslot id="search-results-recommendations-gap" description="Product carousel on search result page" context="global" />
+            <isif condition="${recommendationConfig.searchresult > 0}">
+                <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
+                <isif condition="${recommendationConfig.searchresult === 2}">
+                    <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                </isif>
+            </isif>
         </isif>
     </isif>
 </div>
