@@ -1,3 +1,5 @@
+<isset name="quantity" value="${pdict.quantityTotal > thresholdQty ? thresholdQty + "+" : pdict.quantityTotal}" scope="page" />
+<isset name="miniCart" value="${true}" scope="page" />
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
@@ -18,12 +20,55 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />
-                            </a>
-                            <a class="continue-shopping" href="" data-bs-dismiss="modal">
-                                <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
-                            </a>
+                            <div class="added-prod-details">
+                                <div class="product-summary">
+                                    <isloop items="${pdict.items}" var="lineItem">
+                                        <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                            <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                                <div class="card-body">
+                                                    <isinclude template="checkout/productCard/bonusProductCard" />
+                                                </div>
+                                            </div>
+                                        <iselse>
+                                            <div class="card uuid-${lineItem.UUID}">
+                                                <div class="card-body">
+                                                    <isif condition="${lineItem.noProduct === true}">
+                                                        <isinclude template="checkout/productCard/uncategorizedProductCard" />
+                                                    <iselse>
+                                                        <isinclude template="checkout/productCard/productCard" />
+                                                    </isif>
+                                                </div>
+                                            </div>
+                                        </isif>
+                                    </isloop>
+
+                                    <isset name="tealiumHelper" value="${require("*/cartridge/scripts/helpers/tealiumHelper")}" scope="page" />
+
+                                    <isif condition="${pdict.raw}">
+                                        <input type="hidden" name="tealium-cart-data" value="${JSON.stringify(tealiumHelper.getMinicartLineItemsData(pdict.raw))}">
+                                    </isif>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-bottom row">
+                            <div class="col-sm-6 bottom-buttons">
+                                <div class="totals text-left">
+                                    <isprint value="${Resource.msg('label.total.tax.included','cart',null)}" encoding="off" />
+                                </div>
+                                <a class="continue-shopping " href="" data-bs-dismiss="modal">
+                                    <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
+                                </a>
+                            </div>
+                            
+                            <div class="col-sm-6 bottom-buttons">
+                                <div class="text-right"> 
+                                    <p class="text-right grand-total ">  <span class="bolded">12022</span></p>
+                                </div>
+                                <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
+                                    <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" /> (<isprint value="${quantity}" formatter="##" />)
+                                </a>
+                            </div>
+                            
                         </div>
                     </div>
                 </div>
