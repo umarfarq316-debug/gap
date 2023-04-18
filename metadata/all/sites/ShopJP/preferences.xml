@@ -816,10 +816,12 @@
             <preference preference-id="fullStoryScriptEnabled">false</preference>
             <preference preference-id="displayFreeShippingInfo">{
                 "gap": {
-                    "enabled": true
+                    "enabled": true,
+                    "showSliderImage":true
                 },
                 "br": {
-                    "enabled": true
+                    "enabled": true,
+                    "showSliderImage":true
                 }
             }</preference>
             <preference preference-id="OrderTypeList">SALES,RETURN</preference>

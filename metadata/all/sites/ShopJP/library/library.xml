@@ -13018,6 +13018,16 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p data-pm-slice="1 1 []"&gt;以下の「注文を確定する」ボタンをクリックすることで、&lt;a href="https://www.gapinc.com/ja-jp/policy/terms-of-use" target="-blank"&gt;利用規約&lt;/a&gt; および &lt;a href="https://www.gapinc.com/ja-jp/consumer-privacy-policy" target="_blank"&gt;プライバシーポリシー&lt;/a&gt; を読み、理解し、同意します。&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="free-shipping-slider-icon-info">
+        <display-name xml:lang="x-default">Free shipping slider icon details</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Free shipping slider icon details TBU</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">送料無料のスライダー アイコンの詳細 TBU</custom-attribute>
+        </custom-attributes>
+    </content>
     <content content-id="password-guidelines">
         <display-name xml:lang="x-default">password-guidelines</display-name>
         <description xml:lang="x-default">Password guidelines</description>

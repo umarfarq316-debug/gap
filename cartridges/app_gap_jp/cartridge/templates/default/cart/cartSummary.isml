@@ -22,17 +22,23 @@
                     <p class="shipping-text">
                         <isprint value="${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}" encoding="on" />
                     </p>
-                </div>
-                <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
-                    <div class="result-error-show d-none">
-                        <isprint value="${Resource.msgf("remaining.amount.message.currency", "cart", null)}"/><span class="result-error d-none"></span><isprint value="${Resource.msgf("remaining.amount.remaining.message", "cart", null)}"/>
-                    </div>
-                    <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
-                        <p class="qualified-text">
-                            <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
-                        </p>
+                    <isif condition="${pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.showSliderImage}">
+                        <div class="slider-img">
+                             Image TBU
+                        </div>
+                        <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
+                            <div class="slider-info">
+                                <p class="qualified-text">
+                                    <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
+                                </p>
+                                <div class="shipping-info">
+                                    <iscontentasset aid="free-shipping-slider-icon-info" />
+                                </div>
+                            </div>
+                        </isif>
                     </isif>
                 </div>
+                
             </div>
             <hr class="line-header-divider">
         </isif>
