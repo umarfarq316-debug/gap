@@ -31,7 +31,9 @@ module.exports = {
 };
 
 $(document).ready(function () {
-    var scrollPos = $(".checkout-container .customer-section").offset().top;
-    // Animate the scroll to the div's position over 500 milliseconds
-    $("html, body").animate({ scrollTop: scrollPos }, 500);
+    if ($(".checkout-container .customer-section").length > 0) {
+        var scrollPos = $(".checkout-container .customer-section").offset().top;
+        // Animate the scroll to the div's position over 500 milliseconds
+        $("html, body").animate({ scrollTop: scrollPos }, 500);
+    }
 });
