@@ -53,7 +53,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     var viewData = res.getViewData();
 
     viewData.apiProductSearch = result.apiProductSearch;
-    viewData.persistenceUrl = URLUtils.url("Search-Show");
+    viewData.persistenceUrl = URLUtils.url("Search-Show", "cgid", req.querystring.cgid);
 
     viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
     // plpSubCategoryModel while showing plpProductTiles
@@ -122,7 +122,8 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     } catch (e) {
         tzaAttributes.error = e.name + " - " + e.message;
     }
-    viewData.persistenceUrl = URLUtils.url("Search-Show");
+    viewData.persistenceUrl = viewData.canonicalUrl;
+
     viewData.tzaAttributes = tzaAttributes;
     res.setViewData(viewData);    
     next();

@@ -11,6 +11,16 @@ var lazyInstance = new LazyLoad({
 var throttle = require("lodash/throttle");
 
 /**
+ * Extracts the parameters from a given URL
+ * @param {string} url - the URL to extract parameters from
+ * @returns {string} - the parameters from the given URL
+ */
+function urlParams(url) {
+    var params = url.substring(url.indexOf("&") + 1);
+    return params;
+}
+
+/**
  * Update DOM elements with Ajax results
  *
  * @param {Object} $results - jQuery DOM element
@@ -144,7 +154,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             showOrHideResetLink($url, plpResetLink);
             parseResults(response, updateRefinementBarOnly);
             initPriceFilterSlider();
-            var params = $url.split("?")[1];
+            var params = urlParams($url);
             var persistenceurl = $(".persistence-link").data("persistenceurl");
             window.router.update({url: persistenceurl + "?" + params});
             $(attributeId).parent("button").focus();
@@ -515,7 +525,7 @@ Object.assign(search, {
         // Handle sort order menu selection
         $(".container").on("change", "[name=sort-order]", function (e) {
             e.preventDefault();
-
+            e.stopPropagation();
             $.spinner().start();
             $(this).trigger("search:sort", this.value);
             var updateUrl = this.value;
@@ -527,7 +537,7 @@ Object.assign(search, {
                     showOrHideResetLink(updateUrl, true);
                     parseResults(response, false);
                     initPriceFilterSlider();
-                    var params = updateUrl.split("?")[1];
+                    var params = urlParams(updateUrl);
                     var persistenceUrl = $(".persistence-link").data("persistenceurl");
                     if (persistenceUrl != null) {
                         window.router.update({url: persistenceUrl + "?" + params });
