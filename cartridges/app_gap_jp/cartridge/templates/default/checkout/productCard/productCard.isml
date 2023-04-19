@@ -82,14 +82,6 @@
                 <isif condition="${lineItem.productType === 'bundle' && ((pdict.order && !pdict.order.orderStatus) || miniCart)}">
                     <isinclude template="cart/productCard/cartProductCardAvailability" />
                 </isif>
-                <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
-                    <div class="line-item-price-info attribute-name label-saving-cart-${lineItem.UUID}">
-                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
-                    </div>
-                    <div class="fw-bold text-color-red saving-amount gross-saving-cart-${lineItem.UUID}">
-                        <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
-                    </div>
-                </div>
         </isif>
     </div>
 
@@ -104,7 +96,16 @@
                 </isif>
             </div>
             <!--- line item total price --->
+            
             <div class="line-item-total-price">
+                <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
+                    <div class="line-item-price-info attribute-name discount-text label-saving-cart-${lineItem.UUID}">
+                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" /> :
+                    </div>
+                    <div class="fw-bold text-color-red saving-amount gross-saving-cart-${lineItem.UUID}">
+                        <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
+                    </div>
+                </div>
                 <div class="item-total-${lineItem.UUID} price">
                     <isinclude template="checkout/productCard/productCardProductTotalPrice" />
                 </div>
