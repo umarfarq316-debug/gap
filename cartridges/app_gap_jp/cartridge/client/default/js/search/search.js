@@ -105,9 +105,6 @@ function showOrHideResetLink(selectedUrl, plpResetLink) {
 
     $.ajax({
         url: $resetButton.data("reset") + "?" + selectedQueryParams,
-        data: {
-            resetUrl: resetLink,
-        },
         method: "GET",
         success: function (res) {
             //Updates the DOM with new reset button content & sets the original reset link url to the reset button
