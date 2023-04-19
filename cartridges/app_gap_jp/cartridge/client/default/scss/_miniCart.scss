@@ -75,8 +75,9 @@
                 .line-item-total-price-label {
                     margin: rem-calc(0 50 0 30);
                     font-weight: 400;
-                    font-size: rem-calc(9);
+                    font-size: rem-calc(12);
                     line-height: rem-calc(12);
+                    color: $davy;
                 }
             }
         }
@@ -251,6 +252,28 @@
             padding: rem-calc(4 0);
         }
     }
+  
+    .discount-text {
+        margin: 0 7rem 0 1rem;
+        color: $davy;
+    }
+    .saving-amount {
+        font-size: rem-calc(16);
+    }
+
+    .order-discount {
+        .label-name {
+            color: $davy;
+        }
+        .promo-summary-value {
+            font-size: rem-calc(16);
+            justify-content: flex-end;
+        }
+    }
+    .order-level-callout {
+        font-size: rem-calc(16);
+        color: $davy;
+  }
     .new-quantity {
         display: none;
     }

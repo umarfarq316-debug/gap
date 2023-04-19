@@ -33,6 +33,28 @@
                 <input type="hidden" name="tealium-cart-data" value="${JSON.stringify(tealiumHelper.getMinicartLineItemsData(pdict.raw))}">
             </isif>
         </div>
+        <!--- Order Discount --->
+        <div class="card order-level-promo <isif condition="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
+            <div class="card-body">
+                <div class="row order-discount">
+                    <div class="col-8 promo-summary">
+                        <p class="label-name">
+                            <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on" />
+                        </p>
+                    </div>
+
+                    <div class="col-4 text-color-red promo-summary-value">
+                        <p class="text-right order-discount-total fw-bold">
+                            <isprint value="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" />
+                        </p>
+                    </div>
+                </div>
+                <div class="order-level-callout my-1">
+                    <isinclude template="cart/components/orderLevelCallout" />
+                </div>
+            </div>
+        </div>
+        
     </div>
 
     <div class="minicart-footer">
