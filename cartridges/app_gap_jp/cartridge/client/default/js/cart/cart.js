@@ -1130,5 +1130,106 @@ module.exports = function () {
         });
     });
 
+    //  new quantity code change with - and + 
+
+    
+    
+
+    // Add input event handler to quantity input
+    $("input[name='quantity']").on("input", function () {
+        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var quantity = parseInt($(this).val());
+        var maxValue = parseInt($(this).data("max-quantity"));
+        if (quantity > maxValue) { 
+            errorMessage.show();
+            $(this).val(maxValue);
+        } else {
+            errorMessage.hide();
+        }
+
+
+    });
+
+    $(".minus-btn, .plus-btn, input[name='quantity']").change(function () {
+        var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
+    
+        var preSelectQty = $(this).data("pre-select-qty");
+         
+        var productID = $(this).data("pid");
+        var url = $(this).data("action");
+        var uuid = $(this).data("uuid");
+
+        var urlParams = {
+            pid: productID,
+            quantity: quantity,
+            uuid: uuid
+        };
+        url = appendToUrl(url, urlParams);
+
+        $(this).parents(".card").spinner().start();
+
+        $("body").trigger("cart:beforeUpdate");
+
+        $.ajax({
+            url: url,
+            type: "get",
+            context: this,
+            dataType: "json",
+            success: function (data) {
+                $(".quantity[data-uuid='" + uuid + "']").val(quantity);
+                $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
+                updateCartTotals(data);
+                updateApproachingDiscounts(data.approachingDiscounts);
+                updateAvailability(data, uuid);
+                validateBasket(data);
+                updatePromoCallOutMessage(data);
+                $(this).data("pre-select-qty", quantity);
+
+                $("body").trigger("cart:update", data);
+
+                $.spinner().stop();
+                if ($(this).parents(".product-info").hasClass("bonus-product-line-item") && $(".cart-page").length) {
+                    location.reload();
+                }
+            },
+            error: function (err) {
+                if (err.responseJSON.redirectUrl) {
+                    window.location.href = err.responseJSON.redirectUrl;
+                } else {
+                    createErrorNotification(err.responseJSON.errorMessage);
+                    $(this).val(parseInt(preSelectQty, 10));
+                    $.spinner().stop();
+                }
+            }
+        });
+    });
+    
+    $(".minus-btn").on("click", function () {
+        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
+        var minValue = parseInt($(this).data("min-quantity"));
+
+        if (quantity > minValue) {
+            $(this).parent().find("input[name='quantity']").val(quantity - 1);
+            $(this).parent().find("input[name='quantity']").change();
+            errorMessage.hide();
+        }
+    });
+
+    $(".plus-btn").on("click", function () {
+        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
+        var stock = $(this).data("item-stock-level");  
+        var maxValue = parseInt($(this).data("max-quantity"));
+
+        if (quantity < stock) {
+            if (quantity < maxValue) {
+                $(this).parent().find("input[name='quantity']").val(quantity + 1);
+                $(this).parent().find("input[name='quantity']").change();
+                errorMessage.hide();
+            } 
+        }   
+    });
+  
     base.addToCart();
 };

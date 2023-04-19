@@ -252,6 +252,7 @@
             padding: rem-calc(4 0);
         }
     }
+  
     .discount-text {
         margin: 0 7rem 0 1rem;
         color: $davy;
@@ -272,6 +273,9 @@
     .order-level-callout {
         font-size: rem-calc(16);
         color: $davy;
+  }
+    .new-quantity {
+        display: none;
     }
 }
 
