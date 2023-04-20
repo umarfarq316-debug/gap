@@ -1132,11 +1132,12 @@ module.exports = function () {
 
     //  new quantity code change with - and + 
 
-    var errorMessage = $(".q-error-message");
+    
     
 
     // Add input event handler to quantity input
     $("input[name='quantity']").on("input", function () {
+        var errorMessage = $(this).parent().siblings(".q-error-message");
         var quantity = parseInt($(this).val());
         var maxValue = parseInt($(this).data("max-quantity"));
         if (quantity > maxValue) { 
@@ -1150,7 +1151,7 @@ module.exports = function () {
     });
 
     $(".minus-btn, .plus-btn, input[name='quantity']").change(function () {
-        var quantity = parseInt($("input[name='quantity']").val());
+        var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
     
         var preSelectQty = $(this).data("pre-select-qty");
          
@@ -1203,26 +1204,28 @@ module.exports = function () {
         });
     });
     
-    $(".minus-btn").click(function () {
-        var quantity = parseInt($("input[name='quantity']").val());
+    $(".minus-btn").on("click", function () {
+        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var minValue = parseInt($(this).data("min-quantity"));
 
         if (quantity > minValue) {
-            $("input[name='quantity']").val(quantity - 1);
-            $("input[name='quantity']").change();
+            $(this).parent().find("input[name='quantity']").val(quantity - 1);
+            $(this).parent().find("input[name='quantity']").change();
             errorMessage.hide();
         }
     });
 
-    $(".plus-btn").click(function () {
-        var quantity = parseInt($("input[name='quantity']").val());
+    $(".plus-btn").on("click", function () {
+        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var stock = $(this).data("item-stock-level");  
         var maxValue = parseInt($(this).data("max-quantity"));
 
         if (quantity < stock) {
             if (quantity < maxValue) {
-                $("input[name='quantity']").val(quantity + 1);
-                $("input[name='quantity']").change();
+                $(this).parent().find("input[name='quantity']").val(quantity + 1);
+                $(this).parent().find("input[name='quantity']").change();
                 errorMessage.hide();
             } 
         }   

@@ -843,6 +843,11 @@
                     "frameborder": 0
                 }
             }</preference>
+            <preference preference-id="recommendationConfig">{
+                "cart" : 2,
+                "noresult" : 2,
+                "searchresult" : 2
+            }</preference>
         </development>
         <staging/>
         <production/>
