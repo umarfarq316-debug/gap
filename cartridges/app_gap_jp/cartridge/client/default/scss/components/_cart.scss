@@ -570,6 +570,29 @@
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
                     margin-bottom: 0;
+                    margin-top: rem-calc(8);
+                    text-align: center;
+                    position: relative;
+                    
+                    .svg-icon {
+                        vertical-align: middle;
+                    }
+                    &:hover {
+                        .icon-hover-info {
+                            display: block;
+                        }
+                    }
+                    .icon-hover-info {
+                        position: absolute;
+                        left: 0;
+                        padding: rem-calc(10);
+                        border-radius: rem-calc(3);
+                        background: #373636;
+                        color: #fff;
+                        width: 100%;
+                        font-size: rem-calc(9);
+                        text-align: left;
+                    }
                 }
             }
 
@@ -1272,4 +1295,23 @@
     color: #970707;
   }
 
-  
+.free-shippping {
+    .slider {
+        width: 100%;
+        height: 10px;
+        background-color: #ccc;
+        position: relative;
+        margin-top: 10px;
+        .slider-bar {
+            height: 100%;
+            background-color: $prussian-blue;
+            position: absolute;
+            left: 0;
+            top: 0;
+            border-radius: 5px;
+        }
+    }
+    .icon-hover-info {
+        display: none;
+    }
+}

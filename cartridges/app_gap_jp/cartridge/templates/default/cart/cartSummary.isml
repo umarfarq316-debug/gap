@@ -23,16 +23,37 @@
                         <isprint value="${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}" encoding="on" />
                     </p>
                 </div>
-                <div class="shipping-qualified" shippingCost="${freeShippingAmount}">
-                    <div class="result-error-show d-none">
-                        <isprint value="${Resource.msgf("remaining.amount.message.currency", "cart", null)}"/><span class="result-error d-none"></span><isprint value="${Resource.msgf("remaining.amount.remaining.message", "cart", null)}"/>
-                    </div>
-                    <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
-                        <p class="qualified-text">
-                            <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
-                        </p>
+                <div class="free-shippping">
+                    <isif condition="${pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.showSliderImage}">
+                        
+                        <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
+                        
+                            <div class="slider-img">
+                                <div class="shipping-info">
+                                    <span class="total_price d-none ">${merchandizeTotalPrice }</span>
+                                    <span class="free_shipping_thershold d-none">${freeShippingAmount }</span>
+                                    <span class="remaining_amount d-none">${freeShippingAmount-merchandizeTotalPrice}</span>
+                                    <div class="slider">
+                                        <div class="slider-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slider-info">
+                                <div class="qualified-text">
+                                    <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
+                                    <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
+                                        <isinlinesvg svg_src="icon-info-1" svg_width="16" />
+                                    </span>
+                                    <div class="icon-hover-info">
+                                            <iscontentasset aid="free-shipping-slider-icon-info" />
+                                        </div>
+                                </div>
+                            </div>
+
+                        </isif>
                     </isif>
                 </div>
+                
             </div>
             <hr class="line-header-divider">
         </isif>
