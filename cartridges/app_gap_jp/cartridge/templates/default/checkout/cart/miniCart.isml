@@ -49,9 +49,6 @@
                         </p>
                     </div>
                 </div>
-                <div class="order-level-callout my-1">
-                    <isinclude template="cart/components/orderLevelCallout" />
-                </div>
             </div>
         </div>
         
