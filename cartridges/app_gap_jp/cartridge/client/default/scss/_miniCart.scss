@@ -61,23 +61,25 @@
 
         .item-details,
         .line-item-total-price {
-            width: 64%;
+             
             padding-left: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-
+             
+            .total-promotion-price-item {
+                display: table !important;
+                width: rem-calc(200);
+                margin-bottom: rem-calc(4);
+            }
             .price {
-                display: flex;
-                align-items: center;
-                float: right;
+                display: table;
+                width: rem-calc(200);
 
                 .line-item-total-price-label {
-                    margin: rem-calc(0 50 0 30);
                     font-weight: 400;
                     font-size: rem-calc(12);
                     line-height: rem-calc(12);
                     color: $davy;
+                    width: 80px;
+                    display: table-cell;
                 }
             }
         }
@@ -123,7 +125,7 @@
     }
 
     .quantity-label {
-        display: none;
+        display: none !important;
         font-size: 0.813em;
     }
 
@@ -238,6 +240,7 @@
         font-weight: 500;
         font-size: rem-calc(16);
         line-height: rem-calc(22);
+        text-align: right;
     }
 
     .promo-list {
@@ -254,16 +257,21 @@
     }
   
     .discount-text {
-        margin: 0 7rem 0 1rem;
         color: $davy;
+        width: 80px;
+        display: table-cell;
     }
     .saving-amount {
         font-size: rem-calc(16);
+        display: table-cell;
+        text-align: right;
     }
 
     .order-discount {
+        display: flex;
         .label-name {
             color: $davy;
+            font-size: rem-calc(16);
         }
         .promo-summary-value {
             font-size: rem-calc(16);

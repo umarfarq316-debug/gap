@@ -36,7 +36,7 @@
         <!--- Order Discount --->
         <div class="card order-level-promo <isif condition="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
             <div class="card-body">
-                <div class="row order-discount">
+                <div class="order-discount">
                     <div class="col-8 promo-summary">
                         <p class="label-name">
                             <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on" />
