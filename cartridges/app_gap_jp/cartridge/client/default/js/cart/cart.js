@@ -498,7 +498,7 @@ module.exports = function () {
         $(this).parents(".card").spinner().start();
 
         $("body").trigger("cart:beforeUpdate");
-
+        var freeShippingVal1= $(".free_shipping_thershold").text();
         $.ajax({
             url: url,
             type: "get",
@@ -520,6 +520,16 @@ module.exports = function () {
                 if ($(this).parents(".product-info").hasClass("bonus-product-line-item") && $(".cart-page").length) {
                     location.reload();
                 }
+                
+                $(".total_price").text(data.totals.grandTotal);
+                 
+                var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                var grandTotal = data.totals.grandTotal;
+                var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                 
+
+
+                changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum);
             },
             error: function (err) {
                 if (err.responseJSON.redirectUrl) {
@@ -1231,19 +1241,32 @@ module.exports = function () {
         }   
     });
 
+    
     //  code for freeshipping thershold slider bar -PTJE-843
-    const freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
-    const totalPrice = parseInt($(".total_price").text()); 
 
-    // Calculate the remaining amount and percentage for free shipping
-    const remainingAmount = freeShippingThreshold - totalPrice;
-    const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
+    var changeSliderBar = function (freeShippingThreshold, totalPrice) {
+        
+        // Calculate the remaining amount and percentage for free shipping
+        const remainingAmount = freeShippingThreshold - totalPrice;
+        const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
 
-    // Display the remaining percentage
-    console.log(remainingPercentage.toFixed(0) + "%");
+        // Display the remaining percentage
 
-    var sliderBarWidth = parseInt(100 - remainingPercentage);
-    $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+        var sliderBarWidth = parseInt(100 - remainingPercentage);
+        if (sliderBarWidth > 100) {
+            $(".slider-bar").css("width", "100%");
+            $(".qualified-text").hide();
+        } else {
+            $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+            $(".qualified-text").show();
+        }
+        
+    };
+
+    var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
+    var totalPrice = parseInt($(".total_price").text()); 
+
+    changeSliderBar(freeShippingThreshold, totalPrice);
     
   
     base.addToCart();
