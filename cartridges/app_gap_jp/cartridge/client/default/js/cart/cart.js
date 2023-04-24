@@ -968,7 +968,6 @@ module.exports = function () {
         var parseShippingValue = parseInt(shippingValue, 10);
         var formatedValue;
 
-        $(".qualified-text").hide();
         $(".result-error").empty();
         $(".result-error, .result-error-show").addClass("d-none");
 
@@ -1063,7 +1062,7 @@ module.exports = function () {
         $("body > .modal-backdrop").remove();
         $.spinner().start();
         $("body").trigger("cart:beforeUpdate");
-
+        var freeShippingVal1= $(".free_shipping_thershold").text();
         $.ajax({
             url: url,
             type: "get",
@@ -1116,6 +1115,11 @@ module.exports = function () {
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
                     updatePromoCallOutMessage(data.basket);
+                    $(".total_price").text(data.basket.totals.grandTotal);
+                    var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                    var grandTotal = data.basket.totals.grandTotal;
+                    var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                    changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum);
                 }
 
                 if (isSaveLater) {
@@ -1245,7 +1249,7 @@ module.exports = function () {
     //  code for freeshipping thershold slider bar -PTJE-843
 
     var changeSliderBar = function (freeShippingThreshold, totalPrice) {
-        
+            
         // Calculate the remaining amount and percentage for free shipping
         const remainingAmount = freeShippingThreshold - totalPrice;
         const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
@@ -1260,14 +1264,16 @@ module.exports = function () {
             $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
             $(".qualified-text").show();
         }
-        
+        if (totalPrice < freeShippingThreshold) {
+            $(".remaining_amount").show();
+        }
     };
 
     var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
     var totalPrice = parseInt($(".total_price").text()); 
 
     changeSliderBar(freeShippingThreshold, totalPrice);
-    
+
   
     base.addToCart();
 };

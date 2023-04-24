@@ -36,7 +36,7 @@
                             </div>
                         </div>
                         <div class="qualified-text">
-                            <isif condition="${merchandizeTotalPrice < freeShippingAmount}">
+                            <div class="remaining_amount">
                                 <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
                                 <isif condition="${pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.showSliderImage}">
                                     <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
@@ -46,7 +46,7 @@
                                 <div class="icon-hover-info">
                                     <iscontentasset aid="free-shipping-slider-icon-info" />
                                 </div>
-                            </isif>
+                            </div>
                         </div>
                     </div>
                 </div>
