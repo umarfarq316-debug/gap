@@ -22,6 +22,26 @@
                         <div class="modal-body">
                             <div class="added-prod-details">
                                 <div class="product-summary">
+                                    <div class="image">
+                                        <img src="" class="prod-url" alt="ProdURL" height="150px" width="150px" />
+                                    </div>
+                                    <div class="name">
+                                        <h6 class="prod-name"></h6>
+                                    </div>
+                                    <div class="color">
+                                        <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                                        <span class="prod-color"></span>                          
+                                    </div>                                    
+                                    <div class="size">
+                                        <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:<span class="prod-size"></span>
+                                    <div class="quantity">
+                                        <isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:<span class="prod-quantity"></span>
+                                    </div>
+                                    <div class="price">
+                                        <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:<span class="prod-price"></span> 
+                                        <span class="prod-listPrice"></span>
+                                    </div>                                    
+                                    <isslot id="popupmodal" context="global" description="Recommendation" />                                    
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
@@ -61,14 +81,13 @@
                             </div>
                             
                             <div class="col-sm-6 bottom-buttons">
-                                <div class="text-right"> 
-                                    <p class="text-right grand-total ">  <span class="bolded">12022</span></p>
+                                <div class="text-right">
+                                    <p class="text-right grand-total ">  <span class="prod-grandTotal"></span></p>
                                 </div>
                                 <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
                                     <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" /> (<isprint value="${quantity}" formatter="##" />)
                                 </a>
                             </div>
-                            
                         </div>
                     </div>
                 </div>

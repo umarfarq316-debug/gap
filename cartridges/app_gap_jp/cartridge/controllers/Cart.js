@@ -183,11 +183,24 @@ server.append("AddProduct", function (req, res, next) {
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var isSaveLater = req.form.isSaveLater ;
     var Resource = require("dw/web/Resource");
-
+    var Money = require("dw/value/Money");
+    var formatMoney = require("dw/util/StringUtils").formatMoney;
+    
+    var tealiumProduct = tealiumHelper.getProductData(req);
+    var totalPrice = (tealiumProduct.productQty * tealiumProduct.price.sales.value);
+    var price = new Money(totalPrice, session.currency.currencyCode);
+    var formatPrice = formatMoney(price);
     var viewData = res.getViewData();
-    viewData.tealiumProduct = tealiumHelper.getProductData(req);
+    viewData.tealiumProduct = tealiumProduct;
     viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
-
+    viewData.prodName = tealiumProduct.productName ? tealiumProduct.productName : "";
+    viewData.prodColor = tealiumProduct.variationAttributes[0].values[0] ? tealiumProduct.variationAttributes[0].values[0].displayValue : "";
+    viewData.prodSize = tealiumProduct.sizeWithLengthAttribute ? tealiumProduct.sizeWithLengthAttribute : "";
+    viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
+    viewData.prodPrice = tealiumProduct.price.sales ? tealiumProduct.price.sales.formatted : "";
+    viewData.grandTotal = formatPrice ? formatPrice : "";
+    viewData.prodListPrice = tealiumProduct.list ? tealiumProduct.list.formatted : "";
+    viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     res.setViewData(viewData);
 
     if (isSaveLater == "true") {

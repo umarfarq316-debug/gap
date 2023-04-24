@@ -811,7 +811,17 @@ module.exports = {
 
                             $("body").trigger("product:afterAddToCart", data);
                         }
-
+                        if (data.prodName && data.prodColor) {
+                            $(".prod-name").text(data.prodName);
+                            $(".prod-color").text(data.prodColor);
+                            $(".prod-size").text(data.prodSize);
+                            $(".prod-quantity").text(data.prodQty);
+                            $(".prod-price").text(data.prodPrice);
+                            $(".prod-listPrice").text(data.prodListPrice);
+                            $(".prod-grandTotal").text(data.grandTotal);
+                            $(".prod-url").attr("src", data.imageUrl);
+                        }
+                        
                         $(".add-to-cart-modal").trigger("click");
                     },
                     error: function () {
