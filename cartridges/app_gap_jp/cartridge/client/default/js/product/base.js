@@ -811,15 +811,15 @@ module.exports = {
 
                             $("body").trigger("product:afterAddToCart", data);
                         }
-                        if (data.prodName && data.prodColor) {
-                            $(".prod-name").text(data.prodName);
-                            $(".prod-color").text(data.prodColor);
-                            $(".prod-size").text(data.prodSize);
-                            $(".prod-quantity").text(data.prodQty);
-                            $(".prod-price").text(data.prodPrice);
-                            $(".prod-listPrice").text(data.prodListPrice);
-                            $(".prod-grandTotal").text(data.grandTotal);
-                            $(".prod-url").attr("src", data.imageUrl);
+                        if (data) {
+                            data.prodName ? $(".prod-name").text(data.prodName) : "";
+                            data.prodColor ? $(".prod-color").text(data.prodColor) : "";
+                            data.prodSize ? $(".prod-size").text(data.prodSize) : "";
+                            data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
+                            data.prodPrice ? $(".prod-price").text(data.prodPrice) : "";
+                            data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
+                            data.grandTotal ? $(".prod-grandTotal").text(data.grandTotal) : "";
+                            data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
                         }
                         
                         $(".add-to-cart-modal").trigger("click");
