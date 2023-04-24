@@ -1245,17 +1245,12 @@ module.exports = function () {
         }   
     });
 
-    
-    //  code for freeshipping thershold slider bar -PTJE-843
-
+    //code for freeshipping thershold slider bar -PTJE-843
     var changeSliderBar = function (freeShippingThreshold, totalPrice) {
-            
-        // Calculate the remaining amount and percentage for free shipping
+        //Calculate the remaining amount and percentage for free shipping
         const remainingAmount = freeShippingThreshold - totalPrice;
         const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
-
         // Display the remaining percentage
-
         var sliderBarWidth = parseInt(100 - remainingPercentage);
         if (sliderBarWidth > 100) {
             $(".slider-bar").css("width", "100%");
@@ -1264,11 +1259,12 @@ module.exports = function () {
             $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
             $(".qualified-text").show();
         }
+        $(".remaining_value").text(remainingAmount);
         if (totalPrice < freeShippingThreshold) {
             $(".remaining_amount").show();
         }
     };
-
+    
     var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
     var totalPrice = parseInt($(".total_price").text()); 
 
