@@ -30,19 +30,19 @@
                                 <span class="total_price d-none ">${merchandizeTotalPrice }</span>
                                 <span class="free_shipping_thershold d-none">${freeShippingAmount }</span>
                                 <span class="remaining_amount d-none">${freeShippingAmount-merchandizeTotalPrice}</span>
-                                <div class="slider">
-                                    <div class="slider-bar"></div>
-                                </div>
+                                <isif condition="${pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.showSliderImage}">
+                                    <div class="slider">
+                                        <div class="slider-bar"></div>
+                                    </div>
+                                </isif>
                             </div>
                         </div>
                         <div class="qualified-text">
                             <div class="remaining_amount">
-                                <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, freeShippingAmount-merchandizeTotalPrice)}"/>
-                                <isif condition="${pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.showSliderImage}">
-                                    <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
-                                        <isinlinesvg svg_src="icon-info-1" svg_width="16" />
-                                    </span>
-                                </isif>
+                                <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, )}"/><span class="remaining_value">${freeShippingAmount-merchandizeTotalPrice}</span><isprint value="${Resource.msgf("free.shipping.remaining.text", "cart", null, )}"/>
+                                <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
+                                    <isinlinesvg svg_src="icon-info-1" svg_width="16" />
+                                </span>
                                 <div class="icon-hover-info">
                                     <iscontentasset aid="free-shipping-slider-icon-info" />
                                 </div>
