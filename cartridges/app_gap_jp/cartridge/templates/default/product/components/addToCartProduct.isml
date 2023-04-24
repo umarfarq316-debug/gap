@@ -34,7 +34,7 @@
                                     </div>                                    
                                     <div class="size">
                                         <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:<span class="prod-size"></span>
-                                    <div class="quantity">
+                                    <div class="qty">
                                         <isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:<span class="prod-quantity"></span>
                                     </div>
                                     <div class="price">
@@ -85,7 +85,7 @@
                                     <p class="text-right grand-total ">  <span class="prod-grandTotal"></span></p>
                                 </div>
                                 <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                    <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" /> (<isprint value="${quantity}" formatter="##" />)
+                                    <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
                                 </a>
                             </div>
                         </div>

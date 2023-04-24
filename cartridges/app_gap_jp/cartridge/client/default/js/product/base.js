@@ -820,6 +820,7 @@ module.exports = {
                             data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
                             data.grandTotal ? $(".prod-grandTotal").text(data.grandTotal) : "";
                             data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
+                            data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";
                         }
                         
                         $(".add-to-cart-modal").trigger("click");

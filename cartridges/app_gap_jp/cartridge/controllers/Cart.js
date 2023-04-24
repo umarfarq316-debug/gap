@@ -185,6 +185,13 @@ server.append("AddProduct", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var Money = require("dw/value/Money");
     var formatMoney = require("dw/util/StringUtils").formatMoney;
+    var BasketMgr = require('dw/order/BasketMgr');
+    var totalQuantity;
+
+    var currentBasket = BasketMgr.getCurrentBasket();
+    if (currentBasket) {
+        totalQuantity = currentBasket.productQuantityTotal;
+    }
     
     var tealiumProduct = tealiumHelper.getProductData(req);
     var totalPrice = (tealiumProduct.productQty * tealiumProduct.price.sales.value);
@@ -201,6 +208,7 @@ server.append("AddProduct", function (req, res, next) {
     viewData.grandTotal = formatPrice ? formatPrice : "";
     viewData.prodListPrice = tealiumProduct.list ? tealiumProduct.list.formatted : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
+    viewData.totalQuantity = totalQuantity;
     res.setViewData(viewData);
 
     if (isSaveLater == "true") {
