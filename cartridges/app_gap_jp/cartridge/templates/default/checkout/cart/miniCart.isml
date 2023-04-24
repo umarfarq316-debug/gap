@@ -1,4 +1,5 @@
 <isset name="miniCart" value="${true}" scope="page" />
+
 <div class="container cart">
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
         <isinclude template="reporting/reportingUrls" />
@@ -34,25 +35,51 @@
             </isif>
         </div>
         <!--- Order Discount --->
-        <div class="card order-level-promo <isif condition="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
+        <div class="card order-level-promo">
             <div class="card-body">
-                <div class="order-discount">
-                    <div class="col-8 promo-summary">
-                        <p class="label-name">
-                            <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on" />
-                        </p>
-                    </div>
-
+                <div class="order-discount <isif condition="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
+                        <div class="col-8 promo-summary">
+                            <p class="label-name">
+                                <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on" />
+                            </p>
+                        </div>
+                    
                     <div class="col-4 text-color-red promo-summary-value">
                         <p class="text-right order-discount-total fw-bold">
                             <isprint value="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" />
                         </p>
                     </div>
                 </div>
+             
+                <div class="shipping-discount <isif condition="${pdict.totals && pdict.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
+                    <div class="col-6">
+                        <p class="label-name">${Resource.msg('label.shipping.discount', 'cart', null)}</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="text-right label-value shipping-discount-total">
+                            <p class="text-right label-value free-shipping-qualified d-none">
+                                <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/>
+                            </p>
+                            <isset name="shippingPrice" value="${parseInt(pdict.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10)}" scope="page" />
+                            <div class="info">
+                                <isif condition="${shippingPrice !== 0}">
+                                    <p class="text-right label-value">
+                                        <isprint value="${pdict.totals ? pdict.totals.totalShippingCost : ''}" encoding="off" />
+                                    </p>
+                                <iselse>
+                                    <p class="text-right label-value">
+                                        <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/>
+                                    </p>
+                                </isif>
+                            </div>
+                        </p>
+                    </div>
+                </div>
+                <div class="order-level-callout my-1 d-none">
+                    <isinclude template="cart/components/orderLevelCallout" />
+                </div>
             </div>
         </div>
-        
-    </div>
 
     <div class="minicart-footer">
         <div class="row estimated-total g-0">
