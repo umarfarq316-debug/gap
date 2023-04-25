@@ -161,5 +161,6 @@ function getPrice(inputProduct, currency, useSimplePrice, promotions, currentOpt
 }
 
 module.exports = {
-    getPrice: getPrice
+    getPrice: getPrice,
+    getListPrice : getListPrice
 };
