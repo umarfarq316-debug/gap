@@ -937,6 +937,7 @@
 
 .cart-page {
     .recently-viewed {
+        margin-bottom: rem-calc(16);
         @include media-breakpoint-down(lg) {
             margin-top: rem-calc(16);
         }
