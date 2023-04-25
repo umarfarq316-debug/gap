@@ -213,7 +213,7 @@ server.append("AddProduct", function (req, res, next) {
     viewData.prodSize = tealiumProduct.sizeWithLengthAttribute ? tealiumProduct.sizeWithLengthAttribute : "";
     viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
     viewData.prodPrice = formatSalePrice ? formatSalePrice : "";
-    viewData.grandTotal = formatPrice ? formatPrice : "";
+    viewData.prodGrandTotal = formatPrice ? formatPrice : "";
     viewData.prodListPrice = formatListPrice ? formatListPrice : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;

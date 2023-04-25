@@ -82,7 +82,7 @@
                             
                             <div class="col-sm-6 bottom-buttons">
                                 <div class="text-right">
-                                    <p class="text-right grand-total ">  <span class="prod-grandTotal"></span></p>
+                                    <p class="text-right grand-total ">  <span class="prod-prodGrandTotal"></span></p>
                                 </div>
                                 <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
                                     <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
