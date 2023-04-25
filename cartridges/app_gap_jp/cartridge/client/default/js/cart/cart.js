@@ -526,10 +526,8 @@ module.exports = function () {
                 var UpdatedfreeShippingThreshold =  freeShippingVal1;
                 var grandTotal = data.totals.grandTotal;
                 var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
-                 
-
-
-                changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum);
+                var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
             },
             error: function (err) {
                 if (err.responseJSON.redirectUrl) {
@@ -597,7 +595,7 @@ module.exports = function () {
             $(".promo-code-form .form-control").removeClass("is-invalid");
             $(".coupon-error-message").empty();
             $("body").trigger("promotion:beforeUpdate");
-
+            var freeShippingVal1= $(".free_shipping_thershold").text();
             $.ajax({
                 url: $form.attr("action"),
                 type: "GET",
@@ -616,6 +614,12 @@ module.exports = function () {
                         validateBasket(data);
                         updatePromoCallOutMessage(data);
                         $("body").trigger("promotion:success", data);
+                        $(".total_price").text(data.totals.grandTotal);
+                        var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                        var grandTotal = data.totals.grandTotal;
+                        var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                        var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                        changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
                     }
                     $(".coupon-code-field").val("");
                     $.spinner().stop();
@@ -665,6 +669,7 @@ module.exports = function () {
 
         $.spinner().start();
         $("body").trigger("promotion:beforeUpdate");
+        var freeShippingVal1= $(".free_shipping_thershold").text();
         $.ajax({
             url: url,
             type: "get",
@@ -677,6 +682,13 @@ module.exports = function () {
                 updatePromoCallOutMessage(data);
                 $.spinner().stop();
                 $("body").trigger("promotion:success", data);
+                 
+                $(".total_price").text(data.totals.grandTotal);
+                var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                var grandTotal = data.totals.grandTotal;
+                var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
             },
             error: function (err) {
                 $("body").trigger("promotion:error", err);
@@ -1119,7 +1131,8 @@ module.exports = function () {
                     var UpdatedfreeShippingThreshold =  freeShippingVal1;
                     var grandTotal = data.basket.totals.grandTotal;
                     var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
-                    changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum);
+                    var shippingCost = data.basket.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                    changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
                 }
 
                 if (isSaveLater) {
@@ -1245,10 +1258,11 @@ module.exports = function () {
         }   
     });
 
-    //code for freeshipping thershold slider bar -PTJE-843
-    var changeSliderBar = function (freeShippingThreshold, totalPrice) {
-        //Calculate the remaining amount and percentage for free shipping
-        const remainingAmount = freeShippingThreshold - totalPrice;
+    
+    //  code for freeshipping thershold slider bar -PTJE-843
+    var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   
+        // Calculate the remaining amount and percentage for free shipping
+        const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
         const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
         // Display the remaining percentage
         var sliderBarWidth = parseInt(100 - remainingPercentage);
@@ -1264,11 +1278,11 @@ module.exports = function () {
             $(".remaining_amount").show();
         }
     };
-    
+    var shippingCost = 0;
     var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
     var totalPrice = parseInt($(".total_price").text()); 
 
-    changeSliderBar(freeShippingThreshold, totalPrice);
+    changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
 
   
     base.addToCart();
