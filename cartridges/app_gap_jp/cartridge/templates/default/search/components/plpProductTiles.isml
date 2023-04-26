@@ -34,7 +34,7 @@
             </div>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerEndTime <= new Date() && empty(subCategoryCustom.lastGridBannerEndTime)))}">
+        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= new Date() && empty(subCategoryCustom.lastGridBannerEndTime)))}">
             <div class="col-6 col-sm-3">
                 <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
             </div>
