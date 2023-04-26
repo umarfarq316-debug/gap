@@ -1284,6 +1284,13 @@ module.exports = function () {
 
     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
 
-  
+    $(".slider-info .icon").click (function () {
+        $(".icon-hover-info").show();
+    });
+
+    $(".icon-hover-info").click (function () {
+        $(this).hide();
+    });
+
     base.addToCart();
 };

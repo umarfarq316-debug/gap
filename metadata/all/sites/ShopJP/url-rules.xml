@@ -54,6 +54,7 @@
         <pipeline-alias pipeline="StaffStyling-GaiaxShowStaff">staffstyling-staff</pipeline-alias>
         <pipeline-alias pipeline="Login-OAuthAnonyReentry">oauthAnonyreentry</pipeline-alias>
         <pipeline-alias pipeline="CustomerService-HelpPage">customerservice</pipeline-alias>
+        <pipeline-alias pipeline="Product-GetPrimaryImage">getPrimaryImage</pipeline-alias>
     </pipeline-aliases>
     <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>true</pipeline-perform-redirect>
