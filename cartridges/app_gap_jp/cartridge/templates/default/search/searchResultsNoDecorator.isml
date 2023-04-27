@@ -130,15 +130,23 @@
             <iscomment> Product carousel on search result page for GAP and BR </iscomment>
             <isif condition="${recommendationConfig.searchresult > 0}">
                     <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-                        <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
+                        <div class="noresult-container-carousel">
+                            <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
+                        </div>
                     <iselse>
-                        <isslot id="search-results-recommendations-br1" description="Product carousel on search result page" context="global" />
+                        <div class="noresult-container-carousel">
+                            <isslot id="search-results-recommendations-br1" description="Product carousel on search result page" context="global" />
+                        </div>
                     </isif>
                     <isif condition="${recommendationConfig.searchresult === 2}">
                         <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-                            <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                            <div class="noresult-container-carousel">
+                                <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                            </div>
                         <iselse>
-                            <isslot id="search-results-recommendations-br2" description="Product carousel on search result page" context="global" />
+                            <div class="noresult-container-carousel">
+                                <isslot id="search-results-recommendations-br2" description="Product carousel on search result page" context="global" />
+                            </div>
                         </isif>
                 </isif>
             </isif>
