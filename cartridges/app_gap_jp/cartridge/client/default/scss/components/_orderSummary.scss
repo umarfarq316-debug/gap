@@ -353,17 +353,6 @@
             font-weight: 700;
         }
 
-        .quantity-item,
-        .subtotal-item,
-        .order-discount,
-        .shipping-item,
-        .shipping-discount {
-            display: none;
-        }
-
-        .total-divider {
-            display: none;
-        }
     }
 
     .payment-details {
@@ -444,4 +433,9 @@
     @include media-breakpoint-down(lg) {
         padding: rem-calc(16 16 24 16);
     }
+}
+
+.order-stage-total {
+    font-size: 16px;
+    line-height: 30px;
 }

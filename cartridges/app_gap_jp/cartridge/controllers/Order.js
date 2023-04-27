@@ -277,10 +277,15 @@ server.replace(
 server.append("Confirm", function (req, res, next) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var Money = require("dw/value/Money");
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
 
     var viewData = res.getViewData();
+    var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+    var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+    viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
+    viewData.totals = viewData.order.totals;
     res.setViewData(viewData);
 
     next();
