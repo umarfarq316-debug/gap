@@ -13,6 +13,10 @@
         margin: rem-calc(0 0 8);
     }
 
+    .attribute-name.discount-text, .line-item-total-text.line-item-total-price-label {
+        font-size: rem-calc(14);
+    }
+
     .cart {
         padding: rem-calc(8 8 16 16);
         background-color: $white;
@@ -271,7 +275,7 @@
         display: flex;
         .label-name {
             color: $davy;
-            font-size: rem-calc(16);
+            font-size: rem-calc(14);
         }
         .promo-summary-value {
             font-size: rem-calc(16);
@@ -289,12 +293,13 @@
     .shipping-discount {
         display: table;
         width: 100%;
-        font-size: 16px;
+        font-size: rem-calc(14);
         .col-6{
             display: table-cell;
             color: $davy;
             p {
                 margin-bottom: 3px;
+                font-size: rem-calc(14);
             }
             .info {
                 p {
