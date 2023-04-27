@@ -102,7 +102,8 @@ function getColorAttrGroupsByPrice(product) {
                     listValue: listPrice ? listPrice.decimalPrice : null,
                     salePrice: (!listPrice || (salePrice.value < listPrice.value)) ? salePrice.formatted : null,
                     saleValue: (!listPrice || (salePrice.value < listPrice.value)) ? salePrice.decimalPrice : null,
-                    promotionPriceAvailable: variantProduct && variantProduct.price ? variantProduct.price.promotionPriceAvailable : null
+                    promotionPriceAvailable: variantProduct && variantProduct.price ? variantProduct.price.promotionPriceAvailable : null,
+                    markdownPriceAvailable: variantProduct && variantProduct.price ? variantProduct.price.markdownPriceAvailable : null
                 };
 
                 // Check the existing groups and add the color to the one of the groups if their prices match

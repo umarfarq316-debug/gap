@@ -61,20 +61,25 @@
 
         .item-details,
         .line-item-total-price {
-            width: 64%;
+             
             padding-left: 0.8rem;
-            display: flex;
-
+             
+            .total-promotion-price-item {
+                display: table !important;
+                width: rem-calc(200);
+                margin-bottom: rem-calc(4);
+            }
             .price {
-                display: flex;
-                align-items: center;
-                float: right;
+                display: table;
+                width: rem-calc(200);
 
                 .line-item-total-price-label {
-                    margin: rem-calc(0 50 0 30);
                     font-weight: 400;
-                    font-size: rem-calc(9);
+                    font-size: rem-calc(12);
                     line-height: rem-calc(12);
+                    color: $davy;
+                    width: 80px;
+                    display: table-cell;
                 }
             }
         }
@@ -120,7 +125,7 @@
     }
 
     .quantity-label {
-        display: none;
+        display: none !important;
         font-size: 0.813em;
     }
 
@@ -143,7 +148,7 @@
         width: 37.5rem;
         border: 0;
         color: $nero;
-        z-index: 1;
+        z-index: 10;
 
         &::before {
             left: auto;
@@ -235,6 +240,7 @@
         font-weight: 500;
         font-size: rem-calc(16);
         line-height: rem-calc(22);
+        text-align: right;
     }
 
     .promo-list {
@@ -247,6 +253,57 @@
             margin-bottom: rem-calc(10);
             border-radius: 0;
             padding: rem-calc(4 0);
+        }
+    }
+  
+    .discount-text {
+        color: $davy;
+        width: 80px;
+        display: table-cell;
+    }
+    .saving-amount {
+        font-size: rem-calc(16);
+        display: table-cell;
+        text-align: right;
+    }
+
+    .order-discount {
+        display: flex;
+        .label-name {
+            color: $davy;
+            font-size: rem-calc(16);
+        }
+        .promo-summary-value {
+            font-size: rem-calc(16);
+            justify-content: flex-end;
+        }
+    }
+    .order-level-callout {
+        font-size: rem-calc(16);
+        color: $davy;
+  }
+    .new-quantity {
+        display: none;
+    }
+
+    .shipping-discount {
+        display: table;
+        width: 100%;
+        font-size: 16px;
+        .col-6{
+            display: table-cell;
+            color: $davy;
+            p {
+                margin-bottom: 3px;
+            }
+            .info {
+                p {
+                    font-weight: 700;
+                }
+            }
+            .shipping-discount-total , .free-shipping-qualified{
+                font-weight: 700;
+            }
         }
     }
 }
@@ -303,10 +360,20 @@
 .line-item-unit-price {
     display: flex;
 
-    .unit-price .price-value {
-        font-weight: 500;
-        font-size: rem-calc(14);
-        line-height: rem-calc(20);
+    .unit-price {
+        .text-color-red .price-value {
+            color: $dark-red;
+            font-weight: 500;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+        }
+    
+        del {
+            color: $gray42;
+            font-size: rem-calc(10);
+            line-height: rem-calc(14);
+            font-weight: 500;
+        }
     }
 
     .line-item-pricing-info .unit-price-label {

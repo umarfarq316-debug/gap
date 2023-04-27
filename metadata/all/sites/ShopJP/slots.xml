@@ -367,6 +367,208 @@
         </content>
     </slot-configuration>
 
+    <slot-configuration slot-id="account-membership-marketing-banner" context="global" configuration-id="account-membership-marketing-banner-br" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="account-membership-marketing-banner-br"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">col-lg-4 col-md-12 membership-banner</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="BRCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="account-membership-marketing-banner" context="global" configuration-id="account-membership-marketing-banner-gap" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="account-membership-marketing-banner-gap"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">col-lg-4 col-md-12 membership-banner</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="GAPCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="cart-membership-marketing-banner" context="global" configuration-id="cart-membership-marketing-banner-br" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="cart-membership-marketing-banner-br"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">membership-banner d-none d-lg-flex justify-content-center shadow-sm</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="BRCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="cart-membership-marketing-banner" context="global" configuration-id="cart-membership-marketing-banner-gap" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="cart-membership-marketing-banner-gap"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">membership-banner d-none d-lg-flex justify-content-center shadow-sm</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="GAPCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="cart-mobile-membership-marketing-banner" context="global" configuration-id="cart-mobile-membership-marketing-banner-br" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="cart-mobile-membership-marketing-banner-br"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">membership-banner d-flex d-lg-none justify-content-center shadow-sm margin-to-footer</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="BRCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="cart-mobile-membership-marketing-banner" context="global" configuration-id="cart-mobile-membership-marketing-banner-gap" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="cart-mobile-membership-marketing-banner-gap"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">membership-banner d-flex d-lg-none justify-content-center shadow-sm margin-to-footer</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="GAPCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="dashboard-membership-marketing-banner" context="global" configuration-id="dashboard-membership-marketing-banner-br" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="dashboard-membership-marketing-banner-br"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">membership-banner</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="BRCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="dashboard-membership-marketing-banner" context="global" configuration-id="dashboard-membership-marketing-banner-gap" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="dashboard-membership-marketing-banner-gap"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">membership-banner</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="GAPCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="login-membership-marketing-banner" context="global" configuration-id="login-membership-marketing-banner-br" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="login-membership-marketing-banner-br"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">col-12 col-md-6 membership-banner</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="BRCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="login-membership-marketing-banner" context="global" configuration-id="login-membership-marketing-banner-gap" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="login-membership-marketing-banner-gap"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+            <custom-attribute attribute-id="wrapperClasses" xml:lang="x-default">col-12 col-md-6 membership-banner</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="GAPCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="order-membership-marketing-banner" context="global" configuration-id="order-membership-marketing-banner-br" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="order-membership-marketing-banner-br"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="BRCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
+    <slot-configuration slot-id="order-membership-marketing-banner" context="global" configuration-id="order-membership-marketing-banner-gap" assigned-to-site="true">
+        <template>slots/content/contentAssetBody.isml</template>
+        <enabled-flag>true</enabled-flag>
+        <content>
+            <content-assets>
+                <content-asset content-id="order-membership-marketing-banner-gap"/>
+            </content-assets>
+        </content>
+        <custom-attributes>
+            <custom-attribute attribute-id="ctaAsLink">false</custom-attribute>
+        </custom-attributes>
+        <customer-groups>
+            <customer-group group-id="GAPCustomer"/>
+        </customer-groups>
+    </slot-configuration>
+
     <slot-configuration slot-id="pages-promo-banner-position-1-gap" context="global" configuration-id="Ticker(Storefront)-Position1-GAP"  assigned-to-site="true">
         <template>slots/content/promotionBanner.isml</template>
         <enabled-flag>true</enabled-flag>

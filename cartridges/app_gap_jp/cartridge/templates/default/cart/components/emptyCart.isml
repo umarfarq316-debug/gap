@@ -10,13 +10,27 @@
                 </div>
             </isif>
             <isinclude template="cart/components/emptyCartMessage"  />
-
+            <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+             <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
+             <div class="cart-recommended-section">
             <!---recently wiewed section--->
-            <div class="recently-viewed-section">
-                <isif condition="${brandHelper.isGAPBrand()}">
-                    <isslot id="cart-recently-viewed-gap" context="global" description="Recently viewed products for GAP cart page" />
-                <iselse>
-                    <isslot id="cart-recently-viewed-br" context="global" description="Recently viewed products for BR cart page" />
+                <isif condition="${recommendationConfig.cart > 0}">
+                    <div class="recently-viewed-section">
+                        <isif condition="${brandHelper.isGAPBrand()}">
+                            <isslot id="cart-recently-viewed-gap1" context="global" description="Recently viewed products for GAP cart page" />
+                        <iselse>
+                            <isslot id="cart-recently-viewed-br1" context="global" description="Recently viewed products for BR cart page" />
+                        </isif>
+                    </div>
+                    <isif condition="${recommendationConfig.cart === 2}">
+                        <div class="recently-viewed-section">
+                            <isif condition="${brandHelper.isGAPBrand()}">
+                                <isslot id="cart-recently-viewed-gap2" context="global" description="Recently viewed products for GAP cart page" />
+                            <iselse>
+                                <isslot id="cart-recently-viewed-br2" context="global" description="Recently viewed products for BR cart page" />
+                            </isif>
+                        </div>
+                    </isif>
                 </isif>
             </div>
             <isinclude template="cart/saveForLater/saveForLater"  />

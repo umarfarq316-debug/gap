@@ -54,14 +54,7 @@
         <isinclude template="account/onlineOrderReturn" sf-toolkit="on" />
 
         <!---Membership marketing banner--->
-        <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
-        <isset name="marketingID" value="${pdict.marketingBannerContentID}" scope="page" />
-        <isset name="marketingBannerStatus" value="${contentMgr.getContent(marketingID)}" scope="page" />
-        <isif condition="${marketingBannerStatus.isOnline()}">
-            <div class="membership-banner">
-                <iscontentasset aid="${marketingID}"/>
-            </div>
-        </isif>
+        <isslot id="dashboard-membership-marketing-banner" context="global" description="Membership Marketing Banner for Dashboard Page" />
     </div>
 
     <div class="logout-link d-none">

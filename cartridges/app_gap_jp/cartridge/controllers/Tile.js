@@ -58,7 +58,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         },
         display: {},
         isBrProduct: isBrProduct,
-        showOldPrice: showOldPrice
+        showOldPrice: showOldPrice,
+        EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown")
     };
 
     Object.keys(req.querystring).forEach(function (key) {

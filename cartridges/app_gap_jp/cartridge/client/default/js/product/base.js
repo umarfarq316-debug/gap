@@ -191,6 +191,11 @@ function updateAttrs(attrs, $productContainer, msgs) {
 function updateAvailability(response, $productContainer) {
     var availabilityValue = "";
     var availabilityMessages = response.product.availability.messages;
+
+    if (response.product.lowStockWarning && response.product.lowStockWarning.show) {
+        availabilityValue += "<li class=\"low-stock-warning\"><div>" + response.product.lowStockWarning.message + "</div></li>";
+    }
+
     if (!response.product.readyToOrder) {
         availabilityValue = "<li><div>" + response.resources.info_selectforstock + "</div></li>";
     } else {

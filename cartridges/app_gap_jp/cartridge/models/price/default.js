@@ -30,10 +30,11 @@ function toPriceModel(price) {
  * @param {dw.value.Money} listPrice - List price
  * @param {Boolean} promotionPriceAvailable - Is promotion price available or not flag
  */
-function DefaultPrice(salesPrice, listPrice, promotionPriceAvailable) {
+function DefaultPrice(salesPrice, listPrice, promotionPriceAvailable, markdownPriceAvailable) {
     this.sales = toPriceModel(salesPrice);
     this.list = listPrice ? toPriceModel(listPrice) : null;
     this.promotionPriceAvailable = typeof (promotionPriceAvailable) != "undefined" ? promotionPriceAvailable : false;
+    this.markdownPriceAvailable = typeof (markdownPriceAvailable) != "undefined" ? markdownPriceAvailable : false;
 }
 
 module.exports = DefaultPrice;

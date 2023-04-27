@@ -90,3 +90,11 @@ module.exports = {
         }
     }
 };
+
+$(document).ready(function () {
+    if ($(".text_field").length > 0) {
+        setTimeout(function () {
+            $(".text_field").attr("type", "text");
+        }, 1000);
+    }
+});

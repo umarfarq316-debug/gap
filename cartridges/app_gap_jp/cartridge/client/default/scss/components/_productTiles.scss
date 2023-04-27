@@ -67,6 +67,23 @@
                     font-weight: 500;
                 }
             }
+
+            .text-color-red .price-value {
+                color: $dark-red;
+                font-weight: 500;
+            }
+
+            del {
+                color: $gray42;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                font-weight: 500;
+            }
+
+            .sale-text {
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+            }
         }
 
         .coming-soon-tile {

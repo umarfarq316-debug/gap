@@ -242,10 +242,13 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
             error = true;
             checkFraudResult = true;
             Logger.info("Credit Card is not authorized for order - {0}. Authorization status - {1}. Header Status - {2}", orderNumber, ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 ? ccAuthResBody.authorizations[0].status : "",  ccAuthResBody.header.result);
-        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && (ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Success || ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline)) {
-            //Do fraud validation when Authorization is SUCCESS or Soft Decline.
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.Success) {
+            //Do fraud validation when Authorization is SUCCESS.
             //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status.
             checkFraudResult = true;
+        } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline) {
+            //Do not fraud validation when Authorization is Soft Decline.
+            checkFraudResult = false;
         } else {
             error = true;
             Logger.error("No authorizations object found in authorization response for order - {0}", orderNumber);

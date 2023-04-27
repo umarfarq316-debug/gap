@@ -1,5 +1,12 @@
 
 <ul class="list-unstyled availability-msg">
+    <isif condition="${product.lowStockWarning && product.lowStockWarning.show}">
+        <li class="low-stock-warning">
+            <div>
+                <isprint value="${product.lowStockWarning.message}" encoding="off" />
+            </div>
+        </li>
+    </isif>
     <li class="d-none">
         <isif condition="${!product.readyToOrder}">
             <div>

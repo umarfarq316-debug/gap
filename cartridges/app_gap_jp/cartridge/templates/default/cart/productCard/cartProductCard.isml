@@ -5,6 +5,7 @@
 <isset name="productHelpers" value="${require('*/cartridge/scripts/helpers/productHelpers')}" scope="page"/>
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
+<isset name="isSummaryProductCard" value="true" scope="page" />
 
 <div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
@@ -63,11 +64,12 @@
                         <div class="col-12 product-price line-item-price-${lineItem.UUID}">
                             <p class="line-item-price-info">${Resource.msg('label.each.item.price','cart',null)}</p>
                             <isset name="price" value="${lineItem.price}" scope="page"/>
+                            <isset name="brand" value="${lineItem.brand}" scope="page" />
                             <div class="unit-price">
                                 <isinclude template="/product/components/pricing/main" />
                             </div>
                         </div>
-                        <div class="promo-message-container-${lineItem.UUID}">
+                        <div class="promo-message-wrapper promo-message-container-${lineItem.UUID}">
                             <div class="promo-main d-flex <isif condition="${empty(lineItem.appliedPromotions)}">d-none</isif>"
                                 >
                                 <p class="promo-label">

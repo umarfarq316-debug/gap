@@ -57,6 +57,8 @@ server.append("Show", function (req, res, next) {
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;
     viewData.showFreeShippingInfo = preferences.getBrandValueFromJson("displayFreeShippingInfo");
     viewData.marketingBannerContentID = brandHelper.getContentId("cart-membership-marketing-banner");
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+    viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 34;
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
@@ -244,4 +246,20 @@ server.post("RemoveSaveLater", function (req, res, next) {
     return next();
 });
 
+/**
+ * Appends the MiniCartShow view data with the EnableWasPriceMarkdown preference
+ * @param {dw.system.Request} req - The request object
+ * @param {dw.system.Response} res - The response object
+ * @param {dw.system.Next} next - The next function
+ * @returns {dw.system.Next} The next function
+ */
+server.append("MiniCartShow", function (req, res, next) {
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+
+    var viewData = res.getViewData();
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+    res.setViewData(viewData);
+
+    return next();
+});
 module.exports = server.exports();

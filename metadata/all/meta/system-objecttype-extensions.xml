@@ -384,6 +384,20 @@
             <attribute-definition attribute-id="thumbnail"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="firstGridBannerEndTime">
+                <display-name xml:lang="x-default">First Grid Banner Schedule End Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstGridBannerStartTime">
+                <display-name xml:lang="x-default">First Grid Banner Schedule Start Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="alternativeUrl">
                 <display-name xml:lang="x-default">Alternative URL</display-name>
                 <description xml:lang="x-default">Renders an alternative URL in main navigation. Uses Commerce Cloud content url notation. For example: $url('Account-Show')$ or normal URL http://xchange.demandware.com</description>
@@ -492,6 +506,20 @@
             <attribute-definition attribute-id="isSaleCategory">
                 <display-name xml:lang="x-default">Is it a sale category</display-name>
                 <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastGridBannerEndTime">
+                <display-name xml:lang="x-default">Last Grid Banner Schedule End Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastGridBannerStartTime">
+                <display-name xml:lang="x-default">Last Grid Banner Schedule Start Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
@@ -804,6 +832,8 @@
                 <attribute attribute-id="productGridBannerCtaText"/>
                 <attribute attribute-id="productGridBannerOverlayText"/>
                 <attribute attribute-id="productGridBannerImageUrl"/>
+                <attribute attribute-id="firstGridBannerStartTime"/>
+                <attribute attribute-id="firstGridBannerEndTime"/>
             </attribute-group>
             <attribute-group group-id="lastProductGridBannerConfigs">
                 <display-name xml:lang="x-default">Last Product Grid Banner Configuration</display-name>
@@ -813,6 +843,8 @@
                 <attribute attribute-id="productGridBannerCtaLink2"/>
                 <attribute attribute-id="productGridBannerCtaText2"/>
                 <attribute attribute-id="productGridBannerImageUrl2"/>
+                <attribute attribute-id="lastGridBannerStartTime"/>
+                <attribute attribute-id="lastGridBannerEndTime"/>
             </attribute-group>
             <attribute-group group-id="productGridBannerConfigs">
                 <display-name xml:lang="x-default">Product Grid Banner Configuration</display-name>
@@ -4384,6 +4416,18 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="lowStockThreshold">
+                <display-name xml:lang="x-default">Low Stcok Threshold Quantity</display-name>
+                <description xml:lang="x-default">The value used to determine when a product inventory goes below the value, a warning message to display on the storefront page.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -4525,6 +4569,7 @@
             </attribute-group>
             <attribute-group group-id="storefrontAttributes">
                 <display-name xml:lang="x-default">Storefront Attributes</display-name>
+                <attribute attribute-id="lowStockThreshold"/>
                 <attribute attribute-id="tabDescription"/>
                 <attribute attribute-id="tabDetails"/>
                 <attribute attribute-id="refinementColor"/>
@@ -5981,6 +6026,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="eligibleReturnLocationCode">
+                <display-name xml:lang="x-default">eligibleReturnLocationCode Flag</display-name>
+                <description xml:lang="x-default">eligibleReturnLocationCode flag config for OMS API Call</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
                 <type>boolean</type>
@@ -6786,6 +6839,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="recommendationConfig">
+                <display-name xml:lang="x-default">Recommendation Widget Config</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6819,7 +6878,9 @@
                 <attribute attribute-id="variationAttrOrder"/>
                 <attribute attribute-id="displayFreeShippingInfo"/>
                 <attribute attribute-id="OrderTypeList"/>
+                <attribute attribute-id="eligibleReturnLocationCode"/>
                 <attribute attribute-id="defaultSortingRuleID"/>
+                <attribute attribute-id="recommendationConfig"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -6980,6 +7041,19 @@
                 <display-name xml:lang="x-default">Bluefin</display-name>
                 <attribute attribute-id="bluefin_api_config"/>
             </attribute-group>
+            <attribute-group group-id="CRM">
+                <display-name xml:lang="x-default">CRM</display-name>
+                <attribute attribute-id="gapCrmApiKey"/>
+                <attribute attribute-id="CRMExternalLoginUrl"/>
+                <attribute attribute-id="isCRMEnabled"/>
+            </attribute-group>
+            <attribute-group group-id="OMS">
+                <display-name xml:lang="x-default">OMS</display-name>
+                <attribute attribute-id="brandCodeMap"/>
+                <attribute attribute-id="shipmentPreferences"/>
+                <attribute attribute-id="OrderTypeList"/>
+                <attribute attribute-id="eligibleReturnLocationCode"/>
+            </attribute-group>
         </group-definitions>
     </type-extension>
 
@@ -7070,6 +7144,15 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="wrapperClasses">
+                <display-name xml:lang="x-default">Slot Wrapper Classes</display-name>
+                <description xml:lang="x-default">Add classes with spaces that should be part of the slot wrapper</description>
+                <type>string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="xtmLastTranslated">
                 <display-name xml:lang="x-default">XTM Last Translated</display-name>
                 <type>datetime</type>
@@ -7086,6 +7169,7 @@
                 <attribute attribute-id="textHeading"/>
                 <attribute attribute-id="carouselSizeDesktop"/>
                 <attribute attribute-id="carouselSizeMobile"/>
+                <attribute attribute-id="wrapperClasses"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

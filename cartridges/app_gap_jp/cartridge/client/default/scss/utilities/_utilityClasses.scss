@@ -82,6 +82,16 @@
     color: $light-gray;
 }
 
+.error-text-medium {
+    font-size: rem-calc(14);
+    line-height: rem-calc(22);
+}
+
+.error-text-large {
+    font-size: rem-calc(16);
+    line-height: rem-calc(22);
+}
+
 .px-22 {
     padding: 0 rem-calc(22);
 }

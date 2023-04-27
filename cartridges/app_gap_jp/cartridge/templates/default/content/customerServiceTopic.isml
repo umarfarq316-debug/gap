@@ -56,7 +56,7 @@
 
                     <isprint value="${pdict.content.body}" encoding="off" />
 
-                    <isif condition="${pdict.contactContent.custom}">
+                    <isif condition="${pdict.contactContent && pdict.contactContent.custom}">
                         <div class="contact-section">
                             <isprint value="${pdict.contactContent.custom.body}" encoding="off" />
                         </div>

@@ -10,6 +10,7 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
     Object.defineProperty(object, "price", {
         enumerable: true,
         value: (function () {
+            var markdownPriceAvailable = false;
             var searchHitPrice = searchHit.hitType !== "master"? searchHit.firstRepresentedProduct ? searchHit.firstRepresentedProduct.priceModel : searchHit.product.priceModel : searchHit.product.priceModel;
             var salePrice = { minPrice: searchHitPrice.minPrice, maxPrice: searchHitPrice.maxPrice };
             // check if the price definition is coming from the salespricebook
@@ -22,6 +23,10 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
             if (fromPromotionPricebook) {
                 promotionPriceAvailable = true;
             }
+            //if the price is coming from markdownPricebook set this flag as true
+            if (fromMarkdownPricebook) {
+                markdownPriceAvailable = true;
+            }
             var listPrice = pricingHelper.getListPrices(searchHit, searchHitPrice, getSearchHit);
             if (!promotionPriceAvailable && !fromPromotionPricebook && !fromMarkdownPricebook) {
                 salePrice= { minPrice:  listPrice.minPrice, maxPrice: listPrice.minPrice};
@@ -33,10 +38,11 @@ module.exports = function (object, searchHit, activePromotions, getSearchHit) {
 
             if (listPrice.minPrice && listPrice.minPrice.valueOrNull !== null) {
                 if (listPrice.minPrice.value !== salePrice.minPrice.value) {
-                    return new DefaultPrice(salePrice.minPrice, listPrice.minPrice, promotionPriceAvailable);
+                    return new DefaultPrice(salePrice.minPrice, listPrice.minPrice, promotionPriceAvailable, markdownPriceAvailable);
                 }
             }
             return new DefaultPrice(salePrice.minPrice);
         }())
     });
 };
+
