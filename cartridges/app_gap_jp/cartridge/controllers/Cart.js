@@ -204,6 +204,10 @@ server.append("AddProduct", function (req, res, next) {
     var formatPrice = formatMoney(price);
     var formatListPrice = formatMoney(listPrice);
     var formatSalePrice = formatMoney(salePrice);
+    var prodListPrce = null;
+    if (formatSalePrice < formatListPrice) {
+        prodListPrce = formatListPrice;
+    } 
 
     var viewData = res.getViewData();
     viewData.tealiumProduct = tealiumProduct;
@@ -214,7 +218,7 @@ server.append("AddProduct", function (req, res, next) {
     viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
     viewData.prodPrice = formatSalePrice ? formatSalePrice : "";
     viewData.prodGrandTotal = formatPrice ? formatPrice : "";
-    viewData.prodListPrice = formatListPrice ? formatListPrice : "";
+    viewData.prodListPrice = prodListPrce ? prodListPrce : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;
     res.setViewData(viewData);
