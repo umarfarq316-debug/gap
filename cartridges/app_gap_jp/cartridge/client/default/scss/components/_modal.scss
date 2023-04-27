@@ -129,7 +129,30 @@
         }
 
         .modal-body{
-
+            padding: rem-calc(16) rem-calc(32);
+            .product-summary {
+                padding-bottom: rem-calc(16);
+                border-bottom: 1px solid $bright-gray;
+                .image {
+                    width: rem-calc(80);
+                }
+                .prod-details {
+                    margin-left: rem-calc(8);
+                    text-align: left;
+                    .price {
+                        text-align: left;
+                    }
+                    .color , .size , .qty ,.price {
+                        font-size: rem-calc(14);
+                        line-height: 20px;
+                    }
+                    .prod-name {
+                        font-size: rem-calc(16);
+                        font-weight: 700;
+                        line-height: 22px;
+                    }
+                }
+            }
         }
 
         .modal-bottom { 

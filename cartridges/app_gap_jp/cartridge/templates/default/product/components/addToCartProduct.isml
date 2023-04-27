@@ -21,27 +21,30 @@
                         </div>
                         <div class="modal-body">
                             <div class="added-prod-details">
-                                <div class="product-summary">
+                                <div class="product-summary d-flex">
                                     <div class="image">
-                                        <img src="" class="prod-url" alt="ProdURL" height="150px" width="150px" />
+                                        <img src="#" class="prod-url" alt="ProdURL" height="150px"   />
                                     </div>
-                                    <div class="name">
-                                        <h6 class="prod-name"></h6>
+                                    <div class="prod-details">
+                                        <div class="name">
+                                            <h6 class="prod-name"></h6>
+                                        </div>
+                                        <div class="color">
+                                            <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                                            <span class="prod-color"></span>
+                                        </div>
+                                        <div class="size">
+                                            <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:<span class="prod-size"></span>
+                                        </div>
+                                        <div class="qty">
+                                            <isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:<span class="prod-quantity"></span>
+                                        </div>
+                                        <div class="price">
+                                            <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:<span class="prod-price"></span> 
+                                            <span class="prod-listPrice"></span>
+                                        </div>
                                     </div>
-                                    <div class="color">
-                                        <isprint value="${Resource.msg("label.color", "common", null)}" />:
-                                        <span class="prod-color"></span>                          
-                                    </div>                                    
-                                    <div class="size">
-                                        <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:<span class="prod-size"></span>
-                                    <div class="qty">
-                                        <isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:<span class="prod-quantity"></span>
-                                    </div>
-                                    <div class="price">
-                                        <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:<span class="prod-price"></span> 
-                                        <span class="prod-listPrice"></span>
-                                    </div>                                    
-                                    <isslot id="popupmodal" context="global" description="Recommendation" />                                    
+                                    <isslot id="popupmodal" context="global" description="Recommendation" />
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
