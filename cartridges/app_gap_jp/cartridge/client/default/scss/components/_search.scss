@@ -477,6 +477,10 @@
     @include media-breakpoint-up(lg) {
         margin-top: rem-calc(76);
     }
+
+    @include media-breakpoint-down(lg) {
+        margin: 0 rem-calc(20);
+    }
 }
 
 .no-results-count {
