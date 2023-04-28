@@ -44,6 +44,8 @@
                                             <span class="prod-listPrice"></span>
                                         </div>
                                     </div>
+                                </div>
+                                <div>
                                     <isslot id="popupmodal" context="global" description="Recommendation" />
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
