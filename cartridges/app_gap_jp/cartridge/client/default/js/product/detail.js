@@ -289,3 +289,31 @@ module.exports = {
         });
     }
 };
+
+var $slider = $(".add-to-cart-modal-carousel .glide-slides");
+if ($slider.hasClass("slick-initialized")) {
+    $slider.off("init reInit");
+    $slider.slick("unslick");
+}
+
+$("#addToCartSuccess").on("shown.bs.modal", function () {
+    $slider.slick({
+        dots: true,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    dots: true
+                }
+            }
+        ]
+    });
+    $(".glide-slides").css("display", "block");
+});
