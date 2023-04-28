@@ -419,3 +419,15 @@
         }
     }
 }
+
+.header-links {
+    .minicart {
+        .popover {
+            .product-summary {
+                .line-item-total-text.line-item-total-price-label {
+                    font-size: rem-calc(14);
+                }
+            }
+        }
+    }
+}
