@@ -30,22 +30,22 @@
                                             <h6 class="prod-name"></h6>
                                         </div>
                                         <div class="color">
-                                            <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                                            <span class="label"><isprint value="${Resource.msg("label.color", "common", null)}" />:</span>
                                             <span class="prod-color"></span>
                                         </div>
                                         <div class="size">
-                                            <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:<span class="prod-size"></span>
+                                            <span class="label"><isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:</span><span class="prod-size"></span>
                                         </div>
                                         <div class="qty">
-                                            <isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:<span class="prod-quantity"></span>
+                                            <span class="label"><isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:</span><span class="prod-quantity"></span>
                                         </div>
                                         <div class="price">
-                                            <isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:<span class="prod-price"></span> 
+                                            <span class="label"><isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:</span><span class="prod-price"></span>
                                             <span class="prod-listPrice"></span>
                                         </div>
                                     </div>
                                 </div>
-                                <div>
+                                <div class="add-to-cart-modal-carousel">
                                     <isslot id="popupmodal" context="global" description="Recommendation" />
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
@@ -75,23 +75,32 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-bottom row">
-                            <div class="col-sm-6 bottom-buttons">
-                                <div class="totals text-left">
-                                    <isprint value="${Resource.msg('label.total.tax.included','cart',null)}" encoding="off" />
+                        <div class="modal-bottom ">
+                            <div class="row">
+                                <div class="col-6 bottom-buttons">
+                                    <div class="totals text-left">
+                                        <isprint value="${Resource.msg('label.total.tax.included','cart',null)}" encoding="off" />
+                                    </div>
                                 </div>
-                                <a class="continue-shopping " href="" data-bs-dismiss="modal">
-                                    <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
-                                </a>
+                                <div class="col-6 bottom-buttons">
+                                    <div class="text-right">
+                                        <p class="text-right grand-total ">  <span class="prod-prodGrandTotal"></span></p>
+                                    </div>
+                                </div>
+
                             </div>
-                            
-                            <div class="col-sm-6 bottom-buttons">
-                                <div class="text-right">
-                                    <p class="text-right grand-total ">  <span class="prod-prodGrandTotal"></span></p>
+                            <div class="row button-row">
+                                <div class="col-md-6 bottom-buttons">
+                                    <a class="continue-shopping " href="" data-bs-dismiss="modal">
+                                        <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
+                                    </a>
                                 </div>
-                                <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                    <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
-                                </a>
+                                
+                                <div class="col-md-6 bottom-buttons">
+                                    <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
+                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>

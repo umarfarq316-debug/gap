@@ -114,6 +114,10 @@
             margin: 0 rem-calc(32);
             background: none;
 
+            @include media-breakpoint-down(md) {
+                margin: 0 rem-calc(16);
+            }
+
             .modal-title {
                 padding-left: rem-calc(8);
                 color: $nero;
@@ -127,8 +131,11 @@
             }
         }
 
-        .modal-body{
+        .modal-body {
             padding: rem-calc(16) rem-calc(32);
+            @include media-breakpoint-down(md) {
+                padding: rem-calc(16);
+            }
             .product-summary {
                 padding-bottom: rem-calc(16);
                 border-bottom: 1px solid $bright-gray;
@@ -138,18 +145,67 @@
                 .prod-details {
                     margin-left: rem-calc(8);
                     text-align: left;
+                    width: 82%;
+                    @include media-breakpoint-down(md) {
+                        width: 70%;
+                    }
                     .price {
                         text-align: left;
+                        .prod-price{
+                            font-weight: 500;
+                        }
                     }
                     .color , .size , .qty ,.price {
                         font-size: rem-calc(14);
                         line-height: 20px;
                         margin-bottom: rem-calc(4);
+                        .label {
+                            width: 55px;
+                            display: inline-block;
+                        }
                     }
                     .prod-name {
                         font-size: rem-calc(16);
                         font-weight: 700;
                         line-height: 22px;
+                        @include media-breakpoint-down(md) { 
+                            font-size: rem-calc(14);
+                            line-height: 20px;
+                        }
+                    }
+                }
+            }
+
+            .add-to-cart-modal-carousel {
+                .recommendations {
+                    .slick-slide {
+                        padding-right: 0;
+                        .marketing-flags {
+                            display: none !important;
+                        }
+                        .tile-body{
+                            text-align: left;
+                            .pdp-link {
+                                a {
+                                    font-size: rem-calc(12);
+                                }
+                            }
+                        }
+                        .price {
+                            text-align: left;
+                            font-size: rem-calc(14);
+                            .sales {
+                                font-size: rem-calc(14);
+                            }
+                        }
+                    }
+                }
+                .product-carousel {
+                    .carousel-title {
+                        padding-bottom: 0;
+                        .recommendations-title {
+                            font-size: rem-calc(16);
+                        }
                     }
                 }
             }
@@ -157,14 +213,22 @@
 
         .modal-bottom { 
             background: none;
-            padding: rem-calc(16) rem-calc(32) rem-calc(20);
             margin: 0;
             padding: rem-calc(16) rem-calc(20) rem-calc(20) rem-calc(20);
             box-shadow: 0px 0px 12px 0px #cacaca;
+            @include media-breakpoint-down(md) { 
+                padding: rem-calc(16) rem-calc(8);
+            }
 
             .bottom-buttons{
                 float: left;
                 padding: 0 rem-calc(8);
+            }
+
+            .button-row {
+                @include media-breakpoint-down(md) { 
+                    flex-direction: column-reverse;
+                }
             }
 
             .proceed-checkout { 
@@ -181,6 +245,9 @@
                 display: inline-block;
                 width: 100%;
                 text-transform: uppercase;
+                @include media-breakpoint-down(md) { 
+                    margin-bottom: rem-calc(8);
+                }
             }
 
             .continue-shopping { 
