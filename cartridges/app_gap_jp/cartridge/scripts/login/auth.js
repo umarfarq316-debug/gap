@@ -92,12 +92,17 @@ module.exports = {
             var userInfoResponse = {};
             if (empty(authObject.customerEmail) || oauthProvider == Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION) {
                 // User info data
-                userInfoResponse = this.obtainUserInfo(authObject.externalCustomerID, response.access_token);
+                var userInfo = {};
 
-                if (userInfoResponse.userInfo) {
-                    var userInfo = JSONHelper.parse(userInfoResponse.userInfo);
-                    session.privacy.profileInfo = sessionHelper.createSessionCustomCacheObj(userInfo);
+                if (!empty(session.privacy.memberID)) {
+                    var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper.js");
+                    userInfo = CRMProfileHelper.getCustomerProfile(session.privacy.memberID);
+                } else {
+                    userInfoResponse = this.obtainUserInfo(authObject.externalCustomerID, response.access_token);
+                    userInfo = userInfoResponse.userInfo ? JSONHelper.parse(userInfoResponse.userInfo) : {};
                 }
+
+                session.privacy.profileInfo = sessionHelper.createSessionCustomCacheObj(userInfo);
             }
 
             return {
@@ -517,7 +522,7 @@ module.exports = {
             "lastName": registrationFormObj.lastName,
             "gender": "",
             "nickName": "",
-            "zipCode": registrationFormObj.form.customer.postalCode.value,
+            "zipCode": registrationFormObj.postalCode,
             "phoneNumber": "",
             "phoneType": "",
             "registrationBrand": brandCode,

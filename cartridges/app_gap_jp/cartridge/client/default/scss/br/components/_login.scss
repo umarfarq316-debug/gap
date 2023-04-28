@@ -20,12 +20,115 @@
                     color: $warm-gray;
                 }
             }
+
+            p.membership-account-text {
+                color: $onyx;
+
+                a {
+                    color: $menu-item;
+                }
+            }
+        }
+
+        .btn {
+            border-radius: 0;
+        }
+
+        .btn-secondary {
+            &:hover {
+                background-color: $ivory;
+            }
         }
     }
-    
+
     .order-track {
         .card {
             height: auto;
+        }
+    }
+}
+
+.account-upgrade-container {
+    .card {
+        div.card-body {
+            .upgrade-benefits-text {
+                color: $onyx;
+            }
+
+            ul {
+                li {
+                    color: $onyx;
+                }
+            }
+
+            p.account-upgrade-title {
+                color: $ivory;
+                font-weight: 600;
+            }
+
+            .upgrade-account-options {
+                label {
+                    color: $ivory;
+                }
+            }
+
+            .info-text {
+                p.info-content {
+                    color: $ivory;
+                }
+            }
+        }
+    }
+
+    .gender-field {
+        div.radio-options {
+            .form-control-label {
+                color: $ivory;
+            }
+        }
+    }
+
+    .subscription-container {
+        .lives-field {
+            div.customer-lives-with {
+                .form-control-label {
+                    color: $ivory;
+                }
+            }
+        }
+
+        .brand-preference-field {
+            div.brand-preference {
+                .form-control-label {
+                    color: $ivory;
+                }
+            }
+        }
+
+        .email-subscription {
+            div.news-label {
+                .form-control-label {
+                    color: $ivory;
+                }
+            }
+        }
+    }
+
+    .create-account-container {
+        .crm-registration {
+            .form-control-label-main {
+                color: $ivory;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .create-account-container {
+        .crm-registration {
+            .form-control-label-main {
+                color: $ivory;
+                font-weight: 600;
+            }
         }
     }
 }

@@ -685,6 +685,12 @@ header {
             line-height: rem-calc(22);
         }
     }
+
+    .rewards-main {
+        .svg-icon-rewards-star {
+            margin-right: 0;
+        }
+    }
 }
 
 .address-selector-block {

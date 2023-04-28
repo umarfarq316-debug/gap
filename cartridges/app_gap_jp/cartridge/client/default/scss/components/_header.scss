@@ -13,6 +13,12 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
     }
 
+    .header-banner-links {
+        @include media-breakpoint-between(lg, xl) {
+            padding-right: 0;
+        }
+    }
+
     .header-banner {
         background-color: $header-banner-bg;
         color: $white;

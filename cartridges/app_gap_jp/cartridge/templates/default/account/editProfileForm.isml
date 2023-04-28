@@ -1,86 +1,88 @@
-<form action="${URLUtils.url('Account-SaveProfile')}" class="edit-profile-form" method="POST" <isprint value="${pdict.profileForm.attributes}" encoding="off" />>
-    <div class="save-profile-error">
-    </div>
-    <div class="field-group">
-        <legend>
-            <isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" encoding="on" />
-        </legend>
-        <div class="fields">
-            <div class="form-group <isif condition="${pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
-                <input type="text" class="form-control" id="lastName"
-                    <isprint value="${pdict.profileForm.customer.lastname.attributes}" encoding="off" />
-                    data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
-                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
-                <label class="form-control-label" for="lastName">
-                    <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
+<isif condition="${pdict.isCRMEnabled && pdict.isCRMCustomer}">
+    <isset name="formAction" value="edit" scope="page" />
+    <isinclude template="account/components/crmProfileEditForm" />
+<iselse>
+    <form action="${URLUtils.url('Account-SaveProfile')}" class="edit-profile-form" method="POST" <isprint value="${pdict.profileForm.attributes}" encoding="off" />>
+        <div class="save-profile-error">
+        </div>
+        <div class="field-group">
+            <legend>
+                <isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" encoding="on" />
+            </legend>
+            <div class="fields">
+                <div class="form-group <isif condition="${pdict.profileForm.customer.lastname.mandatory === true}">required</isif>">
+                    <input type="text" class="form-control" id="lastName"
+                        <isprint value="${pdict.profileForm.customer.lastname.attributes}" encoding="off" />
+                        data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless.name', 'forms', null)}"
+                        placeholder="${pdict.profileForm.customer.lastname.label}">
+                    <label class="form-control-label" for="lastName">
+                        <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="form-group <isif condition="${pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
+                    <input type="text" class="form-control" id="firstName"
+                        <isprint value="${pdict.profileForm.customer.firstname.attributes}" encoding="off" />
+                        data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless.name', 'forms', null)}"
+                        placeholder="${pdict.profileForm.customer.firstname.label}">
+                    <label class="form-control-label" for="firstName">
+                        <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <legend class="mb-1">
+                <isprint value="${Resource.msg("label.input.email.profile", "forms", null)}" encoding="on" />
+            </legend>
+            <span class="help-text my-1">
+                <isprint value="${Resource.msg("label.help.email.edit", "forms", null)}" encoding="on" />
+            </span>
+            <div class="form-group mt-2 <isif condition="${pdict.profileForm.customer.email.mandatory === true}">required</isif>">
+                <input type="email" class="form-control" id="email"
+                    <isprint value="${pdict.profileForm.customer.email.attributes}" encoding="off" />
+                    data-missing-error="${Resource.msg('error.data.email', 'forms', null)}"
+                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                    data-pattern-mismatch="${Resource.msg('error.data.email', 'forms', null)}"
+                    data-parse-error="${Resource.msg('error.message.parse.email.profile.form', 'forms', null)}"
+                    placeholder="${pdict.profileForm.customer.email.label}">
+                <label class="form-control-label" for="email">
+                    <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
                 </label>
                 <div class="invalid-feedback"></div>
             </div>
+        </div>
 
-            <div class="form-group <isif condition="${pdict.profileForm.customer.firstname.mandatory === true}">required</isif>">
-                <input type="text" class="form-control" id="firstName"
-                    <isprint value="${pdict.profileForm.customer.firstname.attributes}" encoding="off" />
-                    data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
-                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
-                <label class="form-control-label" for="firstName">
-                    <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
+        <div class="field-group">
+            <legend>
+                <isprint value="${Resource.msg("label.input.postalCode.profile", "forms", null)}" encoding="on" />
+            </legend>
+            <div class="form-group <isif condition="${pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
+                <input type="tel" class="form-control addressZipCode registration-postalCode" id="postalCode"
+                    <isprint value="${pdict.profileForm.customer.postalCode.attributes}" encoding="off" />
+                    data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
+                    data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
+                    data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
+                    placeholder="${pdict.profileForm.customer.postalCode.label}">
+                <label class="form-control-label" for="postalCode">
+                    <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />
                 </label>
                 <div class="invalid-feedback"></div>
             </div>
         </div>
-    </div>
+        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
 
-    <div class="field-group">
-        <legend>
-            <isprint value="${Resource.msg("label.input.email.profile", "forms", null)}" encoding="on" />
-        </legend>
-        <div class="form-group <isif condition="${pdict.profileForm.customer.email.mandatory === true}">required</isif>">
-            <input type="email" class="form-control" id="email"
-                <isprint value="${pdict.profileForm.customer.email.attributes}" encoding="off" />
-                data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.email.profile.form', 'forms', null)}">
-            <label class="form-control-label" for="email">
-                <isprint value="${pdict.profileForm.customer.email.label}" encoding="htmlcontent" />
-            </label>
-            <div class="invalid-feedback"></div>
-        </div>
-    </div>
-
-    <div class="field-group">
-        <legend>
-            <isprint value="${Resource.msg("label.input.postalCode.profile", "forms", null)}" encoding="on" />
-        </legend>
-        <div class="form-group <isif condition="${pdict.profileForm.customer.postalCode.mandatory === true}">required</isif>">
-            <input type="tel" class="form-control registration-postalCode" id="postalCode"
-                <isprint value="${pdict.profileForm.customer.postalCode.attributes}" encoding="off" />
-                data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}">
-            <label class="form-control-label" for="postalCode">
-                <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />
-            </label>
-            <div class="invalid-feedback"></div>
-        </div>
-    </div>
-
-    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
-
-    <div class="row">
-        <div class="col">
-            <button type="submit" name="save" class="w-100 btn btn-save btn-block btn-secondary">
-                <isprint value="${Resource.msg("button.save","account",null)}" />
-            </button>
-        </div>
-    </div>
-
-    <isif condition="${pdict.membershipLink.url}">
         <div class="row">
-            <div class="col mt-2 text-center">
-                <a href="${pdict.membershipLink.url}">
-                    <isprint value="${pdict.membershipLink.text}" />
-                </a>
+            <div class="col">
+                <button type="submit" name="save" class="w-100 btn btn-save btn-block btn-secondary">
+                    <isprint value="${Resource.msg("button.save","account",null)}" />
+                </button>
             </div>
         </div>
-    </isif>
-</form>
+    </form>
+</isif>

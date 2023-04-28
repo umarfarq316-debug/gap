@@ -161,4 +161,13 @@ a {
             right: rem-calc(14);
         }
     }
+
+    &.inverted {
+        background-color: $white;
+        color: $nero;
+        border-color: $nero;
+        text-transform: uppercase;
+        padding: rem-calc(8 16);
+        border-radius: 0;
+    }
 }

@@ -1,8 +1,44 @@
 .password-guidelines {
     color: $onyx;
+
+    h4,
+    li {
+        color: $onyx;
+    }
 }
 
 .account-register {
+    .register-form {
+        .registration-heading {
+            .create-account-heading {
+                font-weight: 600;
+            }
+
+            .required-field {
+                color: $warm-gray;
+            }
+        }
+
+        .crm-account-main {
+            p.crm-account-text {
+                color: $ivory;
+                line-height: rem-calc(24);
+            }
+
+            p {
+                color: $ivory;
+            }
+        }
+
+        .crm-registration {
+            .form-group {
+                .form-control-label {
+                    color: $warm-gray;
+                }
+            }
+        }
+    }
+
     .registration {
         .btn-primary {
             background-color: $black;
@@ -22,7 +58,112 @@
             border-radius: 0;
         }
     }
+
+    .register-form {
+        .create-account-container {
+            .form-control-label-main {
+                font-weight: 600;
+                color: $ivory;
+            }
+
+            input {
+                &::placeholder {
+                    color: $nickel;
+                }
+            }
+
+            .customer-lives-with {
+                .form-control-label {
+                    color: $ivory;
+                }
+            }
+
+            .form-group {
+                input {
+                    color: $nero;
+
+                    &::placeholder {
+                        color: $nickel;
+                    }
+                }
+            }
+
+            .btn-primary {
+                color: $white;
+                background: $black;
+                font-weight: 600;
+                line-height: rem-calc(24);
+                padding: rem-calc(11 16);
+
+                &.disabled {
+                    color: $scorpion;
+                }
+            }
+
+            .btn-secondary {
+                padding: rem-calc(11 16);
+
+                &:hover {
+                    background-color: $ivory;
+                }
+            }
+
+            .customer-lives-with {
+                label {
+                    color: $ivory;
+                }
+            }
+        }
+    }
+
+    .success-register,
+    .failure-register {
+        .card-header-custom {
+            color: $onyx;
+            font-weight: 600;
+        }
+
+        .btn {
+            color: $white;
+        }
+    }
+
+    .failure-register {
+        .account-container {
+            .btn {
+                color: $ivory;
+                background: $white;
+
+                &:hover {
+                    color: $white;
+                    background: $black;
+                }
+            }
+        }
+    }
+
+    .success-register,
+    .failure-register {
+        .card-header-custom {
+            color: $onyx;
+            font-weight: 600;
+        }
+
+        .btn {
+            color: $white;
+        }
+    }
 }
+
+.account-upgrade-form {
+    .row {
+        .btn-primary {
+            background-color: $black;
+            border-radius: 0;
+        }
+    }
+}
+
 
 .login-page {
     .form-control,

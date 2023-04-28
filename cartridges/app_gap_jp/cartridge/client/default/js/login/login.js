@@ -1,8 +1,8 @@
 "use strict";
 
-var formValidation = require("base/components/formValidation");
+var formValidation = require("../components/formValidation");
 var createErrorNotification = require("base/components/errorNotification");
-var scrollAnimate = require("base/components/scrollAnimate");
+var scrollAnimate = require("../components/scrollAnimate");
 
 function reloadOnFormSubmit(dom) {
     $(dom).attr("form-submitted", false);
@@ -47,12 +47,19 @@ module.exports = {
     },
 
     register: function () {
-        $("form.registration").submit(function (e) {
+        require("../util/dateofbirth");
+        $(".birthday-selector").selectYourDateOfBirth({
+            minAge: 16,
+            minYear: 1900,
+            defaultAge: 30
+        });
+
+        $("form.registration, form.crm-registration").submit(function (e) {
             var form = $(this);
             e.preventDefault();
             var url = form.attr("action");
             form.spinner().start();
-            $("form.registration").trigger("login:register", e);
+            form.trigger("login:register", e);
             $.ajax({
                 url: url,
                 type: "post",
@@ -61,10 +68,10 @@ module.exports = {
                 success: function (data) {
                     form.spinner().stop();
                     if (!data.success) {
-                        $("form.registration").trigger("login:register:error", data);
+                        form.trigger("login:register:error", data);
                         formValidation(form, data);
                     } else {
-                        $("form.registration").trigger("login:register:success", data);
+                        form.trigger("login:register:success", data);
                         location.href = data.redirectUrl;
                     }
                 },
@@ -81,9 +88,18 @@ module.exports = {
             return false;
         }).on("login:register:error", function(e, data) { // eslint-disable-line
             var serviceError = $(".service-error");
+            var errorFields = Object.keys(data.fields);
             serviceError.empty();
 
-            if (data && !Object.keys(data.fields).length) {
+            if (data && errorFields.length) {
+                for (var ef of errorFields) {
+                    if ($("[name=\""+ ef +"\"][required]").is(":visible")) {
+                        scrollAnimate($("[name=\""+ ef +"\"]"));
+                        break;
+                    }
+                }
+
+            } else if (data && data.serviceErrorMessage) {
                 var errorHtml = "<div class=\"alert alert-danger alert-dismissible " +
                     "fade show\" role=\"alert\">" +
                     "</button>" + data.serviceErrorMessage + "</div>";
@@ -91,6 +107,8 @@ module.exports = {
                 serviceError.append(errorHtml);
                 scrollAnimate($(".account-register"));
             }
+
+            $(this).find("[type='submit']").prop("disabled", true);
         });
     },
 
@@ -158,13 +176,76 @@ module.exports = {
     },
 
     validateConfirmPassword : function () {
-        $("form.registration input").on("blur", function () {
+        $("form.registration input, form.crm-registration input").on("blur input", function () {
             var confirmPassword = $("#registration-form-password-confirm");
-            if ($(confirmPassword).val() && $(confirmPassword).val() !== $("#registration-form-password").val()) {
-                $(confirmPassword).addClass("is-invalid");
-                $(confirmPassword).siblings(".invalid-feedback").text($(confirmPassword).data("mismatch-error"));
-                $("form.registration").trigger("invalid");
+            if (confirmPassword.val() && confirmPassword.val() !== $("#registration-form-password").val()) {
+                confirmPassword[0].setCustomValueError(confirmPassword.data("mismatch-error"));
+                confirmPassword.trigger("invalid");
+            } else {
+                if (confirmPassword.value) {
+                    confirmPassword[0].removeCustomValueError();
+                    confirmPassword.removeClass("is-invalid");
+                }
             }
         });
-    }
+    },
+
+    switchForm: function () {
+        $("input[name=\"create-account\"], input[name=\"upgrade-account\"]").on("change", function () {
+            $(".create-account-container").addClass("d-none");
+            $("#" + $(this).data("id")).removeClass("d-none");
+        });
+    },
+
+    updateDMSubscription: function () {
+        $("[name=\"dm-subscription\"]").on("change", function () {
+            var dmAddressFields = $(".customer-city, .customer-address-1, .customer-address-2");
+            dmAddressFields.find("input").removeAttr("required");
+            dmAddressFields.addClass("d-none");
+
+            if ($(this).is(":checked")) {
+                $("[name$=\"_customer_dmsubscription\"]").val($(this).val());
+
+                if ($(this).val() == "true") {
+                    dmAddressFields.removeClass("d-none");
+                    $(".customer-city, .customer-address-1").find("input").attr("required", "required");
+                }
+            }
+
+        });
+    },
+
+    selectOptions: function () {
+        $(".customer-gender input").on("change", function () {
+            $("[name$=\"_customer_gender\"]").val($(this).val());
+        });
+
+        $(".customer-lives-with input").on("change", function () {
+            var livesWith = "";
+            $(".customer-lives-with input:checked").each(function (i, el) { // eslint-disable-line
+                livesWith += $(el).val() + ",";
+            });
+
+            $("[name$=\"_customer_livewith\"]").val(livesWith);
+        });
+
+        $(".brand-preference input").on("change", function () {
+            var brandpreference = "";
+            $(".brand-preference input:checked").each(function (i, el) { // eslint-disable-line
+                brandpreference += $(el).val() + ",";
+            });
+
+            $("[name$=\"_customer_brandpreference\"]").val(brandpreference);
+        });
+
+        $(".email-subscription input").on("change", function () {
+            var emailpreference = "";
+            $(".email-subscription input:checked").each(function (i, el) { // eslint-disable-line
+                emailpreference += $(el).val() + ",";
+            });
+
+            $("[name$=\"_customer_emailsubscription\"]").val(emailpreference);
+        });
+    },
+
 };
