@@ -1239,8 +1239,11 @@
 
 .new-quantity {
     display: flex;
-    align-items: center;
-    border: 1px solid #e6e9ef;
+    .quantity-btns {
+        display: flex;
+        align-items: center;
+        border: 1px solid #e6e9ef;
+    }
     .q-input {
         width: 50px;
         text-align: center;
@@ -1265,11 +1268,10 @@
         height: 25px;
         padding: 0;
       }
+      .q-error-message {
+        margin: 5px 0 0 5px;
+        font-size: 12px;
+        color: #970707;
+        width: rem-calc(190);
+      }
   }
-  .q-error-message {
-    margin: 15px 0 0 10px;
-    font-size: 12px;
-    color: #970707;
-  }
-
-  
