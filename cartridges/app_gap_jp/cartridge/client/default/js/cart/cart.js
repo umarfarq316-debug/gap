@@ -498,7 +498,7 @@ module.exports = function () {
         $(this).parents(".card").spinner().start();
 
         $("body").trigger("cart:beforeUpdate");
-
+        var freeShippingVal1= $(".free_shipping_thershold").text();
         $.ajax({
             url: url,
             type: "get",
@@ -520,6 +520,14 @@ module.exports = function () {
                 if ($(this).parents(".product-info").hasClass("bonus-product-line-item") && $(".cart-page").length) {
                     location.reload();
                 }
+                
+                $(".total_price").text(data.totals.grandTotal);
+                 
+                var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                var grandTotal = data.totals.grandTotal;
+                var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
             },
             error: function (err) {
                 if (err.responseJSON.redirectUrl) {
@@ -589,7 +597,7 @@ module.exports = function () {
             $(".promo-code-form .form-control").removeClass("is-invalid");
             $(".coupon-error-message").empty();
             $("body").trigger("promotion:beforeUpdate");
-
+            var freeShippingVal1= $(".free_shipping_thershold").text();
             $.ajax({
                 url: $form.attr("action"),
                 type: "GET",
@@ -608,6 +616,12 @@ module.exports = function () {
                         validateBasket(data);
                         updatePromoCallOutMessage(data);
                         $("body").trigger("promotion:success", data);
+                        $(".total_price").text(data.totals.grandTotal);
+                        var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                        var grandTotal = data.totals.grandTotal;
+                        var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                        var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                        changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
                     }
                     $(".coupon-code-field").val("");
                     $.spinner().stop();
@@ -657,6 +671,7 @@ module.exports = function () {
 
         $.spinner().start();
         $("body").trigger("promotion:beforeUpdate");
+        var freeShippingVal1= $(".free_shipping_thershold").text();
         $.ajax({
             url: url,
             type: "get",
@@ -669,6 +684,13 @@ module.exports = function () {
                 updatePromoCallOutMessage(data);
                 $.spinner().stop();
                 $("body").trigger("promotion:success", data);
+                 
+                $(".total_price").text(data.totals.grandTotal);
+                var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                var grandTotal = data.totals.grandTotal;
+                var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
             },
             error: function (err) {
                 $("body").trigger("promotion:error", err);
@@ -960,7 +982,6 @@ module.exports = function () {
         var parseShippingValue = parseInt(shippingValue, 10);
         var formatedValue;
 
-        $(".qualified-text").hide();
         $(".result-error").empty();
         $(".result-error, .result-error-show").addClass("d-none");
 
@@ -1055,7 +1076,7 @@ module.exports = function () {
         $("body > .modal-backdrop").remove();
         $.spinner().start();
         $("body").trigger("cart:beforeUpdate");
-
+        var freeShippingVal1= $(".free_shipping_thershold").text();
         $.ajax({
             url: url,
             type: "get",
@@ -1108,6 +1129,12 @@ module.exports = function () {
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
                     updatePromoCallOutMessage(data.basket);
+                    $(".total_price").text(data.basket.totals.grandTotal);
+                    var UpdatedfreeShippingThreshold =  freeShippingVal1;
+                    var grandTotal = data.basket.totals.grandTotal;
+                    var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                    var shippingCost = data.basket.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                    changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
                 }
 
                 if (isSaveLater) {
@@ -1232,6 +1259,40 @@ module.exports = function () {
             } 
         }   
     });
-  
+
+    
+    //  code for freeshipping thershold slider bar -PTJE-843
+    var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   
+        // Calculate the remaining amount and percentage for free shipping
+        const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
+        const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
+        // Display the remaining percentage
+        var sliderBarWidth = parseInt(100 - remainingPercentage);
+        if (sliderBarWidth > 100) {
+            $(".slider-bar").css("width", "100%");
+            $(".qualified-text").hide();
+        } else {
+            $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+            $(".qualified-text").show();
+        }
+        $(".remaining_value").text(remainingAmount);
+        if (totalPrice < freeShippingThreshold) {
+            $(".remaining_amount").show();
+        }
+    };
+    var shippingCost = 0;
+    var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
+    var totalPrice = parseInt($(".total_price").text()); 
+
+    changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
+
+    $(".slider-info .icon").click (function () {
+        $(".icon-hover-info").show();
+    });
+
+    $(".icon-hover-info").click (function () {
+        $(this).hide();
+    });
+
     base.addToCart();
 };

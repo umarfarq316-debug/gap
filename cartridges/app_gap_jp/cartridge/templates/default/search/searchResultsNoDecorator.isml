@@ -126,12 +126,28 @@
     <isif condition="${pdict.productSearch.productIds.length > 0}">
         <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
         <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
-        <isif condition="${!pdict.productSearch.isCategorySearch && require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-            <iscomment> Product carousel on search result page for GAP only </iscomment>
+        <isif condition="${!pdict.productSearch.isCategorySearch}">
+            <iscomment> Product carousel on search result page for GAP and BR </iscomment>
             <isif condition="${recommendationConfig.searchresult > 0}">
-                <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
-                <isif condition="${recommendationConfig.searchresult === 2}">
-                    <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                    <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                        <div class="noresult-container-carousel">
+                            <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
+                        </div>
+                    <iselse>
+                        <div class="noresult-container-carousel">
+                            <isslot id="search-results-recommendations-br1" description="Product carousel on search result page" context="global" />
+                        </div>
+                    </isif>
+                    <isif condition="${recommendationConfig.searchresult === 2}">
+                        <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                            <div class="noresult-container-carousel">
+                                <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                            </div>
+                        <iselse>
+                            <div class="noresult-container-carousel">
+                                <isslot id="search-results-recommendations-br2" description="Product carousel on search result page" context="global" />
+                            </div>
+                        </isif>
                 </isif>
             </isif>
         </isif>

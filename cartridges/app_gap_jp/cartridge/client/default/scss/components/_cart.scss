@@ -417,9 +417,6 @@
                     }
                 }
             }
-            .quantity{
-                display: none;
-            }
         }
 
         .remove-product {
@@ -570,6 +567,43 @@
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
                     margin-bottom: 0;
+                    margin-top: rem-calc(8);
+                    text-align: center;
+                    position: relative;
+                    
+                    .svg-icon {
+                        vertical-align: middle;
+                    }
+                    &:hover {
+                        .icon-hover-info {
+                            display: block;
+                        }
+                    }
+                    .icon-hover-info {
+                        position: absolute;
+                        left: 0;
+                        padding: rem-calc(10);
+                        border-radius: rem-calc(3);
+                        background: #373636;
+                        color: #fff;
+                        width: 100%;
+                        font-size: rem-calc(9);
+                        text-align: left;
+                        &::after {
+                            content: "X";
+                            width: rem-calc(12);
+                            height: rem-calc(12);
+                            display: block;
+                            position: absolute;
+                            right: rem-calc(4);
+                            top: rem-calc(4);
+                            text-align: center;
+                            font-weight: bold;
+                        }
+                    }
+                    .remaining_amount {
+                        display: none;
+                    }
                 }
             }
 
@@ -940,6 +974,7 @@
 
 .cart-page {
     .recently-viewed {
+        margin-bottom: rem-calc(16);
         @include media-breakpoint-down(lg) {
             margin-top: rem-calc(16);
         }
@@ -1274,4 +1309,25 @@
         color: #970707;
         width: rem-calc(190);
       }
-  }
+ }
+
+.free-shippping {
+    .slider {
+        width: 100%;
+        height: 10px;
+        background-color: #ccc;
+        position: relative;
+        margin-top: 10px;
+        .slider-bar {
+            height: 100%;
+            background-color: $prussian-blue;
+            position: absolute;
+            left: 0;
+            top: 0;
+            border-radius: 5px;
+        }
+    }
+    .icon-hover-info {
+        display: none;
+    }
+}

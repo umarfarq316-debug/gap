@@ -20,7 +20,7 @@
             </div>
         </isif>
         <iscomment> marketing banner first tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner && (subCategoryCustom.firstGridBannerStartTime <= new Date() && subCategoryCustom.firstGridBannerEndTime >= new Date())}">
+        <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner && ((subCategoryCustom.firstGridBannerStartTime <= new Date() && subCategoryCustom.firstGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.firstGridBannerStartTime) && empty(subCategoryCustom.firstGridBannerEndTime))|| (subCategoryCustom.firstGridBannerStartTime <= new Date() && empty(subCategoryCustom.firstGridBannerEndTime)))}">
             <div class="col-6 col-sm-3">
                 <isinclude template="search/components/firstMarketingBanner" sf-toolkit="on" />
             </div>
@@ -34,7 +34,7 @@
             </div>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts  && (subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date())}">
+        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= new Date() && empty(subCategoryCustom.lastGridBannerEndTime)))}">
             <div class="col-6 col-sm-3">
                 <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
             </div>

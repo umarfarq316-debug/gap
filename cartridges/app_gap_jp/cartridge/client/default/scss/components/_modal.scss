@@ -92,8 +92,8 @@
 
 .add-to-cart-modal-container {
     .modal-dialog {
-        width: 34.3rem;
-        height: 19.2rem;
+        max-width: rem-calc(660);
+        height: rem-calc(680);
 
         @include media-breakpoint-down(md) {
             width: 90%;
@@ -105,14 +105,18 @@
         
         .modal-content {
             border-radius: rem-calc(4);
+            display: block;
         }
         
         .modal-header {
             height: 5.6rem;
-            padding: rem-calc(8) 0;
-            margin: 0 rem-calc(16);
+            padding: rem-calc(16) 0; 
+            margin: 0 rem-calc(32);
             background: none;
-            box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+
+            @include media-breakpoint-down(md) {
+                margin: 0 rem-calc(16);
+            }
 
             .modal-title {
                 padding-left: rem-calc(8);
@@ -128,14 +132,110 @@
         }
 
         .modal-body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: rem-calc(16) rem-calc(32);
+            @include media-breakpoint-down(md) {
+                padding: rem-calc(16);
+            }
+            .product-summary {
+                padding-bottom: rem-calc(16);
+                border-bottom: 1px solid $bright-gray;
+                .image {
+                    width: rem-calc(80);
+                }
+                .prod-details {
+                    margin-left: rem-calc(8);
+                    text-align: left;
+                    width: 82%;
+                    @include media-breakpoint-down(md) {
+                        width: 70%;
+                    }
+                    .price {
+                        text-align: left;
+                        .prod-price{
+                            font-weight: 500;
+                        }
+                    }
+                    .color , .size , .qty ,.price {
+                        font-size: rem-calc(14);
+                        line-height: 20px;
+                        margin-bottom: rem-calc(4);
+                        .label {
+                            width: 55px;
+                            display: inline-block;
+                        }
+                    }
+                    .prod-name {
+                        font-size: rem-calc(16);
+                        font-weight: 700;
+                        line-height: 22px;
+                        @include media-breakpoint-down(md) { 
+                            font-size: rem-calc(14);
+                            line-height: 20px;
+                        }
+                    }
+                }
+            }
+
+            .add-to-cart-modal-carousel {
+                .recommendations {
+                    .slick-slide {
+                        padding-right: 0;
+                        .marketing-flags {
+                            display: none !important;
+                        }
+                        .tile-body{
+                            text-align: left;
+                            .pdp-link {
+                                a {
+                                    font-size: rem-calc(12);
+                                }
+                            }
+                        }
+                        .price {
+                            text-align: left;
+                            font-size: rem-calc(14);
+                            .sales {
+                                font-size: rem-calc(14);
+                            }
+                        }
+                    }
+                    .glide-slides {
+                        display: flex;
+                    }
+                }
+                .product-carousel {
+                    .carousel-title {
+                        padding-bottom: 0;
+                        .recommendations-title {
+                            font-size: rem-calc(16);
+                        }
+                    }
+                }
+                
+            }
+        }
+
+        .modal-bottom { 
             background: none;
-            
-            .proceed-checkout {
-                width: 31.1rem;
-                height: 4.8rem;
+            margin: 0;
+            padding: rem-calc(16) rem-calc(20) rem-calc(20) rem-calc(20);
+            box-shadow: 0px 0px 12px 0px #cacaca;
+            @include media-breakpoint-down(md) { 
+                padding: rem-calc(16) rem-calc(8);
+            }
+
+            .bottom-buttons{
+                float: left;
+                padding: 0 rem-calc(8);
+            }
+
+            .button-row {
+                @include media-breakpoint-down(md) { 
+                    flex-direction: column-reverse;
+                }
+            }
+
+            .proceed-checkout { 
                 color: $white;
                 font-size: rem-calc(14);
                 font-weight: 400;
@@ -146,11 +246,15 @@
                 padding: rem-calc(12 16);
                 background: $prussian-blue;
                 border: rem-calc(1) solid $prussian-blue;
+                display: inline-block;
+                width: 100%;
+                text-transform: uppercase;
+                @include media-breakpoint-down(md) { 
+                    margin-bottom: rem-calc(8);
+                }
             }
 
-            .continue-shopping {
-                width: 31.1rem;
-                height: 4.8rem;
+            .continue-shopping { 
                 color: $nero;
                 font-size: rem-calc(14);
                 font-weight: 400;
@@ -159,8 +263,28 @@
                 text-align: center;
                 text-decoration: none;
                 padding: rem-calc(12 16);
-                margin-top: rem-calc(10);
+                margin-top: 0;
                 border: rem-calc(1) solid $nero;
+                display: inline-block;
+                width: 100%;
+                text-transform: uppercase;
+            }
+            .totals {
+                margin-bottom: 1rem;
+            }
+            .bolded {
+                font-weight: 700;
+                font-size: rem-calc(19);
+            }
+            .totals > font {
+                font-weight: 700;
+                font-size: rem-calc(19);
+                text-transform: uppercase;
+            }
+
+            .prod-prodGrandTotal {
+                font-weight: 700;
+                font-size: rem-calc(19);
             }
         }
     }
