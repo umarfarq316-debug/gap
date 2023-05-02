@@ -22,15 +22,38 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var toastMessage = Resource.msg("product.removed.toast", "cart", null);
     var saveLaterToast = Resource.msg("add.to.save.later.list", "cart", null);
     var emptyCartDescription = Resource.msg("info.cart.empty.description", "cart", null);
-
+    var BasketMgr = require("dw/order/BasketMgr");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var Transaction = require("dw/system/Transaction");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var CartModel = require("*/cartridge/models/cart");
+    var StringUtils = require("dw/util/StringUtils");
+    
+    var currentBasket = BasketMgr.getCurrentBasket();
+    cartHelper.setShippingMethod();
+    Transaction.wrap(function () {
+        basketCalculationHelpers.calculateTotals(currentBasket);
+    });
+    var basketModel = new CartModel(currentBasket);
+    var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
     res.json({
         message:toastMessage,
         isSaveLater : isSaveLater,
         saveLaterToast : saveLaterToast,
         emptyCartDescription: emptyCartDescription,
-        success: true
+        success: true,
+        basket: basketModel,
+        freeShippingAmount : freeShippingAmount,
+        freeShippingAmountFormatted : StringUtils.formatInteger(freeShippingAmount)
     });
 
+    return next();
+});
+
+server.prepend("Show", function (req, res, next) {
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+   
+    cartHelper.setShippingMethod();
     return next();
 });
 
@@ -63,7 +86,7 @@ server.append("Show", function (req, res, next) {
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
             viewData.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
-            freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
+            freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
             viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
         }

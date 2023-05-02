@@ -1076,7 +1076,7 @@ module.exports = function () {
         $("body > .modal-backdrop").remove();
         $.spinner().start();
         $("body").trigger("cart:beforeUpdate");
-        var freeShippingVal1= $(".free_shipping_thershold").text();
+        var freeShippingVal1;
         $.ajax({
             url: url,
             type: "get",
@@ -1114,6 +1114,9 @@ module.exports = function () {
                         location.reload();
                     }
                 } else {
+                    $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                    freeShippingVal1= $(".free_shipping_thershold").text();
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
                             $(".uuid-" + data.toBeDeletedUUIDs[i]).remove();

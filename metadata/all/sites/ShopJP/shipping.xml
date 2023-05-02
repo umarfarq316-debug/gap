@@ -13,5 +13,18 @@
             <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
         </custom-attributes>
     </shipping-method>
+    <shipping-method method-id="standardShippingBR" default="false">
+        <display-name xml:lang="x-default">Standard Shipping BR</display-name>
+        <description xml:lang="x-default">3 - 5 Business Days - ¥525</description>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">525</amount>
+            <amount order-value="30000">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="freeShippingAmount">30000.0</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+    </shipping-method>
 
 </shipping>

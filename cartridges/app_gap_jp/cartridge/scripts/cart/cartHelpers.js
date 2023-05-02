@@ -45,4 +45,39 @@ base.refineProductsBasedOnStock = function (products) {
     return refinedProducts;
 };
 
+base.setShippingMethod = function () {
+    var BasketMgr = require("dw/order/BasketMgr");
+    var ShippingMgr = require("dw/order/ShippingMgr");
+    var Transaction = require("dw/system/Transaction");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var collections = require("*/cartridge/scripts/util/collections");
+
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var isGapProductInBasket = false;
+    var productLineItems = currentBasket.productLineItems;
+    collections.forEach(productLineItems, function (productLineItem) {
+        if (productLineItem.product.brand === Resource.msg("global.brand.gap", "common", null)) {
+            isGapProductInBasket = true;
+        }
+    });
+
+    var allShippingMethods = ShippingMgr.getAllShippingMethods();
+    var gapShippingMethod = null;
+    var brShippingMethod = null;
+    collections.forEach(allShippingMethods, function (shippingMethod) {
+        if (shippingMethod.ID === Resource.msg("global.shippingMethod.gap", "common", null)) {
+            gapShippingMethod = shippingMethod;
+        } else if (shippingMethod.ID === Resource.msg("global.shippingMethod.bananarepublic", "common", null)) {
+            brShippingMethod = shippingMethod;
+        }
+    });
+    Transaction.wrap(function () {
+        if (brandHelper.isGAPBrand() || isGapProductInBasket) {
+            currentBasket.getDefaultShipment().setShippingMethod(gapShippingMethod);
+        } else {
+            currentBasket.getDefaultShipment().setShippingMethod(brShippingMethod);
+        }
+    });
+};
+
 module.exports = base;
