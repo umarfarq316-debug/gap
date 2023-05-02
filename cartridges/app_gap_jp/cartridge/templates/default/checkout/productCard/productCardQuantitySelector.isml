@@ -22,22 +22,24 @@
     </select>
 
     <div class="new-quantity">
-        <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
-            data-pid="${lineItem.id}"
-            data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
-            <i class="fa fa-minus"></i> -
-        </button>
-        <input  data-uuid="${lineItem.UUID}"
-            data-pid="${lineItem.id}"
-            data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="1" max="5">
-        <button  class="q-btn plus-btn"  data-uuid="${lineItem.UUID}"
-            data-pid="${lineItem.id}"
-            data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
-            <i class="fa fa-plus"></i> +
-        </button>
+        <div class="quantity-btns">
+            <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
+                data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
+                <i class="fa fa-minus"></i> -
+            </button>
+            <input  data-uuid="${lineItem.UUID}"
+                data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="5">
+            <button  class="q-btn plus-btn"  data-uuid="${lineItem.UUID}"
+                data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
+                <i class="fa fa-plus"></i> +
+            </button>
+        </div>
+        <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div>
     </div>
-    <span class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </span>
 </div>

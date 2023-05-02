@@ -539,6 +539,8 @@ module.exports = function () {
                 }
             }
         });
+        var selectedQunatity = $(this).val();
+        $(".new-quantity input").val(selectedQunatity);
     });
 
     $(".shippingMethods").change(function () {
@@ -1164,7 +1166,7 @@ module.exports = function () {
 
     // Add input event handler to quantity input
     $("input[name='quantity']").on("input", function () {
-        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).val());
         var maxValue = parseInt($(this).data("max-quantity"));
         if (quantity > maxValue) { 
@@ -1232,7 +1234,7 @@ module.exports = function () {
     });
     
     $(".minus-btn").on("click", function () {
-        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var minValue = parseInt($(this).data("min-quantity"));
 
@@ -1244,7 +1246,7 @@ module.exports = function () {
     });
 
     $(".plus-btn").on("click", function () {
-        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var stock = $(this).data("item-stock-level");  
         var maxValue = parseInt($(this).data("max-quantity"));
