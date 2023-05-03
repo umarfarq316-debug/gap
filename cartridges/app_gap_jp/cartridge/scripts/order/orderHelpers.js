@@ -22,8 +22,13 @@ function getFormattedPrice(priceValue) {
     }
 
     try {
-        price = new Money(price, session.currency.currencyCode);
-        price = StringUtils.formatMoney(price).replace(" ", "");
+        if(price < 0) {
+            price = new Money(-price, session.currency.currencyCode);
+            price = "- " + StringUtils.formatMoney(price).replace(" ", "");
+        } else {
+            price = new Money(price, session.currency.currencyCode);
+            price = StringUtils.formatMoney(price).replace(" ", "");
+        }
     } catch (error) {
         Logger.error("Error while formatting price. Error: {0}", error.message);
     }
