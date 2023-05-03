@@ -1,0 +1,134 @@
+<isset name="productCopy" value="${pdict.product}" scope="page"/>
+<isset name="product" value="${pdict.product}" scope="page"/>
+<isset name="isBundle" value="${false}" scope="page"/>
+<isset name="isQuickView" value="${true}" scope="page"/>
+<isset name="isProductSet" value="${false}" scope="page" />
+<isset name="loopState" value="${{count: 1}}" scope="page" />
+<isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
+<div class="product-quickview product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">
+    <div class="row">
+        <!-- Product Images Carousel -->
+        <isinclude template="product/components/quickViewImageCarousel" />
+
+        <!-- Product Name and Number -->
+        <div class="col-sm-6">
+            <div class="row">
+                <div class="col">
+                    <section>
+                        <a href="${URLUtils.url("Product-Show", "pid" , product.id)}">
+                            <h1 class="product-name">${product.productName}</h1>
+                        </a>
+                    </section>
+                </div>
+            </div>
+            <!-- Prices -->
+            <div class="prices">
+                <isset name="price" value="${product.price}" scope="page" />
+                <isinclude template="product/components/pricing/main" />
+            </div>
+            <!-- Rating -->
+            <div class="tile-body-footer">
+                <div class="ratings">
+                    <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
+                    <isinclude template="product/components/ratings" />
+                </div>
+                <isinclude template="product/components/productRating" />
+            </div>
+            <div class="d-flex flex-wrap marketing-flags">
+                <isinclude template="product/components/marketingFlags" />
+            </div>
+            <div class="detail-panel">
+                <!-- Attributes -->
+                <section class="attributes">
+                    <isinclude template="product/components/mainAttributes" />
+                    <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                        <div data-attr="${attr.id}" class="swatch row">
+                            <div class="col-8">
+                                <isinclude template="product/components/variationAttribute" />
+                            </div>
+                            <isif condition="${attributeStatus.last}">
+                                <!-- Quantity Drop Down Menu -->
+                                <div class="attribute quantity col-4 d-sm-none">
+                                    <isif condition="${pdict.addToCartUrl || pdict.updateCartUrl}">
+                                        <isinclude template="product/components/quantity" />
+                                    </isif>
+                                </div>
+                            </isif>
+                        </div>
+                    </isloop>
+                    <div class="d-sm-none row availability align-self-end " data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                        <isinclude template="product/components/availability" />
+                    </div>
+
+                    <hr>
+                </section>
+
+                <isif condition="${product.productType !== 'bundle'}">
+                    <!-- Options -->
+                    <isif condition="${product.options && product.options.length > 0}">
+                        <isinclude template="product/components/options" />
+                    </isif>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <isif condition="${product.productType === 'bundle'}">
+        <div class="hidden-xs-down">
+            <hr>
+        </div>
+        <isinclude template="product/components/bundleItems" />
+
+        <hr>
+        <!-- Quantity Drop Down Menu -->
+        <div class="row d-sm-none">
+            <div class="quantity col-10 mx-auto">
+                <isinclude template="product/components/quantity" />
+            </div>
+        </div>
+        <!-- Availability -->
+        <div class="row d-sm-none">
+            <div class="col-11 mx-auto availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                <isinclude template="product/components/availability" />
+            </div>
+        </div>
+    </isif>
+
+    <isset name="product" value="${productCopy}" scope="page"/>
+</div>
+<div class="modal-footer row align-items-end">
+    <isset name="loopState" value="${{count: 1}}" scope="page" />
+
+    <div class="hidden-xs-down col availability align-self-end global-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+        <div class="row">
+            <isinclude template="product/components/availability" />
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="row align-items-end">
+            <!-- Quantity -->
+            <div class="hidden-xs-down col-4">
+                <isif condition="${pdict.addToCartUrl || pdict.updateCartUrl}">
+                    <isinclude template="product/components/quantity" />
+                </isif>
+            </div>
+            <div class="col-8 mx-auto">
+                <!-- Cart and [Optionally] Apple Pay -->
+                <isif condition="${pdict.addToCartUrl}">
+                    <isinclude template="product/components/addToCartGlobal" />
+                <iselse>
+                    <isinclude template="product/components/updateProduct" />
+                </isif>
+                <isif condition="${IsWishlistEnabled}">
+                    <button type="add-to-favourites">
+                        <a class="wishlist-link" href="${URLUtils.url('Wishlist-Show')}">
+                            <isprint value="${Resource.msg("button.add_to_wishlist", "common", null)}" encoding="off" />
+                            <isinlinesvg svg_src="icon-heart" svg_width="24" />
+                        </a>
+                    </button>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

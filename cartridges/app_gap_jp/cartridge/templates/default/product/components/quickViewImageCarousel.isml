@@ -1,0 +1,56 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<div class="col-12 col-sm-12 col-md-12 col-lg-7 col-xl pe-lg-0 ${!brandHelper.isGAPBrand() ? "px-0 ps-lg-3" : ""}">
+    <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <div class="product-image-container d-flex">
+                <div class="thumbnails order-2 order-lg-1 col-lg-2 ${pdict.carouselObjects && pdict.carouselObjects.length == 1 ? 'd-none': ''}">
+                    <ol class="carousel-indicators" aria-hidden="true">
+                        <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                            <li data-target="${"#"}pdpCarousel-${product.id}" data-slide-to="${loopStatus.index}" class='<isif condition="${loopStatus.index == 0}">active</isif>'>
+                                <ispicture
+                                    p_img_class="${'d-block img-fluid'}"
+                                    p_src="${carouselObject.url}"
+                                    p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                    p_img_type="${'pdpThumbnail'}"
+                                />
+                            </li>
+                        </isloop>
+                    </ol>
+                </div>
+
+                <div class="gap-carousel main-images col-lg-10 order-1 order-lg-2">
+                    <div class="carousel-inner pdp-main-carousel ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-carousel-init': ''}" role="listbox">
+                        <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                            <div class='carousel-item zoom-box image-video-section <isif condition="${loopStatus.index == 0}">active</isif>'>
+                                <ispicture
+                                    p_img_class="${'d-block img-fluid'}"
+                                    p_src="${carouselObject.url}"
+                                    p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                    p_img_type="${pdict.carouselObjects.length > 1 ? 'pdpMain' : ''}"
+                                    p_data_attrs="${'ref=' + carouselObject.url}"
+                                />
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        <iselse>
+            <div class="br-carousel main-images pdp-images row ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''}">
+                <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                    <div class="product-image zoom-box col-12 ${pdict.carouselObjects.length > 1 ? 'col-lg-6' : ''}" id="img-container">                        
+                        <ispicture
+                            p_img_class="${'d-block img-fluid'}"
+                            p_src="${carouselObject.url}"
+                            p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                            p_img_type="${product.carouselObject && product.carouselObject.length > 1 ? 'pdpMain' : ''}"
+                            p_data_attrs="${'ref=' + carouselObject.url}"
+                        />
+                    </div>
+                </isloop>
+                <div class="arrow-controls"></div>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+        </isif>
+    </div>
+</div>
