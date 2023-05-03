@@ -53,31 +53,45 @@ base.setShippingMethod = function () {
     var collections = require("*/cartridge/scripts/util/collections");
 
     var currentBasket = BasketMgr.getCurrentBasket();
-    var isGapProductInBasket = false;
-    var productLineItems = currentBasket.productLineItems;
-    collections.forEach(productLineItems, function (productLineItem) {
-        if (productLineItem.product.brand === Resource.msg("global.brand.gap", "common", null)) {
-            isGapProductInBasket = true;
-        }
-    });
+    if (currentBasket) {
+        var isGapProductInBasket = false;
+        var isBrProductInBasket = false;
+        var productLineItems = currentBasket.productLineItems;
+        var allShippingMethods = ShippingMgr.getAllShippingMethods();
+        var gapShippingMethod = null;
+        var brShippingMethod = null;
+        var gapShippingThreshold = null;
+        var brShippingThreshold = null;
+        var updatedShippingMethod = null;
+        collections.forEach(productLineItems, function (productLineItem) {
+            if (productLineItem.product.brand === Resource.msg("global.brand.gap", "common", null)) {
+                isGapProductInBasket = true;
+            }
+            if (productLineItem.product.brand === Resource.msg("global.brand.bananarepublic", "common", null)) {
+                isBrProductInBasket = true;
+            }
+        });
+        var isMixedCart = isGapProductInBasket && isBrProductInBasket ? true : false;
 
-    var allShippingMethods = ShippingMgr.getAllShippingMethods();
-    var gapShippingMethod = null;
-    var brShippingMethod = null;
-    collections.forEach(allShippingMethods, function (shippingMethod) {
-        if (shippingMethod.ID === Resource.msg("global.shippingMethod.gap", "common", null)) {
-            gapShippingMethod = shippingMethod;
-        } else if (shippingMethod.ID === Resource.msg("global.shippingMethod.bananarepublic", "common", null)) {
-            brShippingMethod = shippingMethod;
-        }
-    });
-    Transaction.wrap(function () {
-        if (brandHelper.isGAPBrand() || isGapProductInBasket) {
-            currentBasket.getDefaultShipment().setShippingMethod(gapShippingMethod);
+        collections.forEach(allShippingMethods, function (shippingMethod) {
+            if (shippingMethod.ID === Resource.msg("global.shippingMethod.gap", "common", null)) {
+                gapShippingMethod = shippingMethod;
+                gapShippingThreshold = shippingMethod.custom.freeShippingAmount;
+            } else if (shippingMethod.ID === Resource.msg("global.shippingMethod.bananarepublic", "common", null)) {
+                brShippingMethod = shippingMethod;
+                brShippingThreshold = shippingMethod.custom.freeShippingAmount;
+            }
+        });
+        
+        if (isMixedCart) {
+            updatedShippingMethod = gapShippingThreshold < brShippingThreshold ? gapShippingMethod : brShippingMethod
         } else {
-            currentBasket.getDefaultShipment().setShippingMethod(brShippingMethod);
+            updatedShippingMethod = brandHelper.isGAPBrand() ? gapShippingMethod : brShippingMethod;
         }
-    });
+        Transaction.wrap(function () {
+            currentBasket.getDefaultShipment().setShippingMethod(updatedShippingMethod);
+        });
+    }
 };
 
 module.exports = base;
