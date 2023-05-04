@@ -26,23 +26,27 @@
         </div>
     </isif>
     <isif condition="${pdict.promos && pdict.promos.length > 0}">
-        <isloop items="${pdict.promos}" var="promo" status="loopstatus">
-            <isif condition="${loopstatus.index == 0}">
-                <span>
-                    <isprint value="${promo}" encoding="on" />
-                </span>
-            <iselse>
-                <isif condition="${loopstatus.index == pdict.promos.length -1}">
-                    <span>
-                        <isprint value="${" and " + promo}" encoding="on" />
-                    </span>
+            <isloop items="${pdict.promos}" var="promo" status="loopstatus">
+                <isif condition="${loopstatus.index == 0}">
+                    <div class="${loopstatus.last ? 'pb-1' : ''} d-flex justify-content-between">
+                        <span class="promo-details">
+                            <isprint value="${promo}" encoding="on" />
+                        </span>
+                    </div>
                 <iselse>
-                    <span>
-                        <isprint value="${ ", " + promo}" encoding="on" />
-                    </span>
-                </isif> 
-            </isif>
-        </isloop>
+                    <div class="${loopstatus.last ? 'pb-1' : ''} d-flex justify-content-between">
+                        <isif condition="${loopstatus.index == pdict.promos.length -1}">
+                            <span class="promo-details">
+                                <isprint value="${" and " + promo}" encoding="on" />
+                            </span>
+                        <iselse>
+                            <span class="promo-details">
+                                <isprint value="${ ", " + promo}" encoding="on" />
+                            </span>
+                        </isif>
+                    </div> 
+                </isif>
+            </isloop>
     </isif>
     <div class="pb-1 d-flex justify-content-between">
         <span class="">
