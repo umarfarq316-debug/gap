@@ -821,6 +821,9 @@ module.exports = {
                             data.prodGrandTotal ? $(".prod-prodGrandTotal").text(data.prodGrandTotal) : "";
                             data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
                             data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";
+                            if (data.prodListPrice) {
+                                $(".prod-details .price").addClass("sale-price");
+                            }
                         }
                         
                         $(".add-to-cart-modal").trigger("click");
