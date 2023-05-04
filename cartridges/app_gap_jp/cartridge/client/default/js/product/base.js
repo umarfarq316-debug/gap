@@ -818,7 +818,7 @@ module.exports = {
                             data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
                             data.prodPrice ? $(".prod-price").text(data.prodPrice) : "";
                             data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
-                            data.prodGrandTotal ? $(".prod-prodGrandTotal").text(data.prodGrandTotal) : "";
+                            data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";
                             data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
                             data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";
                             if (data.prodListPrice) {

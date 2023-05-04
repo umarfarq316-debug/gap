@@ -183,7 +183,6 @@ server.append("AddProduct", function (req, res, next) {
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var isSaveLater = req.form.isSaveLater ;
     var Resource = require("dw/web/Resource");
-    var Money = require("dw/value/Money");
     var formatMoney = require("dw/util/StringUtils").formatMoney;
     var BasketMgr = require("dw/order/BasketMgr");
     var ProductMgr = require("dw/catalog/ProductMgr");
@@ -199,9 +198,6 @@ server.append("AddProduct", function (req, res, next) {
     var listPrice = prodPrice.getListPrice(priceModel);
     var salePrice = priceModel.price;
     var tealiumProduct = tealiumHelper.getProductData(req);
-    var totalPrice = (tealiumProduct.productQty * salePrice.value);
-    var price = new Money(totalPrice, session.currency.currencyCode);
-    var formatPrice = formatMoney(price);
     var formatListPrice = formatMoney(listPrice);
     var formatSalePrice = formatMoney(salePrice);
     var prodListPrce = null;
@@ -213,11 +209,10 @@ server.append("AddProduct", function (req, res, next) {
     viewData.tealiumProduct = tealiumProduct;
     viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
     viewData.prodName = tealiumProduct.productName ? tealiumProduct.productName : "";
-    viewData.prodColor = tealiumProduct.variationAttributes[0].values[0] ? tealiumProduct.variationAttributes[0].values[0].displayValue : "";
+    viewData.prodColor = tealiumProduct.variationAttributes[0] ? tealiumProduct.variationAttributes[0].displayValue : "";
     viewData.prodSize = tealiumProduct.sizeWithLengthAttribute ? tealiumProduct.sizeWithLengthAttribute : "";
     viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
     viewData.prodPrice = formatSalePrice ? formatSalePrice : "";
-    viewData.prodGrandTotal = formatPrice ? formatPrice : "";
     viewData.prodListPrice = prodListPrce ? prodListPrce : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;
