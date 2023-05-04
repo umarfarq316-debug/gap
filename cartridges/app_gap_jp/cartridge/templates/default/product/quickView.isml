@@ -48,7 +48,7 @@
                             </div>
                             <isif condition="${attributeStatus.last}">
                                 <!-- Quantity Drop Down Menu -->
-                                <div class="attribute quantity col-4 d-sm-none">
+                                <div class="attribute quantity col-4 d-none">
                                     <isif condition="${pdict.addToCartUrl || pdict.updateCartUrl}">
                                         <isinclude template="product/components/quantity" />
                                     </isif>
@@ -105,29 +105,33 @@
         </div>
     </div>
 
-    <div class="col">
+    <div class="col-12">
         <div class="row align-items-end">
             <!-- Quantity -->
-            <div class="hidden-xs-down col-4">
+            <div class="hidden-xs-down col-4 d-none">
                 <isif condition="${pdict.addToCartUrl || pdict.updateCartUrl}">
                     <isinclude template="product/components/quantity" />
                 </isif>
             </div>
-            <div class="col-8 mx-auto">
+            <div class="col-12 d-md-flex">
                 <!-- Cart and [Optionally] Apple Pay -->
-                <isif condition="${pdict.addToCartUrl}">
-                    <isinclude template="product/components/addToCartGlobal" />
-                <iselse>
-                    <isinclude template="product/components/updateProduct" />
-                </isif>
-                <isif condition="${IsWishlistEnabled}">
-                    <button type="add-to-favourites">
-                        <a class="wishlist-link" href="${URLUtils.url('Wishlist-Show')}">
-                            <isprint value="${Resource.msg("button.add_to_wishlist", "common", null)}" encoding="off" />
-                            <isinlinesvg svg_src="icon-heart" svg_width="24" />
-                        </a>
-                    </button>
-                </isif>
+                <div class="col-12 col-lg-6 quickview-btn pl-md-2">
+                    <isif condition="${IsWishlistEnabled}">
+                        <button type="add-to-favourites">
+                            <a class="wishlist-link" href="${URLUtils.url('Wishlist-Show')}">
+                                <isprint value="${Resource.msg("button.add_to_wishlist", "common", null)}" encoding="off" />
+                                <isinlinesvg svg_src="icon-heart" svg_width="24" />
+                            </a>
+                        </button>
+                    </isif>
+                </div>
+                <div class="col-12 col-lg-6 pr-md-2">
+                    <isif condition="${pdict.addToCartUrl}">
+                        <isinclude template="product/components/addToCartGlobal" />
+                    <iselse>
+                        <isinclude template="product/components/updateProduct" />
+                    </isif>
+                </div>
             </div>
         </div>
     </div>

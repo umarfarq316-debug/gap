@@ -497,3 +497,56 @@
     right: 0;
     margin: auto;
 }
+
+#quickViewModal {
+	.modal-header {
+		border-bottom: none;
+        background: #f5f6f8;
+	}
+	.full-pdp-link {
+		display: none;
+	}
+	.product-name {
+		font-weight: normal;
+		font-size: 18px !important;
+	}
+    .wishlist-link {
+        position: relative;
+    }
+    .svg-icon-heart {
+        position: absolute;
+        left: -30px;
+    }
+    .modal-body {
+        max-height: initial;
+    }
+	.swatches-group {
+		list-style: none;
+	}
+    .quickview-btn button {
+        width: 100%;
+        height: 45px;
+
+        a {
+            text-decoration: none;
+        }
+    }
+    .quickview-btn {
+        margin-right: 10px;
+    }
+    .cart-and-ipay .add-to-cart-global {
+        width: 100%;
+        height: 45px;
+    }
+    .prices {
+        text-align: left;
+        padding: 0;
+    }
+	.js-attribute-selector {
+		background-color: transparent;
+		border: 1px solid #e6e9ef;
+		border-radius: 10rem;
+		line-height: 2.4rem;
+		padding: 0.8rem 1.6rem;
+	}
+}

@@ -406,7 +406,7 @@ Object.assign(search, {
         $(document).on("click", ".product", function () {
             window.session.current.set("selectedProduct", $(this).data("pid"));
 
-            $("html").addClass("no-scroll");
+            //$("html").addClass("no-scroll");
             $.spinner().start();
         });
     },
@@ -438,7 +438,7 @@ Object.assign(search, {
         });
 
         $(".container").on("click", ".close", function () {
-            $("body").removeClass("no-scroll");
+            //$("body").removeClass("no-scroll");
         });
     },
     applyFilter: function () {
