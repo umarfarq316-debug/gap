@@ -115,4 +115,39 @@ module.exports = function () {
     });
 
     collapseSubcateg();
+
+    if (windowWidth < breakpointSize) {
+        // code for mobile menu option retain
+        var links = $(".nav-item.dropdown.main-nav-link a.nav-link.dropdown-toggle");
+        var staticLinks = $(".static-links li a");
+
+        // Add a click event listener to the links
+        links.on("click", function () {
+        // Store the href attribute of the clicked link in local storage
+            localStorage.setItem("selectedLink", $(this).attr("href"));
+        });
+
+        staticLinks.on("click", function () {
+            localStorage.removeItem("selectedLink");
+        });
+    }
+
+    var retainMenu = function () {
+        // Add a listener for the window's onload event
+        $(window).on("load", function () {
+            var storedLink = localStorage.getItem("selectedLink");
+            $(".modal-background").hide();
+            // Check if there is a stored link in local storage
+            if (storedLink) {
+                // Find the link with the stored href attribute and trigger its click event
+                var selectedLink = links.filter('[href="' + storedLink + '"]');
+                selectedLink.trigger("click");
+                $(".modal-background").hide();
+                $("nav.header-nav").removeClass("no-scroll-hamburger");
+            }
+        });
+    };
+    
+    retainMenu();
+
 };
