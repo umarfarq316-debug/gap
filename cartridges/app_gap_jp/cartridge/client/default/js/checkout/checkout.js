@@ -457,6 +457,9 @@ var address = require("../components/address");
                         error: function () {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", $(".next-step-button button"));
+                        },
+                        complete: function (data) {
+                            $("body").trigger("checkout:enableButton", ".next-step-button button");                                                      
                         }
                     });
 
