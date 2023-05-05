@@ -13,6 +13,7 @@ var Money = require("dw/value/Money");
 var MessageDigest = require("dw/crypto/MessageDigest");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger");
+var ArrayList = require("dw/util/ArrayList");
 
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
@@ -35,7 +36,6 @@ function getProductCategoryInfo(product, cgid) {
     var categoryInfo = {name: "", ID: ""};
 
     try {
-        var ArrayList = require("dw/util/ArrayList");
         var productCategory = null;
 
         if (!empty(cgid)) {
@@ -54,36 +54,9 @@ function getProductCategoryInfo(product, cgid) {
         }
 
         if (!empty(productCategory) && !empty(productCategory.getID())) {
-            var categoryName = "";
-            var categoryID = "";
-            var category = productCategory;
-            var categories = new ArrayList();
-
-            while (!empty(category) && Object.hasOwnProperty.call(category, "parent")) {
-                if (category.isOnline()) {
-                    categories.addAt(0, category);
-                }
-
-                if (category.parent.isRoot()) {
-                    break;
-                }
-
-                category = category.getParent();
-            }
-
-            for (var i=0; i < categories.size(); i++) {
-                if (i != 0) {
-                    categoryName += ":" + categories[i].displayName;
-                    categoryID += ":" + categories[i].ID;
-                } else {
-                    categoryName = categories[i].displayName;
-                    categoryID = categories[i].ID;
-                }
-            }
-
             return {
-                ID: categoryID,
-                name: categoryName
+                ID: productCategory.ID,
+                name: productCategory.displayName
             };
 
         } else if (!empty(product.custom.assignedCategoryIds)) {
@@ -100,6 +73,46 @@ function getProductCategoryInfo(product, cgid) {
     }
 
     return categoryInfo;
+}
+
+
+/**
+ * Gets the colan seperated product category hierarchy for a given product
+ * @param {dw.catalog.Product} product - the product to get the category hierarchy for
+ * @param {string} cgid - the category ID
+ * @returns {string} the product category hierarchy
+ */
+function getProductCategoryHierarchy(product, cgid) {
+    var categoryHierarchy = "";
+
+    try {
+        var productCategory = getProductCategoryInfo(product, cgid);
+
+        if (!empty(productCategory.ID)) {
+            var category = CatalogMgr.getCategory(productCategory.ID);
+            var categories = new ArrayList();
+
+            while (!empty(category) && Object.hasOwnProperty.call(category, "parent")) {
+                if (category.parent.isRoot()) {
+                    break;
+                }
+
+                if (category.isOnline()) {
+                    categories.addAt(0, category);
+                }
+
+                category = category.getParent();
+            }
+
+            for (var i = 0; i < categories.size(); i++) {
+                categoryHierarchy += (i != 0 ? ":"  : "") + categories[i].displayName;
+            }
+        }
+    } catch (error) {
+        Logger.error(error);
+    }
+
+    return categoryHierarchy;
 }
 
 // Category channel ID
@@ -579,7 +592,7 @@ function buildDataLayer(httpParameterMap) {
             product = ProductMgr.getProduct(productId);
 
             if (product != null) {
-                dl.page_name = dl.page_name + ":" + dl.page_type;
+                dl.page_name = dl.page_name + ":" + getProductCategoryHierarchy(product, pageCategoryId);
 
                 if (product.isProduct()) {
                     var productCategory = getProductCategoryInfo(product, pageCategoryId);
@@ -600,7 +613,7 @@ function buildDataLayer(httpParameterMap) {
                     dl.product_brand = ["" + (productBrand ? productBrand.toUpperCase() : "")];
 
                     if (pageCategoryId != null) {
-                        dl.product_category = [category ? ":" + category.displayName : ""];
+                        dl.product_category = [category ? category.displayName : ""];
                         dl.product_category_id = [pageCategoryId];
                     } else {
                         dl.product_category = [productCategory.name];
