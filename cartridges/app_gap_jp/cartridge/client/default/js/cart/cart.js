@@ -1170,12 +1170,12 @@ module.exports = function () {
         var maxValue = parseInt($(this).data("max-quantity"));
          
         if (quantity > stock) {
-            $(".checkout-submit a").addClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
             errorMessageTwo.show();
             errorMessage.hide();
             $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
         } else {
-            $(".checkout-submit a").removeClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
             errorMessageTwo.hide();
             $(this).closest(".card.product-info").find(".product-card-footer").removeClass("add-space");
         }
@@ -1185,7 +1185,7 @@ module.exports = function () {
                 errorMessage.hide();
             } else {
                 errorMessage.show();
-                $(".checkout-submit a").addClass("disabled");
+                $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
                 $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
             }
             
@@ -1254,7 +1254,7 @@ module.exports = function () {
         var InerrorMessageOne = $(".q-error-message");
         var InerrorMessageTwo = $(".no-quantity-message");
         if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
-            $(".checkout-submit a").addClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         }
     });
     
@@ -1274,21 +1274,21 @@ module.exports = function () {
         
         var newQuantity = parseInt($(this).parent().find("input[name='quantity']").val());
         if (newQuantity <= maxValue) {
-            $(".checkout-submit a").removeClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
             errorMessage.hide();
             errorMessageTwo.hide();
             $(this).closest(".card.product-info").find(".product-card-footer").removeClass("add-space");
         }
         if (newQuantity > stock) {
             errorMessageTwo.show();
-            $(".checkout-submit a").addClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
             $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
         }
          
         var InerrorMessageOne = $(".q-error-message");
         var InerrorMessageTwo = $(".no-quantity-message");
         if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
-            $(".checkout-submit a").addClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         }
  
     });
@@ -1310,7 +1310,7 @@ module.exports = function () {
         var InerrorMessageOne = $(".q-error-message");
         var InerrorMessageTwo = $(".no-quantity-message");
         if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
-            $(".checkout-submit a").addClass("disabled");
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         }
     });
 
@@ -1320,7 +1320,7 @@ module.exports = function () {
     var availableStock = parseInt($(".new-quantity input").data("item-stock-level"));
     var errorMessageTwo = $(".no-quantity-message");
     if (maxQunatity > availableStock) {
-        $(".checkout-submit a").addClass("disabled");
+        $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         errorMessageTwo.show();
         $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
     }
