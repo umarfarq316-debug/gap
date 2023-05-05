@@ -288,6 +288,35 @@ server.replace(
     }
 );
 
+server.append(
+    "Track",
+    consentTracking.consent,
+    server.middleware.https,
+    csrfProtection.validateRequest,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        var viewData = res.getViewData();
+        var order = viewData.order;
+        var all = [];
+        var unique = [];
+        order.shipping.forEach(function (ship) {
+            ship.packages.forEach(function (pack) {
+                pack.items.forEach(function (lineItem) {
+                    lineItem.promotions.forEach(function (promo) {
+                        all.push(promo);
+                    });
+                });
+            });
+        });
+        if (all.length > 0) {
+            unique = all.filter((item, index, ar) => ar.indexOf(item) === index);
+        }
+        viewData.promos = unique;
+        res.setViewData(viewData.promos);
+        next();
+    }
+);
+
 /**
  * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
  * @name Base/Order-Confirm
