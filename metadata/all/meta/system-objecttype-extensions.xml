@@ -6845,6 +6845,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="maxOrderQty">
+                <display-name xml:lang="x-default">MaximumOrderQuantity</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6881,6 +6887,7 @@
                 <attribute attribute-id="eligibleReturnLocationCode"/>
                 <attribute attribute-id="defaultSortingRuleID"/>
                 <attribute attribute-id="recommendationConfig"/>
+                <attribute attribute-id="maxOrderQty"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
