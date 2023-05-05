@@ -336,6 +336,12 @@
         }
 
         .product-card-footer {
+            &.add-space {
+                @include media-breakpoint-down(sm) {
+                    padding-bottom: rem-calc(28);
+                }
+            }
+
             .line-item-total-price {
                 display: flex;
                 position: absolute;
@@ -352,6 +358,9 @@
 
                 @include media-breakpoint-down(sm) {
                     width: 50%;
+                    position: relative;
+                    right: -25px;
+                    margin-top: 6px;
                 }
 
                 .line-item-price-info {
@@ -1281,6 +1290,7 @@
         display: flex;
         align-items: center;
         border: 1px solid #e6e9ef;
+        height: 42px;
     }
     .q-input {
         width: 50px;
@@ -1306,11 +1316,18 @@
         height: 25px;
         padding: 0;
       }
-      .q-error-message {
+      .q-error-message , .no-quantity-message {
         margin: 5px 0 0 5px;
-        font-size: 12px;
+        font-size: rem-calc(12);
         color: #970707;
         width: rem-calc(190);
+        @include media-breakpoint-down(sm) {
+            width: 95%;
+            position: absolute;
+            bottom: 8px;
+            margin-left: 0;
+            font-size: rem-calc(11);
+        }
       }
  }
 
