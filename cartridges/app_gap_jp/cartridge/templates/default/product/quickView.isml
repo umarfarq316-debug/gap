@@ -4,7 +4,7 @@
 <isset name="isQuickView" value="${true}" scope="page"/>
 <isset name="isProductSet" value="${false}" scope="page" />
 <isset name="loopState" value="${{count: 1}}" scope="page" />
-<isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
+<isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
 <div class="product-quickview product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">
     <div class="row">
         <!-- Product Images Carousel -->
@@ -29,10 +29,8 @@
             <!-- Rating -->
             <div class="tile-body-footer">
                 <div class="ratings">
-                    <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
                     <isinclude template="product/components/ratings" />
                 </div>
-                <isinclude template="product/components/productRating" />
             </div>
             <div class="d-flex flex-wrap marketing-flags">
                 <isinclude template="product/components/marketingFlags" />
