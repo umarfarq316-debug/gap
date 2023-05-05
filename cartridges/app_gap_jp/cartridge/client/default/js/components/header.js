@@ -141,7 +141,7 @@ module.exports = function () {
         staticLinks.on("click", function () {
             localStorage.removeItem("selectedLink");
         });
-        $(".site-logo").on("click", function () {
+        $(".site-logo, .brand-switch, .logo-home").on("click", function () {
             localStorage.removeItem("selectedLink");
         });
         
