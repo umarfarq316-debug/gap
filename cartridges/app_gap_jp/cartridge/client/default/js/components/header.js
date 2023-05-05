@@ -141,6 +141,10 @@ module.exports = function () {
         staticLinks.on("click", function () {
             localStorage.removeItem("selectedLink");
         });
+        $(".site-logo").on("click", function () {
+            localStorage.removeItem("selectedLink");
+        });
+        
     }
 
     var retainMenu = function () {
