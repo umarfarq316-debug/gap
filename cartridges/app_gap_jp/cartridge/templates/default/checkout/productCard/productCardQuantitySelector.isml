@@ -41,5 +41,6 @@
             </button>
         </div>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div>
+        <div class="no-quantity-message" style="display: none"> ${Resource.msg('order.noQuantity','cart',null)} </div>
     </div>
 </div>
