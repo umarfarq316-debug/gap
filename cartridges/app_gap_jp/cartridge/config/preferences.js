@@ -8,7 +8,7 @@
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
 module.exports = {
-    maxOrderQty: preferenceHelper.getValue("maxOrderQty"),
+    maxOrderQty: preferenceHelper.getBrandValueFromJson("maxOrderQty").maxOrderQty,
     cartIconQtyThreshold: 99,
     defaultPageSize: preferenceHelper.getValue("defaultPageSize"),
     plpBackButtonOn: true,
