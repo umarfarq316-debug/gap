@@ -17,9 +17,9 @@
             aria-label="${Resource.msgf('button.quickview', 'common', null, product.productName)}"
         >
             <span class="fa-stack fa-lg">
-                <i class="fa fa-circle fa-inverse fa-stack-2x">Quick</i>
                 <i class="fa fa-expand fa-stack-1x"></i>
-            </span>
+                <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark" alt="cart icon" />
+            </span> 
         </a>
     </isif>
 </div>
