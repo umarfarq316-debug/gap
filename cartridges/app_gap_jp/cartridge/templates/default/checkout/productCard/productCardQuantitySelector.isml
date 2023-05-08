@@ -22,7 +22,7 @@
     </select>
 
     <div class="new-quantity">
-        <div class="quantity-btns">
+        <div class="quantity-btns newquantity-${lineItem.UUID}">
             <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
@@ -41,6 +41,12 @@
             </button>
         </div>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div>
-        <div class="no-quantity-message" style="display: none"> ${Resource.msg('order.noQuantity','cart',null)} </div>
+        <isset name="maxQuantity" value="${lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
+        <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>
+         
+        <isif condition="${maxQuantity > stock}">
+            <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
+        </isif>
+         
     </div>
 </div>

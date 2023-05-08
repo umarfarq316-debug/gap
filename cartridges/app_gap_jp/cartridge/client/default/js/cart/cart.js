@@ -121,6 +121,7 @@ function updateCartTotals(data) {
         $(".uuid-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".line-item-price-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".item-total-" + item.UUID).empty().append(item.priceTotal.renderedPrice);
+        $(".newquantity-" + item.UUID + " input").val(item.quantity);
         if (item.priceTotal.grossPromotionPrice) {
             $(".total-promotion-price-" + item.UUID).removeClass("d-none");
             $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
@@ -539,8 +540,6 @@ module.exports = function () {
                 }
             }
         });
-        var selectedQunatity = $(this).val();
-        $(".new-quantity input").val(selectedQunatity);
     });
 
     $(".shippingMethods").change(function () {
@@ -1313,19 +1312,6 @@ module.exports = function () {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         }
     });
-
-    // on cart page loads 
-
-    var maxQunatity = parseInt($(".new-quantity input").data("max-quantity"));
-    var availableStock = parseInt($(".new-quantity input").data("item-stock-level"));
-    var errorMessageTwo = $(".no-quantity-message");
-    if (maxQunatity > availableStock) {
-        $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
-        errorMessageTwo.show();
-        $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
-    }
-    
-
     
     //  code for freeshipping thershold slider bar -PTJE-843
     var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   
