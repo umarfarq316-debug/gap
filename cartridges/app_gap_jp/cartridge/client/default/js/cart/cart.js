@@ -108,7 +108,6 @@ function updateCartTotals(data) {
             $shippingDiscountInfo.addClass("d-none");
         }
     }
-
     data.items.forEach(function (item) {
         if (data.totals.orderLevelDiscountTotal.value > 0) {
             $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
@@ -122,6 +121,10 @@ function updateCartTotals(data) {
         $(".line-item-price-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".item-total-" + item.UUID).empty().append(item.priceTotal.renderedPrice);
         $(".newquantity-" + item.UUID + " input").val(item.quantity);
+        if (item.quantity <= item.quantityOptions.maxOrderQuantity) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+            $(".newquantity-" + item.UUID).parent().find(".q-error-message").hide();
+        }
         if (item.priceTotal.grossPromotionPrice) {
             $(".total-promotion-price-" + item.UUID).removeClass("d-none");
             $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
@@ -150,6 +153,13 @@ function updateCartTotals(data) {
             $(this).html(normalized.length > 32 ? normalized + "..." : normalized);
         }
     });
+
+    // on cart page loads
+    var InerrorMessageOne = $(".q-error-message");
+    var InerrorMessageTwo = $(".no-quantity-message");
+    if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
+        $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+    }
 }
 
 /**
@@ -1283,7 +1293,7 @@ module.exports = function () {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
             $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
         }
-         
+        
         var InerrorMessageOne = $(".q-error-message");
         var InerrorMessageTwo = $(".no-quantity-message");
         if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {

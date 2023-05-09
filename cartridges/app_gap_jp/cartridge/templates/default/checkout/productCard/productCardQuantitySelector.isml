@@ -42,11 +42,9 @@
         </div>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div>
         <isset name="maxQuantity" value="${lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
-        <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>
-         
+        <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>  
         <isif condition="${maxQuantity > stock}">
             <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
         </isif>
-         
     </div>
 </div>
