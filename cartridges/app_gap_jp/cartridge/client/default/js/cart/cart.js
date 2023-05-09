@@ -125,6 +125,10 @@ function updateCartTotals(data) {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
             $(".newquantity-" + item.UUID).parent().find(".q-error-message").hide();
         }
+        if (item.quantity <= item.lowStockWarning.itemStockLevel) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+            $(".newquantity-" + item.UUID).parent().find(".no-quantity-message").hide();
+        }
         if (item.priceTotal.grossPromotionPrice) {
             $(".total-promotion-price-" + item.UUID).removeClass("d-none");
             $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
