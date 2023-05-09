@@ -15,7 +15,7 @@
                         <div class="modal-header">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
-                                <isprint value="${Resource.msg('addtocart.modal.title', 'product', null)}" encoding="off" />
+                                <isprint value="${Resource.msg('addtocart.popup.tile', 'product', null)}" encoding="off" />
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
