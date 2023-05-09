@@ -15,7 +15,7 @@
                         <div class="modal-header">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
-                                <isprint value="${Resource.msg('addtobag.modal.title', 'product', null)}" encoding="off" />
+                                <isprint value="${Resource.msg('addtocart.modal.title', 'product', null)}" encoding="off" />
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
@@ -79,7 +79,7 @@
                             <div class="row">
                                 <div class="col-6 bottom-buttons">
                                     <div class="totals text-left">
-                                        <isprint value="${Resource.msg('label.total.tax.included','cart',null)}" encoding="off" />
+                                        <isprint value="${Resource.msg('label.total.payment.tax.included','cart',null)}" encoding="off" />
                                     </div>
                                 </div>
                                 <div class="col-6 bottom-buttons">
@@ -97,7 +97,7 @@
                                 </div>
                                 <div class="col-md-6 bottom-buttons">
                                     <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                        <isprint value="${Resource.msg('gotobag.modal.title', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
+                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
                                     </a>
                                 </div>
                             </div>
