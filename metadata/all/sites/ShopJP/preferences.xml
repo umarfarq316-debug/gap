@@ -848,6 +848,14 @@
                 "noresult" : 2,
                 "searchresult" : 2
             }</preference>
+            <preference preference-id="maxOrderQty">{
+                "gap": {
+                    "maxOrderQty":"10"
+                },
+                "br": {
+                    "maxOrderQty":"5"
+                }
+            }</preference>
         </development>
         <staging/>
         <production/>
