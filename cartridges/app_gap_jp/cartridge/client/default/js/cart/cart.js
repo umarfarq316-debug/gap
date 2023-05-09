@@ -543,7 +543,6 @@ module.exports = function () {
                 var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
                 var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
                 changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
-                if (data.)
             },
             error: function (err) {
                 if (err.responseJSON.redirectUrl) {
