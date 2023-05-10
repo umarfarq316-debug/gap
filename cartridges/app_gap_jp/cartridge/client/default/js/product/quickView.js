@@ -107,7 +107,7 @@ module.exports = {
                 event: e,
                 containerSelector: '#quickViewModal',
                 firstElementSelector: '.full-pdp-link',
-                lastElementSelector: '.add-to-cart-global',
+                lastElementSelector: '.add-to-cart',
                 nextToLastElementSelector: '.modal-footer .quantity-select'
             };
             focusHelper.setTabNextFocus(focusParams);
@@ -155,7 +155,7 @@ module.exports = {
             var dialog = $(response.$productContainer)
                 .closest('.quick-view-dialog');
 
-            $('.add-to-cart-global', dialog).attr('disabled',
+            $('.add-to-cart', dialog).attr('disabled',
                 !$('.global-availability', dialog).data('ready-to-order')
                 || !$('.global-availability', dialog).data('available')
             );

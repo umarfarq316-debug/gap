@@ -125,7 +125,7 @@
                 </div>
                 <div class="col-12 col-lg-6 pr-md-2">
                     <isif condition="${pdict.addToCartUrl}">
-                        <isinclude template="product/components/addToCartGlobal" />
+                        <isinclude template="product/components/addToCartProduct" />
                     <iselse>
                         <isinclude template="product/components/updateProduct" />
                     </isif>
