@@ -811,7 +811,21 @@ module.exports = {
 
                             $("body").trigger("product:afterAddToCart", data);
                         }
-
+                        if (data) {
+                            data.prodName ? $(".prod-name").text(data.prodName) : "";
+                            data.prodColor ? $(".prod-color").text(data.prodColor) : "";
+                            data.prodSize ? $(".prod-size").text(data.prodSize) : "";
+                            data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
+                            data.prodPrice ? $(".prod-price").text(data.prodPrice) : "";
+                            data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
+                            data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";
+                            data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
+                            data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";
+                            if (data.prodListPrice) {
+                                $(".prod-details .price").addClass("sale-price");
+                            }
+                        }
+                        
                         $(".add-to-cart-modal").trigger("click");
                     },
                     error: function () {

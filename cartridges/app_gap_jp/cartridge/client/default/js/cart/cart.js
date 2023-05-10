@@ -108,7 +108,6 @@ function updateCartTotals(data) {
             $shippingDiscountInfo.addClass("d-none");
         }
     }
-
     data.items.forEach(function (item) {
         if (data.totals.orderLevelDiscountTotal.value > 0) {
             $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
@@ -121,6 +120,15 @@ function updateCartTotals(data) {
         $(".uuid-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".line-item-price-" + item.UUID + " .unit-price").empty().append(item.renderedPrice);
         $(".item-total-" + item.UUID).empty().append(item.priceTotal.renderedPrice);
+        $(".newquantity-" + item.UUID + " input").val(item.quantity);
+        if (item.quantity <= item.quantityOptions.maxOrderQuantity) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+            $(".newquantity-" + item.UUID).parent().find(".q-error-message").hide();
+        }
+        if (item.quantity <= item.lowStockWarning.itemStockLevel) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+            $(".newquantity-" + item.UUID).parent().find(".no-quantity-message").hide();
+        }
         if (item.priceTotal.grossPromotionPrice) {
             $(".total-promotion-price-" + item.UUID).removeClass("d-none");
             $(".label-saving-cart-" + item.UUID).empty().append(item.priceTotal.savingLabel);
@@ -149,6 +157,13 @@ function updateCartTotals(data) {
             $(this).html(normalized.length > 32 ? normalized + "..." : normalized);
         }
     });
+
+    // on cart page loads
+    var InerrorMessageOne = $(".q-error-message");
+    var InerrorMessageTwo = $(".no-quantity-message");
+    if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
+        $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+    }
 }
 
 /**
@@ -1159,27 +1174,45 @@ module.exports = function () {
 
     //  new quantity code change with - and + 
 
-    
-    
-
     // Add input event handler to quantity input
     $("input[name='quantity']").on("input", function () {
-        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
+        var errorMessageTwo = $(this).parents(".new-quantity").find(".no-quantity-message");
+        var stock = $(this).data("item-stock-level");  
         var quantity = parseInt($(this).val());
         var maxValue = parseInt($(this).data("max-quantity"));
-        if (quantity > maxValue) { 
-            errorMessage.show();
-            $(this).val(maxValue);
+         
+        if (quantity > stock) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+            errorMessageTwo.show();
+            errorMessage.hide();
+            $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
+        } else {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+            errorMessageTwo.hide();
+            $(this).closest(".card.product-info").find(".product-card-footer").removeClass("add-space");
+        }
+
+        if (quantity > maxValue) {
+            if ((errorMessageTwo).is(":visible")) {
+                errorMessage.hide();
+            } else {
+                errorMessage.show();
+                $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+                $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
+            }
+            
         } else {
             errorMessage.hide();
         }
-
-
+         
     });
 
     $(".minus-btn, .plus-btn, input[name='quantity']").change(function () {
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
-    
+        var stock = $(this).data("item-stock-level");
+        var maxValue = parseInt($(this).data("max-quantity"));
+        
         var preSelectQty = $(this).data("pre-select-qty");
          
         var productID = $(this).data("pid");
@@ -1192,59 +1225,89 @@ module.exports = function () {
             uuid: uuid
         };
         url = appendToUrl(url, urlParams);
+        if (quantity <= stock) {
+            if (quantity <= maxValue) {
+                $(this).parents(".card").spinner().start();
 
-        $(this).parents(".card").spinner().start();
+                $("body").trigger("cart:beforeUpdate");
+                $.ajax({
+                    url: url,
+                    type: "get",
+                    context: this,
+                    dataType: "json",
+                    success: function (data) {
+                        $(".quantity[data-uuid='" + uuid + "']").val(quantity);
+                        $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
+                        updateCartTotals(data);
+                        updateApproachingDiscounts(data.approachingDiscounts);
+                        updateAvailability(data, uuid);
+                        validateBasket(data);
+                        updatePromoCallOutMessage(data);
+                        $(this).data("pre-select-qty", quantity);
 
-        $("body").trigger("cart:beforeUpdate");
+                        $("body").trigger("cart:update", data);
 
-        $.ajax({
-            url: url,
-            type: "get",
-            context: this,
-            dataType: "json",
-            success: function (data) {
-                $(".quantity[data-uuid='" + uuid + "']").val(quantity);
-                $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
-                updateCartTotals(data);
-                updateApproachingDiscounts(data.approachingDiscounts);
-                updateAvailability(data, uuid);
-                validateBasket(data);
-                updatePromoCallOutMessage(data);
-                $(this).data("pre-select-qty", quantity);
-
-                $("body").trigger("cart:update", data);
-
-                $.spinner().stop();
-                if ($(this).parents(".product-info").hasClass("bonus-product-line-item") && $(".cart-page").length) {
-                    location.reload();
-                }
-            },
-            error: function (err) {
-                if (err.responseJSON.redirectUrl) {
-                    window.location.href = err.responseJSON.redirectUrl;
-                } else {
-                    createErrorNotification(err.responseJSON.errorMessage);
-                    $(this).val(parseInt(preSelectQty, 10));
-                    $.spinner().stop();
-                }
+                        $.spinner().stop();
+                        if ($(this).parents(".product-info").hasClass("bonus-product-line-item") && $(".cart-page").length) {
+                            location.reload();
+                        }
+                    },
+                    error: function (err) {
+                        if (err.responseJSON.redirectUrl) {
+                            window.location.href = err.responseJSON.redirectUrl;
+                        } else {
+                            createErrorNotification(err.responseJSON.errorMessage);
+                            $(this).val(parseInt(preSelectQty, 10));
+                            $.spinner().stop();
+                        }
+                    }
+                });
             }
-        });
+        }
+        var InerrorMessageOne = $(".q-error-message");
+        var InerrorMessageTwo = $(".no-quantity-message");
+        if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+        }
     });
     
     $(".minus-btn").on("click", function () {
-        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var minValue = parseInt($(this).data("min-quantity"));
-
+        var stock = $(this).data("item-stock-level");  
+        var maxValue = parseInt($(this).data("max-quantity"));
+        var errorMessageTwo = $(this).parents(".new-quantity").find(".no-quantity-message");
+        
+        
         if (quantity > minValue) {
             $(this).parent().find("input[name='quantity']").val(quantity - 1);
             $(this).parent().find("input[name='quantity']").change();
-            errorMessage.hide();
         }
+        
+        var newQuantity = parseInt($(this).parent().find("input[name='quantity']").val());
+        if (newQuantity <= maxValue) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+            errorMessage.hide();
+            errorMessageTwo.hide();
+            $(this).closest(".card.product-info").find(".product-card-footer").removeClass("add-space");
+        }
+        if (newQuantity > stock) {
+            errorMessageTwo.show();
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+            $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
+        }
+        
+        var InerrorMessageOne = $(".q-error-message");
+        var InerrorMessageTwo = $(".no-quantity-message");
+        if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+        }
+ 
     });
 
     $(".plus-btn").on("click", function () {
-        var errorMessage = $(this).parent().siblings(".q-error-message");
+        var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var stock = $(this).data("item-stock-level");  
         var maxValue = parseInt($(this).data("max-quantity"));
@@ -1255,9 +1318,14 @@ module.exports = function () {
                 $(this).parent().find("input[name='quantity']").change();
                 errorMessage.hide();
             } 
-        }   
+        }  
+        
+        var InerrorMessageOne = $(".q-error-message");
+        var InerrorMessageTwo = $(".no-quantity-message");
+        if ((InerrorMessageOne).is(":visible") || (InerrorMessageTwo).is(":visible")) {
+            $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
+        }
     });
-
     
     //  code for freeshipping thershold slider bar -PTJE-843
     var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   

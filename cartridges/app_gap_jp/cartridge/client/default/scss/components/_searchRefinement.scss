@@ -368,7 +368,6 @@
         display: none;
 
         @include media-breakpoint-down(lg) {
-            display: block;
 
             .clear-filters {
                 margin-left: rem-calc(16);

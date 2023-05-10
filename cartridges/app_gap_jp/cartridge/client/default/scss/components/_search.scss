@@ -477,9 +477,11 @@
     @include media-breakpoint-up(lg) {
         margin-top: rem-calc(76);
     }
+}
 
+.no-results-found .noresult-container-carousel {
     @include media-breakpoint-down(lg) {
-        margin: 0 rem-calc(20);
+        margin: rem-calc(36) rem-calc(32) 0 rem-calc(36);
     }
 }
 
@@ -489,6 +491,10 @@
         font-size: rem-calc(16);
         line-height: rem-calc(22);
     }
+}
+
+.no-result-clear-filter {
+    display: none;
 }
 
 .no-result-reset-link {

@@ -1,3 +1,4 @@
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form">
     <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
     <select class="form-control quantity custom-select"
@@ -22,22 +23,29 @@
     </select>
 
     <div class="new-quantity">
-        <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
-            data-pid="${lineItem.id}"
-            data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
-            <i class="fa fa-minus"></i> -
-        </button>
-        <input  data-uuid="${lineItem.UUID}"
-            data-pid="${lineItem.id}"
-            data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="1" max="5">
-        <button  class="q-btn plus-btn"  data-uuid="${lineItem.UUID}"
-            data-pid="${lineItem.id}"
-            data-action="${pdict.actionUrls.updateQuantityUrl}"
-            data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
-            <i class="fa fa-plus"></i> +
-        </button>
+        <div class="quantity-btns newquantity-${lineItem.UUID}">
+            <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
+                data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
+                <i class="fa fa-minus"></i> -
+            </button>
+            <input  data-uuid="${lineItem.UUID}"
+                data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}">
+            <button  class="q-btn plus-btn"  data-uuid="${lineItem.UUID}"
+                data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
+                <i class="fa fa-plus"></i> +
+            </button>
+        </div>
+        <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div>
+        <isset name="maxQuantity" value="${lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
+        <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>  
+        <isif condition="${maxQuantity > stock}">
+            <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
+        </isif>
     </div>
-    <span class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </span>
 </div>
