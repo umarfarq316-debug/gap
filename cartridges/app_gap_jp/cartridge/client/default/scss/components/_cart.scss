@@ -1315,6 +1315,10 @@
         width: 25px;
         height: 25px;
         padding: 0;
+        &.disabled {
+            color: $davy;
+            opacity: 0.8;
+        }
       }
       .q-error-message , .no-quantity-message {
         margin: 5px 0 0 5px;

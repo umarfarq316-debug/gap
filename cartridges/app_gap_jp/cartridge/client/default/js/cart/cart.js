@@ -1175,12 +1175,13 @@ module.exports = function () {
     //  new quantity code change with - and + 
 
     // Add input event handler to quantity input
-    $("input[name='quantity']").on("input", function () {
+    $(document).on("input", "input[name='quantity']", function () {
         var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var errorMessageTwo = $(this).parents(".new-quantity").find(".no-quantity-message");
         var stock = $(this).data("item-stock-level");  
         var quantity = parseInt($(this).val());
         var maxValue = parseInt($(this).data("max-quantity"));
+        var minValue = parseInt($(this).data("min-quantity"));
          
         if (quantity > stock) {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
@@ -1200,15 +1201,32 @@ module.exports = function () {
                 errorMessage.show();
                 $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
                 $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
+                $(this).parent().find(".plus-btn").addClass("disabled");
             }
-            
+            // $(this).parent().find(".plus-btn").removeClass("disabled");
         } else {
             errorMessage.hide();
+        }
+        
+        
+
+        if (quantity == minValue) {
+            $(this).parent().find(".minus-btn").addClass("disabled");
+            $(this).parent().find(".plus-btn").removeClass("disabled");
+        } else if (quantity>minValue) {
+            $(this).parent().find(".minus-btn").removeClass("disabled");
+        }
+
+        if (quantity == maxValue || quantity > stock || quantity > maxValue) {
+            $(this).parent().find(".plus-btn").addClass("disabled");
+            $(this).parent().find(".minus-btn").removeClass("disabled");
+        } else if (quantity < maxValue) {
+            $(this).parent().find(".plus-btn").removeClass("disabled");
         }
          
     });
 
-    $(".minus-btn, .plus-btn, input[name='quantity']").change(function () {
+    $(document).on("change", ".minus-btn, .plus-btn, input[name='quantity']", function () {
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var stock = $(this).data("item-stock-level");
         var maxValue = parseInt($(this).data("max-quantity"));
@@ -1271,7 +1289,7 @@ module.exports = function () {
         }
     });
     
-    $(".minus-btn").on("click", function () {
+    $(document).on("click", ".minus-btn", function () {
         var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var minValue = parseInt($(this).data("min-quantity"));
@@ -1283,6 +1301,11 @@ module.exports = function () {
         if (quantity > minValue) {
             $(this).parent().find("input[name='quantity']").val(quantity - 1);
             $(this).parent().find("input[name='quantity']").change();
+            $(this).parent().find(".plus-btn").removeClass("disabled");
+            var newQuantityInminus = parseInt($(this).parent().find("input[name='quantity']").val());
+            if (newQuantityInminus ==  minValue) {
+                $(this).addClass("disabled");
+            }
         }
         
         var newQuantity = parseInt($(this).parent().find("input[name='quantity']").val());
@@ -1297,6 +1320,10 @@ module.exports = function () {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
             $(this).closest(".card.product-info").find(".product-card-footer").addClass("add-space");
         }
+
+        if (newQuantity >= maxValue) {
+            $(this).parent().find(".plus-btn").addClass("disabled");
+        }
         
         var InerrorMessageOne = $(".q-error-message");
         var InerrorMessageTwo = $(".no-quantity-message");
@@ -1306,7 +1333,7 @@ module.exports = function () {
  
     });
 
-    $(".plus-btn").on("click", function () {
+    $(document).on("click", ".plus-btn", function () {
         var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var stock = $(this).data("item-stock-level");  
@@ -1316,8 +1343,15 @@ module.exports = function () {
             if (quantity < maxValue) {
                 $(this).parent().find("input[name='quantity']").val(quantity + 1);
                 $(this).parent().find("input[name='quantity']").change();
+                $(this).parent().find(".minus-btn").removeClass("disabled");
                 errorMessage.hide();
-            } 
+                var newQuantity = parseInt($(this).parent().find("input[name='quantity']").val());
+                if (newQuantity == maxValue) {
+                    $(this).addClass("disabled");
+                } else {
+                    $(this).removeClass("disabled");
+                }
+            }
         }  
         
         var InerrorMessageOne = $(".q-error-message");
