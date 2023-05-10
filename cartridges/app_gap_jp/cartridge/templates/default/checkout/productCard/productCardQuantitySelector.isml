@@ -21,8 +21,8 @@
             </isif>
         </isloop>
     </select>
-    <isset name="maxQuantity" value="${lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>\
-    <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/> 
+    <isset name="maxQuantity" value="${lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
+    <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>
     <div class="new-quantity ${maxQuantity > stock ? 'max-qua' : ''}">
         <div class="quantity-btns newquantity-${lineItem.UUID}">
             <button class="q-btn minus-btn" data-uuid="${lineItem.UUID}"
@@ -43,7 +43,7 @@
             </button>
         </div>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div> 
-        <isif condition="${maxQuantity > stock}"> 
+        <isif condition="${maxQuantity > stock}">
             <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
         </isif>
     </div>
