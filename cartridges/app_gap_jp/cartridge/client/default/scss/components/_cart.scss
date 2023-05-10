@@ -1351,3 +1351,11 @@
         display: none;
     }
 }
+
+.cart-page {
+    .new-quantity.max-qua {
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 25px;
+        }
+    }
+}
