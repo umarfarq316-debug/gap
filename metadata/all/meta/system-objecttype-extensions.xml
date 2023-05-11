@@ -6851,6 +6851,15 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="basketLifeTime">
+                <display-name xml:lang="x-default">Basket Life Time in Minutes</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>0.0</min-value>
+                <max-value>43200.0</max-value>
+                <default-value>0</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6888,6 +6897,7 @@
                 <attribute attribute-id="defaultSortingRuleID"/>
                 <attribute attribute-id="recommendationConfig"/>
                 <attribute attribute-id="maxOrderQty"/>
+                <attribute attribute-id="basketLifeTime"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
