@@ -20,7 +20,7 @@
                         <isinlinesvg svg_src="icon-box" svg_width="24" />
                     </span>
                     <p class="shipping-text">
-                        <isprint value="${Resource.msgf("free.shipping.title", "cart", null, freeShippingAmount)}" encoding="on" />
+                        <span class="free_shipping_value">${StringUtils.formatInteger(freeShippingAmount)}</span> <isprint value="${Resource.msgf("free.shipping.title", "cart", null)}" encoding="on" />
                     </p>
                 </div>
                 <div class="free-shippping">
@@ -39,7 +39,7 @@
                         </div>
                         <div class="qualified-text">
                             <div class="remaining_amount">
-                                <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null, )}"/><span class="remaining_value">${freeShippingAmount-merchandizeTotalPrice}</span><isprint value="${Resource.msgf("free.shipping.remaining.text", "cart", null, )}"/>
+                                <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null )}"/><span class="remaining_value">${freeShippingAmount-merchandizeTotalPrice}</span><isprint value="${Resource.msgf("free.shipping.remaining.text", "cart", null, )}"/>
                                 <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
                                     <isinlinesvg svg_src="icon-info-1" svg_width="16" />
                                 </span>

@@ -289,14 +289,9 @@ module.exports = {
         });
     }
 };
-
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");
-if ($slider.hasClass("slick-initialized")) {
-    $slider.off("init reInit");
-    $slider.slick("unslick");
-}
-
 $("#addToCartSuccess").on("shown.bs.modal", function () {
+    $(window).resize();
     $slider.slick({
         dots: true,
         infinite: false,
@@ -315,5 +310,5 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
             }
         ]
     });
-    $(".glide-slides").css("display", "block");
+    $slider.slick("refresh");
 });
