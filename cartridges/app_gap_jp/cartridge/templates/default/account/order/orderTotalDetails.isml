@@ -25,7 +25,15 @@
             </span>
         </div>
     </isif>
-
+    <isif condition="${pdict.promos && pdict.promos.length > 0}">
+        <isloop items="${pdict.promos}" var="promo" status="loopstatus">
+            <div class="${loopstatus.last ? 'pb-1' : ''} d-flex justify-content-between">
+                <span class="promo-details">
+                    <isprint value="${promo}" encoding="on" />
+                </span>
+            </div>
+        </isloop>
+    </isif>
     <div class="pb-1 d-flex justify-content-between">
         <span class="">
             <isprint value="${Resource.msg("order.shipping.total.amount", "order", null)}" encoding="on" />

@@ -289,3 +289,26 @@ module.exports = {
         });
     }
 };
+var $slider = $(".add-to-cart-modal-carousel .glide-slides");
+$("#addToCartSuccess").on("shown.bs.modal", function () {
+    $(window).resize();
+    $slider.slick({
+        dots: true,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    dots: true
+                }
+            }
+        ]
+    });
+    $slider.slick("refresh");
+});

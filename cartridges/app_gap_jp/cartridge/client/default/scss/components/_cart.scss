@@ -331,11 +331,17 @@
             justify-content: space-between;
 
             @include media-breakpoint-down(lg) {
-                margin-top: rem-calc(8);
+                margin-top: rem-calc(2);
             }
         }
 
         .product-card-footer {
+            &.add-space {
+                @include media-breakpoint-down(sm) {
+                    padding-bottom: rem-calc(28);
+                }
+            }
+
             .line-item-total-price {
                 display: flex;
                 position: absolute;
@@ -347,11 +353,14 @@
 
                 @include media-breakpoint-down(lg) {
                     bottom: 2%;
-                    justify-content: space-between;
+                    justify-content: flex-start;
                 }
 
                 @include media-breakpoint-down(sm) {
                     width: 50%;
+                    position: relative;
+                    right: -25px;
+                    margin-top: 6px;
                 }
 
                 .line-item-price-info {
@@ -416,6 +425,9 @@
                         background-image: url($icon-arrow-up-black);
                     }
                 }
+            }
+            .quantity {
+                display: none;
             }
         }
 
@@ -1273,9 +1285,13 @@
 }
 
 .new-quantity {
-    display: none;
-    align-items: center;
-    border: 1px solid #e6e9ef;
+    display: flex;
+    .quantity-btns {
+        display: flex;
+        align-items: center;
+        border: 1px solid #e6e9ef;
+        height: 42px;
+    }
     .q-input {
         width: 50px;
         text-align: center;
@@ -1299,13 +1315,25 @@
         width: 25px;
         height: 25px;
         padding: 0;
+        &.disabled {
+            color: $davy;
+            opacity: 0.8;
+        }
       }
-  }
-  .q-error-message {
-    margin: 15px 0 0 10px;
-    font-size: 12px;
-    color: #970707;
-  }
+      .q-error-message , .no-quantity-message {
+        margin: 5px 0 0 5px;
+        font-size: rem-calc(12);
+        color: #970707;
+        width: rem-calc(190);
+        @include media-breakpoint-down(sm) {
+            width: 95%;
+            position: absolute;
+            bottom: 8px;
+            margin-left: 0;
+            font-size: rem-calc(11);
+        }
+      }
+ }
 
 .free-shippping {
     .slider {
@@ -1325,5 +1353,13 @@
     }
     .icon-hover-info {
         display: none;
+    }
+}
+
+.cart-page {
+    .new-quantity.max-qua {
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 30px;
+        }
     }
 }

@@ -209,6 +209,33 @@ server.replace(
     }
 );
 
+server.append(
+    "Details",
+    consentTracking.consent,
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var viewData = res.getViewData();
+        var order = viewData.order;
+        var all = [];
+        var unique = [];
+        order.shipping.forEach(function (ship) {
+            ship.packages.forEach(function (pack) {
+                pack.items.forEach(function (lineItem) {
+                    lineItem.promotions.forEach(function (promo) {
+                        all.push(promo);
+                    });
+                });
+            });
+        });
+        if (all.length > 0) {
+            unique = all.filter((item, index, ar) => ar.indexOf(item) === index);
+        }
+        viewData.promos = unique;
+        res.setViewData(viewData.promos);
+        next();
+    }
+);
 /**
  * Order-Track : This endpoint is used to track a placed Order
  * @name Base/Order-Track
@@ -261,6 +288,35 @@ server.replace(
     }
 );
 
+server.append(
+    "Track",
+    consentTracking.consent,
+    server.middleware.https,
+    csrfProtection.validateRequest,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        var viewData = res.getViewData();
+        var order = viewData.order;
+        var all = [];
+        var unique = [];
+        order.shipping.forEach(function (ship) {
+            ship.packages.forEach(function (pack) {
+                pack.items.forEach(function (lineItem) {
+                    lineItem.promotions.forEach(function (promo) {
+                        all.push(promo);
+                    });
+                });
+            });
+        });
+        if (all.length > 0) {
+            unique = all.filter((item, index, ar) => ar.indexOf(item) === index);
+        }
+        viewData.promos = unique;
+        res.setViewData(viewData.promos);
+        next();
+    }
+);
+
 /**
  * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
  * @name Base/Order-Confirm
@@ -277,10 +333,15 @@ server.replace(
 server.append("Confirm", function (req, res, next) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var Money = require("dw/value/Money");
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
 
     var viewData = res.getViewData();
+    var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+    var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+    viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
+    viewData.totals = viewData.order.totals;
     res.setViewData(viewData);
 
     next();

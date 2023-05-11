@@ -294,14 +294,7 @@
         }
 
         .modal-body {
-            .proceed-checkout {
-                font-family: $font-lynstone;
-                letter-spacing: rem-calc(1.1);
-                background: $ivory;
-                border: rem-calc(1) solid $ivory;
-                border-radius: rem-calc(4);
-                font-weight: 600;
-            }
+            
             
             .continue-shopping {
                 color: $ivory;
@@ -312,5 +305,19 @@
                 font-weight: 600;
             }
         }
+
+        .modal-bottom { 
+            .proceed-checkout {
+                font-family: $font-lynstone;
+                letter-spacing: rem-calc(1.1);
+                background: $ivory;
+                border: rem-calc(1) solid $ivory;
+                border-radius: rem-calc(4);
+                font-weight: 600;
+                @include media-breakpoint-down(md) { 
+                    margin-bottom: rem-calc(8);
+                }
+            }
+        } 
     }
 }

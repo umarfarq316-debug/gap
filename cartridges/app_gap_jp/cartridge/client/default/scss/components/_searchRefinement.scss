@@ -368,13 +368,13 @@
         display: none;
 
         @include media-breakpoint-down(lg) {
-            display: block;
 
             .clear-filters {
                 margin-left: rem-calc(16);
 
                 .no-result-reset-link {
                     position: relative;
+                    padding-top: rem-calc(20);
                 }
 
                 .secondary-bar {
