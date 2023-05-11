@@ -229,19 +229,14 @@
                             }
                         }
                     }
-                    .glide-slides {
-                        display: flex;
-                    }
+                    
                 }
                 .product-carousel {
                     .carousel-title {
                         padding-bottom: 0;
-                        .recommendations-title {
+                        .recommendations-title, .title {
                             font-size: rem-calc(16);
                         }
-                    }
-                    .carousel-inner .slick-arrow {
-                        top: calc(50% - 8rem);
                     }
                 }
                 
@@ -309,10 +304,14 @@
                 font-weight: 700;
                 font-size: rem-calc(19);
             }
-            .totals > font {
+            .totals {
                 font-weight: 700;
                 font-size: rem-calc(19);
                 text-transform: uppercase;
+                span {
+                    font-size: rem-calc(12);
+                    font-weight: normal;
+                }
             }
 
             .prod-prodGrandTotal {

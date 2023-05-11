@@ -331,7 +331,7 @@
             justify-content: space-between;
 
             @include media-breakpoint-down(lg) {
-                margin-top: rem-calc(8);
+                margin-top: rem-calc(2);
             }
         }
 
@@ -353,7 +353,7 @@
 
                 @include media-breakpoint-down(lg) {
                     bottom: 2%;
-                    justify-content: space-between;
+                    justify-content: flex-start;
                 }
 
                 @include media-breakpoint-down(sm) {
@@ -1315,6 +1315,10 @@
         width: 25px;
         height: 25px;
         padding: 0;
+        &.disabled {
+            color: $davy;
+            opacity: 0.8;
+        }
       }
       .q-error-message , .no-quantity-message {
         margin: 5px 0 0 5px;
@@ -1349,5 +1353,13 @@
     }
     .icon-hover-info {
         display: none;
+    }
+}
+
+.cart-page {
+    .new-quantity.max-qua {
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 30px;
+        }
     }
 }

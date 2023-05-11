@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="quantity" value="${pdict.quantityTotal > thresholdQty ? thresholdQty + "+" : pdict.quantityTotal}" scope="page" />
 <isset name="miniCart" value="${true}" scope="page" />
 <div class="row cart-and-ipay">
@@ -46,7 +47,11 @@
                                     </div>
                                 </div>
                                 <div class="add-to-cart-modal-carousel">
-                                    <isslot id="popupmodal" context="global" description="Recommendation" />
+                                    <isif condition="${brandHelper.isGAPBrand()}">
+                                        <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+                                    <iselse>
+                                        <isslot id="popupmodal-br" context="global" description="Recommendation" />
+                                    </isif>
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
