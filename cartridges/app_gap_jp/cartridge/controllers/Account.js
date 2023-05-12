@@ -69,6 +69,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var wishlistCount = list.items ? list.items.length : null;
     if (session.custom.addToWhishList == true) {
         res.redirect(URLUtils.url("Product-ShowQuickView", "pid", session.custom.prodId));
+        session.custom.addToWhishList = false;
     } else { 
         res.render("account/accountDashboard", {
             account: accountModel,
