@@ -230,8 +230,8 @@ function getProductLines(order) {
 
             shipmentProductLines.forEach(function (pli) {
                 var lineProduct = pli.product;
-                var brandCode = brandCodes[lineProduct.brand] || Enums.Brand.BRAND_CODE_DEFAULT;
-
+                var brandCode = lineProduct.brand !== "" ? (lineProduct.brand === "GP" ? "GOL_JP" : "BROL_JP") : Enums.Brand.BRAND_CODE_DEFAULT;
+                
                 var productDescription = lineProduct.shortDescription || lineProduct.longDescription || lineProduct.name;
                 var lineDesc = productDescription ? productDescription.toString().substr(0, 100) : "";
 
