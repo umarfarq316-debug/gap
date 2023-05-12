@@ -152,7 +152,8 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
                 values[valueIndex].clientSelectable = true;
             }
         }
-
+        var displayColorCode = selectedValue && selectedValue.value ? selectedValue.value : "";
+        displayColorCode = displayColorCode && displayColorCode.length >= 3 ? displayColorCode.substring(displayColorCode.length-3) : "";
         if ((Array.isArray(attrConfig.attributes)
             && attrConfig.attributes.indexOf(attr.attributeID) > -1)
             || attrConfig.attributes === "*") {
@@ -162,6 +163,7 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
                 id: attr.ID,
                 swatchable: isSwatchable(attr.attributeID),
                 displayValue: selectedValue && selectedValue.displayValue ? selectedValue.displayValue : "",
+                displayColorCode: displayColorCode,
                 values: values,
                 resetUrl: resetUrl,
                 hideAttribute: hideAttribute
@@ -170,6 +172,7 @@ function VariationAttributesModel(variationModel, attrConfig, selectedOptionsQue
             result.push({
                 displayName: attr.displayName,
                 displayValue: selectedValue && selectedValue.displayValue ? selectedValue.displayValue : "",
+                displayColorCode: displayColorCode,
                 attributeId: attr.attributeID,
                 id: attr.ID,
                 hideAttribute: hideAttribute

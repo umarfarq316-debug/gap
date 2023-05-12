@@ -8,7 +8,7 @@
                         <isprint value="${Resource.msg("label.color", "common", null)}" />:
                         <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
                             <span class="selected-color">
-                                <isprint value="${pdict.colorSwatches.selectedColor.displayValue}" />
+                                <isprint value="${pdict.colorSwatches.selectedColor.displayValue + ' (' + pdict.colorSwatches.selectedColor.displayColorCode + ')'}" />
                             </span>
                         </isif>
                     </div>
