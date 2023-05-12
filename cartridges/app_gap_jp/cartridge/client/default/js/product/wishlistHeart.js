@@ -84,9 +84,16 @@ module.exports = {
                     optionVal: optionVal
                 },
                 success: function (data) {
+                    if (data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                    }
                     displayMessageAndChangeIcon(data);
                     updateWishlistIcon(url, pid);
                     addProductToWishlistData(pid);
+                    if (data.msg) {
+                        $(".update-wishlist-messages")
+                            .append('<div class="update-wishlist-alert text-center alert-danger">' + data.msg + "</div>");
+                    }        
                 },
                 error: function (err) {
                     displayMessageAndChangeIcon(err);

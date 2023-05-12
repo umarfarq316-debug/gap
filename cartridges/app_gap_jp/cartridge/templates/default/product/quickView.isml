@@ -112,17 +112,38 @@
                 </isif>
             </div>
             <div class="col-12 d-md-flex">
-                <!-- Cart and [Optionally] Apple Pay -->
+                <!-- Add to Wishlist -->
                 <div class="col-12 col-lg-6 quickview-btn pl-md-2">
-                    <isif condition="${IsWishlistEnabled}">
-                        <button type="add-to-favourites">
-                            <a class="wishlist-link" href="${URLUtils.url('Wishlist-Show')}">
-                                <isprint value="${Resource.msg("button.add_to_wishlist", "common", null)}" encoding="off" />
-                                <isinlinesvg svg_src="icon-heart" svg_width="24" />
-                            </a>
+                    <div class="wishlist-button product-id-${product.id}">
+                        <button type="submit" hidden class="pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">
+                            <isif condition="${IsGAPBrand}">
+                                <span class="wishlist-remove-icon">
+                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                </span>
+                                <span hidden class="wishlist-add-icon">
+                                    <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                </span>
+                            <iselse>
+                                <span class="wishlist-remove-icon">
+                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                </span>
+                                <span hidden class="wishlist-add-icon">
+                                    <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                </span>
+                            </isif>
                         </button>
-                    </isif>
+                        <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct")}">
+                            <isprint value="${Resource.msg("button.add_to_wishlist", "common", null)}" encoding="off" />
+                            <span class="wishlist-add-icon">
+                                <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                            </span>
+                            <span hidden class="wishlist-remove-icon">
+                                <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                            </span>
+                        </button>
+                    </div>
                 </div>
+                <!-- Cart and [Optionally] Apple Pay -->
                 <div class="col-12 col-lg-6 pr-md-2">
                     <isif condition="${pdict.addToCartUrl}">
                         <isinclude template="product/components/addToCartProduct" />
