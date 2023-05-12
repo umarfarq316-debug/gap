@@ -400,7 +400,7 @@ function updateQuantities(quantities, $productContainer) {
  */
 function updateColorSwatches(selectedColor, $productContainer) {
     if (selectedColor) {
-        $productContainer.find(".selected-color").empty().html(selectedColor.displayValue);
+        $productContainer.find(".selected-color").empty().html(selectedColor);
         $productContainer.find(".selected-color-name").removeClass("d-none");
     }
 }
@@ -444,7 +444,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
                 updateQuantities(data.product.quantities, $productContainer);
-                updateColorSwatches(data.product.selectedColor, $productContainer);
+                var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
+                updateColorSwatches(colorDetails, $productContainer);
 
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
