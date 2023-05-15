@@ -222,4 +222,20 @@ server.replace(
     }
 );
 
+server.append("Begin", function(req, res, next) {
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var Site = require("dw/system/Site");
+    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
+    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
+    var sessionID = session.sessionID;
+    var pageid = req.querystring;
+
+    var viewData = res.getViewData();
+    viewData.ordID = orgJson.org_id;
+    viewData.sessionID = sessionID;
+    viewData.metrixUrlPref = metrixUrlPref;
+
+    next();
+});
+
 module.exports = server.exports();
