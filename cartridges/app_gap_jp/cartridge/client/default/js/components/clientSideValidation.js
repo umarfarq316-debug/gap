@@ -153,7 +153,7 @@ module.exports = {
     },
 
     blur: function () {
-        $("form").find("input, select, textarea").on("blur", function () {
+        $("form").find("input, select, textarea").on("blur, keyup", function () {
             var element = $(this);
             var $form = element.closest("form");
 

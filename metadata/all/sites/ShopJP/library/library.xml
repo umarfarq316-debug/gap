@@ -13029,22 +13029,16 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         </custom-attributes>
     </content>
     <content content-id="password-guidelines">
-        <display-name xml:lang="x-default">password-guidelines</display-name>
-        <description xml:lang="x-default">Password guidelines</description>
-        <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
+    <display-name xml:lang="x-default">password-guidelines</display-name>
+    <description xml:lang="x-default">Password guidelines</description>
+    <online-flag>true</online-flag>
+    <searchable-flag>false</searchable-flag>
         <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h4&gt;パスワード設定の要件:&lt;/h4&gt;&#13;
-                    &lt;ul&gt;&#13;
-                    &lt;li class="svg-bg-icon-checkmark"&gt;8文字以上24文字以内&lt;/li&gt;&#13;
-                    &lt;li class="svg-bg-icon-checkmark"&gt;半角数字を1文字以上含む&lt;/li&gt;&#13;
-                    &lt;li class="svg-bg-icon-checkmark"&gt;英小文字を1文字以上含む&lt;/li&gt;&#13;
-                    &lt;li class="svg-bg-icon-checkmark"&gt;英大文字を1文字以上含む&lt;/li&gt;&#13;
-                    &lt;li class="svg-bg-icon-checkmark"&gt;記号を1つ以上含む (- “ @ # $ % ^ &amp; * ( ) _ +)&lt;/li&gt;&#13;
-                &lt;/ul&gt;</custom-attribute>
-        </custom-attributes>
-    </content>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;pwd-rule-container mt-2 mb-2&quot;&gt;&#13;    &lt;p class=&quot;password-rule-title&quot;&gt;&#13;        Password setting requirements&#13;    &lt;/p&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-length d-block&quot;&gt;&#13;        8 to 24 characters&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-number d-block&quot;&gt;&#13;        Contains one or more single-byte numbers&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-lower d-block&quot;&gt;&#13;        Contains at least one lowercase letter&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-upper d-block&quot;&gt;&#13;        contains at least one uppercase letter&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-specialchar d-block&quot;&gt;&#13;        Contains at least one special character (-&quot;@#$%^&amp;amp;*()_+)&#13;    &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+      <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;div class=&quot;pwd-rule-container mt-2 mb-2&quot;&gt;&#13;    &lt;p class=&quot;password-rule-title&quot;&gt;&#13;        パスワード設定の要件 :&#13;    &lt;/p&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-length d-block&quot;&gt;&#13;        8文字以上24文字以内&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-number d-block&quot;&gt;&#13;        半角数字を1つ以上含む&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-lower d-block&quot;&gt;&#13;        英小文字を1つ以上含む&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-upper d-block&quot;&gt;&#13;        英大文字を1つ以上含む&#13;    &lt;/span&gt;&#13;    &lt;span class=&quot;password-rule pwd-rule-specialchar d-block&quot;&gt;&#13;        特殊文字 (-&quot;@#$%^&amp;amp;*()_+など) を1つ以上含む&#13;    &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+    </custom-attributes>
+  </content>
     <content content-id="page-not-found">
         <display-name xml:lang="x-default">page not found</display-name>
         <display-name xml:lang="ja-JP">page not found</display-name>
