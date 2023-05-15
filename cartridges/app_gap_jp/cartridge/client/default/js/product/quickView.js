@@ -95,6 +95,14 @@ module.exports = {
             getModalHtmlElement();
             fillModalElement(selectedValueUrl);
         });
+        $('body').on('click', '.add-to-cart', function () {
+            $('body').addClass('removeFstModal');
+            $('#quickViewModal').removeClass('modal fade');
+        });
+        $('body').on('click', '.btn-closed-modal', function () {
+            $('body').removeClass('removeFstModal');
+            $('#quickViewModal').addClass('modal fade');
+        });
     },
     focusQuickview: function () {
         $('body').on('shown.bs.modal', '#quickViewModal', function () {
@@ -114,7 +122,7 @@ module.exports = {
         });
     },
     availability: base.availability,
-    addToCart: base.addToCart,
+    // addToCart: base.addToCart,
     showSpinner: function () {
         $('body').on('product:beforeAddToCart', function (e, data) {
             $(data).closest('.modal-content').spinner().start();
@@ -132,7 +140,7 @@ module.exports = {
     },
     updateAttribute: function () {
         $('body').on('product:afterAttributeSelect', function (e, response) {
-            if ($('.modal.show .product-quickview>.bundle-items').length) {
+            if ($('.modal.show .product-quickview.bundle-items').length) {
                 $('.modal.show').find(response.container).data('pid', response.data.product.id);
                 $('.modal.show').find(response.container)
                     .find('.product-id').text(response.data.product.id);
