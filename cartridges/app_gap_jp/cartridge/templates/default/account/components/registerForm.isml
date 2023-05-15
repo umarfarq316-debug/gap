@@ -47,7 +47,7 @@
                     </div>
                     <input
                         type="password"
-                        class="form-control"
+                        class="form-control has-password-rules"
                         id="registration-form-password"
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                         data-pattern-mismatch="${Resource.msg('error.message.pattern.mismatch','forms',null)}"
