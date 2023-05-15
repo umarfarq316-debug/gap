@@ -128,7 +128,7 @@ server.append("ShowQuickView", function (req, res, next) {
     var viewData = res.getViewData();
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     var variationAttributes = viewData.product.variationAttributes;
-
+    viewData.redirect = req.querystring.cgid || "";
     viewData.colorSwatches = {
         groups: variationUtils.getColorAttrGroupsByPrice(viewData.product),
         selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
