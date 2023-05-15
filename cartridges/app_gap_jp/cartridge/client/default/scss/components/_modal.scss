@@ -133,9 +133,15 @@
 
         .modal-body {
             padding: rem-calc(16) rem-calc(32);
-            @include media-breakpoint-down(md) {
+            @media screen and (min-width: 386px) and (max-width: 540px){
                 padding: rem-calc(16);
+                max-height: 560px;
+                overflow-y: auto;
             }
+            @media screen and (max-width: 385px) {
+                max-height: 410px;
+                overflow-y: auto;
+             }
             .product-summary {
                 padding-bottom: rem-calc(16);
                 border-bottom: 1px solid $bright-gray;
@@ -154,13 +160,32 @@
                         .prod-price{
                             font-weight: 500;
                         }
+                        .now-text {
+                            display: none;
+                        }
+                        &.sale-price {
+                            .now-text {
+                                display: inline-block;
+                                font-size: rem-calc(10);
+                                color: $dark-red;
+                            }
+                            .prod-price {
+                                font-size: rem-calc(16);
+                                color: $dark-red;
+                            }
+                            .prod-listPrice {
+                                font-size: rem-calc(10);
+                                color: $gray42;
+                                text-decoration: line-through;
+                            }
+                        }
                     }
                     .color , .size , .qty ,.price {
                         font-size: rem-calc(14);
                         line-height: 20px;
                         margin-bottom: rem-calc(4);
                         .label {
-                            width: 55px;
+                            width: rem-calc(60);
                             display: inline-block;
                         }
                     }
@@ -168,6 +193,11 @@
                         font-size: rem-calc(16);
                         font-weight: 700;
                         line-height: 22px;
+                        display: -webkit-box;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        -webkit-line-clamp: 2;
                         @include media-breakpoint-down(md) { 
                             font-size: rem-calc(14);
                             line-height: 20px;
@@ -199,14 +229,12 @@
                             }
                         }
                     }
-                    .glide-slides {
-                        display: flex;
-                    }
+                    
                 }
                 .product-carousel {
                     .carousel-title {
                         padding-bottom: 0;
-                        .recommendations-title {
+                        .recommendations-title, .title {
                             font-size: rem-calc(16);
                         }
                     }
@@ -276,10 +304,14 @@
                 font-weight: 700;
                 font-size: rem-calc(19);
             }
-            .totals > font {
+            .totals {
                 font-weight: 700;
                 font-size: rem-calc(19);
                 text-transform: uppercase;
+                span {
+                    font-size: rem-calc(12);
+                    font-weight: normal;
+                }
             }
 
             .prod-prodGrandTotal {

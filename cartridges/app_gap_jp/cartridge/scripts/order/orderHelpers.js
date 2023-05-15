@@ -22,8 +22,13 @@ function getFormattedPrice(priceValue) {
     }
 
     try {
-        price = new Money(price, session.currency.currencyCode);
-        price = StringUtils.formatMoney(price).replace(" ", "");
+        if(price < 0) {
+            price = new Money(-price, session.currency.currencyCode);
+            price = "- " + StringUtils.formatMoney(price).replace(" ", "");
+        } else {
+            price = new Money(price, session.currency.currencyCode);
+            price = StringUtils.formatMoney(price).replace(" ", "");
+        }
     } catch (error) {
         Logger.error("Error while formatting price. Error: {0}", error.message);
     }
@@ -253,9 +258,10 @@ function preparePackages(orderDetails) {
 
             if (itemIndex > -1) {
                 var currentPackage = packages[itemIndex];
-
+                
                 currentPackage.items[0].qty += itemDetail.unitStatuses[0].quantity;
-                currentPackage.items[0].total = getFormattedPrice(currentPackage.items[0].rawPriceValue + lineProduct.pricing.paidPrice);
+                var total = Number(lineProduct.pricing.currentPrice) * Number(currentPackage.items[0].qty);
+                currentPackage.items[0].total = getFormattedPrice(total);
                 currentPackage.items[0].rawPriceValue += lineProduct.pricing.paidPrice;
             } else {
                 item.images = getProductImage(lineProduct);
@@ -265,7 +271,7 @@ function preparePackages(orderDetails) {
                 item.qty = itemDetail.unitStatuses[0].quantity;
                 item.price = getFormattedPrice(lineProduct.pricing.currentPrice);
                 item.promotions = [];
-                item.total = getFormattedPrice(lineProduct.pricing.paidPrice);
+                item.total = getFormattedPrice(lineProduct.pricing.currentPrice * itemDetail.unitStatuses[0].quantity);
                 item.rawPriceValue = lineProduct.pricing.paidPrice;
 
                 for (var j = 0; j < itemDetail.promotions.length; j++) {

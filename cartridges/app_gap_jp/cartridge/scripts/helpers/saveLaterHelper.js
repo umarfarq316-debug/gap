@@ -3,62 +3,97 @@
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 
 // to add the pid and qty in the save later list
-function updateSaveLaterList(pid, qty, req) {
+function updateSaveLaterList(pid, qty, req, currentBasket) {
     var Site = require("dw/system/Site");
     var Transaction = require("dw/system/Transaction");
+    var BasketMgr = require("dw/order/BasketMgr");
     var maxListSize = Site.getCurrent().getCustomPreferenceValue("saveLaterListLength");
     var cookieSaveLaterString = getSaveLaterList(req);
     var customer = req.currentCustomer || null;
-    var cookieSaveLaterList = [] ;
-
-    if (empty(cookieSaveLaterString)) {
-        var list = pid+"|"+qty;
-        if (customer != null && customer.raw.externallyAuthenticated) {
-            Transaction.wrap(function () {
-                customer.raw.profile.getCustom().saveLaterList = list ;
-            });
-        } else {
-            cookieUtils.setSaveLaterList(list);
-        }
-        return list;
+    var cookieSaveLaterList = [];
+    var saveForLater = [];
+    var productLineItems;
+    if (pid && qty) {
+        currentBasket = BasketMgr.getCurrentBasket();
+        productLineItems = currentBasket.getAllProductLineItems(pid);   
     } else {
-        var saveLaterList =[];
-        var pidInCookie = false;
-
-        if (cookieSaveLaterString.includes(",")) {
-            cookieSaveLaterList= cookieSaveLaterString.split(",");
-
-            if (cookieSaveLaterList.length == maxListSize) {
-                cookieSaveLaterList.splice(0, 1);
+        productLineItems = currentBasket.getAllProductLineItems();
+    }
+    for (var i = 0; i < productLineItems.length; i++) {
+        var item = productLineItems[i];
+        qty = item.quantityValue;
+        pid = item.productID;
+        if (empty(cookieSaveLaterString)) {
+            if (productLineItems.length == 1) {
+                var list = pid+"|"+qty;
+                if (customer != null && customer.raw.externallyAuthenticated) {
+                    Transaction.wrap(function () {
+                        customer.raw.profile.getCustom().saveLaterList = list ;
+                    });
+                } else {
+                    cookieUtils.setSaveLaterList(list);
+                }
+                return list; 
+            } else {
+                saveForLater.push(pid+"|"+qty);
+                if (productLineItems.length - 1 == i) {
+                    if (saveForLater.length > maxListSize) {
+                        saveForLater.splice(0, saveForLater.length - maxListSize);
+                    }
+                    if (customer != null && customer.raw.externallyAuthenticated) {
+                        Transaction.wrap(function () {
+                            customer.raw.profile.getCustom().saveLaterList = saveForLater.toString() ;
+                        });
+                    }
+                    else {
+                        cookieUtils.setSaveLaterList(saveForLater);
+                    }
+                }
             }
-        }
-        else {
-            cookieSaveLaterList.push(cookieSaveLaterString);
-        }
+        } else {
+            var saveLaterList =[];
+            var pidInCookie = false;
 
-        for (let i = 0; i < cookieSaveLaterList.length; i++) {
-            var cookiePid = getPidOrQty(cookieSaveLaterList[i]).pid;
-            var cookieQty = getPidOrQty(cookieSaveLaterList[i]).qty;
+            if (cookieSaveLaterString.includes(",")) {
+                cookieSaveLaterList= cookieSaveLaterString.split(",");
 
-            if (cookiePid == pid) {
-                cookieQty += qty;
-                pidInCookie = true;
+                if (cookieSaveLaterList.length == maxListSize) {
+                    cookieSaveLaterList.splice(0, 1);
+                }
             }
-            saveLaterList.push(cookiePid+"|"+cookieQty);
-        }
+            else {
+                cookieSaveLaterList.push(cookieSaveLaterString);
+            }
 
-        if (!pidInCookie) {
-            saveLaterList.push(pid+"|"+qty);
-        }
+            for (let i = 0; i < cookieSaveLaterList.length; i++) {
+                var cookiePid = getPidOrQty(cookieSaveLaterList[i]).pid;
+                var cookieQty = getPidOrQty(cookieSaveLaterList[i]).qty;
 
-        if (customer != null && customer.raw.externallyAuthenticated) {
-            Transaction.wrap(function () {
-                customer.raw.profile.getCustom().saveLaterList = saveLaterList.toString() ;
-            });
+                if (cookiePid == pid) {
+                    cookieQty += qty;
+                    pidInCookie = true;
+                } 
+                saveLaterList.push(cookiePid+"|"+cookieQty);
+            }
+
+            if (!pidInCookie) {
+                saveLaterList.push(pid+"|"+qty);
+            }
+
+            if (customer != null && customer.raw.externallyAuthenticated) {
+                Transaction.wrap(function () {
+                    customer.raw.profile.getCustom().saveLaterList = saveLaterList.toString() ;
+                });
+            }
+            else {
+                cookieUtils.setSaveLaterList(saveLaterList);
+            }
+            cookieSaveLaterString = saveLaterList.toString();
         }
-        else {
-            cookieUtils.setSaveLaterList(saveLaterList);
-        }
+    }
+    if (!empty(saveForLater)) {
+        return saveForLater.toString();
+    } else {
         return saveLaterList.toString();
     }
 }

@@ -400,7 +400,7 @@ function updateQuantities(quantities, $productContainer) {
  */
 function updateColorSwatches(selectedColor, $productContainer) {
     if (selectedColor) {
-        $productContainer.find(".selected-color").empty().html(selectedColor.displayValue);
+        $productContainer.find(".selected-color").empty().html(selectedColor);
         $productContainer.find(".selected-color-name").removeClass("d-none");
     }
 }
@@ -444,7 +444,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
                 updateQuantities(data.product.quantities, $productContainer);
-                updateColorSwatches(data.product.selectedColor, $productContainer);
+                var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
+                updateColorSwatches(colorDetails, $productContainer);
 
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
@@ -818,9 +819,12 @@ module.exports = {
                             data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
                             data.prodPrice ? $(".prod-price").text(data.prodPrice) : "";
                             data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
-                            data.prodGrandTotal ? $(".prod-prodGrandTotal").text(data.prodGrandTotal) : "";
+                            data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";
                             data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
                             data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";
+                            if (data.prodListPrice) {
+                                $(".prod-details .price").addClass("sale-price");
+                            }
                         }
                         
                         $(".add-to-cart-modal").trigger("click");

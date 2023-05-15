@@ -5,6 +5,97 @@ var server = require("server");
 server.extend(module.superModule);
 
 /**
+ * Cart-RemoveAllProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
+ * @name Base/Cart-RemoveAllProductLineItem
+ * @function
+ * @memberof Cart
+ * @param {querystringparameter} - pid - the product id
+ * @param {querystringparameter} - uuid - the universally unique identifier of the product object
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.get("RemoveAllProductLineItem", function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var Resource = require('dw/web/Resource');
+    var Transaction = require('dw/system/Transaction');
+    var URLUtils = require('dw/web/URLUtils');
+    var CartModel = require('*/cartridge/models/cart');
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
+    var currentBasket = BasketMgr.getCurrentBasket();
+    
+    if (!currentBasket) {
+        res.setStatusCode(500);
+        res.json({
+            error: true,
+            redirectUrl: URLUtils.url('Cart-Show').toString()
+        });
+
+        return next();
+    }
+
+    var isProductLineItemFound = false;
+    var toBeDeletedUUIDs = [];
+
+    var allProductLineItems = currentBasket.getAllProductLineItems();
+    for (var j = 0; j < allProductLineItems.length; j++) {
+        var item = allProductLineItems[j];
+        toBeDeletedUUIDs.push(item.UUID);
+    }
+    var isAllSaveLater = req.querystring.isAllSaveLater|| null ;
+
+    var basketModelPlus;
+    if (isAllSaveLater) {
+        var pid = null;
+        var qty = null;
+        var updatedSaveLaterList = saveLaterHelper.updateSaveLaterList(pid, qty, req, currentBasket);
+    }
+    Transaction.wrap(function () {
+        var productLineItems = currentBasket.getAllProductLineItems();
+        var bonusProductLineItems = currentBasket.bonusLineItems;
+        var mainProdItem;
+        for (var i = 0; i < productLineItems.length; i++) {
+            var item = productLineItems[i];
+            if (bonusProductLineItems && bonusProductLineItems.length > 0) {
+                for (var j = 0; j < bonusProductLineItems.length; j++) {
+                    var bonusItem = bonusProductLineItems[j];
+                    mainProdItem = bonusItem.getQualifyingProductLineItemForBonusProduct();
+                    if (mainProdItem !== null
+                        && (mainProdItem.productID === item.productID)) {
+                        toBeDeletedUUIDs.push(bonusItem.UUID);
+                    }
+                }
+            }
+
+            var shipmentToRemove = item.shipment;
+            currentBasket.removeProductLineItem(item);
+            if (shipmentToRemove.productLineItems.empty && !shipmentToRemove.default) {
+                currentBasket.removeShipment(shipmentToRemove);
+            }
+            isProductLineItemFound = true;
+            continue;
+        }
+        basketCalculationHelpers.calculateTotals(currentBasket);
+    });   
+
+    if (isProductLineItemFound) {
+        var basketModel = new CartModel(currentBasket);
+        basketModelPlus = {
+            basket: basketModel,
+            toBeDeletedUUIDs: toBeDeletedUUIDs,
+            saveLaterHtml : saveLaterHelper.getsaveLaterHtml(updatedSaveLaterList),
+            emptyCartMessageHtml : saveLaterHelper.getEmptyCartHtml()
+        };
+        res.json(basketModelPlus);
+    } else {
+        res.setStatusCode(500);
+        res.json({ errorMessage: Resource.msg('error.cannot.remove.product', 'cart', null) });
+    }
+
+    return next();  
+});
+/**
  * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
  * @name Base/Cart-RemoveProductLineItem
  * @function
@@ -52,15 +143,24 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 
 server.prepend("Show", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
-   
+    var BasketMgr = require("dw/order/BasketMgr");
+    var Site = require("dw/system/Site");
     cartHelper.setShippingMethod();
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var viewData = res.getViewData();
+    if (currentBasket) {
+        var currentDate = new Date();
+        var basketLifeTime = Site.getCurrent().getCustomPreferenceValue("basketLifeTime");
+        viewData.isAllSaveLater = currentBasket.lastModified < new Date(currentDate.setMinutes(currentDate.getMinutes() - basketLifeTime)) ? true : false;
+        viewData.isLineItemAvailable = currentBasket.getAllProductLineItems().length > 0 ? true : false;
+    }
+    res.setViewData(viewData);
     return next();
 });
 
 server.append("Show", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var URLUtils = require("dw/web/URLUtils");
-    var ShippingMgr = require("dw/order/ShippingMgr");
 
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
@@ -206,7 +306,6 @@ server.append("AddProduct", function (req, res, next) {
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var isSaveLater = req.form.isSaveLater ;
     var Resource = require("dw/web/Resource");
-    var Money = require("dw/value/Money");
     var formatMoney = require("dw/util/StringUtils").formatMoney;
     var BasketMgr = require("dw/order/BasketMgr");
     var ProductMgr = require("dw/catalog/ProductMgr");
@@ -222,9 +321,13 @@ server.append("AddProduct", function (req, res, next) {
     var listPrice = prodPrice.getListPrice(priceModel);
     var salePrice = priceModel.price;
     var tealiumProduct = tealiumHelper.getProductData(req);
-    var totalPrice = (tealiumProduct.productQty * salePrice.value);
-    var price = new Money(totalPrice, session.currency.currencyCode);
-    var formatPrice = formatMoney(price);
+    var productColor = null;
+    for (var i = 0; i < tealiumProduct.variationAttributes.length; i++) {
+        var element = tealiumProduct.variationAttributes[i];
+        if (element.id == "color") {
+            productColor = element.displayValue;
+        }
+    }
     var formatListPrice = formatMoney(listPrice);
     var formatSalePrice = formatMoney(salePrice);
     var prodListPrce = null;
@@ -236,11 +339,10 @@ server.append("AddProduct", function (req, res, next) {
     viewData.tealiumProduct = tealiumProduct;
     viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
     viewData.prodName = tealiumProduct.productName ? tealiumProduct.productName : "";
-    viewData.prodColor = tealiumProduct.variationAttributes[0].values[0] ? tealiumProduct.variationAttributes[0].values[0].displayValue : "";
+    viewData.prodColor = productColor ? productColor : "";
     viewData.prodSize = tealiumProduct.sizeWithLengthAttribute ? tealiumProduct.sizeWithLengthAttribute : "";
     viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
     viewData.prodPrice = formatSalePrice ? formatSalePrice : "";
-    viewData.prodGrandTotal = formatPrice ? formatPrice : "";
     viewData.prodListPrice = prodListPrce ? prodListPrce : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;

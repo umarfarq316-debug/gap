@@ -85,7 +85,7 @@
         <div class="row estimated-total g-0">
             <div class="col-8">
                 <p class="sub-total-label">
-                    <isprint value="${Resource.msg('label.total.tax.included','cart',null)}" encoding="off" />
+                    <isprint value="${Resource.msg('cart.total.amount','cart',null)}" encoding="off" />
                 </p>
             </div>
             <div class="col-4 justify-content-end">

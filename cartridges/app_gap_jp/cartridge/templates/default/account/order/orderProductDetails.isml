@@ -55,18 +55,6 @@
                                                 <isprint value="${item.price}" encoding="on" />
                                             </span>
                                         </div>
-                                        <isif condition="${item.promotions && item.promotions.length > 0}">
-                                            <div class="product-promo">
-                                                <span class="attribute-name">
-                                                    <isprint value="${Resource.msgf("order.product.promo", "order", "")}" encoding="on" />
-                                                </span>
-                                                <isloop items="${item.promotions}" var="promo">
-                                                    <span>
-                                                        <isprint value="${promo}" encoding="on" />
-                                                    </span>
-                                                </isloop>
-                                            </div>
-                                        </isif>
                                     </div>
                                 </div>
                                 <div class="order-details-section total-container card-section pt-1 pb-1 d-flex justify-content-between">

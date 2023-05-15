@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="quantity" value="${pdict.quantityTotal > thresholdQty ? thresholdQty + "+" : pdict.quantityTotal}" scope="page" />
 <isset name="miniCart" value="${true}" scope="page" />
 <div class="row cart-and-ipay">
@@ -15,7 +16,7 @@
                         <div class="modal-header">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
-                                <isprint value="${Resource.msg('addtocart.modal.title', 'product', null)}" encoding="off" />
+                                <isprint value="${Resource.msg('addtocart.popup.tile', 'product', null)}" encoding="off" />
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
@@ -40,13 +41,17 @@
                                             <span class="label"><isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:</span><span class="prod-quantity"></span>
                                         </div>
                                         <div class="price">
-                                            <span class="label"><isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:</span><span class="prod-price"></span>
+                                            <span class="label"><isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:</span> <span class="now-text"> ${Resource.msg('label.text.now','cart',null)} </span> <span class="prod-price"></span>
                                             <span class="prod-listPrice"></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="add-to-cart-modal-carousel">
-                                    <isslot id="popupmodal" context="global" description="Recommendation" />
+                                    <isif condition="${brandHelper.isGAPBrand()}">
+                                        <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+                                    <iselse>
+                                        <isslot id="popupmodal-br" context="global" description="Recommendation" />
+                                    </isif>
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
@@ -79,7 +84,7 @@
                             <div class="row">
                                 <div class="col-6 bottom-buttons">
                                     <div class="totals text-left">
-                                        <isprint value="${Resource.msg('label.total.tax.included','cart',null)}" encoding="off" />
+                                        <isprint value="${Resource.msg('label.total.payment.tax.included','cart',null)}" encoding="off" />
                                     </div>
                                 </div>
                                 <div class="col-6 bottom-buttons">
@@ -95,7 +100,6 @@
                                         <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
-                                
                                 <div class="col-md-6 bottom-buttons">
                                     <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
                                         <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
