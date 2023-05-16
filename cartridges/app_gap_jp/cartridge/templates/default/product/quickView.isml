@@ -4,6 +4,7 @@
 <isset name="isQuickView" value="${true}" scope="page"/>
 <isset name="isProductSet" value="${false}" scope="page" />
 <isset name="loopState" value="${{count: 1}}" scope="page" />
+<isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="product-quickview product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">

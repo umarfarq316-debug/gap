@@ -826,12 +826,42 @@ module.exports = {
                             }
                         }
                         
-                        $(".add-to-cart-modal").trigger("click");
+                        $(".add-to-cart-modal").trigger("click");                        
                     },
                     error: function () {
                         $.spinner().stop();
                     }
                 });
+                var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");  
+                var recom_slider_content = $("#quickview-recommend-addtocart-modal");                      
+                $("#addToCartSuccess").on("shown.bs.modal", function () {
+                    
+                    $("#modal-recomm").append(recom_slider_content);
+                    $("#quickview-recommend-addtocart-modal").removeAttr("hidden");
+                    $(window).resize();
+                    $slider.slick({
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 4,
+                        slidesToScroll: 1,
+                        responsive: [
+                            {
+                                breakpoint: 768,
+                                settings: {
+                                    slidesToShow: 2,
+                                    slidesToScroll: 1,
+                                    infinite: false,
+                                    dots: true
+                                }
+                            }
+                        ]
+                    });
+                    $slider.slick("refresh");
+                });    
+                $("#addToCartSuccess").on("hidden.bs.modal", function () {
+                    $(".recom-return-back").append(recom_slider_content);
+                });         
             }
         });
     },
@@ -992,7 +1022,7 @@ module.exports = {
             });
         });
     },
-
+    
     getPidValue: getPidValue,
     getQuantitySelected: getQuantitySelected,
     miniCartReportingUrl: miniCartReportingUrl
