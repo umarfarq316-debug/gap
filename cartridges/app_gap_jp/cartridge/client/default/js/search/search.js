@@ -405,8 +405,6 @@ Object.assign(search, {
 
         $(document).on("click", ".product", function () {
             window.session.current.set("selectedProduct", $(this).data("pid"));
-
-            //$("html").addClass("no-scroll");
             $.spinner().start();
         });
     },
@@ -435,10 +433,6 @@ Object.assign(search, {
             $(".refinement-bar").closest(".container.search-results").siblings().attr("aria-hidden", true);
             $(".refinement-bar .close").focus();
             $("body").addClass("no-scroll");
-        });
-
-        $(".container").on("click", ".close", function () {
-            //$("body").removeClass("no-scroll");
         });
     },
     applyFilter: function () {

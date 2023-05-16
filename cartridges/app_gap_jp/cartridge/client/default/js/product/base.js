@@ -826,7 +826,7 @@ module.exports = {
                             }
                         }
                         
-                        $(".add-to-cart-modal").trigger("click");                        
+                        $(".add-to-cart-modal").trigger("click");
                     },
                     error: function () {
                         $.spinner().stop();
@@ -1022,7 +1022,7 @@ module.exports = {
             });
         });
     },
-    
+
     getPidValue: getPidValue,
     getQuantitySelected: getQuantitySelected,
     miniCartReportingUrl: miniCartReportingUrl
