@@ -113,7 +113,7 @@
                 </div>
             </div>
         </div>
-        <button class="add-to-cart btn btn-primary"
+        <button class="add-to-cart btn btn-primary mx-0 mx-ms-2"
             data-toggle="modal" data-target="#chooseBonusProductModal"
             data-pid="${product.id}"
             ${!product.readyToOrder || !product.available ? "disabled" : ""}

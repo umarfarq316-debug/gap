@@ -544,6 +544,7 @@
     .add-to-cart {
         width: 100%;
         height: 45px;
+        background: $prussian-blue;
     }
     .prices {
         text-align: left;
@@ -558,7 +559,7 @@
         margin-bottom: 5px;
 	}
     .attribute-selector-button.selectable.selected {
-        background: #002554 !important;
+        background: $prussian-blue;
         color: white;
     }
     .swatch-circle.color-value.selected::after {
@@ -611,7 +612,7 @@
 }
 .remove-item .modal-footers .cart-delete-confirmation-btn {
     color: #fff;
-    background: #002554;
+    background: $prussian-blue;
 }
 .remove-item .modal-footers .btn {
     width: 47.5%;
@@ -620,4 +621,10 @@
     padding: 0.8rem 1.6rem;
     margin: 1.6rem 0rem 0rem;
     letter-spacing: 0.1rem;
+}
+#quickViewModal .modal-dialog-centered .modal-bottom {
+    @include media-breakpoint-down(md) {
+        margin: 0 10px;
+        padding: 20px;
+    }
 }
