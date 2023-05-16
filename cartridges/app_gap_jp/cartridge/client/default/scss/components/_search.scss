@@ -503,3 +503,128 @@
     right: 0;
     margin: auto;
 }
+
+#quickViewModal {
+	.modal-header {
+		border-bottom: none;
+        background: #f5f6f8;
+	}
+	.full-pdp-link {
+		display: none;
+	}
+	.product-name {
+		font-weight: normal;
+		font-size: 18px !important;
+	}
+    .wishlist-link {
+        position: relative;
+    }
+    .modal-body {
+        max-height: initial;
+    }
+	.swatches-group {
+		list-style: none;
+	}
+    .quickview-btn button {
+        width: 100%;
+        height: 45px;
+        background: transparent !important;
+
+        a {
+            text-decoration: none;
+        }
+    }
+    .quickview-btn {
+        margin-right: 10px;
+    }
+    .cart-and-ipay .add-to-cart-global {
+        width: 100%;
+        height: 45px;
+    }
+    .add-to-cart {
+        width: 100%;
+        height: 45px;
+        background: $prussian-blue;
+    }
+    .prices {
+        text-align: left;
+        padding: 0;
+    }
+	.js-attribute-selector {
+		background-color: transparent;
+		border: 1px solid #e6e9ef;
+		border-radius: 10rem;
+		line-height: 2.4rem;
+		padding: 0.8rem 1.6rem;
+        margin-bottom: 5px;
+	}
+    .attribute-selector-button.selectable.selected {
+        background: $prussian-blue;
+        color: white;
+    }
+    .swatch-circle.color-value.selected::after {
+        content: "";
+        background: none;
+    }
+    .p-w-r .pr-category-snippet {
+        margin: inherit;
+    }
+    .swatches__color {
+        float: left;
+    }
+    .color-attribute .swatch-circle.selected {
+        border: 0.1rem solid #000;
+        height: 4rem;
+        width: 4rem;
+        padding: 0.2rem;
+    }
+    .marketing-flag {
+        margin: 10px 0;
+        font-size: 8px;
+    }
+    .pr-no-reviews {
+        display: none !important;
+    }
+}
+
+.removeFstModal #quickViewModal {
+    display: block !important;
+}
+
+.remove-item .modal-footers {
+    background-color: #fff;
+    padding: 0;
+    -webkit-box-shadow: inset 0rem 0.1rem #e6e9ef;
+    box-shadow: inset 0rem 0.1rem #e6e9ef;
+    border-top: 0;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+}
+.remove-item .modal-footers .btn {
+    width: 47.5%;
+    color: #2b2b2b;
+    font-size: 1.4rem;
+    line-height: 2.4rem;
+    padding: 0.8rem 1.6rem;
+    margin: 1.6rem 0rem 0rem;
+    letter-spacing: 0.1rem;
+}
+.remove-item .modal-footers .cart-delete-confirmation-btn {
+    color: #fff;
+    background: $prussian-blue;
+}
+.remove-item .modal-footers .btn {
+    width: 47.5%;
+    font-size: 1.4rem;
+    line-height: 2.4rem;
+    padding: 0.8rem 1.6rem;
+    margin: 1.6rem 0rem 0rem;
+    letter-spacing: 0.1rem;
+}
+#quickViewModal .modal-dialog-centered .modal-bottom {
+    @include media-breakpoint-down(md) {
+        margin: 0 10px;
+        padding: 20px;
+    }
+}
