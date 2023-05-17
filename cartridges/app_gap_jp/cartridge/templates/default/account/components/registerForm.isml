@@ -60,6 +60,7 @@
                     <label class="form-control-label" for="registration-form-password">
                         ${Resource.msg('form.placeholdertext.password','forms',null)}
                     </label>
+                    <span class="password-eye-icon"> </span>
                     <div class="invalid-feedback" id="form-password-error"></div>
                 </div>
 
@@ -84,6 +85,7 @@
                     <label class="form-control-label confirm-pass-label" for="registration-form-password-confirm">
                         ${Resource.msg('form.placeholdertext.password.confirm','forms',null)}
                     </label>
+                    <span class="password-eye-icon"> </span>
                     <div class="invalid-feedback" id="form-password-confirm-error"></div>
                 </div>
 

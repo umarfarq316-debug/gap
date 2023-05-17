@@ -97,4 +97,17 @@ $(document).ready(function () {
             $(".text_field").attr("type", "text");
         }, 1000);
     }
+
+    $('.password-eye-icon').click(function () {
+        var passwordField = $(this).parent().find('input');
+        var passwordFieldType = passwordField.attr('type');
+
+        if (passwordFieldType === 'password') {
+          passwordField.attr('type', 'text');
+          $(this).addClass('strike');
+        } else {
+          passwordField.attr('type', 'password');
+          $(this).removeClass('strike');
+        }
+      });
 });
