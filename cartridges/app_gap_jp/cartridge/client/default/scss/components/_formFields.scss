@@ -1,6 +1,31 @@
-input[type=password] {    
+input[type=password] { 
+    position: relative;   
     &::-ms-reveal,
     &::-ms-clear {
         display: none;
+    }
+}
+
+.password-eye-icon {
+    background-image: url("../../images/eye-strike.svg");
+    width: 24px;
+    height: 20px;
+    z-index: 2;
+    position: absolute;
+    bottom: 14px;
+    background-repeat: no-repeat;
+    right: 34px;
+    opacity: 0.8;
+    background-size: 80%;
+    background-position: center center;
+     
+    &.strike {
+        background-image: url("../../images/eye.svg");
+    }
+}
+
+.is-invalid {
+    .password-eye-icon { 
+        bottom: 40px;
     }
 }
