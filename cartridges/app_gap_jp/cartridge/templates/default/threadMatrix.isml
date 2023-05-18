@@ -44,7 +44,6 @@
     <isset name="pageID" value="orderconfirmpage" scope="page" />
 </isif>
 
-${pdict.brandId}@@
 <isif condition="${pageID !== ""}">
     <script type=“text/javascript” src=“${pdict.metrixUrlPref}tags.js?org_id=${pdict.orgID}&pageid=${pageID}&session_id=${pdict.sessionID}”></script>
 
