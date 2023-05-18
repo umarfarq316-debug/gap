@@ -152,4 +152,13 @@
             </isif>
         </isif>
     </isif>
+    <div class="recom-return-back d-none">
+        <div   class="add-to-cart-modal-carousel-quickview modal-recommend" id= "quickview-recommend-addtocart-modal">
+            <isif condition="${IsGAPBrand}">
+                <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+            <iselse>
+                <isslot id="popupmodal-br" context="global" description="Recommendation" />
+            </isif>
+        </div>
+    </div>
 </div>

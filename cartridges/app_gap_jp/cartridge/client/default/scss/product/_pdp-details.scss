@@ -55,6 +55,10 @@
         @include media-breakpoint-down(lg) {
             padding: rem-calc(16);
         }
+        .is-sticky {
+            position: sticky;
+            top: rem-calc(5);
+        }
     }
 
     .pdp-attributes-section {

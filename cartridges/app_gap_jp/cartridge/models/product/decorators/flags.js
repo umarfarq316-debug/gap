@@ -13,11 +13,16 @@ function getMarketingFlags(product) {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var LinkedHashSet = require("dw/util/LinkedHashSet");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
     var flags = new LinkedHashSet();
     var flagConfig = productHelpers.getCustomAttribute(product, "gapIncMarketingFlags");
-    var flagColorConfig = preferenceHelper.getValue("gapIncMarketingFlagsConfig");
+    var CustomObjectMgr = require("dw/object/CustomObjectMgr");
+    // var marketingFlagsConfigObj = CustomObjectMgr.getCustomObject("gapIncMarketingFlagsConfig", "ID") ? CustomObjectMgr.getCustomObject("gapIncMarketingFlagsConfig", "ID") : {};
+    var marketingFlagsConfigObj = CustomObjectMgr.getCustomObject("gapIncMarketingFlagsConfig", "ID");
+    var flagColorConfig = {};
+    if (marketingFlagsConfigObj) {
+        flagColorConfig = marketingFlagsConfigObj.custom ? marketingFlagsConfigObj.custom.ConfigJSON : {};
+    }
     var brand = BrandHelper.getActiveBrandId();
 
     if (flagConfig !== null) {

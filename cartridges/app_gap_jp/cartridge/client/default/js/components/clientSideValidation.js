@@ -85,6 +85,7 @@ function validateInvalidFields($form) {
     $form.find("input.is-invalid, select.is-invalid, textarea.is-invalid").each(function () {
         if (this.validity.valid) {
             $(this).removeClass("is-invalid");
+            $(this).parents(".form-group").removeClass("is-invalid");
             $(this).siblings(".invalid-feedback").text("");
         }
     });
@@ -107,6 +108,7 @@ module.exports = {
             if (!this.validity.valid) {
                 var validationMessage = this.validationMessage;
                 $(this).addClass("is-invalid");
+                $(this).parents(".form-group").addClass("is-invalid");
                 if (this.validity.patternMismatch && $(this).data("pattern-mismatch")) {
                     validationMessage = $(this).data("pattern-mismatch");
                 }
@@ -138,6 +140,7 @@ module.exports = {
             this.setCustomValidity("");
             if (this.validity.valid) {
                 $(this).removeClass("is-invalid");
+                $(this).parents(".form-group").removeClass("is-invalid");
                 $(this).parents(".form-group").find(".invalid-feedback").text("");
             }
 
@@ -153,7 +156,7 @@ module.exports = {
     },
 
     blur: function () {
-        $("form").find("input, select, textarea").on("blur", function () {
+        $("form").find("input, select, textarea").on("blur, keyup", function () {
             var element = $(this);
             var $form = element.closest("form");
 

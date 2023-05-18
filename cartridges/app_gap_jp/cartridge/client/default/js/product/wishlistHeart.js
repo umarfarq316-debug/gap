@@ -63,7 +63,7 @@ module.exports = {
     addToWishlist: function () {
         $("body").off("click", ".add-to-wish-list").on("click", ".add-to-wish-list", function (e) {
             e.preventDefault();
-            var url = $(this).data("href").split("?")[0];
+            var url = $(this).data("href");
             var pid = $(this).closest(".product").data("pid");
             var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
             var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
@@ -84,9 +84,16 @@ module.exports = {
                     optionVal: optionVal
                 },
                 success: function (data) {
+                    if (data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                    }
                     displayMessageAndChangeIcon(data);
                     updateWishlistIcon(url, pid);
                     addProductToWishlistData(pid);
+                    if (data.msg) {
+                        $(".update-wishlist-messages")
+                            .append('<div class="update-wishlist-alert text-center alert-danger">' + data.msg + "</div>");
+                    }        
                 },
                 error: function (err) {
                     displayMessageAndChangeIcon(err);

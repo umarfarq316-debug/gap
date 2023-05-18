@@ -73,8 +73,8 @@ base.setShippingMethod = function () {
             }
         });
         var isMixedCart = isGapProductInBasket && isBrProductInBasket ? true : false;
-        var isOnlyGapProductInBasket = isGapProductInBasket && !isOnlyBrProductInBasket ? true : false;
-        var isOnlyBrProductInBasket = !isGapProductInBasket && isOnlyBrProductInBasket ? true : false;
+        var isOnlyGapProductInBasket = isGapProductInBasket && !isBrProductInBasket ? true : false;
+        var isOnlyBrProductInBasket = !isGapProductInBasket && isBrProductInBasket ? true : false;
         collections.forEach(allShippingMethods, function (shippingMethod) {
             if (shippingMethod.ID === Resource.msg("global.shippingMethod.gap", "common", null)) {
                 gapShippingMethod = shippingMethod;

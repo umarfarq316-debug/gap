@@ -13,12 +13,12 @@
             <div class="modal fade" id="addToCartSuccess" tabindex="-1" aria-labelledby="addToCartSuccessModal" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
-                        <div class="modal-header">
+                        <div class="modal-header m-0 p-3">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
                                 <isprint value="${Resource.msg('addtocart.popup.tile', 'product', null)}" encoding="off" />
                             </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="added-prod-details">
@@ -47,11 +47,13 @@
                                     </div>
                                 </div>
                                 <div class="add-to-cart-modal-carousel">
-                                    <isif condition="${brandHelper.isGAPBrand()}">
-                                        <isslot id="popupmodal-gap" context="global" description="Recommendation" />
-                                    <iselse>
-                                        <isslot id="popupmodal-br" context="global" description="Recommendation" />
-                                    </isif>
+                                    <div class="recommend" id="modal-recomm">
+                                        <isif condition="${brandHelper.isGAPBrand()}">
+                                            <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+                                        <iselse>
+                                            <isslot id="popupmodal-br" context="global" description="Recommendation" />
+                                        </isif>
+                                    </div>
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
@@ -111,7 +113,7 @@
                 </div>
             </div>
         </div>
-        <button class="add-to-cart btn btn-primary"
+        <button class="add-to-cart btn btn-primary mx-0 mx-ms-2"
             data-toggle="modal" data-target="#chooseBonusProductModal"
             data-pid="${product.id}"
             ${!product.readyToOrder || !product.available ? "disabled" : ""}

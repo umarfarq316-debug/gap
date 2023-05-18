@@ -86,7 +86,7 @@ module.exports = {
             //An uppercase letter
             pwd.match("[A-Z]") ? $pwdRuleContainer.find(".pwd-rule-upper").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-upper").addClass("show-warning");
             //A special character
-            pwd.match("[#?!@$%^*-]") ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
+            pwd.match("[-“@#$%^&*()_+]") ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
         }
     }
 };
@@ -97,4 +97,17 @@ $(document).ready(function () {
             $(".text_field").attr("type", "text");
         }, 1000);
     }
+
+    $('.password-eye-icon').click(function () {
+        var passwordField = $(this).parent().find('input');
+        var passwordFieldType = passwordField.attr('type');
+
+        if (passwordFieldType === 'password') {
+          passwordField.attr('type', 'text');
+          $(this).addClass('strike');
+        } else {
+          passwordField.attr('type', 'password');
+          $(this).removeClass('strike');
+        }
+      });
 });
