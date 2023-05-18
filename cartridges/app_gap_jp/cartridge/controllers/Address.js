@@ -12,6 +12,8 @@ var URLUtils = require("dw/web/URLUtils");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var Site = require("dw/system/Site");
+var preferences = require("*/cartridge/scripts/helpers/preference");
 
 /**
  * Address-Validate : This endpoint is used to verify the customer input address.
@@ -172,6 +174,10 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
 
     var shippingForm = server.forms.getForm("shipping");
 
+    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
+    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
+    var sessionID = session.sessionID;
+
     res.render("account/addressBook", {
         addressBook: addressList,
         actionUrls: actionUrls,
@@ -186,7 +192,10 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
             }
         ],
         shippingForm: shippingForm,
-        serviceErrorMessage: serviceErrorMessage
+        serviceErrorMessage: serviceErrorMessage,
+        orgID : orgJson.org_id,
+        sessionID : sessionID,
+        metrixUrlPref : metrixUrlPref
     });
     next();
 });
@@ -210,6 +219,10 @@ server.replace("AddAddress", csrfProtection.generateToken, consentTracking.conse
     var addressForm = server.forms.getForm("address");
     addressForm.clear();
 
+    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
+    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
+    var sessionID = session.sessionID;
+
     res.render("account/editAddAddress", {
         addressForm: addressForm,
         saveAddressUrl: URLUtils.url("Address-SaveAddress").toString(),
@@ -222,7 +235,10 @@ server.replace("AddAddress", csrfProtection.generateToken, consentTracking.conse
                 htmlValue: Resource.msg("label.addressbook.addnewaddress", "account", null),
                 url: URLUtils.url("Address-AddAddress").toString()
             }
-        ]
+        ],
+        orgID : orgJson.org_id,
+        sessionID : sessionID,
+        metrixUrlPref : metrixUrlPref
     });
 
     next();

@@ -120,9 +120,19 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
         tzaAttributes.error = e.name + " - " + e.message;
     }
 
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var Site = require("dw/system/Site");
+    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
+    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
+    var sessionID = session.sessionID;
+    
     viewData.tzaAttributes = tzaAttributes;
+    viewData.metrixUrlPref = metrixUrlPref;
+    viewData.orgID = orgJson.org_id;
+    viewData.sessionID = sessionID;
+    
     res.setViewData(viewData);
-
+    
     next();
 }, pageMetaData.computedPageMetaData);
 

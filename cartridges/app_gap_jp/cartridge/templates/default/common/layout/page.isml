@@ -37,5 +37,6 @@
         ${HookMgr.callHook('app.template.afterFooter', 'afterFooter', pdict) || ''}
         <isinclude url="${URLUtils.url('ConsentTracking-Check')}"/>
         <isinclude sf-toolkit="off" template="/common/scripts" />
+        <isinclude template="threadMatrix" />
     </body>
 </html>

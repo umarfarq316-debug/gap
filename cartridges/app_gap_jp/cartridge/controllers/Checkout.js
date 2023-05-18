@@ -195,6 +195,12 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
 
+        var Site = require("dw/system/Site");
+        var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
+        var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
+        var sessionID = session.sessionID;
+        var pageId = currentStage;
+
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
@@ -215,27 +221,15 @@ server.replace(
             addressList: addressList,
             totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
             ACIFraudScript: ACIFraudScript,
-            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage()
+            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
+            orgID : orgJson.org_id,
+            sessionID : sessionID,
+            metrixUrlPref : metrixUrlPref,
+            stage : pageId
         });
 
         return next();
     }
 );
-
-server.append("Begin", function(req, res, next) {
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var Site = require("dw/system/Site");
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
-    var pageid = req.querystring;
-
-    var viewData = res.getViewData();
-    viewData.ordID = orgJson.org_id;
-    viewData.sessionID = sessionID;
-    viewData.metrixUrlPref = metrixUrlPref;
-
-    next();
-});
 
 module.exports = server.exports();
