@@ -25,4 +25,4 @@
     </div>
 </isdecorate>
 
-<isinclude url="${URLUtils.url('PageDesigner-ThreadMatrix')}" sf-toolkit="on" />
+<isinclude url="${URLUtils.url('PageDesigner-ThreadMatrix')}" sf-toolkit="off" />

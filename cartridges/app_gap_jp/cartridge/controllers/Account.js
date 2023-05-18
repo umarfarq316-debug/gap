@@ -13,8 +13,6 @@ var URLUtils = require("dw/web/URLUtils");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
-var Site = require("dw/system/Site");
-var preferences = require("*/cartridge/scripts/helpers/preference");
 
 /**
  * Account-Header : The Account-Header endpoint is used as a remote include to include the login/account menu in the header
@@ -70,10 +68,6 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
 
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
-
     if (session.custom.addToWhishList == true) {
         var redirCgid = session.custom.cgid;
         delete session.custom.redirCgid;
@@ -89,10 +83,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             getDefaultAddressUrl: URLUtils.url("Address-GetDefaultAddress").toString(),
             serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
             marketingBannerContentID: marketingBannerContentID,
-            wishlistCount: wishlistCount,
-            metrixUrlPref : metrixUrlPref,
-            orgID : orgJson.org_id,
-            sessionID : sessionID
+            wishlistCount: wishlistCount
         });
     }
     next();
@@ -275,10 +266,7 @@ server.replace(
         var membershipURLText = (membershipLink && membershipLink.text)
             ? membershipLink.text
             : brandHelper.getResourceMsg("edit.profile.membership", "account");
-
-        var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-        var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-        var sessionID = session.sessionID;    
+  
 
         res.render("account/profile", {
             profileForm: profileForm,
@@ -295,10 +283,7 @@ server.replace(
             membershipLink: {
                 url: membershipURL,
                 text: membershipURLText
-            },
-            orgID : orgJson.org_id,
-            sessionID : sessionID,
-            metrixUrlPref : metrixUrlPref,
+            }
         });
 
         next();
@@ -698,10 +683,6 @@ server.append("EditPassword",
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "account.editPassword");
 
-        var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-        var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-        var sessionID = session.sessionID;
-
         var viewData = res.getViewData();
 
         viewData.breadcrumbs = [
@@ -714,9 +695,6 @@ server.append("EditPassword",
                 url: URLUtils.url("Account-EditPassword").toString()
             }
         ];
-        viewData.orgID = orgJson.org_id;
-        viewData.sessionID = sessionID;
-        viewData.metrixUrlPref = metrixUrlPref;
 
         next();
     }

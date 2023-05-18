@@ -15,8 +15,6 @@ var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 const JSONHelper = require("*/cartridge/scripts/helpers/json");
-var Site = require("dw/system/Site");
-var preferences = require("*/cartridge/scripts/helpers/preference");
 
 /**
  * PaymentInstruments-List : Extended endpoint PaymentInstruments-List to fetch and list GAP User Credit cards
@@ -36,10 +34,6 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
     var gapCreditCardsList = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
     var creditCardsList = gapCreditCardsList.creditCardsList;
 
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
-
     res.render("account/payment/payment", {
         error: !gapCreditCardsList.valid,
         errorMessage : !gapCreditCardsList.valid ? JSONHelper.parse(gapCreditCardsList.error).userMessage : "",
@@ -57,10 +51,7 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
                 htmlValue: Resource.msg("label.payment", "account", null),
                 url: URLUtils.url("PaymentInstruments-List").toString()
             }
-        ],
-        orgID : orgJson.org_id,
-        sessionID : sessionID,
-        metrixUrlPref : metrixUrlPref
+        ]
     });
 
     next();
@@ -79,10 +70,6 @@ server.append("AddPayment", function (req, res, next) {
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     seoHelper.getSeoPageTitle(req.pageMetaData, "paymentInstruments.addPayment");
-
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
 
     var viewData = res.getViewData();
     var addressList = [];
@@ -107,10 +94,7 @@ server.append("AddPayment", function (req, res, next) {
             url: URLUtils.url("PaymentInstruments-List").toString()
         }
     ];
-    viewData.orgID = orgJson.org_id;
-    viewData.sessionID = sessionID;
-    viewData.metrixUrlPref = metrixUrlPref;
-    
+   
     res.setViewData(viewData);
 
     next();

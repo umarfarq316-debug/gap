@@ -13,8 +13,6 @@ var URLUtils = require("dw/web/URLUtils");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
-var preferences = require("*/cartridge/scripts/helpers/preference");
-var Site = require("dw/system/Site");
 
 /**
  * Order-CreateAccount : This endpoint is invoked when a shopper has already placed an Order as a guest and then tries to create an account
@@ -110,10 +108,6 @@ server.replace(
             }
         ];
 
-        var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-        var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-        var sessionID = session.sessionID;
-
         res.render("account/order/history", {
             orders: ordersResult.orders,
             filterValues: ordersResult.filterValues,
@@ -122,10 +116,7 @@ server.replace(
             breadcrumbs: breadcrumbs,
             errorMsg: ordersResult.errorMsg,
             hasNextPage: ordersResult.hasNextPage,
-            nextPageLink: ordersResult.nextPageLink,
-            orgID : orgJson.org_id,
-            sessionID : sessionID,
-            metrixUrlPref : metrixUrlPref
+            nextPageLink: ordersResult.nextPageLink
         });
         next();
     }
@@ -345,19 +336,13 @@ server.append("Confirm", function (req, res, next) {
     var Money = require("dw/value/Money");
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
 
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
-
     var viewData = res.getViewData();
     var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
     var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
     viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
-    viewData.orgID = orgJson.org_id;
-    viewData.sessionID = sessionID;
-    viewData.metrixUrlPref = metrixUrlPref;
+    
     res.setViewData(viewData);
 
     next();

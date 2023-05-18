@@ -48,17 +48,8 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
 });
 
 server.get("ThreadMatrix", function (req, res, next) {
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var Site = require("dw/system/Site");
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
     var context = {};
-
     context.action = "Home-Show";
-    context.metrixUrlPref = metrixUrlPref;
-    context.orgID = orgJson.org_id;
-    context.sessionID = sessionID;
 
     res.render("threadMatrix", context);
     next();

@@ -70,12 +70,6 @@ server.append("Show", function (req, res, next) {
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     seoHelper.getSeoPageTitle(req.pageMetaData, "wishlist.show");
 
-    var Site = require("dw/system/Site");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
-    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
-    var sessionID = session.sessionID;
-
     var viewData = res.getViewData();
     viewData.breadcrumbs = [];
 
@@ -90,9 +84,6 @@ server.append("Show", function (req, res, next) {
         htmlValue: Resource.msg("dashboard.favourites.title", "account", null),
         url: URLUtils.home().toString()
     });
-    viewData.orgID = orgJson.org_id;
-    viewData.sessionID = sessionID;
-    viewData.metrixUrlPref = metrixUrlPref;
 
     res.setViewData(viewData);
     next();
