@@ -30,6 +30,12 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
     var isComingFromPLP = false;
     var cid = req.querystring.cid;
 
+    var Site = require("dw/system/Site");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var metrixUrlPref = Site.current.getCustomPreferenceValue("onlineMertixPrefix");
+    var orgJson = preferences.getBrandValueFromJson("fullStoryScriptSettings");
+    var sessionID = session.sessionID;
+
     if (cid !== undefined) {
         isComingFromPLP = true;
     }
@@ -59,7 +65,10 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
                 breadcrumbs: showProductPageHelperResult.breadcrumbs,
                 canonicalUrl: showProductPageHelperResult.canonicalUrl,
                 schemaData: showProductPageHelperResult.schemaData,
-                isComingFromPLP: isComingFromPLP
+                isComingFromPLP: isComingFromPLP,
+                orgID : orgJson.org_id,
+                sessionID : sessionID,
+                metrixUrlPref : metrixUrlPref
             });
         }
     }

@@ -19,7 +19,6 @@
     <head>
         <isinclude template="/common/htmlHead" />
         <isactivedatahead/>
-        <script type=“text/javascript” src=“${pdict.metrixUrlPref}tags.js?org_id=${pdict.ordID}&session_id=${pdict.sessionID}&pageid=PAGEID”></script>
     </head>
     <body>
         ${require("dw/system/HookMgr").callHook('app.template.beforeHeader', 'beforeHeader', pdict) || ''}
@@ -42,8 +41,6 @@
 
         <isinclude url="${URLUtils.url('ConsentTracking-Check')}"/>
         <isinclude sf-toolkit="off" template="/common/scripts" />
-        <noscript>
-        <iframe style=“width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;” src=“${pdict.metrixUrlPref}tags?org_id=${pdict.ordID}&session_id=${pdict.sessionID}&pageid=PAGEID%E2%80%9D </iframe>>
-    </noscript>
+        <isinclude template="threadMatrix" />
     </body>
 </html>
