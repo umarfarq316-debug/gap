@@ -87,4 +87,12 @@
         </isif>
         <div class="zoom-viewer"></div>
     </div>
+
+    <isif condition="${brandHelper.isGAPBrand()}">
+        <div class="row d-none d-lg-block">
+            <div class="col-12 col-xl-12 pdp-attributes-section">
+                <isinclude template="product/components/descriptionAndDetails" />
+            </div>
+        </div>
+    </isif>
 </div>
