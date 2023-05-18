@@ -175,7 +175,6 @@ server.append("Show", function (req, res, next) {
     var removeSaveLaterUrl = URLUtils.url("Cart-RemoveSaveLater");
     var freeShippingAmount;
     var saveLaterObjects = saveLaterHelper.getSaveLaterObject(req);
-
     viewData.saveLaterObjects = saveLaterObjects ;
     viewData.addToCartUrl = addToCartUrl;
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;

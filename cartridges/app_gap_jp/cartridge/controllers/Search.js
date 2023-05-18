@@ -120,11 +120,8 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
         tzaAttributes.error = e.name + " - " + e.message;
     }
 
-    
     viewData.tzaAttributes = tzaAttributes;
-    
-    res.setViewData(viewData);
-    
+    res.setViewData(viewData);    
     next();
 }, pageMetaData.computedPageMetaData);
 

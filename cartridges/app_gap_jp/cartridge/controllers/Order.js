@@ -341,8 +341,7 @@ server.append("Confirm", function (req, res, next) {
     var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
     viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
-    viewData.totals = viewData.order.totals;
-    
+    viewData.totals = viewData.order.totals;    
     res.setViewData(viewData);
 
     next();

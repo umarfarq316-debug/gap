@@ -67,7 +67,6 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
 
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
-
     if (session.custom.addToWhishList == true) {
         var redirCgid = session.custom.cgid;
         delete session.custom.redirCgid;
@@ -267,7 +266,6 @@ server.replace(
             ? membershipLink.text
             : brandHelper.getResourceMsg("edit.profile.membership", "account");
   
-
         res.render("account/profile", {
             profileForm: profileForm,
             breadcrumbs: [
