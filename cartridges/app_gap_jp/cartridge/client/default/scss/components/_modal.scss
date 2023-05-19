@@ -133,7 +133,12 @@
 
         .modal-body {
             padding: rem-calc(16) rem-calc(32);
-            @media screen and (min-width: 386px) and (max-width: 540px){
+            @media screen and (min-width: 386px) and (max-width: 420px){
+                padding: rem-calc(16);
+                max-height: 490px;
+                overflow-y: auto;
+            }
+            @media screen and (min-width: 421px) and (max-width: 540px){
                 padding: rem-calc(16);
                 max-height: 560px;
                 overflow-y: auto;
