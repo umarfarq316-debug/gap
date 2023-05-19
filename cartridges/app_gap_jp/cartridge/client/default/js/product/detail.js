@@ -291,7 +291,8 @@ module.exports = {
 };
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");
 $("#addToCartSuccess").on("shown.bs.modal", function () {
-    $(window).resize();
+    $slider.slick("setPosition");
+    $(window).on("resize");
     $slider.slick({
         dots: true,
         infinite: false,
@@ -311,4 +312,10 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
         ]
     });
     $slider.slick("refresh");
+    var breakpointSize  = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    if (IsMobile) { 
+        $(".add-to-cart-modal-carousel .glide-slides").find(".slick-next").trigger("click");
+    }
 });
