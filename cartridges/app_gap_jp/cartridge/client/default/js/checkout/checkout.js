@@ -754,6 +754,62 @@ var exports = {
     }
 };
 
+// for PTJE-938 credit card  month / year  handling error message
+
+
+
+$("select").on("blur", function () {
+    var monthErrorMsg = $("#expirationMonthInvalidMessage");
+    var yearErrorMsg = $("#expirationYearInvalidMessage");
+    if (monthErrorMsg.text().trim().length > 0) {
+        $(".not-selected-month").show();
+        $(".not-selected-both").hide();
+    } else if (yearErrorMsg.text().trim().length > 0) {
+        $(".not-selected-year").show();
+        $(".not-selected-both").hide();
+    } else {
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+    if (monthErrorMsg.text().trim().length > 0 && yearErrorMsg.text().trim().length > 0) {
+        $(".not-selected-both").show();
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+
+    if ($(this).parent().find(monthErrorMsg).text().trim().length < 0) {
+        $(".not-selected-month").hide();
+    }
+    if ($(this).parent().find(yearErrorMsg).text().trim().length < 0) {
+        $(".not-selected-year").hide();
+    }
+    if (monthErrorMsg.text().trim().length === 0 && yearErrorMsg.text().trim().length === 0) {
+        $(".not-selected-both").hide();
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+
+    // Get the entered month and year values
+    var enteredMonth = parseInt($("#expirationMonth").val());
+    var enteredYear = parseInt($("#expirationYear").val());
+
+    // Create a Date object for the current date
+    var currentDate = new Date();
+
+    // Get the current month and year
+    var currentMonth = currentDate.getMonth() + 1;
+    var currentYear = currentDate.getFullYear();
+
+    // Compare the entered date with the current date
+    if (enteredYear < currentYear || (enteredYear === currentYear && enteredMonth < currentMonth)) {
+        $(".past-date-error").show();
+    } else {
+    // Proceed with further actions
+        $(".past-date-error").hide();
+    }
+
+});
+
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
     Object.keys(library).forEach(function (item) {
         if (typeof library[item] === "object") {
