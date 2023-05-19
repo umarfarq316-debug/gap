@@ -6102,6 +6102,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="onlineMertixPrefix">
+                <display-name xml:lang="x-default">Online Mertix URL Prefix</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://h.online-metrix.net/fp/</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
                 <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
                 <type>boolean</type>
