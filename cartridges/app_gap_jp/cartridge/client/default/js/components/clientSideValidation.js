@@ -155,8 +155,24 @@ module.exports = {
         });
     },
 
+     
     blur: function () {
-        $("form").find("input, select, textarea").on("blur, keyup", function () {
+        
+        $("form").find("input, select, textarea").on("blur", function () {
+            var element = $(this);
+            var $form = element.closest("form");
+
+            if (!this.validity.valid) {
+                element.trigger("invalid", this.validity);
+            } else {
+                element.trigger("valid", this.validity);
+                validateInvalidFields($form);
+            }
+
+            checkValid($form);
+        });
+
+        $("form").find("input, textarea").on("keyup", function () {
             var element = $(this);
             var $form = element.closest("form");
 
