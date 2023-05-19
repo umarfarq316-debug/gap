@@ -65,7 +65,7 @@
                 </div>
 
                 <div class="password-guidelines">
-                    <iscontentasset aid="password-guidelines" />
+                    <iscontentasset aid="password-guidelines-new" />
                 </div>
 
                 <div class="form-group <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">required</isif>">
