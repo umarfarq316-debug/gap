@@ -41,6 +41,10 @@
 
         <isinclude url="${URLUtils.url('ConsentTracking-Check')}"/>
         <isinclude sf-toolkit="off" template="/common/scripts" />
-        <isinclude template="threadMatrix" />
+        
+        <isset name="enableorgID" value="${dw.system.Site.current.preferences.custom.enableThreatMatrix}" scope="page" />
+        <isif condition="${enableorgID}">
+            <isinclude template="threadMatrix" />
+        </isif> 
     </body>
 </html>
