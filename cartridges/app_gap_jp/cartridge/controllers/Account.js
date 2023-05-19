@@ -265,7 +265,7 @@ server.replace(
         var membershipURLText = (membershipLink && membershipLink.text)
             ? membershipLink.text
             : brandHelper.getResourceMsg("edit.profile.membership", "account");
-  
+
         res.render("account/profile", {
             profileForm: profileForm,
             breadcrumbs: [
