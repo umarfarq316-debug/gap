@@ -49,9 +49,9 @@
 </isif>
 
 <isif condition="${pageID !== ""}">
-    <script type=“text/javascript” src=“${metrixUrlPref}tags.js?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}”></script>
+    <script type="text/javascript" src="${metrixUrlPref}tags.js?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}"></script>
 
     <noscript>
-        <iframe style=“width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;” src=“${metrixUrlPref}tags?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}></iframe>
+        <iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="${metrixUrlPref}tags?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}"></iframe>
     </noscript>
 </isif>
