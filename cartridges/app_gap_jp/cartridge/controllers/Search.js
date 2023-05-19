@@ -121,8 +121,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     }
 
     viewData.tzaAttributes = tzaAttributes;
-    res.setViewData(viewData);
-
+    res.setViewData(viewData);    
     next();
 }, pageMetaData.computedPageMetaData);
 
