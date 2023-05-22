@@ -756,8 +756,6 @@ var exports = {
 
 // for PTJE-938 credit card  month / year  handling error message
 
-
-
 $("select").on("blur", function () {
     var monthErrorMsg = $("#expirationMonthInvalidMessage");
     var yearErrorMsg = $("#expirationYearInvalidMessage");
@@ -803,8 +801,12 @@ $("select").on("blur", function () {
     // Compare the entered date with the current date
     if (enteredYear < currentYear || (enteredYear === currentYear && enteredMonth < currentMonth)) {
         $(".past-date-error").show();
+        $(".expirationMonth").addClass("is-error");
+        $(".expirationYear").addClass("is-error");
     } else {
     // Proceed with further actions
+        $(".expirationMonth").removeClass("is-error");
+        $(".expirationYear").removeClass("is-error");
         $(".past-date-error").hide();
     }
 
