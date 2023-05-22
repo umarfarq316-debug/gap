@@ -44,7 +44,21 @@
                     <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
                         <div data-attr="${attr.id}" class="swatch row">
                             <div class="col-8">
-                                <isinclude template="product/components/variationAttribute" />
+                                <isinclude template="product/components/quickViewVariationAttribute" />
+                            </div>
+                            <div>
+                                <isif condition="${attr.id === 'color'}">
+                                    <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
+                                        <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
+                                            <isprint value="${Resource.msg("label.select.color", "common", null)}" />:
+                                            <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
+                                                <span class="selected-color">
+                                                    <isprint value="${pdict.colorSwatches.selectedColor.displayValue + ' (' + pdict.colorSwatches.selectedColor.displayColorCode + ')'}" />
+                                                </span>
+                                            </isif>
+                                        </div>
+                                    </isif>
+                                </isif>
                             </div>
                             <isif condition="${attributeStatus.last}">
                                 <!-- Quantity Drop Down Menu -->
@@ -115,7 +129,7 @@
             </div>
             <div class="col-12 d-md-flex">
                 <!-- Add to Wishlist -->
-                <isif condition="${IsWishlistEnabled && IsGAPBrand}">
+                <isif condition="${IsWishlistEnabled}">
                     <div class="col-12 col-lg-6 quickview-btn pl-md-2">
                         <div class="wishlist-button product-id-${product.id}">
                             <button type="submit" hidden class="pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">

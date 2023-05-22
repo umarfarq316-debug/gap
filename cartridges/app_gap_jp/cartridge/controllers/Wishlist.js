@@ -92,10 +92,10 @@ server.append("Show", function (req, res, next) {
 server.append("AddProduct", function (req, res, next) {
     var customer = req.currentCustomer.raw; 
     session.custom.addToWhishList = false;
-    var cgid = req.querystring.cgid || "";
+    var pid = req.form.pid  || "";
     if (customer.profile == null) {
         session.custom.addToWhishList = true;
-        session.custom.cgid = cgid;
+        session.custom.pid = pid;
         res.json({
             success: true,
             redirectUrl: URLUtils.url("Login-Show").toString()
