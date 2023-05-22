@@ -2,7 +2,6 @@ window.jQuery = window.$ = require("jquery");
 var processInclude = require("base/util");
 
 $(document).ready(function () { // eslint-disable-line no-undef
-    processInclude(require("./saveForLater"));
     processInclude(require("./util/functions"));
     processInclude(require("base/components/menu"));
     processInclude(require("base/components/cookie"));

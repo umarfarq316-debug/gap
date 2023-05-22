@@ -24,8 +24,7 @@
                                 p_img_type="${'cart'}"
                             />
                         </div>
-                        <button type="button" class="btn btn-primary btn-cart-save-later mt-1" data-savelater="true"
-                            data-pid="${lineItem.id}"
+                        <button type="button" class="btn btn-primary btn-cart-save-later cart-delete-confirmation-btn mt-1" data-savelater="true" data-pid="${lineItem.id}"
                             data-name="${lineItem.productName}"
                             data-action="${pdict.actionUrls.removeProductLineItemUrl}"
                             data-uuid="${lineItem.UUID}"

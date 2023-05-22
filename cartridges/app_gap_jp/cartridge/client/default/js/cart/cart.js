@@ -1084,36 +1084,28 @@ module.exports = function () {
     base.trapChooseBonusProductModalFocus();
     base.onClosingChooseBonusProductModal();
 
-    $("body").off("click", ".btn-cart-save-later , .btn-cart-save-all-for-later").on("click", ".btn-cart-save-later , .btn-cart-save-all-for-later", function (e, params) {
-        var url, isAllSaveLater, isSaveLater;
-        var urlParams = {};
-        if (params) {
-            if ($(this).data("allsavelater") != undefined) {
-                isAllSaveLater = $(this).data("allsavelater");
-                urlParams.isAllSaveLater = isAllSaveLater;
-            }
-            url = appendToUrl(params.url, urlParams);
-        } else {
-            e.preventDefault();
-            var productID = $(this).data("pid");
-            url = $(this).data("action");
-            var uuid = $(this).data("uuid");
-    
-            urlParams = {   
-                pid: productID,
-                uuid: uuid
-            };
-            if ($(this).data("savelater") != undefined) {
-                isSaveLater = $(this).data("savelater");
-                urlParams.isSaveLater = isSaveLater;
-            }
-    
-            url = appendToUrl(url, urlParams);
-            $("body > .modal-backdrop").remove();
+    $("body").off("click", ".cart-delete-confirmation-btn").on("click", ".cart-delete-confirmation-btn", function (e) {
+        e.preventDefault();
+
+        var productID = $(this).data("pid");
+        var url = $(this).data("action");
+        var uuid = $(this).data("uuid");
+
+        var urlParams = {
+            pid: productID,
+            uuid: uuid
+        };
+
+        if ($(this).data("savelater") != undefined) {
+            var isSaveLater = $(this).data("savelater");
+            urlParams.isSaveLater = isSaveLater;
         }
+
+        url = appendToUrl(url, urlParams);
+        $("body > .modal-backdrop").remove();
+        $.spinner().start();
         $("body").trigger("cart:beforeUpdate");
         var freeShippingVal1;
-        $.spinner().start();
         $.ajax({
             url: url,
             type: "get",
@@ -1139,7 +1131,7 @@ module.exports = function () {
                     $(".minicart .popover").removeClass("show");
                     $("body").removeClass("modal-open");
                     $("html").removeClass("veiled");
-                    if (isSaveLater || isAllSaveLater) {
+                    if (isSaveLater) {
                         $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
                         $(".js-cart-summary").empty().append(data.cartSummaryHtml);
                         $(".empty-cart-wrapper").addClass("d-none");
@@ -1177,12 +1169,11 @@ module.exports = function () {
                     changeSliderBar(UpdatedfreeShippingThreshold, grandTotalNum, shippingCost);
                 }
 
-                if (isSaveLater || isAllSaveLater) {
+                if (isSaveLater) {
                     $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
-                    if (isSaveLater) {
-                        $(document).trigger("utag:savedForLater", productID);
-                        $(document).trigger("utag:afterSavedForLater", productID);
-                    }
+
+                    $(document).trigger("utag:savedForLater", productID);
+                    $(document).trigger("utag:afterSavedForLater", productID);
                 }
 
                 $("body").trigger("cart:update", data);
