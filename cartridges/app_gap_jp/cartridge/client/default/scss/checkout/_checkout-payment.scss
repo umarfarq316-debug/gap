@@ -369,6 +369,10 @@
 
 .not-selected-year , .not-selected-month , .not-selected-both ,.past-date-error {
     color: $dark-red;
-    padding: 0 1.6rem;
     display: none;
+    padding-top: 3px;
+}
+
+.is-error {
+    border-color: $dark-red !important;
 }

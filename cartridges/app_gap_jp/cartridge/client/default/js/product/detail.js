@@ -316,6 +316,6 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
     var windowWidth = $(window).width();
     var IsMobile = windowWidth < breakpointSize;
     if (IsMobile) { 
-        $(".add-to-cart-modal-carousel .glide-slides").find(".slick-next").trigger("click");
+        $(".add-to-cart-modal-carousel .glide-slides").find(".slick-dots > li button").trigger("click");
     }
 });
