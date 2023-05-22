@@ -5,7 +5,7 @@
             <isif condition="${attr.id === 'color'}">
                 <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
                     <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
-                        <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                        <isprint value="${Resource.msg("label.select", "common", null)}" encoding="off" /><isprint value="${Resource.msg("label.color", "common", null)}" />:
                     </div>
                 </isif>
             <iselse>

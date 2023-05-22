@@ -444,7 +444,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
                 updateQuantities(data.product.quantities, $productContainer);
-                var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
+                var colorDetails = data.product.selectedColor.displayValue;
                 updateColorSwatches(colorDetails, $productContainer);
 
                 $("body").trigger("product:afterAttributeSelect",

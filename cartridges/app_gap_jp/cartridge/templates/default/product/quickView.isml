@@ -41,19 +41,21 @@
                 <!-- Attributes -->
                 <section class="attributes">
                     <isinclude template="product/components/mainAttributes" />
-                    <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                    <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                         <div data-attr="${attr.id}" class="swatch row">
                             <div class="col-8">
+                                <isset name="isBundle" value="${false}" scope="page" />
+                                <isset name="loopState" value="${{count: 1}}" scope="page" />
                                 <isinclude template="product/components/quickViewVariationAttribute" />
                             </div>
                             <div>
                                 <isif condition="${attr.id === 'color'}">
                                     <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
                                         <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
-                                            <isprint value="${Resource.msg("label.select.color", "common", null)}" />:
+                                            <isprint value="${Resource.msg("label.color", "common", null)}" />:
                                             <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
                                                 <span class="selected-color">
-                                                    <isprint value="${pdict.colorSwatches.selectedColor.displayValue + ' (' + pdict.colorSwatches.selectedColor.displayColorCode + ')'}" />
+                                                    <isprint value="${pdict.colorSwatches.selectedColor.displayValue}" />
                                                 </span>
                                             </isif>
                                         </div>
