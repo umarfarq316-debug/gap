@@ -505,26 +505,26 @@
 }
 
 #quickViewModal {
-	.modal-header {
-		border-bottom: none;
+    .modal-header {
+        border-bottom: none;
         background: #f5f6f8;
-	}
-	.full-pdp-link {
-		display: none;
-	}
-	.product-name {
-		font-weight: normal;
-		font-size: 18px !important;
-	}
+    }
+    .full-pdp-link {
+        display: none;
+    }
+    .product-name {
+        font-weight: normal;
+        font-size: 18px !important;
+    }
     .wishlist-link {
         position: relative;
     }
     .modal-body {
         max-height: initial;
     }
-	.swatches-group {
-		list-style: none;
-	}
+    .swatches-group {
+        list-style: none;
+    }
     .quickview-btn button {
         width: 100%;
         height: 45px;
@@ -533,6 +533,15 @@
         a {
             text-decoration: none;
         }
+    }
+    .marketing-flags {
+        border-bottom: 1px solid lightgray;
+    }
+    .quick-view-dialog .modal-footer {
+        border-top: 1px solid lightgray;
+    }
+    .attributes hr {
+        display: none;
     }
     .quickview-btn {
         margin-right: 10px;
@@ -550,14 +559,14 @@
         text-align: left;
         padding: 0;
     }
-	.js-attribute-selector {
-		background-color: transparent;
-		border: 1px solid #e6e9ef;
-		border-radius: 10rem;
-		line-height: 2.4rem;
-		padding: 0.8rem 1.6rem;
+    .js-attribute-selector {
+        background-color: transparent;
+        border: 1px solid #e6e9ef;
+        border-radius: 10rem;
+        line-height: 2.4rem;
+        padding: 0.8rem 1.6rem;
         margin-bottom: 5px;
-	}
+    }
     .attribute-selector-button.selectable.selected {
         background: $prussian-blue;
         color: white;
@@ -566,11 +575,28 @@
         content: "";
         background: none;
     }
+    .attribute-selector-button.unselectable.not-available {
+        position: relative;
+    }
+    .attribute-selector-button.unselectable.not-available::after {
+        content: "";
+        position: absolute;
+        width: 5rem;
+        height: 0.1rem;
+        left: 0;
+        top: 1.8rem;
+        background: #555;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+    }
     .p-w-r .pr-category-snippet {
         margin: inherit;
     }
+    .swatches-group-items {
+        display: flex;
+    }
     .swatches__color {
-        float: left;
+        padding: 0px 3px;
     }
     .color-attribute .swatch-circle.selected {
         border: 0.1rem solid #000;
@@ -581,6 +607,9 @@
     .marketing-flag {
         margin: 10px 0;
         font-size: 8px;
+        font-size: 10px;
+        border: 1px solid gray;
+        margin: 10px 10px 10px 0;
     }
     .pr-no-reviews {
         display: none !important;
