@@ -514,7 +514,11 @@
     }
     .product-name {
         font-weight: normal;
-        font-size: 18px !important;
+        font-size: 15px !important;
+        line-height: 35px;
+    }
+    .variation-attribute-label.size {
+        margin-bottom: 30px;
     }
     .wishlist-link {
         position: relative;
@@ -591,17 +595,23 @@
     }
     .p-w-r .pr-category-snippet {
         margin: inherit;
+        margin-bottom: 30px;
     }
     .swatches-group-items {
-        display: flex;
+        margin-bottom: 30px;
+        display: inline-block;
+    }
+    .pr-category-snippet__total.pr-category-snippet__item {
+        display: none;
     }
     .swatches__color {
         padding: 0px 3px;
+        float: left;
     }
     .color-attribute .swatch-circle.selected {
         border: 0.1rem solid #000;
-        height: 4rem;
-        width: 4rem;
+        height: 40px;
+        width: 40px;
         padding: 0.2rem;
     }
     .marketing-flag {
@@ -613,6 +623,10 @@
     }
     .pr-no-reviews {
         display: none !important;
+    }
+    .quick-view-dialog .color-attribute {
+        width: 40px;
+        height: 40px;
     }
 }
 
