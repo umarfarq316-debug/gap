@@ -68,9 +68,9 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
     if (session.custom.addToWhishList == true) {
-        var redirCgid = session.custom.cgid;
+        var redirPid = session.custom.pid;
         delete session.custom.redirCgid;
-        res.redirect(URLUtils.url("Search-Show", "cgid", redirCgid));
+        res.redirect(URLUtils.url("Product-Show", "pid", redirPid));
         delete session.custom.addToWhishList;
     } else { 
         res.render("account/accountDashboard", {
