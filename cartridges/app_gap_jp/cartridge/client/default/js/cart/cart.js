@@ -475,6 +475,7 @@ module.exports = function () {
                     }
                     $(".coupons-and-promos").empty().append(data.basket.totals.discountsHtml);
                     $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                     freeShippingVal1= $(".free_shipping_thershold").text();
                     updateCartTotals(data.basket);
@@ -530,6 +531,7 @@ module.exports = function () {
                 $(".quantity[data-uuid='" + uuid + "']").val(quantity);
                 $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
                 $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                 freeShippingVal1= $(".free_shipping_thershold").text();
                 updateCartTotals(data);
@@ -635,6 +637,7 @@ module.exports = function () {
                     } else {
                         $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                        $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                         freeShippingVal1= $(".free_shipping_thershold").text();
                         updateCartTotals(data);
@@ -705,6 +708,7 @@ module.exports = function () {
             success: function (data) {
                 $(".coupon-uuid-" + uuid).remove();
                 $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                 freeShippingVal1= $(".free_shipping_thershold").text();
                 updateCartTotals(data);
@@ -1144,6 +1148,7 @@ module.exports = function () {
                     }
                 } else {
                     $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                     freeShippingVal1= $(".free_shipping_thershold").text();
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
@@ -1277,6 +1282,7 @@ module.exports = function () {
                         $(".quantity[data-uuid='" + uuid + "']").val(quantity);
                         $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                        $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                         freeShippingVal1= $(".free_shipping_thershold").text();
                         updateCartTotals(data);
@@ -1410,7 +1416,7 @@ module.exports = function () {
     var shippingCost = 0;
     var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
     var totalPrice = parseInt($(".total_price").text()); 
-
+    $(".free_shipping_value_popup").empty().append($(".free_shipping_value").text());
     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
 
     $(".slider-info .icon").click (function () {

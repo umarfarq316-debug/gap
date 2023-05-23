@@ -125,6 +125,7 @@ server.append("Show", function (req, res, next) {
 
 server.append("ShowQuickView", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
     var viewData = res.getViewData();
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     var variationAttributes = viewData.product.variationAttributes;
@@ -139,6 +140,7 @@ server.append("ShowQuickView", function (req, res, next) {
             }
         }) : ""
     };
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     res.setViewData(viewData);
     next();
 });

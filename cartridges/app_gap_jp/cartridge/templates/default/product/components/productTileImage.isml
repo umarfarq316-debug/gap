@@ -9,7 +9,8 @@
             p_title="${product.images ? product.images['hi-res'][0].title : ''}"
         />
     </a>
-    <isif condition="${pdict.display.showQuickView !== false}">
+    <isset name="enableQuickBuy" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableQuickBuy")}" scope="page" />
+    <isif condition="${pdict.display.showQuickView !== false && enableQuickBuy}">
         <a class="quickview hidden-sm-down" href="${pdict.urls.quickView}"
             data-toggle="modal"
             data-target="#quickViewModal"
