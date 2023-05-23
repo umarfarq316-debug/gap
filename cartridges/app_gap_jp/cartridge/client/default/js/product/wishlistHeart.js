@@ -89,11 +89,7 @@ module.exports = {
                     }
                     displayMessageAndChangeIcon(data);
                     updateWishlistIcon(url, pid);
-                    addProductToWishlistData(pid);
-                    if (data.msg) {
-                        $(".update-wishlist-messages")
-                            .append('<div class="update-wishlist-alert text-center alert-danger">' + data.msg + "</div>");
-                    }        
+                    addProductToWishlistData(pid);       
                 },
                 error: function (err) {
                     displayMessageAndChangeIcon(err);
