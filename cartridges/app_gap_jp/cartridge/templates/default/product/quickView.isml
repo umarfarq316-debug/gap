@@ -152,7 +152,7 @@
                                     </span>
                                 </isif>
                             </button>
-                            <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
+                            <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
                                 <span class="wishlist-add-icon">
                                     <isinlinesvg svg_src="icon-heart" svg_width="16" />
                                 </span>
