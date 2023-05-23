@@ -405,6 +405,12 @@ function updateColorSwatches(selectedColor, $productContainer) {
     }
 }
 
+function updateQuickViewColorSwatches(quickViewSelectedColor, $productContainer) {
+    if (quickViewSelectedColor) {
+        $productContainer.find(".quick-view-selected-color").empty().html(quickViewSelectedColor);
+        $productContainer.find(".selected-color-name").removeClass("d-none");
+    }
+}
 // Updates default/whitelisted variation values selection
 function updateDefaultVariationSelection() {
     return Promise.all([].map.call([document.querySelector(".default-attr.selectable:not(.selected), .client-selectable.selectable:not(.selected)")], function (el) {
@@ -446,7 +452,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 updateQuantities(data.product.quantities, $productContainer);
                 var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
                 updateColorSwatches(colorDetails, $productContainer);
-
+                var quickViewColorDetails = data.product.selectedColor.displayValue;
+                updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
 
