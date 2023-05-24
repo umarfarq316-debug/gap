@@ -94,7 +94,7 @@
     <iselse>
         <!-- Select <Attribute> Label -->
         <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
-            <isprint value="${Resource.msg("label.select", "common", null)}" encoding="off" /> <isprint value="${attr.displayName}" encoding="off" />
+            <isprint value="${Resource.msg("label.select", "common", null)}" encoding="off" /> <isprint value="${attr.displayName}" encoding="off" />:
         </label>
 
         <!-- Attribute Values Drop Down Menu -->

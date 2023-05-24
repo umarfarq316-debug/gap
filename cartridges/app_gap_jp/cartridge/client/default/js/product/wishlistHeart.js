@@ -84,7 +84,7 @@ module.exports = {
                     optionVal: optionVal
                 },
                 success: function (data) {
-                    if (data.redirectUrl) {
+                    if (data.redirectUrl && $(".quick-view-wishlist").length > 0) {
                         window.location.href = data.redirectUrl;
                     }
                     displayMessageAndChangeIcon(data);
