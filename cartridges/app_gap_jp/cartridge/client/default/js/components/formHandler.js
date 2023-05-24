@@ -22,6 +22,12 @@ module.exports = {
                 formInput.siblings(".clear-control").remove();
                 formSelect.siblings(".clear-control").remove();
             }
+            if (formInput.hasClass("has-password-rules")) {
+                var $pwdRuleContainer = $(".pwd-rule-container");
+                if ($pwdRuleContainer.length) {
+                    $pwdRuleContainer.find("span").addClass("show-warning");
+                }
+            }
         });
     }
 };
