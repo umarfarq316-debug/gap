@@ -254,7 +254,7 @@ server.append("AddProduct", function (req, res, next) {
     var formatListPrice = formatMoney(listPrice);
     var formatSalePrice = formatMoney(salePrice);
     var prodListPrce = null;
-    if (formatSalePrice < formatListPrice) {
+    if (salePrice < listPrice) {
         prodListPrce = formatListPrice;
     } 
 

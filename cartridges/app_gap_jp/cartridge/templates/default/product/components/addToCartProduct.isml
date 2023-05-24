@@ -41,8 +41,8 @@
                                             <span class="label"><isprint value="${Resource.msg('label.quantity', 'common', null)}" encoding="on" />:</span><span class="prod-quantity"></span>
                                         </div>
                                         <div class="price">
-                                            <span class="label"><isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:</span> <span class="now-text"> ${Resource.msg('label.text.now','cart',null)} </span> <span class="prod-price"></span>
-                                            <span class="prod-listPrice"></span>
+                                            <span class="label"><isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:</span> <span class="prod-price"></span>
+                                            <span class="prod-listPrice"></span> <span class="now-text"> ${Resource.msg('label.sale.price', 'pricing',null)} </span>
                                         </div>
                                     </div>
                                 </div>
