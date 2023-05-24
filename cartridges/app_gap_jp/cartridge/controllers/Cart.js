@@ -233,6 +233,7 @@ server.append("AddProduct", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var ProductMgr = require("dw/catalog/ProductMgr");
     var prodPrice = require("*/cartridge/scripts/factories/price");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
     var totalQuantity;    
     var currentBasket = BasketMgr.getCurrentBasket();
     if (currentBasket) {
@@ -259,6 +260,7 @@ server.append("AddProduct", function (req, res, next) {
     } 
 
     var viewData = res.getViewData();
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tealiumProduct = tealiumProduct;
     viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
     viewData.prodName = tealiumProduct.productName ? tealiumProduct.productName : "";
