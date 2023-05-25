@@ -525,6 +525,10 @@
     }
     .modal-body {
         max-height: initial;
+
+        @include media-breakpoint-up(lg) {
+            overflow-x: hidden;
+        }
     }
     .swatches-group {
         list-style: none;
@@ -537,9 +541,6 @@
         a {
             text-decoration: none;
         }
-    }
-    .marketing-flags {
-        border-bottom: 1px solid lightgray;
     }
     .quick-view-dialog .modal-footer {
         border-top: 1px solid lightgray;
@@ -685,5 +686,10 @@
     @include media-breakpoint-down(md) {
         margin: 0 10px;
         padding: 20px;
+    }
+}
+.modal-open {
+    .add-to-wishlist-messages {
+        z-index: 9999;
     }
 }
