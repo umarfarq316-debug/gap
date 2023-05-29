@@ -5,7 +5,11 @@
         <isinclude template="product/components/productTileName" />
 
         <isif condition="${pdict.displayColorSwatchOnPLP && pdict.displayColorSwatchOnPLP.enableColorSwatch}">
-            <isif condition="${pdict.display.swatches !== false}">
+            <isif condition="${pdict.displayColorSwatchOnPLP.showOnHomePage !== false && pdict.pageName == "Home-Show"}">
+                <isinclude template="product/components/productTileSwatch" />
+            <iselseif condition="${pdict.displayColorSwatchOnPLP.showOnSearchPage !== false && pdict.pageName == "Search-Show"}">
+                <isinclude template="product/components/productTileSwatch" />
+            <iselseif condition="${pdict.displayColorSwatchOnPLP.showOnCartPage !== false && pdict.pageName == "Cart-Show"}">
                 <isinclude template="product/components/productTileSwatch" />
             </isif>
         </isif>

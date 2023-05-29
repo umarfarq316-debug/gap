@@ -33,6 +33,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var isBrProduct = false;
     var showOldPrice;
     var prodUrl;
+    var pageName = session.clickStream.last.pipelineName;
 
     // TODO: remove this logic once the Product factory is
     // able to handle the different product types
@@ -70,7 +71,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown"),
         displayColorSwatchOnPLP : displayColorSwatchOnPLP,
         cgid: cgid,
-        prodUrl : prodUrl
+        prodUrl : prodUrl,
+        pageName : pageName
     };
 
     Object.keys(req.querystring).forEach(function (key) {
