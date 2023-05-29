@@ -109,6 +109,17 @@ function showOrHideResetLink(selectedUrl, plpResetLink) {
                 $(".no-result-clear-filter .clear-filters").empty().html(newButton);
                 $(".no-result-clear-filter button.reset").data("href", resetLink);
             }
+            $('.mkt_flx_cta-item a').each(function () {
+                var item_value = $(this).attr('href');
+                var element_available = '.marketing-banner .content-asset-slot > div' + item_value;
+                if (!$(element_available).length) {
+                    $(this).css("pointer-events", "none");
+                    $(this).closest('.mkt_flx_cta-item').css("pointer-events", "none");
+                } else {
+                    $(this).css("pointer-events", "auto");  
+                    $(this).closest('.mkt_flx_cta-item').css("pointer-events", "auto");
+                }
+            });
         }
     });
 }
