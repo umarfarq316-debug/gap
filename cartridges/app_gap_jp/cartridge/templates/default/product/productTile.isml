@@ -4,6 +4,12 @@
     <div class="tile-body">
         <isinclude template="product/components/productTileName" />
 
+        <isif condition="${pdict.displayColorSwatchOnPLP && pdict.displayColorSwatchOnPLP.enableColorSwatch}">
+            <isif condition="${pdict.display.swatches !== false}">
+                <isinclude template="product/components/productTileSwatch" />
+            </isif>
+        </isif>
+
         <isset name="price" value="${product.price}" scope="page" />
         <isset name="brand" value="${product.brand}" scope="page" />
         <isif condition="${product.productType === 'set'}">
@@ -11,11 +17,6 @@
         <iselse>
             <isinclude template="product/components/pricing/main" />
         </isif>
-        <iscomment>
-            <isif condition="${pdict.display.swatches !== false}">
-                <isinclude template="product/components/productTileSwatch" />
-            </isif>
-        </iscomment>
 
         <isif condition="${pdict.display.ratings !== false}">
             <isinclude template="product/productTileFooter" />

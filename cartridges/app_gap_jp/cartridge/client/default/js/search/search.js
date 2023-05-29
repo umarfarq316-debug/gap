@@ -349,6 +349,17 @@ function removeEmptySizeFilters() {
     });
 }
 
+$(".container").on("click", ".color-swatches a", function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    var newImage = $(this).data("prodimgsrc");
+    var newpdpurl = $(this).attr("href");
+    var pdplink = $(this).attr("href");
+    $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
+    $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+});
 Object.assign(search, {
     initPage: function () {
         // prevent auto scroll position on page load

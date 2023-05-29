@@ -11,6 +11,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var Resource = require("dw/web/Resource");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     // The req parameter has a property called querystring. In this use case the querystring could
     // have the following:
@@ -31,6 +32,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var cgid = req.querystring.cgid;
     var isBrProduct = false;
     var showOldPrice;
+    var prodUrl;
 
     // TODO: remove this logic once the Product factory is
     // able to handle the different product types
@@ -39,6 +41,9 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         productUrl = cgid ? URLUtils.url("Product-Show", "pid", product.id, "cid", cgid).relative().toString() : URLUtils.url("Product-Show", "pid", product.id).relative().toString();
         quickViewUrl = URLUtils.url("Product-ShowQuickView", "pid", product.id)
             .relative().toString();
+        if (product.variationAttributes[0] && product.variationAttributes[0].values.length > 0) {
+            prodUrl = product.variationAttributes[0].values[0].url;   
+        }          
         if (cgid) {
             quickViewUrl = quickViewUrl + "&cgid=" + cgid;
         }
@@ -46,6 +51,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
             isBrProduct = true;
         }
         showOldPrice = preferenceHelper.getValueFromBrandSpecificJson("showOldPrice");
+        var displayColorSwatchOnPLP = preferences.getBrandValueFromJson("displayColorSwatchOnPLP");
     } catch (e) {
         product = false;
         productUrl = URLUtils.url("Home-Show");// TODO: change to coming soon page
@@ -62,7 +68,9 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         isBrProduct: isBrProduct,
         showOldPrice: showOldPrice,
         EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown"),
-        cgid: cgid
+        displayColorSwatchOnPLP : displayColorSwatchOnPLP,
+        cgid: cgid,
+        prodUrl : prodUrl
     };
 
     Object.keys(req.querystring).forEach(function (key) {

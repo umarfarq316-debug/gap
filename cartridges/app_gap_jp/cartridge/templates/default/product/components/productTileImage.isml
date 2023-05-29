@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <div class="image-container">
-    <a href="${pdict.urls.product}">
+    <a href="${pdict.prodUrl}">
         <ispicture
             p_img_class="${'tile-image'}"
             p_src="${product.images ? product.images['hi-res'][0].url : ''}"
@@ -20,7 +20,7 @@
             <span class="fa-stack fa-lg">
                 <i class="fa fa-expand fa-stack-1x"></i>
                 <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark" alt="cart icon" />
-            </span> 
+            </span>
         </a>
     </isif>
 </div>
