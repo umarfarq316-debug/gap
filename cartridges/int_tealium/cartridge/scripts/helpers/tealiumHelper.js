@@ -723,8 +723,6 @@ function buildDataLayer(httpParameterMap) {
 
                 if (checkoutStep == "shipping") {
                     dl.event_name = "checkout";
-                } else if (checkoutStep == "customer") {
-                    dl.event_name = "checkout";
                 }
             }
 
