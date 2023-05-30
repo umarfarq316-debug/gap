@@ -4,7 +4,7 @@
 <isdecorate template="common/layout/pdStorePage">
 
     <div class="storepage" id="${pdict.page.ID}">
-        <div class="${!brandHelper.isGAPBrand() ? 'container-fluid g-0' : 'container'}">
+        <div class="${!brandHelper.isGAPBrand() ? 'container-fluid g-0' : 'container-fluid g-0'}">
             <div class="row g-0">
                 <isprint value="${pdict.regions.main.setClassName("col-12").render()}" encoding="off" />
             </div>
