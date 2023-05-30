@@ -1,5 +1,6 @@
 <isset name="contentHelper" value="${require("*/cartridge/scripts/helpers/content")}" scope="page" />
 <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+<isset name="promotionMgr" value="${require("dw/campaign/PromotionMgr")}" scope="page" />
 
 <isif condition="${slotcontent != null}">
     <isloop items="${slotcontent.content}" var="contentAsset">
@@ -57,6 +58,9 @@
                                         </isif>
                                     </div>
                                 </isif>
+                                <isset name="bannerOverlayPromotionId"
+                                    value="${'bannerOverlayPromotionId' in promoTileAssetCustomAttributes && !empty(promoTileAssetCustomAttributes.bannerOverlayPromotionId) ? promoTileAssetCustomAttributes.bannerOverlayPromotionId  : null}"
+                                    scope="page" />
                                 <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
@@ -71,9 +75,18 @@
                                         </a>
                                     </isif>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.overlayButtonText}">
-                                        <p class="promo-overlay btn btn-primary">
-                                            <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
-                                        </p>
+                                        <isif condition="${!empty(bannerOverlayPromotionId)}">
+                                            <isset name="promoInfo" value="${promotionMgr.getPromotion(bannerOverlayPromotionId)}" scope="page" />
+                                            <p class="promo-overlay-promo btn btn-primary">
+                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
+                                                <span class="calloutMsg d-none">${promoInfo.calloutMsg}</span>
+                                                <span class="promoDetails d-none">${promoInfo.details}</span>
+                                            </p>
+                                        <iselse/>
+                                            <p class="promo-overlay btn btn-primary">
+                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
+                                            </p>
+                                        </isif>
                                     </isif>
                                 </div>
                             </div>
