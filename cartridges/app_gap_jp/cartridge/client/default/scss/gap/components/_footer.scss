@@ -103,7 +103,7 @@ footer {
                 height: rem-calc(32);
             }
 
-            .promo-overlay {
+            .promo-overlay, .promo-overlay-promo {
                 font-size: rem-calc(12);
                 height: rem-calc(32);
                 color: $nero;
@@ -111,6 +111,9 @@ footer {
                 margin-bottom: 0;
                 background: transparent;
             }
+            .promo-overlay-promo{
+                padding: 0.7rem;
+            }   
         }
     }
 

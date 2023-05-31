@@ -78,9 +78,7 @@
                                         <isif condition="${!empty(bannerOverlayPromotionId)}">
                                             <isset name="promoInfo" value="${promotionMgr.getPromotion(bannerOverlayPromotionId)}" scope="page" />
                                             <p class="promo-overlay-promo btn btn-primary">
-                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
-                                                <span class="calloutMsg d-none">${promoInfo.calloutMsg}</span>
-                                                <span class="promoDetails d-none">${promoInfo.details}</span>
+                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />   
                                             </p>
                                         <iselse/>
                                             <p class="promo-overlay btn btn-primary">
@@ -97,3 +95,24 @@
         </isif>
     </isloop>
 </isif>
+
+<div class="modal" id="myModalPromo">
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"> <i class="svg-icon svg-bg-icon-close"></i></button>
+    </div>
+    
+    <!-- Modal Body -->
+    <div class="modal-body ">
+        <div class="promo-content">
+        <p class="details-heading">${promoInfo.calloutMsg}</p>
+        <p class="details-content">${promoInfo.details}</p>
+    </div>
+    </div>
+    
+    </div>
+</div>
+</div>

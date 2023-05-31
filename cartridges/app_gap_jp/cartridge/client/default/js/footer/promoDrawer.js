@@ -92,7 +92,15 @@ module.exports = function () {
                 $(".promo-backdrop").addClass("d-none");
             }).on("hidden.bs.modal", function () {
                 afterModelClose();
-            });
+            });  
+        });
+
+        $(".promo-overlay-promo").click(function () {
+            $("#myModalPromo").modal("show");
+            $("#myModalPromo").appendTo("body");  
+        });
+        $("#myModalPromo .close").click(function () {
+            $("#myModalPromo").modal("hide");
         });
     }
 };
