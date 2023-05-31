@@ -52,7 +52,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
             isBrProduct = true;
         }
         showOldPrice = preferenceHelper.getValueFromBrandSpecificJson("showOldPrice");
-        var displayColorSwatchOnPLP = preferences.getBrandValueFromJson("displayColorSwatchOnPLP");
+        var enableSwatch = preferences.getBrandValueFromJson("enableSwatch");
     } catch (e) {
         product = false;
         productUrl = URLUtils.url("Home-Show");// TODO: change to coming soon page
@@ -69,10 +69,11 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         isBrProduct: isBrProduct,
         showOldPrice: showOldPrice,
         EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown"),
-        displayColorSwatchOnPLP : displayColorSwatchOnPLP,
+        enableSwatch : enableSwatch,
         cgid: cgid,
         prodUrl : prodUrl,
-        showOnSearchPage : (swatchShowPage && swatchShowPage.swatchShowOnSearchPage) ? swatchShowPage.swatchShowOnSearchPage.value : "",
+        showOnPLPPage : (swatchShowPage && swatchShowPage.showOnPLPPage) ? swatchShowPage.showOnPLPPage.value : "",
+        showOnSearchPage : (swatchShowPage && swatchShowPage.showOnSearchResultPage) ? swatchShowPage.showOnSearchResultPage.value : "",
         showOnRecommendation : (swatchShowPage && swatchShowPage.swatchShowOnRecommendation) ? swatchShowPage.swatchShowOnRecommendation.value : ""
     };
 

@@ -1,5 +1,5 @@
-<isset name="displayColorSwatchOnPLP" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("displayColorSwatchOnPLP")}" scope="page"/>
-<isset name="showOnRecommendation" value="${displayColorSwatchOnPLP.showOnRecommendation}" scope="page" />
+<isset name="enableSwatch" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enableSwatch")}" scope="page"/>
+<isset name="showOnRecommendation" value="${enableSwatch.showOnRecommendation}" scope="page" />
 
 <isloop items="${slotcontent.content}" var="product" begin="0" end="${end}">
     <div class="glide-slide">
