@@ -141,7 +141,7 @@
     <service-credential service-credential-id="gaptech.sftp.splunk.credential">
         <url>52.152.197.218</url>
         <user-id>f-splunk-jpecom-dev</user-id>
-        <password encrypted="true" encryption-type="common.export">j4b3DfE4UmfV6to0PiwdSSwxjCqIZol/5Im5xf5GZxo=</password>
+        <password/>
     </service-credential>
 
     <service-profile service-profile-id="gaptech.sftp.profile">
