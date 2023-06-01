@@ -21,6 +21,7 @@
 
     .tile-body {
         .color-swatches {
+            margin-top: 8px;
             .product-tile-color-label {
                 cursor: pointer;
             }
@@ -158,18 +159,30 @@
             border: 0.1rem solid $transparent;
             border-radius: 50%;
             height: 2.4rem;
-            width: 2.4rem;
+            width: 2.4rem !important;
             padding: 0.2rem;
             margin-right: 0.4rem;
-
-            &.active {
-                border-color: $black;
-            }
         }
 
         .more {
             a {
                 color: $prussian-blue;
+            }
+        }
+        .swatches-slider {
+            .slick-list {
+                .slick-slide {
+                    width: 40px !important;
+                }
+                .slick-track {
+                    margin-left: 5px;
+                }
+                .slick-arrow{
+                    background-color: transparent;
+                    box-shadow: none;
+                    height: 22px;
+                    width: 22px;
+                }
             }
         }
     }

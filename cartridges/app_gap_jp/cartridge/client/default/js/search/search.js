@@ -590,4 +590,41 @@ Object.assign(search, {
     }
 });
 
+$(document).ready (function () {
+    $(".swatches-slider").slick({
+        dots: false,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    dots: false
+                }
+            }
+        ]
+    });
+
+    function checkArrowsVisibility() {
+        $(".swatches-slider").each(function () {
+            var slider = $(this);
+            var arrowsVisible = slider.find('.slick-prev').is(':visible') || slider.find('.slick-next').is(':visible');
+            if (arrowsVisible) {
+            slider.addClass('arrows-visible');
+            } else {
+            slider.removeClass('arrows-visible');
+            }
+            });
+            }
+    
+    checkArrowsVisibility();
+    $(window).on("resize", checkArrowsVisibility);
+                  
+});
+
 module.exports = search;
