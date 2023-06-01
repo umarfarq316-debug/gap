@@ -172,17 +172,17 @@
         .swatches-slider {
             .slick-list {
                 .slick-slide {
-                    width: 40px !important;
+                    width: 30px !important;
                 }
                 .slick-track {
                     margin-left: 5px;
                 }
-                .slick-arrow{
-                    background-color: transparent;
-                    box-shadow: none;
-                    height: 22px;
-                    width: 22px;
-                }
+            }
+            .slick-arrow{
+                background-color: transparent;
+                box-shadow: none;
+                height: 22px;
+                width: 22px;
             }
         }
     }
