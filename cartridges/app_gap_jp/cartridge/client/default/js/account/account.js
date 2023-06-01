@@ -86,7 +86,7 @@ module.exports = {
             //An uppercase letter
             pwd.match("[A-Z]") ? $pwdRuleContainer.find(".pwd-rule-upper").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-upper").addClass("show-warning");
             //A special character
-            pwd.match("[#?!@$%^*-]") ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
+            pwd.match("[-“@#$%^&*()_+]") ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
         }
     }
 };
@@ -97,4 +97,76 @@ $(document).ready(function () {
             $(".text_field").attr("type", "text");
         }, 1000);
     }
+
+    $('.password-eye-icon').click(function () {
+        var passwordField = $(this).parent().find('input');
+        var passwordFieldType = passwordField.attr('type');
+
+        if (passwordFieldType === 'password') {
+          passwordField.attr('type', 'text');
+          $(this).addClass('strike');
+        } else {
+          passwordField.attr('type', 'password');
+          $(this).removeClass('strike');
+        }
+    });
+
+
+    // for PTJE-938 credit card  month / year  handling error message
+
+    $("select").on("blur", function () {
+        var monthErrorMsg = $("#expirationMonthInvalidMessage");
+        var yearErrorMsg = $("#expirationYearInvalidMessage");
+        if (monthErrorMsg.text().trim().length > 0) {
+            $(".not-selected-month").show();
+            $(".not-selected-both").hide();
+        } else if (yearErrorMsg.text().trim().length > 0) {
+            $(".not-selected-year").show();
+            $(".not-selected-both").hide();
+        } else {
+            $(".not-selected-month").hide();
+            $(".not-selected-year").hide();
+        }
+        if (monthErrorMsg.text().trim().length > 0 && yearErrorMsg.text().trim().length > 0) {
+            $(".not-selected-both").show();
+            $(".not-selected-month").hide();
+            $(".not-selected-year").hide();
+        }
+
+        if ($(this).parent().find(monthErrorMsg).text().trim().length < 0) {
+            $(".not-selected-month").hide();
+        }
+        if ($(this).parent().find(yearErrorMsg).text().trim().length < 0) {
+            $(".not-selected-year").hide();
+        }
+        if (monthErrorMsg.text().trim().length === 0 && yearErrorMsg.text().trim().length === 0) {
+            $(".not-selected-both").hide();
+            $(".not-selected-month").hide();
+            $(".not-selected-year").hide();
+        }
+
+        // Get the entered month and year values
+        var enteredMonth = parseInt($("#expirationMonth").val());
+        var enteredYear = parseInt($("#expirationYear").val());
+
+        // Create a Date object for the current date
+        var currentDate = new Date();
+
+        // Get the current month and year
+        var currentMonth = currentDate.getMonth() + 1;
+        var currentYear = currentDate.getFullYear();
+
+        // Compare the entered date with the current date
+        if (enteredYear < currentYear || (enteredYear === currentYear && enteredMonth < currentMonth)) {
+            $(".past-date-error").show();
+            $(".expirationMonth").addClass("is-error");
+            $(".expirationYear").addClass("is-error");
+        } else {
+        // Proceed with further actions
+            $(".expirationMonth").removeClass("is-error");
+            $(".expirationYear").removeClass("is-error");
+            $(".past-date-error").hide();
+        }
+
+    });
 });

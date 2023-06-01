@@ -366,3 +366,13 @@
         left: rem-calc(-16);
     }
 }
+
+.not-selected-year , .not-selected-month , .not-selected-both ,.past-date-error {
+    color: $dark-red;
+    display: none;
+    padding-top: 3px;
+}
+
+.is-error {
+    border-color: $dark-red !important;
+}

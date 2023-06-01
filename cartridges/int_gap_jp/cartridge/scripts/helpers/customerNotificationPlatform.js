@@ -8,6 +8,7 @@ var PaymentMgr = require("dw/order/PaymentMgr");
 var Transaction = require("dw/system/Transaction");
 var Site = require("dw/system/Site").getCurrent();
 var Logger = require("dw/system/Logger").getLogger("GapTech", "Order");
+var Resource = require("dw/web/Resource");
 
 // script modules
 var customerNotificationsService = require("*/cartridge/scripts/services/CustomerNotificationsService");
@@ -227,11 +228,10 @@ function getProductLines(order) {
             var shipmentObj = JSONHelper.parse(shipmentPreferences);
             var shipmentSettings = shipmentObj[shipment.shippingMethodID];
             var MinDaysToDeliver = shipmentSettings ? shipmentSettings.minDaysToDeliver : "";
-
+            var gapBrandName = Resource.msg("global.brand.gap", "common", null);
             shipmentProductLines.forEach(function (pli) {
                 var lineProduct = pli.product;
-                var brandCode = brandCodes[lineProduct.brand] || Enums.Brand.BRAND_CODE_DEFAULT;
-
+                var brandCode = lineProduct.brand !== "" ? (lineProduct.brand === gapBrandName ? "GOL_JP" : "BROL_JP") : Enums.Brand.BRAND_CODE_DEFAULT;
                 var productDescription = lineProduct.shortDescription || lineProduct.longDescription || lineProduct.name;
                 var lineDesc = productDescription ? productDescription.toString().substr(0, 100) : "";
 

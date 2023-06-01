@@ -194,6 +194,7 @@ server.replace(
 
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+        var pageId = currentStage;
 
         res.render("checkout/checkout", {
             order: orderModel,
@@ -215,7 +216,8 @@ server.replace(
             addressList: addressList,
             totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
             ACIFraudScript: ACIFraudScript,
-            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage()
+            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
+            stage : pageId
         });
 
         return next();

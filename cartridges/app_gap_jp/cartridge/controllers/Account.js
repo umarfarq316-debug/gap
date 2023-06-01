@@ -67,19 +67,24 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
 
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
-
-    res.render("account/accountDashboard", {
-        account: accountModel,
-        accountlanding: true,
-        payment: accountModel.payment,
-        viewSavedPaymentsUrl: URLUtils.url("PaymentInstruments-List").toString(),
-        addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
-        getDefaultAddressUrl: URLUtils.url("Address-GetDefaultAddress").toString(),
-        serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
-        marketingBannerContentID: marketingBannerContentID,
-        wishlistCount: wishlistCount
-    });
-
+    if (session.custom.addToWhishList == true) {
+        var redirPid = session.custom.pid;
+        delete session.custom.redirCgid;
+        res.redirect(URLUtils.url("Product-Show", "pid", redirPid));
+        delete session.custom.addToWhishList;
+    } else { 
+        res.render("account/accountDashboard", {
+            account: accountModel,
+            accountlanding: true,
+            payment: accountModel.payment,
+            viewSavedPaymentsUrl: URLUtils.url("PaymentInstruments-List").toString(),
+            addPaymentUrl: URLUtils.url("PaymentInstruments-AddPayment").toString(),
+            getDefaultAddressUrl: URLUtils.url("Address-GetDefaultAddress").toString(),
+            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
+            marketingBannerContentID: marketingBannerContentID,
+            wishlistCount: wishlistCount
+        });
+    }
     next();
 });
 

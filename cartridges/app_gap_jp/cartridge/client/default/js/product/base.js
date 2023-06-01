@@ -400,11 +400,17 @@ function updateQuantities(quantities, $productContainer) {
  */
 function updateColorSwatches(selectedColor, $productContainer) {
     if (selectedColor) {
-        $productContainer.find(".selected-color").empty().html(selectedColor.displayValue);
+        $productContainer.find(".selected-color").empty().html(selectedColor);
         $productContainer.find(".selected-color-name").removeClass("d-none");
     }
 }
 
+function updateQuickViewColorSwatches(quickViewSelectedColor, $productContainer) {
+    if (quickViewSelectedColor) {
+        $productContainer.find(".quick-view-selected-color").empty().html(quickViewSelectedColor);
+        $productContainer.find(".selected-color-name").removeClass("d-none");
+    }
+}
 // Updates default/whitelisted variation values selection
 function updateDefaultVariationSelection() {
     return Promise.all([].map.call([document.querySelector(".default-attr.selectable:not(.selected), .client-selectable.selectable:not(.selected)")], function (el) {
@@ -444,8 +450,10 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
                 updateQuantities(data.product.quantities, $productContainer);
-                updateColorSwatches(data.product.selectedColor, $productContainer);
-
+                var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
+                updateColorSwatches(colorDetails, $productContainer);
+                var quickViewColorDetails = data.product.selectedColor.displayValue;
+                updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
 
@@ -832,6 +840,36 @@ module.exports = {
                         $.spinner().stop();
                     }
                 });
+                var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");  
+                var recom_slider_content = $("#quickview-recommend-addtocart-modal");                      
+                $("#addToCartSuccess").on("shown.bs.modal", function () {
+                    
+                    $("#modal-recomm").append(recom_slider_content);
+                    $("#quickview-recommend-addtocart-modal").removeAttr("hidden");
+                    $(window).resize();
+                    $slider.slick({
+                        dots: true,
+                        infinite: false,
+                        speed: 300,
+                        slidesToShow: 4,
+                        slidesToScroll: 1,
+                        responsive: [
+                            {
+                                breakpoint: 768,
+                                settings: {
+                                    slidesToShow: 2,
+                                    slidesToScroll: 1,
+                                    infinite: false,
+                                    dots: true
+                                }
+                            }
+                        ]
+                    });
+                    $slider.slick("refresh");
+                });    
+                $("#addToCartSuccess").on("hidden.bs.modal", function () {
+                    $(".recom-return-back").append(recom_slider_content);
+                });         
             }
         });
     },

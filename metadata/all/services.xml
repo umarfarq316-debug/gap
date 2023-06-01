@@ -138,6 +138,12 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.sftp.splunk.credential">
+        <url>52.152.197.218</url>
+        <user-id>f-splunk-jpecom-dev</user-id>
+        <password/>
+    </service-credential>
+
     <service-profile service-profile-id="gaptech.sftp.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -421,6 +427,16 @@
 
     <service-profile service-profile-id="gaptech.bluefin.token.profile">
         <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.sftp.profile">
+        <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
         <rate-limit-millis>0</rate-limit-millis>
@@ -768,6 +784,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.bluefin.token.profile</profile-id>
         <credential-id>gaptech.bluefin.token.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.splunk.sftp">
+        <service-type>SFTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>splunk_sftp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.sftp.profile</profile-id>
+        <credential-id>gaptech.sftp.splunk.credential</credential-id>
     </service>
 
 </services>

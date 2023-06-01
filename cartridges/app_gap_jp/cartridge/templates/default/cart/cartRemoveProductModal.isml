@@ -9,7 +9,7 @@
                 <p class="remove-product-text">${Resource.msg('msg.remove.product.confirmation.modal','cart',null)}</p>
                 <p class="product-to-remove"></p>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footers">
                 <button type="button" class="btn btn-outline-primary cancel-btn remove-modal-cancel-btn" data-dismiss="modal">${Resource.msg('button.cancel','cart',null)}</button>
                 <button type="button" class="btn btn-primary cart-delete-confirmation-btn"
                     data-dismiss="modal"

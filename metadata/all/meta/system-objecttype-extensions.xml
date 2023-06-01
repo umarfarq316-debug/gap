@@ -6102,6 +6102,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="onlineMertixPrefix">
+                <display-name xml:lang="x-default">Online Mertix URL Prefix</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>https://h.online-metrix.net/fp/</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enablePLPCategoryMarketingBanner">
                 <display-name xml:lang="x-default">Enable Category Marketing Banner for PLP</display-name>
                 <type>boolean</type>
@@ -6116,6 +6124,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableThreatMatrix">
+                <display-name xml:lang="x-default">Enable Threat Matrix</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="enableVertexTax">
                 <display-name xml:lang="x-default">Enable Vertex Tax</display-name>
@@ -6245,6 +6259,12 @@
             <attribute-definition attribute-id="listPriceDefault">
                 <display-name xml:lang="x-default">Default List Price Book ID's</display-name>
                 <description xml:lang="x-default">JSON mapping contains the default list pricebook id for each brand</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="logFileNames">
+                <display-name xml:lang="x-default">logFileNames</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -6676,6 +6696,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="threatMatrixOrgId">
+                <display-name xml:lang="x-default">Threat Matrix Org Id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>e04kqxof</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="variationAttrOrder">
                 <display-name xml:lang="x-default">Variation Attribute Order</display-name>
                 <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
@@ -6851,6 +6879,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enableQuickBuy">
+                <display-name xml:lang="x-default">Enable Quick Buy</display-name>
+                <description xml:lang="x-default">Used to define Add to quick buy on PLP and search results tiles</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -6888,6 +6923,7 @@
                 <attribute attribute-id="defaultSortingRuleID"/>
                 <attribute attribute-id="recommendationConfig"/>
                 <attribute attribute-id="maxOrderQty"/>
+                <attribute attribute-id="enableQuickBuy"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -7060,6 +7096,16 @@
                 <attribute attribute-id="shipmentPreferences"/>
                 <attribute attribute-id="OrderTypeList"/>
                 <attribute attribute-id="eligibleReturnLocationCode"/>
+            </attribute-group>
+            <attribute-group group-id="Threat Matrix">
+                <display-name xml:lang="x-default">Threat Matrix</display-name>
+                <attribute attribute-id="enableThreatMatrix"/>
+                <attribute attribute-id="threatMatrixOrgId"/>
+                <attribute attribute-id="onlineMertixPrefix"/>
+            </attribute-group>
+            <attribute-group group-id="Splunk LogTransfer  Configs">
+                <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
+                <attribute attribute-id="logFileNames"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

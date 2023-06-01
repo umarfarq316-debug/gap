@@ -22,15 +22,38 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var toastMessage = Resource.msg("product.removed.toast", "cart", null);
     var saveLaterToast = Resource.msg("add.to.save.later.list", "cart", null);
     var emptyCartDescription = Resource.msg("info.cart.empty.description", "cart", null);
-
+    var BasketMgr = require("dw/order/BasketMgr");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var Transaction = require("dw/system/Transaction");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var CartModel = require("*/cartridge/models/cart");
+    var StringUtils = require("dw/util/StringUtils");
+    
+    var currentBasket = BasketMgr.getCurrentBasket();
+    cartHelper.setShippingMethod();
+    Transaction.wrap(function () {
+        basketCalculationHelpers.calculateTotals(currentBasket);
+    });
+    var basketModel = new CartModel(currentBasket);
+    var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
     res.json({
         message:toastMessage,
         isSaveLater : isSaveLater,
         saveLaterToast : saveLaterToast,
         emptyCartDescription: emptyCartDescription,
-        success: true
+        success: true,
+        basket: basketModel,
+        freeShippingAmount : freeShippingAmount,
+        freeShippingAmountFormatted : StringUtils.formatInteger(freeShippingAmount)
     });
 
+    return next();
+});
+
+server.prepend("Show", function (req, res, next) {
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+   
+    cartHelper.setShippingMethod();
     return next();
 });
 
@@ -63,7 +86,7 @@ server.append("Show", function (req, res, next) {
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
             viewData.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
-            freeShippingAmount = ShippingMgr.getDefaultShippingMethod().custom.freeShippingAmount;
+            freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
             viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
         }
@@ -87,10 +110,20 @@ server.append("AddCoupon", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var BasketMgr = require("dw/order/BasketMgr");
     var Transaction = require("dw/system/Transaction");
-
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var StringUtils = require("dw/util/StringUtils");
     var viewData = res.getViewData();
-    viewData.promoLabel = Resource.msg("label.item.promo", "cart", null);
     var currentBasket = BasketMgr.getCurrentBasket();
+    cartHelper.setShippingMethod();
+    Transaction.wrap(function () {
+        basketCalculationHelpers.calculateTotals(currentBasket);
+    });
+    var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+    viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
+    viewData.freeShippingAmount = freeShippingAmount;
+
+    viewData.promoLabel = Resource.msg("label.item.promo", "cart", null);
 
     if (!viewData.error) {
         var error = false ;
@@ -120,8 +153,21 @@ server.append("AddCoupon", function (req, res, next) {
 
 server.append("RemoveCouponLineItem", function (req, res, next) {
     var Resource = require("dw/web/Resource");
-    var toastMessage = Resource.msg("remove.coupon.toast", "cart", null);
+    var BasketMgr = require("dw/order/BasketMgr");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var Transaction = require("dw/system/Transaction");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var StringUtils = require("dw/util/StringUtils");
     var viewData = res.getViewData();
+    var currentBasket = BasketMgr.getCurrentBasket();
+    cartHelper.setShippingMethod();
+    Transaction.wrap(function () {
+        basketCalculationHelpers.calculateTotals(currentBasket);
+    });
+    var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+    viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
+    viewData.freeShippingAmount = freeShippingAmount;
+    var toastMessage = Resource.msg("remove.coupon.toast", "cart", null);
     viewData.promoLabel = Resource.msg("label.item.promo", "cart", null);
 
     if (!viewData.error && !viewData.errorMessage) {
@@ -297,4 +343,35 @@ server.append("MiniCartShow", function (req, res, next) {
 
     return next();
 });
+
+/**
+ * Cart-UpdateQuantity : The Cart-UpdateQuantity endpoint handles updating the quantity of a product line item in the basket
+ * @name Base/Cart-UpdateQuantity
+ * @function
+ * @memberof Cart
+ * @param {querystringparameter} - pid - the product id
+ * @param {querystringparameter} - quantity - the quantity to be updated for the line item
+ * @param {querystringparameter} -  uuid - the universally unique identifier of the product object
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.append("UpdateQuantity", function (req, res, next) {
+    var BasketMgr = require("dw/order/BasketMgr");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var Transaction = require("dw/system/Transaction");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var StringUtils = require("dw/util/StringUtils");
+    var viewData = res.getViewData();
+    var currentBasket = BasketMgr.getCurrentBasket();
+    cartHelper.setShippingMethod();
+    Transaction.wrap(function () {
+        basketCalculationHelpers.calculateTotals(currentBasket);
+    });
+    var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+    viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
+    viewData.freeShippingAmount = freeShippingAmount;
+    return next();
+});
+
 module.exports = server.exports();

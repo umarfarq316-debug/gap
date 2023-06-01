@@ -93,8 +93,7 @@ server.append("AddPayment", function (req, res, next) {
             htmlValue: Resource.msg("label.payment", "account", null),
             url: URLUtils.url("PaymentInstruments-List").toString()
         }
-    ];
-
+    ];   
     res.setViewData(viewData);
 
     next();

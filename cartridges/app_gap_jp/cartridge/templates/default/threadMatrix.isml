@@ -1,0 +1,65 @@
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/checkout.js");
+</isscript>
+<isset name="pageID" value="" scope="page" />
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+<isset name="orgID" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.threatMatrixOrgId : ""}" scope="page" />
+<isset name="metrixUrlPref" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.onlineMertixPrefix : ""}" scope="page" />
+<isset name="sessionID" value="${session.sessionID}" scope="page" />
+
+<isif condition="${pdict.action == 'Home-Show'}">
+    <isset name="pageID" value="homepage" scope="page" />
+<iselseif condition="${pdict.action == 'Login-Show' && pdict.navTabValue == 'register'}">
+    <isset name="pageID" value="registerpage" scope="page" />
+<iselseif condition="${pdict.action == 'Login-Show'}">
+    <isset name="pageID" value="loginpage" scope="page" />
+<iselseif condition="${pdict.action == 'Account-Show'}" >
+    <isset name="pageID" value="myaccountpage" scope="page" />
+<iselseif condition="${pdict.action == 'Account-EditProfile'}">
+    <isset name="pageID" value="editprofile" scope="page" />
+<iselseif condition="${pdict.action == 'Account-EditPassword'}" >
+    <isset name="pageID" value="editpassowrd" scope="page" />
+<iselseif condition="${pdict.action == 'Address-List'}">
+    <isset name="pageID" value="addressList" scope="page" />
+<iselseif condition="${pdict.action == 'Address-AddAddress'}">
+    <isset name="pageID" value="addnewaddress" scope="page" />
+<iselseif condition="${pdict.action == 'Address-EditAddress'}">
+    <isset name="pageID" value="editaddress" scope="page" />
+<iselseif condition="${pdict.action == 'PaymentInstruments-List'}">
+    <isset name="pageID" value="paymentcards" scope="page" />
+<iselseif condition="${pdict.action == 'PaymentInstruments-AddPayment'}">
+    <isset name="pageID" value="addnewpaymentcard" scope="page" />
+<iselseif condition="${pdict.action == 'Wishlist-Show'}">
+    <isset name="pageID" value="wishlistpage" scope="page" />
+<iselseif condition="${pdict.action == 'Order-History'}">
+    <isset name="pageID" value="orderhistory" scope="page" />
+<iselseif condition="${pdict.action == 'Search-Show'}">
+    <isset name="pageID" value="searchresults" scope="page" />
+<iselseif condition="${pdict.action == 'Product-Show'}">
+    <isset name="pageID" value="productdetailpage" scope="page" />
+<iselseif condition="${pdict.action == 'Cart-Show'}">
+    <isset name="pageID" value="cartpage" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'customer'}">
+    <isset name="pageID" value="customer" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'shipping'}">
+    <isset name="pageID" value="shippingpage" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'payment'}">
+    <isset name="pageID" value="paymentpage" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'placeOrder'}">
+    <isset name="pageID" value="placeOrder" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'submitted'}" >
+    <isset name="pageID" value="submitted" scope="page" />
+<iselseif condition="${pdict.action == 'Order-Confirm'}" >
+    <isset name="pageID" value="orderconfirmpage" scope="page" />
+</isif>
+
+<div class="iframe-update">
+    <isif condition="${pageID !== ""}">
+        <script type="text/javascript" src="${metrixUrlPref}tags.js?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="currPageId" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
+
+        <noscript>
+            <iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="${metrixUrlPref}tags?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="ifrCurrPageId" data-src="${metrixUrlPref}tags?" data-orgid="${orgID}" data-sessionid="${sessionID}"></iframe>
+        </noscript>
+    </isif>
+</div>

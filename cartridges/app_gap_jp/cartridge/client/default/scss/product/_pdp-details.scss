@@ -55,6 +55,10 @@
         @include media-breakpoint-down(lg) {
             padding: rem-calc(16);
         }
+        .is-sticky {
+            position: sticky;
+            top: rem-calc(5);
+        }
     }
 
     .pdp-attributes-section {
@@ -372,4 +376,14 @@
         --bs-gutter-y: 0 !important;
         --bs-gutter-x: 0 !important;
     }
+}
+
+.modal-open {
+	.product-detail {
+		.product-details-block {
+			.is-sticky {
+				position: relative;
+			}
+		}
+	}
 }

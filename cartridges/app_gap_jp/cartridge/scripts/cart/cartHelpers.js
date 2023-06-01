@@ -45,4 +45,61 @@ base.refineProductsBasedOnStock = function (products) {
     return refinedProducts;
 };
 
+base.setShippingMethod = function () {
+    var BasketMgr = require("dw/order/BasketMgr");
+    var ShippingMgr = require("dw/order/ShippingMgr");
+    var Transaction = require("dw/system/Transaction");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var collections = require("*/cartridge/scripts/util/collections");
+
+    var currentBasket = BasketMgr.getCurrentBasket();
+    if (currentBasket) {
+        var isGapProductInBasket = false;
+        var isBrProductInBasket = false;
+        var productLineItems = currentBasket.productLineItems;
+        var allShippingMethods = ShippingMgr.getAllShippingMethods();
+        var gapShippingMethod = null;
+        var brShippingMethod = null;
+        var gapShippingThreshold = null;
+        var brShippingThreshold = null;
+        var updatedShippingMethod = null;
+
+        collections.forEach(productLineItems, function (productLineItem) {
+            if (productLineItem.product.brand === Resource.msg("global.brand.gap", "common", null)) {
+                isGapProductInBasket = true;
+            }
+            if (productLineItem.product.brand === Resource.msg("global.brand.bananarepublic", "common", null)) {
+                isBrProductInBasket = true;
+            }
+        });
+        var isMixedCart = isGapProductInBasket && isBrProductInBasket ? true : false;
+        var isOnlyGapProductInBasket = isGapProductInBasket && !isBrProductInBasket ? true : false;
+        var isOnlyBrProductInBasket = !isGapProductInBasket && isBrProductInBasket ? true : false;
+        collections.forEach(allShippingMethods, function (shippingMethod) {
+            if (shippingMethod.ID === Resource.msg("global.shippingMethod.gap", "common", null)) {
+                gapShippingMethod = shippingMethod;
+                gapShippingThreshold = shippingMethod.custom.freeShippingAmount;
+            } else if (shippingMethod.ID === Resource.msg("global.shippingMethod.bananarepublic", "common", null)) {
+                brShippingMethod = shippingMethod;
+                brShippingThreshold = shippingMethod.custom.freeShippingAmount;
+            }
+        });
+
+        updatedShippingMethod = brandHelper.isGAPBrand() ? gapShippingMethod : brShippingMethod;
+        
+        if (isMixedCart) {
+            updatedShippingMethod = gapShippingThreshold < brShippingThreshold ? gapShippingMethod : brShippingMethod
+        } else {
+            if (brandHelper.isGAPBrand() && isOnlyBrProductInBasket) {
+                updatedShippingMethod = brShippingMethod;
+            } else if (!brandHelper.isGAPBrand() && isOnlyGapProductInBasket) {
+                updatedShippingMethod = gapShippingMethod;
+            }
+        }
+        Transaction.wrap(function () {
+            currentBasket.getDefaultShipment().setShippingMethod(updatedShippingMethod);
+        });
+    }
+};
+
 module.exports = base;

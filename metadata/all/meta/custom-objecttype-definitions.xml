@@ -110,6 +110,29 @@
         </group-definitions>
     </custom-type>
 
+    <custom-type type-id="gapIncMarketingFlagsConfig">
+        <staging-mode>source-to-target</staging-mode>
+        <storage-scope>site</storage-scope>
+        <key-definition attribute-id="ConfigID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="ConfigJSON">
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="custom">
+                <attribute attribute-id="ConfigJSON"/>
+                <attribute attribute-id="ConfigID"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
     <custom-type type-id="xtmConfigurations">
         <display-name xml:lang="x-default">XTM Configurations</display-name>
         <staging-mode>no-staging</staging-mode>

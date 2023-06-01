@@ -47,4 +47,13 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
     next();
 });
 
+server.get("ThreadMatrix", function (req, res, next) {
+    var context = {};
+    context.action = "Home-Show";
+
+    res.render("threadMatrix", context);
+    next();
+});
+
+
 module.exports = server.exports();

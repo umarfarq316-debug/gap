@@ -11,5 +11,5 @@ var processInclude = require("base/util");
 $(document).ready(function () {
     //Search result page client script includes
     processInclude(require("./search/search"));
-    processInclude(require("base/product/quickView"));
+    processInclude(require("./product/quickView"));
 });

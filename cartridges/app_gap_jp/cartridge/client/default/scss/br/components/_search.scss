@@ -167,3 +167,15 @@
         }
     }
 }
+
+#quickViewModal {
+    .add-to-cart {
+        background: black;
+    }
+    .attribute-selector-button.selectable.selected {
+        background: black;
+    }
+}
+.add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
+    background: black;
+}

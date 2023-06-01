@@ -39,7 +39,9 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         productUrl = cgid ? URLUtils.url("Product-Show", "pid", product.id, "cid", cgid).relative().toString() : URLUtils.url("Product-Show", "pid", product.id).relative().toString();
         quickViewUrl = URLUtils.url("Product-ShowQuickView", "pid", product.id)
             .relative().toString();
-
+        if (cgid) {
+            quickViewUrl = quickViewUrl + "&cgid=" + cgid;
+        }
         if (product.brand == Resource.msg("global.brand.bananarepublic", "common", null) && product.brand == session.custom.brand) {
             isBrProduct = true;
         }
@@ -59,7 +61,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         display: {},
         isBrProduct: isBrProduct,
         showOldPrice: showOldPrice,
-        EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown")
+        EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown"),
+        cgid: cgid
     };
 
     Object.keys(req.querystring).forEach(function (key) {

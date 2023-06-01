@@ -440,7 +440,7 @@ module.exports = function () {
         $.spinner().start();
 
         $("body").trigger("cart:beforeUpdate");
-
+        var freeShippingVal1;
         $.ajax({
             url: url,
             type: "get",
@@ -474,11 +474,19 @@ module.exports = function () {
                         $(".bonus-product").remove();
                     }
                     $(".coupons-and-promos").empty().append(data.basket.totals.discountsHtml);
+                    $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                    freeShippingVal1= $(".free_shipping_thershold").text();
                     updateCartTotals(data.basket);
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
                     updatePromoCallOutMessage(data.basket);
                     $("body").trigger("setShippingMethodSelection", data.basket);
                     validateBasket(data.basket);
+                    var grandTotal = data.basket.totals.grandTotal;
+                    var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                    var shippingCost = data.basket.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                    changeSliderBar(freeShippingVal1, grandTotalNum, shippingCost);
                 }
 
                 $("body").trigger("cart:update", data);
@@ -513,7 +521,7 @@ module.exports = function () {
         $(this).parents(".card").spinner().start();
 
         $("body").trigger("cart:beforeUpdate");
-        var freeShippingVal1= $(".free_shipping_thershold").text();
+        var freeShippingVal1;
         $.ajax({
             url: url,
             type: "get",
@@ -522,6 +530,10 @@ module.exports = function () {
             success: function (data) {
                 $(".quantity[data-uuid='" + uuid + "']").val(quantity);
                 $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
+                $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
+                $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                freeShippingVal1= $(".free_shipping_thershold").text();
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 updateAvailability(data, uuid);
@@ -610,7 +622,7 @@ module.exports = function () {
             $(".promo-code-form .form-control").removeClass("is-invalid");
             $(".coupon-error-message").empty();
             $("body").trigger("promotion:beforeUpdate");
-            var freeShippingVal1= $(".free_shipping_thershold").text();
+            var freeShippingVal1;
             $.ajax({
                 url: $form.attr("action"),
                 type: "GET",
@@ -624,6 +636,10 @@ module.exports = function () {
                         $("body").trigger("promotion:error", data);
                     } else {
                         $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
+                        $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                        $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
+                        $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                        freeShippingVal1= $(".free_shipping_thershold").text();
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         validateBasket(data);
@@ -684,13 +700,17 @@ module.exports = function () {
 
         $.spinner().start();
         $("body").trigger("promotion:beforeUpdate");
-        var freeShippingVal1= $(".free_shipping_thershold").text();
+        var freeShippingVal1;
         $.ajax({
             url: url,
             type: "get",
             dataType: "json",
             success: function (data) {
                 $(".coupon-uuid-" + uuid).remove();
+                $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
+                $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                freeShippingVal1= $(".free_shipping_thershold").text();
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 validateBasket(data);
@@ -1089,7 +1109,7 @@ module.exports = function () {
         $("body > .modal-backdrop").remove();
         $.spinner().start();
         $("body").trigger("cart:beforeUpdate");
-        var freeShippingVal1= $(".free_shipping_thershold").text();
+        var freeShippingVal1;
         $.ajax({
             url: url,
             type: "get",
@@ -1127,6 +1147,10 @@ module.exports = function () {
                         location.reload();
                     }
                 } else {
+                    $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
+                    $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                    freeShippingVal1= $(".free_shipping_thershold").text();
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
                             $(".uuid-" + data.toBeDeletedUUIDs[i]).remove();
@@ -1248,6 +1272,7 @@ module.exports = function () {
                 $(this).parents(".card").spinner().start();
 
                 $("body").trigger("cart:beforeUpdate");
+                var freeShippingVal1;
                 $.ajax({
                     url: url,
                     type: "get",
@@ -1256,6 +1281,10 @@ module.exports = function () {
                     success: function (data) {
                         $(".quantity[data-uuid='" + uuid + "']").val(quantity);
                         $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
+                        $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
+                        $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
+                        $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                        freeShippingVal1= $(".free_shipping_thershold").text();
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         updateAvailability(data, uuid);
@@ -1269,6 +1298,10 @@ module.exports = function () {
                         if ($(this).parents(".product-info").hasClass("bonus-product-line-item") && $(".cart-page").length) {
                             location.reload();
                         }
+                        var grandTotal = data.totals.grandTotal;
+                        var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");
+                        var shippingCost = data.totals.totalShippingCost.replace(/[^0-9]/g, "");
+                        changeSliderBar(freeShippingVal1, grandTotalNum, shippingCost);
                     },
                     error: function (err) {
                         if (err.responseJSON.redirectUrl) {
@@ -1383,7 +1416,7 @@ module.exports = function () {
     var shippingCost = 0;
     var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
     var totalPrice = parseInt($(".total_price").text()); 
-
+    $(".free_shipping_value_popup").empty().append($(".free_shipping_value").text());
     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
 
     $(".slider-info .icon").click (function () {

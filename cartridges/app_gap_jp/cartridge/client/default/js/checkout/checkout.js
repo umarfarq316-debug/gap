@@ -86,6 +86,26 @@ var address = require("../components/address");
             address.loadEFOScripts(checkoutStages[currentStage]);
         }
 
+        function updateThreatMatrix() {
+            var url = $("#currPageId").data("src");
+            var currStage = window.location.search;
+            if (currStage.length && currStage.indexOf("stage") >= 0) {
+                currStage = window.location.search.split("=")[1];
+            }                            
+            url += "org_id=" + $("#currPageId").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#currPageId").data("sessionid");
+            $("#currPageId").attr("src", url);
+        }
+
+        function updateThreatMatrixIframe() {
+            var url = $("#ifrCurrPageId").data("src");
+            var currStage = window.location.search;
+            if (currStage.length && currStage.indexOf("stage") >= 0) {
+                currStage = window.location.search.split("=")[1];
+            }                            
+            url += "org_id=" + $("#ifrCurrPageId").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageId").data("sessionid");
+            $(".iframe-update").find("#ifrCurrPageId").remove();
+            $(".iframe-update").append('<iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="url" ></iframe>');
+        }
         //
         // Local member methods of the Checkout plugin
         //
@@ -122,6 +142,8 @@ var address = require("../components/address");
                             } else {
                                 customerHelpers.methods.customerFormResponse(defer, data);
                             }
+                            updateThreatMatrix();
+                            updateThreatMatrixIframe();
                         },
                         error: function (err) {
                             if (err.responseJSON && err.responseJSON.redirectUrl) {
@@ -234,6 +256,8 @@ var address = require("../components/address");
                                 billingHelpers.handleCreditCardNumber();
 
                                 toolTip.tooltipFunctionality();
+                                updateThreatMatrix();
+                                updateThreatMatrixIframe();
                             },
                             error: function (err) {
                                 // enable the next:Payment button here
@@ -395,6 +419,8 @@ var address = require("../components/address");
                                     scrollAnimate();
                                     defer.resolve(data);
                                 }
+                                updateThreatMatrix();
+                                updateThreatMatrixIframe();
                             },
                             error: function (err) {
                                 // enable the next:Place Order button here
@@ -453,6 +479,8 @@ var address = require("../components/address");
                                 redirect.submit();
                                 defer.resolve(data);
                             }
+                            updateThreatMatrix();
+                            updateThreatMatrixIframe();
                         },
                         error: function () {
                             // enable the placeOrder button here
@@ -551,6 +579,7 @@ var address = require("../components/address");
                 //
                 $(".customer-summary .edit-button", plugin).on("click", function () {
                     members.gotoStage("customer");
+                    updateThreatMatrix();
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
@@ -559,10 +588,12 @@ var address = require("../components/address");
                     }
 
                     members.gotoStage("shipping");
+                    updateThreatMatrix();
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
                     members.gotoStage("payment");
+                    updateThreatMatrix();
                 });
 
                 //
@@ -753,6 +784,64 @@ var exports = {
         });
     }
 };
+
+// for PTJE-938 credit card  month / year  handling error message
+
+$("select").on("blur", function () {
+    var monthErrorMsg = $("#expirationMonthInvalidMessage");
+    var yearErrorMsg = $("#expirationYearInvalidMessage");
+    if (monthErrorMsg.text().trim().length > 0) {
+        $(".not-selected-month").show();
+        $(".not-selected-both").hide();
+    } else if (yearErrorMsg.text().trim().length > 0) {
+        $(".not-selected-year").show();
+        $(".not-selected-both").hide();
+    } else {
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+    if (monthErrorMsg.text().trim().length > 0 && yearErrorMsg.text().trim().length > 0) {
+        $(".not-selected-both").show();
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+
+    if ($(this).parent().find(monthErrorMsg).text().trim().length < 0) {
+        $(".not-selected-month").hide();
+    }
+    if ($(this).parent().find(yearErrorMsg).text().trim().length < 0) {
+        $(".not-selected-year").hide();
+    }
+    if (monthErrorMsg.text().trim().length === 0 && yearErrorMsg.text().trim().length === 0) {
+        $(".not-selected-both").hide();
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+
+    // Get the entered month and year values
+    var enteredMonth = parseInt($("#expirationMonth").val());
+    var enteredYear = parseInt($("#expirationYear").val());
+
+    // Create a Date object for the current date
+    var currentDate = new Date();
+
+    // Get the current month and year
+    var currentMonth = currentDate.getMonth() + 1;
+    var currentYear = currentDate.getFullYear();
+
+    // Compare the entered date with the current date
+    if (enteredYear < currentYear || (enteredYear === currentYear && enteredMonth < currentMonth)) {
+        $(".past-date-error").show();
+        $(".expirationMonth").addClass("is-error");
+        $(".expirationYear").addClass("is-error");
+    } else {
+    // Proceed with further actions
+        $(".expirationMonth").removeClass("is-error");
+        $(".expirationYear").removeClass("is-error");
+        $(".past-date-error").hide();
+    }
+
+});
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
     Object.keys(library).forEach(function (item) {

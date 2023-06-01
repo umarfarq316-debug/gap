@@ -123,6 +123,27 @@ server.append("Show", function (req, res, next) {
     return next();
 });
 
+server.append("ShowQuickView", function (req, res, next) {
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var viewData = res.getViewData();
+    viewData.carouselObjects = productHelper.getCarouselObject(req);
+    var variationAttributes = viewData.product.variationAttributes;
+    viewData.redirect = req.querystring.cgid || "";
+    viewData.colorSwatches = {
+        groups: variationUtils.getColorAttrGroupsByPrice(viewData.product),
+        selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+            if (attr.attributeId === "color") {
+                return attr.values ? attr.values.find(function (value) {
+                    return value.selected;
+                }) : false;
+            }
+        }) : ""
+    };
+    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+    res.setViewData(viewData);
+    next();
+});
 /**
  * Product-Variation : This endpoint is called when all the product variants are selected
  * @name Product-Variation
