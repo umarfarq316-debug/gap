@@ -106,7 +106,7 @@ $(document).ready(function () {
 
 function quickViewMainSlider() { 
     var $mainSlider = $(".pdp-main-carousel");
-    $mainSlider.slick({
+    $mainSlider.not('.slick-initialized').slick({
         dots: false,
         infinite: false,
         speed: 300,
@@ -128,7 +128,7 @@ function quickViewMainSlider() {
 
 function thumbnailsSlider() {
     var $thumbnailsSlider = $(".thumbnails .carousel-indicators");
-    $thumbnailsSlider.slick({
+    $thumbnailsSlider.not('.slick-initialized').slick({
         dots: false,
         infinite: false,
         speed: 300,
