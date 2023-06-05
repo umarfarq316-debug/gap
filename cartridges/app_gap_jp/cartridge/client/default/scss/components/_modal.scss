@@ -174,7 +174,7 @@
                                 font-size: rem-calc(10);
                             }
                             .prod-price {
-                                font-size: rem-calc(16);
+                                font-size: rem-calc(14);
                                 color: $dark-red;
                             }
                             .prod-listPrice {
@@ -353,4 +353,15 @@
     .sale-text {
         color: #2b2b2b;
     }   
+}
+
+.add-to-cart-modal-container {
+	.prod-price {
+        .swatches-pricing-sale {
+            color: #2b2b2b;
+        }
+        .swatches-pricing-sale.sale-price {
+            color: $dark-red;
+        }
+	}
 }
