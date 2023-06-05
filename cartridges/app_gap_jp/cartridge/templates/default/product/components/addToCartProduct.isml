@@ -44,10 +44,6 @@
                                         </div>
                                         <div class="price">
                                             <span class="label"><isprint value="${Resource.msg('label.each.item.price','cart',null)}" encoding="on" />:</span> <span class="prod-price"></span>
-                                            <isif condition="${EnableWasPriceMarkdown}">
-                                                <span class="prod-listPrice"></span>
-                                            </isif>
-                                            <span class="now-text"> ${Resource.msg('label.sale.price', 'pricing',null)} </span>
                                         </div>
                                     </div>
                                 </div>

@@ -824,11 +824,16 @@ module.exports = {
                             data.prodColor ? $(".prod-color").text(data.prodColor) : "";
                             data.prodSize ? $(".prod-size").text(data.prodSize) : "";
                             data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
-                            data.prodPrice ? $(".prod-price").text(data.prodPrice) : "";
+                            if ($(".hasRange").val() && $(".swatches-group .swatches-pricing").length) {
+                                $(".prod-price").html($(".color-block .swatches-group-items .swatch-circle.selected").closest(".swatches-group").find(".swatches-pricing").html());
+                            }                            
+                            else {
+                                data.prodPrice ? $(".prod-price").html($(".pricing-rating-container .prices").html()) : "";
+                            }	
                             data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
                             data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";
                             data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
-                            data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";
+                            data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";                        
                             if (data.prodListPrice) {
                                 $(".prod-details .price").addClass("sale-price");
                             }

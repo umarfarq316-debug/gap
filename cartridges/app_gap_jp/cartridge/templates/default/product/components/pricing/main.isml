@@ -3,6 +3,7 @@
         <isinclude template="/product/components/pricing/tiered" />
     </div>
 <iselseif condition="${price && price.type === 'range'}">
+    <input type="hidden" class="hasRange" value="${price && price.type === 'range'}">
     <div class="price">
         <isinclude template="/product/components/pricing/range" />
     </div>
