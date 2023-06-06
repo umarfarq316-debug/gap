@@ -28,11 +28,14 @@
                             <isset name="PDPRecommendations" value="${productObject.getRecommendations()}" scope="page" />
                             <isloop items="${PDPRecommendations}" var="productRec" begin="0" end="${PDPRecommendations.length}">
                                 <isset name="productObj" value="${productRec.recommendedItem.master || productRec.recommendedItem.variationGroup ? productRec.recommendedItem : productRec.recommendedItem.masterProduct}" scope="page" />
-                                <div class="glide-slide">
-                                    <isobject object="${productObj}" view="recommendation">
-                                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', productObj.ID, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
-                                    </isobject>
-                                </div>
+                                <isset name="isProductInStock" value="${require("*/cartridge/scripts/cart/cartHelpers").isProductInStock(productObj.ID)}" scope="page" />
+                                <isif condition="${isProductInStock}">
+                                    <div class="glide-slide">
+                                        <isobject object="${productObj}" view="recommendation">
+                                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', productObj.ID, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
+                                        </isobject>
+                                    </div>
+                                </isif>
                             </isloop>
                             <isset name="productID" value="" scope="session" />
                         </isif>
