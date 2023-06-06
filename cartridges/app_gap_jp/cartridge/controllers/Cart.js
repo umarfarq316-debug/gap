@@ -4,38 +4,6 @@ var server = require("server");
 
 server.extend(module.superModule);
 
-server.get("RemoveAllAnonymousLineItem", function (req, res, next) {
-    try {
-        var URLUtils = require('dw/web/URLUtils');
-        var isAllSaveLater = req.querystring.isAllSaveLater|| null ;
-        var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
-        var basketModelPlus;
-        if (isAllSaveLater) {
-            var pid = null;
-            var qty = null;
-            var currentBasket = null;
-            var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
-            var lineItems = anonymousListHelper.convertAnonymousListStringToItems(req.currentCustomer);
-            var updatedSaveLaterList = saveLaterHelper.updateSaveLaterList(pid, qty, req, currentBasket, lineItems);
-            anonymousListHelper.deleteAnonymousListForCustomer(req.currentCustomer);
-        }
-        basketModelPlus = {
-            anonymousLineItems : lineItems,
-            saveLaterHtml : saveLaterHelper.getsaveLaterHtml(updatedSaveLaterList),
-            emptyCartMessageHtml : saveLaterHelper.getEmptyCartHtml()
-        };
-        res.json(basketModelPlus);
-        return next(); 
-    } catch (error) {
-        res.setStatusCode(500);
-        res.json({
-            error: true,
-            redirectUrl: URLUtils.url('Cart-Show').toString()
-        });
-        return next();      
-    } 
-});
-
 /**
  * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
  * @name Base/Cart-RemoveProductLineItem
@@ -60,9 +28,8 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     var CartModel = require("*/cartridge/models/cart");
     var StringUtils = require("dw/util/StringUtils");
-    var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
+    
     var currentBasket = BasketMgr.getCurrentBasket();
-    anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     cartHelper.setShippingMethod();
     Transaction.wrap(function () {
         basketCalculationHelpers.calculateTotals(currentBasket);
@@ -85,19 +52,8 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 
 server.prepend("Show", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+   
     cartHelper.setShippingMethod();
-    var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
-    var anonymousList = anonymousListHelper.getAnonymousListForCustomer(req.currentCustomer);
-    var BasketMgr = require("dw/order/BasketMgr");
-    var currentBasket = BasketMgr.getCurrentBasket();
-    var viewData = res.getViewData();
-    viewData.isAllSaveLater = !empty(anonymousList) ? true : false;
-    viewData.isLineItemAvailable = false;
-    if (currentBasket && currentBasket.getAllProductLineItems()) {
-        viewData.isAllSaveLater = currentBasket.getAllProductLineItems().length == 0 && !empty(anonymousList) ? true : false;
-        viewData.isLineItemAvailable = currentBasket.getAllProductLineItems().length == 0 ? false : true;
-    }  
-    res.setViewData(viewData);
     return next();
 });
 
@@ -271,7 +227,6 @@ server.prepend("RemoveProductLineItem", function (req, res, next) {
 server.append("AddProduct", function (req, res, next) {
     var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
-    var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
     var isSaveLater = req.form.isSaveLater ;
     var Resource = require("dw/web/Resource");
     var formatMoney = require("dw/util/StringUtils").formatMoney;
@@ -281,7 +236,6 @@ server.append("AddProduct", function (req, res, next) {
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var totalQuantity;    
     var currentBasket = BasketMgr.getCurrentBasket();
-    anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     if (currentBasket) {
         totalQuantity = currentBasket.productQuantityTotal;
     }
@@ -417,8 +371,6 @@ server.append("UpdateQuantity", function (req, res, next) {
         basketCalculationHelpers.calculateTotals(currentBasket);
     });
     var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
-    var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
-    anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
     return next();
