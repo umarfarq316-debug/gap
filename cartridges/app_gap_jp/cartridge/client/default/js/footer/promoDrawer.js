@@ -98,6 +98,11 @@ module.exports = function () {
         $(".promo-overlay-promo").click(function () {
             $("#myModalPromo").modal("show");
             $("#myModalPromo").appendTo("body");  
+            $("#myModalPromo").on("shown.bs.modal", function () {
+                $(".promo-backdrop").addClass("d-none");
+            }).on("hidden.bs.modal", function () {
+                afterModelClose();
+            }); 
         });
         $("#myModalPromo .close").click(function () {
             $("#myModalPromo").modal("hide");
