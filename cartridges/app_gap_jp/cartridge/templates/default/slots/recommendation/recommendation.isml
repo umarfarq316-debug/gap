@@ -23,7 +23,7 @@
                 <div class="carousel-inner w-100 mx-auto">
                     <div class="glide-slides slick-slider" role="listbox">
                         <isset name="end" value="${15}" scope="page" /> 
-                        <isif condition="${!empty(session.custom.productID) && slotcontent.recommenderName === 'product-to-product'}">
+                        <isif condition="${!empty(session.custom.productID) && (slotcontent.recommenderName === 'product-to-product' || slotcontent.recommenderName === 'br-product-to-product')}">
                             <isset name="productObject" value="${dw.catalog.ProductMgr.getProduct(session.custom.productID)}" scope="page" />
                             <isset name="PDPRecommendations" value="${productObject.getRecommendations()}" scope="page" />
                             <isloop items="${PDPRecommendations}" var="productRec" begin="0" end="${PDPRecommendations.length}">
