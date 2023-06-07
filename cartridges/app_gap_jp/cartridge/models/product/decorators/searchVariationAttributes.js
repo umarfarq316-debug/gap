@@ -9,7 +9,8 @@ module.exports = function (object, hit) {
         enumerable: true,
         value: (function () {
             var colors = hit.getRepresentedVariationValues(ATTRIBUTE_NAME);
-
+            var prodVariation = hit.product.getVariationModel();
+            var orderable = hit.product.variationModel.hasOrderableVariants(prodVariation.productVariationAttributes[0], colors[0]);
             return [{
                 attributeId: "color",
                 id: "color",
@@ -25,6 +26,7 @@ module.exports = function (object, hit) {
                         description: color.description,
                         displayValue: color.displayValue,
                         value: color.value,
+                        orderable: orderable,
                         selectable: true,
                         selected: true,
                         images: {

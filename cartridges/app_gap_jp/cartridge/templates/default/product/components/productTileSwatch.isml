@@ -1,6 +1,6 @@
 <div class="color-swatches">
     <div class="swatches">
-        <isif condition="${product.variationAttributes && product.variationAttributes.length > 0}">
+        <isif condition="${product.variationAttributes && product.variationAttributes.length > 0 && product.variationAttributes[0].values[0].orderable}">
             <div class="swatches-slider">
                 <isloop items="${product.variationAttributes[0].values}" var="swatch" status="loopState">
                     <isif condition="${swatch.images != null
