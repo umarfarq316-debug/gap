@@ -80,9 +80,15 @@
                                     </isif>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.overlayButtonText}">
                                         <isif condition="${!empty(bannerOverlayPromotionId) && !empty(promoInfo)}">
-                                            <p class="promo-overlay-promo btn btn-primary">
-                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />   
-                                            </p>
+                                            <div class="promo-overlay-wrap">
+                                                <p class="promo-overlay-promo btn btn-primary">
+                                                    <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />   
+                                                </p>
+                                                <div class="promo-content">
+                                                    <p class="details-heading">${!empty(promoInfo.calloutMsg) ? promoInfo.calloutMsg : ''}</p>
+                                                    <p class="details-content">${!empty(promoInfo.details) ? promoInfo.details : ''}</p>
+                                                </div>
+                                            </div>
                                         <iselse/>
                                             <p class="promo-overlay btn btn-primary">
                                                 <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
@@ -110,10 +116,7 @@
     
     <!-- Modal Body -->
     <div class="modal-body ">
-        <div class="promo-content">
-        <p class="details-heading">${!empty(promoInfo.calloutMsg) ? promoInfo.calloutMsg : ''}</p>
-        <p class="details-content">${!empty(promoInfo.details) ? promoInfo.details : ''}</p>
-    </div>
+        
     </div>
     
     </div>
