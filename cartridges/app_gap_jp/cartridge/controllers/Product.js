@@ -126,7 +126,13 @@ server.append("Show", function (req, res, next) {
 server.append("ShowQuickView", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var Resource = require("dw/web/Resource");
+    var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
+    var isBrProduct = false;
     var viewData = res.getViewData();
+    if (viewData.product.brand == Resource.msg("global.brand.bananarepublic", "common", null)) {
+        isBrProduct = true;
+    }
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     var variationAttributes = viewData.product.variationAttributes;
     viewData.redirect = req.querystring.cgid || "";
@@ -141,6 +147,8 @@ server.append("ShowQuickView", function (req, res, next) {
         }) : ""
     };
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+    viewData.product =  showProductPageHelperResult.product;
+    viewData.isBrProduct = isBrProduct;
     res.setViewData(viewData);
     next();
 });

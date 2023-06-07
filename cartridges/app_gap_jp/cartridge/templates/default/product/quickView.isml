@@ -25,7 +25,7 @@
             </div>
             <!-- Prices -->
             <div class="prices">
-                <isset name="price" value="${product.price}" scope="page" />
+                <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
                 <isinclude template="product/components/pricing/main" />
             </div>
             <!-- Rating -->
