@@ -177,6 +177,18 @@ footer {
                 right: rem-calc(8);
                 padding: rem-calc(7);
             }
+
+            .promo-overlay-wrap {
+                .promo-content {
+                    display: none;
+                }
+            }
+            .promo-overlay-promo{
+                padding: 0.7rem;
+                position: absolute;
+                right: 0.8rem;
+                bottom: 5px;
+            } 
         }
     }
 
