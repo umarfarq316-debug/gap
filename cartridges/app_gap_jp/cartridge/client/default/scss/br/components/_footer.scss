@@ -100,7 +100,7 @@ footer {
                 height: rem-calc(32);
             }
 
-            .promo-overlay {
+            .promo-overlay, .promo-overlay-promo {
                 height: rem-calc(32);
                 color: $nero;
                 font-size: rem-calc(12);
@@ -109,9 +109,18 @@ footer {
                 margin-bottom: 0;
                 background: transparent;
             }
+            .promo-overlay-promo{
+                padding: 0.7rem;
+                position: absolute;
+                right: 0.8rem;
+            } 
         }
     }
-
+    #myModalPromo {
+        .details-content {
+            font-size: rem-calc(14);
+        }
+    }
     .footer-newsletter {
         .newsletter-wrapper {
             @include media-breakpoint-down(lg) {

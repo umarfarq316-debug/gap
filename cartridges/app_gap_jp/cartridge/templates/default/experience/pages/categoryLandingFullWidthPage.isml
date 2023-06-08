@@ -1,0 +1,13 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+
+<isdecorate template="common/layout/pdStorePage">
+
+    <div class="storepage" id="${pdict.page.ID}">
+        <div class="container-fluid g-0">
+            <div class="row g-0">
+                <isprint value="${pdict.regions.main.setClassName("col-12").render()}" encoding="off" />
+            </div>
+        </div>
+    </div>
+</isdecorate>

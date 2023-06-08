@@ -144,7 +144,7 @@
             <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
                 <isinclude template="gaiax/gaiax"/>
             </isif>
-
+            <isset name="productID" value="${product.id}" scope="session" />
             <div class="recommendations mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
