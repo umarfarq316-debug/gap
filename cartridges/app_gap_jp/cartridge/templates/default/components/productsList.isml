@@ -1,7 +1,10 @@
 <isloop items="${slotcontent.content}" var="product" begin="0" end="${end}">
-    <div class="glide-slide">
-        <isobject object="${product}" view="recommendation">
-            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
-        </isobject>
-    </div>
+    <isset name="isDuplicateProduct" value="${typeof PDPRecommendations !== 'undefined' && PDPRecommendations.indexOf(product.ID) >= 0}" scope="page" />
+    <isif condition="${!isDuplicateProduct}">
+        <div class="glide-slide">
+            <isobject object="${product}" view="recommendation">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
+            </isobject>
+        </div>
+    </isif>
 </isloop>
