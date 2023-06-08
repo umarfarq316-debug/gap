@@ -19,7 +19,7 @@
         >
             <span class="fa-stack fa-lg">
                 <i class="fa fa-expand fa-stack-1x"></i>
-                <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark" alt="cart icon" />
+                <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark cart-icon-dark" alt="cart icon" />
             </span> 
         </a>
     </isif>

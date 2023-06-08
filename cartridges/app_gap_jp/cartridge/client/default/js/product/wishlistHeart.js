@@ -97,6 +97,41 @@ module.exports = {
             });
         });
     },
+
+    addToWishlistTwo: function () {
+        $("body").off("click", ".add-to-wish-listTwo").on("click", ".add-to-wish-listTwo", function (e) {
+            e.preventDefault();
+            var url = $(this).data("href");
+            var pid = $(this).closest(".product").data("pid");
+            var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
+            var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
+            optionId = optionId || null;
+            optionVal = optionVal || null;
+            if (!url || !pid) {
+                return;
+            }
+
+            $.spinner().start();
+            $.ajax({
+                url: url,
+                type: "post",
+                dataType: "json",
+                data: {
+                    pid: pid,
+                    optionId: optionId,
+                    optionVal: optionVal
+                },
+                success: function (data) {
+                    if (data.redirectUrl && $(".quick-view-wishlist").length > 0) {
+                        window.location.href = data.redirectUrl;
+                    }    
+                },
+                error: function (err) {
+                    displayMessageAndChangeIcon(err);
+                }
+            });
+        });
+    },
     // For PLP page wishlist icons
     updateWishlistIconPLP: function () {
         $(document).on("refresh:wishlistIcon", function () {

@@ -18,9 +18,7 @@ function getModalHtmlElement() {
         + '<div class="modal-content">'
         + '<div class="modal-header">'
         + '    <a class="full-pdp-link" href=""></a>'
-        + '    <button type="button" class="close pull-right" data-bs-dismiss="modal" data-dismiss="modal">'
-        + '        <span aria-hidden="true">&times;</span>'
-        + '        <span class="sr-only"> </span>'
+        + '    <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">'
         + '    </button>'
         + '</div>'
         + '<div class="modal-body"></div>'
@@ -166,7 +164,10 @@ module.exports = {
             $('body').removeClass('removeFstModal');
             $('#quickViewModal').addClass('modal fade');
         });
-        
+        $('body').on('click', '.continue-shopping', function () {
+            $('body').removeClass('removeFstModal');
+            $('#quickViewModal').addClass('modal fade');
+        });
     },
     focusQuickview: function () {
         $('body').on('shown.bs.modal', '#quickViewModal', function () {

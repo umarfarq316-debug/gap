@@ -17,6 +17,14 @@ module.exports = function () {
         }
     });
 
+    $(document).on("click", '.cart-icon-dark' ,function () {
+        $('body').addClass('removeShippingCSS');
+    });
+
+    $(document).on("click", '#quickViewModal' ,function () {
+        $('body').removeClass('removeShippingCSS');
+    });
+
     $(".minicart").on("mouseenter focusin touchstart", function () {
         if ($(".search:visible").length === 0) {
             return;
