@@ -177,6 +177,18 @@ footer {
                 right: rem-calc(8);
                 padding: rem-calc(7);
             }
+
+            .promo-overlay-wrap {
+                .promo-content {
+                    display: none;
+                }
+            }
+            .promo-overlay-promo{
+                padding: 0.7rem;
+                position: absolute;
+                right: 0.8rem;
+                bottom: 5px;
+            } 
         }
     }
 
@@ -279,7 +291,7 @@ footer {
     .details-content {
         color: $tundora;
         font-weight: 400;
-        font-size: rem-calc(12);
+        font-size: rem-calc(14);
         line-height: rem-calc(16);
     }
 }

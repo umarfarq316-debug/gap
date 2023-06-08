@@ -14,6 +14,7 @@
         <isset name="promotionTiles"
             value="${'promotionTiles' in contentCustomAttributes && !empty(contentCustomAttributes.promotionTiles) ? contentCustomAttributes.promotionTiles  : null}"
             scope="page" />
+        <isset name="promoInfo" value="" scope="page" />
         <isif condition="${promotionTiles}">
             <div class="d-flex flex-column align-items-center position-relative bottom-0 promo-drawer-asset">
                 <a class="promotion-lid" data-bs-toggle="collapse" href="#promoDrawerContent" role="button" aria-expanded="false" aria-controls="promoDrawerContent">
@@ -61,6 +62,9 @@
                                 <isset name="bannerOverlayPromotionId"
                                     value="${'bannerOverlayPromotionId' in promoTileAssetCustomAttributes && !empty(promoTileAssetCustomAttributes.bannerOverlayPromotionId) ? promoTileAssetCustomAttributes.bannerOverlayPromotionId  : null}"
                                     scope="page" />
+                                <isif condition="${!empty(bannerOverlayPromotionId)}">
+                                    <isset name="promoInfo" value="${promotionMgr.getPromotion(bannerOverlayPromotionId)}" scope="page" />
+                                </isif>
                                 <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
@@ -75,11 +79,16 @@
                                         </a>
                                     </isif>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.overlayButtonText}">
-                                        <isif condition="${!empty(bannerOverlayPromotionId)}">
-                                            <isset name="promoInfo" value="${promotionMgr.getPromotion(bannerOverlayPromotionId)}" scope="page" />
-                                            <p class="promo-overlay-promo btn btn-primary">
-                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />   
-                                            </p>
+                                        <isif condition="${!empty(bannerOverlayPromotionId) && !empty(promoInfo)}">
+                                            <div class="promo-overlay-wrap">
+                                                <p class="promo-overlay-promo btn btn-primary">
+                                                    <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />   
+                                                </p>
+                                                <div class="promo-content">
+                                                    <p class="details-heading">${!empty(promoInfo.calloutMsg) ? promoInfo.calloutMsg : ''}</p>
+                                                    <p class="details-content">${!empty(promoInfo.details) ? promoInfo.details : ''}</p>
+                                                </div>
+                                            </div>
                                         <iselse/>
                                             <p class="promo-overlay btn btn-primary">
                                                 <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
@@ -107,10 +116,7 @@
     
     <!-- Modal Body -->
     <div class="modal-body ">
-        <div class="promo-content">
-        <p class="details-heading">${promoInfo.calloutMsg}</p>
-        <p class="details-content">${promoInfo.details}</p>
-    </div>
+        
     </div>
     
     </div>
