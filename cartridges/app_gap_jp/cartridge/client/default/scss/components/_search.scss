@@ -584,10 +584,14 @@
         content: "";
         background: none;
     }
-    .attribute-selector-button.unselectable {
+    .attribute-selector-button.selected {
+        background-color: #002554;
+        color: white;
+    }
+    .js-attribute-selector.unselectable:disabled {
         position: relative;
     }
-    .attribute-selector-button.unselectable::after {
+    .js-attribute-selector.unselectable:disabled::after {
         content: "";
         position: absolute;
         width: 5rem;
