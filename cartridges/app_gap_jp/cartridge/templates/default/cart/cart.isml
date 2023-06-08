@@ -2,12 +2,6 @@
     var assets = require("*/cartridge/scripts/assets.js");
     assets.addJs("/js/saveForLater.js");
 </isscript>
-<button type="button" class="btn-cart-save-all-for-later d-none" data-allsavelater="${pdict.isAllSaveLater}">
-    <isprint value="${Resource.msg('save.later','cart',null)}" />
-</button>
-<input type="hidden" class="RemoveAllAnonymousLineItem" value="${URLUtils.url("Cart-RemoveAllAnonymousLineItem")}">
-<input type="hidden"  class="isLineItemAvailable" value="${pdict.isLineItemAvailable ? true : false}">
-<input type="hidden"  class="isAllSaveLater" value="${pdict.isAllSaveLater}">
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isdecorate template="common/layout/page">
     <isscript>
