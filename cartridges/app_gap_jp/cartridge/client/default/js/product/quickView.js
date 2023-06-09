@@ -54,8 +54,9 @@ function parseHtml(html) {
  * replaces the content in the modal window on for the selected product variation.
  * @param {string} selectedValueUrl - url to be used to retrieve a new product model
  */
-function fillModalElement(selectedValueUrl) {
+function fillModalElement(selectedValueUrl, masterID) {
     $('.modal-body').spinner().start();
+    var masterPID = masterID;
     $.ajax({
         url: selectedValueUrl,
         method: 'GET',
@@ -73,10 +74,21 @@ function fillModalElement(selectedValueUrl) {
             $('#quickViewModal .enter-message').text(data.enterDialogMessage);
             $('#quickViewModal').modal('show');
             $('body').trigger('quickview:ready');
-            if(PWR_RENDER){
+            if (PWR_RENDER) {
                 setTimeout(PWR_RENDER(), 2000);
             }
             $.spinner().stop();
+            var pid = data.product.id;
+            var url = data.prodUrl;
+            var wishListItems = $(".wishlist-items").data("wishlistItems");
+            if (wishListItems.indexOf(masterPID) >= 0) {
+                $(".wishlist-button.product-id-"+pid).find(".wishlist-add-icon").attr("hidden", true);
+                $(".wishlist-button.product-id-"+pid).find(".wishlist-remove-icon").removeAttr("hidden");
+                $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
+                $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").removeClass("add-to-wish-list");
+                var removeURL = url.replace("AddProduct", "RemoveProduct") + "?pid=" +pid;
+                $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
+            } 
         },
         error: function () {
             $.spinner().stop();
@@ -164,7 +176,8 @@ module.exports = {
             var selectedValueUrl = $(this).closest('a.quickview').attr('href');
             $(e.target).trigger('quickview:show');
             getModalHtmlElement();
-            fillModalElement(selectedValueUrl);
+            var masterID = $(this).closest('div.product').data('pid');
+            fillModalElement(selectedValueUrl, masterID);
         });
         $('body').on('click', '.add-to-cart', function () {
             $('body').addClass('removeFstModal');

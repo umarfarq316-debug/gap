@@ -150,6 +150,11 @@ server.append("ShowQuickView", function (req, res, next) {
     viewData.product =  showProductPageHelperResult.product;
     viewData.isBrProduct = isBrProduct;
     res.setViewData(viewData);
+    var whishListUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
+    var prodUrl = whishListUrl;
+    res.json({
+        prodUrl : prodUrl,
+    });
     next();
 });
 /**
