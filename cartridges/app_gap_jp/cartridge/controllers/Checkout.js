@@ -50,6 +50,7 @@ server.replace(
         var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
         var preferences = require("*/cartridge/scripts/helpers/preference");
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
+        var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
 
         var paymentApiAttributes = JSONHelper.parse(preferences.getValue("paymentApiAttributes"));
         var ACIFraudScript = paymentApiAttributes && paymentApiAttributes.ACIFraudScript ? paymentApiAttributes.ACIFraudScript : Resource.msg("checkout.ACIFraud.script", "checkout", null);
@@ -58,6 +59,7 @@ server.replace(
         seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
 
         var currentBasket = BasketMgr.getCurrentBasket();
+        cartHelper.setShippingMethod();
         if (!currentBasket) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();
