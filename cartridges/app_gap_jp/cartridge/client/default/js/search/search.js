@@ -349,7 +349,7 @@ function removeEmptySizeFilters() {
     });
 }
 
-$(".container").on("click", ".color-swatches a", function (e) {
+$(".color-swatches a").on("click", function (e) {
     e.stopPropagation();
     e.preventDefault();
     var newImage = $(this).data("prodimgsrc");
@@ -626,7 +626,7 @@ $(document).ready (function () {
     $(window).on("resize", checkArrowsVisibility);
 
     // to fix spinner loading issue on product tile white space
-    $('.product').on('click', e => { e.stopPropagation()});
+    $('.product').on('click', e => { e.stopPropagation();});
                   
 });
 
