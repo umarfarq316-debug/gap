@@ -624,6 +624,9 @@ $(document).ready (function () {
     
     checkArrowsVisibility();
     $(window).on("resize", checkArrowsVisibility);
+
+    // to fix spinner loading issue on product tile white space
+    $('.product').on('click', e => { e.stopPropagation()});
                   
 });
 
