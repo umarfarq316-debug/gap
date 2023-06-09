@@ -4990,6 +4990,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="anonymousList">
+                <display-name xml:lang="x-default">Anonymous List</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Standard">
@@ -5017,6 +5024,7 @@
             <attribute-group group-id="custom">
                 <display-name xml:lang="x-default">custom</display-name>
                 <attribute attribute-id="saveLaterList"/>
+                <attribute attribute-id="anonymousList"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

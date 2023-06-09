@@ -1,3 +1,9 @@
+<button type="button" class="btn-cart-save-all-for-later d-none" data-allsavelater="${pdict.isAllSaveLater}">
+    <isprint value="${Resource.msg('save.later','cart',null)}" />
+</button>
+<input type="hidden" class="RemoveAllAnonymousLineItem" value="${URLUtils.url("Cart-RemoveAllAnonymousLineItem")}">
+<input type="hidden"  class="isLineItemAvailable" value="${pdict.isLineItemAvailable ? true : false}">
+<input type="hidden"  class="isAllSaveLater" value="${pdict.isAllSaveLater}">
 <isloop items="${pdict.items}" var="lineItem">
     <isif condition="${lineItem.productType === 'bundle'}">
         <isinclude template="cart/productCard/cartBundleCard" />
