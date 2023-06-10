@@ -1,5 +1,6 @@
 <isset name="contentHelper" value="${require("*/cartridge/scripts/helpers/content")}" scope="page" />
 <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
+<isset name="promotionMgr" value="${require("dw/campaign/PromotionMgr")}" scope="page" />
 
 <isif condition="${slotcontent != null}">
     <isloop items="${slotcontent.content}" var="contentAsset">
@@ -13,6 +14,7 @@
         <isset name="promotionTiles"
             value="${'promotionTiles' in contentCustomAttributes && !empty(contentCustomAttributes.promotionTiles) ? contentCustomAttributes.promotionTiles  : null}"
             scope="page" />
+        <isset name="promoInfo" value="" scope="page" />
         <isif condition="${promotionTiles}">
             <div class="d-flex flex-column align-items-center position-relative bottom-0 promo-drawer-asset">
                 <a class="promotion-lid" data-bs-toggle="collapse" href="#promoDrawerContent" role="button" aria-expanded="false" aria-controls="promoDrawerContent">
@@ -57,6 +59,12 @@
                                         </isif>
                                     </div>
                                 </isif>
+                                <isset name="bannerOverlayPromotionId"
+                                    value="${'bannerOverlayPromotionId' in promoTileAssetCustomAttributes && !empty(promoTileAssetCustomAttributes.bannerOverlayPromotionId) ? promoTileAssetCustomAttributes.bannerOverlayPromotionId  : null}"
+                                    scope="page" />
+                                <isif condition="${!empty(bannerOverlayPromotionId)}">
+                                    <isset name="promoInfo" value="${promotionMgr.getPromotion(bannerOverlayPromotionId)}" scope="page" />
+                                </isif>
                                 <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
@@ -71,9 +79,21 @@
                                         </a>
                                     </isif>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.overlayButtonText}">
-                                        <p class="promo-overlay btn btn-primary">
-                                            <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
-                                        </p>
+                                        <isif condition="${!empty(bannerOverlayPromotionId) && !empty(promoInfo)}">
+                                            <div class="promo-overlay-wrap">
+                                                <p class="promo-overlay-promo btn btn-primary">
+                                                    <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />   
+                                                </p>
+                                                <div class="promo-content">
+                                                    <p class="details-heading">${!empty(promoInfo.calloutMsg) ? promoInfo.calloutMsg : ''}</p>
+                                                    <p class="details-content">${!empty(promoInfo.details) ? promoInfo.details : ''}</p>
+                                                </div>
+                                            </div>
+                                        <iselse/>
+                                            <p class="promo-overlay btn btn-primary">
+                                                <isprint value="${promoTileAssetCustomAttributes.overlayButtonText}" encoding="off" />
+                                            </p>
+                                        </isif>
                                     </isif>
                                 </div>
                             </div>
@@ -84,3 +104,21 @@
         </isif>
     </isloop>
 </isif>
+
+<div class="modal" id="myModalPromo">
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"> <i class="svg-icon svg-bg-icon-close"></i></button>
+    </div>
+    
+    <!-- Modal Body -->
+    <div class="modal-body ">
+        
+    </div>
+    
+    </div>
+</div>
+</div>

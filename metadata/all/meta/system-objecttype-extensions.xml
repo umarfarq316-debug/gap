@@ -1051,6 +1051,15 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="bannerOverlayPromotionId">
+                <display-name xml:lang="x-default">Banner Overlay Promotion Id</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="bannerTextColor">
                 <display-name xml:lang="x-default">Banner Text Color</display-name>
                 <description xml:lang="x-default">Text color of the promotion banner content.&#13;
@@ -1428,6 +1437,7 @@
                 <attribute attribute-id="template" system="true"/>
                 <attribute attribute-id="customCSSFile"/>
                 <attribute attribute-id="bannerOverlayContentAssetId"/>
+                <attribute attribute-id="bannerOverlayPromotionId"/>
             </attribute-group>
             <attribute-group group-id="Content">
                 <display-name xml:lang="x-default">Content</display-name>

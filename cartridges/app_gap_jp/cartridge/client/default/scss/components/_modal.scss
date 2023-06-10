@@ -172,10 +172,9 @@
                             .now-text {
                                 display: inline-block;
                                 font-size: rem-calc(10);
-                                color: $dark-red;
                             }
                             .prod-price {
-                                font-size: rem-calc(16);
+                                font-size: rem-calc(14);
                                 color: $dark-red;
                             }
                             .prod-listPrice {
@@ -335,4 +334,34 @@
             border-radius: 0;
         }
     }
+}
+
+.prod-price .price { 
+    display: inline;
+}
+.prod-price {
+    .swatches-pricing-sale, .swatches-pricing-list  {
+        display: inline;
+        }
+        .swatches-pricing-list {
+            font-weight: 400;
+            font-size: 1.2rem;
+            line-height: 1.6rem;
+            text-decoration-line: line-through;
+            color: #2b2b2b;
+        }
+    .sale-text {
+        color: #2b2b2b;
+    }   
+}
+
+.add-to-cart-modal-container {
+	.prod-price {
+        .swatches-pricing-sale {
+            color: #2b2b2b;
+        }
+        .swatches-pricing-sale.sale-price {
+            color: $dark-red;
+        }
+	}
 }

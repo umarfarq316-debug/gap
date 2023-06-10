@@ -111,8 +111,21 @@
                         <!---Membership marketing banner--->
                         <div class="col-12 d-flex justify-content-center">
                             <div class="card">
+                                <isset name="isLoggedInUser" value="${pdict.returningCustomer}" scope="page" />
                                 <div class="card-body p-3 text-center">
-                                    <isslot id="order-membership-marketing-banner" context="global" description="Membership Marketing Banner for Order Confirmation Page" />
+                                    <isif condition="${brandHelper.isGAPBrand()}">
+                                        <isif condition="${isLoggedInUser}">
+                                            <isslot id="order-complete-banner-gap-login" context="global" description="Membership Marketing Banner for Order Confirmation Page" />
+                                        <iselse>
+                                            <isslot id="order-complete-banner-gap-guest" context="global" description="Membership Marketing Banner for Order Confirmation Page" />
+                                        </isif>
+                                    <iselse>
+                                        <isif condition="${isLoggedInUser}">
+                                            <isslot id="order-complete-banner-br-login" context="global" description="Membership Marketing Banner for Order Confirmation Page" />
+                                        <iselse>
+                                            <isslot id="order-complete-banner-br-guest" context="global" description="Membership Marketing Banner for Order Confirmation Page" />
+                                        </isif>
+                                    </isif>
                                 </div>
                             </div>
                         </div>

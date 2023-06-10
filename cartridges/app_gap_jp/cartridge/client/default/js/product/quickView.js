@@ -28,7 +28,7 @@ function getModalHtmlElement() {
         + '</div>'
         + '</div>'
         + '</div>';
-    $('body').append(htmlString);
+    $('.container.search-results').append(htmlString);
 }
 
 /**
@@ -86,6 +86,69 @@ function fillModalElement(selectedValueUrl) {
     });
 }
 
+ 
+ 
+
+$(document).ready(function () {
+    $(".gap-carousel, .br-carousel").on("click", ".product-video, .video-play-button", function (e) {
+        e.preventDefault();
+
+        var video = $(this).closest(".product-video");
+        if (video.get(0).paused) {
+            video.get(0).play();
+            $(".video-play-button").hide();
+        } else {
+            video.get(0).pause();
+            $(".video-play-button").show();
+        }
+    });
+});
+
+function quickViewMainSlider() { 
+    var $mainSlider = $(".pdp-main-carousel");
+    $mainSlider.not('.slick-initialized').slick({
+        dots: false,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        asNavFor: ".carousel-indicators",
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: false,
+                }
+            }
+        ]
+    });
+}
+
+function thumbnailsSlider() {
+    var $thumbnailsSlider = $(".thumbnails .carousel-indicators");
+    $thumbnailsSlider.not('.slick-initialized').slick({
+        dots: false,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        asNavFor: ".pdp-main-carousel",
+        focusOnSelect: true,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    infinite: false,
+                }
+            }
+        ]
+    });
+}
+
 module.exports = {
     showQuickview: function () {
         $('.quickview').on('click', function (e) {
@@ -103,11 +166,15 @@ module.exports = {
             $('body').removeClass('removeFstModal');
             $('#quickViewModal').addClass('modal fade');
         });
+        
     },
     focusQuickview: function () {
         $('body').on('shown.bs.modal', '#quickViewModal', function () {
             $('#quickViewModal .close').focus();
+            quickViewMainSlider();
+            thumbnailsSlider();
         });
+        
     },
     trapQuickviewFocus: function () {
         $('body').on('keydown', '#quickViewModal', function (e) {
@@ -121,6 +188,7 @@ module.exports = {
             focusHelper.setTabNextFocus(focusParams);
         });
     },
+
     availability: base.availability,
     // addToCart: base.addToCart,
     showSpinner: function () {
@@ -151,6 +219,8 @@ module.exports = {
                 $('.modal.show .full-pdp-link')
                     .attr('href', response.data.product.selectedProductUrl);
             }
+            quickViewMainSlider();
+            thumbnailsSlider();
         });
     },
     updateAddToCart: function () {

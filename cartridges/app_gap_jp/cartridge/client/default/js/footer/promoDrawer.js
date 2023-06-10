@@ -92,7 +92,24 @@ module.exports = function () {
                 $(".promo-backdrop").addClass("d-none");
             }).on("hidden.bs.modal", function () {
                 afterModelClose();
-            });
+            });  
+        });
+
+        $(".promo-overlay-promo").click(function () {
+            $("#myModalPromo").modal("show");
+            var  promoContent = $(this).parent().find(".promo-content").clone();
+            $("#myModalPromo .modal-body").empty();
+            $("#myModalPromo").appendTo("body");  
+            $("#myModalPromo .modal-body").html(promoContent);
+            $("#myModalPromo").on("shown.bs.modal", function () {
+                $(".promo-backdrop").addClass("d-none");
+            }).on("hidden.bs.modal", function () {
+                afterModelClose();
+                
+            }); 
+        });
+        $("#myModalPromo .close").click(function () {
+            $("#myModalPromo").modal("hide");
         });
     }
 };
