@@ -4,7 +4,7 @@
 <isloop items="${slotcontent.content}" var="product" begin="0" end="${end}">
     <div class="glide-slide">
         <isobject object="${product}" view="recommendation">
-            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', true, 'ratings', true, 'showQuickView', false,'swatchShowOnRecommendation', showOnRecommendation)}" />
+            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', true, 'ratings', true, 'showQuickView', false,'swatchShowOnRecommendation', showOnRecommendation)}"/>
         </isobject>
     </div>
 </isloop>
