@@ -86,6 +86,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
     var viewData = res.getViewData();
     var isRefinedCategorySearch = viewData.productSearch ? viewData.productSearch.isRefinedCategorySearch : false;
+    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     viewData.query = req.querystring.q || isRefinedCategorySearch || null;
 
@@ -98,6 +99,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     viewData.cgid = req.querystring.cgid;
+    viewData.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
 
     var tzaAttributes = {};
     try {

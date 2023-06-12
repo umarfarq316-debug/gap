@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <div class="image-container">
-    <a href="${pdict.urls.product}">
+    <a href="${pdict.prodUrl}">
         <ispicture
             p_img_class="${'tile-image'}"
             p_src="${product.images ? product.images['hi-res'][0].url : ''}"
@@ -11,7 +11,7 @@
     </a>
     <isset name="enableQuickBuy" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableQuickBuy")}" scope="page" />
     <isif condition="${pdict.display.showQuickView !== false && enableQuickBuy}">
-        <a class="quickview hidden-sm-down" href="${pdict.urls.quickView}"
+        <div class="quickview hidden-sm-down" data-src="${pdict.urls.quickView}"
             data-toggle="modal"
             data-target="#quickViewModal"
             title="${Resource.msgf('button.quickview', 'common', null, product.productName)}"
@@ -19,8 +19,8 @@
         >
             <span class="fa-stack fa-lg">
                 <i class="fa fa-expand fa-stack-1x"></i>
-                <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark cart-icon-dark" alt="cart icon" />
-            </span> 
-        </a>
+                <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark" alt="cart icon" />
+            </span>
+        </div>
     </isif>
 </div>

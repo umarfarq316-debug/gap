@@ -1,3 +1,5 @@
+<isset name="showOnPLPPage" value="${pdict.enableSwatch.showOnPLPPage !== false && pdict.action == "Search-Show"}" scope="page" />
+
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
@@ -29,7 +31,7 @@
         <isloop items="${productSearch.productIds}" var="product">
             <div class="col-6 col-sm-3 plp-category">
                 <isobject object="${product.productSearchHit}" view="searchhit">
-                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid)}" />
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage)}" />
                 </isobject>
             </div>
         </isloop>
