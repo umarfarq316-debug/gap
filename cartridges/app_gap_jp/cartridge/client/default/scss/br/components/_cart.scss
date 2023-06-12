@@ -209,7 +209,7 @@
 .remove-item {
     .modal-footers {
         .cart-delete-confirmation-btn {
-            background-color: $ivory ;
+            background-color: $ivory !important;
 
             &:hover {
                 background-color: $ivory;
