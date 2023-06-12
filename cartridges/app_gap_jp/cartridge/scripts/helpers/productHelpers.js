@@ -526,4 +526,29 @@ base.getConfig = function (apiProduct, params) {
     return options;
 };
 
+/**
+ *  @description
+ *  Returns the product recommendations for the given product
+ * 
+ * @param {dw.catalog.Product} product
+ * @returns {List} productRecList
+ */
+base.getProductRecommendations = function (productID) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
+    var ArrayList = require("dw/util/ArrayList");
+    var productObject = ProductMgr.getProduct(productID);
+    var PDPRecommendations = productObject.getRecommendations();
+    var productRecList = new ArrayList();
+    for (var i = 0; i < PDPRecommendations.length; i++) {
+        var productRec = PDPRecommendations[i];
+        var productObj = productRec.recommendedItem.master || productRec.recommendedItem.variationGroup ? productRec.recommendedItem : productRec.recommendedItem.masterProduct;
+        var isProductInStock = cartHelpers.isProductInStock(productObj.ID);
+        if (isProductInStock) {
+            productRecList.add(productObj.ID);
+        }
+    }
+    return productRecList;
+};
+
 module.exports = base;

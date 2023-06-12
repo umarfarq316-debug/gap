@@ -1,3 +1,7 @@
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/saveForLater.js");
+</isscript>
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isdecorate template="common/layout/page">
     <isscript>
