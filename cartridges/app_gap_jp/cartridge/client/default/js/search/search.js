@@ -349,6 +349,17 @@ function removeEmptySizeFilters() {
     });
 }
 
+$(".color-swatches a").on("click", function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    var newImage = $(this).data("prodimgsrc");
+    var newpdpurl = $(this).attr("href");
+    var pdplink = $(this).attr("href");
+    $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
+    $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+});
 Object.assign(search, {
     initPage: function () {
         // prevent auto scroll position on page load
@@ -577,6 +588,46 @@ Object.assign(search, {
     hideDisabledSizeFilter: function () {
         removeEmptySizeFilters();
     }
+});
+
+$(document).ready (function () {
+    $(".swatches-slider").slick({
+        dots: false,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    dots: false
+                }
+            }
+        ]
+    });
+
+    function checkArrowsVisibility() {
+        $(".swatches-slider").each(function () {
+            var slider = $(this);
+            var arrowsVisible = slider.find('.slick-prev').is(':visible') || slider.find('.slick-next').is(':visible');
+            if (arrowsVisible) {
+            slider.addClass('arrows-visible');
+            } else {
+            slider.removeClass('arrows-visible');
+            }
+            });
+            }
+    
+    checkArrowsVisibility();
+    $(window).on("resize", checkArrowsVisibility);
+
+    // to fix spinner loading issue on product tile white space
+    $('.product').on('click', e => { e.stopPropagation();});
+                  
 });
 
 module.exports = search;

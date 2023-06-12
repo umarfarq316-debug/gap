@@ -6143,6 +6143,28 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableSwatch">
+                <display-name xml:lang="x-default">Enable Swatch</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enableSwatch": true,
+                            "showOnPLPPage": true,
+                            "showOnSearchResultPage": true,
+                            "showOnRecommendation": true
+                        },
+                        "br": {
+                            "enableSwatch": true,
+                            "showOnPLPPage": true,
+                            "showOnSearchResultPage": true,
+                            "showOnRecommendation": true
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableThreatMatrix">
                 <display-name xml:lang="x-default">Enable Threat Matrix</display-name>
                 <type>boolean</type>
@@ -6942,6 +6964,7 @@
                 <attribute attribute-id="recommendationConfig"/>
                 <attribute attribute-id="maxOrderQty"/>
                 <attribute attribute-id="enableQuickBuy"/>
+                <attribute attribute-id="enableSwatch"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">

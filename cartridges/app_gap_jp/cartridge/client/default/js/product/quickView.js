@@ -151,9 +151,9 @@ function thumbnailsSlider() {
 
 module.exports = {
     showQuickview: function () {
-        $('body').on('click', '.quickview', function (e) {
+        $('.quickview').on('click', function (e) {
             e.preventDefault();
-            var selectedValueUrl = $(this).closest('a.quickview').attr('href');
+            var selectedValueUrl = $(this).closest('div.quickview').data('src');
             $(e.target).trigger('quickview:show');
             getModalHtmlElement();
             fillModalElement(selectedValueUrl);
