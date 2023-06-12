@@ -225,7 +225,7 @@
 
 .pdp-main-carousel {
     .slick-arrow {
-        top: calc(50% - rem-calc(16));
+        top: calc(50% - rem-calc(16)) !important;
 
         @include media-breakpoint-down(lg) {
             &.slick-next {

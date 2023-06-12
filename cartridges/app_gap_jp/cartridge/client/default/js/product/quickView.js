@@ -18,9 +18,7 @@ function getModalHtmlElement() {
         + '<div class="modal-content">'
         + '<div class="modal-header">'
         + '    <a class="full-pdp-link" href=""></a>'
-        + '    <button type="button" class="close pull-right" data-bs-dismiss="modal" data-dismiss="modal">'
-        + '        <span aria-hidden="true">&times;</span>'
-        + '        <span class="sr-only"> </span>'
+        + '    <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">'
         + '    </button>'
         + '</div>'
         + '<div class="modal-body"></div>'
@@ -56,8 +54,9 @@ function parseHtml(html) {
  * replaces the content in the modal window on for the selected product variation.
  * @param {string} selectedValueUrl - url to be used to retrieve a new product model
  */
-function fillModalElement(selectedValueUrl) {
+function fillModalElement(selectedValueUrl, masterID) {
     $('.modal-body').spinner().start();
+    var masterPID = masterID;
     $.ajax({
         url: selectedValueUrl,
         method: 'GET',
@@ -75,10 +74,21 @@ function fillModalElement(selectedValueUrl) {
             $('#quickViewModal .enter-message').text(data.enterDialogMessage);
             $('#quickViewModal').modal('show');
             $('body').trigger('quickview:ready');
-            if(PWR_RENDER){
+            if (PWR_RENDER) {
                 setTimeout(PWR_RENDER(), 2000);
             }
             $.spinner().stop();
+            var pid = data.product.id;
+            var url = data.prodUrl;
+            var wishListItems = $(".wishlist-items").data("wishlistItems") ? $(".wishlist-items").data("wishlistItems") : "";
+            if (wishListItems && wishListItems.indexOf(masterPID) >= 0) {
+                $(".wishlist-button.product-id-"+pid).find(".wishlist-add-icon").attr("hidden", true);
+                $(".wishlist-button.product-id-"+pid).find(".wishlist-remove-icon").removeAttr("hidden");
+                $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
+                $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").removeClass("add-to-wish-list");
+                var removeURL = url.replace("AddProduct", "RemoveProduct") + "?pid=" +pid;
+                $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
+            } 
         },
         error: function () {
             $.spinner().stop();
@@ -138,11 +148,21 @@ function thumbnailsSlider() {
         focusOnSelect: true,
         responsive: [
             {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    infinite: false
+                }
+            },
+            {
                 breakpoint: 768,
                 settings: {
                     slidesToShow: 3,
                     slidesToScroll: 1,
                     infinite: false,
+                    vertical: true,
+                    arrows: false
                 }
             }
         ]
@@ -156,7 +176,8 @@ module.exports = {
             var selectedValueUrl = $(this).closest('div.quickview').data('src');
             $(e.target).trigger('quickview:show');
             getModalHtmlElement();
-            fillModalElement(selectedValueUrl);
+            var masterID = $(this).closest('div.product').data('pid');
+            fillModalElement(selectedValueUrl, masterID);
         });
         $('body').on('click', '.add-to-cart', function () {
             $('body').addClass('removeFstModal');
@@ -166,7 +187,10 @@ module.exports = {
             $('body').removeClass('removeFstModal');
             $('#quickViewModal').addClass('modal fade');
         });
-        
+        $('body').on('click', '.continue-shopping', function () {
+            $('body').removeClass('removeFstModal');
+            $('#quickViewModal').addClass('modal fade');
+        });
     },
     focusQuickview: function () {
         $('body').on('shown.bs.modal', '#quickViewModal', function () {
@@ -199,11 +223,6 @@ module.exports = {
     hideDialog: function () {
         $('body').on('product:afterAddToCart', function () {
             $('#quickViewModal').modal('hide');
-        });
-    },
-    beforeUpdateAttribute: function () {
-        $('body').on('product:beforeAttributeSelect', function () {
-            $('.modal.show .modal-content').spinner().start();
         });
     },
     updateAttribute: function () {

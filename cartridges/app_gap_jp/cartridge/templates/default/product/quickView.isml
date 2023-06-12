@@ -25,7 +25,7 @@
             </div>
             <!-- Prices -->
             <div class="prices">
-                <isset name="price" value="${product.price}" scope="page" />
+                <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
                 <isinclude template="product/components/pricing/main" />
             </div>
             <!-- Rating -->
@@ -152,20 +152,38 @@
                                     </span>
                                 </isif>
                             </button>
-                            <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
-                                <span class="wishlist-add-icon">
-                                    <isinlinesvg svg_src="icon-heart" svg_width="16" />
-                                </span>
-                                <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
-                                    <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
-                                </span>
-                                <span hidden class="wishlist-remove-icon">
-                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
-                                </span>
-                                <span hidden class="whishlist-registered-button wishlist-remove-icon">
-                                    <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
-                                </span>
-                            </button>
+                            <isif condition="${session.customer.authenticated}">
+                                <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
+                                    <span class="wishlist-add-icon">
+                                        <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                    </span>
+                                    <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
+                                        <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
+                                    </span>
+                                    <span hidden class="wishlist-remove-icon">
+                                        <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                    </span>
+                                    <span hidden class="whishlist-registered-button wishlist-remove-icon">
+                                        <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                    </span>
+                                </button>
+                            </isif>
+                            <isif condition="${!session.customer.authenticated}">
+                                <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-listTwo quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
+                                    <span class="wishlist-add-icon">
+                                        <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                    </span>
+                                    <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
+                                        <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
+                                    </span>
+                                    <span hidden class="wishlist-remove-icon">
+                                        <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                    </span>
+                                    <span hidden class="whishlist-registered-button wishlist-remove-icon">
+                                        <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                    </span>
+                                </button>
+                            </isif>
                         </div>
                     </div>
                 </isif>

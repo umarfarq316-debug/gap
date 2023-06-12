@@ -509,6 +509,9 @@
         border-bottom: none;
         background: #f5f6f8;
     }
+    .swatches-group {
+        margin-bottom: 0 !important;
+    }
     .full-pdp-link {
         display: none;
     }
@@ -518,7 +521,8 @@
         line-height: 35px;
     }
     .variation-attribute-label.size {
-        margin-bottom: 30px;
+        margin-bottom: 15px;
+        text-transform: capitalize;
     }
     .wishlist-link {
         position: relative;
@@ -580,10 +584,14 @@
         content: "";
         background: none;
     }
-    .attribute-selector-button.unselectable.not-available {
+    .attribute-selector-button.selected {
+        background-color: #002554;
+        color: white;
+    }
+    .js-attribute-selector.unselectable:disabled {
         position: relative;
     }
-    .attribute-selector-button.unselectable.not-available::after {
+    .js-attribute-selector.unselectable:disabled::after {
         content: "";
         position: absolute;
         width: 5rem;
@@ -596,10 +604,9 @@
     }
     .p-w-r .pr-category-snippet {
         margin: inherit;
-        margin-bottom: 30px;
     }
     .swatches-group-items {
-        margin-bottom: 30px;
+        margin-bottom: 15px;
         display: inline-block;
     }
     .pr-category-snippet__total.pr-category-snippet__item {
@@ -608,6 +615,7 @@
     .swatches__color {
         padding: 0px 3px;
         float: left;
+        height: 45px;
     }
     .color-attribute .swatch-circle.selected {
         border: 0.1rem solid #000;
@@ -628,6 +636,16 @@
     .quick-view-dialog .color-attribute {
         width: 40px;
         height: 40px;
+    }
+    .product-image-container {
+        @include media-breakpoint-down(sm) {
+            display: flex;
+        }
+    }
+    .slick-list.draggable {
+        @include media-breakpoint-down(sm) {
+            height: 375px !important;
+        }
     }
     .carousel-indicators {
         padding: 0;
@@ -693,3 +711,35 @@
         z-index: 9999;
     }
 }
+
+.lazy.picture-img, .thumbnail-video-play-button {
+    cursor: pointer;
+}
+
+.selected-color-name {
+    text-transform: capitalize;
+}
+
+.navbar-header #quickViewModal [class*=col-] {
+    display: initial;
+}
+
+.navbar-header .search .site-search #quickViewModal .icon {
+    position: initial;
+}
+
+.removeShippingCSS {
+    .suggestions-wrapper {
+        position: initial;
+    }
+}
+.removeShippingCSS {
+    .suggestions {
+        z-index: auto;
+    }
+}
+
+.navbar-header #quickViewModal .row {
+    flex-wrap: wrap;
+}
+
