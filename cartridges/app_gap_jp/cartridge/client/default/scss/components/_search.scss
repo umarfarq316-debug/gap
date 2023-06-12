@@ -642,6 +642,11 @@
             display: flex;
         }
     }
+    .slick-list.draggable {
+        @include media-breakpoint-down(sm) {
+            height: 375px !important;
+        }
+    }
     .carousel-indicators {
         padding: 0;
         margin: 0;
