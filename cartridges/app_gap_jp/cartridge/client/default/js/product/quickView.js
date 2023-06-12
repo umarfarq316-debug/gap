@@ -225,11 +225,6 @@ module.exports = {
             $('#quickViewModal').modal('hide');
         });
     },
-    beforeUpdateAttribute: function () {
-        $('body').on('product:beforeAttributeSelect', function () {
-            $('.modal.show .modal-content').spinner().start();
-        });
-    },
     updateAttribute: function () {
         $('body').on('product:afterAttributeSelect', function (e, response) {
             if ($('.modal.show .product-quickview.bundle-items').length) {
