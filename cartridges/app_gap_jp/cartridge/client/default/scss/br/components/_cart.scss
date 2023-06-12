@@ -193,7 +193,7 @@
 .remove-item {
     .modal-footer {
         .cart-delete-confirmation-btn {
-            background-color: $ivory;
+            background-color: $ivory ;
 
             &:hover {
                 background-color: $ivory;
@@ -206,7 +206,17 @@
         }
     }
 }
+.remove-item {
+    .modal-footers {
+        .cart-delete-confirmation-btn {
+            background-color: $ivory !important;
 
+            &:hover {
+                background-color: $ivory;
+            }
+        }
+    }
+}
 .free-shippping {
     .slider {
         .slider-bar {
