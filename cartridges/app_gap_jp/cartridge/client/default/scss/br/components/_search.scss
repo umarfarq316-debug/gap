@@ -180,6 +180,7 @@
     background: black;
 }
 
-body .add-to-wishlist-messages .add-to-wishlist-alert {
-    background: black;
+.remove-item .modal-footers .cart-delete-confirmation-btn {
+    color: #fff;
+    background: $ivory;
 }
