@@ -151,3 +151,27 @@
         padding: 7px 16px;
     }
 }
+
+.password-eye-icon {
+    background-image: url("../images/eye-strike.svg");
+    width: 24px;
+    height: 20px;
+    z-index: 2;
+    position: absolute;
+    top: 14px;
+    background-repeat: no-repeat;
+    right: 34px;
+    opacity: 0.8;
+    background-size: 80%;
+    background-position: center center;
+    cursor: pointer;
+}
+
+.password-eye-icon.strike {
+    background-image: url("../images/eye.svg");
+}
+
+.is-invalid   .password-eye-icon { 
+    bottom: 40px;
+}
+
