@@ -192,6 +192,7 @@ module.exports = {
                 }
 
                 window.utag.view(utagData);
+                $(document).trigger("utag:initialized")
             }
         });
     },
@@ -226,7 +227,7 @@ module.exports = {
         window.localStorage.removeItem("customerEvent");
 
         if (customerEvent && typeof window.utag_data !== "undefined") {
-            $(window).on("load", function () {
+            $(document).on("utag:initialized", function () {
                 trackProfileEvent(customerEvent);
             });
         }
