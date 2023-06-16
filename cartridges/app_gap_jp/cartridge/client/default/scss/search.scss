@@ -186,14 +186,6 @@
             right: -8px;
         }
     }
-    .slick-prev.slick-arrow.slick-disabled {
-        display: block !important;
-        pointer-events: none;
-    }
-    .slick-next.slick-arrow.slick-disabled {
-        display: block !important;
-        pointer-events: none;
-    }
     .slick-arrow.slick-prev, .slick-arrow.slick-next {
         @include media-breakpoint-down (lg) {
             top: 0;
