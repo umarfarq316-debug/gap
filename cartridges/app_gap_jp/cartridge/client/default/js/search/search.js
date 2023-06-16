@@ -349,16 +349,19 @@ function removeEmptySizeFilters() {
     });
 }
 
-$(".color-swatches a").on("click", function (e) {
+$("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     e.stopPropagation();
+    e.stopImmediatePropagation();
     e.preventDefault();
     var newImage = $(this).data("prodimgsrc");
     var newpdpurl = $(this).attr("href");
     var pdplink = $(this).attr("href");
+    $(this).parents(".swatches").find("a").removeClass("selected-color");
     $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
     $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
     $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+    $(this).addClass("selected-color");
 });
 Object.assign(search, {
     initPage: function () {
@@ -596,13 +599,13 @@ $(document).ready (function () {
         infinite: false,
         speed: 300,
         slidesToShow: 5,
-        slidesToScroll: 1,
+        slidesToScroll: 5,
         responsive: [
             {
                 breakpoint: 768,
                 settings: {
                     slidesToShow: 4,
-                    slidesToScroll: 1,
+                    slidesToScroll: 4,
                     infinite: false,
                     dots: false
                 }
@@ -626,7 +629,7 @@ $(document).ready (function () {
     $(window).on("resize", checkArrowsVisibility);
 
     // to fix spinner loading issue on product tile white space
-    $('.product').on('click', e => { e.stopPropagation();});
+    //$('.product').on('click', e => { e.stopPropagation();});
                   
 });
 

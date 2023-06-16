@@ -172,9 +172,6 @@
         }
         .swatches-slider {
             .slick-list {
-                .slick-slide {
-                    width: 30px !important;
-                }
                 .slick-track {
                     margin-left: 5px;
                 }
@@ -184,6 +181,9 @@
                 box-shadow: none;
                 height: 22px;
                 width: 22px;
+            }
+            .selected-color {
+                border: 1px solid $ivory !important;
             }
         }
     }
