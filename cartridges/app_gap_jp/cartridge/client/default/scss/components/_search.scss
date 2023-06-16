@@ -667,7 +667,9 @@
 
     .thumbnails {
         .slick-slider .slick-list {
-            height: 315px !important;
+            @include media-breakpoint-down(sm) {
+                height: 315px !important;
+            }
         }
     }
 }
