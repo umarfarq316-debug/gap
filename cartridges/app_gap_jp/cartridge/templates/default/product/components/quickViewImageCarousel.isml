@@ -2,7 +2,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl pe-lg-0 ${!brandHelper.isGAPBrand() ? "px-0 ps-lg-3" : ""}">
     <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
-        <isif condition="${brandHelper.isGAPBrand()}">
+         
             <div class="product-image-container">
                 <div class="gap-carousel main-images col-lg-12 ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'col-9 col-lg-12': ''} ">
                     <div class="carousel-inner pdp-main-carousel ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-carousel-init': ''}" role="listbox">
@@ -57,33 +57,6 @@
                     </ol>
                 </div>
             </div>
-        <iselse>
-            <div class="br-carousel main-images pdp-images row ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''}">
-                <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
-                    <div class="product-image zoom-box col-12 ${pdict.carouselObjects.length > 1 ? 'col-lg-6' : ''}" id="img-container">                        
-                        <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
-                            <video class="product-video" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
-                                <source src="${carouselObject.url}" type="video/mp4">
-                            </video>
-                            <div class="video-play-button">
-                                <div class="video-play-icon">
-                                    <i class="svg-icon svg-bg-icon-play"></i>
-                                </div>
-                            </div>
-                        <iselse>
-                            <ispicture
-                                p_img_class="${'d-block img-fluid'}"
-                                p_src="${carouselObject.url}"
-                                p_alt="${carouselObject.alt + '-' + carouselObject.index}"
-                                p_img_type="${product.carouselObject && product.carouselObject.length > 1 ? 'pdpMain' : ''}"
-                                p_data_attrs="${'ref=' + carouselObject.url}"
-                            />
-                        </isif>
-                    </div>
-                </isloop>
-                <div class="arrow-controls"></div>
-            </div>
-            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
-        </isif>
+         
     </div>
 </div>
