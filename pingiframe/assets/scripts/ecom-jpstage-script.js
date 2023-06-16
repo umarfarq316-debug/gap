@@ -80,4 +80,17 @@ $(document).ready(function() {
         $(this).removeClass("is-valid");
         $(this).closest(".field-wrapper").find(".error-message").show();
     });
+
+    $('.password-eye-icon').click(function () {
+        var passwordField = $(this).parent().find('input');
+        var passwordFieldType = passwordField.attr('type');
+
+        if (passwordFieldType === 'password') {
+          passwordField.attr('type', 'text');
+          $(this).addClass('strike');
+        } else {
+          passwordField.attr('type', 'password');
+          $(this).removeClass('strike');
+        }
+    });
 });
