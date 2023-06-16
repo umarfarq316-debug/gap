@@ -266,7 +266,7 @@ function updateSortOptions(response) {
 function loadMore($target, async, event, trackSessionClick) {
     var showMoreUrl = $target.data("url");
     var containerRef = $target.closest(".grid-footer");
-
+    alert("asd");
     if (trackSessionClick) {
         $.spinner().start();
     }
@@ -296,6 +296,7 @@ function loadMore($target, async, event, trackSessionClick) {
             if (trackSessionClick) {
                 $.spinner().stop();
             }
+            swatchesSlider();
         },
         error: function () {
             if (trackSessionClick) {
@@ -305,7 +306,7 @@ function loadMore($target, async, event, trackSessionClick) {
     };
 
     $.ajax(options);
-
+    
     return true;
 }
 
@@ -348,7 +349,7 @@ function removeEmptySizeFilters() {
         }
     });
 }
-
+ 
 $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     e.stopPropagation();
     e.stopImmediatePropagation();
@@ -592,9 +593,8 @@ Object.assign(search, {
         removeEmptySizeFilters();
     }
 });
-
-$(document).ready (function () {
-    $(".swatches-slider").slick({
+function swatchesSlider() {
+    $(".swatches-slider").not('.slick-initialized').slick({
         dots: false,
         infinite: false,
         speed: 300,
@@ -612,7 +612,10 @@ $(document).ready (function () {
             }
         ]
     });
+}
 
+$(document).ready (function () {
+    swatchesSlider();
     function checkArrowsVisibility() {
         $(".swatches-slider").each(function () {
             var slider = $(this);
