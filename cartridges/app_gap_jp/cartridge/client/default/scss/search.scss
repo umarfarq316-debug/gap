@@ -165,32 +165,32 @@
 
 .plp-swatches-slider {
     .slick-list.draggable {
-        width: 150px;
         margin: 0 auto;
     }
     .slick-prev.slick-arrow {
+        left: -5px;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
         @include media-breakpoint-down (lg) {
-            left: 0;
+            left: -8px;
         }
     }
     .slick-next.slick-arrow {
+        right: -8px;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
         @include media-breakpoint-down (lg) {
-            right: 0;
+            right: -13px;
         }
-    }
-    .slick-prev.slick-arrow.slick-disabled {
-        display: block !important;
-        pointer-events: none;
     }
     .slick-arrow.slick-prev, .slick-arrow.slick-next {
         @include media-breakpoint-down (lg) {
             top: 0;
         }
+    }
+    .slick-slide {
+        text-align: center;
     }
 }
