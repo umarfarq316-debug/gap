@@ -169,22 +169,28 @@
         margin: 0 auto;
     }
     .slick-prev.slick-arrow {
+        left: 0;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
         @include media-breakpoint-down (lg) {
-            left: 0;
+            left: -8px;
         }
     }
     .slick-next.slick-arrow {
+        right: 0;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
         @include media-breakpoint-down (lg) {
-            right: 0;
+            right: -8px;
         }
     }
     .slick-prev.slick-arrow.slick-disabled {
+        display: block !important;
+        pointer-events: none;
+    }
+    .slick-next.slick-arrow.slick-disabled {
         display: block !important;
         pointer-events: none;
     }
