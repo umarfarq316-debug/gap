@@ -171,7 +171,7 @@ function thumbnailsSlider() {
 
 module.exports = {
     showQuickview: function () {
-        $('.quickview').on('click', function (e) {
+        $("body").on('click', '.quickview', function (e) {
             e.preventDefault();
             var selectedValueUrl = $(this).closest('div.quickview').data('src');
             $(e.target).trigger('quickview:show');
