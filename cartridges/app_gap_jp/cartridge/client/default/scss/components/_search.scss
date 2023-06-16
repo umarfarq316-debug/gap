@@ -519,6 +519,11 @@
         font-weight: normal;
         font-size: 15px !important;
         line-height: 35px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        display: -webkit-box;
     }
     .variation-attribute-label.size {
         margin-bottom: 15px;
@@ -554,6 +559,19 @@
     }
     .quickview-btn {
         margin-right: 10px;
+        @include media-breakpoint-down(sm) {
+            .quick-view-wishlist {
+                .whishlist-register-button {
+                    display: none;
+                }
+            }
+            .quick-view-wishlist {
+                border-radius: 50%;
+                width: 45px;
+                border: 1px solid #dedede;
+            }
+        }
+        
     }
     .cart-and-ipay .add-to-cart-global {
         width: 100%;
@@ -562,6 +580,7 @@
     .add-to-cart {
         width: 100%;
         height: 45px;
+        margin: 0;
         background: $prussian-blue;
     }
     .prices {
@@ -642,11 +661,7 @@
             display: flex;
         }
     }
-    .slick-list.draggable {
-        @include media-breakpoint-down(sm) {
-            height: 375px !important;
-        }
-    }
+    
     .carousel-indicators {
         padding: 0;
         margin: 0;
@@ -661,6 +676,19 @@
         .thumbnail-video {
             width: 100%;
             height: auto;
+        }
+    }
+
+    .thumbnails {
+        .slick-slider .slick-list {
+            @include media-breakpoint-down(sm) {
+                height: 315px !important;
+            }
+        }
+    }
+    .main-images {
+        .slick-arrow {
+            top: calc(44%) !important;
         }
     }
 }
