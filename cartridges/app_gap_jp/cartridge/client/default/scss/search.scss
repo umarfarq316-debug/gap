@@ -165,11 +165,10 @@
 
 .plp-swatches-slider {
     .slick-list.draggable {
-        width: 150px;
         margin: 0 auto;
     }
     .slick-prev.slick-arrow {
-        left: 0;
+        left: -5px;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
@@ -178,17 +177,20 @@
         }
     }
     .slick-next.slick-arrow {
-        right: 0;
+        right: -8px;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
         @include media-breakpoint-down (lg) {
-            right: -8px;
+            right: -13px;
         }
     }
     .slick-arrow.slick-prev, .slick-arrow.slick-next {
         @include media-breakpoint-down (lg) {
             top: 0;
         }
+    }
+    .slick-slide {
+        text-align: center;
     }
 }

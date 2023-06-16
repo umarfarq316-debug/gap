@@ -43,7 +43,7 @@
                     <isinclude template="product/components/mainAttributes" />
                     <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                         <div data-attr="${attr.id}" class="swatch row">
-                            <div class="col-8">
+                            <div class="col-12 col-lg-8">
                                 <isset name="isBundle" value="${false}" scope="page" />
                                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                                 <isinclude template="product/components/quickViewVariationAttribute" />

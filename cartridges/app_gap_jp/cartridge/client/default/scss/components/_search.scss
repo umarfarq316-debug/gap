@@ -519,6 +519,11 @@
         font-weight: normal;
         font-size: 15px !important;
         line-height: 35px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        display: -webkit-box;
     }
     .variation-attribute-label.size {
         margin-bottom: 15px;
@@ -642,11 +647,7 @@
             display: flex;
         }
     }
-    .slick-list.draggable {
-        @include media-breakpoint-down(sm) {
-            height: 375px !important;
-        }
-    }
+    
     .carousel-indicators {
         padding: 0;
         margin: 0;
@@ -661,6 +662,12 @@
         .thumbnail-video {
             width: 100%;
             height: auto;
+        }
+    }
+
+    .thumbnails {
+        .slick-slider .slick-list {
+            height: 315px !important;
         }
     }
 }
