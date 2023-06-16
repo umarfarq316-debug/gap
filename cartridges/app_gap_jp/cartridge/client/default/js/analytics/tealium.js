@@ -321,19 +321,22 @@ module.exports = {
             }
 
             var utagData = window.utag_data;
-            var index = utagData.product_sku.indexOf(product_id.toString());
+            var index;
+            if (utagData && utagData.product_sku) {
+                index = utagData.product_sku.indexOf(product_id.toString());
+            }
 
             window.utag.link({
                 business_unit_id: utagData.business_unit_id,
                 event_name: "save_for_later",
-                product_gross_merchandise_bag: [utagData.product_gross_merchandise_bag[index]],
-                product_markdown_amount_bag: [utagData.product_markdown_amount_bag[index]],
-                product_id: [utagData.product_id[index]],
-                product_category: [utagData.product_category[index]],
-                product_name: [utagData.product_name[index]],
-                product_quantity: [utagData.product_quantity[index]],
-                product_size: [utagData.product_size[index]],
-                product_sku: [utagData.product_sku[index]],
+                product_gross_merchandise_bag: index ? [utagData.product_gross_merchandise_bag[index]] : "",
+                product_markdown_amount_bag: index ? [utagData.product_markdown_amount_bag[index]] : "",
+                product_id: index ? [utagData.product_id[index]] : "",
+                product_category: index ? [utagData.product_category[index]] : "",
+                product_name: index ? [utagData.product_name[index]] : "",
+                product_quantity: index ? [utagData.product_quantity[index]] : "",
+                product_size: index ? [utagData.product_size[index]] : "",
+                product_sku: index ? [utagData.product_sku[index]] : "",
                 sfcc: utagData.sfcc
             });
         });
@@ -456,7 +459,10 @@ module.exports = {
             var utagData = window.utag_data;
             var productID = data.productID;
             var cartData = $("[name=\"tealium-cart-data\"]").length ? JSON.parse($("[name=\"tealium-cart-data\"]").val()) : utagData;
-            var idx = cartData.product_sku.indexOf("" + productID);
+            var idx;
+            if (cartData && cartData.product_sku) {
+                idx = cartData.product_sku.indexOf("" + productID);
+            }
 
             var productLine = {
                 business_unit_id: utagData.business_unit_id,
@@ -464,14 +470,14 @@ module.exports = {
                 page_name: utagData.page_name,
                 page_type: utagData.page_type,
                 channel: utagData.channel,
-                product_brand: [cartData.product_brand[idx]],
-                product_category: [cartData.product_category[idx]],
-                product_gross_merchandise_bag: [cartData.product_gross_merchandise_bag[idx]],
-                product_markdown_amount_bag: [cartData.product_markdown_amount_bag[idx]],
+                product_brand: idx ? [cartData.product_brand[idx]] : "",
+                product_category: idx ? [cartData.product_category[idx]] : "",
+                product_gross_merchandise_bag: idx ? [cartData.product_gross_merchandise_bag[idx]] : "",
+                product_markdown_amount_bag: idx ? [cartData.product_markdown_amount_bag[idx]] : "",
                 product_id: [productID],
-                product_name: [cartData.product_name[idx]],
-                product_quantity: [cartData.product_quantity[idx]],
-                product_sku: [cartData.product_sku[idx]],
+                product_name: idx ? [cartData.product_name[idx]] : "",
+                product_quantity: idx ? [cartData.product_quantity[idx]] : "",
+                product_sku: idx ? [cartData.product_sku[idx]] : "",
                 sfcc: utagData.sfcc
             };
 
