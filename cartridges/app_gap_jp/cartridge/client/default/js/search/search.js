@@ -266,7 +266,6 @@ function updateSortOptions(response) {
 function loadMore($target, async, event, trackSessionClick) {
     var showMoreUrl = $target.data("url");
     var containerRef = $target.closest(".grid-footer");
-    alert("asd");
     if (trackSessionClick) {
         $.spinner().start();
     }
