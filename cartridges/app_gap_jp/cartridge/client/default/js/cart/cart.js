@@ -848,7 +848,11 @@ module.exports = function () {
             $(".modal.show").find(response.container).data("pid", response.data.product.id);
             $(".modal.show").find(response.container).find(".product-id").text(response.data.product.id);
         } else {
-            $(".modal.show .product-quickview").data("pid", response.data.product.id);
+            if (response.data.product.productType !== "variationGroup") {
+                $(".js-quickview-popup").each(function () {
+                    $(this).attr("data-pid", response.data.product.id);
+                });                
+            }
         }
     });
 
