@@ -554,6 +554,13 @@
     .quick-view-dialog .modal-footer {
         border-top: 1px solid lightgray;
     }
+    .quick-view-dialog {
+        .modal-bottom  {
+            .row {
+                margin: 0;
+            }
+        }
+    }
     .attributes hr {
         display: none;
     }
@@ -582,6 +589,7 @@
         height: 45px;
         margin: 0;
         background: $prussian-blue;
+        padding: 10px;
     }
     .prices {
         text-align: left;
@@ -624,8 +632,10 @@
     .p-w-r .pr-category-snippet {
         margin: inherit;
     }
-    .swatches-group-items {
+    .swatch.row{
         margin-bottom: 15px;
+    }
+    .swatches-group-items {
         display: inline-block;
     }
     .pr-category-snippet__total.pr-category-snippet__item {
@@ -690,6 +700,9 @@
         .slick-arrow {
             top: calc(44%) !important;
         }
+    }
+    .pdp-main-carousel:not(.slick-initialized) .carousel-item, .br-carousel:not(.slick-initialized) .carousel-item {
+        display: block;
     }
 }
 
