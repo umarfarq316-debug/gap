@@ -148,6 +148,7 @@ function thumbnailsSlider() {
         slidesToScroll: 1,
         asNavFor: ".pdp-main-carousel",
         focusOnSelect: true,
+        verticalSwiping: true,
         responsive: [
             {
                 breakpoint: 1024,
@@ -199,6 +200,10 @@ module.exports = {
             $('#quickViewModal .close').focus();
             quickViewMainSlider();
             thumbnailsSlider();
+            var oneSize = $('div.swatch[data-attr="size"]');
+            if (oneSize.find(".attribute button.js-attribute-selector").length == 2) {
+                oneSize.find(".js-attribute-selector").trigger("click");
+            }
         });
         
     },
