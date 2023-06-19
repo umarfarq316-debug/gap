@@ -784,3 +784,12 @@
     flex-wrap: wrap;
 }
 
+.add-to-cart-modal-carousel-quickview  {
+    .carousel-heading {
+        padding-left: 0;
+    }
+    .product-carousel {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
