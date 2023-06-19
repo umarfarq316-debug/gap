@@ -55,7 +55,7 @@ module.exports = {
             if (isPDP) {
                 pid = $(".product-detail:not('.bundle-item')").data("pid");
             } else {
-                pid = $(this).closest(".products").data("pid");
+                pid = $(this).closest(".product").data("pid");
             }
 
             var button = $(this);

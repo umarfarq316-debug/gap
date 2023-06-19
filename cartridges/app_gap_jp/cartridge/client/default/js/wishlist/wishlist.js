@@ -8,7 +8,7 @@ output.removeFromWishlist = function () {
         e.preventDefault();
         var url = $(this).attr("data-url");
         var elMyAccount = $(".account-wishlist-item").length;
-        var pid = $(this).closest(".products").data("pid");
+        var pid = $(this).closest(".product").data("pid");
         var isPDP = $(this).data("isPdp");
 
         // If user is in my account page, call removeWishlistAccount() end point, re-render wishlist cards
