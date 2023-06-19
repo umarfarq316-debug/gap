@@ -43,7 +43,7 @@
                     <isinclude template="product/components/mainAttributes" />
                     <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                         <div data-attr="${attr.id}" class="swatch row">
-                            <div class="col-12 col-lg-8">
+                            <div class="col-12 col-lg-12">
                                 <isset name="isBundle" value="${false}" scope="page" />
                                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                                 <isinclude template="product/components/quickViewVariationAttribute" />
@@ -139,30 +139,30 @@
                                     <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
                                     <isif condition="${IsGAPBrand}">
                                         <span class="wishlist-remove-icon">
-                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
                                         </span>
                                         <span hidden class="wishlist-add-icon">
-                                            <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart" svg_width="20" />
                                         </span>
                                     <iselse>
                                         <span class="wishlist-remove-icon">
-                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
                                         </span>
                                         <span hidden class="wishlist-add-icon">
-                                            <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart" svg_width="20" />
                                         </span>
                                     </isif>
                                 </button>
                                 <isif condition="${session.customer.authenticated}">
                                     <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
                                         <span class="wishlist-add-icon">
-                                            <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart" svg_width="20" />
                                         </span>
                                         <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
                                             <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
                                         </span>
                                         <span hidden class="wishlist-remove-icon">
-                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
                                         </span>
                                         <span hidden class="whishlist-registered-button wishlist-remove-icon">
                                             <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
@@ -172,13 +172,13 @@
                                 <isif condition="${!session.customer.authenticated}">
                                     <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-listTwo quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
                                         <span class="wishlist-add-icon">
-                                            <isinlinesvg svg_src="icon-heart" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart" svg_width="20" />
                                         </span>
                                         <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
                                             <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
                                         </span>
                                         <span hidden class="wishlist-remove-icon">
-                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="16" />
+                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
                                         </span>
                                         <span hidden class="whishlist-registered-button wishlist-remove-icon">
                                             <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
@@ -190,7 +190,7 @@
                     </isif>
                 </isif>
                 <!-- Cart and [Optionally] Apple Pay -->
-                <div class="col-10 col-lg-6 pr-md-2">
+                <div class=" col-lg-6 pr-md-2   ${pdict.customer.profile !== null ? 'col-10': 'col-12'}">
                     <isif condition="${pdict.addToCartUrl}">
                         <isinclude template="product/components/addToCartProduct" />
                     <iselse>
