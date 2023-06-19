@@ -615,10 +615,10 @@
         background-color: #002554;
         color: white;
     }
-    .js-attribute-selector.unselectable:disabled {
+    .js-attribute-selector.unselectable:disabled , .js-attribute-selector.not-available:disabled  {
         position: relative;
     }
-    .js-attribute-selector.unselectable:disabled::after {
+    .js-attribute-selector.unselectable:disabled::after , .js-attribute-selector.not-available:disabled::after {
         content: "";
         position: absolute;
         width: 5rem;
