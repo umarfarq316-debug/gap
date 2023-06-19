@@ -13,7 +13,7 @@ function getPidValue($el) {
     var pid;
 
     if ($("#quickViewModal").hasClass("show") && !$(".product-set").length) {
-        pid = $($el).closest(".modal-content").find(".product-quickview").data("pid");
+        pid = $($el).closest(".modal-content").find(".js-quickview-popup").attr("data-pid");
     } else if ($(".product-set-detail").length || $(".product-set").length) {
         pid = $($el).closest(".product-detail").find(".product-id").text();
     } else {

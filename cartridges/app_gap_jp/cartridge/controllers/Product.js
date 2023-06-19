@@ -129,6 +129,7 @@ server.append("ShowQuickView", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isBrProduct = false;
+    var customer = req.currentCustomer.raw; 
     var viewData = res.getViewData();
     if (viewData.product.brand == Resource.msg("global.brand.bananarepublic", "common", null)) {
         isBrProduct = true;
@@ -149,6 +150,7 @@ server.append("ShowQuickView", function (req, res, next) {
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.product =  showProductPageHelperResult.product;
     viewData.isBrProduct = isBrProduct;
+    viewData.customer = customer;
     res.setViewData(viewData);
     var whishListUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
     var prodUrl = whishListUrl;
