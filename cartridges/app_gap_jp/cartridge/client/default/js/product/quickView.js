@@ -114,26 +114,28 @@ $(document).ready(function () {
     });
 });
 
-function quickViewMainSlider() { 
+function quickViewMainSlider() {
     var $mainSlider = $(".pdp-main-carousel");
-    $mainSlider.not('.slick-initialized').slick({
-        dots: false,
-        infinite: false,
-        speed: 300,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        asNavFor: ".carousel-indicators",
-        responsive: [
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    infinite: false,
+    if (($mainSlider).find(".carousel-item").length > 2) {
+        $mainSlider.not('.slick-initialized').slick({
+            dots: false,
+            infinite: false,
+            speed: 300,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            asNavFor: ".carousel-indicators",
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        infinite: false,
+                    }
                 }
-            }
-        ]
-    });
+            ]
+        });
+    }
 }
 
 function thumbnailsSlider() {
