@@ -81,7 +81,10 @@ function fillModalElement(selectedValueUrl, masterID) {
             var pid = data.product.id;
             var url = data.prodUrl;
             var wishListItems = $(".wishlist-items").data("wishlistItems") ? $(".wishlist-items").data("wishlistItems") : "";
-            if (wishListItems && wishListItems.indexOf(masterPID) >= 0) {
+            var elementIndex = wishListItems.findIndex(function (element) {
+                return element === pid;
+            });
+            if (wishListItems && elementIndex >= 0) {
                 $(".wishlist-button.product-id-"+pid).find(".wishlist-add-icon").attr("hidden", true);
                 $(".wishlist-button.product-id-"+pid).find(".wishlist-remove-icon").removeAttr("hidden");
                 $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
