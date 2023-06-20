@@ -1,6 +1,7 @@
 "use strict";
 var base = require("./base");
 var focusHelper = require("../components/focus");
+var breakpointUtil = require("../util/breakpoints");
 
 /**
  * Generates the modal window on the first call.
@@ -308,3 +309,34 @@ module.exports = {
         });
     }
 };
+
+var $slider = $(".add-to-cart-modal-carousel .glide-slides");
+$("#addToCartSuccess").on("shown.bs.modal", function () {
+    $slider.slick("setPosition");
+    $(window).on("resize");
+    $slider.slick({
+        dots: true,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    dots: true
+                }
+            }
+        ]
+    });
+    $slider.slick("refresh");
+    var breakpointSize  = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    if (IsMobile) { 
+        $(".add-to-cart-modal-carousel .glide-slides").find(".slick-dots > li button").trigger("click");
+    }
+});
