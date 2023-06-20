@@ -132,7 +132,7 @@
             <div class="col-12 d-flex">
                 <!-- Add to Wishlist -->
                 <isif condition="${IsWishlistEnabled}">
-                    <isif condition="${pdict.customer.profile !== null}">
+                    <isif condition="${pdict.customer.profile !== null && IsGAPBrand}">
                         <div class="col-2 col-lg-6 quickview-btn pl-md-2">
                             <div class="wishlist-button product-id-${product.id}">
                                 <button type="submit" hidden class="pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">
