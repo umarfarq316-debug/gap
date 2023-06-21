@@ -178,6 +178,9 @@
     .quickview-btn button {
         border: 2px solid #000;
     }
+    .marketing-flag {
+        border: none;
+    }
 }
 .add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
     background: black;
@@ -187,3 +190,13 @@
     color: #fff;
     background: $ivory;
 }
+
+.add-to-wishlist-messages,
+    .remove-from-wishlist-messages {
+
+        .add-to-wishlist-alert,
+        .remove-from-wishlist-alert {
+            background-color: $ivory !important;
+        }
+    }
+    
