@@ -528,7 +528,7 @@
         -webkit-line-clamp: 2;
         display: -webkit-box;
     }
-    .variation-attribute-label.size {
+    .variation-attribute-label {
         margin-bottom: 15px;
         text-transform: capitalize;
     }
@@ -608,10 +608,11 @@
         line-height: 2.4rem;
         padding: 0.8rem 1.6rem;
         margin-bottom: 5px;
+        color: #000 !important;
     }
     .attribute-selector-button.selectable.selected {
         background: $prussian-blue;
-        color: white;
+        color: white !important;
     }
     .swatch-circle.color-value.selected::after {
         content: "";
