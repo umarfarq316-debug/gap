@@ -190,3 +190,13 @@
     color: #fff;
     background: $ivory;
 }
+
+.add-to-wishlist-messages,
+    .remove-from-wishlist-messages {
+
+        .add-to-wishlist-alert,
+        .remove-from-wishlist-alert {
+            background-color: $ivory !important;
+        }
+    }
+    
