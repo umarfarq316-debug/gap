@@ -1464,7 +1464,3 @@ module.exports = function () {
 
     base.addToCart();
 };
-
-$("body").on("click", ".btn-move-to-bag", function () {
-    location.reload();
-});

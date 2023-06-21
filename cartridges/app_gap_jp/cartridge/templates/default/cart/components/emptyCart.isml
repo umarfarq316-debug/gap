@@ -49,3 +49,5 @@
         </div>
     </div>
 </div>
+<isset name="modalScope" value="Cart" scope="page" />
+<isinclude template="cart/cartRemoveProductModal"/>
