@@ -515,6 +515,9 @@
     .full-pdp-link {
         display: none;
     }
+    .prod-name-link {
+        text-decoration: none;
+    }
     .product-name {
         font-weight: normal;
         font-size: 15px !important;
@@ -677,14 +680,10 @@
     }
     .pdp-main-carousel {
         .slick-arrow.slick-next {
-            @include media-breakpoint-up(lg) {
-                right: 10px;
-            }
+                right: 10px; 
         }
-        .slick-prev.slick-arrow{
-            @include media-breakpoint-up(lg) {
+        .slick-prev.slick-arrow{ 
                 left: 10px;
-            }
         }
     }
     .carousel-indicators {
