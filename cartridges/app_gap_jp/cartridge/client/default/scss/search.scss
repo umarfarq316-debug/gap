@@ -178,22 +178,17 @@
         margin-left: 0 !important;
     }
     .slick-prev.slick-arrow {
-        left: -8px;
+        left: 0;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
-        }
-        @include media-breakpoint-down (lg) {
-            left: -10px;
-        }
+        } 
     }
     .slick-next.slick-arrow {
-        right: -8px;
+        right: 0;
         @include media-breakpoint-up (lg) {
             margin-top: 5px;
         }
-        @include media-breakpoint-down (lg) {
-            right: -10px;
-        }
+         
     }
     .slick-arrow.slick-prev, .slick-arrow.slick-next {
         @include media-breakpoint-down (lg) {
@@ -204,7 +199,7 @@
         text-align: left;
     }
     .swatches-slider.arrows-visible {
-        padding: 0 8px;
+        padding: 0 18px;
         .slick-slide {
             text-align: center;
         }
