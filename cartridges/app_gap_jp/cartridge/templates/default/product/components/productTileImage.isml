@@ -1,4 +1,5 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="image-container">
     <a href="${pdict.prodUrl}">
         <ispicture
@@ -19,7 +20,11 @@
         >
             <span class="fa-stack fa-lg">
                 <i class="fa fa-expand fa-stack-1x"></i>
-                <img src="${URLUtils.staticURL('/images/Group23.png')}" class="dark" alt="cart icon" />
+                <isif condition="${IsGAPBrand}">
+                    <img src="${URLUtils.staticURL('/images/Gap_quickaddtocart.svg')}" class="dark" alt="cart icon" />
+                <iselse>
+                    <img src="${URLUtils.staticURL('/images/BR_quickaddtocart.svg')}" class="dark" alt="cart icon" />
+                </isif>
             </span>
         </div>
     </isif>
