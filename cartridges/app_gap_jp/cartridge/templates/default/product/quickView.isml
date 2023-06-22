@@ -18,7 +18,7 @@
                 <div class="col">
                     <section>
                         <a class="prod-name-link" href="${URLUtils.url("Product-Show", "pid" , product.id)}">
-                            <h1 class="product-name">${product.productName}</h1>
+                            <h1 class="product-name"><b>${product.productName}</b></h1>
                         </a>
                     </section>
                 </div>
