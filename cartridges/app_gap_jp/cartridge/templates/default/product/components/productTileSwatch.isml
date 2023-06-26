@@ -1,30 +1,26 @@
-<div class="color-swatches">
+<div class="color-swatches plp-swatches-slider">
     <div class="swatches">
         <isif condition="${product.variationAttributes && product.variationAttributes.length > 0}">
-            <isloop items="${product.variationAttributes[0].values}" var="swatch" status="loopState">
-                <isif condition="${loopState.count < 4
-                        && swatch.images != null
-                        && swatch.images.swatch[0] != null
-                        && swatch.images.swatch[0].url != null}"
-                        >
-                    <a href="${swatch.url}" class="${loopState.first ? 'active' : ''}" aria-label="${product.productName}, ${swatch.displayValue}">
-                        <span>
-                            <img class="swatch swatch-circle"
-                                data-index="${loopState.count-1}"
-                                style="background-image: url(${swatch.images.swatch[0].url})"
-                                src="${swatch.images.swatch[0].url}"
-                                alt="${swatch.images.swatch[0].alt}"/>
-                        </span>
-                    </a>
-                <iselse>
-                    <span class="more">
-                        <a href="${pdict.urls.product}"  aria-label="${Resource.msgf('label.tile.swatch.more', 'product', null, product.productName)}">
-                            ${Resource.msgf('label.swatch.more', 'product', null)}
-                        </a>
-                    </span>
-                    <isbreak>
-                </isif>
-            </isloop>
+            <div class="swatches-slider">
+                <isloop items="${product.variationAttributes[0].values}" var="swatch" status="loopState">
+                    <isif condition="${swatch.orderable === true}">
+                        <isif condition="${swatch.images != null
+                                && swatch.images.swatch[0] != null
+                                && swatch.images.swatch[0].url != null}"
+                                >
+                            <a href="${swatch.url}" data-prodimgsrc="${swatch.images.hires[0] && swatch.images.hires[0].url ? swatch.images.hires[0].url : ''}" class="${loopState.first ? 'active' : ''}" aria-label="${product.productName}, ${swatch.displayValue}">
+                                <span>
+                                    <img class="swatch swatch-circle"
+                                        data-index="${loopState.count-1}"
+                                        style="background-image: url(${swatch.images.swatch[0].url})"
+                                        src="${swatch.images.swatch[0].url}"
+                                        alt="${swatch.images.swatch[0].alt}"/>
+                                </span>
+                            </a>
+                        </isif>
+                    </isif>
+                </isloop>
+            </div>
         </isif>
     </div>
 </div>

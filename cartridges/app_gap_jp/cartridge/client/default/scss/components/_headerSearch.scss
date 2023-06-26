@@ -78,6 +78,13 @@
                     padding-left: 0;
                 }
             }
+            .product-tile {
+                .image-container {
+                    .quickview {
+                        display: none;
+                    }
+                }
+            }
         }
 
         .search-results {

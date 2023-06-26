@@ -38,6 +38,7 @@ server.extend(module.superModule);
  */
 server.append("SubmitPayment", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
 
     var billingForm = server.forms.getForm("billing");
     var viewData = res.getViewData();
@@ -48,6 +49,7 @@ server.append("SubmitPayment", function (req, res, next) {
 
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
+    cartHelper.setShippingMethod();
     var billingAddress = currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
@@ -145,9 +147,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
 
     var currentBasket = BasketMgr.getCurrentBasket();
-
+    cartHelper.setShippingMethod();
     if (!currentBasket) {
         res.json({
             error: true,

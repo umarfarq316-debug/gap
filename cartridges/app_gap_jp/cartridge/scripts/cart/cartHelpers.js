@@ -51,6 +51,7 @@ base.setShippingMethod = function () {
     var Transaction = require("dw/system/Transaction");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var collections = require("*/cartridge/scripts/util/collections");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
 
     var currentBasket = BasketMgr.getCurrentBasket();
     if (currentBasket) {
@@ -98,6 +99,7 @@ base.setShippingMethod = function () {
         }
         Transaction.wrap(function () {
             currentBasket.getDefaultShipment().setShippingMethod(updatedShippingMethod);
+            basketCalculationHelpers.calculateTotals(currentBasket);
         });
     }
 };

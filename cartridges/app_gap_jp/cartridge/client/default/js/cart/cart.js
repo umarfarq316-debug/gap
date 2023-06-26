@@ -848,7 +848,11 @@ module.exports = function () {
             $(".modal.show").find(response.container).data("pid", response.data.product.id);
             $(".modal.show").find(response.container).find(".product-id").text(response.data.product.id);
         } else {
-            $(".modal.show .product-quickview").data("pid", response.data.product.id);
+            if (response.data.product.productType !== "variationGroup") {
+                $(".js-quickview-popup").each(function () {
+                    $(this).attr("data-pid", response.data.product.id);
+                });                
+            }
         }
     });
 
@@ -1088,6 +1092,38 @@ module.exports = function () {
     base.trapChooseBonusProductModalFocus();
     base.onClosingChooseBonusProductModal();
 
+    $("body").off("click", ".btn-cart-save-all-for-later").on("click", ".btn-cart-save-all-for-later", function (e, params) {
+        var url, isAllSaveLater;
+        var urlParams = {};
+        if (params) {
+            if ($(this).data("allsavelater") != undefined) {
+                isAllSaveLater = $(this).data("allsavelater");
+                urlParams.isAllSaveLater = isAllSaveLater;
+            }
+            url = appendToUrl(params.url, urlParams);
+        }
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: "get",
+            dataType: "json",
+            success: function (data) {
+                if (isAllSaveLater) {
+                    $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
+                }
+                $.spinner().stop();
+            },
+            error: function (err) {
+                if (err.responseJSON.redirectUrl) {
+                    window.location.href = err.responseJSON.redirectUrl;
+                } else {
+                    createErrorNotification(err.responseJSON.errorMessage);
+                    $.spinner().stop();
+                }
+            }
+        });
+    });
+
     $("body").off("click", ".cart-delete-confirmation-btn").on("click", ".cart-delete-confirmation-btn", function (e) {
         e.preventDefault();
 
@@ -1176,7 +1212,6 @@ module.exports = function () {
 
                 if (isSaveLater) {
                     $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
-
                     $(document).trigger("utag:savedForLater", productID);
                     $(document).trigger("utag:afterSavedForLater", productID);
                 }

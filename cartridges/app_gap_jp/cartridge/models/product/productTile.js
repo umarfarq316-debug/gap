@@ -16,7 +16,7 @@ module.exports = function productTile(product, apiProduct, productType) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var productSearchHit = productHelper.getProductSearchHit(apiProduct);
     decorators.base(product, apiProduct, productType);
-    decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);
+    decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);    
     decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "single" });
     decorators.ratings(product);
     if (productType === "set") {
@@ -24,6 +24,11 @@ module.exports = function productTile(product, apiProduct, productType) {
     }
 
     decorators.searchVariationAttributes(product, productSearchHit);
+    if (product.images["hi-res"]) {
+        if (product.variationAttributes[0] && product.variationAttributes[0].values[0] && product.variationAttributes[0].values.length > 0) {
+            product.images["hi-res"][0].url =  product.variationAttributes[0].values[0].images.hires[0].url;
+        }        
+    }
 
     decorators.flags(product, apiProduct);
     decorators.sizeGuide(product, apiProduct);

@@ -4,7 +4,7 @@
 <div class="container cart-empty cart-page">
     <div class="row cart-wrapper justify-content-md-center">
         <div class="product-cards-wrapper col-sm-7 col-md-8 products-card-wrapper">
-            <isif condition="${pdict.saveLaterObjects.length >= 1}">
+            <isif condition="${pdict.saveLaterObjects.length >= 1 || pdict.isAllSaveLater == true}">
                 <div class="card-product-info-wrapper">
                     <isinclude template="cart/cartProductLineItems" />
                 </div>
@@ -49,3 +49,5 @@
         </div>
     </div>
 </div>
+<isset name="modalScope" value="Cart" scope="page" />
+<isinclude template="cart/cartRemoveProductModal"/>

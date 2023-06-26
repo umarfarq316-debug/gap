@@ -13,7 +13,7 @@ function getPidValue($el) {
     var pid;
 
     if ($("#quickViewModal").hasClass("show") && !$(".product-set").length) {
-        pid = $($el).closest(".modal-content").find(".product-quickview").data("pid");
+        pid = $($el).closest(".modal-content").find(".js-quickview-popup").attr("data-pid");
     } else if ($(".product-set-detail").length || $(".product-set").length) {
         pid = $($el).closest(".product-detail").find(".product-id").text();
     } else {
@@ -829,6 +829,11 @@ module.exports = {
                             }                            
                             else {
                                 data.prodPrice ? $(".prod-price").html($(".pricing-rating-container .prices").html()) : "";
+                            }
+                            if ($(".hasRange").val() && $(".swatches-group .swatches-pricing").length && $(".color-block").length == 0) {
+                                $(".prod-price").html($(".swatches-group-items .swatch-circle.selected").closest(".swatches-group").find(".swatches-pricing").html());
+                            } else if ($(".pricing-rating-container").length == 0) {
+                                data.prodPrice ? $(".prod-price").html($(".prices .price").html()) : "";
                             }	
                             data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
                             data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";

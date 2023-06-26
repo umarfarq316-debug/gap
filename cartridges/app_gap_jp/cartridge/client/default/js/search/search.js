@@ -266,7 +266,6 @@ function updateSortOptions(response) {
 function loadMore($target, async, event, trackSessionClick) {
     var showMoreUrl = $target.data("url");
     var containerRef = $target.closest(".grid-footer");
-
     if (trackSessionClick) {
         $.spinner().start();
     }
@@ -296,6 +295,7 @@ function loadMore($target, async, event, trackSessionClick) {
             if (trackSessionClick) {
                 $.spinner().stop();
             }
+            swatchesSlider();
         },
         error: function () {
             if (trackSessionClick) {
@@ -305,7 +305,7 @@ function loadMore($target, async, event, trackSessionClick) {
     };
 
     $.ajax(options);
-
+    
     return true;
 }
 
@@ -348,7 +348,21 @@ function removeEmptySizeFilters() {
         }
     });
 }
-
+ 
+$("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    var newImage = $(this).data("prodimgsrc");
+    var newpdpurl = $(this).attr("href");
+    var pdplink = $(this).attr("href");
+    $(this).parents(".swatches").find("a").removeClass("selected-color");
+    $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
+    $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+    $(this).addClass("selected-color");
+});
 Object.assign(search, {
     initPage: function () {
         // prevent auto scroll position on page load
@@ -577,6 +591,48 @@ Object.assign(search, {
     hideDisabledSizeFilter: function () {
         removeEmptySizeFilters();
     }
+});
+function swatchesSlider() {
+    $(".swatches-slider").not('.slick-initialized').slick({
+        dots: false,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 5,
+        slidesToScroll: 5,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 4,
+                    slidesToScroll: 4,
+                    infinite: false,
+                    dots: false
+                }
+            }
+        ]
+    });
+}
+
+$(document).ready (function () {
+    swatchesSlider();
+    function checkArrowsVisibility() {
+        $(".swatches-slider").each(function () {
+            var slider = $(this);
+            var arrowsVisible = slider.find('.slick-prev').is(':visible') || slider.find('.slick-next').is(':visible');
+            if (arrowsVisible) {
+            slider.addClass('arrows-visible');
+            } else {
+            slider.removeClass('arrows-visible');
+            }
+            });
+            }
+    
+    checkArrowsVisibility();
+    $(window).on("resize", checkArrowsVisibility);
+
+    // to fix spinner loading issue on product tile white space
+    $('.product').on('click', e => { setTimeout(function () {$(".veil").hide();}, 0); });
+                  
 });
 
 module.exports = search;
