@@ -723,7 +723,11 @@ module.exports = {
                 $productContainer = $(this).closest(".product-detail");
             }
             attributeSelect(e.currentTarget.value, $productContainer);
-            $(".attr-error-message").hide();
+            $(this).parent().find(".attr-error-message").hide();
+
+            if ($(".attributes .attr-error-message:visible").length == 0) {
+                $("button.add-to-cart").text("Add to cart");
+            }
         });
         
         window.addEventListener("load", function () {
@@ -816,9 +820,7 @@ module.exports = {
             // Display the error messages
              
             if (errorMessages.length > 0) {
-                for (var i = 0; i < errorMessages.length; i++) {
-                    // $('#error-messages').append('<p>' + errorMessages[i] + '</p>');
-                }
+                $("button.add-to-cart").text("Select size");
                 $.spinner().stop();
             } else {
                 if (addToCartUrl) {

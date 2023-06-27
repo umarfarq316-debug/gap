@@ -120,7 +120,7 @@
             data-pid="${product.id}"
         >
             <i class="fa fa-shopping-bag"></i>
-            ${Resource.msg('button.addtocart', 'common', null)}
+             ${Resource.msg('label.size', 'forms', null)}
         </button>
 
         <isinclude template="product/components/addToCartButtonExtension"/>
