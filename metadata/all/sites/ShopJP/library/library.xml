@@ -13819,4 +13819,16 @@ will be back soon !!&lt;/h2&gt;&#13;
             <folder-link folder-id="returnAndExchange-Br"/>
         </folder-links>
     </content>
+    <content content-id="pdp-oos-product-details">
+        <display-name xml:lang="x-default">OOS PDP </display-name>
+        <display-name xml:lang="ja-JP">OOS PDP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Sorry !&lt;/p&gt;&lt;p&gt;This was so wanted, it sold out.&lt;/p&gt;&lt;p&gt;But we have more best selling styles for you.&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p&gt;ごめん！&lt;/p&gt;&lt;p&gt;これすごく欲しかったんですが売り切れてしまいました.&lt;/p&gt;&lt;p&gt;しかし、私たちはあなたのためにもっとベストセラーのスタイルを持っています.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    
 </library>
