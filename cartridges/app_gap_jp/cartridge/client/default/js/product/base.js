@@ -3,6 +3,7 @@ var focusHelper = require("base/components/focus");
 var utils = require("../utils");
 require("slick-carousel/slick/slick");
 var Promise = require("promise");
+var pageLanguage = $('html').attr('lang');
 
 /**
  * Retrieves the relevant pid value
@@ -458,6 +459,19 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     { data: data, container: $productContainer });
 
                 updateDefaultVariationSelection();
+                if (data.product.readyToOrder) {
+                    if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                        $("button.add-to-cart").text("Add to cart");
+                    } else {
+                        $("button.add-to-cart").text("カートに追加");
+                    }
+                } else {
+                    if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                        $("button.add-to-cart").text("Select size");
+                    } else {
+                        $("button.add-to-cart").text("サイズを選択");
+                    }
+                }
             },
             error: function () {
                 $.spinner().stop();
@@ -724,9 +738,15 @@ module.exports = {
             }
             attributeSelect(e.currentTarget.value, $productContainer);
             $(this).parent().find(".attr-error-message").hide();
-
+            if ($(".attributes .attribute").find("button.selected").length == 1) {
+                $(".attr-error-message").hide();
+            }
             if ($(".attributes .attr-error-message:visible").length == 0) {
-                $("button.add-to-cart").text("Add to cart");
+                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                    $("button.add-to-cart").text("Add to cart");
+                } else {
+                    $("button.add-to-cart").text("カートに追加");
+                }
             }
         });
         
@@ -798,8 +818,6 @@ module.exports = {
             }
 
             $(this).trigger("updateAddToCartFormData", form);
-             
-             
 
             var selectedSize = $(".size-block").find("button.selected").length;
             var selectedLength = $(".size2-block").find("button.selected").length;
@@ -820,7 +838,11 @@ module.exports = {
             // Display the error messages
              
             if (errorMessages.length > 0) {
-                $("button.add-to-cart").text("Select size");
+                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                    $("button.add-to-cart").text("Select size");
+                } else {
+                    $("button.add-to-cart").text("サイズを選択");
+                }
                 $.spinner().stop();
             } else {
                 if (addToCartUrl) {
