@@ -36,8 +36,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
     var productType = showProductPageHelperResult.product.productType;
 
     if (!(showProductPageHelperResult.product.online && showProductPageHelperResult.orderable) && productType !== "set" && productType !== "bundle") {
-        res.setStatusCode(404);
-        res.render("error/notFound", {
+        res.render("product/productOOS", {
+            product: showProductPageHelperResult.product,
             pageType: "Product"
         });
     } else {
