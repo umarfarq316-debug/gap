@@ -18,7 +18,7 @@
                 <div class="col">
                     <section>
                         <a class="prod-name-link" href="${URLUtils.url("Product-Show", "pid" , product.id)}">
-                            <h1 class="product-name">${product.productName}</h1>
+                            <h1 class="product-name"><b>${product.productName}</b></h1>
                         </a>
                     </section>
                 </div>
@@ -122,74 +122,76 @@
                 <isif condition="${IsWishlistEnabled}">
                     <isif condition="${pdict.customer.profile !== null}">
                         <div class="col-2 col-lg-6 quickview-btn pl-md-2">
-                            <div class="wishlist-button product-id-${product.id}">
-                                <button type="submit" hidden class="pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">
-                                    <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
-                                    <isif condition="${IsGAPBrand}">
-                                        <span class="wishlist-remove-icon">
-                                            <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
-                                        </span>
-                                        <span hidden class="wishlist-add-icon">
-                                            <isinlinesvg svg_src="icon-heart" svg_width="20" />
-                                        </span>
-                                    <iselse>
-                                        <span class="wishlist-remove-icon">
-                                            <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
-                                        </span>
-                                        <span hidden class="wishlist-add-icon">
-                                            <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
-                                        </span>
+                            <span class="add-to-wishlist-icon-quick-view">
+                                <div class="wishlist-button product-id-${product.id}">
+                                    <button type="submit" hidden class="pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">
+                                        <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                        <isif condition="${IsGAPBrand}">
+                                            <span class="wishlist-remove-icon">
+                                                <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
+                                            </span>
+                                            <span hidden class="wishlist-add-icon">
+                                                <isinlinesvg svg_src="icon-heart" svg_width="20" />
+                                            </span>
+                                        <iselse>
+                                            <span class="wishlist-remove-icon">
+                                                <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
+                                            </span>
+                                            <span hidden class="wishlist-add-icon">
+                                                <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
+                                            </span>
+                                        </isif>
+                                    </button>
+                                    <isif condition="${session.customer.authenticated}">
+                                        <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
+                                            <span class="wishlist-add-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
+                                                <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                            <span hidden class="wishlist-remove-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span hidden class="whishlist-registered-button wishlist-remove-icon">
+                                                <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                        </button>
                                     </isif>
-                                </button>
-                                <isif condition="${session.customer.authenticated}">
-                                    <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
-                                        <span class="wishlist-add-icon">
-                                            <isif condition="${IsGAPBrand}">
-                                                <isinlinesvg svg_src="icon-heart" svg_width="20" />
-                                            <iselse>
-                                                <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
-                                            </isif>
-                                        </span>
-                                        <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
-                                            <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
-                                        </span>
-                                        <span hidden class="wishlist-remove-icon">
-                                            <isif condition="${IsGAPBrand}">
-                                                <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
-                                            <iselse>
-                                                <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
-                                            </isif>
-                                        </span>
-                                        <span hidden class="whishlist-registered-button wishlist-remove-icon">
-                                            <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
-                                        </span>
-                                    </button>
-                                </isif>
-                                <isif condition="${!session.customer.authenticated}">
-                                    <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-listTwo quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
-                                        <span class="wishlist-add-icon">
-                                            <isif condition="${IsGAPBrand}">
-                                                <isinlinesvg svg_src="icon-heart" svg_width="20" />
-                                            <iselse>
-                                                <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
-                                            </isif>
-                                        </span>
-                                        <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
-                                            <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
-                                        </span>
-                                        <span hidden class="wishlist-remove-icon">
-                                            <isif condition="${IsGAPBrand}">
-                                                <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
-                                            <iselse>
-                                                <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
-                                            </isif>
-                                        </span>
-                                        <span hidden class="whishlist-registered-button wishlist-remove-icon">
-                                            <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
-                                        </span>
-                                    </button>
-                                </isif>
-                            </div>
+                                    <isif condition="${!session.customer.authenticated}">
+                                        <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-listTwo quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', pdict.redirect)}">
+                                            <span class="wishlist-add-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
+                                                <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                            <span hidden class="wishlist-remove-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span hidden class="whishlist-registered-button wishlist-remove-icon">
+                                                <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                        </button>
+                                    </isif>
+                                </div>
+                            </span>
                         </div>
                     </isif>
                 </isif>
