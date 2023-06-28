@@ -64,6 +64,26 @@ server.replace(
 
         session.custom.oauthRedirect = req.querystring.rurl || URLUtils.url("Account-Show", "sign_in", true).toString();
 
+        var clicks = session.getClickStream().getClicks();
+        var url;
+        for (var i = clicks.length -1; i >= 0; i--) {
+            var pipelineName = clicks[i].pipelineName;
+            if (pipelineName == "Product-Show") {
+                url = clicks[i].url;
+                break;
+            } else if (pipelineName == "Search-Show") {
+                url = clicks[i].url;
+                break;
+            } else if (pipelineName == "Cart-Show") { 
+                url = clicks[i].url;
+                break;
+            } else if (pipelineName == "Checkout-Begin") { 
+                url = clicks[i].url;
+                break;
+            }
+        }
+        var redirectUrl = url ? url : "";
+        
         res.render("/account/login", {
             navTabValue: navTabValue || "login",
             userName: userName,
@@ -75,7 +95,8 @@ server.replace(
             createAccountUrl: createAccountUrl,
             marketingBannerContentID: marketingBannerContentID,
             privacyPolicyUrl : preferenceHelper.getValueFromBrandSpecificJson("privacyPolicyUrl"),
-            termsUrl: preferenceHelper.getValueFromBrandSpecificJson("termsUrl")
+            termsUrl: preferenceHelper.getValueFromBrandSpecificJson("termsUrl"),
+            redirectUrl : redirectUrl
         });
 
         next();
