@@ -897,6 +897,7 @@ module.exports = {
                             }
                             
                             $(".add-to-cart-modal").trigger("click");
+                            $(".add-to-cart-modal-container").appendTo("body");
                         },
                         error: function () {
                             $.spinner().stop();

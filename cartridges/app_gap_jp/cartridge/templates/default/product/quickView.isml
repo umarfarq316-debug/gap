@@ -46,7 +46,9 @@
                             <div class="col-12 col-lg-12">
                                 <isset name="isBundle" value="${false}" scope="page" />
                                 <isset name="loopState" value="${{count: 1}}" scope="page" />
-                                <isinclude template="product/components/quickViewVariationAttribute" />
+                                <div class="${attr.id}-block" data-attr="${attr.id}">
+                                    <isinclude template="product/components/quickViewVariationAttribute" />
+                                </div>
                             </div>
                             <div>
                             </div>
