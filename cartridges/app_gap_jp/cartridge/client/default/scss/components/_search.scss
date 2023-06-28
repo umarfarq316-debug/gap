@@ -640,7 +640,7 @@
         margin: inherit;
     }
     .swatch.row{
-        margin-bottom: 15px;
+        margin-bottom: 8px;
     }
     .swatches-group-items {
         display: inline-block;
@@ -719,6 +719,13 @@
     }
     .pdp-main-carousel:not(.slick-initialized) .carousel-item, .br-carousel:not(.slick-initialized) .carousel-item {
         display: block;
+    }
+    .attr-error-message {
+        color: $dark-red;
+        font-family: rem-calc(14);
+        p{
+            margin-bottom: 0;
+        }
     }
 }
 

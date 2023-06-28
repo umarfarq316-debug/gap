@@ -465,6 +465,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     } else {
                         $("button.add-to-cart").text("カートに追加");
                     }
+                    $(".attr-error-message").hide();
                 } else {
                     if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                         $("button.add-to-cart").text("Select size");

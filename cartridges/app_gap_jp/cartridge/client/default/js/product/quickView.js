@@ -187,7 +187,7 @@ module.exports = {
             fillModalElement(selectedValueUrl, masterID);
         });
         $('body').on('click', '.add-to-cart', function () {
-             $('body').addClass('removeFstModal');
+             // $('body').addClass('removeFstModal');
             // $('#quickViewModal').removeClass('modal fade');
         });
         $('body').on('click', '.btn-closed-modal', function () {
