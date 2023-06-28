@@ -13823,11 +13823,19 @@ will be back soon !!&lt;/h2&gt;&#13;
         <display-name xml:lang="x-default">OOS PDP </display-name>
         <display-name xml:lang="ja-JP">OOS PDP</display-name>
         <online-flag>true</online-flag>
-        <searchable-flag>false</searchable-flag>
+        <searchable-flag>true</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Sorry !&lt;/p&gt;&lt;p&gt;This was so wanted, it sold out.&lt;/p&gt;&lt;p&gt;But we have more best selling styles for you.&lt;/p&gt;</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p&gt;ごめん！&lt;/p&gt;&lt;p&gt;これすごく欲しかったんですが売り切れてしまいました.&lt;/p&gt;&lt;p&gt;しかし、私たちはあなたのためにもっとベストセラーのスタイルを持っています.&lt;/p&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="text-center oos-warning"&#13;
+&lt;p class="oos-heading"&gt;Sorry!&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;I really wanted this, but it was sold out.&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;But we have more best-selling styles for you.&lt;/p&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;div class="text-center oos-warning"&#13;
+&lt;p class="oos-heading"&gt;ごめん！&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;これすごく欲しかったんですが売り切れてしまいました.&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;しかし、私たちはあなたのためにもっとベストセラーのスタイルを持っています.&lt;/p&gt;&#13;
+&lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
     
