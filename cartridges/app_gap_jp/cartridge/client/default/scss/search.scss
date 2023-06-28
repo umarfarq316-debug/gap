@@ -205,3 +205,20 @@
         }
     }
 }
+
+.soldout-plp {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0px;
+    top: 0px;
+    display: flex;
+    -webkit-box-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    font-weight: 700;
+    background: rgba(43, 43, 43, 0.533);
+    z-index: 1;
+}

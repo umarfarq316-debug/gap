@@ -1,6 +1,10 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<isset name="isProductInStock" value="${require("*/cartridge/scripts/cart/cartHelpers").isProductInStock(product.productID) && subCategoryCustom.showOOSProduct}" scope="page" />
 <div class="image-container">
+    <isif condition="${isProductInStock === true}">
+        <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
+    </isif>
     <a href="${pdict.prodUrl}">
         <ispicture
             p_img_class="${'tile-image'}"
