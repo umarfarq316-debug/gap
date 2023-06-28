@@ -195,8 +195,8 @@ module.exports = {
             fillModalElement(selectedValueUrl, masterID);
         });
         $('body').on('click', '.add-to-cart', function () {
-            $('body').addClass('removeFstModal');
-            $('#quickViewModal').removeClass('modal fade');
+             $('body').addClass('removeFstModal');
+            // $('#quickViewModal').removeClass('modal fade');
         });
         $('body').on('click', '.btn-closed-modal', function () {
             $('body').removeClass('removeFstModal');
@@ -266,8 +266,8 @@ module.exports = {
     updateAddToCart: function () {
         $('body').on('product:updateAddToCart', function (e, response) {
             // update local add to cart (for sets)
-            $('button.add-to-cart', response.$productContainer).attr('disabled',
-                (!response.product.readyToOrder || !response.product.available));
+            //$('button.add-to-cart', response.$productContainer).attr('disabled',
+               // (!response.product.readyToOrder || !response.product.available));
 
             // update global add to cart (single products, bundles)
             var dialog = $(response.$productContainer)
@@ -317,7 +317,8 @@ module.exports = {
                     .html(response.message);
             }
         });
-    }
+    },
+    focusChooseBonusProductModal: base.focusChooseBonusProductModal()
 };
 
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");

@@ -113,4 +113,7 @@
             </button>
         </isloop>
     </isif>
+    <div class="attr-error-message ${attr.id} ${attr.hideAttribute ? 'd-none default-attr': ''} " style="display:none">
+        <p> ${Resource.msg('error.message.please.select', 'forms', null)} <isprint value="${attr.displayName}" encoding="off" /> </p>
+    </div>
 </div>
