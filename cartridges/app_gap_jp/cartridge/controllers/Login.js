@@ -80,6 +80,9 @@ server.replace(
             } else if (pipelineName == "Checkout-Begin") { 
                 url = clicks[i].url;
                 break;
+            } else if (pipelineName == "Home-Show") { 
+                url = clicks[i].url;
+                break;
             }
         }
         var redirectUrl = url ? url : "";
