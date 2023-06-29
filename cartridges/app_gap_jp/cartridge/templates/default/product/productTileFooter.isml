@@ -1,8 +1,11 @@
 <div class="tile-body-footer">
-    <div class="ratings">
-        <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
-        <isinclude template="product/components/ratings" />
-    </div>
+    <isset name="showOOS" value="${pdict.showOOS}" scope="page" />
+    <isif condition="${showOOS === true}">
+        <div class="ratings">
+            <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
+            <isinclude template="product/components/ratings" />
+        </div>
+    </isif>
 </div>
 <div class="d-flex flex-wrap marketing-flags">
     <isinclude template="product/components/marketingFlags" />
