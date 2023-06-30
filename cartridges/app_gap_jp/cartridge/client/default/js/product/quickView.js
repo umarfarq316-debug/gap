@@ -294,7 +294,7 @@ module.exports = {
                 updateWishlistIconModal(removeUrl, pid);
             }
             var itemsInQuickViewWishlist = $(".wishlist-items").data("wishlistItems");
-            if (itemsInQuickViewWishlist.length > 0) {
+            if (itemsInQuickViewWishlist && itemsInQuickViewWishlist.length > 0) {
                 wishlistItemsInQuickView(removeUrl, pid);
             }
         });
