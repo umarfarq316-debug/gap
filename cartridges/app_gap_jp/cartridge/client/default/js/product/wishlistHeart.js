@@ -143,8 +143,10 @@ module.exports = {
                     items.forEach(function (item) {
                         var pid = item.trim();
                         if ($(".wishlist-button.product-id-"+pid).length > 0) {
-                            var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").data("href");
-                            updateWishlistIcon(url, pid);
+                            var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").attr("data-href");
+                            if (url !== undefined) {
+                                updateWishlistIcon(url, pid);
+                            }                            
                         }
                     });
                 }

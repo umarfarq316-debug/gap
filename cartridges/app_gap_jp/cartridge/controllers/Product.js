@@ -173,6 +173,10 @@ server.append("Variation", function (req, res, next) {
     var carouselObjects = productHelper.getCarouselObject(req);
 
     var viewData = res.getViewData();
+    var wishListProdUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
+    res.json({
+        wishListProdUrl : wishListProdUrl,
+    });
     viewData.product.carouselObjects = carouselObjects;
 
     if (viewData.product && viewData.product.variationAttributes) {
