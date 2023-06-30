@@ -178,10 +178,36 @@ function thumbnailsSlider() {
     });
 }
 function updateQuickViewWishlistIcon(response) {
-    var pid = response.data.product.id;
-    $(".add-to-wishlist-icon-quick-view").find(".product").attr("data-pid", pid);
-    var str = "wishlist-button product-id-"+pid;
-    $(".add-to-wishlist-icon-quick-view").find("div.wishlist-button").attr("class", str);
+    if (response.data.product.productType !== "variationGroup") {
+        var pid = response.data.product.id;
+        $(".add-to-wishlist-icon-quick-view").find(".product").attr("data-pid", pid);
+        var str = "wishlist-button product-id-"+pid;
+        $(".add-to-wishlist-icon-quick-view").find("div.wishlist-button").attr("class", str);
+    }  
+}
+function updateWishlistIconModal(url, pid) {
+    $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").removeClass("remove-from-wishlist");
+    $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").addClass("add-to-wish-list");
+    var addURL = url.replace("RemoveProduct", "AddProduct");
+    $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").attr("data-href", addURL);
+    $(".wishlist-button.product-id-"+pid).find(".wishlist-remove-icon").attr("hidden", true);
+    $(".wishlist-button.product-id-"+pid).find(".wishlist-add-icon").removeAttr("hidden");
+}
+function wishlistItemsInQuickView(url, pid) {
+    var wishListItems = $(".wishlist-items").data("wishlistItems") ? $(".wishlist-items").data("wishlistItems") : "";
+    if (wishListItems) {
+        var elementIndex = wishListItems.findIndex(function (element) {
+            return element === pid;
+        });
+    }            
+    if (wishListItems && elementIndex >= 0) {
+        $(".wishlist-button.product-id-"+pid).find(".wishlist-add-icon").attr("hidden", true);
+        $(".wishlist-button.product-id-"+pid).find(".wishlist-remove-icon").removeAttr("hidden");
+        $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").addClass("remove-from-wishlist");
+        $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").removeClass("add-to-wish-list");
+        var removeURL = url.replace("AddProduct", "RemoveProduct") + "?pid=" +pid;
+        $(".wishlist-button.product-id-"+pid).find(".pdp-wishlist-add-remove").attr("data-url", removeURL);
+    } 
 }
 
 module.exports = {
@@ -261,6 +287,16 @@ module.exports = {
             thumbnailsSlider();
             // update wishlist icon on attribute update
             updateQuickViewWishlistIcon(response);
+            var registeredClass = $(".product.pdp-wishlist-add-remove.quick-view-wishlist.remove-from-wishlist");
+            var removeUrl = response.data.wishListProdUrl;
+            var pid = response.data.product.id;
+            if (registeredClass.length > 0) {
+                updateWishlistIconModal(removeUrl, pid);
+            }
+            var itemsInQuickViewWishlist = $(".wishlist-items").data("wishlistItems");
+            if (itemsInQuickViewWishlist.length > 0) {
+                wishlistItemsInQuickView(removeUrl, pid);
+            }
         });
     },
     updateAddToCart: function () {
