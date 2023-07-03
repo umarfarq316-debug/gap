@@ -114,6 +114,16 @@
         </isloop>
     </isif>
     <div class="attr-error-message ${attr.id} ${attr.hideAttribute ? 'd-none default-attr': ''} " style="display:none">
-        <p> ${Resource.msg('error.message.please.select', 'forms', null)} <isprint value="${attr.displayName}" encoding="off" /> </p>
+        <isif condition="${attr.displayName == 'Size'}">
+            <p> ${Resource.msg('error.message.please.select.size', 'forms', null)}   </p>
+        <iselseif condition=" ${attr.displayName == 'Waist'}">
+            <p> ${Resource.msg('error.message.please.select.waist', 'forms', null)}   </p>
+        <iselseif condition=" ${attr.displayName == 'Inseam'}">
+            <p> ${Resource.msg('error.message.please.select.inseam', 'forms', null)}   </p>
+        <iselseif condition=" ${attr.displayName == 'Length'}">
+            <p> ${Resource.msg('error.message.please.select.inseam', 'forms', null)}   </p>
+        <iselse>
+        <p> ${Resource.msg('error.message.please.select', 'forms', null)} <isprint value="${attr.displayName}" encoding="off" /></p>
+        </isif>
     </div>
 </div>
