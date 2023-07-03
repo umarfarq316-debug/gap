@@ -120,7 +120,11 @@
             data-pid="${product.id}"
         >
             <i class="fa fa-shopping-bag"></i>
-             ${Resource.msg('label.size', 'forms', null)}
+            <isif condition="${!pdict.product.readyToOrder}">
+                ${Resource.msg('label.size', 'forms', null)}    
+            <iselse>
+                ${Resource.msg('label.addtocart', 'forms', null)}
+            </isif>
         </button>
 
         <isinclude template="product/components/addToCartButtonExtension"/>

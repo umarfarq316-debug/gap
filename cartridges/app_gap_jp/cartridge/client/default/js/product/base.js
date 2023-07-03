@@ -736,13 +736,7 @@ module.exports = {
             if ($(".attributes .attribute").find("button.selected").length == 1) {
                 $(".attr-error-message").hide();
             }
-            if ($(".attributes .attr-error-message:visible").length == 0) {
-                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                    $("button.add-to-cart").text("Add to cart");
-                } else {
-                    $("button.add-to-cart").text("カートに追加");
-                }
-            }
+             
         });
         
         window.addEventListener("load", function () {
