@@ -825,7 +825,7 @@
     .wishlist-add-icon {
         @supports (-webkit-touch-callout: none) {
             @include media-breakpoint-down(sm) {
-                margin-left: -5px;     
+                margin-left: -3px;     
             }
         }
     }
