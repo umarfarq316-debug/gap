@@ -263,10 +263,10 @@ module.exports = {
             var dialog = $(response.$productContainer)
                 .closest('.quick-view-dialog');
 
-            $('.add-to-cart', dialog).attr('disabled',
-                !$('.global-availability', dialog).data('ready-to-order')
-                || !$('.global-availability', dialog).data('available')
-            );
+            //$('.add-to-cart', dialog).attr('disabled',
+               // !$('.global-availability', dialog).data('ready-to-order')
+                // || !$('.global-availability', dialog).data('available')
+           // );
         });
     },
     updateAvailability: function () {
