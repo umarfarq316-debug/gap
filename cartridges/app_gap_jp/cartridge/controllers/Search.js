@@ -106,7 +106,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
         var category = viewData.productSearch.productSearch.category;
         var custom = category.custom;
 
-        tzaAttributes.showOOSProduct = custom.showOOSProduct ;
+        tzaAttributes.showOOSProduct = custom.showOOSProduct == true ? true : false ;
         tzaAttributes.canonicalUrl = makeCanonical(custom.tza_canonical) ;
         tzaAttributes.h1 = custom.tza_h1 ;
         tzaAttributes.metaTitle = custom.tza_metatitle ;
