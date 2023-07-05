@@ -704,7 +704,11 @@
             height: auto;
         }
     }
-
+    .list-unstyled.availability-msg {
+        li {
+            display: none;
+        }
+    }
     .thumbnails {
         .slick-slider .slick-list {
             @include media-breakpoint-down(sm) {
@@ -814,5 +818,15 @@
     .product-carousel {
         padding-left: 0;
         padding-right: 0;
+    }
+}
+
+.pdp-wishlist-add-remove.add-to-wish-list.quick-view-wishlist {
+    .wishlist-add-icon {
+        @supports (-webkit-touch-callout: none) {
+            @include media-breakpoint-down(sm) {
+                margin-left: -3px;     
+            }
+        }
     }
 }

@@ -161,6 +161,16 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
 
             $.spinner().stop();
+            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
+            if (IconFilterPLP) {
+                var element = document.getElementById(IconFilterPLP);
+                element.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                    inline: "nearest",
+                });
+            }
+            sessionStorage.removeItem(IconFilterPLP);   
         },
         error: function () {
             $.spinner().stop();
@@ -356,11 +366,13 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     var newImage = $(this).data("prodimgsrc");
     var newpdpurl = $(this).attr("href");
     var pdplink = $(this).attr("href");
+    var quickViewUrl = $(this).data("quickviewurl");
     $(this).parents(".swatches").find("a").removeClass("selected-color");
     $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
     $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
     $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+    $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
     $(this).addClass("selected-color");
 });
 Object.assign(search, {

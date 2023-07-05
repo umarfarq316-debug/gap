@@ -181,6 +181,11 @@
     .marketing-flag {
         border: none;
     }
+    .list-unstyled.availability-msg {
+        li {
+            display: none;
+        }
+    }
 }
 .add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
     background: black;

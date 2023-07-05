@@ -764,6 +764,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="showOOSProduct">
+                <display-name xml:lang="x-default">Show OOS Product</display-name>
+                <description xml:lang="x-default">Show OOS Product</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -812,6 +820,7 @@
                 <attribute attribute-id="gapIncCategoryName"/>
                 <attribute attribute-id="hideSubCategoryLabel"/>
                 <attribute attribute-id="categoryGridSize"/>
+                <attribute attribute-id="showOOSProduct"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>

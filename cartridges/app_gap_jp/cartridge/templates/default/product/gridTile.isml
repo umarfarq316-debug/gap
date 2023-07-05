@@ -1,5 +1,9 @@
 <isset name="showQuickView" value="${true}" scope="page" />
 <isset name="product" value="${pdict.product}" scope="page" />
 <div class="product" data-pid="${product.id}">
-    <isinclude template="product/productTile" />
+    <isif condition="${product.variationAttributes[0] && product.variationAttributes[0].values[0]}">
+        <isif condition="${product.variationAttributes[0].values[0].orderable === true}">
+            <isinclude template="product/productTile" />
+        </isif>
+    </isif>
 </div>

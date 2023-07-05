@@ -624,12 +624,6 @@ function handlePostCartAdd(response) {
             );
         }
 
-        $(".add-to-cart-messages").append(
-            "<div class=\"alert " + messageType + " add-to-basket-alert text-center\" role=\"alert\">"
-            + response.message
-            + "</div>"
-        );
-
         setTimeout(function () {
             $(".add-to-basket-alert").remove();
         }, 5000);
