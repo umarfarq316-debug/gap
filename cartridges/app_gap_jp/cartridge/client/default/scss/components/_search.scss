@@ -554,6 +554,11 @@
             text-decoration: none;
         }
     }
+    .cart-and-ipay {
+        @include media-breakpoint-down(sm) {
+            padding-left: 4px;
+        }
+    }
     .quick-view-dialog .modal-footer {
         border-top: 1px solid lightgray;
     }
@@ -613,6 +618,13 @@
     .attribute-selector-button.selectable.selected {
         background: $prussian-blue;
         color: white !important;
+    }
+    .modal-footer {
+        .col-12 {
+            @include media-breakpoint-down(sm) {
+                margin: 0;
+            }
+        }
     }
     .swatch-circle.color-value.selected::after {
         content: "";
@@ -731,6 +743,16 @@
             margin-bottom: 0;
         }
     }
+    .size2-block {
+        .attribute {
+            margin: 0;
+        }
+    }
+    .fit-block {
+        .attribute {
+            margin: 0;
+        }
+    }
 }
 
 .removeFstModal #quickViewModal {
@@ -825,8 +847,17 @@
     .wishlist-add-icon {
         @supports (-webkit-touch-callout: none) {
             @include media-breakpoint-down(sm) {
-                margin-left: -3px;     
+                margin-left: -2px;     
             }
         }
     }
 }
+
+#addToCartSuccess {
+    .modal-content {
+        .modal-bottom {
+            padding: 10px 20px !important;
+        }
+    }
+}
+
