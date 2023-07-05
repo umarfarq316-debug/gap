@@ -212,6 +212,16 @@ server.replace("UpdateGrid", function (req, res, next) {
         result.productSearch.category = CatalogMgr.getCategory(cgid);
     }
 
+    var showOOSProduct = result.productSearch.category.custom.showOOSProduct === true ? true : false;
+    var avail = result.productSearch.productIds[0].productSearchHit.representedProducts[0].availabilityModel.orderable === true ? true : false;
+    var showtile = false;
+    if (avail && !showOOSProduct ) {
+        showtile = false;
+    } else if (!avail === false && showOOSProduct === false) {
+        showtile = false;
+    } else if (avail === true && showOOSProduct === true) {
+        showtile = true;
+    }
     res.render("search/searchResultsNoDecorator", {
         apiProductSearch: result.apiProductSearch,
         productSearch: result.productSearch,
@@ -219,7 +229,9 @@ server.replace("UpdateGrid", function (req, res, next) {
         reportingURLs: result.reportingURLs,
         refineurl: result.refineurl,
         persistenceLink: persistenceUrl,
-        query : req.querystring || null
+        query : req.querystring || null,
+        showOOSP : showOOSProduct,
+        showtile: showtile
     });
 
     next();
