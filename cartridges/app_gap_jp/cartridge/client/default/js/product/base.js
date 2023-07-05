@@ -479,6 +479,25 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             }
         });
     }
+    setTimeout(function () {
+        if ($(".quick-view-dialog").length > 0) {
+            if ($(".quick-view-dialog .size-block .attribute ").find("button.selected").length > 0) {
+                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                    $("button.add-to-cart").text("Add to cart");
+                } else {
+                    $("button.add-to-cart").text("カートに追加");
+                }
+                $(".attr-error-message").hide();
+            } else {
+                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                    $("button.add-to-cart").text("Select size");
+                } else {
+                    $("button.add-to-cart").text("サイズを選択");
+                }
+            }
+        }
+        
+    }, 1000);
 
     return true;
 }
