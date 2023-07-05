@@ -1,11 +1,8 @@
 <div class="tile-body-footer">
-    <isset name="showRating" value="${product.variationAttributes[0].values[0].orderable === true ? true : false}" scope="page" />
-    <isif condition="${showRating === true}">
-        <div class="ratings">
-            <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
-            <isinclude template="product/components/ratings" />
-        </div>
-    </isif>
+    <div class="ratings">
+        <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
+        <isinclude template="product/components/ratings" />
+    </div>
 </div>
 <div class="d-flex flex-wrap marketing-flags">
     <isinclude template="product/components/marketingFlags" />

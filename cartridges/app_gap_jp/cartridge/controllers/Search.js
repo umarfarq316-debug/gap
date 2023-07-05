@@ -106,7 +106,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
         var category = viewData.productSearch.productSearch.category;
         var custom = category.custom;
 
-        tzaAttributes.showOOSProduct = custom.showOOSProduct == true ? true : false ;
+        tzaAttributes.showOOSProduct = custom.showOOSProduct;
         tzaAttributes.canonicalUrl = makeCanonical(custom.tza_canonical) ;
         tzaAttributes.h1 = custom.tza_h1 ;
         tzaAttributes.metaTitle = custom.tza_metatitle ;
@@ -211,17 +211,6 @@ server.replace("UpdateGrid", function (req, res, next) {
     if (result.productSearch.isCategorySearch && !req.querystring.preferences) {
         result.productSearch.category = CatalogMgr.getCategory(cgid);
     }
-    var showOOSProduct, avail = false;
-    showOOSProduct = !empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct) === true ? true : false;
-    avail = (!empty(result.productSearch.productIds[0]) && result.productSearch.productIds[0].productSearchHit.representedProducts[0].availabilityModel.orderable) === true ? true : false;
-    var showtile = false;
-    if (avail === true && showOOSProduct === false) {
-        showtile = false;
-    } else if (avail === false && showOOSProduct === false) {
-        showtile = false;
-    } else if (avail === true && showOOSProduct === true) {
-        showtile = true;
-    }
     res.render("search/searchResultsNoDecorator", {
         apiProductSearch: result.apiProductSearch,
         productSearch: result.productSearch,
@@ -229,9 +218,7 @@ server.replace("UpdateGrid", function (req, res, next) {
         reportingURLs: result.reportingURLs,
         refineurl: result.refineurl,
         persistenceLink: persistenceUrl,
-        query : req.querystring || null,
-        showOOSP : showOOSProduct,
-        showtile: showtile
+        query : req.querystring || null
     });
 
     next();
