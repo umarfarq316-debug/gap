@@ -62,7 +62,7 @@
                             </isif>
                         </div>
                     </isloop>
-                    <div class="d-sm-none row availability align-self-end " data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                    <div class="d-none row availability align-self-end " data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
                         <isinclude template="product/components/availability" />
                     </div>
 

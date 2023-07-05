@@ -75,7 +75,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         showOnPLPPage : (swatchShowPage && swatchShowPage.showOnPLPPage) ? swatchShowPage.showOnPLPPage.value : "",
         showOnSearchPage : (swatchShowPage && swatchShowPage.showOnSearchResultPage) ? swatchShowPage.showOnSearchResultPage.value : "",
         showOnRecommendation : (swatchShowPage && swatchShowPage.swatchShowOnRecommendation) ? swatchShowPage.swatchShowOnRecommendation.value : "",
-        showOOS: (swatchShowPage && swatchShowPage.showOOS) ? swatchShowPage.showOOS.value : ""
+        showOOS: (swatchShowPage && swatchShowPage.showOOS) ? swatchShowPage.showOOS.value : false,
+        showtile: (swatchShowPage && swatchShowPage.showtile) ? swatchShowPage.showtile.value : false
     };
 
     Object.keys(req.querystring).forEach(function (key) {
