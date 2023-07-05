@@ -1,13 +1,9 @@
 <isset name="showOnSearchPage" value="${pdict.enableSwatch.showOnSearchResultPage !== false && pdict.action == "Search-Show"}" scope="page" />
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <div class="col-6 col-sm-3">
-        <isif condition="${product.variationAttributes[0] && product.variationAttributes[0].values[0]}">
-            <isif condition="${product.variationAttributes[0].values[0].orderable === true}">
-                <isobject object="${product.productSearchHit}" view="searchhit">
-                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage)}" />
-                </isobject>
-            </isif>
-        </isif>
+        <isobject object="${product.productSearchHit}" view="searchhit">
+            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showOOS', pdict.showOOSP, 'showtile', pdict.showtile)}" />
+        </isobject>
     </div>
 </isloop>
 <iscomment> when the data is fetched for PLP page only </iscomment>
