@@ -86,7 +86,7 @@ function fillModalElement(selectedValueUrl, masterID) {
                 var elementIndex = wishListItems.findIndex(function (element) {
                     return element === pid;
                 });
-            }            
+            }
             if (wishListItems && elementIndex >= 0) {
                 $(".wishlist-button.product-id-"+pid).find(".wishlist-add-icon").attr("hidden", true);
                 $(".wishlist-button.product-id-"+pid).find(".wishlist-remove-icon").removeAttr("hidden");
