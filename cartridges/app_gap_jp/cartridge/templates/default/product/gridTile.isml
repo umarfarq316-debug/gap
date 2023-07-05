@@ -1,11 +1,5 @@
 <isset name="showQuickView" value="${true}" scope="page" />
 <isset name="product" value="${pdict.product}" scope="page" />
 <div class="product" data-pid="${product.id}">
-    <isif condition="${pdict.showtile != null && pdict.showtile === true}">
-        <isinclude template="product/productTile" />
-    <iselseif condition="${pdict.showtile == null}">
-        <isinclude template="product/productTile" />
-    <iselseif condition="${pdict.showtile != null && pdict.showtile === ''}">
-        <isinclude template="product/productTile" />
-    </isif>
+    <isinclude template="product/productTile" />
 </div>
