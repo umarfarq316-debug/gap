@@ -211,9 +211,9 @@ server.replace("UpdateGrid", function (req, res, next) {
     if (result.productSearch.isCategorySearch && !req.querystring.preferences) {
         result.productSearch.category = CatalogMgr.getCategory(cgid);
     }
-
-    var showOOSProduct = result.productSearch.category.custom.showOOSProduct === true ? true : false;
-    var avail = result.productSearch.productIds[0].productSearchHit.representedProducts[0].availabilityModel.orderable === true ? true : false;
+    var showOOSProduct, avail = false;
+    showOOSProduct = !empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct) === true ? true : false;
+    avail = (!empty(result.productSearch.productIds[0]) && result.productSearch.productIds[0].productSearchHit.representedProducts[0].availabilityModel.orderable) === true ? true : false;
     var showtile = false;
     if (avail === true && showOOSProduct === false) {
         showtile = false;
