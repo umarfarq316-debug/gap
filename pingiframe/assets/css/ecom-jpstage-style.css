@@ -164,6 +164,7 @@
     background-size: 80%;
     background-position: center center;
     cursor: pointer;
+    opacity: 0.9;
 }
 
 .password-eye-icon.strike {
