@@ -215,9 +215,9 @@ server.replace("UpdateGrid", function (req, res, next) {
     var showOOSProduct = result.productSearch.category.custom.showOOSProduct === true ? true : false;
     var avail = result.productSearch.productIds[0].productSearchHit.representedProducts[0].availabilityModel.orderable === true ? true : false;
     var showtile = false;
-    if (avail && !showOOSProduct ) {
+    if (avail === true && showOOSProduct === false) {
         showtile = false;
-    } else if (!avail === false && showOOSProduct === false) {
+    } else if (avail === false && showOOSProduct === false) {
         showtile = false;
     } else if (avail === true && showOOSProduct === true) {
         showtile = true;
