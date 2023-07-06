@@ -22,7 +22,7 @@ function getModalHtmlElement() {
         + '    <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">'
         + '    </button>'
         + '</div>'
-        + '<div class="modal-body"></div>'
+        + '<div class="modal-body pb-0"></div>'
         + '<div class="modal-footer"></div>'
         + '</div>'
         + '</div>'
