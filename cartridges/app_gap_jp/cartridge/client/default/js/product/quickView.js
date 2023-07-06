@@ -206,10 +206,14 @@ module.exports = {
             $('#quickViewModal .close').focus();
             quickViewMainSlider();
             thumbnailsSlider();
-            var oneSize = $('div.swatch[data-attr="size"]');
+            var oneSize = $('.quick-view-dialog div.swatch[data-attr="size"]');
             if (oneSize.find(".attribute button.js-attribute-selector").length == 2) {
                 oneSize.find(".js-attribute-selector").trigger("click");
             }
+            if (oneSize.find(".attribute button.selectable").length == 1) {
+                oneSize.find(".attribute button.selectable").trigger("click");
+            }
+            
         });
         
     },
