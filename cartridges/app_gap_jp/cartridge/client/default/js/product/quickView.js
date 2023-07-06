@@ -22,7 +22,7 @@ function getModalHtmlElement() {
         + '    <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">'
         + '    </button>'
         + '</div>'
-        + '<div class="modal-body"></div>'
+        + '<div class="modal-body pb-0"></div>'
         + '<div class="modal-footer"></div>'
         + '</div>'
         + '</div>'
@@ -238,10 +238,14 @@ module.exports = {
             $('#quickViewModal .close').focus();
             quickViewMainSlider();
             thumbnailsSlider();
-            var oneSize = $('div.swatch[data-attr="size"]');
+            var oneSize = $('.quick-view-dialog div.swatch[data-attr="size"]');
             if (oneSize.find(".attribute button.js-attribute-selector").length == 2) {
                 oneSize.find(".js-attribute-selector").trigger("click");
             }
+            if (oneSize.find(".attribute button.selectable").length == 1) {
+                oneSize.find(".attribute button.selectable").trigger("click");
+            }
+            
         });
         
     },
