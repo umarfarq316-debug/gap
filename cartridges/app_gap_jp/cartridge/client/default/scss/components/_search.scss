@@ -554,11 +554,6 @@
             text-decoration: none;
         }
     }
-    .cart-and-ipay {
-        @include media-breakpoint-down(sm) {
-            padding-left: 4px;
-        }
-    }
     .quick-view-dialog .modal-footer {
         border-top: 1px solid lightgray;
     }
