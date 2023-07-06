@@ -1,10 +1,30 @@
 <isset name="showOnSearchPage" value="${pdict.enableSwatch.showOnSearchResultPage !== false && pdict.action == "Search-Show"}" scope="page" />
 <isloop items="${pdict.productSearch.productIds}" var="product">
-    <div class="col-6 col-sm-3">
-        <isobject object="${product.productSearchHit}" view="searchhit">
-            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage)}" />
-        </isobject>
-    </div>
+    <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
+    <isset name="isInStock" value="${require("*/cartridge/scripts/cart/cartHelpers").isProductInStock(product.productID)}" scope="page" />
+    <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
+    <isset name="showShade" value="${ !isInStock && catCustomAttr === true ? true : false}" scope="page" />
+    <isif condition="${catCustomAttr}">
+        <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
+            <isobject object="${product.productSearchHit}" view="searchhit">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
+            </isobject>
+        </div>
+    <iselseif condition="${!catCustomAttr && isInStock}">
+        <div class="col-6 col-sm-3">
+            <isobject object="${product.productSearchHit}" view="searchhit">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
+            </isobject>
+        </div>
+    <iselseif condition="${catCustomAttr === null}">
+        <isif condition="${Orderable}">
+            <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
+                <isobject object="${product.productSearchHit}" view="searchhit">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
+                </isobject>
+            </div>
+        </isif>
+    </isif>
 </isloop>
 <iscomment> when the data is fetched for PLP page only </iscomment>
 <isif condition="${pdict.category}">

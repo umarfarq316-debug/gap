@@ -212,7 +212,7 @@
     width: 100%;
     left: 0px;
     top: 0px;
-    display: flex;
+    display: none;
     -webkit-box-pack: center;
     justify-content: center;
     -webkit-box-align: center;
@@ -222,3 +222,11 @@
     background: rgba(43, 43, 43, 0.533);
     z-index: 1;
 }
+
+.OOS {
+    .soldout-plp{
+        display: flex;
+    }
+}
+
+.plp-category.OOS { pointer-events :none }

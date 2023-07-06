@@ -211,6 +211,9 @@ server.replace("UpdateGrid", function (req, res, next) {
     if (result.productSearch.isCategorySearch && !req.querystring.preferences) {
         result.productSearch.category = CatalogMgr.getCategory(cgid);
     }
+    
+    var catCustomAttr = (!empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct)) === true ? true : false;
+
     res.render("search/searchResultsNoDecorator", {
         apiProductSearch: result.apiProductSearch,
         productSearch: result.productSearch,
@@ -218,7 +221,8 @@ server.replace("UpdateGrid", function (req, res, next) {
         reportingURLs: result.reportingURLs,
         refineurl: result.refineurl,
         persistenceLink: persistenceUrl,
-        query : req.querystring || null
+        query : req.querystring || null,
+        catCustomAttr : catCustomAttr
     });
 
     next();
