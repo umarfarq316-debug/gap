@@ -68,6 +68,7 @@
 .add-to-cart-messages,
 .remove-coupon-toast-message {
     top: 35%;
+    z-index: 9;
 
     .alert-remove {
         color: $white;

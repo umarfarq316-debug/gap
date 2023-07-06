@@ -2,7 +2,7 @@
     background: $catskill-white;
     border: rem-calc(1) solid $venice-blue;
     border-radius: rem-calc(4);
-    padding: rem-calc(10 47 8 17);
+    padding: rem-calc(10 8 8 17);
     margin-bottom: rem-calc(16);
 
     @include media-breakpoint-up(lg) {
@@ -32,6 +32,12 @@
             font-size: rem-calc(14);
             line-height: rem-calc(20);
             margin-right: rem-calc(5);
+        }
+
+        .membership-text-link {
+            @include media-breakpoint-down(lg) {
+                display: block;
+            }
         }
 
         .text-link {

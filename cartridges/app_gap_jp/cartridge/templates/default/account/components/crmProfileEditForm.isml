@@ -9,7 +9,7 @@
             <isprint value="${pdict.registrationForm.customer.firstname.label}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <div class="form-group field-main split-left col-12 col-md-6 mb-0 pl-0 <isif condition="${!!pdict.registrationForm.customer.lastname.mandatory === true}">required</isif>">
+        <div class="form-group field-main split-left col-12 col-md-6 mb-0 pl-0 pr-1 <isif condition="${!!pdict.registrationForm.customer.lastname.mandatory === true}">required</isif>">
             <input
                 type="text"
                 class="form-control"
@@ -27,7 +27,7 @@
             <div class="invalid-feedback" id="form-lname-error"></div>
         </div>
 
-        <div class="form-group field-main p-0 col-12 col-md-6 mb-0 pr-0 <isif condition="${!!pdict.registrationForm.customer.firstname.mandatory === true}">required</isif>">
+        <div class="form-group field-main split-right p-0 col-12 col-md-6 mb-0 pl-1 pr-0 <isif condition="${!!pdict.registrationForm.customer.firstname.mandatory === true}">required</isif>">
             <input
                 type="text"
                 class="form-control"
@@ -51,7 +51,7 @@
             <isprint value="${Resource.msg("label.input.name.kana.profile", "forms", null)}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <div class="form-group field-main split-left col-12 col-md-6 mb-0 pl-0 <isif condition="${!!pdict.registrationForm.customer.lastnameKana.mandatory === true}">required</isif>">
+        <div class="form-group field-main split-left col-12 col-md-6 mb-0 pl-0 pr-1 <isif condition="${!!pdict.registrationForm.customer.lastnameKana.mandatory === true}">required</isif>">
             <input
                 type="text"
                 class="form-control katakana-required"
@@ -71,7 +71,7 @@
             <div class="invalid-feedback" id="form-lname-error"></div>
         </div>
 
-        <div class="form-group field-main p-0 col-12 col-md-6 mb-0 pr-0 <isif condition="${!!pdict.registrationForm.customer.firstnameKana.mandatory === true}">required</isif>">
+        <div class="form-group field-main split-right p-0 col-12 col-md-6 mb-0 pl-1 pr-0 <isif condition="${!!pdict.registrationForm.customer.firstnameKana.mandatory === true}">required</isif>">
             <input
                 type="text"
                 class="form-control katakana-required"
