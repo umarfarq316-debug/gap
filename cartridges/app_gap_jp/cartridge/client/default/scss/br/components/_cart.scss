@@ -214,3 +214,14 @@
          }
     }
 }
+
+.new-quantity {
+    button.q-btn {
+        font-size: rem-calc(20);
+        line-height: rem-calc(20);
+    }
+
+    .minus-btn, .plus-btn {
+        top: 0;
+    }
+}
