@@ -1,6 +1,5 @@
 <div class="tile-body-footer">
-    <isset name="showRating" value="${product.variationAttributes[0].values[0].orderable === true ? true : false}" scope="page" />
-    <isif condition="${showRating === true}">
+    <isif condition="${pdict.showShade === 'false'}">
         <div class="ratings">
             <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
             <isinclude template="product/components/ratings" />
