@@ -1,7 +1,8 @@
 <isset name="showOnSearchPage" value="${pdict.enableSwatch.showOnSearchResultPage !== false && pdict.action == "Search-Show"}" scope="page" />
+<isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
-    <isset name="isInStock" value="${require("*/cartridge/scripts/cart/cartHelpers").isProductInStock(product.productID)}" scope="page" />
+    <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
     <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
     <isset name="showShade" value="${ !isInStock && catCustomAttr === true ? true : false}" scope="page" />
     <isif condition="${catCustomAttr}">
