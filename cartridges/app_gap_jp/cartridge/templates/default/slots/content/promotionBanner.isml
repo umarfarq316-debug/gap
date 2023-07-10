@@ -20,6 +20,9 @@
         <isif condition="${!empty(slotContext.getBannerImage())}">
             <isset name="background" value="${"url("+ slotContext.getBannerImage().getUrl() + ")"}" scope="page" />
         </isif>
+        <div class="col-12 header-message d-block d-md-none">
+            <iscontentasset aid="downloadMessageHeader" />
+        </div>
         <div class="promo-content text-center w-100 ${empty(slotContext.getBannerImage()) ? "py-2" : ""}" style="background: ${background}; color: ${uiConfig.bannerTextColor}">
             <isif condition="${!empty(slotContext.getBannerTitle())}">
                 <${uiConfig.bannerTitleTag}>
