@@ -161,16 +161,6 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
 
             $.spinner().stop();
-            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
-            if (IconFilterPLP) {
-                var element = document.getElementById(IconFilterPLP);
-                element.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                    inline: "nearest",
-                });
-            }
-            sessionStorage.removeItem(IconFilterPLP);   
         },
         error: function () {
             $.spinner().stop();
@@ -505,10 +495,15 @@ Object.assign(search, {
                 ".refinements .apply-filter-button",
                 function (e) {
                     e.preventDefault();
+                    $("body").removeClass("no-scroll");
                     if ($(this).data("href")) {
                         return updateProductGrids($(this), e, false, true);
                     }
-
+                })
+            // on close of filters
+            .on("click",
+                ".refinement-bar .overlay-close-button",
+                function () {
                     $("body").removeClass("no-scroll");
                 });
 
