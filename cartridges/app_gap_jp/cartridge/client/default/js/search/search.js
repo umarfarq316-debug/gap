@@ -495,10 +495,15 @@ Object.assign(search, {
                 ".refinements .apply-filter-button",
                 function (e) {
                     e.preventDefault();
+                    $("body").removeClass("no-scroll");
                     if ($(this).data("href")) {
                         return updateProductGrids($(this), e, false, true);
                     }
-
+                })
+            // on close of filters
+            .on("click",
+                ".refinement-bar .overlay-close-button",
+                function () {
                     $("body").removeClass("no-scroll");
                 });
 
