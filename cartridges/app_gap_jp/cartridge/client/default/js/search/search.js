@@ -161,16 +161,6 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
 
             $.spinner().stop();
-            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
-            if (IconFilterPLP) {
-                var element = document.getElementById(IconFilterPLP);
-                element.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                    inline: "nearest",
-                });
-            }
-            sessionStorage.removeItem(IconFilterPLP);   
         },
         error: function () {
             $.spinner().stop();
