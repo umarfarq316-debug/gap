@@ -153,7 +153,7 @@
 }
 
 .password-eye-icon {
-    background-image: url("../images/eye-strike.svg");
+    background-image: url("../images/jp_eye-strike.svg");
     width: 24px;
     height: 20px;
     z-index: 2;
@@ -168,7 +168,7 @@
 }
 
 .password-eye-icon.strike {
-    background-image: url("../images/eye.svg");
+    background-image: url("../images/jp_eye.svg");
 }
 
 .is-invalid   .password-eye-icon { 
