@@ -118,10 +118,13 @@
         <button class="add-to-cart btn btn-primary mx-0 mx-ms-2"
             data-toggle="modal" data-target="#chooseBonusProductModal"
             data-pid="${product.id}"
-            ${!product.readyToOrder || !product.available ? "disabled" : ""}
         >
             <i class="fa fa-shopping-bag"></i>
-            ${Resource.msg('button.addtocart', 'common', null)}
+            <isif condition="${!pdict.product.readyToOrder}">
+                ${Resource.msg('label.size', 'forms', null)}    
+            <iselse>
+                ${Resource.msg('label.addtocart', 'forms', null)}
+            </isif>
         </button>
 
         <isinclude template="product/components/addToCartButtonExtension"/>

@@ -36,8 +36,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.conse
     var productType = showProductPageHelperResult.product.productType;
 
     if (!(showProductPageHelperResult.product.online && showProductPageHelperResult.orderable) && productType !== "set" && productType !== "bundle") {
-        res.setStatusCode(404);
-        res.render("error/notFound", {
+        res.render("product/productOOS", {
+            product: showProductPageHelperResult.product,
             pageType: "Product"
         });
     } else {
@@ -173,6 +173,10 @@ server.append("Variation", function (req, res, next) {
     var carouselObjects = productHelper.getCarouselObject(req);
 
     var viewData = res.getViewData();
+    var wishListProdUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
+    res.json({
+        wishListProdUrl : wishListProdUrl,
+    });
     viewData.product.carouselObjects = carouselObjects;
 
     if (viewData.product && viewData.product.variationAttributes) {

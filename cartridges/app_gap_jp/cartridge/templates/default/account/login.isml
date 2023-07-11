@@ -96,9 +96,15 @@
                             </h2>
                         </div>
                         <div class="card-body email-card text-center link-continue">
-                            <a class="btn btn-outline-primary" href="${URLUtils.url("Home-Show")}">
-                                <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" encoding="on" />
-                            </a>
+                            <isif condition="${!empty(pdict.redirectUrl)}">
+                                <a class="btn btn-outline-primary" href="${pdict.redirectUrl}">
+                                    <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" encoding="on" />
+                                </a>
+                            <iselse/>
+                                <a class="btn btn-outline-primary" href="${URLUtils.url("Home-Show")}">
+                                    <isprint value="${Resource.msg('link.continue.shopping', 'cart', null)}" encoding="on" />
+                                </a>
+                            </isif>
                         </div>
                     </div>
                     <div class="text-center login-btn">
