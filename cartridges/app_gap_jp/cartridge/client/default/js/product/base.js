@@ -765,6 +765,19 @@ module.exports = {
         window.addEventListener("load", function () {
             updateDefaultVariationSelection();
         });
+
+        $("body").on("click", ".headerMsgImg", function () {
+            $(".header-message").remove();
+        });
+
+        $("body").on("click", ".borderMsgHeader", function () {
+            var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
+            if (isAndroid > -1) {
+                window.open("https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn", "_blank");
+            } else {
+                window.open("https://apps.apple.com/jp/app/id937160971", "_blank");
+            }
+        });
     },
 
     availability: function () {
