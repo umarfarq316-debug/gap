@@ -848,11 +848,13 @@ module.exports = {
             var selectedLength = $(".size2-block").find("button.selected").length;
             var errorMessages = [];
 
-            if (!selectedSize == 1) {
-                $(".size-block .attr-error-message").show();
-                errorMessages.push('0');
+            if ($(".size-block").length) {
+                if (!selectedSize == 1) {
+                    $(".size-block .attr-error-message").show();
+                    errorMessages.push('0');
+                }
             }
-
+            
             if ($(".size2-block").length) {
                 if (!selectedLength == 1) {
                     $(".size2-block .attr-error-message").show();
@@ -864,9 +866,9 @@ module.exports = {
              
             if (errorMessages.length > 0) {
                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                    $("button.add-to-cart").text("Select size");
+                    $(".product-details-block button.add-to-cart").text("Select size");
                 } else {
-                    $("button.add-to-cart").text("サイズを選択");
+                    $(".product-details-block button.add-to-cart").text("サイズを選択");
                 }
                 $.spinner().stop();
             } else {

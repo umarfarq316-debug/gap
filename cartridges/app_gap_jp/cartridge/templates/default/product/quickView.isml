@@ -198,7 +198,7 @@
                     </isif>
                 </isif>
                 <!-- Cart and [Optionally] Apple Pay -->
-                <div class="  pr-md-2   ${pdict.customer.profile !== null ? 'col-lg-6 col-10': 'col-lg-12 col-12'}">
+                <div class="  pr-md-2 product-details-block   ${pdict.customer.profile !== null ? 'col-lg-6 col-10': 'col-lg-12 col-12'}">
                     <isif condition="${pdict.addToCartUrl}">
                         <isinclude template="product/components/addToCartProduct" />
                     <iselse>
