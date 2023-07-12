@@ -141,6 +141,36 @@ $(document).ready(function () {
             $(".br-carousel").slick();
         }
     });
+
+    var $addToCartBtn = $(".product-details-section .cart-and-ipay");
+    var $promoDrawerSlot = $(".promo-drawer-slot");
+    var debounceTimer = null;
+    var debounceDelay = 100;  
+    
+    function debounceScroll() {
+        if (debounceTimer) {
+            clearTimeout(debounceTimer);
+        }
+
+        debounceTimer = setTimeout(function () {
+            var top_of_element = $addToCartBtn.offset().top;
+            var bottom_of_element = $addToCartBtn.offset().top + $addToCartBtn.outerHeight();
+            var bottom_of_screen = $(window).scrollTop() + $(window).innerHeight();
+            var top_of_screen = $(window).scrollTop();
+
+            if ((bottom_of_screen > top_of_element) && (top_of_screen < bottom_of_element)) {
+                $promoDrawerSlot.removeClass("d-none").addClass("position-fixed bottom-0");
+                $addToCartBtn.removeClass("sticky-bottom");
+            } else {
+                $promoDrawerSlot.addClass("d-none").removeClass("position-fixed bottom-0");
+                    
+                $addToCartBtn.addClass("sticky-bottom");
+            }
+        }, debounceDelay);
+    }
+    debounceScroll();
+    $(window).scroll(debounceScroll);
+
 });
 
 module.exports = {
