@@ -849,12 +849,14 @@ module.exports = {
             var errorMessages = [];
 
             if (!selectedSize == 1) {
+                $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
                 $(".size-block .attr-error-message").show();
                 errorMessages.push('0');
             }
 
             if ($(".size2-block").length) {
                 if (!selectedLength == 1) {
+                    $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
                     $(".size2-block .attr-error-message").show();
                     errorMessages.push('1');
                 }
