@@ -720,11 +720,12 @@ function buildDataLayer(httpParameterMap) {
                 var checkoutStep = httpParameterMap.checkoutstep.value;
                 dl.channel = brandCode + ":checkout";
                 dl.page_name = Resource.msgf("tealium.pagename.checkout.step." + checkoutStep, "common", null, brandCode);
-
-                if (checkoutStep == "shipping") {
+                if (checkoutStep == "shipping" && !session.custom.firstViewTriggered) {
                     dl.event_name = "checkout";
-                } else if (checkoutStep == "customer") {
+                    session.custom.firstViewTriggered = true;
+                } else if (checkoutStep == "customer" && !session.custom.firstViewTriggered) {
                     dl.event_name = "checkout";
+                    session.custom.firstViewTriggered = true;
                 }
             }
 
