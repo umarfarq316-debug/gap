@@ -76,6 +76,39 @@ module.exports = function () {
 
     getNavHeight();
 
+    $(document).ready(function () {
+        if (localStorage.getItem("divClosed") !== "true") {
+            // Show the div initially
+            $(".header-message").removeClass("d-none");
+        }
+
+        $("body").on("click", ".headerMsgImg", function () {
+            $(".header-message").remove();
+            localStorage.setItem("divClosed", "true");
+        });
+
+        var twoDaysInMillis = $(".header-banner-time").val() * 60 * 1000; // 2 days in milliseconds
+        var closedTime = localStorage.getItem("divClosedTime");
+        if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
+            // Show the div again after 2 days
+            $(".header-message").removeClass("d-none");
+            localStorage.setItem("divClosed", "false"); // Reset the closed state
+            localStorage.removeItem("divClosedTime"); // Remove the closed time
+        } else {
+            // Store the closed time if it's the first time closing the div
+            localStorage.setItem("divClosedTime", Date.now());
+        }
+    });
+
+    $("body").on("click", ".borderMsgHeader", function () {
+        var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
+        if (isAndroid > -1) {
+            window.open("https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn", "_blank");
+        } else {
+            window.open("https://apps.apple.com/jp/app/id937160971", "_blank");
+        }
+    });
+
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
         event.preventDefault();
         if ($("body").find("#announcement-overlay").length !== 0) {

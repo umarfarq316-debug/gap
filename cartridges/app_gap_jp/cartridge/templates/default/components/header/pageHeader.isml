@@ -3,11 +3,17 @@
 <isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
 <isset name="isHome" value="${(!empty(pdict.isHome) && pdict.isHome) || (pdict.page && pdict.page.ID.includes("homepage"))}" scope="page" />
 <isset name="newsLink" value="${require('*/cartridge/scripts/helpers/preference').getValueFromBrandSpecificJson("newsLink")}" scope="page" />
+<isset name="appDownloadDetails" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("appDownloadDetails")}" scope="page"/>
 
 <header class="${brandHelper.getActiveBrandId()}">
     <isinclude template="/components/header/skipNav" />
-
+    <input type="hidden" value="${appDownloadDetails.appDownloadReapperTime}" class="header-banner-time"/>
     <div class="header-banner">
+        <div class="col-12 header-message d-none" style="background: ${background};">
+            <isif condition="${appDownloadDetails.enableAppDownload}">
+                <isslot id="download-message-header" context="global" description="Display Download App Message for Mobile" />
+            </isif>
+        </div>
         <div class="container">
             <div class="row">
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-0 brand-switch-container">
