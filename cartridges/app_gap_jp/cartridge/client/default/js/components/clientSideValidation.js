@@ -172,6 +172,20 @@ module.exports = {
             checkValid($form);
         });
 
+        $(".submitpaymentvalidate").on("click", function () {
+            var form = $("#dwfrm_billing");
+            var validelement = true;
+            form.find("input, select, textarea ").each(function () {
+                if (!this.validity.valid) {
+                    validelement = false;
+                    $(this).trigger("invalid");
+                } else {
+                    $(this).trigger("valid");
+                }
+            }); 
+            checkValid(form);
+        });
+
         $("form").find("input, textarea").on("keyup", function () {
             var element = $(this);
             var $form = element.closest("form");
@@ -207,19 +221,11 @@ module.exports = {
     initialize: function () {
         $("form").on("valid", function () {
             $(this).find("[type='submit']").removeAttr("disabled");
-            if ($(this).attr("id") === "dwfrm_shipping") {
-                $(".submit-shipping").removeAttr("disabled");
-            } else if ($(this).attr("id") === "dwfrm_billing") {
-                $(".submit-payment").removeAttr("disabled");
-            }
+
         });
         $("form").on("invalid", function () {
             $(this).find("[type='submit']").attr("disabled", true);
-            if ($(this).attr("id") === "dwfrm_shipping") {
-                $(".submit-shipping").attr("disabled", true);
-            } else if ($(this).attr("id") === "dwfrm_billing") {
-                $(".submit-payment").attr("disabled", true);
-            }
+
             loadInputErrorHandler($(this));
         });
 
