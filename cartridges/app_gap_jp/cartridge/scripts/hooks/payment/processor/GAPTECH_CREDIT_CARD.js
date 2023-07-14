@@ -234,6 +234,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
 
         if (ccAuthResponse.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
+            error = true;
             checkFraudResult = true;
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
