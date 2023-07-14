@@ -148,11 +148,15 @@
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
                     <isinclude template="product/sfccProdRecommendations"/>
-                    <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
+                    <div class="sfcc-recom-prods">
+                        <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
+                    </div>
                 <iselse>
                     <isslot id="product-recommendations-recently-viewed-br" context="global" description="Recently viewed products for BR PDP" context-object="${pdict.product.raw}" />
                     <isinclude template="product/sfccProdRecommendations"/>
-                    <isslot id="product-recommendations-liked-br" context="global" description="Liked products for BR PDP" context-object="${pdict.product.raw}" />
+                    <div class="sfcc-recom-prods">
+                        <isslot id="product-recommendations-liked-br" context="global" description="Liked products for BR PDP" context-object="${pdict.product.raw}" />
+                    </div>
                 </isif>
             </div>
 

@@ -1,4 +1,4 @@
-<div class="glide-slides slick-slider" role="listbox">
+<div class="glide-slides slick-slider js-custom-reccom-prods" role="listbox">
     <isif condition="${!empty(product.id)}">
         <isset name="PDPRecommendations" value="${require("*/cartridge/scripts/helpers/productHelpers").getProductRecommendations(product.id)}" scope="page" />
         <isloop items="${PDPRecommendations}" var="productRec" begin="0" end="${PDPRecommendations.length}">
