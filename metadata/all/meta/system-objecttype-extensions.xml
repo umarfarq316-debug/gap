@@ -6935,8 +6935,7 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-        </custom-attribute-definitions>
-        <attribute-definition attribute-id="enablePDPStickyCTA">
+            <attribute-definition attribute-id="enablePDPStickyCTA">
                 <display-name xml:lang="x-default">Enable PDP Sticky CTA</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
@@ -6951,7 +6950,8 @@
                         }
                     }
                 </default-value>
-            </attribute-definition> 
+            </attribute-definition>
+        </custom-attribute-definitions> 
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
                 <display-name xml:lang="x-default">Storefront Configurations</display-name>
