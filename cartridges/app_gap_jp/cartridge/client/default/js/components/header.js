@@ -87,9 +87,7 @@ module.exports = function () {
             localStorage.setItem("divClosed", "true");
         });
 
-        var twoDaysInMillis = $(".header-banner-time").val() * 60 * 60 * 1000; // 2 days in milliseconds
-        console.log(twoDaysInMillis);
-        console.log($(".header-banner-time").val());
+        var twoDaysInMillis = $(".header-banner-time").val() * 60 * 1000; // 2 days in milliseconds
         var closedTime = localStorage.getItem("divClosedTime");
         if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
             // Show the div again after 2 days
@@ -99,6 +97,15 @@ module.exports = function () {
         } else {
             // Store the closed time if it's the first time closing the div
             localStorage.setItem("divClosedTime", Date.now());
+        }
+    });
+
+    $("body").on("click", ".borderMsgHeader", function () {
+        var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
+        if (isAndroid > -1) {
+            window.open("https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn", "_blank");
+        } else {
+            window.open("https://apps.apple.com/jp/app/id937160971", "_blank");
         }
     });
 
