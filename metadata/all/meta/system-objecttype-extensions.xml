@@ -6174,6 +6174,33 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="appDownloadDetails">
+                <display-name xml:lang="x-default">App Download Details</display-name>
+                <description xml:lang="x-default">Brand specific config, controls the visibility of App Download Message</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enableAppDownload": true,
+                            "appDownloadReapperTime":43200
+                        },
+                        "br": {
+                            "enableAppDownload": false,
+                            "appDownloadReapperTime":0
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="appDownloadReapperTime">
+                <display-name xml:lang="x-default">App DOwnload Message Reapper Time(Mins)</display-name>
+                <description xml:lang="x-default">App DOwnload Message Reapper Time(Mins).</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableThreatMatrix">
                 <display-name xml:lang="x-default">Enable Threat Matrix</display-name>
                 <type>boolean</type>
@@ -6974,6 +7001,7 @@
                 <attribute attribute-id="maxOrderQty"/>
                 <attribute attribute-id="enableQuickBuy"/>
                 <attribute attribute-id="enableSwatch"/>
+                <attribute attribute-id="appDownloadDetails"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
