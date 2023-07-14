@@ -168,8 +168,15 @@ $(document).ready(function () {
             }
         }, debounceDelay);
     }
-    debounceScroll();
-    $(window).scroll(debounceScroll);
+    if ($(".product-details-section .add-to-cart").hasClass("sticky-add-to-cart")) {
+        debounceScroll();
+    }
+    
+    $(window).scroll(function () {
+        if ($(".product-details-section .add-to-cart").hasClass("sticky-add-to-cart")) {
+            debounceScroll();
+        }
+    });
 
 });
 

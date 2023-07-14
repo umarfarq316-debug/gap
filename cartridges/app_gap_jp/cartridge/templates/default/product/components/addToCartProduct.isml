@@ -115,19 +115,16 @@
                 </div>
             </div>
         </div>
-        <isif condition="${enablePDPStickyCTA.enablePDPStickyCTA}">
-            <button class="add-to-cart btn btn-primary mx-0 mx-ms-2"
-                data-toggle="modal" data-target="#chooseBonusProductModal"
-                data-pid="${product.id}">
-                <i class="fa fa-shopping-bag"></i>
-                <isif condition="${!pdict.product.readyToOrder}">
-                    ${Resource.msg('label.size', 'forms', null)}    
-                <iselse/>
-                    ${Resource.msg('label.addtocart', 'forms', null)}
-                </isif>
-            </button>
-        </isif>
-
+        <button class="add-to-cart btn btn-primary mx-0 mx-ms-2 ${enablePDPStickyCTA.enablePDPStickyCTA ? 'sticky-add-to-cart' :''}" 
+            data-toggle="modal" data-target="#chooseBonusProductModal"
+            data-pid="${product.id}">
+            <i class="fa fa-shopping-bag"></i>
+            <isif condition="${!pdict.product.readyToOrder}">
+                ${Resource.msg('label.size', 'forms', null)}
+            <iselse/>
+                ${Resource.msg('label.addtocart', 'forms', null)}
+            </isif>
+        </button>
         <isinclude template="product/components/addToCartButtonExtension"/>
     </div>
 </div>
