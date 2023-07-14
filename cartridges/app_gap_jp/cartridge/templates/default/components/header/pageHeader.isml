@@ -6,8 +6,11 @@
 
 <header class="${brandHelper.getActiveBrandId()}">
     <isinclude template="/components/header/skipNav" />
-
+    <input type="hidden" value="0" class="header-banner-time"/>
     <div class="header-banner">
+        <div class="col-12 header-message d-none" style="background: ${background};">
+            <isslot id="download-message-header" context="global" description="Display Download App Message for Mobile" />
+        </div>
         <div class="container">
             <div class="row">
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-0 brand-switch-container">

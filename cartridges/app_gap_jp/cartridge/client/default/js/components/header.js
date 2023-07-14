@@ -76,6 +76,32 @@ module.exports = function () {
 
     getNavHeight();
 
+    $(document).ready(function () {
+        if (localStorage.getItem("divClosed") !== "true") {
+            // Show the div initially
+            $(".header-message").removeClass("d-none");
+        }
+
+        $("body").on("click", ".headerMsgImg", function () {
+            $(".header-message").remove();
+            localStorage.setItem("divClosed", "true");
+        });
+
+        var twoDaysInMillis = $(".header-banner-time").val() * 60 * 60 * 1000; // 2 days in milliseconds
+        console.log(twoDaysInMillis);
+        console.log($(".header-banner-time").val());
+        var closedTime = localStorage.getItem("divClosedTime");
+        if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
+            // Show the div again after 2 days
+            $(".header-message").removeClass("d-none");
+            localStorage.setItem("divClosed", "false"); // Reset the closed state
+            localStorage.removeItem("divClosedTime"); // Remove the closed time
+        } else {
+            // Store the closed time if it's the first time closing the div
+            localStorage.setItem("divClosedTime", Date.now());
+        }
+    });
+
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
         event.preventDefault();
         if ($("body").find("#announcement-overlay").length !== 0) {

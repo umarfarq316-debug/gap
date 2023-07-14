@@ -856,3 +856,32 @@
     }
 }
 
+.header-message {
+    .headerMsgImg {
+        cursor: pointer;
+    }
+    .header-inner-msg {
+        border: 2px solid skyblue;
+    }
+    .placementCls {
+        display: flex;
+        align-items: center;
+    }
+    .borderMsgHeader {
+        border: 1px solid black;
+        padding: 2px;
+        text-decoration: none;
+    }
+
+    @include media-breakpoint-up(md) {
+        display: none !important;
+    }
+}
+
+[data-action=Login-Show] .header-message {
+    display: none !important;
+}
+
+[data-action=Cart-Show] .header-message {
+    display: none !important;
+}
