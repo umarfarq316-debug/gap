@@ -212,6 +212,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     var serverErrors = [];
     var fieldErrors = {};
     var error = false;
+    var rescode = '';
 
     var OrderMgr = require("dw/order/OrderMgr");
     var order = OrderMgr.getOrder(orderNumber);
@@ -235,6 +236,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         if (ccAuthResponse.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
             error = true;
+            rescode = ccAuthResponse.responseCode;
             checkFraudResult = true;
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
@@ -275,7 +277,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error };
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode};
 }
 
 /**
