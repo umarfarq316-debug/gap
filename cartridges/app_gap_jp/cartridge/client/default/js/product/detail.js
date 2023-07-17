@@ -182,23 +182,23 @@ $(document).ready(function () {
         var customRecomProds = $(".js-custom-reccom-prods").find(".slick-slide"); 
         var sfccEnsetinRecomm = $(".sfcc-recom-prods .glide-slides"); 
         if (sfccEnsetinRecomm.length) {
-            $('.sfcc-recom-prods .glide-slides').slick('slickAdd', customRecomProds);
+            $(".sfcc-recom-prods .glide-slides").slick("slickAdd", customRecomProds);
         }
 
         var uniqueItems = [];
 
-        $('.sfcc-recom-prods .glide-slides .glide-slide .product').each(function (index, element) {
-          var prodId = $(element).attr("data-pid");
+        $(".sfcc-recom-prods .glide-slides .glide-slide .product").each(function (index, element) {
+            var prodId = $(element).attr("data-pid");
 
-          // Check if the slide's text is already in the uniqueItems array
-          if (uniqueItems.indexOf(prodId) === -1) {
-            uniqueItems.push(prodId);
-          } else {
-            $(element).parent().remove(); // Remove the duplicate slide
-          }
+            // Check if the slide's text is already in the uniqueItems array
+            if (uniqueItems.indexOf(prodId) === -1) {
+                uniqueItems.push(prodId);
+            } else {
+                $(element).parent().remove(); // Remove the duplicate slide
+            }
         });
 
-        $('.sfcc-recom-prods .glide-slides').slick('refresh');
+        $(".sfcc-recom-prods .glide-slides").slick("refresh");
     }, 2500);
 
 });
