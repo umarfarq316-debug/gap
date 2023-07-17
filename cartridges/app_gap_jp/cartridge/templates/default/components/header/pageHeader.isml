@@ -11,7 +11,11 @@
     <div class="header-banner">
         <div class="col-12 header-message d-none" style="background: ${background};">
             <isif condition="${appDownloadDetails.enableAppDownload}">
-                <isslot id="download-message-header" context="global" description="Display Download App Message for Mobile" />
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="download-message-header-gap" context="global" description="Display Download App Message for Mobile" />
+                <iselse/>
+                    <isslot id="download-message-header-br" context="global" description="Display Download App Message for Mobile" />
+                </isif>
             </isif>
         </div>
         <div class="container">
