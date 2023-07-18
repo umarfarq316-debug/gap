@@ -180,9 +180,10 @@ $(document).ready(function () {
 
     setTimeout(function () {
         var customRecomProds = $(".js-custom-reccom-prods").find(".slick-slide"); 
-        var sfccEnsetinRecomm = $(".sfcc-recom-prods .glide-slides"); 
+        var sfccEnsetinRecomm = $(".sfcc-recom-prods .glide-slides");
+        var atIndex = 0; 
         if (sfccEnsetinRecomm.length) {
-            $(".sfcc-recom-prods .glide-slides").slick("slickAdd", customRecomProds);
+            $(".sfcc-recom-prods .glide-slides").slick("slickAdd", customRecomProds, atIndex);            
         }
 
         var uniqueItems = [];
@@ -199,8 +200,9 @@ $(document).ready(function () {
         });
 
         $(".sfcc-recom-prods .glide-slides").slick("refresh");
-    }, 2500);
-
+        
+    }, 2800);
+    $(".js-custom-reccom-prods").remove("hidden");
 });
 
 module.exports = {
