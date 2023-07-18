@@ -889,3 +889,7 @@
 .header-message-gap .header-inner-msg {
     padding: 12px 0 !important;
 }
+
+.saved-payment-security-code.is-invalid {
+    border-color: #d00000 !important;
+}
