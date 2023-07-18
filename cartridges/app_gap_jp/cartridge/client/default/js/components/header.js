@@ -88,7 +88,7 @@ module.exports = function () {
                 localStorage.setItem("divClosedOne", "true");
             });
 
-            var twoDaysInMillis = $(".header-banner-time").val() * 60 * 1000; // 2 days in milliseconds
+            var twoDaysInMillis = $(".header-banner-time-gap").val() * 60 * 1000; // 2 days in milliseconds
             var closedTime = localStorage.getItem("divClosedTimeOne");
             if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
                 // Show the div again after 2 days
@@ -111,7 +111,7 @@ module.exports = function () {
                 localStorage.setItem("divClosedTwo", "true");
             });
 
-            var twoDaysInMillis = $(".header-banner-time").val() * 60 * 1000; // 2 days in milliseconds
+            var twoDaysInMillis = $(".header-banner-time-br").val() * 60 * 1000; // 2 days in milliseconds
             var closedTime = localStorage.getItem("divClosedTimeTwo");
             if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
                 // Show the div again after 2 days
