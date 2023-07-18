@@ -77,26 +77,51 @@ module.exports = function () {
     getNavHeight();
 
     $(document).ready(function () {
-        if (localStorage.getItem("divClosed") !== "true") {
-            // Show the div initially
-            $(".header-message").removeClass("d-none");
+        if ($("header").hasClass("gap")) {
+            if (localStorage.getItem("divClosedOne") !== "true") {
+                // Show the div initially
+                $(".header-message-gap").removeClass("d-none");
+            }
+
+            $("body").on("click", ".headerMsgImgGap", function () {
+                $(".header-message-gap").remove();
+                localStorage.setItem("divClosedOne", "true");
+            });
+
+            var twoDaysInMillis = $(".header-banner-time-gap").val() * 60 * 1000; // 2 days in milliseconds
+            var closedTime = localStorage.getItem("divClosedTimeOne");
+            if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
+                // Show the div again after 2 days
+                $(".header-message-gap").removeClass("d-none");
+                localStorage.setItem("divClosedOne", "false"); // Reset the closed state
+                localStorage.removeItem("divClosedTimeOne"); // Remove the closed time
+            } else {
+                // Store the closed time if it's the first time closing the div
+                localStorage.setItem("divClosedTimeOne", Date.now());
+            }
         }
+        if ($("header").hasClass("br")) {
+            if (localStorage.getItem("divClosedTwo") !== "true") {
+                // Show the div initially
+                $(".header-message-br").removeClass("d-none");
+            }
 
-        $("body").on("click", ".headerMsgImg", function () {
-            $(".header-message").remove();
-            localStorage.setItem("divClosed", "true");
-        });
+            $("body").on("click", ".headerMsgImgBr", function () {
+                $(".header-message-br").remove();
+                localStorage.setItem("divClosedTwo", "true");
+            });
 
-        var twoDaysInMillis = $(".header-banner-time").val() * 60 * 1000; // 2 days in milliseconds
-        var closedTime = localStorage.getItem("divClosedTime");
-        if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
-            // Show the div again after 2 days
-            $(".header-message").removeClass("d-none");
-            localStorage.setItem("divClosed", "false"); // Reset the closed state
-            localStorage.removeItem("divClosedTime"); // Remove the closed time
-        } else {
-            // Store the closed time if it's the first time closing the div
-            localStorage.setItem("divClosedTime", Date.now());
+            var twoDaysInMillis = $(".header-banner-time-br").val() * 60 * 1000; // 2 days in milliseconds
+            var closedTime = localStorage.getItem("divClosedTimeTwo");
+            if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
+                // Show the div again after 2 days
+                $(".header-message-br").removeClass("d-none");
+                localStorage.setItem("divClosedTwo", "false"); // Reset the closed state
+                localStorage.removeItem("divClosedTimeTwo"); // Remove the closed time
+            } else {
+                // Store the closed time if it's the first time closing the div
+                localStorage.setItem("divClosedTimeTwo", Date.now());
+            }
         }
     });
 

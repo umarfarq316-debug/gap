@@ -856,7 +856,7 @@
     }
 }
 
-.header-message {
+.header-message-gap {
     .headerMsgImg {
         cursor: pointer;
     }
@@ -878,10 +878,14 @@
     }
 }
 
-[data-action=Login-Show] .header-message {
+[data-action=Login-Show] .header-message-gap {
     display: none !important;
 }
 
-[data-action=Cart-Show] .header-message {
+[data-action=Cart-Show] .header-message-gap {
     display: none !important;
+}
+
+.header-message-gap .header-inner-msg {
+    padding: 12px 0 !important;
 }
