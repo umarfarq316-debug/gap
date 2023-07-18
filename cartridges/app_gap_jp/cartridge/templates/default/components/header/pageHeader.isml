@@ -8,17 +8,21 @@
 <header class="${brandHelper.getActiveBrandId()}">
     <isinclude template="/components/header/skipNav" />
     <div class="header-banner">
-        <div class="col-12 header-message d-none" style="background: ${background};">
-            <isif condition="${appDownloadDetails.enableAppDownload}">
-                <isif condition="${brandHelper.isGAPBrand()}">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <div class="col-12 header-message-gap d-none">
+                <isif condition="${appDownloadDetails.enableAppDownload}">
                     <input type="hidden" value="${appDownloadDetails.appDownloadReapperTime}" class="header-banner-time-gap"/>
                     <isslot id="download-message-header-gap" context="global" description="Display Download App Message for Mobile" />
-                <iselse/>
+                </isif>
+            </div>
+        <iselse/>
+            <div class="col-12 header-message-br d-none">
+                <isif condition="${appDownloadDetails.enableAppDownload}">
                     <input type="hidden" value="${appDownloadDetails.appDownloadReapperTime}" class="header-banner-time-br"/>
                     <isslot id="download-message-header-br" context="global" description="Display Download App Message for Mobile" />
                 </isif>
-            </isif>
-        </div>
+            </div>
+        </isif>
         <div class="container">
             <div class="row">
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-0 brand-switch-container">
