@@ -179,15 +179,18 @@ $(document).ready(function () {
     });
 
     setTimeout(function () {
+        $(".sfcc-recom-prods .glide-slides").slick("refresh");
         var customRecomProds = $(".js-custom-reccom-prods").find(".slick-slide"); 
         var sfccEnsetinRecomm = $(".sfcc-recom-prods .glide-slides");
         var atIndex = 0; 
         if (sfccEnsetinRecomm.length) {
             $(".sfcc-recom-prods .glide-slides").slick("slickAdd", customRecomProds, atIndex);            
         }
+        
+    }, 3000);
 
+    setTimeout(function () {
         var uniqueItems = [];
-
         $(".sfcc-recom-prods .glide-slides .glide-slide .product").each(function (index, element) {
             var prodId = $(element).attr("data-pid");
 
@@ -198,10 +201,8 @@ $(document).ready(function () {
                 $(element).parent().remove(); // Remove the duplicate slide
             }
         });
-
         $(".sfcc-recom-prods .glide-slides").slick("refresh");
-        
-    }, 2800);
+    }, 5000);
     $(".js-custom-reccom-prods").remove("hidden");
 });
 
