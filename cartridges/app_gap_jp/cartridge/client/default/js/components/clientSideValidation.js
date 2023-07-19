@@ -186,17 +186,23 @@ module.exports = {
             checkValid($form);
         });
 
-        $(".edit-button").on("click", function () {
-            if ($("body").find("#saved-payment-security-code").val() != "") {
-                $(".saved-payment-security-code").removeClass("is-invalid");
-            } else {
-                $(".saved-payment-security-code").addClass("is-invalid");
-            }
-        });
-
         $("body").find(".submitpaymentvalidate").prop("disabled", false);
 
         $(".submitpaymentvalidate").on("click", function () {
+            var form = $("#dwfrm_billing");
+            var validelement = true;
+            form.find("input, select, textarea ").each(function () {
+                if (!this.validity.valid) {
+                    validelement = false;
+                    $(this).trigger("invalid");
+                } else {
+                    $(this).trigger("valid");
+                }
+            }); 
+            checkValid(form);
+        });
+
+        $("body").on("blur", ".saved-payment-security-code", function () {
             var form = $("#dwfrm_billing");
             var validelement = true;
             form.find("input, select, textarea ").each(function () {

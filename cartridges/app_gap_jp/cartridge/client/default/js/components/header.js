@@ -126,11 +126,17 @@ module.exports = function () {
     });
 
     $("body").on("blur", ".saved-payment-security-code", function () {
-        if ($("body").find("#saved-payment-security-code").val() != "") {
+        if ($(".selected-payment").find("#saved-payment-security-code").val() != "") {
             $(".saved-payment-security-code").removeClass("is-invalid");
         } else {
             $(".saved-payment-security-code").addClass("is-invalid");
         }
+    });
+
+    $(document).on("click", ".saved-payment-security-code", function () {
+        $(".saved-payment-security-code").removeClass("is-invalid");
+        $(".saved-payment-security-code").removeAttr('autofocus');
+        $("saved-payment-security-code").prop('autocomplete', 'off');
     });
 
     $("body").on("click", ".borderMsgHeader", function () {
