@@ -125,6 +125,14 @@ module.exports = function () {
         }
     });
 
+    $("body").on("blur", ".saved-payment-security-code", function () {
+        if ($("body").find("#saved-payment-security-code").val() != "") {
+            $(".saved-payment-security-code").removeClass("is-invalid");
+        } else {
+            $(".saved-payment-security-code").addClass("is-invalid");
+        }
+    });
+
     $("body").on("click", ".borderMsgHeader", function () {
         var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
         if (isAndroid > -1) {
