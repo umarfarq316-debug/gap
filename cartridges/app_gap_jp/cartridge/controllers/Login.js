@@ -469,7 +469,21 @@ server.get("CRMLogin", function (req, res, next) {
     var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
 
     var externalLinks = CRMProfileHelper.getExternalLinks();
-    var urlParams = req.querystring.returnTo == "upgradeSuccess" ? ["Login-Show", "action", "success", "upgrade_profile", true, "rurl", 1] : ["Login-Show"];
+    var urlParams = [];
+
+    switch (req.querystring.returnTo) {
+        case "upgradeSuccess":
+            urlParams = ["Login-Show", "action", "success", "upgrade_profile", true, "rurl", 1];
+            break;
+
+        case "profileInfo":
+            urlParams = ["Account-Show", "upgrade", "success"];
+            break;
+
+        default:
+            urlParams = ["Login-Show"];
+            break;
+    }
 
     res.redirect((externalLinks.integrationsUrl || "") + "?redirect=" +
         brandHelper.getBrandSpecificURL.apply(null, urlParams).abs().toString());

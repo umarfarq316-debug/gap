@@ -29,7 +29,7 @@
                     <div class="row">
                         <div class="col">
                             <a class="w-100 btn btn-save btn-block mt-4 btn-secondary crm-btn"
-                                rel="noopener" href="${URLUtils.url('Login-CRMLogin').append("returnTo", "upgradeSuccess")}" target="_blank"
+                                rel="noopener" href="${URLUtils.url('Login-CRMLogin').append("returnTo", "profileInfo")}" target="_blank"
                                 >
                                 <span>
                                     <isprint value="${Resource.msg('login.crm.member.account', 'account', null)}" encoding="on" />
