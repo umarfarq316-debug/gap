@@ -135,7 +135,8 @@ module.exports = function () {
         $("saved-payment-security-code").prop('autocomplete', 'off');
     });
 
-    $("body").on("click", ".borderMsgHeader", function () {
+    $("body").on("click", ".borderMsgHeader", function (event) {
+        event.preventDefault();
         var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
         if (isAndroid > -1) {
             window.open("https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn", "_blank");
