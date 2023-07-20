@@ -39,14 +39,14 @@
                 {
                     "gap": {
                         "base": "https://stg.i.gap.co.jp",
-                        "integrations": "/integrations",
+                        "integrations": "/rd/from-ec",
                         "terms": "/terms-of-members",
                         "membershipLink": "/pc/index.php?lpc=2",
                         "text": "GAP Membership"
                     },
                     "br": {
                         "base": "https://stg.myrepublic.jp",
-                        "integrations": "/integrations",
+                        "integrations": "/rd/from-ec",
                         "terms": "/terms-of-members",
                         "membershipLink": "/pc/index.php?cmd=MYP001PC",
                         "title": "My Republic | Banana Republic"
