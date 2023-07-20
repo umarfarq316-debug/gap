@@ -86,18 +86,16 @@ module.exports = function () {
             $("body").on("click", ".headerMsgImgGap", function () {
                 $(".header-message-gap").remove();
                 localStorage.setItem("divClosedOne", "true");
+                localStorage.setItem("divClosedTimeOne", Date.now());
             });
 
-            var twoDaysInMillis = $(".header-banner-time-gap").val() * 60 * 1000; // 2 days in milliseconds
-            var closedTime = localStorage.getItem("divClosedTimeOne");
-            if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
+            var twoDaysInMillisGAP = $(".header-banner-time-gap").val() * 60 * 1000; // 2 days in milliseconds
+            var closedTimeGAP = localStorage.getItem("divClosedTimeOne");
+            if (closedTimeGAP !== null && Date.now() - closedTimeGAP > twoDaysInMillisGAP) {
                 // Show the div again after 2 days
                 $(".header-message-gap").removeClass("d-none");
                 localStorage.setItem("divClosedOne", "false"); // Reset the closed state
                 localStorage.removeItem("divClosedTimeOne"); // Remove the closed time
-            } else {
-                // Store the closed time if it's the first time closing the div
-                localStorage.setItem("divClosedTimeOne", Date.now());
             }
         }
         if ($("header").hasClass("br")) {
@@ -109,18 +107,16 @@ module.exports = function () {
             $("body").on("click", ".headerMsgImgBr", function () {
                 $(".header-message-br").remove();
                 localStorage.setItem("divClosedTwo", "true");
+                localStorage.setItem("divClosedTimeTwo", Date.now());
             });
 
-            var twoDaysInMillis = $(".header-banner-time-br").val() * 60 * 1000; // 2 days in milliseconds
-            var closedTime = localStorage.getItem("divClosedTimeTwo");
-            if (closedTime !== null && Date.now() - closedTime > twoDaysInMillis) {
+            var twoDaysInMillisBR = $(".header-banner-time-br").val() * 60 * 1000; // 2 days in milliseconds
+            var closedTimeBR = localStorage.getItem("divClosedTimeTwo");
+            if (closedTimeBR !== null && Date.now() - closedTimeBR > twoDaysInMillisBR) {
                 // Show the div again after 2 days
                 $(".header-message-br").removeClass("d-none");
                 localStorage.setItem("divClosedTwo", "false"); // Reset the closed state
                 localStorage.removeItem("divClosedTimeTwo"); // Remove the closed time
-            } else {
-                // Store the closed time if it's the first time closing the div
-                localStorage.setItem("divClosedTimeTwo", Date.now());
             }
         }
     });
