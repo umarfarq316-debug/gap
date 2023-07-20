@@ -6978,6 +6978,48 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="newRelicEnabled">
+                <display-name xml:lang="x-default">Enable New Relic</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="accountID">
+                <display-name xml:lang="x-default">accountID - NewRelic</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="agentID">
+                <display-name xml:lang="x-default">agentID - NewRelic</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="applicationID">
+                <display-name xml:lang="x-default">applicationID - NewRelic</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="licenseKey">
+                <display-name xml:lang="x-default">licenseKey - NewRelic</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="trustKey">
+                <display-name xml:lang="x-default">trustKey - NewRelic</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions> 
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -7201,6 +7243,15 @@
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
                 <attribute attribute-id="logFileNames"/>
+            </attribute-group>
+            <attribute-group group-id="New Relic">
+                <display-name xml:lang="x-default">New Relic</display-name>
+                <attribute attribute-id="newRelicEnabled"/>
+                <attribute attribute-id="accountID"/>
+                <attribute attribute-id="trustKey"/>
+                <attribute attribute-id="agentID"/>
+                <attribute attribute-id="licenseKey"/>
+                <attribute attribute-id="applicationID"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
