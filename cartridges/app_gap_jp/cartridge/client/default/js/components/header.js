@@ -96,9 +96,6 @@ module.exports = function () {
                 $(".header-message-gap").removeClass("d-none");
                 localStorage.setItem("divClosedOne", "false"); // Reset the closed state
                 localStorage.removeItem("divClosedTimeOne"); // Remove the closed time
-            } else {
-                // Store the closed time if it's the first time closing the div
-                // localStorage.setItem("divClosedTimeOne", Date.now());
             }
         }
         if ($("header").hasClass("br")) {
@@ -120,9 +117,6 @@ module.exports = function () {
                 $(".header-message-br").removeClass("d-none");
                 localStorage.setItem("divClosedTwo", "false"); // Reset the closed state
                 localStorage.removeItem("divClosedTimeTwo"); // Remove the closed time
-            } else {
-                // Store the closed time if it's the first time closing the div
-                // localStorage.setItem("divClosedTimeTwo", Date.now());
             }
         }
     });
