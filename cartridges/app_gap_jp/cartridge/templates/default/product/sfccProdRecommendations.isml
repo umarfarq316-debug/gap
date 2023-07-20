@@ -1,0 +1,12 @@
+<div hidden class="glide-slides slick-slider js-custom-reccom-prods" role="listbox">
+    <isif condition="${!empty(product.id)}">
+        <isset name="PDPRecommendations" value="${require("*/cartridge/scripts/helpers/productHelpers").getProductRecommendations(product.id)}" scope="page" />
+        <isloop items="${PDPRecommendations}" var="productRec" begin="0" end="${PDPRecommendations.length}">
+            <div class="glide-slide">
+                <isobject object="${productRec}" view="recommendation">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', productRec, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
+                </isobject>
+            </div>
+        </isloop>
+    </isif>
+</div>

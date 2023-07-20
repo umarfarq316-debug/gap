@@ -1,5 +1,5 @@
 <isset name="showOnPLPPage" value="${pdict.enableSwatch.showOnPLPPage !== false && pdict.action == "Search-Show"}" scope="page" />
-
+<isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
@@ -29,11 +29,31 @@
         </isif>
         <iscomment>  looping subcategories products  </iscomment>
         <isloop items="${productSearch.productIds}" var="product">
-            <div class="col-6 col-sm-3 plp-category">
-                <isobject object="${product.productSearchHit}" view="searchhit">
-                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage)}" />
-                </isobject>
-            </div>
+            <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
+            <isset name="catCustomAttr" value="${ pdict.tzaAttributes.showOOSProduct}" scope="page" />
+            <isset name="showShade" value="${ !isInStock && catCustomAttr}" scope="page" />
+            <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
+            <isif condition="${Orderable && !showShade}">
+                <div class="col-6 col-sm-3 plp-category ${showShade ? 'OOS' : ''}">
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                    </isobject>
+                </div>
+            <iselseif condition="${!Orderable && showShade}">
+                <div class="col-6 col-sm-3 plp-category ${showShade ? 'OOS' : ''}">
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                    </isobject>
+                </div>
+            <iselseif condition="${catCustomAttr === null && showShade === null}">
+                <isif condition="${Orderable}">
+                    <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
+                        <isobject object="${product.productSearchHit}" view="searchhit">
+                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                        </isobject>
+                    </div>
+                </isif>
+            </isif>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
         <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= new Date() && empty(subCategoryCustom.lastGridBannerEndTime)))}">

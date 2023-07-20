@@ -1,0 +1,16 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isdecorate template="common/layout/page">
+    <div class="container product-detail product-wrapper">
+        <iscontentasset aid="pdp-oos-product-details" />
+        <div class="recommendations mt-2">
+            <isif condition="${brandHelper.isGAPBrand()}">
+                <isslot id="product-recommendations-PDP-OOS-gap1" context="global" description="Recommendation products for GAP OOS PDP" context-object="${pdict.product.raw}" />
+                <isslot id="product-recommendations-PDP-OOS-gap2" context="global" description="Recommendation products for GAP OOS PDP" context-object="${pdict.product.raw}" />
+            <iselse>
+                <isslot id="product-recommendations-PDP-OOS-br1" context="global" description="Recommendation products for BR OOS PDP" context-object="${pdict.product.raw}" />
+                <isslot id="product-recommendations-PDP-OOS-br2" context="global" description="Recommendation products for BR OOS PDP" context-object="${pdict.product.raw}" />
+            </isif>
+        </div>
+    </div>
+</isdecorate>

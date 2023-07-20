@@ -64,7 +64,7 @@ module.exports = {
         $("body").off("click", ".add-to-wish-list").on("click", ".add-to-wish-list", function (e) {
             e.preventDefault();
             var url = $(this).data("href");
-            var pid = $(this).closest(".product").data("pid");
+            var pid = $(this).closest(".product").attr("data-pid");
             var optionId = $(this).closest(".product-detail").find(".product-option").attr("data-option-id");
             var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
             optionId = optionId || null;
@@ -143,8 +143,10 @@ module.exports = {
                     items.forEach(function (item) {
                         var pid = item.trim();
                         if ($(".wishlist-button.product-id-"+pid).length > 0) {
-                            var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").data("href");
-                            updateWishlistIcon(url, pid);
+                            var url = $(".wishlist-button.product-id-"+pid).find(".add-to-wish-list").attr("data-href");
+                            if (url !== undefined) {
+                                updateWishlistIcon(url, pid);
+                            }                            
                         }
                     });
                 }

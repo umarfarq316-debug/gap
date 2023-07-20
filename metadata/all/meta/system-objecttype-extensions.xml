@@ -764,6 +764,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="showOOSProduct">
+                <display-name xml:lang="x-default">Show OOS Product</display-name>
+                <description xml:lang="x-default">Show OOS Product</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -812,6 +820,7 @@
                 <attribute attribute-id="gapIncCategoryName"/>
                 <attribute attribute-id="hideSubCategoryLabel"/>
                 <attribute attribute-id="categoryGridSize"/>
+                <attribute attribute-id="showOOSProduct"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
@@ -6165,6 +6174,33 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="appDownloadDetails">
+                <display-name xml:lang="x-default">App Download Details</display-name>
+                <description xml:lang="x-default">Brand specific config, controls the visibility of App Download Message</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enableAppDownload": true,
+                            "appDownloadReapperTime":43200
+                        },
+                        "br": {
+                            "enableAppDownload": false,
+                            "appDownloadReapperTime":0
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="appDownloadReapperTime">
+                <display-name xml:lang="x-default">App DOwnload Message Reapper Time(Mins)</display-name>
+                <description xml:lang="x-default">App DOwnload Message Reapper Time(Mins).</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableThreatMatrix">
                 <display-name xml:lang="x-default">Enable Threat Matrix</display-name>
                 <type>boolean</type>
@@ -6926,6 +6962,22 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enablePDPStickyCTA">
+                <display-name xml:lang="x-default">Enable PDP Sticky CTA</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enablePDPStickyCTA": true
+                        },
+                        "br": {
+                            "enablePDPStickyCTA": true
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="newRelicEnabled">
                 <display-name xml:lang="x-default">Enable New Relic</display-name>
                 <type>boolean</type>
@@ -6968,7 +7020,7 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-        </custom-attribute-definitions>
+        </custom-attribute-definitions> 
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
                 <display-name xml:lang="x-default">Storefront Configurations</display-name>
@@ -7005,8 +7057,10 @@
                 <attribute attribute-id="defaultSortingRuleID"/>
                 <attribute attribute-id="recommendationConfig"/>
                 <attribute attribute-id="maxOrderQty"/>
+                <attribute attribute-id="enablePDPStickyCTA"/>
                 <attribute attribute-id="enableQuickBuy"/>
                 <attribute attribute-id="enableSwatch"/>
+                <attribute attribute-id="appDownloadDetails"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">

@@ -56,8 +56,10 @@
             padding: rem-calc(16);
         }
         .is-sticky {
-            position: sticky;
-            top: rem-calc(5);
+            @include media-breakpoint-up(md) {
+                position: sticky;
+                top: rem-calc(5);
+            }
         }
     }
 
@@ -256,6 +258,20 @@
             }
         }
 
+        .sticky-bottom {
+             @include media-breakpoint-down(md) {
+                .add-to-cart {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                z-index: 999;
+                }
+                .add-to-wishlist-icon {
+                    display: none;
+                }
+            } 
+        }
+
         .add-to-wishlist-icon {
             margin-right: rem-calc(8);
 
@@ -281,6 +297,13 @@
             width: 100%;
         }
     }
+    .attr-error-message {
+        color: $dark-red;
+        font-size: rem-calc(14);
+        &.color {
+            display: none !important;
+        }
+    }  
 }
 
 .pdp-carousel-modal {
@@ -387,3 +410,4 @@
 		}
 	}
 }
+

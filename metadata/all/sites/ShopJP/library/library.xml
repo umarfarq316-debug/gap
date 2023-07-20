@@ -744,6 +744,38 @@
         </folder-links>
     </content>
 
+    <content content-id="downloadMessageHeaderGAP">
+        <display-name xml:lang="x-default">downloadMessageHeaderGAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;d-flex header-inner-msg py-2 border&quot; style=&quot;background: #e6ffe6&quot;&gt;&#13;    &lt;div class=&quot;col-3&quot; style=&quot;margin-left: 15px;&quot;&gt;&#13;        &lt;img class=&quot;headerMsgImg headerMsgImgGap&quot; alt=&quot;&quot; src=&quot;J03265_APP_DL_Close_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;margin: 0 10px;&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;J03265_APP_DL_Logo_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;width: 40px;&quot;&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;col-9 placementCls&quot;&gt;&#13;        &lt;p class=&quot;m-0&quot; style=&quot;font-size: 11px; color:black;&quot;&gt;Enjoy great deals with the Gap official app &lt;a href=&quot;&quot; class=&quot;borderMsgHeader&quot;&gt; Download &lt;/a&gt;&lt;/p&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
+        <custom-attribute attribute-id="countDownTimerEnabled">false</custom-attribute>
+        <custom-attribute attribute-id="countDownBackgroundColor">#e6ffe6</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;div class=&quot;d-flex header-inner-msg py-2 border&quot; style=&quot;background: #e6ffe6&quot;&gt;&#13;    &lt;div class=&quot;col-3&quot; style=&quot;margin-left: 15px;&quot;&gt;&#13;        &lt;img class=&quot;headerMsgImg headerMsgImgGap&quot; alt=&quot;&quot; src=&quot;J03265_APP_DL_Close_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;margin: 0 10px;&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;J03265_APP_DL_Logo_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;width: 40px;&quot;&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;col-9 placementCls&quot;&gt;&#13;        &lt;p class=&quot;m-0&quot; style=&quot;font-size: 11px; color:black;&quot;&gt;Gap公式アプリでおトクにお買い物！ &lt;a href=&quot;&quot; class=&quot;borderMsgHeader&quot;&gt;ダウンロード&lt;/a&gt;&lt;/p&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+    <content content-id="downloadMessageHeaderBR">
+        <display-name xml:lang="x-default">downloadMessageHeaderBR</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;d-flex header-inner-msg py-2 border&quot; style=&quot;background: #e6ffe6&quot;&gt;&#13;    &lt;div class=&quot;col-3&quot; style=&quot;margin-left: 15px;&quot;&gt;&#13;        &lt;img class=&quot;headerMsgImg headerMsgImgBr&quot; alt=&quot;&quot; src=&quot;J03265_APP_DL_Close_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;margin: 0 10px;&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;J03265_APP_DL_Logo_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;width: 40px;&quot;&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;col-9 placementCls&quot;&gt;&#13;        &lt;p class=&quot;m-0&quot; style=&quot;font-size: 11px; color:black;&quot;&gt;Enjoy great deals with the Gap official app &lt;a href=&quot;&quot; class=&quot;borderMsgHeader&quot;&gt; Download &lt;/a&gt;&lt;/p&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        <custom-attribute attribute-id="bannerBackgroundColor">#e6ffe6</custom-attribute>
+        <custom-attribute attribute-id="countDownTimerEnabled">false</custom-attribute>
+        <custom-attribute attribute-id="countDownBackgroundColor">#e6ffe6</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;div class=&quot;d-flex header-inner-msg py-2 border&quot; style=&quot;background: #e6ffe6&quot;&gt;&#13;    &lt;div class=&quot;col-3&quot; style=&quot;margin-left: 15px;&quot;&gt;&#13;        &lt;img class=&quot;headerMsgImg headerMsgImgBr&quot; alt=&quot;&quot; src=&quot;J03265_APP_DL_Close_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;margin: 0 10px;&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;J03265_APP_DL_Logo_Enhancement_JP.svg?$staticlink$&quot; title=&quot;&quot; / style=&quot;width: 40px;&quot;&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;col-9 placementCls&quot;&gt;&#13;        &lt;p class=&quot;m-0&quot; style=&quot;font-size: 11px; color:black;&quot;&gt;Gap公式アプリでおトクにお買い物！ &lt;a href=&quot;&quot; class=&quot;borderMsgHeader&quot;&gt;ダウンロード&lt;/a&gt;&lt;/p&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
     <content content-id="404-banner">
         <display-name xml:lang="x-default">404-banner</display-name>
         <display-name xml:lang="fr-FR">404-bannière</display-name>
@@ -13426,5 +13458,24 @@ will be back soon !!&lt;/h2&gt;&#13;
             </classification-link>
             <folder-link folder-id="returnAndExchange-Br"/>
         </folder-links>
+    </content>
+    <content content-id="pdp-oos-product-details">
+        <display-name xml:lang="x-default">OOS PDP </display-name>
+        <display-name xml:lang="ja-JP">OOS PDP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="text-center oos-warning"&gt;&#13;
+&lt;p class="oos-heading"&gt;Sorry!&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;I really wanted this, but it was sold out.&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;But we have more best-selling styles for you.&lt;/p&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;div class="text-center oos-warning"&gt;&#13;
+&lt;p class="oos-heading"&gt;ごめん！&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;これすごく欲しかったんですが売り切れてしまいました.&lt;/p&gt;&#13;
+&lt;p class="oos-text"&gt;しかし、私たちはあなたのためにもっとベストセラーのスタイルを持っています.&lt;/p&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
     </content>
 </library>

@@ -47,6 +47,13 @@ module.exports = function (object, hit) {
                             hit.productID,
                             "dwvar_" + hit.productID + "_color",
                             color.value
+                        ).toString(),
+                        quickViewUrl: URLUtils.url(
+                            "Product-ShowQuickView",
+                            "pid",
+                            hit.productID,
+                            "dwvar_" + hit.productID + "_color",
+                            color.value
                         ).toString()
                     };
                 }
@@ -98,6 +105,13 @@ module.exports = function (object, hit) {
                 },
                 url: URLUtils.url(
                     "Product-Show",
+                    "pid",
+                    hit.productID,
+                    "dwvar_" + hit.productID + "_color",
+                    tileColor.value
+                ).toString(),
+                quickViewUrl: URLUtils.url(
+                    "Product-ShowQuickView",
                     "pid",
                     hit.productID,
                     "dwvar_" + hit.productID + "_color",

@@ -161,6 +161,20 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
 
             $.spinner().stop();
+
+            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
+            if (IconFilterPLP && $('.resetClicked').length > 0) {
+                var element = document.getElementById(IconFilterPLP);
+                if ($(element).length > 0) {
+                    element.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                        inline: "nearest",
+                    });
+                }  
+                $("button.reset").removeClass("resetClicked");    
+            }
+            sessionStorage.removeItem(IconFilterPLP);
         },
         error: function () {
             $.spinner().stop();
@@ -356,11 +370,13 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     var newImage = $(this).data("prodimgsrc");
     var newpdpurl = $(this).attr("href");
     var pdplink = $(this).attr("href");
+    var quickViewUrl = $(this).data("quickviewurl");
     $(this).parents(".swatches").find("a").removeClass("selected-color");
     $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
     $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
     $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+    $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
     $(this).addClass("selected-color");
 });
 Object.assign(search, {
@@ -493,10 +509,15 @@ Object.assign(search, {
                 ".refinements .apply-filter-button",
                 function (e) {
                     e.preventDefault();
+                    $("body").removeClass("no-scroll");
                     if ($(this).data("href")) {
                         return updateProductGrids($(this), e, false, true);
                     }
-
+                })
+            // on close of filters
+            .on("click",
+                ".refinement-bar .overlay-close-button",
+                function () {
                     $("body").removeClass("no-scroll");
                 });
 
