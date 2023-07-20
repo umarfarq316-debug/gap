@@ -97,6 +97,7 @@ server.prepend("Show", function (req, res, next) {
         viewData.isAllSaveLater = currentBasket.getAllProductLineItems().length == 0 && !empty(anonymousList) ? true : false;
         viewData.isLineItemAvailable = currentBasket.getAllProductLineItems().length == 0 ? false : true;
     }  
+    session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
     return next();
 });
