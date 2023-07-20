@@ -192,7 +192,7 @@ module.exports = {
                 }
 
                 window.utag.view(utagData);
-                $(document).trigger("utag:initialized")
+                $(document).trigger("utag:initialized");
             }
         });
     },
@@ -552,6 +552,9 @@ module.exports = {
             }
 
             var utagData = window.utag_data;
+            if (utagData && utagData.event_name != null) {
+                delete utagData.event_name;
+            }
             var pageNameChunks = utagData.page_name.split(":");
             pageNameChunks.pop();
 
