@@ -282,7 +282,6 @@ function loadMore($target, async, event, trackSessionClick) {
     var options = {
         url: showMoreUrl,
         async: async,
-        data: { selectedUrl: showMoreUrl },
         method: "GET",
         success: function (response) {
             if (trackSessionClick) {
