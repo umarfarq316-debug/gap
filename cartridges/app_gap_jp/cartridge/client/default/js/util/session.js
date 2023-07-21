@@ -1,7 +1,5 @@
 "use strict";
 
-require("./js-extend");
-var Router = require("./router");
 var ClickStream = require("./clickStream");
 
 var cache = window.sessionStorage || {};
@@ -87,6 +85,4 @@ Session.prototype = {
     },
 };
 
-window.session = new Session() || {};
-window.session.clickStream = window.session.clickStream || new ClickStream();
-window.router = new Router() || {};
+module.exports = Session;
