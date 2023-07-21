@@ -44,6 +44,11 @@
                                 <isinclude template="cart/cartCouponDisplay" />
                             </div>
                         </div>
+                        <isif condition="${pdict.isCRMEnabled}">
+                            <div class="rewards-section shadow-sm">
+                                <isinclude template="cart/components/cartCoupons" />
+                            </div>
+                        </isif>
                         <!---Membership marketing banner--->
                         <isslot id="cart-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Desktop)" />
                     </div>

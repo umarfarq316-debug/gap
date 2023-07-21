@@ -219,6 +219,10 @@ function getLogMessageForSaveUserProfileService(profile) {
     return JSONHelper.stringify({ profile: profileObj });
 }
 
+/**
+ * Constructs filtered card information
+ * @param {Object} cardInfo
+ */
 function getLogMessageForPaymentInfoObj(cardInfo) {
     return {
         cardType: cardInfo.type,
@@ -227,9 +231,60 @@ function getLogMessageForPaymentInfoObj(cardInfo) {
     };
 }
 
+/**
+ * Returns stringified card information object
+ * @param {Object} info
+ */
 function getLogMessageForCreditCardInfoService(info) {
     var cardDetails = getLogMessageForPaymentInfoObj(info[0]);
     return JSONHelper.stringify({ cardInfo: cardDetails });
+}
+
+/**
+ * Constructs filtered CRM profile object
+ * @param {Object} profile
+ * @returns {Object}
+ */
+function getLogMessageForCRMProfileObj(profile) {
+    var availableStoreTypesList = [];
+    var availableStoreTypes = profile.availableStoreTypes;
+    if (availableStoreTypes) {
+        availableStoreTypesList = availableStoreTypes.map(function (storeType) {
+            return {
+                brand: storeType.brand,
+                name: storeType.name
+            };
+        });
+    }
+
+    return {
+        availableBrands: profile.availableBrands,
+        availableCount: profile.availableCount ? profile.availableCount : "",
+        availableEndAt: profile.availableEndAt,
+        availableStartAt: profile.availableStartAt,
+        availableStoreTypes: availableStoreTypesList,
+        bannerImageUrl: profile.bannerImageUrl,
+        content: profile.content,
+        ecCouponCode: profile.ecCouponCode ? profile.ecCouponCode : "",
+        id: profile.id,
+        name: profile.name,
+    };
+}
+
+/**
+ * Generate a log message for a CRM profile service.
+ * @param {Object} msg - The CRM profile service.
+ */
+function getLogMessageForCRMProfileService(msg) {
+    var formattedMsg = msg;
+
+    if (msg instanceof Array) {
+        formattedMsg = msg.map(function (profile) {
+            return getLogMessageForCRMProfileObj(profile);
+        });
+    }
+
+    return JSONHelper.stringify({ message: formattedMsg });
 }
 
 /**
@@ -308,6 +363,12 @@ function filterLogMessageByService(msg, serviceName) {
                 // Filters request and response object for regestering user profile service
                 if (!empty(msgObj.emailAddress)) {
                     return getLogMessageForSaveUserProfileService(msgObj);
+                }
+                break;
+            case APIConstants.CRM_PROFILE_SERVICE:
+                // Filters request and response object for CRM profile service
+                if ((msgObj.message && msgObj.message.length > 0)) {
+                    return getLogMessageForCRMProfileService(msgObj.message);
                 }
                 break;
         }

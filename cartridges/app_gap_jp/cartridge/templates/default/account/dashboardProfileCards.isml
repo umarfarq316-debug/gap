@@ -1,7 +1,13 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
-<div class="row justify-content-center account-dashboard-container">
+<div class="row account-dashboard-container">
     <div class="col-sm-6 account-info-left">
+        <!---membership card--->
+        <isinclude template="account/memberCard" />
+
+        <!---Rewards--->
+        <isinclude template="account/rewardsCard"/>
+
         <!---Profile--->
         <isinclude template="account/profileCard"/>
 
@@ -53,6 +59,18 @@
         <iscomment> online order return portal </iscomment>
         <isinclude template="account/onlineOrderReturn" sf-toolkit="on" />
 
+        <iscomment> membership withdrawal link </iscomment>
+        <div class="membership-withdrawal-link mb-2 text-center">
+            <isif condition="${pdict.isCRMCustomer}">
+                <a href="${pdict.membershipWithdrawalUrl}">
+                    <isprint value="${Resource.msg("account.membership.withdrawal","account",null)}" encoding="on" />
+                </a>
+            <iselse>
+                <a href="${pdict.membershipWithdrawalUrl}">
+                    <isprint value="${Resource.msg("account.ecom.withdrawal","account",null)}" encoding="on" />
+                </a>
+            </isif>
+        </div>
         <!---Membership marketing banner--->
         <isslot id="dashboard-membership-marketing-banner" context="global" description="Membership Marketing Banner for Dashboard Page" />
     </div>

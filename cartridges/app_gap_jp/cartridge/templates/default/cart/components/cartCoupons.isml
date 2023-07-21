@@ -1,0 +1,106 @@
+<div class="row rewards-main"
+    data-error-gap="${Resource.msg("error.coupon.brand.gap.noteligible", "cart", null)}"
+    data-error-br="${Resource.msg("error.coupon.brand.br.noteligible", "cart", null)}"
+    >
+    <isset name="brandID" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
+
+    <div class="col-12 rewards-container">
+        <div class="rewards-heading d-flex align-items-center">
+            <isinlinesvg svg_src="icon-rewards-star" svg_width="24" />
+            <p class="mb-0">${Resource.msg('label.coupons.heading','cart',null)}</p>
+        </div>
+        <hr class="line-header-divider">
+        <isif condition="${customer.authenticated && pdict.isCRMCustomer}">
+            <isif condition="${pdict.CouponListModel.empty && !!pdict.CouponListModel.serviceErrorMessage}">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <isprint value="${pdict.CouponListModel.serviceErrorMessage}" encoding="off" />
+                </div>
+            <iselse>
+                <div class="rewards-content">
+                    <isloop items="${pdict.rewards}" var="reward" status="loopstatus">
+                        <div class="coupon-info-card ${reward.expired ? "coupon-expired": ""}" id="">
+                            <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
+                            <div class="d-flex flex-row-reverse justify-content-between">
+                                <div class="card-header-small other-address-title">
+                                    <h2 class="coupon-title gap-2">
+                                        <span class="brand-icon">
+                                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                                        </span>
+                                    </h2>
+                                </div>
+                                <div class="rewards-body col-9">
+                                    <span class="card-header-custom email-title coupon-title text-start w-100">
+                                        <isprint value="${reward.name}" />
+                                    </span>
+                                    <ul class="coupon-info instrument-info my-2">
+                                        <isif condition="${!!reward.couponCode}">
+                                            <li class="coupon-info-item">
+                                                <isprint value="${Resource.msgf("label.coupons.code", "account", null, reward.couponCode)}" />
+                                            </li>
+                                        </isif>
+                                        <li class="coupon-info-item expiry-date">
+                                            <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
+                                        </li>
+                                        <li class="coupon-info-item offer-details">
+                                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.id, 'isCart', true)}"
+                                                class="coupon-detail-link"
+                                                aria-label="${Resource.msg("label.coupons.view","account",null)}"
+                                                data-title="${Resource.msg('label.coupon.detail','account',null)}"
+                                            >
+                                                <isprint value="${Resource.msg('label.coupons.offer.details','cart',null)}" />
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div class="col-12 apply-reward mb-1">
+                                        <a href="${URLUtils.url("Cart-AddCoupon")}"
+                                            class="btn btn-outline-primary apply-reward-btn <isif condition="${reward.applied}">applied</isif> <isif condition="${reward.applicableOnCurrentBasket}">applicable</isif>"
+                                            data-code="${reward.couponCode}"
+                                            data-brand="${reward.brandID.toLowerCase()}"
+                                            >
+                                            <isprint value="${Resource.msg('label.button.coupon.apply','cart',null)}" />
+                                        </a>
+                                    </div>
+                                    <span class="coupon-applied ${reward.applied ? "" : "d-none"}">
+                                        <isprint value="${Resource.msg('label.coupons.applied','cart',null)}" />
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="coupon-error" role="alert"></span>
+                        </div>
+                        <hr class="line-header-divider ${loopstatus.last ? "d-none" : ""}">
+                    </isloop>
+                    <p class="rewards-coupon-text mb-0${pdict.rewards.length > 0 ? ' d-none': ''}">
+                        <isprint value="${Resource.msg('label.coupons.notavailable','cart',null)}" />
+                    </p>
+                </div>
+            </isif>
+        <iselseif condition="${customer.authenticated}">
+            <div class="rewards-content">
+                <p class="rewards-coupon-text mb-0">
+                    <isprint value="${Resource.msg('label.coupons.available','cart',null)}" />
+                </p>
+                <p class="rewards-redeem-text mb-1">
+                    <span class="login-link-text">
+                        <a href="${URLUtils.url("Login-Show","action","crm_upgrade","sign_in","true")}" target="_blank" rel="noopener">
+                            <isprint value="${Resource.msg('label.coupons.membership','cart',null)}" />
+                        </a>
+                    </span>
+                </p>
+            </div>
+        <iselse>
+            <div class="rewards-content">
+                <p class="rewards-coupon-text mb-0">
+                    <isprint value="${Resource.msg('label.coupons.available','cart',null)}" />
+                </p>
+                <p class="rewards-redeem-text mb-1">
+                    <isprint value="${Resource.msg('label.coupons.redeem','cart',null)}" />
+                    <span class="login-link-text">
+                        <a href="${URLUtils.url("Login-Show")}" target="_blank" rel="noopener">
+                            <isprint value="${Resource.msg('label.coupons.signin','cart',null)}" />
+                        </a>
+                    </span>
+                </p>
+            </div>
+        </isif>
+    </div>
+</div>

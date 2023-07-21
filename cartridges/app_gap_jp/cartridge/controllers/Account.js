@@ -13,6 +13,7 @@ var URLUtils = require("dw/web/URLUtils");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
 /**
  * Account-Header : The Account-Header endpoint is used as a remote include to include the login/account menu in the header
@@ -55,24 +56,80 @@ server.prepend("Header", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, consentTracking.consent, function (req, res, next) {
+    var Transaction = require("dw/system/Transaction");
+
     var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var contentHelper = require("*/cartridge/scripts/helpers/content");
     var productListHelper = require("*/cartridge/scripts/productList/productListHelpers");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var profileHelper = require("*/cartridge/scripts/helpers/profile");
+    var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+
     seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
-
-    var accountModel = accountHelpers.getAccountModel(req);
-    var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
-
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
     var wishlistCount = list.items ? list.items.length : null;
+    var currentCustomerProfile = req.currentCustomer.raw ? req.currentCustomer.raw.profile : null;
+    var isCRMCustomer = currentCustomerProfile ? profileHelper.getCustomAttribute(currentCustomerProfile, "isCRMCustomer") : false;
+    var CRMProfile = null;
+    var externalCustomerID = AuthHelper.getExternalCustomerID();
+    var rewards = {
+        totalCoupons: 0,
+        coupons: [],
+        moreCoupons: false
+    };
+
+    var dwCustomer = req.currentCustomer.raw;
+    var accountModel = accountHelpers.getAccountModel(req);
+    var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
+
+    if (isCRMEnabled && (isCRMCustomer || (req.referer && req.referer.indexOf(req.host) == -1))) {
+
+        CRMProfile = profileHelper.getCRMProfileData(externalCustomerID, false);
+        if (!isCRMCustomer && !CRMProfile.empty && CRMProfile.active) {
+            isCRMCustomer = true;
+
+            Transaction.wrap(function () {
+                dwCustomer.profile.custom.isCRMCustomer = true;
+            });
+        }
+
+        var CouponListModel = new CRMCouponsList();
+        var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
+
+        var sortedCoupons = CouponListModel.getSortedCouponList();
+        var activeCoupons = CouponListModel.activeCoupons;
+        var moreCoupons = false;
+        var totalCoupons = sortedCoupons && activeCoupons ? activeCoupons.length : 0;
+
+        if (totalCoupons >= 3) {
+            activeCoupons = activeCoupons.slice(0, 2);
+            moreCoupons = true ;
+        }
+
+        rewards.coupons = activeCoupons;
+        rewards.moreCoupons = moreCoupons;
+        rewards.totalCoupons = totalCoupons;
+        rewards.serviceErrorMessage = CouponListModel.serviceErrorMessage;
+    }
+
+    // set never remind (CRM) upgrade flag to customer profile
+    if (dwCustomer.authenticated && req.querystring && req.querystring.doNotRemind) {
+        if (dwCustomer.profile) {
+            Transaction.wrap(function () {
+                dwCustomer.profile.custom.doNotRemindCRMUpgrade = true;
+            });
+        }
+    }
+    var cid = brandHelper.getContentId("contact-us-section");
+
     if (session.custom.addToWhishList == true) {
         var redirPid = session.custom.pid;
         delete session.custom.redirCgid;
         res.redirect(URLUtils.url("Product-Show", "pid", redirPid));
         delete session.custom.addToWhishList;
-    } else { 
+    } else {
         res.render("account/accountDashboard", {
             account: accountModel,
             accountlanding: true,
@@ -82,9 +139,18 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             getDefaultAddressUrl: URLUtils.url("Address-GetDefaultAddress").toString(),
             serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
             marketingBannerContentID: marketingBannerContentID,
-            wishlistCount: wishlistCount
+            wishlistCount: wishlistCount,
+            isCRMCustomer:isCRMCustomer,
+            CRMProfile:CRMProfile,
+            isCRMEnabled: isCRMEnabled,
+            isCRMProfileDeactivated: req.session.privacyCache.get("CRMProfileDeactivated"),
+            rewards : rewards,
+            membershipWithdrawalUrl : URLUtils.url("Account-Withdrawal").toString(),
+            upgradeInfoBanner: brandHelper.getContentId("upgrade-information-banner"),
+            customerCareUrl: URLUtils.url("CustomerService-HelpPage", "fid", "customerServiceContentGap", "cid", cid)
         });
     }
+
     next();
 });
 
@@ -115,69 +181,98 @@ server.replace(
     csrfProtection.validateAjaxRequest,
     function (req, res, next) {
         var Logger = require("dw/system/Logger");
-        var CustomerMgr = require("dw/customer/CustomerMgr");
 
         var formErrors = require("*/cartridge/scripts/formErrors");
-        var registrationForm = server.forms.getForm("profile");
+        var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+        var profileHelper = require("*/cartridge/scripts/helpers/profile");
+
+        var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
+        var formName = isCRMEnabled ? "registration" : "profile";
+        var registrationForm = server.forms.getForm(formName);
+        var upgradeOnly = req.form.CRMUpgrade || false;
+        var crmMemberID = "";
 
         try {
             // form validation
-            if (registrationForm.login.password.value
-                !== registrationForm.login.passwordconfirm.value
-            ) {
-                registrationForm.login.password.valid = false;
-                registrationForm.login.passwordconfirm.valid = false;
-                registrationForm.login.passwordconfirm.error =
-                    Resource.msg("error.message.mismatch.password", "forms", null);
-                registrationForm.valid = false;
-            }
+            if (CRMProfileHelper.isValidForm(registrationForm, upgradeOnly)) {
+                // setting variables for the BeforeComplete function
+                var postalCodeForm = isCRMEnabled ? registrationForm.customer.address : registrationForm.customer;
+                var passwordForm = isCRMEnabled ? registrationForm.customer : registrationForm.login;
 
-            if (!CustomerMgr.isAcceptablePassword(registrationForm.login.password.value)) {
-                registrationForm.login.password.valid = false;
-                registrationForm.login.passwordconfirm.valid = false;
-                registrationForm.login.passwordconfirm.error =
-                    Resource.msg("error.message.password.constraints.not.matched", "forms", null);
-                registrationForm.valid = false;
-            }
+                var registrationFormObj = {
+                    firstName: registrationForm.customer.firstname.value,
+                    lastName: registrationForm.customer.lastname.value,
+                    email: registrationForm.customer.email.value,
+                    postalCode: postalCodeForm.postalCode.value,
+                    password: passwordForm.password.value,
+                    passwordConfirm: passwordForm.passwordconfirm.value,
+                    validForm: registrationForm.valid,
+                    form: registrationForm
+                };
 
-            // setting variables for the BeforeComplete function
-            var registrationFormObj = {
-                firstName: registrationForm.customer.firstname.value,
-                lastName: registrationForm.customer.lastname.value,
-                email: registrationForm.customer.email.value,
-                password: registrationForm.login.password.value,
-                passwordConfirm: registrationForm.login.passwordconfirm.value,
-                validForm: registrationForm.valid,
-                form: registrationForm
-            };
+                if (registrationFormObj.password !== registrationFormObj.passwordConfirm) {
+                    registrationForm.valid = false;
+                    registrationFormObj.validForm = false;
+                    registrationFormObj.form.login.passwordconfirm.valid = false;
+                    registrationFormObj.form.login.passwordconfirm.error = Resource.msg("error.password.mismatch", "account", null);
+                }
 
-            // checks the account registration form is valid and password matches the password constraints
-            // and creates the customer account in GAP external system
-            if (registrationFormObj.validForm) {
-                var AuthHelper = require("*/cartridge/scripts/login/auth");
-                var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
+                var redirectEvent = "success";
 
-                if (apiResponse.error) {
-                    var JSONHelper = require("*/cartridge/scripts/helpers/json");
-                    var error = JSONHelper.parse(apiResponse.error.message);
-                    var statusCode = !empty(apiResponse.svc) && apiResponse.svc.client && apiResponse.svc.client.statusCode ? apiResponse.svc.client.statusCode : "";
+                // checks the account registration form is valid and password matches the password constraints
+                // and creates the customer account in GAP external system
+                if (registrationFormObj.validForm && !upgradeOnly) {
+                    var AuthHelper = require("*/cartridge/scripts/login/auth");
+                    var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
 
-                    // if the error is a 400 error, then we will set the error message to the field that is causing the issue
-                    // otherwise, set the generic error message
-                    if (statusCode == 400 || statusCode == 409) {
-                        var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
-                        var errorMessage = Resource.msg("error.service.registration." + errorField, "account", error.userMessage);
+                    if (apiResponse.error) {
+                        var JSONHelper = require("*/cartridge/scripts/helpers/json");
+                        var error = JSONHelper.parse(apiResponse.error.message);
+                        var statusCode = !empty(apiResponse.svc) && apiResponse.svc.client && apiResponse.svc.client.statusCode ? apiResponse.svc.client.statusCode : "";
 
-                        if (error.errorCode && registrationForm.customer[errorField]) {
-                            registrationForm.customer[errorField].valid = false;
-                            registrationForm.customer[errorField].error = errorMessage;
-                        } else if (error.errorCode && registrationForm.login[errorField]) {
-                            registrationForm.login[errorField].valid = false;
-                            registrationForm.login[errorField].error = errorMessage;
+                        // if the error is a 400 error, then we will set the error message to the field that is causing the issue
+                        // otherwise, set the generic error message
+                        if (statusCode == 400 || statusCode == 409) {
+                            var errorField = error.errorCode ? AuthHelper.getErrorFieldByCode(error.errorCode) : "";
+                            var errorMessage = Resource.msg("error.service.registration." + errorField, "account", error.userMessage);
+
+                            if (error.errorCode && registrationForm.customer[errorField]) {
+                                registrationForm.customer[errorField].valid = false;
+                                registrationForm.customer[errorField].error = errorMessage;
+                            } else if (error.errorCode && registrationForm.login[errorField]) {
+                                registrationForm.login[errorField].valid = false;
+                                registrationForm.login[errorField].error = errorMessage;
+                            }
                         }
+
+                        registrationForm.valid = false;
+                    } else {
+                        var apiProfile = apiResponse.parseJSON();
+                        crmMemberID = apiProfile.externalCustomerId;
+                    }
+                }
+
+                var currentCustomer = req.currentCustomer.raw;
+                var isCRMCustomer = profileHelper.getCustomAttribute(currentCustomer.profile, "isCRMCustomer");
+
+                if (isCRMEnabled && registrationForm.valid) {
+                    var crmAccountStatus = CRMProfileHelper.createProfile(registrationForm, crmMemberID);
+                    var crmAccountRes = crmAccountStatus.parseJSON();
+
+                    if (crmAccountStatus.error) {
+                        registrationForm.error = crmAccountStatus.error;
+                        redirectEvent = "failure";
                     }
 
-                    registrationForm.valid = false;
+                    if (currentCustomer.authenticated && !isCRMCustomer) {
+                        var Transaction = require("dw/system/Transaction");
+
+                        Transaction.wrap(function () {
+                            currentCustomer.profile.custom.isCRMCustomer = !empty(crmAccountRes.message);
+                        });
+                    }
+
+                    registrationForm.clear();
                 }
             }
 
@@ -186,7 +281,7 @@ server.replace(
                 res.json({
                     success: true,
                     apiResponse: apiResponse,
-                    redirectUrl: URLUtils.url("Login-Show", "action", "success", "rurl", target).toString()
+                    redirectUrl: URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString()
                 });
 
                 return next();
@@ -214,7 +309,6 @@ server.replace(
  * @param {serverfunction} - get
  */
 server.append("Show", function (req, res, next) {
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var viewData = res.getViewData();
 
     viewData.returnLink = preferenceHelper.getValue("returnPortalUrl") || " ";
@@ -245,13 +339,17 @@ server.replace(
     consentTracking.consent,
     function (req, res, next) {
         var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
-        var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "account.editProfile");
+        var profileHelper = require("*/cartridge/scripts/helpers/profile");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
 
         var accountModel = accountHelpers.getAccountModel(req);
         var profileForm = server.forms.getForm("profile");
+        var registrationForm = server.forms.getForm("registration");
 
         profileForm.clear();
         profileForm.customer.firstname.value = accountModel.profile.firstName;
@@ -260,14 +358,84 @@ server.replace(
         profileForm.customer.postalCode.value = accountModel.profile.zipCode;
 
         // Get membership link
-        var membershipLink = preferenceHelper.getValueFromBrandSpecificJson("membershipLink");
-        var membershipURL = membershipLink ? membershipLink.url : "";
-        var membershipURLText = (membershipLink && membershipLink.text)
-            ? membershipLink.text
+        var externalLinks = CRMProfileHelper.getExternalLinks();
+        var membershipURL = externalLinks ? externalLinks.membershipLink : "";
+        var membershipURLText = (externalLinks && externalLinks.membershipURLText)
+            ? externalLinks.membershipURLText
             : brandHelper.getResourceMsg("edit.profile.membership", "account");
+        var currentCustomerProfile = req.currentCustomer.raw ? req.currentCustomer.raw.profile : null;
+        var isCRMCustomer = currentCustomerProfile ? profileHelper.getCustomAttribute(currentCustomerProfile, "isCRMCustomer") : false;
+        var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
+        var isGapMembership = false;
+        var isBrMembership = false;
+
+        var customerBirthDate = "";
+
+        if (isCRMEnabled && isCRMCustomer) {
+            var collection = require("*/cartridge/scripts/util/collections");
+            var CRMProfile = require("*/cartridge/scripts/helpers/profile");
+            var externalCustomerID = AuthHelper.getExternalCustomerID();
+            var customerProfile = CRMProfile.getCRMProfileData(externalCustomerID, false);
+
+            registrationForm.clear();
+
+            if (!customerProfile.empty) {
+                customerBirthDate = customerProfile.formattedBirthDate;
+
+                registrationForm.customer.firstname.value = customerProfile.firstName;
+                registrationForm.customer.firstnameKana.value = customerProfile.firstNameKana;
+                registrationForm.customer.lastname.value = customerProfile.lastName;
+                registrationForm.customer.lastnameKana.value = customerProfile.lastNameKana;
+                registrationForm.customer.email.value = customerProfile.email;
+                registrationForm.customer.birthday.value = customerProfile.birthDate;
+                registrationForm.customer.dmsubscription.checked = customerProfile.dmSubscribed;
+                registrationForm.customer.gender.options.forEach(function (gender) {
+                    if (gender.value === customerProfile.gender) {
+                        gender.checked = true;
+                    }
+                });
+
+                registrationForm.customer.livewith.options.forEach(function (livewith) {
+                    if ((customerProfile.livesWith || []).indexOf(livewith.value) != -1) {
+                        livewith.checked = true;
+                    }
+                });
+
+                collection.toUpperCaseArray(customerProfile.receiveRewardBrands);
+                collection.toUpperCaseArray(customerProfile.news);
+
+                registrationForm.customer.brandpreference.options.forEach(function (pref) {
+                    if ((customerProfile.receiveRewardBrands || []).indexOf(pref.value.toUpperCase()) != -1) {
+                        pref.checked = true;
+                        pref.value == "GAP" ? isGapMembership = true : isBrMembership = true;
+                    }
+                });
+
+                registrationForm.customer.emailsubscription.options.forEach(function (subscription) {
+                    if ((customerProfile.news || []).indexOf(subscription.label.toUpperCase()) != -1) {
+                        subscription.checked = true;
+                    }
+                });
+
+                registrationForm.customer.address.phone.value = customerProfile.phone || "";
+
+                if (customerProfile.address) {
+                    registrationForm.customer.address.city.value = customerProfile.address.address1 || "";
+                    registrationForm.customer.address.address1.value = customerProfile.address.address2 || "";
+                    registrationForm.customer.address.address2.value = customerProfile.address.address3 || "";
+                    registrationForm.customer.address.postalCode.value = customerProfile.address.zipCode || "";
+                    registrationForm.customer.address.states.stateCode.options.forEach(function (state) {
+                        if (state.value === customerProfile.address.prefecture) {
+                            state.selected = true;
+                        }
+                    });
+                }
+            }
+        }
 
         res.render("account/profile", {
             profileForm: profileForm,
+            registrationForm: registrationForm,
             breadcrumbs: [
                 {
                     htmlValue: Resource.msg("dashboard.header.title", "account", null),
@@ -281,7 +449,16 @@ server.replace(
             membershipLink: {
                 url: membershipURL,
                 text: membershipURLText
-            }
+            },
+            upgradeInfoBanner: brandHelper.getContentId("upgrade-information-banner"),
+            isCRMCustomer: isCRMCustomer,
+            isCRMEnabled : isCRMEnabled,
+            isCRMProfileDeactivated: req.session.privacyCache.get("CRMProfileDeactivated"),
+            customerBirthDate: customerBirthDate,
+            isEditForm : true,
+            isBrMembership : isBrMembership,
+            isGapMembership:isGapMembership,
+            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
         });
 
         next();
@@ -314,7 +491,20 @@ server.replace(
         var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
         var formErrors = require("*/cartridge/scripts/formErrors");
+        var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var profileForm = server.forms.getForm("profile");
+        var registrationForm = server.forms.getForm("registration");
+        var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
+        var profile = require("*/cartridge/scripts/helpers/profile");
+
+        var isCRMCustomer = profile.getCustomAttribute(req.currentCustomer.raw.profile, "isCRMCustomer");
+
+        if (isCRMCustomer && isCRMEnabled) {
+            profileForm.customer.firstname.value = registrationForm.customer.firstname.value;
+            profileForm.customer.lastname.value = registrationForm.customer.lastname.value;
+            profileForm.customer.email.value = registrationForm.customer.email.value;
+            profileForm.customer.postalCode.value = registrationForm.customer.address.postalCode.value;
+        }
 
         var result = {
             firstName: profileForm.customer.firstname.value,
@@ -324,7 +514,7 @@ server.replace(
             profileForm: profileForm
         };
 
-        if (!profileForm.valid) {
+        if (!profileForm.valid || (isCRMEnabled && !CRMProfileHelper.isValidForm(registrationForm, false))) {
             res.json({
                 success: false,
                 fields: formErrors.getFormErrors(profileForm)
@@ -352,14 +542,27 @@ server.replace(
                     req.currentCustomer.profile.customerNo
                 );
 
-                var profile = customer.getProfile();
+                profile = customer.getProfile();
 
                 if (formInfo.emailAddress !== profile.email) {
                     // Update user email address in GapTech
                     profileResult = profileHelper.updateEmailAddress(formInfo.emailAddress);
                 }
 
-                if (empty(profileResult) || !profileResult.valid) {
+                if (isCRMEnabled && isCRMCustomer) {
+                    var memberID = req.form.crmMemberID;
+                    var crmAccountStatus = CRMProfileHelper.editProfile(memberID, registrationForm);
+
+                    if (crmAccountStatus.error) {
+                        registrationForm.error = crmAccountStatus.error;
+                        registrationForm.valid = false;
+                    }
+                } else {
+                    registrationForm.valid = true;
+                }
+
+                if (empty(profileResult) || !profileResult.valid || !registrationForm.valid) {
+                    registrationForm.clear();
                     res.json({
                         success: false,
                         invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
@@ -693,6 +896,309 @@ server.append("EditPassword",
                 url: URLUtils.url("Account-EditPassword").toString()
             }
         ];
+
+        next();
+    }
+);
+
+/**
+ * Account-Rewards : The Account-Rewards endpoint renders the customer rewards page. This page allows the shopper to view their rewards and redeem them
+
+ * @name Base/Account-Rewards
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "Rewards",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+
+        var CouponListModel = new CRMCouponsList();
+        var rewards = CouponListModel.getSortedCouponList();
+
+        res.render("account/rewards", {
+            rewards: rewards,
+            CouponListModel: CouponListModel,
+            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage(),
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.coupons.all", "account", null),
+                    url: URLUtils.url("Account-Rewards").toString()
+                }
+            ]
+        });
+
+        next();
+    }
+);
+
+/**
+ * Account-CouponDetail : The Account-CouponDetail endpoint renders the selected Coupon detail modal
+
+ * @name Base/Account-CouponDetail
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "CouponDetail",
+    server.middleware.https,
+    userLoggedIn.validateLoggedInAjax,
+    function (req, res, next) {
+        var Template = require("dw/util/Template");
+        var HashMap = require("dw/util/HashMap");
+
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var CRMCouponModel = require("*/cartridge/scripts/helpers/CRMCoupon");
+        var coupon = new CRMCouponModel();
+
+        var model = new HashMap();
+        model.coupon = coupon.getCoupon(req.querystring.couponID);
+        model.isCartPage = req.querystring.isCart == "true";
+        model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
+
+        var content = new Template("account/components/couponDetail").render(model).text;
+        res.json({
+            markup: content
+        });
+
+        next();
+    }
+);
+
+/**
+ * Account-MembershipWithdrawal : The Account-MembershipWithdrawal endpoint renders the page that allows a shopper to remove their profile.
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {renders} - isml
+ * @param {serverfunction} - post
+ */
+server.get(
+    "Withdrawal",
+    server.middleware.https, function (req, res, next) {
+        var brandHelper = require("*/cartridge/scripts/helpers/brand");
+        var profileHelper = require("*/cartridge/scripts/helpers/profile");
+        var withdrawalForm = server.forms.getForm("withdrawal");
+        withdrawalForm.clear();
+
+        var currentCustomerProfile = req.currentCustomer.raw ? req.currentCustomer.raw.profile : null;
+        var isCRMCustomer = currentCustomerProfile ? profileHelper.getCustomAttribute(currentCustomerProfile, "isCRMCustomer") : false;
+
+        res.render("account/membershipWithdrawal", {
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.membership.withdrawal", "account", null),
+                    url: URLUtils.url("Account-MembershipWithdrawal").toString()
+                }
+            ],
+            withdrawalHeading : isCRMCustomer ? brandHelper.getContentId("crm-membership-withdrawal-heading") : brandHelper.getContentId("withdrawal-section-heading"),
+            withdrawalDescription : isCRMCustomer ? brandHelper.getContentId("crm-membership-withdrawal-body") : brandHelper.getContentId("withdrawal-section-description"),
+            withdrawalMessageLink : brandHelper.getContentId("withdrawal-section-message-link"),
+            orderHistory : brandHelper.getContentId("orderHistoryWithdrawal-text"),
+            withdrawalForm : withdrawalForm,
+            isCRMCustomer: isCRMCustomer
+        });
+
+        next();
+    }
+);
+
+server.post(
+    "MemberWithdrawal",
+    server.middleware.https, function (req, res, next) {
+        var Transaction = require("dw/system/Transaction");
+
+        var gapProfileHelper = require("*/cartridge/scripts/services/ProfileServices");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+        var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+        var profileHelper = require("*/cartridge/scripts/helpers/profile");
+        var JSONHelper = require("*/cartridge/scripts/helpers/json");
+        var CustomerMgr = require("dw/customer/CustomerMgr");
+
+        var withdrawalForm = server.forms.getForm("withdrawal");
+        var orderHistoryWithdrawal = withdrawalForm.orderhistorywithdrawal.htmlValue ;
+        var reactivate = withdrawalForm.reactivate.htmlValue;
+        var redirectTemplate = "account/failedWithdrawal";
+        var withdrawalSuccess = false;
+        var CRMWithdrawResponse;
+
+        if (orderHistoryWithdrawal && reactivate) {
+            var memberID = AuthHelper.getExternalCustomerID();
+            var customerCrmProfile = CRMProfileHelper.getCustomerProfile(memberID, false);
+            var crmProfileResponse = customerCrmProfile.error == null && customerCrmProfile.response ?
+                JSONHelper.parse(customerCrmProfile.response) : null;
+            var profileData = crmProfileResponse !=null && crmProfileResponse.message ? crmProfileResponse.message : null;
+
+            // Proceed only if CRM Service is available and customer is CRM customer
+            if (profileData != null) {
+                var payload = {
+                    "active": false
+                };
+
+                CRMWithdrawResponse = CRMProfileHelper.updateProfileInfo(memberID, payload);
+            }
+
+            // If CRM withdraw is successful
+            if (profileData && CRMWithdrawResponse.error == null && CRMWithdrawResponse.responseCode
+                    && CRMWithdrawResponse.responseCode == 200 && !profileHelper.getCRMProfileData().active) {
+                var currentCustomer = req.currentCustomer.raw;
+                var profile = currentCustomer.profile;
+
+                // Remove CRM customer flag
+                if (profile) {
+                    Transaction.wrap(function () {
+                        profile.custom.isCRMCustomer = false;
+                    });
+                }
+
+                var gapProfile = JSONHelper.parse(gapProfileHelper.getUserProfile().userInfo);
+                // Proceed only if GAP Profile service is available
+                if (gapProfile) {
+                    var gapProfileData = {
+                        "firstName": gapProfile.firstName,
+                        "lastName": gapProfile.lastName,
+                        "zipCode": gapProfile.zipCode,
+                        "emailAddress": gapProfile.emailAddress,
+                        "active": false
+                    };
+                    var deactivateResponse = gapProfileHelper.updateUserProfile(gapProfileData);
+
+                    if (deactivateResponse.error == null && deactivateResponse.responseCode == 200) {
+                        //Remove SFCC Profile
+                        Transaction.wrap(function () {
+                            CustomerMgr.removeCustomer(currentCustomer);
+                        });
+
+                        redirectTemplate = "account/successfulWithdrawal";
+                        withdrawalSuccess = true;
+                    }
+                }
+            }
+        }
+
+        res.redirect(URLUtils.url("Account-WithdrawalResult", "redirectTemplate", redirectTemplate, "withdrawalSuccess", withdrawalSuccess));
+
+        next();
+    }
+);
+
+
+/**
+ * Renders the withdrawal result page
+ * @param {Object} req - The request object
+ * @param {Object} res - The response object
+ * @param {Function} next - The next middleware function in the stack
+ * @returns {void}
+ */
+server.get(
+    "WithdrawalResult",
+    server.middleware.https, function (req, res, next) {
+        var redirectTemplate = req.querystring.redirectTemplate || "account/failedWithdrawal";
+        var withdrawalSuccess = req.querystring.withdrawalSuccess;
+        var brandHelper = require("*/cartridge/scripts/helpers/brand");
+
+        res.render(redirectTemplate, {
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.membership.withdrawal", "account", null),
+                    url: URLUtils.url("Account-MembershipWithdrawal").toString()
+                }
+            ],
+            descriptionText : withdrawalSuccess == "true" ? brandHelper.getContentId("withdrawal-success") : brandHelper.getContentId("withdrawal-fail"),
+            ReturnURL : withdrawalSuccess == "true" ? URLUtils.url("Home-Show") : URLUtils.url("Account-Show")
+        });
+
+        next();
+    }
+);
+
+/**
+ * Account-GetMemberDetail : The Account-GetMemberDetail endpoint renders the CRM member detail modal
+
+ * @name Base/Account-GetMemberDetail
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "GetMemberDetail",
+    server.middleware.https,
+    userLoggedIn.validateLoggedInAjax,
+    function (req, res, next) {
+        var Template = require("dw/util/Template");
+        var HashMap = require("dw/util/HashMap");
+
+        var model = new HashMap();
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var profileHelper = require("*/cartridge/scripts/helpers/profile");
+
+        model.CRMProfile = profileHelper.getCRMProfileData(null, true);
+        model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
+
+        var content = new Template("account/components/membershipDetail").render(model).text;
+        res.json({
+            markup: content,
+            membershipID: model.CRMProfile.membershipNumber
+        });
+
+        next();
+    }
+);
+
+/**
+* Account-RedeemInStoreCoupons : The Account-RedeemInStoreCoupons endpoint calls the CRM API to redeem the in-store coupons as soon as SQRC generated.
+
+ * @name Base/Account-RedeemInStoreCoupons
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - post
+ */
+server.post(
+    "RedeemInStoreCoupons",
+    server.middleware.https,
+    userLoggedIn.validateLoggedInAjax,
+    function (req, res, next) {
+        var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+
+        var externalCustomerID = AuthHelper.getExternalCustomerID();
+        var result = CRMProfileHelper.redeemCoupon(externalCustomerID, req.querystring.rewardId);
+
+        res.json({
+            success: !result.error
+        });
 
         next();
     }

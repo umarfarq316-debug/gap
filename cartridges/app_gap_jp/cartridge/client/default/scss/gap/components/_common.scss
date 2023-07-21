@@ -1,0 +1,8 @@
+
+.alert {
+    &.alert-danger {
+        a {
+            color: $prussian-blue;
+        }
+    }
+}

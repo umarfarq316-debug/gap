@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+	<group formid="customer">
+		<field
+			formid="firstname"
+			label="label.input.firstname.profile"
+			mandatory="true"
+			max-length="30"
+			missing-error="error.message.required"
+			range-error="error.message.30orless"
+			type="string" />
+
+		<field
+			formid="lastname"
+			label="label.input.lastname.profile"
+			mandatory="true"
+			max-length="30"
+			missing-error="error.message.required"
+			range-error="error.message.30orless"
+			type="string" />
+
+		<field
+			formid="firstnameKana"
+			label="label.input.firstnamekana.profile"
+			mandatory="true"
+			max-length="100"
+			missing-error="error.message.required"
+			range-error="error.message.100orless"
+			type="string" />
+
+		<field
+			formid="lastnameKana"
+			label="label.input.lastnamekana.profile"
+			mandatory="true"
+			max-length="100"
+			missing-error="error.message.required"
+			range-error="error.message.100orless"
+			type="string" />
+
+		<field
+			formid="email"
+			label="label.input.email.profile"
+			mandatory="true"
+			max-length="50"
+			missing-error="error.message.required"
+			parse-error="error.message.parse.email.profile.form"
+			range-error="error.message.50orless"
+			regexp="^[\w.%+-]+@[\w.-]+\.[\w]{2,6}$"
+			value-error="ValueErrorText"
+			type="string"/>
+
+		<field
+			formid="password"
+			label="label.input.password.profile"
+			mandatory="true"
+			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
+			min-length="8"
+			max-length="25"
+			range-error="error.message.8_24characters"
+			value-error="error.message.currentpasswordnomatch"
+			type="string" />
+
+		<field
+			formid="passwordconfirm"
+			label="label.input.passwordconfirm.profile"
+			type="string"
+			mandatory="true"
+			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
+			min-length="8"
+			max-length="25"
+			range-error="error.message.8_24characters"
+			value-error="error.message.currentpasswordnomatch"/>
+
+		<field
+			formid="birthday"
+			label="label.input.birthday"
+			description="customer.birthday.example"
+			type="string"
+			mandatory="true"
+			min-length="10"
+			missing-error="error.message.required"
+			range-error="error.message.between10and14"
+			parse-error="error.message.parse.birthday"
+			regexp="(?:19|20)(?:[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-8])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:29|30))|(?:(?:0[13578]|1[02])-31))|(?:[13579][26]|[02468][048])-02-29)"/>
+
+		<field formid="gender"
+            label="label.input.gender" type="string"
+            mandatory="true" binding="gender" missing-error="error.message.required"
+            value-error="gender.field.invalid">
+			<options>
+				<option value="woman" label="label.input.gender.woman" optionid="2">Female</option>
+				<option value="man" label="label.input.gender.man" optionid="1">Male</option>
+				<option value="the other" label="label.input.gender.other" optionid="3">Other</option>
+			</options>
+		</field>
+
+		<field formid="dmsubscription"
+			label="label.input.dmsubscription"
+			type="boolean"
+			mandatory="true"
+			default-value="false"
+			binding="dmsubscription"
+			missing-error="error.message.required"
+			value-error="error.field.invalid" />
+
+        <field formid="livewith"
+            label="label.input.livewith" type="string"
+            mandatory="false">
+			<options>
+				<option value="partner" label="label.input.livewith.partner" optionid="1">Spouse/Partner</option>
+				<option value="children" label="label.input.livewith.children" optionid="2">Children</option>
+				<option value="parents" label="label.input.livewith.parents" optionid="3">Your parents/Parent in-law</option>
+				<option value="grandchildren" label="label.input.livewith.grandchildren" optionid="4">Grand children</option>
+				<option value="alone" label="label.input.livewith.alone" optionid="5">Live alone</option>
+			</options>
+		</field>
+
+        <field formid="brandpreference"
+            label="label.input.brandpreference"
+            type="string"
+            missing-error="error.message.required"
+            mandatory="true">
+			<options>
+				<option value="GAP" label="label.input.brand.gap" optionid="1">GAP</option>
+				<option value="BANANA REPUBLIC" label="label.input.brand.br" optionid="2">BANANA REPUBLIC</option>
+			</options>
+		</field>
+
+        <field formid="emailsubscription"
+            label="label.input.emailsubscription"
+            type="string"
+            mandatory="false">
+			<options>
+				<option value="gapnews" label="label.input.emailsubscription.gap" optionid="1">GAP NEWS</option>
+				<option value="brnews" label="label.input.emailsubscription.br" optionid="2">BANANA REPUBLIC NEWS</option>
+				<option value="brfnews" label="label.input.emailsubscription.brfactory" optionid="2">BANANA REPUBLIC FACTORY NEWS</option>
+			</options>
+		</field>
+
+        <include formid="address" name="address"/>
+	</group>
+</form>

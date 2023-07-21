@@ -1,6 +1,7 @@
 "use strict";
 
 var formValidation = require("../components/formValidation");
+var scrollAnimate = require("base/components/scrollAnimate");
 
 module.exports = {
     submitProfile: function () {
@@ -19,6 +20,8 @@ module.exports = {
                 dataType: "json",
                 data: $form.serialize(),
                 success: function (data) {
+                    //removing errors from EFO
+                    $(".erme").remove();
                     $form.spinner().stop();
 
                     if (!data.success && data.invalidFields && data.invalidFields.length > 0) {
@@ -29,6 +32,7 @@ module.exports = {
                             "</button>" + data.serviceErrorMessage + "</div>";
 
                         $errorEl.empty().append(errorHtml);
+                        scrollAnimate($errorEl);
                     } else if (data.redirectUrl) {
                         window.location.href = data.redirectUrl;
                     }
@@ -86,5 +90,5 @@ module.exports = {
                 $("form.change-password-form").trigger("invalid");
             }
         });
-    }
+    },
 };

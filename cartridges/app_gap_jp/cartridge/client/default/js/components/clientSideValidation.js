@@ -96,7 +96,7 @@ module.exports = {
         $("form input, form select, form textarea").on("invalid", function (e) {
             e.preventDefault();
 
-            if (!e.originalEvent) {
+            if (!e.originalEvent && !this.validity.valueError) {
                 this.setCustomValidity("");
                 $(this).siblings(".invalid-feedback").text("");
             }
@@ -161,6 +161,7 @@ module.exports = {
         $("form").find("input, select, textarea").on("blur", function () {
             var element = $(this);
             var $form = element.closest("form");
+            this.removeCustomValueError();
 
             if (!this.validity.valid) {
                 element.trigger("invalid", this.validity);
@@ -188,6 +189,24 @@ module.exports = {
 
         $("form").on("change", function () {
             checkValid($(this));
+        });
+    },
+
+    input: function () {
+        $("form input, form textarea").on("input valid", function () {
+
+            if (this.hasAttribute("maxlength")) {
+                $(this).attr("data-maxlength", this.maxLength);
+                $(this).removeAttr("maxlength");
+            }
+
+            if ($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) {
+                this.setCustomValueError($(this).data("range-error"));
+                $(this).trigger("invalid");
+            } else {
+                this.removeCustomValueError();
+                $(this).removeClass("is-invalid");
+            }
         });
     },
 
@@ -228,7 +247,7 @@ module.exports = {
         });
 
         //Efo customization
-        $(".payment-form .card-number-wrapper").on("click", function () {
+        $(".payment-form .card-number-wrapper .crm-profile-submit").on("click", function () {
             $(this).find("p.erme").remove();
         });
 

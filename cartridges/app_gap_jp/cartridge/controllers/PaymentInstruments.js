@@ -34,9 +34,11 @@ server.replace("List", userLoggedIn.validateLoggedIn, consentTracking.consent, f
     var gapCreditCardsList = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
     var creditCardsList = gapCreditCardsList.creditCardsList;
 
+    var creditCardListError = !empty(gapCreditCardsList.error) ? JSONHelper.parse(gapCreditCardsList.error) : {};
+
     res.render("account/payment/payment", {
         error: !gapCreditCardsList.valid,
-        errorMessage : !gapCreditCardsList.valid ? JSONHelper.parse(gapCreditCardsList.error).userMessage : "",
+        errorMessage: Resource.msg("error.payments.list." + creditCardListError.errorCode, "payment", creditCardListError.userMessage),
         paymentInstruments: creditCardsList,
         noSavedPayments: gapCreditCardsList.noSavedPayments,
         deleteUrl: URLUtils.url("PaymentInstruments-DeletePayment").toString(),

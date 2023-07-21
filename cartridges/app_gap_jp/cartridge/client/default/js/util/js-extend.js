@@ -21,3 +21,21 @@ String.prototype.toHash = function () {
 
     return hash;
 };
+
+if (ValidityState) {
+    ValidityState.prototype.setValueError = function (value) {
+        this.valueError = value;
+    };
+}
+
+if (HTMLElement) {
+    HTMLElement.prototype.setCustomValueError = function (message) {
+        this.setCustomValidity(message);
+        this.validity.setValueError(true);
+    };
+
+    HTMLElement.prototype.removeCustomValueError = function () {
+        this.setCustomValidity("");
+        this.validity.setValueError(false);
+    };
+}

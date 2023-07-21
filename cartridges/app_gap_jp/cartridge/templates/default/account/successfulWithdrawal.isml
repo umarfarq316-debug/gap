@@ -1,0 +1,32 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="/components/modules" sf-toolkit="off" />
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+    <div class="container g-0 crm-account-page crm-membership-withdrawal">
+        <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
+            <div class="card card-summary profile-card">
+                <!---Ecom customer withdrawal section--->
+                <div class="withdrawal-section-heading d-flex card-header">
+                    <isinlinesvg svg_src="icon-checkmark-green" svg_width="32" />
+                    <h2>
+                        <isprint value="${Resource.msg('membership.withdrawal.success', 'account', null)}" encoding="on" />
+                    </h2>
+                </div>
+                <div class="withdrawal-body">
+                    <div class="success-body mb-4">
+                        <iscontentasset aid="${pdict.descriptionText}"/>
+                    </div>
+                    <div class="crm-membership-btn text-center">
+                        <a href="${pdict.ReturnURL}" class="btn btn-outline-primary w-100">
+                            <isprint value="${Resource.msg('back.to.home', 'account', null)}" encoding="on" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

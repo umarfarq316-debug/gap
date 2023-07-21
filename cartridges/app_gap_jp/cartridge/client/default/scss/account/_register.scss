@@ -16,12 +16,23 @@
     }
 }
 
+%crm-main-text {
+    font-size: rem-calc(16);
+    line-height: rem-calc(22);
+}
+
+%crm-text {
+    font-size: rem-calc(14);
+    line-height: rem-calc(20);
+}
+
 .account-register {
     background-color: $light-bg;
 
-    .account-success {
+    .account-success,
+    .account-failure {
         padding-bottom: rem-calc(56);
-        
+
         @include media-breakpoint-up(lg) {
             max-width: rem-calc(1118);
             padding: 0 0 rem-calc(88);
@@ -30,7 +41,7 @@
 
     .success-register {
         flex-direction: column;
-        
+
         @include media-breakpoint-up(lg) {
             flex-direction: row;
             justify-content: center;
@@ -43,15 +54,74 @@
         }
     }
 
+    .success-register,
+    .failure-register {
+        .card-summary {
+            @include media-breakpoint-down(lg) {
+                margin: rem-calc(16);
+            }
+
+            .card-header {
+                @include media-breakpoint-up(lg) {
+                    padding: rem-calc(24 0 16);
+                }
+            }
+        }
+
+        .status-content {
+            padding: rem-calc(16);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(24 48);
+            }
+        }
+
+        .link-continue {
+            @extend %crm-text;
+        }
+
+        .link-to-account {
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+        }
+    }
+
+    .failure-register {
+        .card-summary {
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(0 17);
+            }
+        }
+
+        .account-container {
+            @include media-breakpoint-down(lg) {
+                padding: 0;
+            }
+        }
+
+        .failure-content {
+            @include media-breakpoint-up(lg) {
+                padding: rem-calc(24 48);
+            }
+
+        }
+
+        .login-btn {
+            margin: rem-calc(0 0 24);
+        }
+    }
+
     .register-form {
         background-color: $white;
         padding: rem-calc(16 16 24);
         box-shadow: inset 1px 0 0 $light-bg,
             inset -1px 0 0 $light-bg,
             inset 0 1px 0 $light-bg;
+        margin-bottom: rem-calc(88);
 
         @include media-breakpoint-up(lg) {
             padding: rem-calc(24 48);
+            margin-bottom: rem-calc(56);
         }
 
         input.form-control {
@@ -74,6 +144,7 @@
         }
 
         .clear-control {
+            height: rem-calc(30);
             position: absolute;
             top: rem-calc(50);
             right: rem-calc(11);
@@ -104,7 +175,7 @@
         .clear-control-half {
             top: rem-calc(25);
             right: rem-calc(35);
-            
+
             @include media-breakpoint-between(sm, lg) {
                 right: rem-calc(35);
             }
@@ -120,10 +191,194 @@
                 @include media-breakpoint-between(sm, lg) {
                     top: rem-calc(65);
                 }
-    
+
                 @include media-breakpoint-down(sm) {
                     top: rem-calc(62);
                 }
+            }
+        }
+
+        .email-form-field {
+            .clear-control {
+                top: rem-calc(10);
+            }
+        }
+
+        .crm-account-main {
+            p {
+                line-height: rem-calc(20);
+            }
+
+            .crm-account-text {
+                @extend %crm-main-text;
+
+                span {
+                    font-weight: 500;
+                    line-height: rem-calc(24);
+                }
+            }
+
+            .create-account-options {
+                gap: rem-calc(32);
+            }
+
+            .custom-radio {
+                gap: rem-calc(8);
+
+                label {
+                    @extend %crm-main-text;
+                }
+            }
+        }
+
+        .split-fields {
+            .customer-gender {
+                .form-control-label {
+                    &::after {
+                        content: "";
+                    }
+                }
+            }
+        }
+
+        .radio-options,
+        .custom-radio {
+            margin-left: rem-calc(-8);
+        }
+
+        .dm-subscription-form-group {
+            .form-control-label {
+                &::after {
+                    content: "";
+                }
+            }
+        }
+
+        .birthday-selector {
+            p {
+                color: $tundora;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                margin-bottom: 0;
+            }
+
+            .form-control-label {
+                visibility: visible;
+                top: rem-calc(-8);
+                left: rem-calc(8);
+            }
+
+            .custom-select {
+                width: rem-calc(98);
+                height: rem-calc(48);
+            }
+        }
+
+        .create-account-container {
+            .crm-registration {
+                .kana-name-field,
+                .gender-field,
+                .lives-field {
+                    margin-top: rem-calc(20);
+                }
+
+                .custom-select {
+                    padding: rem-calc(12 8);
+                    -webkit-appearance: none;
+                    border-radius: 0;
+                    border-color: $lavender-gray;
+                }
+
+                .privacy-policy {
+                    margin-top: rem-calc(4);
+                }
+            }
+
+            .email-subscription {
+                .email-subscription-text {
+                    color: $tundora;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                }
+
+                .form-control-label {
+                    color: $nero;
+                }
+            }
+
+            .crm-btn {
+                display: flex;
+                justify-content: center;
+                gap: rem-calc(8);
+                letter-spacing: rem-calc(0.32);
+
+                @include media-breakpoint-down(lg) {
+                    display: block;
+                }
+            }
+
+            .customer-lives-with {
+                .form-control-label {
+                    @extend %crm-main-text;
+                }
+            }
+        }
+
+        .customer-gender,
+        .customer-lives-with,
+        .brand-preference {
+            .form-control-label {
+                color: $nero;
+            }
+        }
+
+        .customer-gender,
+        .customer-lives-with,
+        .brand-preference {
+            .form-control-label {
+                color: $nero;
+            }
+        }
+
+        .subscription-container {
+            .dm-subscription-form-group {
+                .form-control-label {
+                    @extend %crm-main-text;
+                }
+            }
+
+            .clear-control {
+                top: rem-calc(15);
+            }
+
+            .customer-address-2 {
+                .form-field-address {
+                    border-color: $lavender-gray;
+                }
+            }
+
+            input {
+                &:not(:placeholder-shown),
+                &:focus {
+                    ~ .form-control-label {
+                        top: rem-calc(-7);
+                    }
+                }
+
+                &:not(:invalid),
+                &:not(:invalid):focus {
+                    border-color: $lavender-gray;
+                }
+            }
+
+            .clear-control {
+                top: rem-calc(18);
+            }
+        }
+
+        .btn-secondary {
+            &:hover {
+                background-color: $prussian-blue;
             }
         }
     }
@@ -145,6 +400,7 @@
         }
 
         h2 {
+            color: $tundora;
             font-size: rem-calc(19);
             line-height: rem-calc(32);
             font-weight: 500;
@@ -160,79 +416,21 @@
         }
     }
 
-    .form-control-label {
-        visibility: hidden;
-    }
-
-    .form-group {
-        margin: rem-calc(12) 0;
-
-        input {
-            &:not(:placeholder-shown),
-            &:focus {
-                ~ .form-control-label {
-                    visibility: visible;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    color: $davy;
-                    top: rem-calc(33);
-                }
-
-                ~ .confirm-pass-label {
-                    top: rem-calc(-8);
-                }
-
-                ~ .form-zip-label {
-                    @include media-breakpoint-down(lg) {
-                        top: rem-calc(46);
-                    }
-                }
-            }
-
-            &:focus {
-                &::placeholder {
-                    visibility: hidden;
-                }
-            }
-
-            &::placeholder {
-                color: $tundora;
-                font-weight: 400;
-            }
-        }
-    }
-
-    .required {
-        label {
-            &::after {
-                content: "*";
-                display: inline-block;
-                width: rem-calc(5);
-            }
-        }
-    }
-
     .email-form-field {
         @include media-breakpoint-down(lg) {
             margin-bottom: rem-calc(32);
         }
     }
 
-    .form-control-label-main {
-        position: static;
-        font-size: rem-calc(16);
-        line-height: rem-calc(24);
-        font-weight: 500;
-        padding-bottom: rem-calc(8);
-    }
-
     .split-fields {
-        input {
-            &:not(:placeholder-shown),
-            &:focus {
-                ~ .form-control-label {
-                    top: rem-calc(2);
-                    left: rem-calc(40);
+        .form-group {
+            input {
+                &:not(:placeholder-shown),
+                &:focus {
+                    ~ .form-control-label {
+                        top: rem-calc(2);
+                        left: rem-calc(40);
+                    }
                 }
             }
         }
@@ -316,7 +514,7 @@
 
     .login-btn {
         margin: rem-calc(16) auto;
-        
+
         @include media-breakpoint-down(lg) {
             padding: rem-calc(0 16);
         }
@@ -360,7 +558,7 @@
         font-size: rem-calc(14);
         line-height: rem-calc(20);
         font-weight: 400;
-        margin: rem-calc(4) 0 rem-calc(4) 0;
+        margin: rem-calc(8) 0 rem-calc(4);
     }
 
     li {
@@ -371,5 +569,387 @@
         background-position: left;
         background-size: rem-calc(10);
         padding-left: rem-calc(20);
+    }
+}
+
+.crm-edit-profile-form,
+.account-upgrade-form,
+.account-register {
+    .field-main {
+        margin: rem-calc(32 0);
+    }
+
+    .field-main {
+        .split-left {
+            padding-left: 0;
+            padding-right: rem-calc(8);
+
+            @include media-breakpoint-down(lg) {
+                padding: 0;
+            }
+
+            .clear-control {
+                right: rem-calc(5);
+
+                @include media-breakpoint-up(lg) {
+                    right: rem-calc(20);
+                }
+            }
+        }
+        
+        .split-right {
+            padding: 0;
+            
+            @include media-breakpoint-up(lg) {
+                padding-left: rem-calc(8) !important;
+            }
+        }
+    }
+
+    .form-control-label-main {
+        position: static;
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 500;
+        padding-bottom: rem-calc(8);
+    }
+
+    .gender-field {
+        .customer-gender {
+            .radio-options {
+                .form-control-label {
+                    @extend %crm-text;
+                }
+            }
+        }
+    }
+
+    .form-group {
+        div.radio-options,
+        div.checkbox-options {
+            .form-control-label {
+                &::after {
+                    content: "";
+                }
+            }
+        }
+    }
+
+    .birthday-selector {
+        p {
+            color: $tundora;
+        }
+    }
+
+    .subscription-container {
+        .register-address-text {
+            color: $tundora;
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+            margin-bottom: rem-calc(8);
+        }
+
+        .custom-select {
+            background-position: 98%;
+
+            &:not(:invalid),
+            &:not(:invalid):focus {
+                border-color: $lavender-gray;
+            }
+        }
+
+        .brand-preference-field {
+            .brand-pref-text,
+            .brand-pref-update-text {
+                color: $tundora;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                margin-bottom: 0;
+            }
+            
+            .brand-preference {
+                .form-control-label {
+                    @extend %crm-main-text;
+                }
+            }
+        }
+
+        .email-subscription {
+            .news-label {
+                .form-control-label {
+                    @extend %crm-main-text;
+                }
+
+                .email-subscrption-text {
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    margin-bottom: rem-calc(4);
+                }
+            }
+        }
+
+        .form-group {
+            input {
+                &:not(:placeholder-shown),
+                &:focus {
+                    ~ .form-control-label {
+                        top: rem-calc(-7);
+                    }
+                }
+            }
+        }
+
+        .crm-form-field {
+            .custom-select {
+                + .form-control-label {
+                    visibility: visible;
+                    top: rem-calc(-7);
+                    left: rem-calc(16);
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                }
+            }
+        }
+    }
+
+    div.customer-address-2 {
+        .form-control-label {
+            &::after {
+                content: "";
+            }
+        }
+    }
+
+    .gender-field {
+        .customer-gender {
+            .form-control-label {
+                visibility: visible;
+            }
+        }
+    }
+
+    .form-control-label {
+        visibility: hidden;
+    }
+
+    input[type=radio] {
+        visibility: hidden;
+    }
+
+    div.form-group {
+        margin: rem-calc(12) 0;
+
+        input.form-control {
+            &:not(:placeholder-shown),
+            &:focus {
+                + label {
+                    visibility: visible;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    color: $davy;
+                    top: rem-calc(33);
+                }
+
+                ~ .confirm-pass-label {
+                    top: rem-calc(-8);
+                }
+
+                ~ .form-email-label {
+                    color: $davy;
+                    visibility: visible;
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    top: rem-calc(-7);
+                }
+
+                ~ .form-zip-label {
+                    @include media-breakpoint-down(lg) {
+                        top: rem-calc(33);
+                    }
+                }
+            }
+
+            &:focus {
+                &::placeholder {
+                    visibility: hidden;
+                }
+            }
+
+            &::placeholder {
+                color: $nickel;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .btn-primary {
+        background-color: $prussian-blue;
+    }
+
+    .privacy-policy {
+        align-items: center;
+
+        @include media-breakpoint-down(lg) {
+            align-items: baseline;
+        }
+
+        input[type="checkbox"] {
+            @include media-breakpoint-down(lg) {
+                position: relative;
+                top: rem-calc(3);
+            }
+        }
+    }
+}
+
+.crm-edit-profile-form {
+    .split-left {
+        .clear-control {
+            right: 0;
+
+            @include media-breakpoint-up(lg) {
+                right: rem-calc(36);
+            }
+        }
+    }
+
+    .phone-form-group {
+        .clear-control {
+            top: rem-calc(55);
+        }
+    }
+
+    .field-main,
+    .subscription-container {
+        .form-control-label {
+            text-overflow: unset;
+        }
+    }
+
+    .birthday-selector {
+        .birth-date {
+            color: $tundora;
+            font-size: rem-calc(14);
+            line-height: rem-calc(20);
+            margin: rem-calc(4 0);
+        }
+
+        .not-editable {
+            color: $davy;
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+        }
+    }
+
+    .subscription-container {
+        div.dm-subscription-form-group {
+            margin-bottom: rem-calc(32);
+
+            input {
+                + .form-control-label {
+                    color: $nero;
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                    margin-top: rem-calc(16);
+
+                    &::after {
+                        content: "";
+                    }
+                }
+            }
+        }
+
+        .crm-form-field {
+            .custom-select {
+                + .form-control-label {
+                    visibility: visible;
+                    top: rem-calc(-7);
+                    left: rem-calc(16);
+                }
+            }
+        }
+    }
+
+    .lives-field {
+        margin-top: rem-calc(20);
+
+        .customer-lives-with {
+            .customer-options {
+                .form-control-label {
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                }
+            }
+        }
+    }
+
+    .email-subscription {
+        span {
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+            font-weight: 400;
+        }
+    }
+
+    .split-fields {
+        .form-group {
+            input {
+                &:not(:placeholder-shown),
+                &:focus {
+                    ~ .form-control-label {
+                        top: rem-calc(-8);
+                        left: rem-calc(20);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.account-upgrade-container {
+    .card {
+        .card-body {
+            div.email-form-field {
+                margin-top: rem-calc(8);
+            }
+        }
+    }
+}
+
+.account-upgrade-form {
+    margin-top: rem-calc(32);
+
+    .field-main {
+        .split-left {
+            padding-left: 0;
+        }
+    }
+
+    .help-text {
+        display: none;
+    }
+
+    .split-fields {
+        .form-group {
+            input {
+                &:not(:placeholder-shown),
+                &:focus {
+                    ~ .form-control-label {
+                        top: rem-calc(-8);
+                        left: rem-calc(18);
+                    }
+                }
+            }
+        }
+    }
+
+    .subscription-container {
+        .email-subscription {
+            .news-label {
+                .form-control-label {
+                    color: $nero;
+                }
+            }
+        }
     }
 }

@@ -218,7 +218,17 @@ var icons = {
     "icon-heart-white":
         "<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M13.8933 3.07357C13.2056 2.38557 12.2728 1.99902 11.3 1.99902C10.3272 1.99902 9.39435 2.38557 8.70666 3.07357L8 3.78024L7.29333 3.07357C5.86107 1.64132 3.53892 1.64132 2.10666 3.07357C0.674406 4.50583 0.674406 6.82798 2.10666 8.26024L2.81333 8.96691L8 14.1536L13.1867 8.96691L13.8933 8.26024C14.5813 7.57256 14.9679 6.63967 14.9679 5.66691C14.9679 4.69415 14.5813 3.76126 13.8933 3.07357Z' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
     "icon-edit":
-        "<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M10.6667 2L14 5.33333L5.33333 14H2V10.6667L10.6667 2V2Z' stroke='#0A5694' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+        "<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M10.6667 2L14 5.33333L5.33333 14H2V10.6667L10.6667 2V2Z' stroke='#0A5694' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "icon-redirect-arrow":
+        "<svg width='21' height='20' viewBox='0 0 21 20' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M16.5 11V17C16.5 18.1046 15.6046 19 14.5 19H3.5C2.39543 19 1.5 18.1046 1.5 17V6C1.5 4.89543 2.39543 4 3.5 4H9.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M13.5 1H19.5V7' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M8.5 12L19.5 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "icon-rewards-br":
+        "<svg width='33' height='32' viewBox='0 0 33 32' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='0.859375' width='32' height='32' rx='16' fill='#231F20'/><path fill-rule='evenodd' clip-rule='evenodd' d='M16.862 9.33398L18.922 13.5073L23.5286 14.1807L20.1953 17.4273L20.982 22.014L16.862 19.8473L12.742 22.014L13.5286 17.4273L10.1953 14.1807L14.802 13.5073L16.862 9.33398V9.33398Z' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "icon-rewards-gap":
+        "<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='32' height='32' rx='16' fill='#002554'/><path fill-rule='evenodd' clip-rule='evenodd' d='M16.0026 9.33398L18.0626 13.5073L22.6693 14.1807L19.3359 17.4273L20.1226 22.014L16.0026 19.8473L11.8826 22.014L12.6693 17.4273L9.33594 14.1807L13.9426 13.5073L16.0026 9.33398V9.33398Z' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "icon-rewards-white":
+        "<svg width='16' height='14' viewBox='0 0 16 14' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M8.0026 0.333984L10.0626 4.50732L14.6693 5.18065L11.3359 8.42732L12.1226 13.014L8.0026 10.8473L3.8826 13.014L4.66927 8.42732L1.33594 5.18065L5.9426 4.50732L8.0026 0.333984V0.333984Z' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+    "icon-rewards-star":
+        "<svg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M11 1L14.09 7.26L21 8.27L16 13.14L17.18 20.02L11 16.77L4.82 20.02L6 13.14L1 8.27L7.91 7.26L11 1V1Z' stroke='#2B2B2B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
 };
 
 module.exports.getIcon = function getIcon(src) {

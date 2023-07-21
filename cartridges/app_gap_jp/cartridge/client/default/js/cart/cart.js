@@ -388,6 +388,19 @@ function updatePromoCallOutMessage(data) {
     });
 }
 
+// updates the coupon list container
+function updateCouponsList(data) {
+    if (data && data.renderedCoupons) {
+        $(".rewards-main").empty();
+
+        if (data.renderedCoupons.length) {
+            $(".rewards-main").append(
+                $(data.renderedCoupons).html()
+            );
+        }
+    }
+}
+
 module.exports = function () {
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
@@ -606,11 +619,15 @@ module.exports = function () {
         });
     });
 
-    $("body").on("submit", ".promo-code-form", function (e) {
+    $("body").on("submit", ".promo-code-form", function (e, $data) {
         e.preventDefault();
         $.spinner().start();
         $(".coupon-missing-error").hide();
         $(".coupon-error-message").empty();
+
+        var $eventTarget = $data ? $data.$target : $(this);
+        $eventTarget.parents(".coupon-info-card").find(".coupon-error").empty();
+
         if (!$(".coupon-code-field").val()) {
             $(".promo-code-form .form-control").addClass("is-invalid");
             $(".promo-code-form .form-control").attr("aria-describedby", "missingCouponCode");
@@ -633,6 +650,11 @@ module.exports = function () {
                         $(".promo-code-form .form-control").addClass("is-invalid");
                         $(".promo-code-form .form-control").attr("aria-describedby", "invalidCouponCode");
                         $(".coupon-error-message").empty().append(data.errorMessage);
+                        if ($eventTarget.parents(".coupon-info-card").length) {
+                            $eventTarget.parents(".coupon-info-card")
+                                .find(".coupon-error").append(data.errorMessage);
+                        }
+
                         $("body").trigger("promotion:error", data);
                     } else {
                         $(".coupons-and-promos").empty().append(data.totals.discountsHtml);
@@ -644,6 +666,7 @@ module.exports = function () {
                         updateApproachingDiscounts(data.approachingDiscounts);
                         validateBasket(data);
                         updatePromoCallOutMessage(data);
+                        updateCouponsList(data);
                         $("body").trigger("promotion:success", data);
                         $(".total_price").text(data.totals.grandTotal);
                         var UpdatedfreeShippingThreshold =  freeShippingVal1;
@@ -715,6 +738,7 @@ module.exports = function () {
                 updateApproachingDiscounts(data.approachingDiscounts);
                 validateBasket(data);
                 updatePromoCallOutMessage(data);
+                updateCouponsList(data);
                 $.spinner().stop();
                 $("body").trigger("promotion:success", data);
                  
@@ -950,6 +974,10 @@ module.exports = function () {
             $("body").append(
                 "<div class='remove-coupon-toast-message'></div>"
             );
+        }
+
+        if ($(".modal#coupon-detail").length) {
+            $(".modal#coupon-detail").modal("hide");
         }
 
         if (data.toastMessage) {
