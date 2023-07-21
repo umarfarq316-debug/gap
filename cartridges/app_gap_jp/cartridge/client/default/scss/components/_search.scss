@@ -883,6 +883,10 @@
     padding: 0 12px 0 0;
 }
 
+.borderMsgHeader {
+    text-decoration: none;
+}
+
 [data-action=Login-Show] .header-message-gap {
     display: none !important;
 }
