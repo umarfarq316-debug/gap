@@ -149,9 +149,7 @@
                     </div>
                 </div>
                 <!---Membership marketing banner--->
-                <div class="col-lg-4 col-md-12 membership-banner">
-                    <iscontentasset aid="${pdict.marketingBannerContentID}" />
-                </div>
+                <isslot id="account-membership-marketing-banner" context="global" description="Membership Marketing Banner for Account Page" />
             </div>
         </div>
     </div>
