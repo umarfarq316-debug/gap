@@ -3,7 +3,7 @@
         <div class="card card-summary">
             <div class="card-header d-flex align-items-center justify-content-start flex-row">
                 <h2 class="card-header-custom text-start w-100">
-                    <isprint value="${brandHelper.getResourceMsg('login.account.upgrade.title', 'account', null)}" encoding="on" />
+                    <isprint value="${brandHelper.getResourceMsg('login.account.upgrade.info.title', 'account', null)}" encoding="on" />
                 </h2>
             </div>
             <div class="card-body">
