@@ -153,6 +153,11 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             initPriceFilterSlider();
             var params = urlParams($url);
             var persistenceurl = $(".persistence-link").data("persistenceurl");
+            if (persistenceurl != undefined) {
+                window.router.update({url: persistenceurl + "?" + params});
+            } else {
+                window.router.update({url: "" + "?" + params});
+            }
             window.router.update({url: persistenceurl + "?" + params});
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
