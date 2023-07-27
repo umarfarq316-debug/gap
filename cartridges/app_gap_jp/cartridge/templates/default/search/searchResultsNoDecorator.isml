@@ -17,9 +17,7 @@
                         <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
                     </a>
                 </isif>
-                <iscomment>
-                    <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${pdict.apiProductSearch.category}"/>
-                </iscomment>
+                <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${pdict.apiProductSearch.category}"/>
                 <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
                 <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
                 <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
