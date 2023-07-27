@@ -168,6 +168,20 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
 
             $.spinner().stop();
+
+            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
+            if (IconFilterPLP && $('.resetClicked').length > 0) {
+                var element = document.getElementById(IconFilterPLP);
+                if ($(element).length > 0) {
+                    element.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                        inline: "nearest",
+                    });
+                }  
+                $("button.reset").removeClass("resetClicked");    
+            }
+            sessionStorage.removeItem(IconFilterPLP);
         },
         error: function () {
             $.spinner().stop();

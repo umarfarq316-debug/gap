@@ -39,12 +39,12 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     // able to handle the different product types
     try {
         product = ProductFactory.get(productTileParams);
-        productUrl = cgid ? URLUtils.url("Product-Show", "pid", product.id, "cid", cgid).relative().toString() : URLUtils.url("Product-Show", "pid", product.id).relative().toString();
         quickViewUrl = URLUtils.url("Product-ShowQuickView", "pid", product.id)
             .relative().toString();
         if (product.variationAttributes[0] && product.variationAttributes[0].values.length > 0) {
             prodUrl = product.variationAttributes[0].values[0].url;   
         }          
+        productUrl = cgid ? prodUrl + "&cid=" + cgid : prodUrl;      
         if (cgid) {
             quickViewUrl = quickViewUrl + "&cgid=" + cgid;
         }

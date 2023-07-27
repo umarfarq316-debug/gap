@@ -141,6 +141,69 @@ $(document).ready(function () {
             $(".br-carousel").slick();
         }
     });
+
+    var $addToCartBtn = $(".product-details-section .cart-and-ipay");
+    var $promoDrawerSlot = $(".promo-drawer-slot");
+    var debounceTimer = null;
+    var debounceDelay = 100;  
+    
+    function debounceScroll() {
+        if (debounceTimer) {
+            clearTimeout(debounceTimer);
+        }
+
+        debounceTimer = setTimeout(function () {
+            var top_of_element = $addToCartBtn.offset().top;
+            var bottom_of_element = $addToCartBtn.offset().top + $addToCartBtn.outerHeight();
+            var bottom_of_screen = $(window).scrollTop() + $(window).innerHeight();
+            var top_of_screen = $(window).scrollTop();
+
+            if ((bottom_of_screen > top_of_element) && (top_of_screen < bottom_of_element)) {
+                $promoDrawerSlot.removeClass("d-none").addClass("position-fixed bottom-0");
+                $addToCartBtn.removeClass("sticky-bottom");
+            } else {
+                $promoDrawerSlot.addClass("d-none").removeClass("position-fixed bottom-0");
+                    
+                $addToCartBtn.addClass("sticky-bottom");
+            }
+        }, debounceDelay);
+    }
+    if ($(".product-details-section .add-to-cart").hasClass("sticky-add-to-cart")) {
+        debounceScroll();
+    }
+    
+    $(window).scroll(function () {
+        if ($(".product-details-section .add-to-cart").hasClass("sticky-add-to-cart")) {
+            debounceScroll();
+        }
+    });
+
+    setTimeout(function () {
+        $(".sfcc-recom-prods .glide-slides").slick("refresh");
+        var customRecomProds = $(".js-custom-reccom-prods").find(".slick-slide"); 
+        var sfccEnsetinRecomm = $(".sfcc-recom-prods .glide-slides");
+        var atIndex = 0; 
+        if (sfccEnsetinRecomm.length) {
+            $(".sfcc-recom-prods .glide-slides").slick("slickAdd", customRecomProds, atIndex);            
+        }
+        
+    }, 3000);
+
+    setTimeout(function () {
+        var uniqueItems = [];
+        $(".sfcc-recom-prods .glide-slides .glide-slide .product").each(function (index, element) {
+            var prodId = $(element).attr("data-pid");
+
+            // Check if the slide's text is already in the uniqueItems array
+            if (uniqueItems.indexOf(prodId) === -1) {
+                uniqueItems.push(prodId);
+            } else {
+                $(element).parent().remove(); // Remove the duplicate slide
+            }
+        });
+        $(".sfcc-recom-prods .glide-slides").slick("refresh");
+    }, 5000);
+    $(".js-custom-reccom-prods").remove("hidden");
 });
 
 module.exports = {

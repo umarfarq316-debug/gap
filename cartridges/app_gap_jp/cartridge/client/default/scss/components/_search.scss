@@ -856,3 +856,49 @@
     }
 }
 
+.header-message-gap {
+    .headerMsgImg {
+        cursor: pointer;
+    }
+    .header-inner-msg {
+        border: 2px solid skyblue;
+    }
+    .placementCls {
+        display: flex;
+        align-items: center;
+    }
+    .headerbordertxt {
+        border: 1px solid black;
+        padding: 2px;
+        text-decoration: none;
+    }
+    @include media-breakpoint-up(md) {
+        display: none !important;
+    }
+}
+
+.borderMsgHeader {
+    display: flex;
+    align-items: center;
+    padding: 0 12px 0 0;
+}
+
+.borderMsgHeader {
+    text-decoration: none;
+}
+
+[data-action=Login-Show] .header-message-gap {
+    display: none !important;
+}
+
+[data-action=Cart-Show] .header-message-gap {
+    display: none !important;
+}
+
+.header-message-gap .header-inner-msg {
+    padding: 12px 0 !important;
+}
+
+.saved-payment-security-code.is-invalid {
+    border-color: #d00000 !important;
+}

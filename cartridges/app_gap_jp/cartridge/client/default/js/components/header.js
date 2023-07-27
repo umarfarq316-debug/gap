@@ -76,6 +76,75 @@ module.exports = function () {
 
     getNavHeight();
 
+    $(document).ready(function () {
+        if ($("header").hasClass("gap")) {
+            if (localStorage.getItem("divClosedOne") !== "true") {
+                // Show the div initially
+                $(".header-message-gap").removeClass("d-none");
+            }
+
+            $("body").on("click", ".headerMsgImgGap", function () {
+                $(".header-message-gap").remove();
+                localStorage.setItem("divClosedOne", "true");
+                localStorage.setItem("divClosedTimeOne", Date.now());
+            });
+
+            var twoDaysInMillisGAP = $(".header-banner-time-gap").val() * 60 * 1000; // 2 days in milliseconds
+            var closedTimeGAP = localStorage.getItem("divClosedTimeOne");
+            if (closedTimeGAP !== null && Date.now() - closedTimeGAP > twoDaysInMillisGAP) {
+                // Show the div again after 2 days
+                $(".header-message-gap").removeClass("d-none");
+                localStorage.setItem("divClosedOne", "false"); // Reset the closed state
+                localStorage.removeItem("divClosedTimeOne"); // Remove the closed time
+            }
+        }
+        if ($("header").hasClass("br")) {
+            if (localStorage.getItem("divClosedTwo") !== "true") {
+                // Show the div initially
+                $(".header-message-br").removeClass("d-none");
+            }
+
+            $("body").on("click", ".headerMsgImgBr", function () {
+                $(".header-message-br").remove();
+                localStorage.setItem("divClosedTwo", "true");
+                localStorage.setItem("divClosedTimeTwo", Date.now());
+            });
+
+            var twoDaysInMillisBR = $(".header-banner-time-br").val() * 60 * 1000; // 2 days in milliseconds
+            var closedTimeBR = localStorage.getItem("divClosedTimeTwo");
+            if (closedTimeBR !== null && Date.now() - closedTimeBR > twoDaysInMillisBR) {
+                // Show the div again after 2 days
+                $(".header-message-br").removeClass("d-none");
+                localStorage.setItem("divClosedTwo", "false"); // Reset the closed state
+                localStorage.removeItem("divClosedTimeTwo"); // Remove the closed time
+            }
+        }
+    });
+
+    $("body").on("blur", ".saved-payment-security-code", function () {
+        if ($(".selected-payment").find("#saved-payment-security-code").val() != "") {
+            $(".saved-payment-security-code").removeClass("is-invalid");
+        } else {
+            $(".saved-payment-security-code").addClass("is-invalid");
+        }
+    });
+
+    $(document).on("click", ".saved-payment-security-code", function () {
+        $(".saved-payment-security-code").removeClass("is-invalid");
+        $(".saved-payment-security-code").removeAttr('autofocus');
+        $("saved-payment-security-code").prop('autocomplete', 'off');
+    });
+
+    $("body").on("click", ".borderMsgHeader", function (event) {
+        event.preventDefault();
+        var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
+        if (isAndroid > -1) {
+            window.open("https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn", "_blank");
+        } else {
+            window.open("https://apps.apple.com/jp/app/id937160971", "_blank");
+        }
+    });
+
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
         event.preventDefault();
         if ($("body").find("#announcement-overlay").length !== 0) {

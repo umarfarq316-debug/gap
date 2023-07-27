@@ -115,6 +115,12 @@ $(document).ready(function () {
     // for PTJE-938 credit card  month / year  handling error message
 
     $("select").on("blur", function () {
+        checkMonthYear();
+    });
+    $(".submitpaymentvalidate").on("click", function () {
+        checkMonthYear();
+    });
+    function checkMonthYear() {
         var monthErrorMsg = $("#expirationMonthInvalidMessage");
         var yearErrorMsg = $("#expirationYearInvalidMessage");
         if (monthErrorMsg.text().trim().length > 0) {
@@ -167,6 +173,5 @@ $(document).ready(function () {
             $(".expirationYear").removeClass("is-error");
             $(".past-date-error").hide();
         }
-
-    });
+    }
 });
