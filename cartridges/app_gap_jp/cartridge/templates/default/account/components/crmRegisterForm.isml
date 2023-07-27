@@ -1,0 +1,297 @@
+<form action="${pdict.createAccountUrl}" class="crm-registration" method="POST" name="${pdict.registrationForm.htmlName}">
+    <div class="form-control-label-main mt-4">
+        <isprint value="${pdict.registrationForm.customer.email.label}" encoding="htmlcontent" />
+        <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+    </div>
+    <div class="form-group email-form-field field-main <isif condition="${!!pdict.registrationForm.customer.email.mandatory === true}">required</isif>">
+        <input
+            type="text"
+            class="form-control"
+            id="registration-form-email"
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
+            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+            aria-describedby="form-email-error"
+            placeholder="${Resource.msg('placeholdertext.form.register','forms',null)}"
+            <isprint value=${pdict.registrationForm.customer.email.attributes} encoding="off" />
+            value="${pdict.registrationForm.customer.email.value}"
+            >
+        <label class="form-control-label form-email-label" for="registration-form-email">
+            ${Resource.msg('placeholdertext.form.register','forms',null)}
+        </label>
+        <div class="invalid-feedback" id="form-email-error"></div>
+    </div>
+
+    <div class="form-group field-main <isif condition="${!!pdict.registrationForm.customer.password.mandatory === true}">required</isif>">
+        <div class="form-control-label-main">
+            <isprint value="${pdict.registrationForm.customer.password.label}" encoding="htmlcontent" />
+            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+        </div>
+        <input
+            type="password"
+            class="form-control has-password-rules"
+            id="registration-form-password"
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.message.pattern.mismatch','forms',null)}"
+            data-range-error="${Resource.msg('error.message.8_24characters','forms',null)}"
+            aria-describedby="form-password-error"
+            autocomplete="off"
+            placeholder="${Resource.msg('form.placeholdertext.password','forms',null)}"
+            <isprint value=${pdict.registrationForm.customer.password.attributes} encoding="off" />
+            >
+        <label class="form-control-label" for="registration-form-password">
+            ${Resource.msg('form.placeholdertext.password','forms',null)}
+        </label>
+        <div class="invalid-feedback" id="form-password-error"></div>
+        <div class="password-guidelines">
+            <iscontentasset aid="password-guidelines" />
+        </div>
+    </div>
+
+    <div class="form-group field-main <isif condition="${!!pdict.registrationForm.customer.passwordconfirm.mandatory === true}">required</isif>">
+        <input
+            type="password"
+            class="form-control registration-form-password-confirm"
+            id="registration-form-password-confirm"
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.message.pattern.mismatch','forms',null)}"
+            data-mismatch-error="${Resource.msg('error.message.mismatch.password','forms',null)}"
+            data-range-error="${Resource.msg('error.message.8_24characters','forms',null)}"
+            aria-describedby="form-password-confirm-error"
+            placeholder="${Resource.msg('form.placeholdertext.password.confirm','forms',null)}"
+            autocomplete="off"
+            <isprint value=${pdict.registrationForm.customer.passwordconfirm.attributes} encoding="off" />
+            >
+        <label class="form-control-label confirm-pass-label" for="registration-form-password-confirm">
+            ${Resource.msg('form.placeholdertext.password.confirm','forms',null)}
+        </label>
+        <div class="invalid-feedback" id="form-password-confirm-error"></div>
+    </div>
+
+    <div class="row split-fields <isif condition="${!!pdict.registrationForm.customer.firstname.mandatory === true}">required</isif>">
+        <div class="form-control-label-main pb-0 col-12">
+            <isprint value="${pdict.registrationForm.customer.firstname.label}" encoding="htmlcontent" />
+            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+        </div>
+        <div class="form-group col-12 col-md-6 mb-0 field-standard <isif condition="${!!pdict.registrationForm.customer.lastname.mandatory === true}">required</isif>">
+            <input
+                type="text"
+                class="form-control"
+                id="registration-form-lname"
+                data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                data-range-error="${Resource.msg('error.message.30orless','forms',null)}"
+                aria-describedby="form-lname-error"
+                placeholder="${Resource.msg('form.placeholdertext.last.name','forms',null)}"
+                <isprint value=${pdict.registrationForm.customer.lastname.attributes} encoding="off" />
+                value="${pdict.registrationForm.customer.lastname.value}"
+                >
+            <label class="form-control-label" for="registration-form-fname">
+                ${Resource.msg('form.placeholdertext.last.name','forms',null)}
+            </label>
+            <div class="invalid-feedback" id="form-lname-error"></div>
+        </div>
+
+        <div class="form-group col-12 col-md-6 field-standard <isif condition="${!!pdict.registrationForm.customer.firstname.mandatory === true}">required</isif>">
+            <input
+                type="text"
+                class="form-control"
+                id="registration-form-fname"
+                data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                data-range-error="${Resource.msg('error.message.30orless','forms',null)}"
+                aria-describedby="form-fname-error"
+                placeholder="${Resource.msg('form.placeholdertext.first.name','forms',null)}"
+                <isprint value=${pdict.registrationForm.customer.firstname.attributes} encoding="off" />
+                value="${pdict.registrationForm.customer.firstname.value}"
+                >
+            <label class="form-control-label" for="registration-form-fname">
+                ${Resource.msg('form.placeholdertext.first.name','forms',null)}
+            </label>
+            <div class="invalid-feedback" id="form-fname-error"></div>
+        </div>
+    </div>
+
+    <div class="row split-fields kana-name-field <isif condition="${!!pdict.registrationForm.customer.firstnameKana.mandatory === true}">required</isif>">
+        <div class="form-control-label-main pb-0 col-12">
+            <isprint value="${Resource.msg("label.input.name.kana.profile", "forms", null)}" encoding="htmlcontent" />
+            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+        </div>
+        <div class="form-group col-12 col-md-6 mb-0 field-standard <isif condition="${!!pdict.registrationForm.customer.lastnameKana.mandatory === true}">required</isif>">
+            <input
+                type="text"
+                class="form-control katakana-required"
+                id="registration-form-klname"
+                data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                data-range-error="${Resource.msg('error.message.100orless','forms',null)}"
+                aria-describedby="form-lname-error"
+                placeholder="${Resource.msg('form.placeholdertext.last.kana.name','forms',null)}"
+                data-pattern-mismatch="${Resource.msg('name.kana.error.message.pattern.mismatch','forms',null)}"
+            pattern="([\u30A0-\u30FF\. ])*"
+                <isprint value=${pdict.registrationForm.customer.lastnameKana.attributes} encoding="off" />
+                value="${pdict.registrationForm.customer.lastnameKana.value}"
+                >
+            <label class="form-control-label" for="registration-form-fname">
+                ${Resource.msg('form.placeholdertext.last.kana.name','forms',null)}
+            </label>
+            <div class="invalid-feedback" id="form-lname-error"></div>
+        </div>
+
+        <div class="form-group col-12 col-md-6 field-standard <isif condition="${!!pdict.registrationForm.customer.firstnameKana.mandatory === true}">required</isif>">
+            <input
+                type="text"
+                class="form-control katakana-required"
+                id="registration-form-kfname"
+                data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                data-range-error="${Resource.msg('error.message.100orless','forms',null)}"
+                aria-describedby="form-fname-error"
+                placeholder="${Resource.msg('form.placeholdertext.first.kana.name','forms',null)}"
+                data-pattern-mismatch="${Resource.msg('name.kana.error.message.pattern.mismatch','forms',null)}"
+            pattern="([\u30A0-\u30FF\. ])*"
+                <isprint value=${pdict.registrationForm.customer.firstnameKana.attributes} encoding="off" />
+                value="${pdict.registrationForm.customer.firstnameKana.value}"
+                >
+            <label class="form-control-label" for="registration-form-fname">
+                ${Resource.msg('form.placeholdertext.first.kana.name','forms',null)}
+            </label>
+            <div class="invalid-feedback" id="form-fname-error"></div>
+        </div>
+    </div>
+
+    <div class="row split-fields gender-field <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+        <div class="form-control-label-main pb-0 col-12">
+            <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
+            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+        </div>
+        <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+            <div class="d-flex gap-4">
+                <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
+                <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+                    <div class="d-flex gap-1 radio-options">
+                        <input type="radio" name="gender" id="gender-${gender.value.toLowerCase()}" value="${gender.value}">
+                        <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
+                            <isprint value="${gender.label}" />
+                        </label>
+                    </div>
+                </isloop>
+            </div>
+            <div class="invalid-feedback" id="State">
+                <isprint value="${pdict.registrationForm.customer.gender.error}" />
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group field-standard birthday-selector mt-4 col-12 col-md-8 mt-0 <isif condition="${!!pdict.registrationForm.customer.birthday.mandatory === true}">required</isif>">
+        <div class="form-control-label-main">
+            <isprint value="${pdict.registrationForm.customer.birthday.label}" encoding="htmlcontent" />
+            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+        </div>
+        <input
+            type="text"
+            id="registration-form-birthday"
+            class="selected-dob d-none"
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.message.parse.birthday.form','forms',null)}"
+            data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+            aria-describedby="form-birthday-error"
+            <isprint value=${pdict.registrationForm.customer.birthday.attributes} encoding="off" />
+            placeholder="${Resource.msg('example.birthday','forms',null)}" value=""
+            >
+        <iscontentasset aid="birthday-field-help-text" />
+        <div class="col-4 d-flex flex-row mx-0 g-0 gap-1 mt-1">
+            <div class="form-group required mb-0">
+                <select id="birthyear"
+                    name="dob-year" data-label="${Resource.msg('select.default.year','forms',null)}"
+                    class="year-selector custom-select svg-bg-icon-arrow-down birthday-selector"
+                    data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
+                    aria-describedby="form-year-error"
+                    required
+                    >
+                </select>
+                <label class="form-control-label" for="birthyear">
+                    <isprint value="${Resource.msg('field.birthday.year.select','account', null)}" encoding="off" />
+                </label>
+                <div class="invalid-feedback p-0" id="form-year-error"></div>
+            </div>
+            <div class="form-group required mb-0">
+                <select id="birthmonth"
+                    name="dob-month" data-label="${Resource.msg('select.default.month','forms',null)}"
+                    class="month-selector custom-select svg-bg-icon-arrow-down birthday-selector"
+                    data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
+                    aria-describedby="form-month-error"
+                    required
+                    >
+                </select>
+                <label class="form-control-label" for="birthmonth">
+                    <isprint value="${Resource.msg('field.birthday.month.select','account', null)}" encoding="off" />
+                </label>
+                <div class="invalid-feedback p-0" id="form-month-error"></div>
+            </div>
+            <div class="form-group required mb-0">
+                <select id="birthdate"
+                    name="dob-day" data-label="${Resource.msg('select.default.date','forms',null)}"
+                    class="date-selector me-1 custom-select svg-bg-icon-arrow-down birthday-selector"
+                    data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
+                    aria-describedby="form-date-error"
+                    required
+                    >
+                </select>
+                <label class="form-control-label" for="birthdate">
+                    <isprint value="${Resource.msg('field.birthday.date.select','account', null)}" encoding="off" />
+                </label>
+                <div class="invalid-feedback p-0" id="form-date-error"></div>
+            </div>
+        </div>
+        <div class="invalid-feedback" id="form-birthday-error"></div>
+    </div>
+
+    <div class="form-group field-main phone-form-group mt-4">
+        <div class="form-control-label-main">
+            <isprint value="${pdict.registrationForm.customer.address.phone.label}" encoding="htmlcontent" />
+        </div>
+        <input
+            type="tel"
+            class="form-control registration-phone optional-field"
+            id="registration-form-phone"
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.message.parse.phone.profile.form','forms',null)}"
+            data-range-error="${Resource.msg('error.message.50orless.phone','forms',null)}"
+            aria-describedby="form-phone-error"
+            name="${pdict.registrationForm.customer.address.phone.htmlName}"
+            minlength="10" maxlength="16"
+            pattern="^(0([1-9]{1}[-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[-,\s]?\d{4,8}|0[789]0-?\d{4}-?\d{4,7}|050-?\d{4}-?\d{4,7})$"
+            placeholder="${Resource.msg('field.shipping.address.phone','address',null)}"
+            value="${pdict.registrationForm.customer.address.phone.value || ""}"
+            >
+        <label class="form-control-label form-zip-label" for="registration-form-phone">
+            ${Resource.msg('field.shipping.address.phone','address',null)}
+        </label>
+        <div class="invalid-feedback" id="form-phone-error"></div>
+    </div>
+
+    <isset name="isProfileEditForm" value="${false}" scope="page" />
+    <isinclude template="account/components/subscriptionForm" />
+
+    <input type="text" class="d-none" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+    <div class="privacy-policy d-flex  gap-1 col-12">
+        <isset name="brandId" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
+        <isset name="privacyPolicy" value="${pdict.privacyPolicyUrl}" scope="page" />
+        <isset name="terms" value="${pdict.termsUrl}" scope="page" />
+        <isset name="membershipTermsGap" value="${pdict.membershipTermsGap}" scope="page" />
+        <isset name="membershipTermsBr" value="${pdict.membershipTermsBr}" scope="page" />
+        <input type="checkbox" class="col-2" name="privacy-policy" required id="privacy-policy">
+        <label class="privacy-policy-text" for="privacy-policy">
+            <isprint value="${Resource.msgf('description.privacypolicy.registration.' + brandId , 'registration', null, terms, membershipTermsGap, membershipTermsBr, privacyPolicy)}" encoding="off" />
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-block btn-primary w-100 my-4" disabled>
+        ${Resource.msg('button.createaccount.registration', 'registration', null)}
+    </button>
+</form>
+
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+<isif condition="${!!preferences.getValue('efoConfigs')}">
+    <isset name="JSONHelper" value="${require("*/cartridge/scripts/helpers/json")}" scope="page"/>
+    <input type="hidden" name="efoScripts" value="${JSONHelper.stringify(preferences.getBrandValueFromJson("efoConfigs"))}"
+        data-address-form-origin="${"account_registration"}"/>
+</isif>

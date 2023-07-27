@@ -36,6 +36,57 @@ function findIndex(collection, callback) {
     }
 }
 
+/**
+ * @description Sort the array by callback function
+ * @param {Array} collection - Array to iterate over
+ * @param {Function} callback - Callback function for each item
+ *
+ * @returns {Array} Sorted array
+ */
+function arraySort(collection, callback) {
+    try {
+        for (var i = 0; i < collection.length; i++) {
+            for (var j = 0; j < collection.length - 1; j++) {
+
+                if (callback(collection[j], collection[j + 1])) {
+                    var temp = collection[j];
+
+                    collection[j] = collection[j + 1];
+                    collection[j + 1] = temp;
+                }
+            }
+        }
+
+        return collection;
+    } catch (error) {
+        Logger.error(error.message + ":" + error.stack);
+
+        return collection;
+    }
+
+}
+
+/**
+ * Converts the all array elements to a uppercase string, if array element is not a string the returns the raw value
+ * @param {Array} collection
+ * @returns Array
+ */
+function toUpperCaseArray(collection) {
+    if (Array.isArray(collection)) {
+        try {
+            for (var i=0; i < collection.length; i++) {
+                collection[i] = typeof collection[i] == "string" ? collection[i].toUpperCase() :  collection[i];
+            }
+        } catch (error) {
+            Logger.error(error.message + ":" + error.stack);
+
+            return collection;
+        }
+    }
+}
+
 module.exports = Object.assign((module.superModule || {}), {
-    findIndex: findIndex
+    findIndex: findIndex,
+    arraySort: arraySort,
+    toUpperCaseArray: toUpperCaseArray
 });

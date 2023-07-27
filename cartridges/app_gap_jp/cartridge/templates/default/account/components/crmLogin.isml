@@ -1,0 +1,31 @@
+<div class="container g-0 login-page account-upgrade-container">
+    <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
+        <div class="card card-summary">
+            <div class="card-header d-flex align-items-center justify-content-start flex-row">
+                <h2 class="card-header-custom text-start w-100">
+                    <isprint value="${brandHelper.getResourceMsg('login.account.upgrade.info.title', 'account', null)}" encoding="on" />
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="upgrade-benefits">
+                    <iscontentasset aid="${brandHelper.getContentId('crm-account-benefits')}" />
+                </div>
+                <div class="crm-account-main">
+                    <div class="row">
+                        <div class="col">
+                            <a class="w-100 btn btn-save btn-block mt-1 btn-secondary crm-btn gap-1" href="${URLUtils.url("Login-Show")}">
+                                <isprint value="${Resource.msg('label.return.login.page', 'account', null)}" encoding="on" />
+                            </a>
+                            <a class="w-100 btn btn-save btn-block mt-3 btn-secondary crm-btn gap-1"
+                                rel="noopener" href="${pdict.integrationUrl}" target="_blank"
+                                >
+                                <isprint value="${Resource.msg('label.login.and.upgrade', 'account', null)}" encoding="off" />
+                                <isinlinesvg svg_src="icon-redirect-arrow" svg_width="14" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

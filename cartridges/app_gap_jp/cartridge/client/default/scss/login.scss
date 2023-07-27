@@ -10,6 +10,11 @@
 @import "account/register";
 @import "account/password";
 
+%crm-sub-text {
+    font-size: rem-calc(12);
+    line-height: rem-calc(16);
+}
+
 .login-page {
     margin-top: 1.6rem;
     line-height: 2.4rem;
@@ -70,6 +75,22 @@
                 padding: 1.6rem 2.4rem 2.4rem;
             }
 
+            .membership-account-text {
+                color: $tundora;
+                text-align: left;
+                font-size: rem-calc(14);
+                line-height: rem-calc(20);
+                margin-bottom: rem-calc(3);
+
+                a {
+                    white-space: nowrap;
+
+                    @include media-breakpoint-down(lg) {
+                        display: block;
+                    }
+                }
+            }
+
             .track-order-header-text {
                 line-height: rem-calc(20);
             }
@@ -94,7 +115,7 @@
 
             input {
                 font-size: rem-calc(16);
-                
+
                 &:focus,
                 &:not(:placeholder-shown) {
                     + label {
@@ -134,6 +155,15 @@
                 background-position-y: center;
             }
         }
+
+        .card-body {
+            .create-account-btn {
+                &:active {
+                    background-color: transparent;
+                    color: $black;
+                }
+            }
+        }
     }
 
     .trackorder {
@@ -141,12 +171,302 @@
             margin-bottom: 1.6rem;
         }
     }
+
+    .upgrade-benefits {
+        ul {
+            li {
+                margin: rem-calc(8 0);
+
+                &::before {
+                    content: "";
+                    padding: 0.2rem 0 0.2rem 3rem;
+                    background-image: url($icon-tick);
+                    background-repeat: no-repeat;
+                    background-size: 1.6rem;
+                    background-position-y: center;
+                }
+            }
+        }
+    }
+}
+
+.account-upgrade-container {
+    padding-top: rem-calc(24);
+
+    @include media-breakpoint-down(lg) {
+        padding-top: 0;
+    }
+
+    .card-summary {
+        background-color: $white;
+        box-shadow: 0 rem-calc(2 10) $bright-gray;
+        border: 0;
+
+        @include media-breakpoint-down(lg) {
+            margin: rem-calc(16);
+        }
+    }
+
+    .card {
+        .card-header {
+            h2 {
+                font-size: rem-calc(19);
+                line-height: rem-calc(32);
+                color: $tundora;
+                font-weight: 500;
+            }
+        }
+
+        .card-body {
+            padding: rem-calc(24 48);
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(16 16 24 16);
+            }
+
+            .account-upgrade-title {
+                color: $nero;
+                font-size: rem-calc(16);
+                font-weight: 500;
+            }
+
+            .return-to-dashboard {
+                line-height: rem-calc(20);
+            }
+
+            ul {
+                li {
+                    color: $tundora;
+                    margin: rem-calc(8 0);
+
+                    &::before {
+                        content: "";
+                        padding: 0.2rem 0 0.2rem 3rem;
+                        background-image: url($icon-tick);
+                        background-repeat: no-repeat;
+                        background-size: 1.6rem;
+                        background-position-y: center;
+                    }
+                }
+            }
+
+            .upgrade-account-options {
+                label {
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                }
+            }
+
+            .crm-btn {
+                padding: rem-calc(11 16);
+                display: flex;
+                justify-content: center;
+                gap: rem-calc(11);
+
+                @include media-breakpoint-down(lg) {
+                    display: block;
+                }
+
+                .svg-icon-redirect-arrow {
+                    @include media-breakpoint-down(lg) {
+                        margin-left: rem-calc(3);
+                    }
+                }
+
+                .crm-login-text {
+                    margin-bottom: 0;
+                }
+
+                .svg-bg-icon-upgrade-arrow {
+                    margin-left: rem-calc(11);
+                }
+            }
+
+            .crm-account-text {
+                font-size: rem-calc(16);
+                line-height: rem-calc(24);
+                font-weight: 500;
+            }
+
+            .info-text {
+                .info-content {
+                    color: $tundora;
+                    margin-bottom: 0;
+                    line-height: rem-calc(20);
+                }
+            }
+
+            .field-standard {
+                margin-top: rem-calc(32);
+            }
+        }
+
+        .upgrade-benefits-text {
+            color: $tundora;
+            line-height: rem-calc(20);
+        }
+
+    }
+
+    .crm-registration {
+        .form-control-label-main {
+            font-size: rem-calc(16);
+            line-height: rem-calc(24);
+            font-weight: 500;
+        }
+
+        .customer-gender {
+            div.radio-options {
+                label {
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                }
+            }
+        }
+
+        .birthday-selector {
+            .form-control-label {
+                @extend %crm-sub-text;
+
+                visibility: visible;
+                top: rem-calc(-8);
+                left: rem-calc(8);
+            }
+
+            .custom-select {
+                width: rem-calc(98);
+                height: rem-calc(48);
+            }
+
+            p {
+                @extend %crm-sub-text;
+            }
+        }
+
+        .subscription-container {
+            div.dm-subscription-form-group {
+                margin-bottom: rem-calc(16);
+
+                label {
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                    margin-top: rem-calc(16);
+
+                    &::after {
+                        content: "";
+                    }
+                }
+            }
+
+            .register-address-text {
+                color: $tundora;
+                font-size: rem-calc(12);
+                line-height: rem-calc(16);
+                font-weight: 400;
+            }
+
+            .custom-select {
+                background-position: 98%;
+
+                &:not(:invalid),
+                &:not(:invalid):focus {
+                    border-color: $lavender-gray;
+                }
+            }
+
+            .form-control {
+                background-position: 98%;
+
+                &:not(:invalid),
+                &:not(:invalid):focus {
+                    border-color: $lavender-gray;
+                }
+            }
+
+            .lives-field {
+                margin-top: rem-calc(20);
+
+                .form-control-label {
+                    color: $nero;
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(22);
+                }
+            }
+
+            .brand-preference-field,
+            .email-subscription {
+                .brand-pref-text {
+                    font-size: rem-calc(12);
+                    line-height: rem-calc(16);
+                    font-weight: 400;
+                    margin-bottom: 0;
+                }
+
+                .brand-pref-update-text {
+                    @extend %crm-sub-text;
+
+                    margin-bottom: 0;
+                }
+
+                .form-control-label {
+                    font-size: rem-calc(16) !important;
+                    line-height: rem-calc(22) !important;
+
+                    &::after {
+                        content: "";
+                    }
+                }
+            }
+
+            .email-subscription {
+                span {
+                    @extend %crm-sub-text;
+
+                    color: $tundora;
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+
+    .form-control-label {
+        visibility: hidden;
+    }
+
+    .split-fields {
+        input {
+            &:not(:placeholder-shown),
+            &:focus {
+                ~ .form-control-label {
+                    @extend %crm-sub-text;
+
+                    top: rem-calc(-1);
+                    left: rem-calc(40);
+                }
+            }
+        }
+
+        div.radio-options,
+        div.checkbox-options {
+            .form-control-label {
+                &::after {
+                    content: "";
+                }
+            }
+        }
+    }
+}
+
+.btn-secondary {
+    &:hover {
+        background-color: $prussian-blue;
+    }
 }
 
 .membership-banner {
     display: flex;
     justify-content: center;
-    
+
     a {
         margin: 0 auto;
         height: auto;
@@ -164,7 +484,7 @@
 .account-register {
     .membership-banner {
         margin-top: rem-calc(16);
-        
+
         @include media-breakpoint-up(lg) {
             margin-top: rem-calc(24);
             padding-left: rem-calc(16);
@@ -175,7 +495,7 @@
 .login-page {
     .membership-banner {
         margin-top: 0;
-        
+
         @include media-breakpoint-up(lg) {
             padding-left: rem-calc(8);
         }

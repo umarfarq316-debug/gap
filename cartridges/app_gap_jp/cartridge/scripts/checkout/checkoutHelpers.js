@@ -315,6 +315,15 @@ function placeOrder(order, fraudDetectionStatus) {
     }
 
     if (!result.error) {
+        // mark orders with coupons retry flag initially,
+        // incase of the redemption call not performed due to storefront request timeout
+        // or max HTTPClient call reached. So, the fallback job can pickup the order to process later.
+        if ("appliedCouponIDs" in order.custom && !empty(order.custom.appliedCouponIDs)) {
+            Transaction.wrap(function () {
+                order.custom.retryCouponRedemption = true;
+            });
+        }
+
         // submit order to Order Management System
         submitOrder(order);
     }
@@ -394,6 +403,47 @@ function sendConfirmationEmail(order) {
     return customerNotifications.sendOrderConfirmationEmail(order);
 }
 
+/**
+* Redeem applied coupons
+ * @param {dw.order.Order} order
+ */
+function redeemAppliedCoupons(order) {
+    var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+    var processedCoupons = {};
+
+    try {
+        if ("appliedCouponIDs" in order.custom && !empty(order.custom.appliedCouponIDs)) {
+            var redemptionFailed = false;
+            var failedCoupons = [];
+            var appliedCoupons = JSONHelper.parse(order.custom.appliedCouponIDs);
+            var customer = order.getCustomer();
+            var externalProfiles = customer.getExternalProfiles().toArray();
+            var memberID = externalProfiles.length > 0 ? externalProfiles[0].externalID : null;
+
+            for (var couponID of appliedCoupons) {
+                var redemptionStatus = CRMProfileHelper.redeemCoupon(memberID, couponID);
+
+                if (redemptionStatus.error) {
+                    failedCoupons.push(couponID);
+                    redemptionFailed = true;
+                    processedCoupons[couponID] = "failed";
+                } else {
+                    processedCoupons[couponID] = "success";
+                }
+            }
+
+            Transaction.wrap(function () {
+                order.custom.retryCouponRedemption = redemptionFailed;
+                order.custom.appliedCouponIDs = JSONHelper.stringify(failedCoupons);
+            });
+        }
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+
+    return processedCoupons;
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -403,5 +453,6 @@ module.exports = Object.assign(module.superModule, {
     submitOrder: submitOrder,
     getGaiaxOrderData:getGaiaxOrderData,
     sendConfirmationEmail: sendConfirmationEmail,
-    handlePayments: handlePayments
+    handlePayments: handlePayments,
+    redeemAppliedCoupons: redeemAppliedCoupons
 });

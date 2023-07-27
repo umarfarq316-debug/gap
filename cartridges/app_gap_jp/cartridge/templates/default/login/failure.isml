@@ -1,0 +1,14 @@
+<iscontent type="text/html" charset="UTF-8"  />
+<isif condition="${pdict.destination}">
+    <script>
+        if (window.top.location.href.indexOf("checkout") != -1) {
+            window.top.location.reload();
+        } else {
+            window.top.location.href = "${pdict.destination}";
+        }
+    </script>
+<iselse>
+    <script>
+        window.top.location.reload();
+    </script>
+</isif>

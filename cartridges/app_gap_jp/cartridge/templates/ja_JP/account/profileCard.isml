@@ -1,4 +1,5 @@
 <div class="card card-summary">
+    <isset name="profileAttribute" value="${pdict.CRMProfile}" scope="page" />
     <div class="card-header d-flex align-items-center justify-content-between">
         <h2 class="card-header-custom email-title">
             <isinlinesvg svg_src="icon-user" svg_width="32" />
@@ -6,29 +7,178 @@
         </h2>
         <a href="${URLUtils.url('Account-EditProfile')}" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
     </div>
-    <div class="card-body email-card profile-card">
-        <isif condition="${pdict.account.profile && empty(pdict.account.profile)}">
+    <isif condition="${profileAttribute.empty}">
+        <div class="alert alert-danger alert-dismissible fade show m-2" role="alert">
             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
-        <iselse>
-            <div class="profile-detail">
-                <span class="profile-label">${Resource.msg('label.profile.lastname','account',null)}</span>
-                <span>
-                    <isprint value="${pdict.account.profile.lastName}" />
-                    <isprint value="${pdict.account.profile.firstName}" />
-                </span>
-            </div>
-            <div class="profile-detail">
-                <span class="profile-label">${Resource.msg('label.profile.email','account',null)}</span>
-                <span>
-                    <isprint value="${pdict.account.profile.emailAddress}" />
-                </span>
-            </div>
-            <div class="profile-detail">
-                <span class="profile-label">${Resource.msg('dashboard.profile.field.zipcode','account',null)}</span>
-                <span>
-                    <isprint value="${pdict.account.profile.zipCode}" />
-                </span>
-            </div>
-        </isif>
-    </div>
+        </div>
+    <iselse>
+        <div class="card-body email-card profile-card">
+            <isif condition="${pdict.account.profile && empty(pdict.account.profile)}">
+                <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+            <iselse>
+                <isif condition="${profileAttribute && profileAttribute.firstNameKana && pdict.isCRMCustomer}">
+                    <div class="profile-detail">
+                        <span class="profile-label">${Resource.msg('label.profile.lastname','account',null)}</span>
+                        <span>
+                            <isprint value="${profileAttribute.lastName}" />
+                            <isprint value="${profileAttribute.firstName}" />
+                        </span>
+                    </div>
+                    <div class="profile-detail">
+                        <span class="profile-label kana-label">
+                            <isprint value="${Resource.msg('label.profile.name.Katakana','account',null)}" encoding="off" />
+                        </span>
+                        <span>
+                            <isprint value="${profileAttribute.lastNameKana}" />
+                            <isprint value="${profileAttribute.firstNameKana}" />
+                        </span>
+                    </div>
+                <iselse>
+                    <div class="profile-detail">
+                        <span class="profile-label">${Resource.msg('label.profile.lastname','account',null)}</span>
+                        <span>
+                            <isprint value="${pdict.account.profile.lastName}" />
+                            <isprint value="${pdict.account.profile.firstName}" />
+                        </span>
+                    </div>
+                </isif>
+                <div class="profile-detail">
+                    <span class="profile-label">${Resource.msg('label.profile.email','account',null)}</span>
+                    <span>
+                        <isprint value="${pdict.account.profile.emailAddress}" />
+                    </span>
+                </div>
+                <isif condition="${pdict.account.profile.zipCode && !pdict.isCRMCustomer}">
+                    <div class="profile-detail">
+                        <span class="profile-label">
+                            <isprint value="${Resource.msg('dashboard.profile.field.zipcode','account',null)}"/></span>
+                        <span>
+                            <isprint value="${pdict.account.profile.zipCode}"/>
+                        </span>
+                    </div>
+                </isif>
+                <isif condition="${pdict.isCRMCustomer && pdict.CRMProfile != null}">
+                    <div class="profile-detail-crm">
+                        <a data-bs-toggle="collapse" class="toggle-area collapsed btn-get-crm-details no-underline simple-link-toggle" href="#CRMCard" role="button" aria-expanded="false">
+                            <span class="show-more-text">
+                                <isprint value="${Resource.msg('label.profile.showmore','account',null)}" />
+                            </span>
+                            <span class="show-less-text">
+                                <isprint value="${Resource.msg('label.profile.showless','account',null)}" />
+                            </span>
+                        </a>
+                        <div class="profile-detail-wrapper no-border pb-0 collapse" id="CRMCard">
+                            <div class="profile-detail">
+                                <span class="profile-label">
+                                    <isprint value="${Resource.msg('label.profile.gender','account',null)}" />
+                                </span>
+                                <span>
+                                    <isif condition="${!profileAttribute.gender.includes("other")}">
+                                        <isprint value="${Resource.msg('profile.'+profileAttribute.gender+'.gender.display','account',null)}" encoding="on" />
+                                    <iselse>
+                                        <isprint value="${Resource.msg('profile.other.gender.display','account',null)}" encoding="on" />
+                                    </isif>
+                                </span>
+                            </div>
+                            <div class="profile-detail">
+                                <span class="profile-label">
+                                    <isprint value="${Resource.msg('label.profile.birthday','account',null)}" />
+                                </span>
+                                <span>
+                                    <isprint value="${profileAttribute.formattedBirthDate}" encoding="on" />
+                                </span>
+                            </div>
+                            <isif condition="${!empty(profileAttribute.phone)}">
+                                <div class="profile-detail">
+                                    <span class="profile-label">
+                                        <isprint value="${Resource.msg('label.profile.phone','account',null)}" />
+                                    </span>
+                                    <span>
+                                        <isprint value="${profileAttribute.phone}" encoding="on" />
+                                    </span>
+                                </div>
+                            </isif>
+                            <div class="profile-detail">
+                                <span class="profile-label">
+                                    <isprint value="${Resource.msg('label.profile.subscription','account',null)}" />
+                                </span>
+                                <span>
+                                    <isif condition="${profileAttribute.dmSubscribed}">
+                                        <isprint value="${Resource.msg('profile.subscription.yes','account',null)}" />
+                                    <iselse>
+                                        <isprint value="${Resource.msg('profile.subscription.no','account',null)}" />
+                                    </isif>
+                                </span>
+                            </div>
+                            <div class="profile-detail">
+                                <isif condition="${profileAttribute.dmSubscribed}">
+                                    <span class="profile-label">
+                                        <isprint value="${Resource.msg('label.profile.address','account',null)}" />
+                                    </span>
+                                    <span>
+                                        <isif condition="${profileAttribute.address.prefecture}">
+                                            <isprint value="${Resource.msgf('profile.address.zipCode','account',null,profileAttribute.address.zipCode)}" />
+                                        </isif>
+                                        <isif condition="${profileAttribute.address.prefecture}">
+                                            <isprint value="${profileAttribute.address.prefecture}" />
+                                        </isif>
+                                        <isif condition="${profileAttribute.address.address1}">
+                                            <isprint value="${profileAttribute.address.address1}" />
+                                        </isif>
+                                        <isif condition ="${profileAttribute.address.address2}">
+                                            <isprint value="${profileAttribute.address.address2}" />
+                                        </isif>
+                                        <isif condition ="${profileAttribute.address.address3}">
+                                            <isprint value="${profileAttribute.address.address3}" />
+                                        </isif>
+                                    </span>
+                                </isif>
+                            </div>
+                            <div class="profile-detail">
+                                <span class="profile-label">
+                                    <isprint value="${Resource.msg('label.profile.home','account',null)}" />
+                                </span>
+                                <span>
+                                    <isloop items="${profileAttribute.livesWith}" var="familyMembers" status="loopstatus">
+                                        <isprint value="${Resource.msg("display."+familyMembers+".lives.with",'account',null)}" />
+                                        <isif condition="${profileAttribute.livesWith.length-1 != loopstatus.index}">
+                                            <isprint value="${Resource.msg('seperator.comma','account',null)}" encoding="on" />
+                                        </isif>
+                                    </isloop>
+                                </span>
+                            </div>
+                            <div class="profile-detail">
+                                <isif condition="${!empty(profileAttribute.receiveRewardBrands)}">
+                                    <span class="profile-label">
+                                        <isprint value="${Resource.msg('label.profile.brand','account',null)}" />
+                                    </span>
+                                    <span>
+                                        <isloop items="${profileAttribute.receiveRewardBrands}" var="subscribedBrands" status="loopstatus">
+                                            <isprint value="${subscribedBrands}" encoding="on" />
+                                            <isif condition="${profileAttribute.registeredBrands.length-1 != loopstatus.index}">
+                                                <isprint value="${Resource.msg('seperator.comma','account',null)}"/>
+                                            </isif>
+                                        </isloop>
+                                    </span>
+                                </isif>
+                            </div>
+                            <div class="profile-detail">
+                                <span class="profile-label">
+                                    <isprint value="${Resource.msg('label.profile.magazine','account',null)}" />
+                                </span>
+                                <span>
+                                    <isloop items="${profileAttribute.news}" var="brandNews" status="loopstatus">
+                                        <isprint value="${brandNews}" encoding="on" />
+                                        <isif condition="${profileAttribute.news.length-1 != loopstatus.index}">
+                                            <isprint value="${Resource.msg('seperator.comma','account',null)}"/>
+                                        </isif>
+                                    </isloop>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+            </isif>
+        </div>
+    </isif>
 </div>

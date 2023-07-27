@@ -36,6 +36,8 @@
 @import "components/formError";
 @import "components/formFields";
 @import "components/sizeGuide";
+@import "components/announcement";
+@import "components/rewards";
 
 //Brand Specific
 @import "br/components/typography";
@@ -76,4 +78,6 @@
 @import "br/components/login";
 @import "br/components/hero";
 @import "br/components/storeLocator";
-
+@import "br/components/announcement";
+@import "br/account/coupons";
+@import "br/components/rewards";

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+
+    <field formid="orderhistorywithdrawal"
+        type="boolean"
+        mandatory="true"
+        default-value="false"
+        missing-error="error.message.required"
+        value-error="error.field.invalid"
+    />
+    <field formid="reactivate"
+        label="label.input.reactivate"
+        type="boolean"
+        mandatory="true"
+        default-value="false"
+        missing-error="error.message.required"
+        value-error="error.field.invalid"
+    />
+
+</form>

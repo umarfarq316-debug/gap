@@ -84,6 +84,7 @@
         "flag-icons": "^6.1.1",
         "font-awesome": "^4.7.0",
         "jquery": "^3.5.0",
+        "jsbarcode": "^3.11.5",
         "lodash": "^4.17.21",
         "popper.js": "^1.16.1",
         "promise": "^8.3.0",

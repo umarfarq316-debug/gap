@@ -30,7 +30,7 @@
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
                 data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
-                <i class="fa fa-minus"></i> -
+                <i class="fa fa-minus">-</i> 
             </button>
             <input  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
@@ -40,7 +40,7 @@
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
                 data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
-                <i class="fa fa-plus"></i> +
+                <i class="fa fa-plus">+</i> 
             </button>
         </div>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div> 

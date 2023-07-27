@@ -31,6 +31,6 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./thirdParty/gapscrollTo"));
 });
 
-require("./util/session");
+require("./util/global");
 require("./thirdParty/bootstrap");
 require("base/components/spinner");

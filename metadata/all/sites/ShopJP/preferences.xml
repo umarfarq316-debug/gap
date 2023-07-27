@@ -35,6 +35,24 @@
                     "br": ["ja_JP|ShopJP|985394"]
                 }
             </preference>
+            <preference preference-id="CRMExternalLinkUrls">
+                {
+                    "gap": {
+                        "base": "https://stg.i.gap.co.jp",
+                        "integrations": "/rd/from-ec",
+                        "terms": "/terms-of-members",
+                        "membershipLink": "/pc/index.php?lpc=2",
+                        "text": "GAP Membership"
+                    },
+                    "br": {
+                        "base": "https://stg.myrepublic.jp",
+                        "integrations": "/rd/from-ec",
+                        "terms": "/terms-of-members",
+                        "membershipLink": "/pc/index.php?cmd=MYP001PC",
+                        "title": "My Republic | Banana Republic"
+                    }
+                }
+            </preference>
             <preference preference-id="PR_Allowed_Pages">Product-Show,Search-Show,Cart-Show</preference>
             <preference preference-id="PR_Online_Status">true</preference>
             <preference preference-id="SizeGuideDropDown">{
@@ -363,10 +381,6 @@
                         "folderID": "customerServiceContentGap",
                         "contactID": "contact-us-section-gap"
                     },
-                    "membershipLink": {
-                        "url": "https://i.gap.co.jp/pc/index.php?lpc=2",
-                        "text": "GAP Membership"
-                    },
                     "customerServiceAssetName": "customer-service-gap",
                     "showOldPrice": true,
                     "privacyPolicyUrl":"https://www.gapinc.com/ja-jp/consumer-privacy-policy",
@@ -382,10 +396,6 @@
                     "customerServiceConfigs": {
                         "folderID": "customerServiceContentBr",
                         "contactID": "contact-us-section-br"
-                    },
-                    "membershipLink": {
-                        "url": "https://myrepublic.jp/pc/index.php?cmd=MYP001PC",
-                        "text": "My Republic | Banana Republic"
                     },
                     "customerServiceAssetName": "customer-service-br",
                     "showOldPrice": false,
@@ -469,7 +479,10 @@
                     "payment": "//app2.gorilla-efo.com/js/efo.4791_test.js",
                     "profile_address_add": "//app2.gorilla-efo.com/js/efo.4792_test.js",
                     "profile_address_edit": "//app2.gorilla-efo.com/js/efo.4793_test.js",
-                    "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4794_test.js"
+                    "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4794_test.js",
+                    "account_registration": "//app2.gorilla-efo.com/js/efo.4829_test.js",
+                    "account_upgrade": "//app2.gorilla-efo.com/js/efo.4830_test.js",
+                    "profile_edit": "//app2.gorilla-efo.com/js/efo.4831_test.js"
                     }
                 },
                 "br": {
@@ -480,7 +493,10 @@
                     "payment": "//app2.gorilla-efo.com/js/efo.4776_test.js",
                     "profile_address_add": "//app2.gorilla-efo.com/js/efo.4785_test.js",
                     "profile_address_edit": "//app2.gorilla-efo.com/js/efo.4786_test.js",
-                    "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4787_test.js"
+                    "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4787_test.js",
+                    "account_registration": "//app2.gorilla-efo.com/js/efo.4836_test.js",
+                    "account_upgrade": "//app2.gorilla-efo.com/js/efo.4837_test.js",
+                    "profile_edit": "//app2.gorilla-efo.com/js/efo.4838_test.js"
                     }
                 }
             }</preference>
@@ -855,6 +871,11 @@
                 "br": {
                     "maxOrderQty":"5"
                 }
+            }</preference>
+            <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
+            <preference preference-id="isCRMEnabled">{
+                "gap": true,
+                "br": true
             }</preference>
         </development>
         <staging/>

@@ -1,0 +1,61 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="/components/modules" sf-toolkit="off" />
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+    <div class="container g-0 crm-account-page">
+        <!---Breadcrumbs--->
+        <div class="d-none d-lg-block">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
+        </div>
+
+        <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
+            <div class="card card-summary mt-1 profile-card">
+                <!---Ecom customer withdrawal section--->
+                <div class="withdrawal-section-heading card-header">
+                    <iscontentasset aid="${pdict.withdrawalHeading}" />
+                </div>
+                <div class="card-body">
+                    <div class="withdrawal-body">
+                        <iscontentasset aid="${pdict.withdrawalDescription}" />
+                    </div>
+                    <isif condition="${!pdict.isCRMCustomer}">
+                        <div class="withdrawal-section-message mt-4">
+                            <iscontentasset aid="${pdict.withdrawalMessageLink}" />
+                        </div>
+                    </isif>
+                    <isif condition="${pdict.isCRMCustomer}">
+                        <form action="${URLUtils.url('Account-MemberWithdrawal')}" class="crm-withdrawal" method="POST">
+                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-2">
+                                <input type="checkbox" class="col-2" name="order-history-withdrawal" autocomplete="off" id="order-history-withdrawal"
+                                    <isprint value=${pdict.withdrawalForm.orderhistorywithdrawal.attributes} encoding="off" /> selected=false>
+                                <label class="order-history-withdrawal" for="order-history-withdrawal">
+                                    <iscontentasset aid="${pdict.orderHistory}" />
+                                </label>
+                            </div>
+                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-4">
+                                <input type="checkbox" autocomplete="off" class="col-10" name="reactivate" id="reactivate"
+                                    <isprint value=${pdict.withdrawalForm.reactivate.attributes} encoding="off" /> selected=false>
+                                <label class="order-history-withdrawal" for="order-history-withdrawal">
+                                    <isprint value="${Resource.msg('checkbox.account.reactivate', 'account', null)}" encoding="on" />
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" disabled>
+                                <isprint value="${Resource.msg('button.account.withdrawal.registration', 'registration', null)}" encoding="on" />
+                            </button>
+                        </form>
+                    </isif>
+                </div>
+
+            </div>
+        </div>
+        <div class="back-to-account text-center">
+            <a href="${pdict.breadcrumbs[0].url}">
+                <isprint value="${Resource.msg("membership.withdrawal.back.link", "account", null)}" encoding="on" />
+            </a>
+        </div>
+    </div>
+</isdecorate>

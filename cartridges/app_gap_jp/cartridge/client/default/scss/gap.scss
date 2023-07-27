@@ -50,8 +50,11 @@
 @import "components/formError";
 @import "components/formFields";
 @import "components/sizeGuide";
+@import "components/announcement";
+@import "components/rewards";
 
 //Brand Specific
+@import "gap/components/common";
 @import "gap/components/typography";
 @import "gap/components/button";
 @import "gap/components/input";

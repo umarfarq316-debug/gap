@@ -196,6 +196,9 @@
                             <isinclude template="cart/cartCouponDisplay" />
                         </div>
                     </div>
+                    <div class="rewards-section shadow-sm">
+                        <isinclude template="cart/components/cartCoupons" />
+                    </div>
                     <hr class="line-item-divider">
                     <div class="card-body order-total-summary">
                         <isinclude template="checkout/orderTotalSummary" />

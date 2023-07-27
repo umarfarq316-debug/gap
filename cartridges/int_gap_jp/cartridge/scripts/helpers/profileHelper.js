@@ -87,10 +87,24 @@ function updateUserProfile(profile) {
         };
     }
 
+    var sessionProfile = session.privacy.profileInfo;
+    var profileResultObj = JSONHelper.parse(sessionProfile).obj;
     // Clean the session object
     delete session.privacy.profileInfo;
     // Getting the profile object to save it in the session
     var userProfile = getUserProfile();
+
+    if (!userProfile.valid) {
+        // save the profile in session if getUserProfile is invalid
+        if (profileResultObj) {
+            session.privacy.profileInfo = getProfileInfoForSession(profileResultObj);
+        }
+        return {
+            valid : false,
+            invalidFields : [],
+            profileInfo : profileResultObj
+        };
+    }
 
     return {
         valid : true,

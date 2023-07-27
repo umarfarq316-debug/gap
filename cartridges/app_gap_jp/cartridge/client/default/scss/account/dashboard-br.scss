@@ -2,21 +2,37 @@
 @import "payment";
 @import "address";
 @import "wishlist";
+@import "coupons";
 @import "../checkout/checkout-shipping";
 @import "password";
 @import "register";
 @import "account-modals";
 @import "order-history";
+@import "coupons";
+@import "../br/variables";
+
+.account-dashboard-container {
+    .member-card {
+        .membership-number,
+        .card-link {
+            color: $onyx;
+        }
+    }
+}
+
+.account-dashboard-container {
+    .member-card {
+        .membership-number,
+        .card-link {
+            color: $onyx;
+        }
+    }
+}
 
 .card-summary {
     .card-header {
         .svg-icon {
             background-color: $ivory;
-            line-height: rem-calc(31);
-
-            &.svg-icon-heart-white {
-                line-height: rem-calc(31);
-            }
         }
 
         a {
@@ -36,12 +52,105 @@
 
     .profile-label {
         color: $ivory;
+        font-weight: 600;
+
+        ~ span {
+            color: $onyx;
+        }
     }
 
     .address-form-container {
         .address-save-button {
             .btn {
                 background: $ivory;
+            }
+        }
+    }
+
+    .coupon-info-item,
+    .coupon-title {
+        color: $ivory;
+    }
+}
+
+.profile-detail-crm {
+    .btn-get-crm-details {
+        color: $menu-item;
+    }
+}
+
+.crm-account-page {
+    .card-summary {
+        .card-header {
+            h2 {
+                color: $onyx;
+                font-weight: 600;
+            }
+        }
+
+        .card-body {
+            .withdrawal-content,
+            .delete-information,
+            .withdrawal-contact-text {
+                color: $onyx;
+            }
+
+            .withdrawal-contact-text a {
+                color: $menu-item;
+                text-decoration: underline;
+            }
+
+            .crm-withdrawal {
+                margin-top: rem-calc(20);
+
+                .access-order-history,
+                .order-history-withdrawal {
+                    color: $ivory;
+                }
+
+                .text-link {
+                    color: $menu-item;
+                    text-decoration: underline;
+                }
+
+                .btn {
+                    background-color: $nero;
+                    padding: rem-calc(11 16);
+                    border-radius: 0;
+                    letter-spacing: rem-calc(1.28);
+                }
+            }
+        }
+    }
+
+    .breadcrumbs {
+        .breadcrumb-item,
+        .breadcrumb-item a {
+            color: $onyx;
+        }
+    }
+
+    .back-to-account a {
+        color: $ivory;
+        line-height: rem-calc(24);
+    }
+}
+
+.crm-account-page {
+    .card-summary {
+        .card-header {
+            h2 {
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+.crm-account-page {
+    .card-summary {
+        .card-header {
+            h2 {
+                font-weight: 600;
             }
         }
     }
@@ -120,10 +229,6 @@
             &::before {
                 content: "";
             }
-
-            &::after {
-                content: "*";
-            }
         }
     }
 
@@ -150,6 +255,39 @@
         .form-control-label {
             padding: 0 rem-calc(4);
         }
+    }
+}
+
+.coupon-info-card {
+    .coupon-expired {
+        .coupon-details {
+            color: $ivory;
+        }
+    }
+
+    .card-body {
+        .expiry-coupon-item,
+        .expiry-date {
+            color: $scorpion;
+        }
+    }
+}
+
+.coupons-block-container {
+    .coupon-info-card,
+    .card-body {
+        .card-link,
+        .coupon-detail-link {
+            font-weight: 600;
+            color: $ivory;
+        }
+    }
+}
+
+.saved-coupons-list {
+    .arrow-sign {
+        font-weight: 400;
+        color: $onyx;
     }
 }
 
@@ -334,6 +472,93 @@
     .password-success-return-wrap {
         .btn-primary {
             background-color: $ivory;
+        }
+    }
+}
+
+.edit-profile {
+    .edit-profile-form {
+        .form-group {
+            .form-control-label {
+                color: $warm-gray;
+                text-overflow: unset;
+                padding: 0 rem-calc(4);
+            }
+        }
+
+        .help-text {
+            color: $warm-gray;
+        }
+
+        legend,
+        .form-control-label-main,
+        .brand-pref-text {
+            color: $ivory;
+        }
+
+        .form-control-label-main {
+            font-weight: 600;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            ~ label.form-control-label {
+                color: $ivory;
+            }
+        }
+
+        .help-text {
+            color: $tundora;
+        }
+
+        p.register-address-text {
+            color: $onyx;
+        }
+
+        .birthday-selector {
+            .birth-date {
+                color: $onyx;
+            }
+
+            .not-editable {
+                color: $warm-gray;
+            }
+        }
+    }
+}
+
+.crm-membership-withdrawal {
+    .card-summary {
+        div.withdrawal-section-heading {
+            h2 {
+                color: $onyx;
+                font-weight: 600;
+            }
+        }
+
+        .withdrawal-body {
+            .success-body {
+                color: $onyx;
+            }
+
+            .customer-service-link {
+                color: $menu-item;
+                text-decoration: underline;
+            }
+
+            .crm-membership-btn {
+                .btn {
+                    color: $ivory;
+                    font-weight: 600;
+                    padding: rem-calc(11 16);
+                    border-radius: 0;
+                    letter-spacing: rem-calc(1.28);
+
+                    &:hover {
+                        color: $white;
+                    }
+                }
+            }
         }
     }
 }
