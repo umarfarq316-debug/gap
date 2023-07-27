@@ -1,3 +1,0 @@
-<div class="pdp-link">
-    <a class="link" href="${pdict.prodUrl}">${product.productName}</a>
-</div>
