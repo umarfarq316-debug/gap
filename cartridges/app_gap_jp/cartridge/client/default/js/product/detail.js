@@ -186,7 +186,9 @@ $(document).ready(function () {
         if (sfccEnsetinRecomm.length) {
             $(".sfcc-recom-prods .glide-slides").slick("slickAdd", customRecomProds, atIndex);            
         }
-        
+        if ($(".js-custom-reccom-prods").length > 0) {
+            $(".sfcc-recom-prods .glide-slide .product .wishlist-link").addClass("d-none");
+        }
     }, 3000);
 
     setTimeout(function () {
