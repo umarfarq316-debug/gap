@@ -945,9 +945,11 @@ module.exports = {
                             ]
                         });
                         $slider.slick("refresh");
+                        $(".cart-and-ipay").removeClass("sticky-bottom");
                     });    
                     $("#addToCartSuccess").on("hidden.bs.modal", function () {
                         $(".recom-return-back").append(recom_slider_content);
+                        $(".cart-and-ipay").addClass("sticky-bottom");
                     });         
                 }
             }    
