@@ -490,10 +490,6 @@ var address = require("../components/address");
                             $("body").trigger("checkout:enableButton", ".next-step-button button");                                                      
                         }
                     });
-                    
-                    if ($(".checkout-container .error-message-text").text().trim().length) {
-                        $('html,body').animate({scrollTop: $(".checkout-container").offset().top}, 'slow');
-                    }
                     return defer;
                 }
                 var p = $("<div>").promise(); // eslint-disable-line
