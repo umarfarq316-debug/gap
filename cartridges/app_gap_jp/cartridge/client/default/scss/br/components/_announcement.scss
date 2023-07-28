@@ -1,0 +1,28 @@
+.announcement-box {
+    background: $spring-wood;
+    border: rem-calc(1) solid $ivory;
+
+    .announcement-heading {
+        h2 {
+            color: $ivory;
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+            font-weight: 600;
+
+            &::before {
+                background-image: url($icon-announcement-black);
+            }
+        }
+    }
+
+    .announcement-text {
+        .membership-text {
+            color: $onyx;
+        }
+
+        a.text-link {
+            color: $menu-item;
+            text-decoration: underline;
+        }
+    }
+}

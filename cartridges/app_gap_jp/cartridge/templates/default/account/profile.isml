@@ -1,7 +1,8 @@
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
-        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+        var brandHelper = require("*/cartridge/scripts/helpers/brand");
+        var brandID = brandHelper.getActiveBrandId();
         assets.addCss("/css/account/profile.css");
         assets.addJs("/js/profile.js");
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
@@ -18,6 +19,9 @@
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
         </div>
         <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
+            <isif condition="${!pdict.isCRMCustomer && pdict.isCRMEnabled && !pdict.isCRMProfileDeactivated}">
+                <iscontentasset aid="${pdict.upgradeInfoBanner}" />
+            </isif>
             <div class="card card-summary mt-1 profile-card">
                 <div class="card-header d-flex align-items-center justify-content-start flex-row">
                     <h2 class="card-header-custom email-title text-start w-100">
@@ -26,6 +30,11 @@
                     </h2>
                     <span class="required-fields">${Resource.msg('label.required.fields', 'forms', null)}</span>
                 </div>
+                <isif condition="${pdict.isCRMEnabled && pdict.isCRMCustomer && empty(pdict.registrationForm.customer.firstname.value)}">
+                    <div class="alert alert-danger alert-dismissible fade show m-4" role="alert">
+                        <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+                    </div>
+                </isif>
                 <div class="card-body">
                     <isinclude template="account/editProfileForm"/>
                 </div>
@@ -44,3 +53,4 @@
         </div>
     </div>
 </isdecorate>
+

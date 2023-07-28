@@ -1,5 +1,5 @@
 <isdecorate template="common/layout/page">
-
+    <isinclude template="/components/modules" sf-toolkit="off" />
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
         <isinclude template="reporting/reportingUrls" />
     </isif>
@@ -22,6 +22,11 @@
         <h2 class="account-main-title">
             ${Resource.msg('dashboard.header.title','account',null)}
         </h2>
+        <isif condition="${pdict.isCRMEnabled && !pdict.isCRMCustomer && !pdict.isCRMProfileDeactivated}">
+            <div class="col-12 upgrade-info-banner">
+                <iscontentasset aid="${pdict.upgradeInfoBanner}" />
+            </div>
+        </isif>
         <isinclude template="account/dashboardProfileCards"/>
     </div>
 </isdecorate>

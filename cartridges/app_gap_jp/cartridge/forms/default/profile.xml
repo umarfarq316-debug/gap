@@ -5,7 +5,7 @@
 			formid="firstname"
 			label="label.input.firstname.profile"
 			mandatory="true"
-			max-length="50"
+			max-length="30"
 			missing-error="error.message.required"
 			range-error="error.message.50orless"
 			type="string" />
@@ -14,7 +14,7 @@
 			formid="lastname"
 			label="label.input.lastname.profile"
 			mandatory="true"
-			max-length="50"
+			max-length="30"
 			missing-error="error.message.required"
 			range-error="error.message.50orless"
 			type="string" />

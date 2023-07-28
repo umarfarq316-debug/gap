@@ -45,6 +45,7 @@
             &:not(:placeholder-shown) {
                 + label {
                     font-size: rem-calc(12);
+                    top: -0.8rem;
                 }
             }
         }

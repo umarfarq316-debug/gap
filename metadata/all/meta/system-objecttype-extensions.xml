@@ -164,6 +164,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="appliedCouponIDs">
+                <display-name xml:lang="x-default">Applied Coupons ID</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Status">
@@ -2391,6 +2397,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="retryCouponRedemption">
+                <display-name xml:lang="x-default">Redeeem Coupons</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="appliedCouponIDs">
+                <display-name xml:lang="x-default">Applied Coupons ID</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="GapTechOrderAttributes">
@@ -2398,6 +2416,7 @@
                 <attribute attribute-id="externalCustomerID"/>
                 <attribute attribute-id="retryGapTechCustomerNotification"/>
                 <attribute attribute-id="cnpId"/>
+                <attribute attribute-id="retryCouponRedemption"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -4992,6 +5011,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="isCRMCustomer">
+                <display-name xml:lang="x-default">Is CRM Customer</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="saveLaterList">
                 <display-name xml:lang="x-default">Save Later Items List</display-name>
                 <type>string</type>
@@ -5002,6 +5027,18 @@
             <attribute-definition attribute-id="anonymousList">
                 <display-name xml:lang="x-default">Anonymous List</display-name>
                 <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="doNotRemindCRMUpgrade">
+                <display-name xml:lang="x-default">Do Not Remind CRM Upgrade</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="CRMResponse">
+                <display-name xml:lang="x-default">CRM Profile Response</display-name>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
@@ -5022,6 +5059,8 @@
                 <attribute attribute-id="email" system="true"/>
                 <attribute attribute-id="nextBirthday" system="true"/>
                 <attribute attribute-id="secondName" system="true"/>
+                <attribute attribute-id="isCRMCustomer"/>
+                <attribute attribute-id="CRMResponse"/>
             </attribute-group>
             <attribute-group group-id="Phone">
                 <display-name xml:lang="x-default">Phone Numbers</display-name>
@@ -5034,6 +5073,7 @@
                 <display-name xml:lang="x-default">custom</display-name>
                 <attribute attribute-id="saveLaterList"/>
                 <attribute attribute-id="anonymousList"/>
+                <attribute attribute-id="doNotRemindCRMUpgrade"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -6915,6 +6955,28 @@
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+
+            <!-- CRM -->
+            <attribute-definition attribute-id="gapCrmApiKey">
+                <display-name xml:lang="x-default">GAP CRM Services Api Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="isCRMEnabled">
+                <display-name xml:lang="x-default">CRM Account Upgrade Enabled</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="CRMExternalLinkUrls">
+                <display-name xml:lang="x-default">CRM external login link url</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="recommendationConfig">
                 <display-name xml:lang="x-default">Recommendation Widget Config</display-name>
@@ -7021,6 +7083,7 @@
                 <attribute attribute-id="removeClientIDFromAnonymousOauthURL"/>
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
+                <attribute attribute-id="gapCrmApiKey"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
@@ -7137,7 +7200,7 @@
             <attribute-group group-id="CRM">
                 <display-name xml:lang="x-default">CRM</display-name>
                 <attribute attribute-id="gapCrmApiKey"/>
-                <attribute attribute-id="CRMExternalLoginUrl"/>
+                <attribute attribute-id="CRMExternalLinkUrls"/>
                 <attribute attribute-id="isCRMEnabled"/>
             </attribute-group>
             <attribute-group group-id="OMS">

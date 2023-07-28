@@ -1,5 +1,7 @@
 "use strict";
 
+var ClickStream = require("./clickStream");
+var Session = require("./session");
 var cache = window.sessionStorage || {};
 
 /**
@@ -89,8 +91,8 @@ Router.prototype = {
             detail: arguments
         }));
 
-        window.session.pageURL = this.current.url;
-        window.session.pageID = (this.current.url || "").toHash();
+        window.session = new Session() || {};
+        window.session.clickStream = new ClickStream();
     },
 
     replace: function () {

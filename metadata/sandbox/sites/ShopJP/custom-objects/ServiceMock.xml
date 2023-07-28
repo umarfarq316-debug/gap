@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<custom-objects xmlns="http://www.demandware.com/xml/impex/customobject/2006-10-31">
+
+    <custom-object type-id="ServiceMock" object-id="gaptech.crm.https.all.member.create">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+  "requestID": "40eeee10-cb36-4d9e-9da4-0f7147264532",&#13;
+  "message": {&#13;
+    "membershipNumber": "0412345678905",&#13;
+    "firstName": "山田",&#13;
+    "lastName": "太郎",&#13;
+    "firstNameKatakana": "ヤマダ",&#13;
+    "lastNameKatakana": "タロウ",&#13;
+    "emailAddress": "yamda_tarou@example.com",&#13;
+    "isEmailUnreachable": false,&#13;
+    "phoneNumber": "09000123456",&#13;
+    "gender": "man",&#13;
+    "birthdate": "2000-02-03",&#13;
+    "familyLivingTogether": [&#13;
+      "partner",&#13;
+      "children"&#13;
+    ],&#13;
+    "address": {&#13;
+      "zipCode": "1506121",&#13;
+      "prefecture": "東京都",&#13;
+      "address1": "渋谷区渋谷",&#13;
+      "address2": "2丁目24番12号",&#13;
+      "address3": "渋谷スクランブルスクエア 22F"&#13;
+    },&#13;
+    "dm": {&#13;
+      "isSubscribe": true,&#13;
+      "isUnreachable": false&#13;
+    },&#13;
+    "receiveRewardBrands": [&#13;
+      "GAP"&#13;
+    ],&#13;
+    "registeredAt": "2022-10-01T06:02:37Z",&#13;
+    "registerCannel": "GAP MEMBERSHIP",&#13;
+    "lastLoignedAt": "2022-10-02T07:14:23Z",&#13;
+    "gap": {&#13;
+      "gapMailNews": {&#13;
+        "isSubscribe": true,&#13;
+        "isUnreachable": false&#13;
+      }&#13;
+    },&#13;
+    "bananaRepublic": {&#13;
+      "brMailNews": {&#13;
+        "isSubscribe": false,&#13;
+        "isUnreachable": false&#13;
+      },&#13;
+      "brfsMailNews": {&#13;
+        "isSubscribe": false,&#13;
+        "isUnreachable": false&#13;
+      },&#13;
+      "stage": {&#13;
+        "current": "WHITE",&#13;
+        "annualPurchase": {&#13;
+          "moneyAmount": 0,&#13;
+          "transactionCount": 0,&#13;
+          "remainingForNextStage": {&#13;
+            "moneyAmount": 20000,&#13;
+            "transactionCount": 2&#13;
+          }&#13;
+        }&#13;
+      }&#13;
+    }&#13;
+  }&#13;
+}</object-attribute>
+    </custom-object>
+
+    <custom-object type-id="ServiceMock" object-id="gaptech.crm.https.all.coupons.list">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+  "requestID": "cdd4b746-6482-40c2-8133-345bb711cbd1",&#13;
+  "message": [&#13;
+    {&#13;
+      "id": "2022062301",&#13;
+      "name": "【セール併用可】入会特典5％OFF",&#13;
+      "notes": "&amp;lt;ストアでのご利用について&amp;gt;&lt;br&gt;||※この特典は、期間中、全国のGap/Gap Outlet/Gap Factory Store/The Gap Generationでご利用いただけます。&lt;br&gt;||※この特典と、他クーポン（デジタルクーポン、印刷されたクーポン、他のGAPメンバーシップ特典）との併用はできません。&lt;br&gt;||※この特典は、一部の店頭キャンペーンとの併用ができない場合があります。詳しくはスタッフにお問い合わせください。&lt;br&gt;||※一部割引対象外品があります。詳しくはスタッフにお問い合わせください。&lt;br&gt;||※Gapギフト券、ギフトボックス、お直し、送料は割引対象外です。&lt;br&gt;||※必ず精算前に「特典クーポン」をかざしてください。&lt;br&gt;||※メールのご呈示では割引は受けられません。必ず「特典クーポン」をかざしていただく必要があります。&lt;br&gt;||※この特典は、メンバーご本人様以外はご利用いただけません。&lt;br&gt;||※この特典を利用して購入された商品の返品・交換につきましては、弊社返品ポリシーに準じます。&lt;br&gt;||※キャンペーンの内容は、予告なく変更・終了する場合があります。あらかじめご了承ください。&lt;br&gt;&lt;br&gt;||&amp;lt;オンラインストアでのご利用について&amp;gt;&lt;br&gt;||※この特典は、期間中、日本国内への配送のものが対象になります。&lt;br&gt;||※ご利用は1回限り、ご購入された商品のみに適用され、前回ご購入された商品、配送料、お直し代金等には適用されません。&lt;br&gt;||※一部対象外の商品がございますのでご了承ください。&lt;br&gt;||※他ブランドとのスペシャルコラボレーション商品には適用できない場合があります。&lt;br&gt;||※他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。&lt;br&gt;||※コードの紛失・盗難の責任は負いかねますのであらかじめご了承ください。&lt;br&gt;||※GAPメンバーシップにご登録のメールアドレスでログイン/ご購入された場合のみ、「お買いもの履歴」は自動的にマイページに反映されます。&lt;br&gt;&lt;br&gt;",&#13;
+      "content": "&lt;span style=\"font-weight:bold;\"&gt; &amp;lt;Gapストアで使う&amp;gt;&lt;/span&gt;&lt;br&gt;||ご精算前に特典クーポンをレジの専用リーダーにかざしてください。&lt;br&gt;||※一部の商品/キャンペーンと併用できない場合があります。詳しくはスタッフまで。&lt;br&gt;||&lt;span style=\"font-weight:bold;\"&gt; &amp;lt;オンラインストアで使う&amp;gt;&lt;/span&gt;&lt;br&gt;||オンラインストア クーポンコード : &lt;b&gt;GPZERQPQYG&lt;/b&gt;&lt;br&gt;||お支払いページにて上記クーポンコードを入力し、適用をクリックしてください。&lt;br&gt;||※ご登録日から30日間、1回限り有効&lt;br&gt;",&#13;
+      "bannerImageUrl": "https://example.com/coupons/2022062301",&#13;
+      "availableBrands": ["GAP"],&#13;
+      "availableStoreTypes": [&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Online"&#13;
+        },&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Destination"&#13;
+        },&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Neighborhood"&#13;
+        },&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Outlet"&#13;
+        }&#13;
+      ],&#13;
+      "availableCount": 1,&#13;
+      "ecCouponCode": "GPZERQPQYG",&#13;
+      "availableStartAt": "2022-09-01T6:32:05Z",&#13;
+      "availableEndAt": "2022-10-01T00:00:00Z"&#13;
+    }&#13;
+  ]&#13;
+}</object-attribute>
+    </custom-object>
+
+    <custom-object type-id="ServiceMock" object-id="gaptech.crm.https.all.coupon.detail">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+  "requestID": "string",&#13;
+  "message": {&#13;
+    "id": "2022062301",&#13;
+    "name": "【セール併用可】入会特典5％OFF",&#13;
+    "notes": "&amp;lt;ストアでのご利用について&amp;gt;&lt;br&gt;||※この特典は、期間中、全国のGap/Gap Outlet/Gap Factory Store/The Gap Generationでご利用いただけます。&lt;br&gt;||※この特典と、他クーポン（デジタルクーポン、印刷されたクーポン、他のGAPメンバーシップ特典）との併用はできません。&lt;br&gt;||※この特典は、一部の店頭キャンペーンとの併用ができない場合があります。詳しくはスタッフにお問い合わせください。&lt;br&gt;||※一部割引対象外品があります。詳しくはスタッフにお問い合わせください。&lt;br&gt;||※Gapギフト券、ギフトボックス、お直し、送料は割引対象外です。&lt;br&gt;||※必ず精算前に「特典クーポン」をかざしてください。&lt;br&gt;||※メールのご呈示では割引は受けられません。必ず「特典クーポン」をかざしていただく必要があります。&lt;br&gt;||※この特典は、メンバーご本人様以外はご利用いただけません。&lt;br&gt;||※この特典を利用して購入された商品の返品・交換につきましては、弊社返品ポリシーに準じます。&lt;br&gt;||※キャンペーンの内容は、予告なく変更・終了する場合があります。あらかじめご了承ください。&lt;br&gt;&lt;br&gt;||&amp;lt;オンラインストアでのご利用について&amp;gt;&lt;br&gt;||※この特典は、期間中、日本国内への配送のものが対象になります。&lt;br&gt;||※ご利用は1回限り、ご購入された商品のみに適用され、前回ご購入された商品、配送料、お直し代金等には適用されません。&lt;br&gt;||※一部対象外の商品がございますのでご了承ください。&lt;br&gt;||※他ブランドとのスペシャルコラボレーション商品には適用できない場合があります。&lt;br&gt;||※他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。&lt;br&gt;||※コードの紛失・盗難の責任は負いかねますのであらかじめご了承ください。&lt;br&gt;||※GAPメンバーシップにご登録のメールアドレスでログイン/ご購入された場合のみ、「お買いもの履歴」は自動的にマイページに反映されます。&lt;br&gt;&lt;br&gt;",&#13;
+    "content": "&lt;span style=\"font-weight:bold;\"&gt; &amp;lt;Gapストアで使う&amp;gt;&lt;/span&gt;&lt;br&gt;||ご精算前に特典クーポンをレジの専用リーダーにかざしてください。&lt;br&gt;||※一部の商品/キャンペーンと併用できない場合があります。詳しくはスタッフまで。&lt;br&gt;||&lt;span style=\"font-weight:bold;\"&gt; &amp;lt;オンラインストアで使う&amp;gt;&lt;/span&gt;&lt;br&gt;||オンラインストア クーポンコード : &lt;b&gt;GPZERQPQYG&lt;/b&gt;&lt;br&gt;||お支払いページにて上記クーポンコードを入力し、適用をクリックしてください。&lt;br&gt;||※ご登録日から30日間、1回限り有効&lt;br&gt;",&#13;
+    "bannerImageUrl": "https://example.com/coupons/2022062301",&#13;
+    "availableBrands": ["GAP"],&#13;
+    "availableStoreTypes": [&#13;
+      {&#13;
+        "brand": "GAP",&#13;
+        "name": "Online"&#13;
+      },&#13;
+      {&#13;
+        "brand": "GAP",&#13;
+        "name": "Destination"&#13;
+      },&#13;
+      {&#13;
+        "brand": "GAP",&#13;
+        "name": "Neighborhood"&#13;
+      },&#13;
+      {&#13;
+        "brand": "GAP",&#13;
+        "name": "Outlet"&#13;
+      }&#13;
+    ],&#13;
+    "availableCount": 1,&#13;
+    "ecCouponCode": "GPZERQPQYG",&#13;
+    "availableStartAt": "2022-09-01T6:32:05Z",&#13;
+    "availableEndAt": "2022-10-01T00:00:00Z",&#13;
+    "sqrcImageUrl": "https://example.com/members/df0a00987d414a80844a70475aac228a/coupons/2022062301"&#13;
+  }&#13;
+}</object-attribute>
+    </custom-object>
+
+    <custom-object type-id="ServiceMock" object-id="gaptech.crm.https.all.coupon.redeem">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+  "requestID": "cdd4b746-6482-40c2-8133-345bb711cbd1",&#13;
+  "message": [&#13;
+    {&#13;
+      "id": "2022062301",&#13;
+      "name": "【セール併用可】入会特典5％OFF",&#13;
+      "notes": "&amp;lt;ストアでのご利用について&amp;gt;&lt;br&gt;||※この特典は、期間中、全国のGap/Gap Outlet/Gap Factory Store/The Gap Generationでご利用いただけます。&lt;br&gt;||※この特典と、他クーポン（デジタルクーポン、印刷されたクーポン、他のGAPメンバーシップ特典）との併用はできません。&lt;br&gt;||※この特典は、一部の店頭キャンペーンとの併用ができない場合があります。詳しくはスタッフにお問い合わせください。&lt;br&gt;||※一部割引対象外品があります。詳しくはスタッフにお問い合わせください。&lt;br&gt;||※Gapギフト券、ギフトボックス、お直し、送料は割引対象外です。&lt;br&gt;||※必ず精算前に「特典クーポン」をかざしてください。&lt;br&gt;||※メールのご呈示では割引は受けられません。必ず「特典クーポン」をかざしていただく必要があります。&lt;br&gt;||※この特典は、メンバーご本人様以外はご利用いただけません。&lt;br&gt;||※この特典を利用して購入された商品の返品・交換につきましては、弊社返品ポリシーに準じます。&lt;br&gt;||※キャンペーンの内容は、予告なく変更・終了する場合があります。あらかじめご了承ください。&lt;br&gt;&lt;br&gt;||&amp;lt;オンラインストアでのご利用について&amp;gt;&lt;br&gt;||※この特典は、期間中、日本国内への配送のものが対象になります。&lt;br&gt;||※ご利用は1回限り、ご購入された商品のみに適用され、前回ご購入された商品、配送料、お直し代金等には適用されません。&lt;br&gt;||※一部対象外の商品がございますのでご了承ください。&lt;br&gt;||※他ブランドとのスペシャルコラボレーション商品には適用できない場合があります。&lt;br&gt;||※他の割引クーポンやキャンペーン、GAPメンバーシップ特典との併用はできない場合がございます。&lt;br&gt;||※コードの紛失・盗難の責任は負いかねますのであらかじめご了承ください。&lt;br&gt;||※GAPメンバーシップにご登録のメールアドレスでログイン/ご購入された場合のみ、「お買いもの履歴」は自動的にマイページに反映されます。&lt;br&gt;&lt;br&gt;",&#13;
+      "content": "&lt;span style=\"font-weight:bold;\"&gt; &amp;lt;Gapストアで使う&amp;gt;&lt;/span&gt;&lt;br&gt;||ご精算前に特典クーポンをレジの専用リーダーにかざしてください。&lt;br&gt;||※一部の商品/キャンペーンと併用できない場合があります。詳しくはスタッフまで。&lt;br&gt;||&lt;span style=\"font-weight:bold;\"&gt; &amp;lt;オンラインストアで使う&amp;gt;&lt;/span&gt;&lt;br&gt;||オンラインストア クーポンコード : &lt;b&gt;GPZERQPQYG&lt;/b&gt;&lt;br&gt;||お支払いページにて上記クーポンコードを入力し、適用をクリックしてください。&lt;br&gt;||※ご登録日から30日間、1回限り有効&lt;br&gt;",&#13;
+      "bannerImageUrl": "https://example.com/coupons/2022062301",&#13;
+      "availableBrands": ["GAP"],&#13;
+      "availableStoreTypes": [&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Online"&#13;
+        },&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Destination"&#13;
+        },&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Neighborhood"&#13;
+        },&#13;
+        {&#13;
+          "brand": "GAP",&#13;
+          "name": "Outlet"&#13;
+        }&#13;
+      ],&#13;
+      "availableCount": 0,&#13;
+      "ecCouponCode": "GPZERQPQYG",&#13;
+      "availableStartAt": "2022-09-01T6:32:05Z",&#13;
+      "availableEndAt": "2022-10-01T00:00:00Z"&#13;
+    }&#13;
+  ]&#13;
+}</object-attribute>
+    </custom-object>
+
+    <custom-object type-id="ServiceMock" object-id="gaptech.crm.https.all.member.get">
+        <object-attribute attribute-id="mockedData" xml:lang="x-default">{&#13;
+  "requestID": "ef215858-92bd-4fc5-9d6d-70097261cb7a",&#13;
+  "message": {&#13;
+    "membershipNumber": "0412345678905",&#13;
+    "firstName": "山田",&#13;
+    "lastName": "太郎",&#13;
+    "firstNameKatakana": "ヤマダ",&#13;
+    "lastNameKatakana": "タロウ",&#13;
+    "emailAddress": "yamda_tarou@example.com",&#13;
+    "isEmailUnreachable": false,&#13;
+    "phoneNumber": "09000123456",&#13;
+    "gender": "man",&#13;
+    "birthdate": "2000-02-03",&#13;
+    "familyLivingTogether": [&#13;
+      "partner",&#13;
+      "children"&#13;
+    ],&#13;
+    "address": {&#13;
+      "zipCode": "1506121",&#13;
+      "prefecture": "東京都",&#13;
+      "address1": "渋谷区渋谷",&#13;
+      "address2": "2丁目24番12号",&#13;
+      "address3": "渋谷スクランブルスクエア 22F"&#13;
+    },&#13;
+    "dm": {&#13;
+      "isSubscribe": true,&#13;
+      "isUnreachable": false&#13;
+    },&#13;
+    "receiveRewardBrands": [&#13;
+      "GAP"&#13;
+    ],&#13;
+    "registeredAt": "2022-10-01T06:02:37Z",&#13;
+    "registerCannel": "GAP MEMBERSHIP",&#13;
+    "lastLoignedAt": "2022-10-02T07:14:23Z",&#13;
+    "gap": {&#13;
+      "gapMailNews": {&#13;
+        "isSubscribe": true,&#13;
+        "isUnreachable": false&#13;
+      }&#13;
+    },&#13;
+    "bananaRepublic": {&#13;
+      "brMailNews": {&#13;
+        "isSubscribe": false,&#13;
+        "isUnreachable": false&#13;
+      },&#13;
+      "brfsMailNews": {&#13;
+        "isSubscribe": false,&#13;
+        "isUnreachable": false&#13;
+      },&#13;
+      "stage": {&#13;
+        "current": "WHITE",&#13;
+        "annualPurchase": {&#13;
+          "moneyAmount": 0,&#13;
+          "transactionCount": 0,&#13;
+          "remainingForNextStage": {&#13;
+            "moneyAmount": 20000,&#13;
+            "transactionCount": 2&#13;
+          }&#13;
+        }&#13;
+      }&#13;
+    },&#13;
+  }&#13;
+}</object-attribute>
+    </custom-object>
+
+</custom-objects>

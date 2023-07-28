@@ -87,7 +87,7 @@ base.setShippingMethod = function () {
         });
 
         updatedShippingMethod = brandHelper.isGAPBrand() ? gapShippingMethod : brShippingMethod;
-        
+
         if (isMixedCart) {
             updatedShippingMethod = gapShippingThreshold < brShippingThreshold ? gapShippingMethod : brShippingMethod
         } else {
@@ -103,5 +103,37 @@ base.setShippingMethod = function () {
         });
     }
 };
+
+base.getRenderedCouponsList = function () {
+    var HashMap = require("dw/util/HashMap");
+    var Template = require("dw/util/Template");
+
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var object = require("*/cartridge/scripts/util/object");
+
+    var isCRMEnabled = preferences.getBrandValueFromJson("isCRMEnabled");
+    var model = new HashMap();
+    var currentCustomer = session.customer;
+    var isCRMCustomer = currentCustomer.authenticated && currentCustomer.profile
+        ? object.getAttributeValue(currentCustomer.profile, "isCRMCustomer") : false;
+
+    model.rewards = [];
+    model.isCRMCustomer = isCRMCustomer;
+
+    if (isCRMEnabled && isCRMCustomer) {
+        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+
+        var CouponListModel = new CRMCouponsList();
+        var sortedCoupons = CouponListModel.getSortedCouponList();
+
+        model.CouponListModel = CouponListModel;
+        model.rewards = sortedCoupons.filter(function (reward) {
+            return reward.active && !reward.inStore;
+        });
+    }
+
+    return new Template("cart/components/cartCoupons").render(model).text;
+};
+
 
 module.exports = base;

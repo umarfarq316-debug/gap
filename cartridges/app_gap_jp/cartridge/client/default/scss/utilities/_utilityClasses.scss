@@ -190,3 +190,29 @@
 .back-layer {
     z-index: -1;
 }
+
+.toggle-area {
+    &.simple-link-toggle {
+        background-image: url($icon-arrow-up-blue);
+        background-size: rem-calc(10);
+        padding-right: rem-calc(16);
+        order: 2;
+
+        .show-more-text {
+            display: none;
+        }
+
+        &.collapsed {
+            background-image: url($icon-arrow-down-blue);
+            order: 1;
+
+            .show-less-text {
+                display: none;
+            }
+
+            .show-more-text {
+                display: inline;
+            }
+        }
+    }
+}

@@ -113,6 +113,12 @@ server.append("Show", function (req, res, next) {
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     seoHelper.getSeoPageTitle(req.pageMetaData, "cart.show");
 
+    var currentCustomer = req.currentCustomer.raw;
+    var isCRMEnabled = preferences.getBrandValueFromJson("isCRMEnabled");
+    var isCRMCustomer = currentCustomer.authenticated
+        ? require("*/cartridge/scripts/util/object").getAttributeValue(currentCustomer.profile, "isCRMCustomer")
+        : false;
+
     var viewData = res.getViewData();
 
     var currentBasket = BasketMgr.getCurrentBasket();
@@ -127,6 +133,18 @@ server.append("Show", function (req, res, next) {
     viewData.marketingBannerContentID = brandHelper.getContentId("cart-membership-marketing-banner");
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 34;
+    viewData.isCRMCustomer = isCRMCustomer;
+    viewData.isCRMEnabled = isCRMEnabled;
+
+    if (isCRMEnabled && isCRMCustomer) {
+        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+        var CouponListModel = new CRMCouponsList();
+
+        viewData.CouponListModel = CouponListModel;
+        viewData.rewards = CouponListModel.getSortedCouponList().filter(function (reward) {
+            return reward.active && !reward.inStore;
+        });
+    }
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
@@ -192,6 +210,9 @@ server.append("AddCoupon", function (req, res, next) {
         }
     }
 
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers.js");
+    viewData.renderedCoupons = cartHelper.getRenderedCouponsList();
+
     return next();
 });
 
@@ -218,6 +239,9 @@ server.append("RemoveCouponLineItem", function (req, res, next) {
     if (!viewData.error && !viewData.errorMessage) {
         viewData.toastMessage = toastMessage;
     }
+
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers.js");
+    viewData.renderedCoupons = cartHelper.getRenderedCouponsList();
 
     return next();
 });

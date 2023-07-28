@@ -11,6 +11,7 @@ server.extend(module.superModule);
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var AuthHelper = require("*/cartridge/scripts/login/auth");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 
 /**
  * Login-Show : This endpoint is called to load the login page
@@ -37,7 +38,8 @@ server.replace(
         var reentryRedirectUrls = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
-        var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+        var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "login.show");
 
@@ -48,6 +50,7 @@ server.replace(
         var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target).relative().toString();
         var continueLoginUrl = !empty(reentryRedirectUrls[target]) ? reentryRedirectUrls[target] : "Login-Show";
         var navTabValue = req.querystring.action;
+        var profileDeactivated =  req.querystring.profileDeactivated;
 
         if (req.currentCustomer.credentials) {
             userName = req.currentCustomer.credentials.username;
@@ -61,6 +64,7 @@ server.replace(
         ];
 
         var profileForm = server.forms.getForm("profile");
+        var registrationForm = server.forms.getForm("registration");
 
         session.custom.oauthRedirect = req.querystring.rurl || URLUtils.url("Account-Show", "sign_in", true).toString();
 
@@ -74,32 +78,43 @@ server.replace(
             } else if (pipelineName == "Search-Show") {
                 url = clicks[i].url;
                 break;
-            } else if (pipelineName == "Cart-Show") { 
+            } else if (pipelineName == "Cart-Show") {
                 url = clicks[i].url;
                 break;
-            } else if (pipelineName == "Checkout-Begin") { 
+            } else if (pipelineName == "Checkout-Begin") {
                 url = clicks[i].url;
                 break;
-            } else if (pipelineName == "Home-Show") { 
+            } else if (pipelineName == "Home-Show") {
                 url = clicks[i].url;
                 break;
             }
         }
         var redirectUrl = url ? url : "";
-        
+
+        var externalCRMLinks = CRMProfileHelper.getExternalLinks();
+
         res.render("/account/login", {
             navTabValue: navTabValue || "login",
             userName: userName,
             actionUrl: actionUrl,
             profileForm: profileForm,
+            registrationForm: registrationForm,
             breadcrumbs: breadcrumbs,
             oAuthReentryEndpoint: 1,
             continueLoginUrl: URLUtils.https(continueLoginUrl),
             createAccountUrl: createAccountUrl,
+            profileDeactivated: profileDeactivated,
             marketingBannerContentID: marketingBannerContentID,
             privacyPolicyUrl : preferenceHelper.getValueFromBrandSpecificJson("privacyPolicyUrl"),
             termsUrl: preferenceHelper.getValueFromBrandSpecificJson("termsUrl"),
-            redirectUrl : redirectUrl
+            redirectUrl : redirectUrl,
+            loginMembershipContent: brandHelper.getContentId("login-membership-account"),
+            informationBannerAsset : brandHelper.getContentId("information-announcement"),
+            isCRMEnabled: preferenceHelper.getBrandValueFromJson("isCRMEnabled"),
+            crmProfileUpgrade: req.querystring.upgrade_profile == "true",
+            membershipTermsGap: externalCRMLinks.membershipTermsGAP,
+            membershipTermsBr: externalCRMLinks.membershipTermsBR,
+            integrationUrl: URLUtils.url("Login-CRMLogin")
         });
 
         next();
@@ -197,9 +212,22 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
         //      1. OAuth Provider ID
         //      2. Customer Profile (UserInfo)
         //      3. User ID (external customer ID)
-        if (!oauthProviderID || empty(externalProfile)
-            || (externalProfile && !externalProfile.active) || !userID) {
+        if (!oauthProviderID || empty(externalProfile) || !userID) {
             res.redirect(URLUtils.url("Login-OAuthLoginInclude", "oauthProvider", oauthProvider));
+
+            return next();
+        }
+
+        // Checks if the customer profile is active or not
+        // If the customer profile is inactive, renders login page with error
+        if (externalProfile && !externalProfile.active) {
+            destination = URLUtils.url("Login-Show", "profileDeactivated", !externalProfile.active).toString();
+
+            // renders failure page after login fails due to inactive profile
+            res.render("/login/failure", {
+                message: Resource.msg("error.oauth.login.failure", "login", null),
+                destination: destination
+            });
 
             return next();
         }
@@ -260,6 +288,32 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
             Transaction.wrap(function () {
                 CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
             });
+
+            req.session.privacyCache.set("CRMProfileDeactivated", false);
+
+            if (preferenceHelper.getBrandValueFromJson("isCRMEnabled")
+                && !authenticatedCustomerProfile.custom.isCRMCustomer) {
+                var profileHelper = require("*/cartridge/scripts/helpers/profile");
+                var CRMProfile = profileHelper.getCRMProfileData(userID, false);
+
+                Transaction.wrap(function () {
+                    authenticatedCustomerProfile.custom.isCRMCustomer = !CRMProfile.empty && CRMProfile.active;
+                    req.session.privacyCache.set("CRMProfileDeactivated", !CRMProfile.empty && !CRMProfile.active);
+                });
+            }
+
+            if (preferenceHelper.getBrandValueFromJson("isCRMEnabled")
+                && !authenticatedCustomerProfile.custom.isCRMCustomer
+                && !req.session.privacyCache.get("CRMProfileDeactivated")
+                && !authenticatedCustomerProfile.custom.doNotRemindCRMUpgrade) {
+                var registrationForm = server.forms.getForm("registration");
+                registrationForm.customer.email.value = authenticatedCustomerProfile.getEmail();
+                registrationForm.customer.firstname.value = authenticatedCustomerProfile.getFirstName();
+                registrationForm.customer.lastname.value = authenticatedCustomerProfile.getLastName();
+                registrationForm.customer.address.postalCode.value = externalProfile.zipCode;
+
+                destination = URLUtils.url("Login-Show", "action", "crm_upgrade", "sign_in", "true").toString();
+            }
 
             req.session.privacyCache.set("isGuestCheckout", false);
 
@@ -403,6 +457,40 @@ server.replace("Logout", function (req, res, next) {
 
     return next();
 });
+
+/**
+ * Login-CRMLogin : This endpoint is redirecting the customer to external CRM Login page
+ * @name Base/Login-CRMLogin
+ * @memberof Login
+ * @param {serverfunction} - get
+ */
+server.get("CRMLogin", function (req, res, next) {
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+
+    var externalLinks = CRMProfileHelper.getExternalLinks();
+    var urlParams = [];
+
+    switch (req.querystring.returnTo) {
+        case "upgradeSuccess":
+            urlParams = ["Login-Show", "action", "success", "upgrade_profile", true, "rurl", 1];
+            break;
+
+        case "profileInfo":
+            urlParams = ["Account-Show", "upgrade", "success"];
+            break;
+
+        default:
+            urlParams = ["Login-Show"];
+            break;
+    }
+
+    res.redirect((externalLinks.integrationsUrl || "") + "?redirect=" +
+        brandHelper.getBrandSpecificURL.apply(null, urlParams).abs().toString());
+
+    return next();
+});
+
 
 
 module.exports = server.exports();

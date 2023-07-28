@@ -187,11 +187,27 @@ server.replace(
             }
         }
 
+        var rewards = [];
+        var CouponListModel = {};
+        var isCRMEnabled = preferences.getBrandValueFromJson("isCRMEnabled");
+        var isCRMCustomer = currentCustomer.authenticated
+            ? require("*/cartridge/scripts/util/object").getAttributeValue(currentCustomer.profile, "isCRMCustomer")
+            : false;
+
         if (currentCustomer.authenticated) {
             var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
 
             accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
             accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
+
+            if (isCRMEnabled && isCRMCustomer) {
+                var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+                CouponListModel = new CRMCouponsList();
+
+                rewards = CouponListModel.getSortedCouponList().filter(function (reward) {
+                    return reward.active && !reward.inStore;
+                });
+            }
         }
 
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
@@ -201,6 +217,9 @@ server.replace(
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
+            isCRMCustomer: isCRMCustomer,
+            rewards: rewards,
+            CouponListModel: CouponListModel,
             forms: {
                 guestCustomerForm: guestCustomerForm,
                 registeredCustomerForm: registeredCustomerForm,

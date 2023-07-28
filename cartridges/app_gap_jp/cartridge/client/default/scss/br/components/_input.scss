@@ -4,18 +4,28 @@ input,
 
     &[type="radio"],
     &[type="checkbox"] {
-        accent-color: $tropaz;
+        accent-color: $ivory;
 
         &:checked {
             &:hover {
-                accent-color: $zhohltyi;
+                accent-color: $ivory;
             }
         }
     }
+}
+
+input[type=radio]:checked + label::before {
+    box-shadow: inset 0  rem-calc(-1 3) $ivory, inset 0 0  rem-calc(1) $ivory, inset 0 0 0  rem-calc(4) $ivory;
+    border: rem-calc(1) solid $ivory;
 }
 
 .billing-address-block {
     .custom-select {
         padding: 0 rem-calc(16);
     }
+}
+
+select {
+    color: $warm-gray !important;
+    background-color: $white !important;
 }

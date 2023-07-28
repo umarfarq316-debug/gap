@@ -95,5 +95,19 @@ module.exports = {
         }
 
         return url;
+    },
+
+    /**
+     * @param {string} url
+     * @returns {string}
+     */
+    toHttps: function (url) {
+        if (url && url.indexOf("http://") === 0) {
+            url.replace("http://", "https://");
+        }
+
+        url = url.indexOf("https") != -1 ? url : ("https://" + (url || ""));
+
+        return url;
     }
 };

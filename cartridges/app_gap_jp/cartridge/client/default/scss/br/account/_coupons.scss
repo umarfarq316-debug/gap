@@ -1,0 +1,113 @@
+.coupon-detail {
+    .modal-content {
+        .modal-title {
+            color: $ivory;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            .coupon-name,
+            .coupon-info-item,
+            .coupon-content,
+            .redeem-text {
+                color: $ivory;
+            }
+        }
+
+        .coupon-info-card {
+            .expiry-date {
+                color: $scorpion;
+            }
+
+            .sqrc-link-btn {
+                color: $ivory;
+                font-weight: 600;
+                letter-spacing: rem-calc(1.28);
+                padding: rem-calc(11 16);
+                border-radius: 0;
+
+                &:hover {
+                    color: $white;
+                }
+            }
+        }
+
+        .coupon-details-header {
+            color: $ivory;
+            font-weight: 600;
+        }
+
+        .apply-reward {
+            .apply-reward-btn {
+                border-radius: 0;
+
+                &:hover {
+                    color: $white;
+                    background-color: $ivory;
+                }
+            }
+        }
+    }
+}
+
+.member-detail {
+    .modal-content {
+        .modal-title {
+            color: $ivory;
+            font-weight: 600;
+        }
+
+        .membership-container {
+            div.membership-content {
+                .membership-title {
+                    font-weight: 600;
+                }
+            }
+
+            .membership-progress {
+                .purchase-amount,
+                .purchase-value {
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .close-container {
+            .btn {
+                padding: rem-calc(11 16);
+                border-radius: 0;
+            }
+        }
+    }
+}
+
+.member-detail {
+    .modal-content {
+        .modal-title {
+            color: $ivory;
+            font-weight: 600;
+        }
+
+        .membership-container {
+            div.membership-content {
+                .membership-title {
+                    font-weight: 600;
+                }
+            }
+
+            .membership-progress {
+                .purchase-amount,
+                .purchase-value {
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .close-container {
+            .btn {
+                padding: rem-calc(11 16);
+                border-radius: 0;
+            }
+        }
+    }
+}

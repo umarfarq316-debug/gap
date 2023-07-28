@@ -1,0 +1,36 @@
+.rewards-section {
+    .rewards-heading {
+        color: $onyx;
+        font-weight: 600;
+    }
+
+    .rewards-content {
+        .rewards-coupon-text {
+            color: $ivory;
+        }
+
+        .coupon-info-card {
+            .offer-details {
+                a {
+                    color: $menu-item;
+                }
+            }
+        }
+
+        .apply-reward-btn {
+            border-radius: 0;
+            background-color: transparent;
+        }
+    }
+
+    .rewards-content {
+        .rewards-redeem-text {
+            color: $ivory;
+    
+            .login-link-text a {
+                color: $menu-item;
+                text-decoration: underline;
+            }
+        }
+    }
+}

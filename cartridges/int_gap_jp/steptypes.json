@@ -29,6 +29,42 @@
                         }
                     ]
                 }
+            },
+            {
+                "@type-id": "custom.RedeemCoupons",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "This is a fallback job, calls the CRM API to redeem the coupons which are failed during order placement",
+                "module": "int_gap_jp/cartridge/scripts/jobs/RedeemCoupons",
+                "function": "execute",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "maxAge",
+                            "@type": "long",
+                            "@required": "true",
+                            "@description": "Age of order in days"
+                        },
+                        {
+                            "@name": "maxOrders",
+                            "@type": "long",
+                            "@required": "false",
+                            "@description": "Maximum number of orders to be processed per execution"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR"
+                        },
+                        {
+                            "@code": "OK"
+                        }
+                    ]
+                }
             }
         ]
     }

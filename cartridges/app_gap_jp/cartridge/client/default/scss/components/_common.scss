@@ -191,4 +191,16 @@ body {
     }
 }
 
-.soldout-plp { display:none } 
+.soldout-plp { display:none }
+.erme {
+    display: none !important;
+}
+
+.alert {
+    background-color: transparent;
+    border: 0;
+
+    &.alert-danger {
+        color: $dark-red;
+    }
+}

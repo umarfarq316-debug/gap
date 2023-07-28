@@ -19,29 +19,87 @@
 
         @include media-breakpoint-down(lg) {
             padding: 0;
+            max-width: 48%;
+        }
+
+        @include media-breakpoint-down(md) {
+            max-width: none;
         }
     }
-    
+
     .account-info-right {
         padding: 0 0 0 rem-calc(8);
 
         @include media-breakpoint-down(lg) {
             padding: 0;
+            max-width: 48%;
+        }
+
+        @include media-breakpoint-down(md) {
+            max-width: none;
+        }
+
+        .membership-withdrawal-link {
+            line-height: rem-calc(24);
         }
     }
 }
 
 .account-dashboard-container {
     margin-bottom: rem-calc(56);
+    justify-content: space-evenly;
+
+    @include media-breakpoint-up(lg) {
+        margin: 0;
+        justify-content: center;
+    }
 
     @include media-breakpoint-up(lg) {
         margin-bottom: rem-calc(88);
     }
 
+    .member-card {
+        padding: rem-calc(16 24 24);
+
+        .card-header {
+            margin: 0;
+            box-shadow: none;
+        }
+
+        .card-header-custom {
+            margin-bottom: rem-calc(4);
+        }
+
+        .membership-number {
+            color: $tundora;
+            line-height: rem-calc(20);
+        }
+    }
+
+    .coupons-block-container {
+        padding-bottom: 0;
+        padding-top: 0;
+
+        .card-body {
+            padding-bottom: rem-calc(16);
+            margin-bottom: rem-calc(16);
+        }
+    }
+
+    .saved-coupons-list {
+        .view-all-btn {
+            padding-left: rem-calc(16);
+
+            @include media-breakpoint-up(lg) {
+                padding-left: rem-calc(24);
+            }
+        }
+    }
+
     .membership-banner {
         display: flex;
         justify-content: center;
-        
+
         @include media-breakpoint-down(lg) {
             padding: rem-calc(0 16);
         }
@@ -60,7 +118,8 @@
     }
 }
 
-.account-page {
+.account-page,
+.crm-account-page {
     .breadcrumbs {
         padding-left: rem-calc(16);
     }
@@ -101,6 +160,165 @@
 
         @include media-breakpoint-down(lg) {
             margin-bottom: rem-calc(56);
+        }
+    }
+}
+
+.crm-membership-withdrawal {
+    padding: rem-calc(24 0 88);
+    background-color: $light-bg;
+    max-width: none;
+
+    @include media-breakpoint-down(lg) {
+        padding: rem-calc(16 0 56);
+    }
+
+    .breadcrumbs {
+        margin: 0;
+    }
+
+    .card-summary {
+        margin: 0;
+
+        @include media-breakpoint-down(lg) {
+            margin: rem-calc(16);
+        }
+
+        div.withdrawal-section-heading {
+            padding: rem-calc(24 0 16);
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(16);
+                margin: 0;
+            }
+    
+            .svg-icon {
+                background-color: transparent;
+            }
+    
+            h2 {
+                color: $tundora;
+                font-size: rem-calc(19);
+                line-height: rem-calc(32);
+                font-weight: 500;
+            }
+        }
+
+        .withdrawal-body {
+            padding: rem-calc(24 48);
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(16 16 24);
+            }
+
+            .success-body {
+                color: $tundora;
+                font-size: rem-calc(14);
+                line-height: rem-calc(20);
+            }
+
+            .crm-membership-btn {
+                .btn {
+                    color: $nero;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    letter-spacing: rem-calc(0.32);
+                }
+            }
+
+            .customer-service-link {
+                color: $venice-blue;
+                text-decoration: none;
+            }
+        }
+    }    
+}
+
+.crm-account-page {
+    .card-summary {
+        .card-header {
+            padding: rem-calc(24 0 16);
+            box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(16);
+                margin: 0;
+            }
+
+            h2 {
+                color: $tundora;
+                font-weight: 500;
+                font-size: rem-calc(19);
+                line-height: rem-calc(32);
+            }
+        }
+
+        .card-body {
+            padding: rem-calc(24 48);
+
+            @include media-breakpoint-down(lg) {
+                padding: rem-calc(16);
+            }
+
+            .delete-information {
+                &::before {
+                    content: "";
+                    padding: 0.2rem 0 0.2rem 2.4rem;
+                    background-image: url($icon-cross-red);
+                    background-repeat: no-repeat;
+                    background-size: 1.6rem;
+                    background-position-y: center;
+                }
+            }
+
+            .withdrawal-content,
+            .delete-information,
+            .withdrawal-contact-text {
+                color: $tundora;
+                line-height: rem-calc(20);
+            }
+
+            .withdrawal-contact-text a {
+                color: $venice-blue;
+                text-decoration: none;
+            }
+
+            .crm-withdrawal {
+                margin-top: rem-calc(20);
+
+                .access-order-history,
+                .order-history-withdrawal {
+                    color: $nero;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(24);
+                }
+
+                .text-link {
+                    color: $venice-blue;
+                    text-decoration: none;
+                }
+
+                .btn {
+                    line-height: rem-calc(24);
+                    background-color: $prussian-blue;
+                    letter-spacing: rem-calc(0.32);
+                }
+
+                input[type="checkbox"] {
+                    @include media-breakpoint-down(lg) {
+                        position: relative;
+                        top: rem-calc(-12);
+                    }
+                }
+            }
+        }
+    }
+
+    .back-to-account {
+        padding: rem-calc(24 0 88);
+
+        @include media-breakpoint-down(lg) {
+            padding: rem-calc(8 0 56);
         }
     }
 }
@@ -148,7 +366,7 @@
             text-align: center;
             line-height: rem-calc(26);
             margin-right: rem-calc(16);
-            
+
             &.svg-icon-heart-white {
                 line-height: rem-calc(30);
             }
@@ -162,6 +380,13 @@
                 padding: rem-calc(11 16);
                 border-radius: 0;
             }
+        }
+    }
+
+    .api-error {
+        .error-text,
+        .contact-link {
+            color: $red;
         }
     }
 }
@@ -322,6 +547,24 @@
         line-height: rem-calc(22);
         font-weight: 500;
         margin-bottom: rem-calc(4);
+
+        ~ span {
+            color: $tundora;
+        }
+    }
+
+    .kana-label {
+        span {
+            display: inline-block;
+            margin-left: rem-calc(4);
+        }
+    }
+
+    .kana-label {
+        span {
+            display: inline-block;
+            margin-left: rem-calc(4);
+        }
     }
 }
 
@@ -555,4 +798,63 @@
     line-height: 2.4rem;
     width: 15rem;
     text-align: right;
+}
+
+.profile-detail-crm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: rem-calc(16);
+
+    .btn-get-crm-details {
+        display: flex;
+        line-height: rem-calc(24);
+        width: auto;
+        color: $venice-blue;
+    }
+}
+
+.edit-profile {
+    .announcement-box {
+        @include media-breakpoint-down(lg) {
+            margin: rem-calc(16);
+            padding: rem-calc(8 16);
+        }
+
+        .announcement-text {
+            .membership-text-link {
+                display: contents;
+            }
+
+            .membership-text {
+                margin-right: 0;
+            }
+        }
+    }
+
+    .profile-card {
+        .card-body {
+            padding-bottom: rem-calc(24);
+        }
+    }
+
+    .edit-profile-form {
+        .form-group {
+            .form-control-label {
+                color: $davy;
+            }
+        }
+
+        input,
+        select {
+            color: $nero;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            ~ .form-control-label {
+                color: $nero;
+            }
+        }
+    }
 }

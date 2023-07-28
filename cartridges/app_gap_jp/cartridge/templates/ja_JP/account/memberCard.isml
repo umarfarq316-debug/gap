@@ -1,0 +1,41 @@
+<isif condition="${pdict.isCRMCustomer && pdict.CRMProfile}">
+    <div class="card card-summary member-card mb-2">
+        <div class=" d-flex flex-row justify-content-between">
+            <div class="card-header d-flex flex-column p-0">
+                <h2 class="card-header-custom email-title">
+                    <isprint value="${Resource.msg("label.crm.member", "account", null)}" encoding="off" />
+                </h2>
+                <isif condition="${pdict.CRMProfile && !!pdict.CRMProfile.formattedMemberID}">
+                    <div class="d-flex justify-content-between">
+                        <span class="membership-number mb-2">
+                            <isprint value="${pdict.CRMProfile.formattedMemberID}" encoding="off" />
+                        </span>
+                    </div>
+                </isif>
+            </div>
+            <div class="logo-container">
+                <span class="d-flex flex-row justify-content-end brand-logo gap-1">
+                    <isloop items="${pdict.CRMProfile.registeredBrands}" var="brandID">
+                        <span class="brand-icon">
+                            <img src="${URLUtils.staticURL('/images/brand/' + brandID.toLowerCase() +'-coupon.svg')}" alt="${brandID}" />
+                        </span>
+                    </isloop>
+                </span>
+            </div>
+        </div>
+        <isif condition="${pdict.CRMProfile.empty}">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+            </div>
+        <iselse>
+            <div class="card-body email-card card-buttons p-0">
+                <a href="${URLUtils.url("Account-GetMemberDetail")}"  class="crm-profile-link card-link btn plus-sign arrow-sign"
+                    aria-label="${Resource.msg('label.membership.view','account',null)}"
+                    data-title="${Resource.msg('label.crm.member','account',null)}"
+                    >
+                    <isprint value="${Resource.msg('label.membership.view','account',null)}" encoding="off" />
+                </a>
+            </div>
+        </isif>
+    </div>
+</isif>
