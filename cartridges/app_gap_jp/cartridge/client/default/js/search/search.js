@@ -153,12 +153,9 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             initPriceFilterSlider();
             var params = urlParams($url);
             var persistenceurl = $(".persistence-link").data("persistenceurl");
-            if (persistenceurl != undefined) {
-                window.router.update({url: persistenceurl + "?" + params});
-            } else {
-                window.router.update({url: "" + "?" + params});
+            if (persistenceurl != null) {
+                window.router.update({url: persistenceurl + "?" + params });
             }
-            window.router.update({url: persistenceurl + "?" + params});
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
             if (updateRefinementBarOnly) {
@@ -174,19 +171,25 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
 
             $.spinner().stop();
 
-            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
-            if (IconFilterPLP && $('.resetClicked').length > 0) {
-                var element = document.getElementById(IconFilterPLP);
-                if ($(element).length > 0) {
-                    element.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                        inline: "nearest",
-                    });
-                }  
-                $("button.reset").removeClass("resetClicked");    
+            function scroll_view(IconFilterPLP) {
+                if (IconFilterPLP && $(".resetClicked").length > 0) {
+                    var element = document.getElementById(IconFilterPLP);
+                    if ($(element).length > 0) {
+                        element.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                            inline: "nearest",
+                        });
+                    }      
+                }
             }
-            sessionStorage.removeItem(IconFilterPLP);
+            var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
+            var element1 = document.getElementById(IconFilterPLP);
+            if (element1 != null) {
+                scroll_view(IconFilterPLP);
+                $("button.reset").removeClass("resetClicked");
+                sessionStorage.removeItem(IconFilterPLP);
+            }
         },
         error: function () {
             $.spinner().stop();
@@ -664,7 +667,7 @@ $(document).ready (function () {
 
     // to fix spinner loading issue on product tile white space
     $('.product').on('click', e => { setTimeout(function () {$(".veil").hide();}, 0); });
-                  
+    
 });
 
 module.exports = search;
