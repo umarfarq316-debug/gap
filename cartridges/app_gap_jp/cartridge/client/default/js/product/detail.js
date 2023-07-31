@@ -178,6 +178,14 @@ $(document).ready(function () {
         }
     });
 
+    if ($(".sfcc-recom-prods").length > 0) {
+        $(".slick-track div.glide-slide").each(function () {
+            if ($(this).children().length === 0) {
+                $(this).closest(".slick-slide").remove();
+            } 
+        });
+    }
+    
     setTimeout(function () {
         $(".sfcc-recom-prods .glide-slides").slick("refresh");
         var customRecomProds = $(".js-custom-reccom-prods").find(".slick-slide"); 
