@@ -324,5 +324,8 @@
 .sfcc-recom-prods .recently-viewed .slick-list  .slick-track { display: flex !important;}
 
 .sfcc-recom-prods .recently-viewed .slick-list  .slick-track [data-slick-index="0"] {
-  order: 1;
+    order: 1;
+}
+.sfcc-recom-prods .recently-viewed .slick-list  .slick-track.hasDuplicate [data-slick-index="0"] {
+    order: 0;
 }

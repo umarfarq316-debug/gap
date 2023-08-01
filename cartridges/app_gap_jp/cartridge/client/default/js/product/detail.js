@@ -193,16 +193,21 @@ $(document).ready(function () {
 
     setTimeout(function () {
         var uniqueItems = [];
+        var isDuplicate = false;
         $(".sfcc-recom-prods .glide-slides .glide-slide .product").each(function (index, element) {
             var prodId = $(element).attr("data-pid");
-
+            
             // Check if the slide's text is already in the uniqueItems array
             if (uniqueItems.indexOf(prodId) === -1) {
                 uniqueItems.push(prodId);
             } else {
+                isDuplicate = true;
                 $(element).parent().remove(); // Remove the duplicate slide
             }
         });
+        if (isDuplicate) {
+            $(".sfcc-recom-prods .glide-slides").addClass("hasDuplicate");
+        }
         $(".sfcc-recom-prods .glide-slides").slick("refresh");
     }, 5000);
     $(".js-custom-reccom-prods").remove("hidden");
