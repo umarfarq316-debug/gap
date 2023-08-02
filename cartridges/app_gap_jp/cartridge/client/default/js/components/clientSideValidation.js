@@ -228,23 +228,31 @@ module.exports = {
             $(this).find("[type='submit']").removeAttr("disabled");
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").removeAttr("disabled");
+                $(".submitpaymentvalidate").removeAttr("disabled");
             } else if ($(this).attr("id") === "dwfrm_billing") {
                 $(".submit-payment").removeAttr("disabled");
+                $(".submitpaymentvalidate").removeAttr("disabled");
             }
+            $(".submitpaymentvalidate").removeAttr("disabled");
         });
         $("form").on("invalid", function () {
             $(this).find("[type='submit']").attr("disabled", true);
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").attr("disabled", true);
+                $(".submitpaymentvalidate").removeAttr("disabled");
             } else if ($(this).attr("id") === "dwfrm_billing") {
                 $(".submit-payment").attr("disabled", true);
+                $(".submitpaymentvalidate").removeAttr("disabled");
             }
+            $(".submitpaymentvalidate").removeAttr("disabled");
             loadInputErrorHandler($(this));
         });
 
         $("body").on("checkout:newstage", function () {
             checkValid($("#checkout-main").find("form:visible"));
         });
+
+        $("body").find(".submitpaymentvalidate").prop("disabled", false);
 
         //Efo customization
         $(".payment-form .card-number-wrapper .crm-profile-submit").on("click", function () {

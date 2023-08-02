@@ -56,8 +56,10 @@
             padding: rem-calc(16);
         }
         .is-sticky {
-            position: sticky;
-            top: rem-calc(5);
+            @include media-breakpoint-up(md) {
+                position: sticky;
+                top: rem-calc(5);
+            }
         }
     }
 
@@ -254,6 +256,21 @@
             @include media-breakpoint-down(lg) {
                 padding: rem-calc(12 16);
             }
+        }
+
+        .sticky-bottom {
+             @include media-breakpoint-down(md) {
+                .add-to-cart {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                z-index: 999;
+                border: 10px solid;
+                }
+                .add-to-wishlist-icon {
+                    display: none;
+                }
+            } 
         }
 
         .add-to-wishlist-icon {

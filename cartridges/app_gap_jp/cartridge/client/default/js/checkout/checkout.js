@@ -247,6 +247,7 @@ var address = require("../components/address");
                                     $(".error-message-text").html(data.customer.paymentCardListError);
                                     scrollAnimate($(".error-message"));
 
+
                                     $(document).trigger("utag:checkoutError", {
                                         errorMessage: data.customer.paymentCardListError
                                     });
@@ -490,7 +491,6 @@ var address = require("../components/address");
                             $("body").trigger("checkout:enableButton", ".next-step-button button");                                                      
                         }
                     });
-
                     return defer;
                 }
                 var p = $("<div>").promise(); // eslint-disable-line
@@ -843,6 +843,8 @@ $("select").on("blur", function () {
 
 });
 
+
+
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
     Object.keys(library).forEach(function (item) {
         if (typeof library[item] === "object") {
@@ -854,3 +856,10 @@ $("select").on("blur", function () {
 });
 
 module.exports = exports;
+
+
+$("body").on('DOMSubtreeModified', ".error-message-text", function () {
+    if ($(".checkout-container .alert .error-message-text").text().trim().length) {
+        $('html,body').animate({scrollTop: $(".contain.container-heading").offset().top}, 'slow');
+    }
+});

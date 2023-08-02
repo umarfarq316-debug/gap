@@ -309,7 +309,7 @@ footer {
     z-index: 1999;
 
     @include media-breakpoint-down(lg) {
-        bottom: 5rem;
+        bottom: 6.8rem;
     }
 
     &.show {

@@ -3,7 +3,7 @@
 <isset name="quantity" value="${pdict.quantityTotal > thresholdQty ? thresholdQty + "+" : pdict.quantityTotal}" scope="page" />
 <isset name="miniCart" value="${true}" scope="page" />
 <isset name="EnableWasPriceMarkdown" value="${pdict.EnableWasPriceMarkdown}" scope="page" />
-
+<isset name="enablePDPStickyCTA" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enablePDPStickyCTA")}" scope="page"/>
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
@@ -115,18 +115,16 @@
                 </div>
             </div>
         </div>
-        <button class="add-to-cart btn btn-primary mx-0 mx-ms-2"
+        <button class="add-to-cart btn btn-primary mx-0 mx-ms-2 ${enablePDPStickyCTA.enablePDPStickyCTA ? 'sticky-add-to-cart' :''}" 
             data-toggle="modal" data-target="#chooseBonusProductModal"
-            data-pid="${product.id}"
-        >
+            data-pid="${product.id}">
             <i class="fa fa-shopping-bag"></i>
             <isif condition="${!pdict.product.readyToOrder}">
-                ${Resource.msg('label.size', 'forms', null)}    
-            <iselse>
+                ${Resource.msg('label.size', 'forms', null)}
+            <iselse/>
                 ${Resource.msg('label.addtocart', 'forms', null)}
             </isif>
         </button>
-
         <isinclude template="product/components/addToCartButtonExtension"/>
     </div>
 </div>

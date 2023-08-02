@@ -229,3 +229,37 @@
         }
     }
 }
+
+.header-message-br {
+    .headerMsgImg {
+        cursor: pointer;
+    }
+    .header-inner-msg {
+        border: 2px solid skyblue;
+    }
+    .placementCls {
+        display: flex;
+        align-items: center;
+    }
+    .headerbordertxt {
+        border: 1px solid black;
+        padding: 2px;
+        text-decoration: none;
+    }
+
+    @include media-breakpoint-up(md) {
+        display: none !important;
+    }
+}
+
+[data-action=Login-Show] .header-message-br {
+    display: none !important;
+}
+
+[data-action=Cart-Show] .header-message-br {
+    display: none !important;
+}
+
+.header-message-br .header-inner-msg {
+    padding: 12px 0 !important;
+}

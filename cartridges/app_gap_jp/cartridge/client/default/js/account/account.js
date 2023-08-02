@@ -167,6 +167,5 @@ $(document).ready(function () {
             $(".expirationYear").removeClass("is-error");
             $(".past-date-error").hide();
         }
-
     });
 });

@@ -837,6 +837,7 @@ module.exports = {
 
             if ($(".size-block").length) {
                 if (!selectedSize == 1) {
+                    $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
                     $(".size-block .attr-error-message").show();
                     errorMessages.push('0');
                 }
@@ -844,6 +845,7 @@ module.exports = {
             
             if ($(".size2-block").length) {
                 if (!selectedLength == 1) {
+                    $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
                     $(".size2-block .attr-error-message").show();
                     errorMessages.push('1');
                 }
@@ -943,9 +945,11 @@ module.exports = {
                             ]
                         });
                         $slider.slick("refresh");
+                        $(".cart-and-ipay").removeClass("sticky-bottom");
                     });    
                     $("#addToCartSuccess").on("hidden.bs.modal", function () {
                         $(".recom-return-back").append(recom_slider_content);
+                        $(".cart-and-ipay").addClass("sticky-bottom");
                     });         
                 }
             }    

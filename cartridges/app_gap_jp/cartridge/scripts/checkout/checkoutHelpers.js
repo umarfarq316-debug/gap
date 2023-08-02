@@ -7,12 +7,73 @@ var BasketMgr = require("dw/order/BasketMgr");
 var Transaction = require("dw/system/Transaction");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
+var PaymentMgr = require('dw/order/PaymentMgr');
+var HookMgr = require('dw/system/HookMgr');
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
+
+/**
+ * handles the payment authorization for each payment instrument
+ * @param {dw.order.Order} order - the order object
+ * @param {string} orderNumber - The order number for the order
+ * @returns {Object} an error object
+ */
+function handlePayments(order, orderNumber) {
+    var result = {};
+
+    if (order.totalNetPrice !== 0.00) {
+        var paymentInstruments = order.paymentInstruments;
+
+        if (paymentInstruments.length === 0) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            result.error = true;
+        }
+
+        if (!result.error) {
+            for (var i = 0; i < paymentInstruments.length; i++) {
+                var paymentInstrument = paymentInstruments[i];
+                var paymentProcessor = PaymentMgr
+                    .getPaymentMethod(paymentInstrument.paymentMethod)
+                    .paymentProcessor;
+                var authorizationResult;
+                if (paymentProcessor === null) {
+                    Transaction.begin();
+                    paymentInstrument.paymentTransaction.setTransactionID(orderNumber);
+                    Transaction.commit();
+                } else {
+                    if (HookMgr.hasHook("app.payment.processor." +
+                            paymentProcessor.ID.toLowerCase())) {
+                        authorizationResult = HookMgr.callHook(
+                            "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
+                            "Authorize",
+                            orderNumber,
+                            paymentInstrument,
+                            paymentProcessor
+                        );
+                    } else {
+                        authorizationResult = HookMgr.callHook(
+                            "app.payment.processor.default",
+                            "Authorize"
+                        );
+                    }
+
+                    if (authorizationResult.error) {
+                        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                        result.error = true;
+                        result.rescode = authorizationResult.rescode;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
 
 /**
  * Updates the email address of the customer associated with the given container
@@ -392,5 +453,6 @@ module.exports = Object.assign(module.superModule, {
     submitOrder: submitOrder,
     getGaiaxOrderData:getGaiaxOrderData,
     sendConfirmationEmail: sendConfirmationEmail,
+    handlePayments: handlePayments,
     redeemAppliedCoupons: redeemAppliedCoupons
 });

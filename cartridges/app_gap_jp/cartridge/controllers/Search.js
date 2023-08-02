@@ -8,6 +8,7 @@ var server = require("server");
 var cache = require("*/cartridge/scripts/middleware/cache");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
+var URLUtils = require("dw/web/URLUtils");
 
 server.extend(module.superModule);
 
@@ -228,8 +229,6 @@ server.replace("UpdateGrid", function (req, res, next) {
 
     next();
 });
-
-var URLUtils = require("dw/web/URLUtils");
 
 function makeCanonical(target) {
     var canonical;

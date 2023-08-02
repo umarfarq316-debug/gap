@@ -3,11 +3,26 @@
 <isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
 <isset name="isHome" value="${(!empty(pdict.isHome) && pdict.isHome) || (pdict.page && pdict.page.ID.includes("homepage"))}" scope="page" />
 <isset name="newsLink" value="${require('*/cartridge/scripts/helpers/preference').getValueFromBrandSpecificJson("newsLink")}" scope="page" />
+<isset name="appDownloadDetails" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("appDownloadDetails")}" scope="page"/>
 
 <header class="${brandHelper.getActiveBrandId()}">
     <isinclude template="/components/header/skipNav" />
-
     <div class="header-banner">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <div class="col-12 header-message-gap d-none">
+                <isif condition="${appDownloadDetails.enableAppDownload}">
+                    <input type="hidden" value="${appDownloadDetails.appDownloadReapperTime}" class="header-banner-time-gap"/>
+                    <isslot id="download-message-header-gap" context="global" description="Display Download App Message for Mobile" />
+                </isif>
+            </div>
+        <iselse/>
+            <div class="col-12 header-message-br d-none">
+                <isif condition="${appDownloadDetails.enableAppDownload}">
+                    <input type="hidden" value="${appDownloadDetails.appDownloadReapperTime}" class="header-banner-time-br"/>
+                    <isslot id="download-message-header-br" context="global" description="Display Download App Message for Mobile" />
+                </isif>
+            </div>
+        </isif>
         <div class="container">
             <div class="row">
                 <div class="col-6 col-lg-auto col-xl-4 order-lg-0 brand-switch-container">
