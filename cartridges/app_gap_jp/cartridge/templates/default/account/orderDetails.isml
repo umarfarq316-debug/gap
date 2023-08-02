@@ -31,6 +31,14 @@
                                     <isprint value="${Resource.msg('link.order.return','order',null)}" encoding="on" />
                                 </a>
                             </div>
+                            <isif condition="${pdict.order.returnDate.length > 0}">
+                                <div class="order-return btn btn-secondary my-3 w-100">
+                                    <a title="${Resource.msg('order.status.return.download.details','order',null)}" class="btn btn-secondary p-0 m-0" aria-label="${Resource.msg('order.status.return.download.details','order',null)}">
+                                        <isprint value="${Resource.msg('order.status.return.download.details','order',null)}" encoding="on" />
+                                    </a>
+                                </div>
+                                <isinclude template="account/order/returnOrderReceipt" />
+                            </isif>
                             <div class="row justify-content-center">
                                 <div class="col-12 col-lg-6">
                                     <div class="row">
@@ -53,6 +61,13 @@
                                     </div>
                                 </div>
                             </div>
+                        <iselseif condition="${pdict.order.returnDate.length > 0}">
+                            <div class="order-return btn btn-secondary my-3 w-100">
+                                <a class="btn btn-secondary p-0 m-0" title="${Resource.msg('order.status.return.download.details','order',null)}" aria-label="${Resource.msg('order.status.return.download.details','order',null)}">
+                                    <isprint value="${Resource.msg('order.status.return.download.details','order',null)}" encoding="on" />
+                                </a>
+                            </div>
+                            <isinclude template="account/order/returnOrderReceipt" />
                         </isif>
                     </div>
                 </isif>

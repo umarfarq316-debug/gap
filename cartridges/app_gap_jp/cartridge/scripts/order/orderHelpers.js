@@ -297,6 +297,12 @@ function preparePackages(orderDetails) {
                     };
                 }
 
+                if (itemDetail.unitStatuses[0].status == "RETURNED") {
+                    item.returnQty = itemDetail.unitStatuses[0].quantity;
+                    item.retrnPrice = lineProduct.pricing.currentPrice * item.returnQty;
+                    item.returnPrice = getFormattedPrice(item.retrnPrice);
+                }
+
                 packageObj.itemSku = lineProduct.skuNumber;
 
                 packages.push(packageObj);
@@ -415,6 +421,50 @@ function getOrderDetails(req) {
         orderModel.shippingAmount = summaryOfCharges.shippingAndHandling ? getFormattedPrice(summaryOfCharges.shippingAndHandling) : Resource.msg("order.free.shipping", "order", "");
         orderModel.totalAmount = getFormattedPrice(summaryOfCharges.total);
         orderModel.returnURL = Resource.msg("order.return.url", "order", "");
+
+        orderModel.linkedOrders = orderDetails.linkedOrders;
+
+        var returnDate = [];
+        var timeStamp;
+        if (orderDetails.itemDetails.length > 0) {
+            for (var i= 0; i < orderDetails.itemDetails.length; i++) {
+                var unitStatuses = orderDetails.itemDetails[i].unitStatuses;
+                if (unitStatuses[0].status == "RETURNED") {
+                    timeStamp = unitStatuses[0].timeStamp;
+                    var cal = new Calendar(new Date(timeStamp));
+                    var formatCal = StringUtils.formatCalendar(cal, "YYYY/MM/dd");
+                    if (returnDate.indexOf(formatCal) === -1) {
+                        timeStamp ? StringUtils.formatCalendar(cal, "YYYY/MM/dd") : "";
+                        returnDate.push(formatCal);
+                    }
+                }
+            }
+        }      
+
+        var returnItemTotalSum  = 0;
+        if (orderModel.shipping[0].packages.length > 0) {
+            for (var k=0; k < orderModel.shipping[0].packages.length; k++) {
+                var itemTotal =  orderModel.shipping[0].packages[k];
+                for (let m = 0; m < itemTotal.items.length; m++) {
+                    var retItemTotal = itemTotal.items[m].retrnPrice;
+                    returnItemTotalSum += retItemTotal;
+                }
+            }           
+        } 
+
+        orderModel.returnDate = returnDate;
+        var returnedSubTotal = returnItemTotalSum;
+        var returnedOrderSubTotal = getFormattedPrice(returnedSubTotal);
+        var taxAmount = returnItemTotalSum * (10/110);
+        var returnedTaxAmount = getFormattedPrice(taxAmount);
+        var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
+            new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
+        ) : "";
+        orderModel.pdfOrderDate = pdfOrderDate;
+        orderModel.returnedOrderSubTotal = returnedOrderSubTotal;
+        orderModel.returnedTaxAmount = returnedTaxAmount;
+        orderModel.returnCharges = orderDetails.returnCharges;
+        orderModel.returnItemTotalSum = getFormattedPrice(returnItemTotalSum);
 
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
