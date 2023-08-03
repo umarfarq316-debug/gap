@@ -283,10 +283,17 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
 
     if (handlePaymentResult.error) {
-        res.json({
-            error: true,
-            errorMessage: Resource.msg("error.technical", "checkout", null)
-        });
+        if (handlePaymentResult.rescode === 400) {
+            res.json({
+                error: true,
+                errorMessage: Resource.msg("error.technical.last4", "checkout", null)
+            });
+        } else {
+            res.json({
+                error: true,
+                errorMessage: Resource.msg("error.technical", "checkout", null)
+            });
+        }      
         return next();
     }
 

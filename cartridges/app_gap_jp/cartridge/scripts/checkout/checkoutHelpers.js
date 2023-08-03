@@ -81,6 +81,7 @@ function handlePayments(req, order, orderNumber) {
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                         result.error = true;
+                        result.rescode = authorizationResult.rescode;
                         break;
                     }
                 }
