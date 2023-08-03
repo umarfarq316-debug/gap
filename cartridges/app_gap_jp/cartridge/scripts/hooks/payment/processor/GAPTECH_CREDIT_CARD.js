@@ -280,7 +280,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode };
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode};
 }
 
 /**
