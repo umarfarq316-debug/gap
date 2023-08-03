@@ -5938,7 +5938,7 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="    ">
+            <attribute-definition attribute-id="addSyntheticheader">
                 <display-name xml:lang="x-default">AddSyntheticheader</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
