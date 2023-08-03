@@ -76,5 +76,8 @@ module.exports = {
         CRM: {
             TRANSACTION_COUNT_MAX: 2
         }
+    },
+    AUTH_RESPONSE_DETAILS: {
+        XSYNTHETIC_STATUS: "XSYNTHETIC"
     }
 };

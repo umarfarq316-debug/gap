@@ -2391,6 +2391,12 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="isSyntheticOrder">
+                <display-name xml:lang="x-default">isSyntheticOrder</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="retryGapTechCustomerNotification">
                 <display-name xml:lang="x-default">Retry Send Order Confirmation Email</display-name>
                 <type>boolean</type>
@@ -2417,6 +2423,7 @@
                 <attribute attribute-id="retryGapTechCustomerNotification"/>
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
+                <attribute attribute-id="isSyntheticOrder"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -5931,6 +5938,25 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="    ">
+                <display-name xml:lang="x-default">AddSyntheticheader</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isExportSyntheticOrder">
+                <display-name xml:lang="x-default">isExportSyntheticOrder</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="user_agent_name">
+                <display-name xml:lang="x-default">user_agent_name</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="akamaiPrefix">
                 <display-name xml:lang="x-default">Akamai URL Prefix</display-name>
                 <type>string</type>
@@ -7123,6 +7149,9 @@
                 <attribute attribute-id="enableQuickBuy"/>
                 <attribute attribute-id="enableSwatch"/>
                 <attribute attribute-id="appDownloadDetails"/>
+                <attribute attribute-id="addSyntheticheader"/>
+                <attribute attribute-id="isExportSyntheticOrder"/>
+                <attribute attribute-id="user_agent_name"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
