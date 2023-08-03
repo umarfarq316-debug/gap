@@ -260,7 +260,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
 
     // Handles payment authorization
-    var handlePaymentResult = COHelpers.handlePayments(order, order.orderNo);
+    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo);
 
     // Handle custom processing post authorization
     var options = {
@@ -283,17 +283,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
 
     if (handlePaymentResult.error) {
-        if (handlePaymentResult.rescode === 400) {
-            res.json({
-                error: true,
-                errorMessage: Resource.msg("error.technical.last4", "checkout", null)
-            });
-        } else {
-            res.json({
-                error: true,
-                errorMessage: Resource.msg("error.technical", "checkout", null)
-            });
-        }      
+        res.json({
+            error: true,
+            errorMessage: Resource.msg("error.technical", "checkout", null)
+        });
         return next();
     }
 

@@ -7,8 +7,8 @@ var BasketMgr = require("dw/order/BasketMgr");
 var Transaction = require("dw/system/Transaction");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
-var PaymentMgr = require('dw/order/PaymentMgr');
-var HookMgr = require('dw/system/HookMgr');
+var PaymentMgr = require("dw/order/PaymentMgr");
+var HookMgr = require("dw/system/HookMgr");
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
@@ -22,8 +22,25 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(order, orderNumber) {
+function handlePayments(req, order, orderNumber) {
     var result = {};
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var addSyntheticHeader = preferences.getValue("addSyntheticheader");
+    if (addSyntheticHeader) {
+        var user_agent = req.httpHeaders["user-agent"];
+        var user_agent_name = preferences.getValue("user_agent_name");
+        Transaction.wrap(function () {
+            if (user_agent === user_agent_name) { 
+                order.custom.isSyntheticOrder = true;
+            } else {
+                order.custom.isSyntheticOrder = false;
+            }
+        });
+    } else {
+        Transaction.wrap(function () {
+            order.custom.isSyntheticOrder = false;
+        });
+    }
 
     if (order.totalNetPrice !== 0.00) {
         var paymentInstruments = order.paymentInstruments;
@@ -64,7 +81,6 @@ function handlePayments(order, orderNumber) {
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                         result.error = true;
-                        result.rescode = authorizationResult.rescode;
                         break;
                     }
                 }
@@ -238,10 +254,13 @@ function submitOrder(order) {
     // OMS API Call begins
     try {
         var OrderManager = require("*/cartridge/scripts/helpers/OrderManager");
-        var OMSOrder = new OrderManager(order);
-
-        // creates new order in OMS
-        OMSPlaceOrderResult = OMSOrder.placeOrder();
+        var preferences = require("*/cartridge/scripts/helpers/preference");
+        var isExportSyntheticOrder = preferences.getValue("isExportSyntheticOrder");
+        if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
+            var OMSOrder = new OrderManager(order);
+            // creates new order in OMS
+            OMSPlaceOrderResult = OMSOrder.placeOrder();
+        }
 
     } catch (error) {
         Logger.error(error.message + ": " + error.stack);
@@ -453,6 +472,6 @@ module.exports = Object.assign(module.superModule, {
     submitOrder: submitOrder,
     getGaiaxOrderData:getGaiaxOrderData,
     sendConfirmationEmail: sendConfirmationEmail,
-    handlePayments: handlePayments,
-    redeemAppliedCoupons: redeemAppliedCoupons
+    redeemAppliedCoupons: redeemAppliedCoupons,
+    handlePayments: handlePayments
 });

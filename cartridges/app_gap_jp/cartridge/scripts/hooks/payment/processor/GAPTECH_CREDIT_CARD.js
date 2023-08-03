@@ -212,7 +212,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     var serverErrors = [];
     var fieldErrors = {};
     var error = false;
-    var rescode = '';
 
     var OrderMgr = require("dw/order/OrderMgr");
     var order = OrderMgr.getOrder(orderNumber);
@@ -235,8 +234,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
 
         if (ccAuthResponse.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
-            error = true;
-            rescode = ccAuthResponse.responseCode;
             checkFraudResult = true;
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
@@ -250,6 +247,9 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
             //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status.
             checkFraudResult = true;
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline) {
+            //Do not fraud validation when Authorization is Soft Decline.
+            checkFraudResult = false;
+        } else if (ccAuthResBody && ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 && ccAuthResBody.authorizations[0].status === Enums.AUTH_RESPONSE_DETAILS.XSYNTHETIC_STATUS) {
             //Do not fraud validation when Authorization is Soft Decline.
             checkFraudResult = false;
         } else {
@@ -277,7 +277,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode};
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error };
 }
 
 /**

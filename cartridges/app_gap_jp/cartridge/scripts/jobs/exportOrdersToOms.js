@@ -31,10 +31,14 @@ function exportOrders(params) {
         Logger.info("Export orders job started. Order count - {0}", orderIterator.count);
         while (orderIterator.hasNext() && count < orderProcessLimit) {
             order = orderIterator.next();
-            processOrdersForExport(order);
-            count++;
-            if (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED) {
-                successExportCount = successExportCount + 1;
+            var preferences = require("*/cartridge/scripts/helpers/preference");
+            var isExportSyntheticOrder = preferences.getValue("isExportSyntheticOrder");
+            if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
+                processOrdersForExport(order);
+                count++;
+                if (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED) {
+                    successExportCount = successExportCount + 1;
+                }
             }
         }
         Logger.info("Export order job, processed order count - {0}, successfuly exported order count {1}", count, successExportCount);
