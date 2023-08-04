@@ -1,6 +1,6 @@
 <isloop items="${pdict.order.linkedOrders}" var="linkedOrders" status="loopstatus">
     <isloop items="${pdict.order.returnDate}" var="returnDate" status="loopstatus">
-        <div class="totalpagePdf" id="totalpagePdf">
+        <div class="totalpagePdf d-none" id="totalpagePdf">
             <div class="header-order-statement text-right">
                 <isprint value="${Resource.msg("returned.order.statemant", "order", null)}" encoding="off" />
             </div>
