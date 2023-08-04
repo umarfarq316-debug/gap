@@ -1,6 +1,6 @@
 <isloop items="${pdict.order.linkedOrders}" var="linkedOrders" status="loopstatus">
     <isloop items="${pdict.order.returnDate}" var="returnDate" status="loopstatus">
-        <div class="totalpagePdf d-none" id="totalpagePdf">
+        <div class="totalpagePdf" id="totalpagePdf">
             <div class="header-order-statement text-right">
                 <isprint value="${Resource.msg("returned.order.statemant", "order", null)}" encoding="off" />
             </div>
@@ -76,84 +76,96 @@
                 <isloop items="${pdict.order.shipping}" var="shippingModel">
                     <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
                         <isif condition="${package.status == "返品済み"}">
-                            <tr>
-                                <isif condition="${package.itemSku}">
-                                    <td class="product-sku">
-                                        <span>
-                                            <isprint value="${package.itemSku}" encoding="on" />
-                                        </span>
-                                    </td>
-                                </isif>
+                            <isloop items="${pdict.order.itemDetails}" var="itemDetails" status="loopstatus">
+                                <isloop items="${itemDetails.unitStatuses}" var="unitStatuses" status="loopstatus">
+                                    <isif condition="${(unitStatuses.returnOrderId == linkedOrders.orderNumber) && (itemDetails.product.skuNumber == package.itemSku)}">
+                                        <tr>
+                                            <isif condition="${package.itemSku}">
+                                                <td class="product-sku">
+                                                    <span>
+                                                        <isprint value="${package.itemSku}" encoding="on" />
+                                                    </span>
+                                                </td>
+                                            </isif>
 
-                                <isloop items="${package.items}" var="item" status="loopstatus">
-                                    <td class="product-description">
-                                        <isprint value="${item.name}" encoding="on" />
-                                    </td>
-                                    <isif condition="${item.color}">
-                                        <td class="product-color">
-                                            <span>
-                                                <isprint value="${item.color}" encoding="on" />
-                                            </span>
-                                        </td>
+                                            <isloop items="${package.items}" var="item" status="loopstatus">
+                                                <td class="product-description">
+                                                    <isprint value="${item.name}" encoding="on" />
+                                                </td>
+                                                <isif condition="${item.color}">
+                                                    <td class="product-color">
+                                                        <span>
+                                                            <isprint value="${item.color}" encoding="on" />
+                                                        </span>
+                                                    </td>
+                                                </isif>
+
+                                                <isif condition="${item.size}">
+                                                    <td class="product-size">
+                                                        <span>
+                                                            <isprint value="${item.size}" encoding="on" />
+                                                        </span>
+                                                    </td>
+                                                </isif>
+
+                                                <td class="product-quantity">
+                                                    <span class="attribute-value">
+                                                        <isprint value="${item.returnQty.toFixed()}" encoding="on" />
+                                                    </span>
+                                                </td>
+
+                                                <td class="product-return-price">
+                                                    <span class="attribute-value">
+                                                        -<isprint value="${item.returnPrice}" encoding="on" />
+                                                    </span>
+                                                </td>
+                                            </isloop>
+                                        </tr>
                                     </isif>
-
-                                    <isif condition="${item.size}">
-                                        <td class="product-size">
-                                            <span>
-                                                <isprint value="${item.size}" encoding="on" />
-                                            </span>
-                                        </td>
-                                    </isif>
-
-                                    <td class="product-quantity">
-                                        <span class="attribute-value">
-                                            <isprint value="${item.returnQty.toFixed()}" encoding="on" />
-                                        </span>
-                                    </td>
-
-                                    <td class="product-return-price">
-                                        <span class="attribute-value">
-                                            -<isprint value="${item.returnPrice}" encoding="on" />
-                                        </span>
-                                    </td>
                                 </isloop>
-                            </tr>
+                            </isloop>
                         </isif>
                     </isloop>
                 </isloop>
             </table>
-            <div class="amount-details text-right">
-                <div class="returned-order-total">
-                    <isprint value="${Resource.msg("returned.order.total", "order", null)}" encoding="off" />
-                    <isprint value="${pdict.order.returnItemTotalSum}" />
-                    <div>
-                        <isprint value="${Resource.msg("returned.order.shipping.fee", "order", null)}" encoding="off" />
-                        <isprint value="${}" />
-                    </div>
-                    <div>
-                        <isprint value="${Resource.msg("returned.order.sub.total", "order", null)}" encoding="off" />
-                        -<isprint value="${pdict.order.returnedOrderSubTotal}" />
-                    </div>
 
-                    <div>
-                        <isprint value="${Resource.msg("returned.order.eligible.total", "order", null)}" encoding="off" />
-                        -<isprint value="${pdict.order.returnedOrderSubTotal}" />
-                    </div>
+            <isloop items="${pdict.order.itemPrice.keySet()}" var="key" status="loopstatus">
+                <isif condition="${linkedOrders.orderNumber == key}">
+                    <isset name="value" value="${pdict.order.itemPrice.get(key)}" scope="page" />
+                    <div class="amount-details text-right">
+                        <div class="returned-order-total">
+                            <isprint value="${Resource.msg("returned.order.total", "order", null)}" encoding="off" />
+                            <isprint value="${value[0].returnedSubTotal}" />
+                            <div>
+                                <isprint value="${Resource.msg("returned.order.shipping.fee", "order", null)}" encoding="off" />
+                                <isprint value="${}" />
+                            </div>
+                            <div>
+                                <isprint value="${Resource.msg("returned.order.sub.total", "order", null)}" encoding="off" />
+                                -<isprint value="${value[0].returnedOrderSubTotal}" />
+                            </div>
 
-                    <div>
-                        (<isprint value="${Resource.msg("returned.order.tax.amount", "order", null)}" encoding="off" />
-                        -<isprint value="${pdict.order.returnedTaxAmount}" />)
-                    </div>
+                            <div>
+                                <isprint value="${Resource.msg("returned.order.eligible.total", "order", null)}" encoding="off" />
+                                -<isprint value="${value[0].returnedOrderSubTotal}" />
+                            </div>
 
-                    <div>
-                        <isprint value="${Resource.msg("returned.order.total", "order", null)}" encoding="off" />
-                        -<isprint value="${pdict.order.returnedOrderSubTotal}" />
+                            <div>
+                                (<isprint value="${Resource.msg("returned.order.tax.amount", "order", null)}" encoding="off" />
+                                -<isprint value="${value[0].taxAmount}" />)
+                            </div>
+
+                            <div>
+                                <isprint value="${Resource.msg("returned.order.total", "order", null)}" encoding="off" />
+                                -<isprint value="${value[0].returnedOrderSubTotal}" />
+                            </div>
+                        </div>
+                        <div class="footer-receipt-message text-center my-5">
+                            <isprint value="${Resource.msg("footer.receipt.message", "order", null)}" encoding="off" />
+                        </div>
                     </div>
-                </div>
-                <div class="footer-receipt-message text-center my-5">
-                    <isprint value="${Resource.msg("footer.receipt.message", "order", null)}" encoding="off" />
-                </div>
-            </div>
+                </isif>
+            </isloop>
         </div>
     </isloop>
 </isloop>
