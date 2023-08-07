@@ -15,6 +15,8 @@ function exportOrders(params) {
         var OrderMgr = require("dw/order/OrderMgr");
         var Site = require("dw/system/Site");
         var Calendar = require("dw/util/Calendar");
+        var preferences = require("*/cartridge/scripts/helpers/preference");
+        var isExportSyntheticOrder = preferences.getValue("isExportSyntheticOrder");
         var successExportCount = 0;
 
         var orderProcessLimit = params.orderProcessLimit || 1000; //limits the number of orders that can be procressed in a single job run. By default it can process 1000 orders.
@@ -31,10 +33,12 @@ function exportOrders(params) {
         Logger.info("Export orders job started. Order count - {0}", orderIterator.count);
         while (orderIterator.hasNext() && count < orderProcessLimit) {
             order = orderIterator.next();
-            processOrdersForExport(order);
-            count++;
-            if (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED) {
-                successExportCount = successExportCount + 1;
+            if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
+                processOrdersForExport(order);
+                count++;
+                if (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED) {
+                    successExportCount = successExportCount + 1;
+                }
             }
         }
         Logger.info("Export order job, processed order count - {0}, successfuly exported order count {1}", count, successExportCount);

@@ -4,6 +4,7 @@ var server = require("server");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
+var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 
 server.extend(module.superModule);
 
@@ -86,6 +87,13 @@ server.append("Show", function (req, res, next) {
     });
 
     res.setViewData(viewData);
+    next();
+});
+
+/**
+ * @param {middleware} - csrfProtection.validateAjaxRequest
+ */
+server.prepend("AddProduct", csrfProtection.validateAjaxRequest, function (req, res, next) {
     next();
 });
 
