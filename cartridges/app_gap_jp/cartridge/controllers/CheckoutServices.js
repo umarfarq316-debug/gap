@@ -260,7 +260,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
 
     // Handles payment authorization
-    var handlePaymentResult = COHelpers.handlePayments(order, order.orderNo);
+    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo);
 
     // Handle custom processing post authorization
     var options = {

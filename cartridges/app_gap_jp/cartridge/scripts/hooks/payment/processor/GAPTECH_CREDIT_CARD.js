@@ -252,6 +252,9 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         } else if (ccAuthResBody && ccAuthResBody.header && ccAuthResBody.header.result && ccAuthResBody.header.result === Enums.AUTH_RESPONSE_CODE.SoftDecline) {
             //Do not fraud validation when Authorization is Soft Decline.
             checkFraudResult = false;
+        } else if (ccAuthResBody && ccAuthResBody.authorizations && ccAuthResBody.authorizations.length > 0 && ccAuthResBody.authorizations[0].status === Enums.AUTH_RESPONSE_DETAILS.XSYNTHETIC_STATUS) {
+            //Do not fraud validation when Authorization is Soft Decline.
+            checkFraudResult = false;
         } else {
             error = true;
             Logger.error("No authorizations object found in authorization response for order - {0}", orderNumber);

@@ -40,7 +40,9 @@ function getPaymentApiAttributes(order) {
  */
 function getDeviceType() {
     var deviceType = "desktop", httpUserAgent = request.httpUserAgent;
-
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var user_agent_name = preferences.getValue("user_agent_name");
+    var addSyntheticHeader = preferences.getValue("addSyntheticheader");
     if (!httpUserAgent) {
         return "";
     }
@@ -50,6 +52,8 @@ function getDeviceType() {
         deviceType = "mobile";
     } else if (httpUserAgent.indexOf("iPad") > -1) {
         deviceType = "tablet";
+    } else if (httpUserAgent.indexOf(user_agent_name) > -1 && addSyntheticHeader) {
+        deviceType = user_agent_name;
     }
 
     return deviceType;

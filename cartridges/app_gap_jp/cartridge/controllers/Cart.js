@@ -1,6 +1,7 @@
 "use strict";
 
 var server = require("server");
+var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 
 server.extend(module.superModule);
 
@@ -279,6 +280,13 @@ server.prepend("RemoveProductLineItem", function (req, res, next) {
     }
 
     return next();
+});
+
+/**
+ * @param {middleware} - csrfProtection.validateAjaxRequest
+ */
+server.prepend("AddProduct", csrfProtection.validateAjaxRequest, function (req, res, next) {
+    next();
 });
 
 /**
