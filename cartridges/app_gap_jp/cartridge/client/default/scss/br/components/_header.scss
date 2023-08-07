@@ -118,15 +118,49 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 
     .navbar-header {
-        border: solid 0.1rem $bright-gray;
-
+        background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
+        transition: all 0.2s ease 0s;
+        
         .header-logo {
             img.light {
-                display: none;
+                display: block;
             }
 
             img.dark {
-                display: block;
+                display: none;
+            }
+        }
+
+        .main-menu {
+            .main-nav-link {
+                .nav-link {
+                    @include media-breakpoint-up(lg) {
+                        color: $white;
+                    }
+                }
+            }
+        }
+
+        &:hover {
+            background: $light-gray; 
+            .header-logo {
+                img.light {
+                    display: none;
+                }
+    
+                img.dark {
+                    display: block;
+                }
+            }
+    
+            .main-menu {
+                .main-nav-link {
+                    .nav-link {
+                        @include media-breakpoint-up(lg) {
+                            color: $black;
+                        }
+                    }
+                }
             }
         }
 
@@ -139,20 +173,33 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         color: $menu-link-color;
 
         .navbar-header {
-            background: $white;
+            background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
             margin-top: 0;
             position: fixed;
             top: 0;
             width: 100%;
             z-index: 9;
 
-            .header-logo {
-                img.light {
-                    display: none;
+            &:hover {
+                background: $light-gray;
+                .header-logo {
+                    img.light {
+                        display: none;
+                    }
+    
+                    img.dark {
+                        display: block;
+                    }
                 }
-
-                img.dark {
-                    display: block;
+    
+                .main-menu {
+                    .main-nav-link {
+                        .nav-link {
+                            @include media-breakpoint-up(lg) {
+                                color: $black;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -191,6 +238,54 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
                 .dropdown-item {
                     color: $ivory;
+                }
+            }
+        }
+    }
+}
+
+.PDP-page {
+    header {
+        .navbar-header{
+            background: $light-gray;
+            .header-logo {
+                img.light {
+                    display: none;
+                }
+    
+                img.dark {
+                    display: block;
+                }
+            }
+    
+            .main-menu {
+                .main-nav-link {
+                    .nav-link {
+                        @include media-breakpoint-up(lg) {
+                            color: $black;
+                        }
+                    }
+                }
+            }
+        }
+        &.fixed {
+            .header-logo {
+                img.light {
+                    display: block;
+                }
+    
+                img.dark {
+                    display: none;
+                }
+            }
+    
+            .main-menu {
+                .main-nav-link {
+                    .nav-link {
+                        @include media-breakpoint-up(lg) {
+                            color: $white;
+                        }
+                    }
                 }
             }
         }
