@@ -128,12 +128,8 @@ function updateCreditCard(addressId, creditCardObj, creditCardID) {
 function removeCreditCard(uuid, addressId) {
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CC_SAVE_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
-
-        var serviceProfileHeaders = serviceHelper.getProfileServiceHeaders(APIConstants.CC_SAVE_SERVICE);
-        headers["X-Profile-Api-Version"] = serviceProfileHeaders["X-Profile-Api-Version"];
-        headers["X-App-Name"] = serviceProfileHeaders["X-App-Name"];
 
         // Check if any of below info missing or not valid and prevents the HTTP call to GAP profile credit card service.
         //  1. HTTP headers
