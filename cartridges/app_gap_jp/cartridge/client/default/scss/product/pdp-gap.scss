@@ -21,6 +21,7 @@
         @include media-breakpoint-up(lg) {
             overflow-y: hidden;
             max-height: 870px;
+            overflow-x: hidden;
         }
     }
 
