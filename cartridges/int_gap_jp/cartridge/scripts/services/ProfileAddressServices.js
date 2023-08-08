@@ -190,8 +190,9 @@ function deleteAddress(addressId) {
 
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.ADDRESS_DELETE_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.ADDRESS_DELETE_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
+
 
         if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
