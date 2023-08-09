@@ -199,3 +199,12 @@
 .scrollable-menu {
     display: none;
 }
+
+.menu-toggleable-left {
+    @include media-breakpoint-down($breakpoint-name) {
+        .bg-inverse {
+            background-color: $light-gray !important;
+            color: $black;
+        }
+    }
+}

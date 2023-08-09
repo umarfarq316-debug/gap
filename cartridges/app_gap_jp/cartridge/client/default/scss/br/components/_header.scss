@@ -554,8 +554,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             margin-right: rem-calc(-100);
 
             @include media-breakpoint-down(lg) {
-                top: rem-calc(57);
+                top: rem-calc(72);
                 margin-right: 0;
+                border-top: 1px solid $black;
             }
 
             .suggestions {
