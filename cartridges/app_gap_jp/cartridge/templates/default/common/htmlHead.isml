@@ -92,4 +92,4 @@ ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
     </script>
     <script async src="${URLUtils.staticURL('/js/NewRelic.js')}" type="text/javascript"></script>
 </isif>
-<isinclude template="threatMatrixHeader" sf-toolkit="on" />
+<isinclude template="threatMatrixHeader" />
