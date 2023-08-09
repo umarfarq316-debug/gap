@@ -1,0 +1,26 @@
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/checkout.js");
+</isscript>
+<isset name="pageID" value="" scope="page" />
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+<isset name="orgID" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.threatMatrixOrgId : ""}" scope="page" />
+<isset name="metrixUrlPref" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.onlineMertixPrefix : ""}" scope="page" />
+<isset name="sessionID" value="${session.sessionID}" scope="page" />
+<isif condition="${pdict.action == 'Login-Show' && pdict.navTabValue == 'register'}">
+    <isset name="pageID" value="registerpage" scope="page" />
+<iselseif condition="${pdict.action == 'Login-Show'}">
+    <isset name="pageID" value="loginpage" scope="page" />
+<iselseif condition="${pdict.action == 'Account-Show'}" >
+    <isset name="pageID" value="myaccountpage" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'payment'}">
+    <isset name="pageID" value="paymentpage" scope="page" />
+</isif>
+
+<div class="iframe-update">
+    <isif condition="${pageID !== ""}">
+        <noscript>
+            <iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="${metrixUrlPref}tags?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="ifrCurrPageId" data-src="${metrixUrlPref}tags?" data-orgid="${orgID}" data-sessionid="${sessionID}"></iframe>
+        </noscript>
+    </isif>
+</div>
