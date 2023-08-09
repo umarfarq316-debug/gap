@@ -14,11 +14,5 @@
 </isif>
 
 <isif condition="${pageID !== ""}">
-    <script src="${metrixUrlPref}tags.js?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="currPageId" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
+    <script src="${metrixUrlPref}tags.js?org_id=${orgID}&session_id=${sessionID}&pageid=${pageID}" id="currPageId" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
 </isif>
-
-<script>
-    function tmx_profiling_complete(session_id) {
-        console.log("tmx_profiling_complete called with session_id "+session_id);
-    }
-</script>
