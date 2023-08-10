@@ -1,5 +1,6 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
+<isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 
 <isdecorate template="common/layout/page">
 
@@ -149,6 +150,9 @@
 
             <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
                 <isinclude template="gaiax/gaiax"/>
+            </isif>
+            <isif condition="${!brandHelper.isGAPBrand() && pixleeConfiguration && pixleeConfiguration.pdpWidgetEnable}">
+                <isinclude template="pixlee/pixleeWidget"/>
             </isif>
             <div class="recommendations mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">

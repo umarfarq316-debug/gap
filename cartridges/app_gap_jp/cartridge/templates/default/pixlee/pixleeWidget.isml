@@ -1,0 +1,12 @@
+<div id="pixlee_container"></div>
+<script type="text/javascript">
+window.PixleeAsyncInit = function() {
+    Pixlee.init({apiKey:"${pixleeConfiguration.apiKey}"});
+    Pixlee.addProductWidget(
+        {accountId:"${pixleeConfiguration.accountId}",
+        widgetId:"${pixleeConfiguration.widgetId}",
+        skuId:"${product.id}",
+        setMetaTags:true});
+};
+</script>
+<script src="${pixleeConfiguration.scriptUrl}"></script>
