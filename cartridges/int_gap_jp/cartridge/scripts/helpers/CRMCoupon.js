@@ -2,12 +2,14 @@
 
 // dw scripts
 var Resource = require("dw/web/Resource");
+var StringUtils = require("dw/util/StringUtils");
 var BasketMgr = require("dw/order/BasketMgr");
 var Logger = require("dw/system/Logger").getLogger("GapTech", "CRMProfile");
 
 // script modules
 var Enum = require("*/cartridge/scripts/helpers/enum");
 var urlHelper = require("*/cartridge/scripts/helpers/url");
+var CalndarUtil = require("*/cartridge/scripts/util/calendarUtil");
 
 var cache = {
     basket: BasketMgr.getCurrentOrNewBasket(),
@@ -106,9 +108,12 @@ CRMCoupon.prototype.init = function () {
             ? activeBrand : Enum.Brand.NAMESPACE[coupon.availableBrands[0]];
         this.applicableOnCurrentBasket = applicableBrands.indexOf(this.brandID) != -1;
 
-        this.active = new Date(coupon.availableEndAt) > new Date();
+        var currentSiteCalendar = CalndarUtil.convertUTCDateToSiteCalendar(new Date());
+        var availableEndAtCalendar = CalndarUtil.convertUTCDateToSiteCalendar(new Date(coupon.availableEndAt));
+
+        this.active = currentSiteCalendar.before(availableEndAtCalendar);
         this.redeemed = !empty(coupon.availableCount) && coupon.availableCount == 0;
-        this.expiryDate = coupon.availableEndAt.split("T")[0].replace(/-/g, "/");
+        this.expiryDate = StringUtils.formatCalendar(availableEndAtCalendar, "yyyy/MM/dd");
         this.multiCoupon = (empty(coupon.availableCount) || coupon.availableCount == null);
         this.hybrid = hasOnlineCoupon && availableStoreTypes.length > 1;
         this.inStore = !hasOnlineCoupon && availableStoreTypes.length > 0;
