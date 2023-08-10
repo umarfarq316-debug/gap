@@ -32,7 +32,7 @@
                                 </a>
                             </div>
                             <isif condition="${pdict.order.returnDate.length > 0}">
-                                <div class="order-return btn btn-secondary my-3 w-100">
+                                <div class="order-return btn btn-secondary my-3 w-100" id="generate-pdf">
                                     <a title="${Resource.msg('order.status.return.download.details','order',null)}" class="btn btn-secondary p-0 m-0" aria-label="${Resource.msg('order.status.return.download.details','order',null)}">
                                         <isprint value="${Resource.msg('order.status.return.download.details','order',null)}" encoding="on" />
                                     </a>
