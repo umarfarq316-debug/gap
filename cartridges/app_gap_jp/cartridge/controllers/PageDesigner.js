@@ -47,11 +47,11 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
     next();
 });
 
-server.get("ThreadMatrix", function (req, res, next) {
+server.get("ThreatMatrix", function (req, res, next) {
     var context = {};
     context.action = "Home-Show";
 
-    res.render("threadMatrix", context);
+    res.render("threatMatrix", context);
     next();
 });
 
