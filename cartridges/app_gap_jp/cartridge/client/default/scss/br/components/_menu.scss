@@ -180,6 +180,9 @@
     .dropdown-toggle {
         background: transparent;
     }
+    .dropdown-menu-inner .dropdown-item {
+        background-color: $light-gray;
+    }
 }
 
 .static-links {
@@ -203,7 +206,7 @@
 .menu-toggleable-left {
     @include media-breakpoint-down($breakpoint-name) {
         .bg-inverse {
-            background-color: $light-gray !important;
+            background-color: $smoke-white !important;
             color: $black;
         }
     }

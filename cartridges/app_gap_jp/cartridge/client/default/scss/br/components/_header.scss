@@ -493,6 +493,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .navbar-nav {
             justify-content: center;
 
+            @include media-breakpoint-down(md) { 
+                background-color: $light-gray;
+            }
+
             .nav-link {
                 padding: rem-calc(12) rem-calc(32);
                 font-size: rem-calc(16);
