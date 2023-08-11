@@ -87,24 +87,33 @@ var address = require("../components/address");
         }
 
         function updateThreatMatrix() {
-            var url = $("#currPageId").data("src");
+            var url = $("#ifrCurrPageIdbilling").data("src");
             var currStage = window.location.search;
             if (currStage.length && currStage.indexOf("stage") >= 0) {
                 currStage = window.location.search.split("=")[1];
             }                            
-            url += "org_id=" + $("#currPageId").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#currPageId").data("sessionid");
-            $("#currPageId").attr("src", url);
+            url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
+            var threatscriptElement = document.createElement("script");
+            threatscriptElement.type = "application/javascript";
+            threatscriptElement.src = url;
+            threatscriptElement.id = "threatscript";
+            document.head.appendChild(threatscriptElement);
         }
 
         function updateThreatMatrixIframe() {
-            var url = $("#ifrCurrPageId").data("src");
+            var url = $("#ifrCurrPageIdbilling").data("src");
             var currStage = window.location.search;
             if (currStage.length && currStage.indexOf("stage") >= 0) {
                 currStage = window.location.search.split("=")[1];
             }                            
-            url += "org_id=" + $("#ifrCurrPageId").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageId").data("sessionid");
-            $(".iframe-update").find("#ifrCurrPageId").remove();
-            $(".iframe-update").append('<iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="url" ></iframe>');
+            url += "?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
+            $(".iframe-update").append("<noscript><iframe style='width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;' src='"+ url +"' id='noframe'></iframe></noscript>");
+            $(".iframe-update").children().append("<script>function tmx_profiling_complete(session_id) {console.log('tmx_profiling_complete called with session_id '+session_id);}</script>");
+        }
+
+        function removeThreatMatrix() {
+            $("#threatscript").remove();
+            $(".iframe-update").children().remove();
         }
         //
         // Local member methods of the Checkout plugin
@@ -142,8 +151,6 @@ var address = require("../components/address");
                             } else {
                                 customerHelpers.methods.customerFormResponse(defer, data);
                             }
-                            updateThreatMatrix();
-                            updateThreatMatrixIframe();
                         },
                         error: function (err) {
                             if (err.responseJSON && err.responseJSON.redirectUrl) {
@@ -420,8 +427,7 @@ var address = require("../components/address");
                                     scrollAnimate();
                                     defer.resolve(data);
                                 }
-                                updateThreatMatrix();
-                                updateThreatMatrixIframe();
+                                removeThreatMatrix();
                             },
                             error: function (err) {
                                 // enable the next:Place Order button here
@@ -480,8 +486,6 @@ var address = require("../components/address");
                                 redirect.submit();
                                 defer.resolve(data);
                             }
-                            updateThreatMatrix();
-                            updateThreatMatrixIframe();
                         },
                         error: function () {
                             // enable the placeOrder button here
@@ -580,20 +584,21 @@ var address = require("../components/address");
                 $(".customer-summary .edit-button", plugin).on("click", function () {
                     members.gotoStage("customer");
                     updateThreatMatrix();
+                    updateThreatMatrixIframe();
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
                     if (!$("#checkout-main").hasClass("multi-ship")) {
                         $("body").trigger("shipping:selectSingleShipping");
                     }
-
+                    removeThreatMatrix();
                     members.gotoStage("shipping");
-                    updateThreatMatrix();
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
                     members.gotoStage("payment");
                     updateThreatMatrix();
+                    updateThreatMatrixIframe();
                 });
 
                 //
@@ -698,6 +703,10 @@ var address = require("../components/address");
                     // move state back
                     members.currentStage--;
                     updateUrl(members.currentStage);
+
+                    if (checkoutStages[members.currentStage] === "shipping") {
+                        removeThreatMatrix();
+                    }
 
                     if (checkoutStages[members.currentStage] === "shipping" && $(".shipping-address-block") && !$(".shipping-address-block").hasClass("d-none")) {
                         $(".js-address-validate").removeClass("d-none");

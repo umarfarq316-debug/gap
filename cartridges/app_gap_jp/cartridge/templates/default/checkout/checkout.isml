@@ -213,5 +213,9 @@
         </div>
     </div>
     <isinclude template="checkout/shipping/shippingAddressTemplate" />
-
+    <isset name="pageID" value="" scope="page" />
+    <isset name="orgID" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.threatMatrixOrgId : ""}" scope="page" />
+    <isset name="sessionID" value="${session.sessionID}" scope="page" />
+    <isset name="metrixUrlPref" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.onlineMertixPrefix : ""}" scope="page" />
+    <input type="hidden" id="ifrCurrPageIdbilling" value="" data-src="${metrixUrlPref}tags" data-orgid="${orgID}" data-sessionid="${sessionID}" />
 </isdecorate>
