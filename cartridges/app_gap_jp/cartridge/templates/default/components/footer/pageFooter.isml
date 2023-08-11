@@ -75,7 +75,7 @@
             "title", request.pageMetaData.title,
             "pagecontexttype", ("pageContext" in this && !empty(pageContext)) ? "" + pageContext.type : null,
             "pagecontexttitle", ("pageContext" in this && !empty(pageContext)) ? "" + pageContext.title : null,
-            "searchterm", request.httpParameterMap.q.stringValue,
+            "searchterm", request.httpParameterMap.q.stringValue ? StringUtils.encodeString(request.httpParameterMap.q.stringValue, StringUtils.ENCODE_TYPE_HTML) : "",
             "searchresultscount", (!empty(pdict.productSearch) ? "" + pdict.productSearch.count : null),
             "productid", (!empty(pdict.product) && !empty(pdict.product.id) ? "" + pdict.product.id : null),
             "pagecgid", !empty(pageCategoryID) ? StringUtils.encodeString(pageCategoryID, StringUtils.ENCODE_TYPE_HTML) : "",

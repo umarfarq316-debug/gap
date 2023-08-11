@@ -885,6 +885,42 @@
             </run-once>
         </triggers>
     </job>
+    <job job-id="Redeem_Coupons" priority="0">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="RetryCRMCouponRedemption" type="custom.RedeemCoupons" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="maxAge">30</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2023-02-01Z</date-from>
+                    <start-time>02:10:43.000Z</start-time>
+                    <interval>2m</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Sunday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
 
     <job job-id="updateEmail" priority="0">
         <description/>
@@ -910,6 +946,37 @@
             <run-once enabled="false">
                 <date>2023-02-07Z</date>
                 <time>12:51:20.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="EXPORT_CRM_COUPONS" priority="0">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="EXPORT_CRM_COUPONS" type="ExportCoupons" enforce-restart="false">
+                <description>Generate SFCC coupon export file for CRM system</description>
+                <parameters>
+                    <parameter name="FileNamePrefix">coupons/CRM_Coupons</parameter>
+                    <parameter name="OverwriteExportFile">true</parameter>
+                </parameters>
+                <rules>
+                    <on-exit status="ERROR">
+                        <stop-job/>
+                    </on-exit>
+                </rules>
+            </step>
+        </flow>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-once enabled="false">
+                <date>2023-02-28Z</date>
+                <time>11:21:00.000Z</time>
             </run-once>
         </triggers>
     </job>

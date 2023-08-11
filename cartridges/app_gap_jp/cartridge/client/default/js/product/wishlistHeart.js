@@ -21,8 +21,10 @@ function displayMessageAndChangeIcon(data) {
         );
     }
 
-    $(".add-to-wishlist-messages")
-        .append("<div class='add-to-wishlist-alert text-center " + status + "'>" + data.msg + "</div>");
+    if (data.msg) {
+        $(".add-to-wishlist-messages")
+            .append("<div class='add-to-wishlist-alert text-center " + status + "'>" + data.msg + "</div>");
+    }
 
     setTimeout(function () {
         $(".add-to-wishlist-messages").remove();
@@ -69,6 +71,8 @@ module.exports = {
             var optionVal = $(this).closest(".product-detail").find(".options-select option:selected").attr("data-value-id");
             optionId = optionId || null;
             optionVal = optionVal || null;
+            var tokenValue = $(".api-true.tracking-consent").attr("data-token");
+
             if (!url || !pid) {
                 return;
             }
@@ -81,7 +85,8 @@ module.exports = {
                 data: {
                     pid: pid,
                     optionId: optionId,
-                    optionVal: optionVal
+                    optionVal: optionVal,
+                    csrf_token: tokenValue
                 },
                 success: function (data) {
                     if (data.redirectUrl && $(".quick-view-wishlist").length > 0) {
@@ -92,6 +97,9 @@ module.exports = {
                     addProductToWishlistData(pid);       
                 },
                 error: function (err) {
+                    if (err.responseJSON) {
+                        window.location.href = err.responseJSON.redirectUrl;
+                    }
                     displayMessageAndChangeIcon(err);
                 }
             });

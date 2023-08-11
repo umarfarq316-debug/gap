@@ -44,7 +44,11 @@ module.exports = {
     },
     Brand: {
         BRAND_CODE_DEFAULT: "GP",
-        MARKET_CODE_DEFAULT: "JP"
+        MARKET_CODE_DEFAULT: "JP",
+        NAMESPACE: {
+            "GAP": "GAP",
+            "BANANA REPUBLIC": "BR"
+        }
     },
     AUTH_RESPONSE_CODE: {
         Success: "SUCCESS",
@@ -68,6 +72,12 @@ module.exports = {
         ACCOUNT_TYPE_GUEST: "GUEST",
         ACCOUNT_TYPE_WEB: "WEB",
         PROFILE_TYPE_ECOM:"ECOM",
-        ERROR_CODE_PROFILE_EXISTS: 7
+        ERROR_CODE_PROFILE_EXISTS: 7,
+        CRM: {
+            TRANSACTION_COUNT_MAX: 2
+        }
+    },
+    AUTH_RESPONSE_DETAILS: {
+        XSYNTHETIC_STATUS: "XSYNTHETIC"
     }
 };

@@ -13476,4 +13476,903 @@ will be back soon !!&lt;/h2&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="login-membership-account-gap">
+        <display-name xml:lang="x-default">login-membership-account-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;membership-account-text&quot;&gt;&#13;	GAP Membership Account is different from the online store account. Do you have a Gap Membership account?&#13;	&lt;a href="$url('Login-Show', 'action', 'crm_login')$" &gt;Login from here&lt;/a&gt;&#13;&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="information-announcement-gap">
+        <display-name xml:lang="x-default">information-announcement-gap</display-name>
+        <display-name xml:lang="ja-JP">information-announcement-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;col-12 announcement-box&quot;&gt;&#13;     &lt;div class=&quot;announcement-heading&quot;&gt;&#13;        &lt;h2&gt;Announcement&lt;/h2&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;announcement-text&quot;&gt;&#13;	&lt;span class=&quot;membership-text&quot;&gt;Gap Membership account have merged &lt;/span&gt;&#13;	&lt;span class=&quot;membership-text-link&quot;&gt; &#13;		&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Text link example&lt;/a&gt;&#13;	&lt;/span&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;div class=&quot;col-12 announcement-box&quot;&gt;&#13;     &lt;div class=&quot;announcement-heading&quot;&gt;&#13;        &lt;h2&gt;Announcement&lt;/h2&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;announcement-text&quot;&gt;&#13;	&lt;span class=&quot;membership-text&quot;&gt;Gap Membership account have merged &lt;/span&gt;&#13;	&lt;span class=&quot;membership-text-link&quot;&gt; &#13;		&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Text link example&lt;/a&gt;&#13;	&lt;/span&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="login-membership-account-br">
+        <display-name xml:lang="x-default">login-membership-account-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;membership-account-text&quot;&gt;&#13;My Republic	Membership Account is different from the online store account. Do you have a My Republic Membership account?&#13;	&lt;a href="$url('Login-Show', 'action', 'crm_login')$" &gt;Login from here&lt;/a&gt;&#13;&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="information-announcement-br">
+        <display-name xml:lang="x-default">information-announcement-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;col-12 announcement-box&quot;&gt;&#13;    &lt;div class=&quot;announcement-heading&quot;&gt;&#13;        &lt;h2&gt;Announcement&lt;/h2&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;announcement-text&quot;&gt;&#13;	&lt;span class=&quot;membership-text&quot;&gt;My Republic Membership account have merged&lt;/span&gt;&#13;	&lt;span class=&quot;membership-text-link&quot;&gt; &#13;		&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Text link example&lt;/a&gt;&#13;	&lt;/span&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="login-membership-account">
+        <display-name xml:lang="x-default">login-membership-account</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;membership-account-text&quot;&gt;&#13;	Membership Account is different from the online store account. Do you have a Membership account?&#13;	&lt;a href=&quot;#&quot;&gt;Login from here&lt;/a&gt;&#13;&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="information-announcement">
+        <display-name xml:lang="x-default">information-announcement</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;col-12 announcement-box&quot;&gt;&#13;    &lt;div class=&quot;announcement-heading&quot;&gt;&#13;        &lt;h2&gt;Announcement&lt;/h2&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;announcement-text&quot;&gt;&#13;	&lt;span class=&quot;membership-text&quot;&gt;Membership account have merged&lt;/span&gt;&#13;	&lt;span class=&quot;membership-text-link&quot;&gt; &#13;		&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Text link example&lt;/a&gt;&#13;	&lt;/span&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="create-account-crm-prompt-gap">
+        <display-name xml:lang="x-default">create-account-crm-prompt-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="crm-account-text"&gt;&#13;
+    &lt;span&gt;Do you have a membership account with us?&lt;/span&gt;&#13;
+&lt;/p&gt;&#13;
+&lt;p&gt;Have you previously signed up for a Gap Membership account?&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="create-account-crm-prompt-br">
+        <display-name xml:lang="x-default">create-account-crm-prompt-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="crm-account-text"&gt;&#13;
+    &lt;span&gt;Do you have a membership account with us?&lt;/span&gt;&#13;
+&lt;/p&gt;&#13;
+&lt;p&gt;Have you previously signed up for a My Republic Membership account?&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="birthday-field-help-text">
+        <display-name xml:lang="x-default">birtday-field-help-text</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;mb-1&quot;&gt;You cannot change date of birth info once you register.&lt;/p&gt;&#13;&lt;p&gt;You need to be more than 16 yrs old for registration&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="register-address-help-text">
+        <display-name xml:lang="x-default">register-address-help-text</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;register-address-text mb-1&quot;&gt;The address entered below is only for Direct Mail purposes, and will not be applied to your address book&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="brand-pref-help-text">
+        <display-name xml:lang="x-default">brand-pref-help-text</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div&gt;&#13;         &lt;p class=&quot;brand-pref-text mt-2 mb-1&quot;&gt;Be a member of our sister brand and enjoy our special welcome offer.&lt;/p&gt;&#13;	&lt;p class=&quot;brand-pref-update-text&quot;&gt;*You must select at least 1 brand. You may update it later in the account dashboard&lt;/p&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="email-subscrption-help-text">
+        <display-name xml:lang="x-default">email-subscrption-help-text</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;email-subscription-text&quot;&gt;You can edit your subscription preference in the account dashboard.&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-benefits-gap">
+        <display-name xml:lang="x-default">upgrade-benefits-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="upgrade-benefits-text"&gt;&#13;
+	&lt;strong&gt;Gapメンバーシップが新しくなりました！&lt;/strong&gt;&#13;
+	&lt;br /&gt;&lt;br /&gt;&#13;
+	内容のさらなる充実を図り、公式オンラインストアとGAPメンバーシップのアカウントが統合され、「Gapメンバーシッププラス アカウント」として生まれ変わりました!&#13;
+公式オンラインストアのアカウントとGAPメンバーシップのアカウントを「GAPメンバーシップPlusアカウント」へ移行する手続きを行ってください。&#13;
+	&lt;br /&gt;&lt;br /&gt;&#13;
+	多彩なメンバーシップ特典をご用意しています。&#13;
+※マイアカウントにて会員情報やメンバー限定特典などをご確認いただけるようになります。&#13;
+	&lt;br /&gt;&#13;
+	例:&#13;
+&lt;/p&gt;&#13;
+&#13;
+&lt;ul&gt;&#13;
+	&lt;li&gt;最旬アイテムをおトクにGET&lt;/li&gt;&#13;
+	&lt;li&gt;季節のイベントに優先的にご招待&lt;/li&gt;&#13;
+	&lt;li&gt;バースデー特典20%OFFクーポン等&lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-benefits-br">
+        <display-name xml:lang="x-default">upgrade-benefits-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="upgrade-benefits-text"&gt;&#13;
+	&lt;strong&gt;メンバーシップサービスが新しくなりました！&lt;/strong&gt;&#13;
+	&lt;br /&gt;&lt;br /&gt;&#13;
+	内容のさらなる充実を図り、公式オンラインストアとMY REPUBLICのアカウントが統合され、「MY REPUBLICメンバーシッププラス アカウント」として生まれ変わりました!&#13;
+公式オンラインストアのアカウントとGAPメンバーシップのアカウントを「MY REPUBLICメンバーシッププラス アカウント」へ移行する手続きを行ってください。&#13;
+	&lt;br /&gt;&lt;br /&gt;&#13;
+	多彩なメンバーシップ特典をご用意しています。&#13;
+※マイアカウントにて会員情報やメンバー限定特典などをご確認いただけるようになります。&#13;
+	&lt;br /&gt;&#13;
+	例:&#13;
+&lt;/p&gt;&#13;
+&#13;
+&lt;ul&gt;&#13;
+	&lt;li&gt;最旬アイテムをおトクにGET&lt;/li&gt;&#13;
+	&lt;li&gt;季節のイベントに優先的にご招待&lt;/li&gt;&#13;
+	&lt;li&gt;バースデー特典20%OFFクーポン等&lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-account-benefits-gap">
+        <display-name xml:lang="x-default">crm integrated account benefits</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="upgrade-benefits-text"&gt;内容のさらなる充実を図り、公式オンラインストアとGAPメンバーシップのアカウントが統合され、「GAPメンバーシップPlus」として生まれ変わりました!&lt;br /&gt;&#13;
+&lt;br /&gt;&#13;
+現在、公式オンラインストアのアカウント、もしくはGAPメンバーシップのアカウントをお持ちの方は、移行手続きを行ってください。&lt;br /&gt;&#13;
+　&lt;strong&gt;【公式オンラインストア アカウントをお持ちの方】&lt;/strong&gt;&lt;br&gt;&#13;
+　　→&lt;a href="https://development-sfcc.gap.co.jp/login/"&gt;こちら&lt;/a&gt;からログイン後、アカウント移行手続きへお進みください。&lt;br /&gt;&#13;
+　&lt;strong&gt;【GAPメンバーシップ アカウントのみお持ちの方】&lt;/strong&gt;&lt;br&gt;&#13;
+　　→&lt;a href="https://stg.i.gap.co.jp/integrations"&gt;こちら&lt;/a&gt;からアカウント移行手続きへお進みください。 &lt;span style="font-size:10px;"&gt;&lt;/span&gt;&lt;br /&gt;&#13;
+&lt;span style="font-size:11px;"&gt;　　※公式オンラインストア アカウント: Gap公式オンラインストアで登録したアカウント&lt;br /&gt;&#13;
+　　※GAPメンバーシップ アカウント: 店舗やアプリで登録したアカウント&lt;/span&gt;&lt;span style="font-size:10px;"&gt;&lt;/span&gt;&lt;br /&gt;&#13;
+&lt;br /&gt;&#13;
+多彩なメンバーシップ特典をご用意しています!&lt;br /&gt;&#13;
+例:&lt;/p&gt;&#13;
+&#13;
+&lt;ul&gt;&#13;
+	&lt;li&gt;最旬アイテムをおトクにGET&lt;/li&gt;&#13;
+	&lt;li&gt;季節のイベントに優先的にご招待&lt;/li&gt;&#13;
+	&lt;li&gt;バースデー特典20%OFFクーポン等&lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-account-benefits-br">
+        <display-name xml:lang="x-default">crm integrated account benefits</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="upgrade-benefits-text"&gt;内容のさらなる充実を図り、会員サービスが生まれ変わりました。&lt;br&gt;&#13;
+公式オンラインストアのアカウントとMY REPUBLICのアカウントを「MY REPUBLIC Plusアカウント」へ移行する手続きを行ってください。&lt;br&gt;&lt;br&gt;&#13;
+多彩なメンバーシップ特典をご用意しています。&lt;br&gt;&#13;
+例:&#13;
+&lt;/p&gt;&#13;
+&lt;ul&gt;&#13;
+	&lt;li&gt;最旬アイテムをおトクにGET&lt;/li&gt;&#13;
+	&lt;li&gt;季節のイベントに優先的にご招待&lt;/li&gt;&#13;
+	&lt;li&gt;バースデー特典15%OFFクーポン等&lt;/li&gt;&#13;
+&lt;/ul&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-title-gap">
+        <display-name xml:lang="x-default">account-upgrade-title-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes />
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="account-upgrade-title mt-4"&gt;Do you have a GAP
+                Membership Account ?&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-title-br">
+        <display-name xml:lang="x-default">account-upgrade-title-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes />
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="account-upgrade-title mt-4"&gt;Do you have a My Republic Membership account?&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-information-banner">
+        <display-name xml:lang="x-default">upgrade-information-banner</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class = "announcement-box"&gt;&#13;
+    &lt;div class="announcement-heading"&gt;&#13;
+        &lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;
+    &lt;/div&gt;&#13;
+    &lt;div class="announcement-text"&gt;&#13;
+        &lt;span class="membership-text"&gt;You are still using the old eCom account. Get all benefits by upgrading your account.&lt;/span&gt;&#13;
+        &lt;span class="membership-text-link"&gt; &#13;
+            &lt;a href="$url('Login-Show', 'action', 'crm_upgrade', 'sign_in', 'true')$" target="_blank" class="text-link"&gt;Upgrade now&lt;/a&gt;&#13;
+        &lt;/span&gt;&#13;
+    &lt;/div&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-information-banner-br">
+        <display-name xml:lang="x-default">upgrade-information-banner-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="announcement-box"&gt;	&#13;
+	&lt;div class="announcement-heading"&gt;&#13;
+		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;
+	&lt;/div&gt;&#13;
+	&lt;div class="announcement-text"&gt;&#13;
+		&lt;span class="membership-text"&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;
+		&lt;span class="membership-text-link"&gt; &#13;
+			&lt;a href="$url('Login-Show', 'action', 'crm_upgrade', 'sign_in', 'true')$" target="_blank" class="text-link"&gt;Upgrade now&lt;/a&gt;&#13;
+		&lt;/span&gt;&#13;
+	&lt;/div&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-information-banner-gap">
+        <display-name xml:lang="x-default">upgrade-information-banner-gap</display-name>
+        <display-name xml:lang="ja-JP">upgrade-information-banner-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="announcement-box"&gt;	&#13;
+	&lt;div class="announcement-heading"&gt;&#13;
+		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;
+	&lt;/div&gt;&#13;
+	&lt;div class="announcement-text"&gt;&#13;
+		&lt;span class="membership-text"&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;
+		&lt;span class="membership-text-link"&gt; &#13;
+			&lt;a href="$url('Login-Show', 'action', 'crm_upgrade', 'sign_in', 'true')$" target="_blank" class="text-link"&gt;Upgrade now&lt;/a&gt;&#13;
+		&lt;/span&gt;&#13;
+	&lt;/div&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-success-msg-gap">
+        <display-name xml:lang="x-default">account-upgrade-success-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Your account upgrade has been successful. You are now eligible for all benefits from merging your ECOM and CRM accounts. You can now see your membership ID from the account dashboard.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-success-msg-br">
+        <display-name xml:lang="x-default">account-upgrade-success-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Your account upgrade has been successful. You are now eligible for all benefits from merging your ECOM and CRM accounts. You can now see your membership ID from the account dashboard.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-success-msg-gap">
+        <display-name xml:lang="x-default">account-create-success-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-success-msg-br">
+        <display-name xml:lang="x-default">account-create-success-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-failure-msg-gap">
+        <display-name xml:lang="x-default">account-upgrade-failure-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account upgrade process was interrupted. Or, due to our technical issue, we were unable to upgrade your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later from the account dashboard.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-failure-msg-br">
+        <display-name xml:lang="x-default">account-upgrade-failure-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account upgrade process was interrupted. Or, due to our technical issue, we were unable to upgrade your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later from the account dashboard.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-failure-msg-gap">
+        <display-name xml:lang="x-default">account-create-failure-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account creation process was interrupted. Or, due to our technical issue, we were unable to create your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-failure-msg-br">
+        <display-name xml:lang="x-default">account-create-failure-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account creation process was interrupted. Or, due to our technical issue, we were unable to create your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-description">
+        <display-name xml:lang="x-default">Withdrawal section Description</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of these information will be deleted permanently.&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-heading">
+        <display-name xml:lang="x-default">Withdrawal section heading</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Online Shop Account Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-description-gap">
+        <display-name xml:lang="x-default">Withdrawal section Description Gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of these information will be deleted permanently.&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-heading-gap">
+        <display-name xml:lang="x-default">Withdrawal section heading gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Online Shop Account Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-description-br">
+        <display-name xml:lang="x-default">Withdrawal section Description Br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of these information will be deleted permanently.&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-heading-br">
+        <display-name xml:lang="x-default">Withdrawal section heading Br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Online Shop Account Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-information-banner-gap">
+        <display-name xml:lang="x-default">upgrade-information-banner-gap</display-name>
+        <display-name xml:lang="ja-JP">upgrade-information-banner-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-box&quot;&gt;	&#13;	&lt;div class=&quot;announcement-heading&quot;&gt;&#13;		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;	&lt;/div&gt;&#13;	&lt;div class=&quot;announcement-text&quot;&gt;&#13;		&lt;span class=&quot;membership-text&quot;&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;		&lt;span class=&quot;membership-text-link&quot;&gt; &#13;			&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Upgrade now&lt;/a&gt;&#13;		&lt;/span&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="upgrade-information-banner-br">
+        <display-name xml:lang="x-default">upgrade-information-banner-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-box&quot;&gt;	&#13;	&lt;div class=&quot;announcement-heading&quot;&gt;&#13;		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;	&lt;/div&gt;&#13;	&lt;div class=&quot;announcement-text&quot;&gt;&#13;		&lt;span class=&quot;membership-text&quot;&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;		&lt;span class=&quot;membership-text-link&quot;&gt; &#13;			&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Upgrade now&lt;/a&gt;&#13;		&lt;/span&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="upgrade-information-banner">
+        <display-name xml:lang="x-default">upgrade-information-banner</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class = "announcement-box"&gt;&#13;
+    &lt;div class="announcement-heading"&gt;&#13;
+        &lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;
+    &lt;/div&gt;&#13;
+    &lt;div class="announcement-text"&gt;&#13;
+        &lt;span class="membership-text"&gt;You are still using the old eCom account. Get all benefits by upgrading your account.&lt;/span&gt;&#13;
+        &lt;span class="membership-text-link"&gt; &#13;
+            &lt;a href target="_blank" class="text-link"&gt;Upgrade now&lt;/a&gt;&#13;
+        &lt;/span&gt;&#13;
+    &lt;/div&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="membership-desc-br-silver1">
+        <display-name xml:lang="x-default">membership-desc-br-silver1</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">Congratulations! You’ve earned silver status through {0}</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="membership-desc-br-silver2">
+        <display-name xml:lang="x-default">membership-desc-br-silver2</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">Spend ¥{1} and make {2} purchases by {0} to keep Silver Tier next year.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="membership-desc-br-silver3">
+        <display-name xml:lang="x-default">membership-desc-br-silver3</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">Congratulations! You’ve earned silver status for next year through {0}</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="membership-desc-br-white2">
+        <display-name xml:lang="x-default">membership-desc-br-white2</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">To upgrade to Silver tier, spend ¥{1} and make {2} purchases by {0} date.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="membership-desc-gap">
+        <display-name xml:lang="x-default">membership-desc-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">Registered on Gap Membership</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-membership-withdrawal-heading">
+        <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-membership-withdrawal-heading-gap">
+        <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-membership-withdrawal-heading-br">
+        <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-membership-withdrawal-body">
+        <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-membership-withdrawal-body-gap">
+        <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="crm-membership-withdrawal-body-br">
+        <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
+&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="orderHistoryWithdrawal-text">
+        <display-name xml:lang="x-default">Order History Withdrawal GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">I understand that I will lose all access to the order history. &lt;a href="https://www.gapinc.com/ja-jp/consumer-privacy-policy " target="_blank" class="text-link"&gt;See details&lt;/a&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="orderHistoryWithdrawal-text-gap">
+        <display-name xml:lang="x-default">Order History Withdrawal GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class="access-order-history"&gt;I understand that I will lose all access to the order history. &lt;a href="https://www.gapinc.com/ja-jp/consumer-privacy-policy " target="_blank" class="text-link"&gt;See details&lt;/a&gt;&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="orderHistoryWithdrawal-text-br">
+        <display-name xml:lang="x-default">Order History Withdrawal GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;access-order-history&quot;&gt;I understand that I will lose all access to the order history. &lt;a href=&quot;https://www.gapinc.com/ja-jp/consumer-privacy-policy &quot; target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;See details&lt;/a&gt;&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-success">
+        <display-name xml:lang="x-default">withdrawal success</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">You have successfully withdraw from the membership.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-success-gap">
+        <display-name xml:lang="x-default">withdrawal success for gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">You have successfully withdraw from the membership.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-success-br">
+        <display-name xml:lang="x-default">withdrawal success for br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">You have successfully withdraw from the membership.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-fail">
+        <display-name xml:lang="x-default">withdrawal FAIL</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span&gt;Account withdrawal process was interrupted. Or, due to our technical issue, we were unable to delete your account. We are sorry for this inconvenience. Please try again later from the account dashboard.  If you have any queries, please &lt;a class="customer-service-link" href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-fail-gap">
+        <display-name xml:lang="x-default">withdrawal FAIL GAP</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span&gt;Account withdrawal process was interrupted. Or, due to our technical issue, we were unable to delete your account. We are sorry for this inconvenience. Please try again later from the account dashboard. If you have any queries, please &lt;a class="customer-service-link" href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-fail-br">
+        <display-name xml:lang="x-default">withdrawal FAIL br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span&gt;Account withdrawal process was interrupted. Or, due to our technical issue, we were unable to delete your account. We are sorry for this inconvenience. Please try again later from the account dashboard.  If you have any queries, please &lt;a class="customer-service-link" href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-information-banner-gap">
+        <display-name xml:lang="x-default">upgrade-information-banner-gap</display-name>
+        <display-name xml:lang="ja-JP">upgrade-information-banner-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-box&quot;&gt;	&#13;	&lt;div class=&quot;announcement-heading&quot;&gt;&#13;		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;	&lt;/div&gt;&#13;	&lt;div class=&quot;announcement-text&quot;&gt;&#13;		&lt;span class=&quot;membership-text&quot;&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;		&lt;span class=&quot;membership-text-link&quot;&gt; &#13;			&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Upgrade now&lt;/a&gt;&#13;		&lt;/span&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="upgrade-information-banner-br">
+        <display-name xml:lang="x-default">upgrade-information-banner-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-box&quot;&gt;	&#13;	&lt;div class=&quot;announcement-heading&quot;&gt;&#13;		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;	&lt;/div&gt;&#13;	&lt;div class=&quot;announcement-text&quot;&gt;&#13;		&lt;span class=&quot;membership-text&quot;&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;		&lt;span class=&quot;membership-text-link&quot;&gt; &#13;			&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Upgrade now&lt;/a&gt;&#13;		&lt;/span&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="upgrade-information-banner">
+        <display-name xml:lang="x-default">upgrade-information-banner</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class = "announcement-box"&gt;&#13;
+    &lt;div class="announcement-heading"&gt;&#13;
+        &lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;
+    &lt;/div&gt;&#13;
+    &lt;div class="announcement-text"&gt;&#13;
+        &lt;span class="membership-text"&gt;You are still using the old eCom account. Get all benefits by upgrading your account.&lt;/span&gt;&#13;
+        &lt;span class="membership-text-link"&gt; &#13;
+            &lt;a href target="_blank" class="text-link"&gt;Upgrade now&lt;/a&gt;&#13;
+        &lt;/span&gt;&#13;
+    &lt;/div&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="account-upgrade-success-msg-gap">
+        <display-name xml:lang="x-default">account-upgrade-success-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Your account upgrade has been successful. You are now eligible for all benefits from merging your ECOM and CRM accounts. You can now see your membership ID from the account dashboard.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-success-msg-br">
+        <display-name xml:lang="x-default">account-upgrade-success-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Your account upgrade has been successful. You are now eligible for all benefits from merging your ECOM and CRM accounts. You can now see your membership ID from the account dashboard.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-success-msg-gap">
+        <display-name xml:lang="x-default">account-create-success-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-success-msg-br">
+        <display-name xml:lang="x-default">account-create-success-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-failure-msg-gap">
+        <display-name xml:lang="x-default">account-upgrade-failure-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account upgrade process was interrupted. Or, due to our technical issue, we were unable to upgrade your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later from the account dashboard.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-upgrade-failure-msg-br">
+        <display-name xml:lang="x-default">account-upgrade-failure-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account upgrade process was interrupted. Or, due to our technical issue, we were unable to upgrade your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later from the account dashboard.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-failure-msg-gap">
+        <display-name xml:lang="x-default">account-create-failure-msg-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account creation process was interrupted. Or, due to our technical issue, we were unable to create your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="account-create-failure-msg-br">
+        <display-name xml:lang="x-default">account-create-failure-msg-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;Account creation process was interrupted. Or, due to our technical issue, we were unable to create your account.&lt;/p&gt;&#13;
+    &lt;p&gt;We are sorry for this inconvenience. Please try again later.&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-description">
+        <display-name xml:lang="x-default">Withdrawal section Description</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of these information will be deleted permanently.&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-heading">
+        <display-name xml:lang="x-default">Withdrawal section heading</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Online Shop Account Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-message-link">
+        <display-name xml:lang="x-default">Withdrawal Section message link</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">If you wish to withdraw from the online shop account, please &lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-description-gap">
+        <display-name xml:lang="x-default">Withdrawal section Description Gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of these information will be deleted permanently.&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-heading-gap">
+        <display-name xml:lang="x-default">Withdrawal section heading gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Online Shop Account Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-message-link-gap">
+        <display-name xml:lang="x-default">Withdrawal Section message link Gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="withdrawal-contact-text"&gt;&#13;
+&lt;span&gt;If you wish to withdraw from the online shop account, please &lt;/span&gt; &lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-description-br">
+        <display-name xml:lang="x-default">Withdrawal section Description Br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of these information will be deleted permanently.&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-heading-br">
+        <display-name xml:lang="x-default">Withdrawal section heading Br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Online Shop Account Withdrawal&lt;/h2&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="withdrawal-section-message-link-br">
+        <display-name xml:lang="x-default">Withdrawal Section message link Br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="withdrawal-contact-text"&gt;&#13;
+&lt;span&gt;If you wish to withdraw from the online shop account, please &lt;/span&gt; &lt;a href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="upgrade-information-banner-gap">
+        <display-name xml:lang="x-default">upgrade-information-banner-gap</display-name>
+        <display-name xml:lang="ja-JP">upgrade-information-banner-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-box&quot;&gt;	&#13;	&lt;div class=&quot;announcement-heading&quot;&gt;&#13;		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;	&lt;/div&gt;&#13;	&lt;div class=&quot;announcement-text&quot;&gt;&#13;		&lt;span class=&quot;membership-text&quot;&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;		&lt;span class=&quot;membership-text-link&quot;&gt; &#13;			&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Upgrade now&lt;/a&gt;&#13;		&lt;/span&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="upgrade-information-banner-br">
+        <display-name xml:lang="x-default">upgrade-information-banner-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;announcement-box&quot;&gt;	&#13;	&lt;div class=&quot;announcement-heading&quot;&gt;&#13;		&lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;	&lt;/div&gt;&#13;	&lt;div class=&quot;announcement-text&quot;&gt;&#13;		&lt;span class=&quot;membership-text&quot;&gt;You are still using the old eCom account. Get all benefits by upgrading your account. &lt;/span&gt;&#13;		&lt;span class=&quot;membership-text-link&quot;&gt; &#13;			&lt;a href target=&quot;_blank&quot; class=&quot;text-link&quot;&gt;Upgrade now&lt;/a&gt;&#13;		&lt;/span&gt;&#13;	&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="upgrade-information-banner">
+        <display-name xml:lang="x-default">upgrade-information-banner</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class = "announcement-box"&gt;&#13;
+    &lt;div class="announcement-heading"&gt;&#13;
+        &lt;h2&gt;Upgrade Your Account&lt;/h2&gt;&#13;
+    &lt;/div&gt;&#13;
+    &lt;div class="announcement-text"&gt;&#13;
+        &lt;span class="membership-text"&gt;You are still using the old eCom account. Get all benefits by upgrading your account.&lt;/span&gt;&#13;
+        &lt;span class="membership-text-link"&gt; &#13;
+            &lt;a href target="_blank" class="text-link"&gt;Upgrade now&lt;/a&gt;&#13;
+        &lt;/span&gt;&#13;
+    &lt;/div&gt;&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
 </library>

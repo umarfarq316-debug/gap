@@ -48,7 +48,70 @@ StringBuilder.prototype.toString = function () {
     return this.value;
 };
 
+/**
+ *
+ * @param {String} str
+ * @returns
+ */
+function toCamelCase(str) {
+    try {
+        if (typeof str !== "string") {
+            Logger.error("toCamelCase: str is not a string: " + str);
+        }
+
+        return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, function (match, chr) {
+            return chr.toUpperCase();
+        });
+    } catch (error) {
+        Logger.error("stringHelpers.toCamelCase: " + error.message);
+
+        return str;
+    }
+}
+
+/**
+ * Inserts a value at a given index in a string.
+ *
+ * @param {string} str The string to insert the value into.
+ * @param {number} index The index to insert the value at.
+ * @param {string} value The value to insert.
+ * @returns {string} The string with the value inserted.
+ */
+function insertAt() {
+    try {
+        var str = arguments[0];
+        var index = arguments[1];
+        var value = arguments[2];
+        return str.substr(0, index) + value + str.substr(index);
+    } catch (error) {
+        Logger.error("stringHelpers.insertAt: " + error.message);
+
+        return arguments[0];
+    }
+}
+
+/**
+ * Trims Japanese characters from a string.
+ * @returns {string} The trimmed string.
+ */
+function trim_JP() {
+    var str = arguments[0];
+    try {
+        if (typeof str == "string") {
+            return str.replace(/[\u30a0-\u30ff\u3040-\u309f]/g, "");
+        }
+
+        return str;
+    } catch (error) {
+        Logger.error("stringHelpers.trim_JP: " + error.message);
+
+        return str;
+    }
+}
 
 module.exports = {
-    StringBuilder: StringBuilder
+    StringBuilder: StringBuilder,
+    toCamelCase: toCamelCase,
+    insertAt: insertAt,
+    trim_JP: trim_JP
 };

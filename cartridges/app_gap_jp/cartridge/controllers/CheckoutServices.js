@@ -260,7 +260,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
 
     // Handles payment authorization
-    var handlePaymentResult = COHelpers.handlePayments(order, order.orderNo);
+    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo);
 
     // Handle custom processing post authorization
     var options = {
@@ -335,6 +335,11 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
 
     // Reset usingMultiShip after successful Order placement
     req.session.privacyCache.set("usingMultiShipping", false);
+
+    // CRM coupon redemption
+    if (preferences.getBrandValueFromJson("isCRMEnabled")) {
+        COHelpers.redeemAppliedCoupons(order);
+    }
 
     // TODO: Exposing a direct route to an Order, without at least encoding the orderID
     //  is a serious PII violation.  It enables looking up every customers orders, one at a

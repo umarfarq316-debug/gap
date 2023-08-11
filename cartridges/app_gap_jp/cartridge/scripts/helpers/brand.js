@@ -109,14 +109,17 @@ function setBrandInPageDesigner(context) {
     setBrandWithRequestHost();
 }
 
-function getBrandSpecificURL(endpoint) {
+function getBrandSpecificURL() {
     var Site = require("dw/system/Site");
+    var activeBrand = getActiveBrandId();
+    var argsArray = Array.prototype.slice.call(arguments);
 
     if (Site.current.preferences.custom.enableBrandSwitchByHostname) {
-        return URLUtils.url(endpoint);
+        return URLUtils.url.apply(null, argsArray);
     } else {
-        var activeBrand = getActiveBrandId();
-        return URLUtils.url(endpoint, "brand", activeBrand);
+        argsArray = argsArray.concat(["brand", activeBrand]);
+
+        return URLUtils.url.apply(null, argsArray);
     }
 }
 

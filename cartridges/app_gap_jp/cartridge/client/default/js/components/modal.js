@@ -1,18 +1,21 @@
 "use strict";
 
 module.exports = {
-    addContainer: function (id) {
-        if ($("#" + id).length === 0) {
+    addContainer: function (options) {
+        var staticBackdrop = options.doNotCloseOnOverlayClick
+            ? "data-bs-backdrop='static' data-bs-keyboard='false' tabindex='-1' aria-hidden='true'" : "";
+
+        if ($("#" + options.id).length === 0) {
             var htmlString = "<!-- Modal-->" +
-            "<div class='modal modal-popup "+ id +"' id='"+ id +"' aria-modal='true' role='dialog'>" +
+            "<div class='modal modal-popup fade "+ options.id +"' id='"+ options.id +"' aria-modal='true'" + staticBackdrop + "role='dialog'>" +
             "   <div class='modal-dialog'>" +
             "       <div class='modal-content'>" +
             "           <div class='modal-header'>" +
-            "               <button type='button' class='close pull-right' data-bs-dismiss='modal'>" +
-            "                   <i class='svg-icon svg-bg-icon-close'></i>" +
-            "               </button>" +
+            "               <h4 class='modal-title'>" + (options.title || "") + "</h4>" +
+            "               <i class='svg-icon svg-bg-icon-close' data-bs-dismiss='modal' aria-label='Close'></i>" +
             "           </div>" +
             "           <div class='modal-body'></div>" +
+            "           <div class='modal-footer'></div>" +
             "       </div>" +
             "   </div>" +
             "</div>";
@@ -22,7 +25,7 @@ module.exports = {
     open: function (options) {
         if (options) {
             options.id = options.id ? options.id : "modal-"+ Math.floor(Math.random() * 100);
-            this.addContainer(options.id);
+            this.addContainer(options);
 
             if (options.url) {
                 return this.openUrl(options);

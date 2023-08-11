@@ -789,6 +789,7 @@ module.exports = {
             var pid;
             var pidsObj;
             var setPids;
+            var tokenValue;
 
             $("body").trigger("product:beforeAddToCart", this);
 
@@ -816,13 +817,15 @@ module.exports = {
             }
             var isSaveLater = $(this).data("savelater") ? $(this).data("savelater") : false;
             addToCartUrl = getAddToCartUrl();
+            tokenValue  = $(".api-true.tracking-consent").attr("data-token");
 
             var form = {
                 pid: pid,
                 pidsObj: pidsObj,
                 childProducts: getChildProducts(),
                 quantity: getQuantitySelected($(this)),
-                isSaveLater : isSaveLater
+                isSaveLater : isSaveLater,
+                csrf_token: tokenValue 
             };
 
             if (!$(".bundle-item").length) {
@@ -915,8 +918,11 @@ module.exports = {
                             $(".add-to-cart-modal").trigger("click");
                             $(".add-to-cart-modal-container").appendTo("body");
                         },
-                        error: function () {
+                        error: function (data) {
                             $.spinner().stop();
+                            if (data.responseJSON) {
+                                window.location.href = data.responseJSON.redirectUrl;
+                            }
                         }
                     });
                     var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");  
@@ -945,9 +951,11 @@ module.exports = {
                             ]
                         });
                         $slider.slick("refresh");
+                        $(".cart-and-ipay").removeClass("sticky-bottom");
                     });    
                     $("#addToCartSuccess").on("hidden.bs.modal", function () {
                         $(".recom-return-back").append(recom_slider_content);
+                        $(".cart-and-ipay").addClass("sticky-bottom");
                     });         
                 }
             }    

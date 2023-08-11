@@ -96,7 +96,7 @@ module.exports = {
         $("form input, form select, form textarea").on("invalid", function (e) {
             e.preventDefault();
 
-            if (!e.originalEvent) {
+            if (!e.originalEvent && !this.validity.valueError) {
                 this.setCustomValidity("");
                 $(this).siblings(".invalid-feedback").text("");
             }
@@ -161,6 +161,7 @@ module.exports = {
         $("form").find("input, select, textarea").on("blur", function () {
             var element = $(this);
             var $form = element.closest("form");
+            this.removeCustomValueError();
 
             if (!this.validity.valid) {
                 element.trigger("invalid", this.validity);
@@ -170,50 +171,6 @@ module.exports = {
             }
 
             checkValid($form);
-        });
-
-        $("#saved-payment-security-code").on("blur", function () {
-            var element = $(this);
-            var $form = element.closest("form");
-
-            if (!this.validity.valid) {
-                element.trigger("invalid", this.validity);
-            } else {
-                element.trigger("valid", this.validity);
-                validateInvalidFields($form);
-            }
-
-            checkValid($form);
-        });
-
-        $("body").find(".submitpaymentvalidate").prop("disabled", false);
-
-        $(".submitpaymentvalidate").on("click", function () {
-            var form = $("#dwfrm_billing");
-            var validelement = true;
-            form.find("input, select, textarea ").each(function () {
-                if (!this.validity.valid) {
-                    validelement = false;
-                    $(this).trigger("invalid");
-                } else {
-                    $(this).trigger("valid");
-                }
-            }); 
-            checkValid(form);
-        });
-
-        $("body").on("blur", ".saved-payment-security-code", function () {
-            var form = $("#dwfrm_billing");
-            var validelement = true;
-            form.find("input, select, textarea ").each(function () {
-                if (!this.validity.valid) {
-                    validelement = false;
-                    $(this).trigger("invalid");
-                } else {
-                    $(this).trigger("valid");
-                }
-            }); 
-            checkValid(form);
         });
 
         $("form").find("input, textarea").on("keyup", function () {
@@ -232,6 +189,24 @@ module.exports = {
 
         $("form").on("change", function () {
             checkValid($(this));
+        });
+    },
+
+    input: function () {
+        $("form input, form textarea").on("input valid", function () {
+
+            if (this.hasAttribute("maxlength")) {
+                $(this).attr("data-maxlength", this.maxLength);
+                $(this).removeAttr("maxlength");
+            }
+
+            if ($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) {
+                this.setCustomValueError($(this).data("range-error"));
+                $(this).trigger("invalid");
+            } else {
+                this.removeCustomValueError();
+                $(this).removeClass("is-invalid");
+            }
         });
     },
 
@@ -280,7 +255,7 @@ module.exports = {
         $("body").find(".submitpaymentvalidate").prop("disabled", false);
 
         //Efo customization
-        $(".payment-form .card-number-wrapper").on("click", function () {
+        $(".payment-form .card-number-wrapper .crm-profile-submit").on("click", function () {
             $(this).find("p.erme").remove();
         });
 

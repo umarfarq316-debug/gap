@@ -1,0 +1,110 @@
+.rewards-section {
+    background: $white;
+    padding: rem-calc(16) 0;
+    border-radius: rem-calc(4);
+    margin-bottom: rem-calc(16);
+    border: 1px solid $bright-gray;
+
+    @include media-breakpoint-down(lg) {
+        margin: rem-calc(16 0);
+    }
+
+    .rewards-heading {
+        font-style: normal;
+        font-weight: 500;
+        font-size: rem-calc(19);
+        line-height: rem-calc(24);
+        color: $tundora;
+        gap: rem-calc(10);
+        padding: 0 rem-calc(16);
+    }
+
+    .rewards-main {
+        .rewards-container {
+            .line-header-divider {
+                margin: rem-calc(16 0);
+            }
+        }
+
+        .rewards-heading {
+            ~ .line-header-divider {
+                margin: rem-calc(16);
+            }
+        }
+    }
+
+    .rewards-content {
+        max-height: rem-calc(355);
+        padding: 0 rem-calc(16);
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        &::-webkit-scrollbar {
+            width: rem-calc(4);
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border-radius: rem-calc(10);
+            height: 176px;
+            background-color: $lavender-gray;
+        }
+
+        .rewards-coupon-text {
+            color: $nero;
+            font-size: rem-calc(16);
+            font-weight: 500;
+            line-height: rem-calc(24);
+            padding-bottom: rem-calc(16);
+        }
+
+        .rewards-redeem-text {
+            line-height: rem-calc(20);
+
+            span a {
+                color: $venice-blue;
+                text-decoration: none;
+            }
+        }
+
+        .coupon-title {
+            font-size: rem-calc(14);
+            font-weight: 700;
+            line-height: rem-calc(20);
+        }
+
+        .coupon-info-card {
+            .coupon-info-item {
+                line-height: rem-calc(20);
+                max-width: 100%;
+            }
+
+            .offer-details {
+                a {
+                    color: $venice-blue;
+                    text-decoration: none;
+                }
+            }
+        }
+
+        .apply-reward-btn {
+            color: $nero;
+            padding: rem-calc(7 16);
+
+            &:focus {
+                background: transparent;
+            }
+
+            &.applied {
+                color: $gray42;
+                background-color: $bright-gray;
+                border: 0;
+            }
+        }
+    }
+
+    .coupon-info-card {
+        .coupon-error {
+            color: $dark-red;
+        }
+    }
+}

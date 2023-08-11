@@ -2,7 +2,7 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="image-container">
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
-    <a href="${pdict.prodUrl}">
+    <a href="${pdict.urls.product}">
         <ispicture
             p_img_class="${'tile-image'}"
             p_src="${product.images ? product.images['hi-res'][0].url : ''}"

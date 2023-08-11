@@ -17,7 +17,7 @@ module.exports = function (formElement, payload) {
     if (typeof payload === "object" && payload.fields) {
         Object.keys(payload.fields).forEach(function (key) {
             if (payload.fields[key]) {
-                var feedbackElement = $(formElement).find("[name=\"" + key + "\"]")
+                var feedbackElement = $(formElement).find("[name=\"" + key + "\"][required]")
                     .parent()
                     .children(".invalid-feedback");
 
@@ -45,7 +45,7 @@ module.exports = function (formElement, payload) {
     if (payload.invalidFields && payload.invalidFields.length > 0) {
         // sets custom validity and error messages for each fields to be fixed
         for (var field of payload.invalidFields) {
-            var $field = formElement.find("[name$=\""+ field.name.replace(/\./g, "_") +"\"]");
+            var $field = formElement.find("[name$=\""+ field.name.replace(/\./g, "_") +"\"][required]");
             $field[0].setCustomValidity(field.validationError);
             $field[0].reportValidity();
         }

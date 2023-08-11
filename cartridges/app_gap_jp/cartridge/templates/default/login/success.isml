@@ -2,7 +2,11 @@
 <script> window.top.localStorage.setItem("customerEvent", "sign_in"); </script>
 <isif condition="${pdict.destination}">
     <script>
-        window.top.location.href = "${pdict.destination}";
+        if (window.top.location.href.indexOf("checkout") != -1) {
+            window.top.location.reload();
+        } else {
+            window.top.location.href = "${pdict.destination}";
+        }
     </script>
 <iselse>
     <script>

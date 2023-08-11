@@ -7,8 +7,8 @@ var BasketMgr = require("dw/order/BasketMgr");
 var Transaction = require("dw/system/Transaction");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
-var PaymentMgr = require('dw/order/PaymentMgr');
-var HookMgr = require('dw/system/HookMgr');
+var PaymentMgr = require("dw/order/PaymentMgr");
+var HookMgr = require("dw/system/HookMgr");
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
@@ -22,8 +22,25 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(order, orderNumber) {
+function handlePayments(req, order, orderNumber) {
     var result = {};
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var addSyntheticHeader = preferences.getValue("addSyntheticheader");
+    if (addSyntheticHeader) {
+        var user_agent = req.httpHeaders["user-agent"];
+        var user_agent_name = preferences.getValue("user_agent_name");
+        Transaction.wrap(function () {
+            if (user_agent === user_agent_name) { 
+                order.custom.isSyntheticOrder = true;
+            } else {
+                order.custom.isSyntheticOrder = false;
+            }
+        });
+    } else {
+        Transaction.wrap(function () {
+            order.custom.isSyntheticOrder = false;
+        });
+    }
 
     if (order.totalNetPrice !== 0.00) {
         var paymentInstruments = order.paymentInstruments;
@@ -238,10 +255,13 @@ function submitOrder(order) {
     // OMS API Call begins
     try {
         var OrderManager = require("*/cartridge/scripts/helpers/OrderManager");
-        var OMSOrder = new OrderManager(order);
-
-        // creates new order in OMS
-        OMSPlaceOrderResult = OMSOrder.placeOrder();
+        var preferences = require("*/cartridge/scripts/helpers/preference");
+        var isExportSyntheticOrder = preferences.getValue("isExportSyntheticOrder");
+        if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
+            var OMSOrder = new OrderManager(order);
+            // creates new order in OMS
+            OMSPlaceOrderResult = OMSOrder.placeOrder();
+        }
 
     } catch (error) {
         Logger.error(error.message + ": " + error.stack);
@@ -315,6 +335,15 @@ function placeOrder(order, fraudDetectionStatus) {
     }
 
     if (!result.error) {
+        // mark orders with coupons retry flag initially,
+        // incase of the redemption call not performed due to storefront request timeout
+        // or max HTTPClient call reached. So, the fallback job can pickup the order to process later.
+        if ("appliedCouponIDs" in order.custom && !empty(order.custom.appliedCouponIDs)) {
+            Transaction.wrap(function () {
+                order.custom.retryCouponRedemption = true;
+            });
+        }
+
         // submit order to Order Management System
         submitOrder(order);
     }
@@ -394,6 +423,47 @@ function sendConfirmationEmail(order) {
     return customerNotifications.sendOrderConfirmationEmail(order);
 }
 
+/**
+* Redeem applied coupons
+ * @param {dw.order.Order} order
+ */
+function redeemAppliedCoupons(order) {
+    var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+    var processedCoupons = {};
+
+    try {
+        if ("appliedCouponIDs" in order.custom && !empty(order.custom.appliedCouponIDs)) {
+            var redemptionFailed = false;
+            var failedCoupons = [];
+            var appliedCoupons = JSONHelper.parse(order.custom.appliedCouponIDs);
+            var customer = order.getCustomer();
+            var externalProfiles = customer.getExternalProfiles().toArray();
+            var memberID = externalProfiles.length > 0 ? externalProfiles[0].externalID : null;
+
+            for (var couponID of appliedCoupons) {
+                var redemptionStatus = CRMProfileHelper.redeemCoupon(memberID, couponID);
+
+                if (redemptionStatus.error) {
+                    failedCoupons.push(couponID);
+                    redemptionFailed = true;
+                    processedCoupons[couponID] = "failed";
+                } else {
+                    processedCoupons[couponID] = "success";
+                }
+            }
+
+            Transaction.wrap(function () {
+                order.custom.retryCouponRedemption = redemptionFailed;
+                order.custom.appliedCouponIDs = JSONHelper.stringify(failedCoupons);
+            });
+        }
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+
+    return processedCoupons;
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -403,5 +473,6 @@ module.exports = Object.assign(module.superModule, {
     submitOrder: submitOrder,
     getGaiaxOrderData:getGaiaxOrderData,
     sendConfirmationEmail: sendConfirmationEmail,
+    redeemAppliedCoupons: redeemAppliedCoupons,
     handlePayments: handlePayments
 });

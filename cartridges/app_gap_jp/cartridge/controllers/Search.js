@@ -8,6 +8,7 @@ var server = require("server");
 var cache = require("*/cartridge/scripts/middleware/cache");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
+var URLUtils = require("dw/web/URLUtils");
 
 server.extend(module.superModule);
 
@@ -53,7 +54,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     var viewData = res.getViewData();
 
     viewData.apiProductSearch = result.apiProductSearch;
-    viewData.persistenceUrl = URLUtils.url("Search-Show");
+    viewData.persistenceUrl = URLUtils.url("Search-Show", "cgid", req.querystring.cgid);
 
     viewData.query = !viewData.productSearch.isCategorySearch || viewData.productSearch.isRefinedCategorySearch;
     // plpSubCategoryModel while showing plpProductTiles
@@ -122,6 +123,7 @@ server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.c
     } catch (e) {
         tzaAttributes.error = e.name + " - " + e.message;
     }
+    viewData.persistenceUrl = viewData.canonicalUrl;
 
     viewData.tzaAttributes = tzaAttributes;
     res.setViewData(viewData);    
@@ -227,8 +229,6 @@ server.replace("UpdateGrid", function (req, res, next) {
 
     next();
 });
-
-var URLUtils = require("dw/web/URLUtils");
 
 function makeCanonical(target) {
     var canonical;

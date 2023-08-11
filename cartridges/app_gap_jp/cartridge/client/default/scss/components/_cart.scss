@@ -1,3 +1,5 @@
+@import "../account/coupons";
+
 .cart-components {
     background: $light-bg;
     padding-bottom: rem-calc(88);
@@ -66,6 +68,7 @@
 .add-to-cart-messages,
 .remove-coupon-toast-message {
     top: 35%;
+    z-index: 9;
 
     .alert-remove {
         color: $white;
@@ -1291,6 +1294,7 @@
         align-items: center;
         border: 1px solid #e6e9ef;
         height: 42px;
+        padding: rem-calc(8);
     }
     .q-input {
         width: 50px;
@@ -1298,7 +1302,6 @@
         font-size: 16px;
         border: none;
         background-color: transparent;
-        margin: 0 5px;
         background-image: none !important;
       }
     
@@ -1307,18 +1310,26 @@
         border: none;
         cursor: pointer;
         outline: none;
-        font-size: 20px;
-        line-height: 20px;
+        font-size: rem-calc(21);
+        line-height: rem-calc(19);
       }
     
       .minus-btn, .plus-btn  {
-        width: 25px;
-        height: 25px;
+        width: rem-calc(24);
+        height: rem-calc(24);
         padding: 0;
+        position: relative;
+        top: rem-calc(-1);
+
         &.disabled {
             color: $davy;
             opacity: 0.8;
         }
+
+        i {
+            font-style: normal;
+        }
+
       }
       .q-error-message , .no-quantity-message {
         margin: 5px 0 0 5px;
