@@ -6,13 +6,15 @@
 <isif condition="${pdict.action == 'Login-Show' && pdict.navTabValue == 'register'}">
     <isset name="pageID" value="registerpage" scope="page" />
 <iselseif condition="${pdict.action == 'Login-Show'}">
-    <isset name="pageID" value="registerpage" scope="page" />
+    <isset name="pageID" value="loginpage" scope="page" />
 <iselseif condition="${pdict.action == 'Account-Show'}" >
     <isset name="pageID" value="myaccountpage" scope="page" />
 <iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'payment'}">
     <isset name="pageID" value="paymentpage" scope="page" />
+<iselseif condition="${pdict.action == 'Checkout-Begin' && pdict.stage == 'customer'}">
+    <isset name="pageID" value="customer" scope="page" />
 </isif>
 
 <isif condition="${pageID !== ""}">
-    <script src="${metrixUrlPref}tags.js?org_id=${orgID}&session_id=${sessionID}&pageid=${pageID}" id="currPageId" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
+    <script src="${metrixUrlPref}tags.js?org_id=${orgID}&session_id=${sessionID}&pageid=${pageID}" id="Headerscript" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
 </isif>
