@@ -1,0 +1,6 @@
+SortSearch
+NewestFirst
+most-popular
+best-matches
+price-low-to-high
+price-high-to-low
