@@ -1,10 +1,7 @@
 <iscomment>  If there are any query or refinements go to productTiles or else go to plpProductTiles version  </iscomment>
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-<isif condition="${IsGAPBrand}">
-    <isinclude template="${pdict.query ? 'search/components/productTiles' : 'search/components/plpProductTiles'}" />
-<iselse>
-    <isinclude template="${pdict.query ? 'search/components/brProductTiles' : 'search/components/brPlpProductTiles'}" />
-</isif>
+
+<isinclude template="${pdict.query ? 'search/components/productTiles' : 'search/components/plpProductTiles'}" />
 
 <div class="persistence-link" data-persistenceurl="${pdict.persistenceUrl}"  data-sortpersistenceurl="${pdict.persistenceLink}">
 </div>
