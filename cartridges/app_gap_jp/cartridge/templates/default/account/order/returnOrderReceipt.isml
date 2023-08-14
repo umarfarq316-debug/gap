@@ -2,6 +2,14 @@
     <isloop items="${pdict.order.linkedOrders}" var="linkedOrders" status="loopstatus">
         <isloop items="${pdict.order.returnDate}" var="returnDate" status="loopstatus">
             <div class="totalpagePdf" id="totalpagePdf">
+                <div class="gapandbrlogo" style="display: inline-block">
+                    <span>
+                        <img src="${URLUtils.staticURL('/images/gaplogoNew.svg')}" class="dark" alt="cart icon" style="width: 25px; height: 25px;"/>
+                    </span>
+                    <span>
+                        <img src="${URLUtils.staticURL('/images/BR_bk.png')}" class="dark" alt="cart icon" style="width: 25px; height: 30px;"/>
+                    </span>
+                </div>
                 <div class="header-order-statement" style="text-align: right;">
                     <isprint value="${Resource.msg("returned.order.statemant", "order", null)}" encoding="off" />
                 </div>

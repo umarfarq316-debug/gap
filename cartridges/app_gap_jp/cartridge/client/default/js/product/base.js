@@ -47,7 +47,9 @@ function generatePDF() {
     // Use the window.print() function to trigger the print dialog
     printWindow.print();
 }
-document.getElementById("generate-pdf").addEventListener("click", generatePDF);
+// document.getElementById("generate-pdf").addEventListener("click", generatePDF);
+$("#generate-pdf").on("click", function () { generatePDF(); });
+
 /**
  * Retrieve contextual quantity selector
  * @param {jquery} $el - DOM container for the relevant quantity
