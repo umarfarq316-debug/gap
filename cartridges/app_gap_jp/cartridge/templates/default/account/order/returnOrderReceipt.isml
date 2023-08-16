@@ -1,4 +1,4 @@
-<div class="returnPDF" id="totalpagePdfTop">
+<div class="returnPDF d-none" id="totalpagePdfTop">
     <isloop items="${pdict.order.linkedOrders}" var="linkedOrders" status="loopstatus">
         <isloop items="${pdict.order.returnDate}" var="returnDate" status="loopstatus">
             <div class="totalpagePdf" id="totalpagePdf">
