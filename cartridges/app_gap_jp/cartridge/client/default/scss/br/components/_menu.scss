@@ -210,4 +210,18 @@
             color: $black;
         }
     }
+    .menu-group {
+        position: relative;
+    }
+    .search-mobile-only {
+        padding: 14px;
+        background: $black;
+        color: $white;
+        span{
+            vertical-align: middle;
+        }
+        svg {
+            width: 2.4rem;
+        }
+    }
 }
