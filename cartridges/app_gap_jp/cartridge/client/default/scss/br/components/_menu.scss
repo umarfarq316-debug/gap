@@ -209,10 +209,11 @@
             background-color: $smoke-white !important;
             color: $black;
         }
+        .menu-group {
+            position: relative;
+        }
     }
-    .menu-group {
-        position: relative;
-    }
+    
     .search-mobile-only {
         padding: 14px;
         background: $black;
@@ -222,6 +223,14 @@
         }
         svg {
             width: 2.4rem;
+        }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .main-menu-container {
+        .dropdown-menu.show > .dropdown-menu-inner {
+            max-width: rem-calc(1108);
         }
     }
 }

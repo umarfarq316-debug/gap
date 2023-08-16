@@ -558,7 +558,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             margin-right: rem-calc(-100);
 
             @include media-breakpoint-down(lg) {
-                top: rem-calc(72);
+                top: rem-calc(52);
                 margin-right: 0;
                 border-top: 1px solid $black;
             }
@@ -659,6 +659,18 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     .search-link {
         .modal-dialog {
             max-width: 100%;
+            
+            .backspace-icon {
+                @include media-breakpoint-down(lg) {
+                    top: 1.5rem;
+                    right: 12%;
+                }
+            }
+            .modal-body-search {
+                @include media-breakpoint-down(lg) { 
+                    padding: rem-calc(6);
+                }
+            }
         }
 
         .modal-content {
@@ -705,8 +717,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             .svg-icon-search {
                 @include media-breakpoint-down(lg) {
                     position: absolute;
-                    top: rem-calc(25);
-                    left: rem-calc(25);
+                    top: rem-calc(16);
+                    left: rem-calc(12);
                 }
             }
 
