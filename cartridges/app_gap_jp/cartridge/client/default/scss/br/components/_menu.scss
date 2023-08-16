@@ -38,6 +38,7 @@
     }
 
     .dropdown-menu {
+        background-color: $light-gray;
         .dropdown-link {
             font-weight: 400;
             font-size: rem-calc(14);
@@ -59,6 +60,7 @@
     }
 
     .dropdown-menu-inner {
+        background-color: $light-gray;
         @include media-breakpoint-down(lg) {
             .back-button-placeholder {
                 color: $nero;
@@ -178,6 +180,9 @@
     .dropdown-toggle {
         background: transparent;
     }
+    .dropdown-menu-inner .dropdown-item {
+        background-color: $light-gray;
+    }
 }
 
 .static-links {
@@ -196,4 +201,36 @@
 
 .scrollable-menu {
     display: none;
+}
+
+.menu-toggleable-left {
+    @include media-breakpoint-down($breakpoint-name) {
+        .bg-inverse {
+            background-color: $smoke-white !important;
+            color: $black;
+        }
+        .menu-group {
+            position: relative;
+        }
+    }
+    
+    .search-mobile-only {
+        padding: 14px;
+        background: $black;
+        color: $white;
+        span{
+            vertical-align: middle;
+        }
+        svg {
+            width: 2.4rem;
+        }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .main-menu-container {
+        .dropdown-menu.show > .dropdown-menu-inner {
+            max-width: rem-calc(1108);
+        }
+    }
 }

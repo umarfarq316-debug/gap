@@ -4,6 +4,10 @@
 @import "pdp-attributes";
 @import "../br/variables";
 
+.PDP-page #maincontent {
+    background: $light-gray;
+}
+
 .product-detail {
     .product-name {
         font-weight: 400;

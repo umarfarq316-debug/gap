@@ -2,6 +2,8 @@ footer {
     font-weight: 400;
 
     .footer-bottom {
+        background-color: $light-gray;
+        color: $black;
         .drawer-collapse {
             width: inherit;
             background-color: $white;
@@ -199,9 +201,11 @@ footer {
 footer {
     .footer-menu {
         @extend %body16;
-        background-color: $athens-gray;
+        background-color: $light-gray;
         font-weight: 400;
         padding: rem-calc(0 16);
+        border-bottom: 1px solid $black;
+        border-top: 1px solid $black;
 
         @include media-breakpoint-up(lg) {
             padding: rem-calc(32);
@@ -299,7 +303,7 @@ footer {
     }
 
     .footer-company-info.footer-wrapper {
-        margin-bottom: rem-calc(64);
+        padding-bottom: rem-calc(64);
 
         @include media-breakpoint-down(lg) {
             padding: rem-calc(10 24 32);
@@ -309,7 +313,7 @@ footer {
 }
 
 .footer-company-info {
-    border-top: rem-calc(1) solid $grayish-blue;
+    border-top: rem-calc(1) solid $black;
 
     ul {
         li.separator {
