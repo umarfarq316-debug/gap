@@ -25,7 +25,7 @@
     </div>
     <div class="ping-body-container">
         <div>
-            <form class="ping-form"  method="POST" action="$resumePath" autocomplete="off">
+            <form  method="POST" action="$resumePath" autocomplete="off">
                 <div id="errorMsg" class="ping-messages">
                     #if($errorMessage)
                         <div class="ping-error">$templateMessages.getMessage($messageKeyPrefix, $errorMessage)</div>
@@ -43,7 +43,7 @@
                     <input type="hidden" name="ok" value="" />
                     <input type="hidden" name="adapterState" value="email" />
 
-                    <button type="button" class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "buttonsubmit")">
+                    <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "buttonsubmit")">
                     	お届け先情報の入力に進む
 					</button>
                 </div>
