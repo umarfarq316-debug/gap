@@ -169,6 +169,14 @@
             </div>
         <iselse>
             <div class="product-detail product-wrapper" data-pid="${product.id}">
+                <div class="row">
+                    <div class="col-12">
+                        <!--Breadcrumbs-->
+                        <div class="product-breadcrumb">
+                            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+                        </div>
+                    </div>
+                </div>
                 <!-- Product Name -->
                 <div class="row">
                     <div class="d-lg-none col-sm-12 product-name-mobile ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
@@ -186,7 +194,7 @@
                     <!-- Product Images Carousel -->
                     <isinclude template="product/components/imageCarousel" />
 
-                    <div class="col-12 col-lg product-details-block">
+                    <div class="col-12 col-lg-6 product-details-block">
                         <div class="is-sticky">
                             <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
