@@ -62,6 +62,13 @@
             }
         }
     }
+
+    .product-details-block {
+        @include media-breakpoint-up(lg) {
+            margin: 0;
+            max-width: none;
+        }
+    }
 }
 
 .product-details-block {
