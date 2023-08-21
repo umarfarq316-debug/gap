@@ -59,17 +59,17 @@ module.exports = function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        var pdpDetailSticky = $(".navbar-header").outerHeight();
+        // var pdpDetailSticky = $(".navbar-header").outerHeight();
         if ($("header.br").length) {
             stickyPosition = $("header").height();
         }
         if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
             $("header").addClass("fixed");
-            $(".is-sticky").css("top", pdpDetailSticky);
+            //$(".is-sticky").css("top", pdpDetailSticky);
         } else {
             $("header").removeClass("fixed");
             $("header").css("height", "auto");
-            $(".is-sticky").css("top", "5px");
+            //$(".is-sticky").css("top", "5px");
         }
         lastScrollTop = position;
     });
