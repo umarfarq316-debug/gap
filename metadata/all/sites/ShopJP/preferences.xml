@@ -650,6 +650,14 @@
                     "scriptUrl":"https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js"
                 }
             }</preference>
+            <preference preference-id="tfConfiguration">{               
+                "gap": {
+                    "enable": true
+                },
+                "br": {
+                    "enable": true
+                }
+            }</preference>
             <preference preference-id="plpGridSize">8.0</preference>
             <preference preference-id="plpRefinementSortOrder">{
                 "gap": ["部門", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
