@@ -1,3 +1,5 @@
+/* version: SFCC_JP_08_18_2023 */
+
 $.urlParam = function (name) {
     var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.search);
     return (results !== null) ? results[1] || 0 : false;
@@ -29,7 +31,7 @@ $(document).ready(function() {
     }
 
     $(".ping-button").on("click", function () {
-        var form = $(this).closest(".ping-form");
+        var form = $(this).closest(".ping-login-form");
         var valid = true;
         form.find("input").each(function () {
             if (!this.validity.valid) {
@@ -62,11 +64,11 @@ $(document).ready(function() {
     });
 
     $("form").on("form-valid", function () {
-        // $(this).find(".ping-button").removeAttr("disabled");
+        $(this).find(".ping-button").removeAttr("disabled");
     });
 
     $("form").on("form-invalid", function () {
-        // $(this).find(".ping-button").attr("disabled", true);
+        $(this).find(".ping-button").attr("disabled", true);
     });
 
     $("form input").on("valid", function () {

@@ -18,6 +18,11 @@
             flex-direction: column;
             gap: 0.8rem;
         }
+        @include media-breakpoint-up(lg) {
+            overflow-y: hidden;
+            max-height: 880px;
+            overflow-x: hidden;
+        }
     }
 
 
@@ -42,9 +47,11 @@
 
             @include media-breakpoint-up(lg) {
                 min-width: rem-calc(500);
+                margin-bottom: 10px;
             }
 
             @include media-breakpoint-up(xl) {
+                margin-bottom: 10px;
                 min-width: rem-calc(655);
             }
         }

@@ -128,7 +128,7 @@ function updateCreditCard(addressId, creditCardObj, creditCardID) {
 function removeCreditCard(uuid, addressId) {
     try {
         var SEPARATOR = "/";
-        var headers = serviceHelper.getServiceHeaders(APIConstants.CC_SAVE_SERVICE);
+        var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CC_SAVE_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
 
         // Check if any of below info missing or not valid and prevents the HTTP call to GAP profile credit card service.
