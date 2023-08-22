@@ -17,6 +17,16 @@ function sliceAndConcat(data, fit) {
     return pagename;
 }
 
+// Formats the page name for Quick Add
+function sliceAndConcatForQuickAdd(data, fit) {
+    var slice = data.split(":");
+    var pagename = "";
+    for (var i=0; i < slice.length; i++) {
+        pagename += i == slice.length-1 ? (fit + ":" + "QuickAdd") : (slice[i] + ":");
+    }
+    return pagename;
+}
+
 // Formats the Refinement values
 function formatRefinementText(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
@@ -265,6 +275,8 @@ module.exports = {
             var pageName = sliceAndConcat(utagData.page_name, product.fit);
             var viewData = {};
 
+            var CatID = data.queryString;
+            var catIdValue = CatID.split("=")[1];
             if (data.favorite) {
                 viewData = {
                     business_unit_id : utagData.business_unit_id,
@@ -281,13 +293,42 @@ module.exports = {
                 };
 
                 window.utag.link(viewData);
-            } else {
+            } else if (catIdValue !== "null") {
                 viewData = {
                     business_unit_id : utagData.business_unit_id,
                     channel : utagData.channel,
                     event_name : "cart_add",
                     page_name : pageName,
                     page_type : "InlineBagAdd",
+                    product_brand : utagData.product_brand,
+                    product_category : [product.categories.name],
+                    product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
+                    product_markdown_amount : product_markdown_amount,
+                    product_id : [product.masterId],
+                    product_name : [product.productName],
+                    product_quantity : prod_qty,
+                    product_sku : [product.id],
+                    sfcc: utagData.sfcc,
+                    hashed_customer_email: utagData.hashed_customer_email
+                };
+
+                window.utag.view(viewData);
+
+                // add PDP category info to browser storage after added to bag, if available
+                if (getUrlSearchParam("cid") != "undefined") {
+                    setTealiumProductData(product.id, {
+                        product_category: product.categories.name,
+                        product_category_id: product.categories.ID
+                    });
+                }
+            } else {
+                pageName = sliceAndConcatForQuickAdd(utagData.page_name, product.fit);
+                viewData = {
+                    business_unit_id : utagData.business_unit_id,
+                    channel : utagData.channel,
+                    event_name : "cart_add",
+                    page_name : pageName,
+                    page_type : "QuickAdd",
                     product_brand : utagData.product_brand,
                     product_category : [product.categories.name],
                     product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
