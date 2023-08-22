@@ -271,6 +271,7 @@
                         </div>
                     </div>
                 </div>
+                <div class="product-container-grid d-none d-md-grid"></div>
 
                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                 <isif condition="${brandHelper.isGAPBrand()}">

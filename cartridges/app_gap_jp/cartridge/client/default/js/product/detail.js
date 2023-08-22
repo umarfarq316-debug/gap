@@ -388,3 +388,23 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
         $(".add-to-cart-modal-carousel .glide-slides").find(".slick-dots > li button").trigger("click");
     }
 });
+
+var products = $(".br-carousel").find(".product-image"); // Select the products in the first container
+// Check if it's desktop or mobile
+var isDesktop = $(window).width() >= 991;
+
+if (products.length > 2 && isDesktop) {
+    if (products.length % 2 === 0) {
+        // Even number of products
+        var splitIndex = 2;
+        var remainingProducts = products.slice(splitIndex);
+        $(".product-container-grid").append(remainingProducts);
+    } else {
+        // Odd number of products
+        var firstProduct = products.eq(0);
+        var remainingProducts1 = products.slice(1);
+        $(".product-container-grid").append(remainingProducts1);
+        $(".br-carousel").empty().append(firstProduct);
+    }
+}
+
