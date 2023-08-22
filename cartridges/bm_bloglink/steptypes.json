@@ -1,0 +1,58 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.BlogLink.ImportBlog",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Import blog",
+                "module": "bm_bloglink/cartridge/scripts/jobs/importBlog.js",
+                "transactional": "false",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameter": []
+                }
+            },
+            {
+                "@type-id": "custom.BlogLink.CreateRootFolder",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Create Root Folder",
+                "module": "bm_bloglink/cartridge/scripts/jobs/createRootFolder.js",
+                "transactional": "false",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameter": []
+                }
+            },
+            {
+                "@type-id": "custom.BlogLink.CreateMenuCache",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Create Root Folder",
+                "module": "bm_bloglink/cartridge/scripts/jobs/createMenuCache.js",
+                "transactional": "false",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameter": []
+                }
+            },
+            {
+                "@type-id": "custom.BlogLink.CleanUpBlogs",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Delete all blogs from library",
+                "module": "bm_bloglink/cartridge/scripts/jobs/cleanUpBlogs.js",
+                "transactional": "false",
+                "timeout-in-seconds": "3600",
+                "parameters": {
+                    "parameter": []
+                }
+            }
+        ]
+    }
+}

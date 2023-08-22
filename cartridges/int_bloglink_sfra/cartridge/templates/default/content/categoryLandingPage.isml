@@ -1,0 +1,7 @@
+<iscomment>
+    Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
+</iscomment>
+<isset name="fdid" value="${pdict.CurrentHttpParameterMap.fdid.stringValue || pdict.fdid}" scope="page"/>
+<isinclude template="blogRequires" />
+
+<isinclude url="${URLUtils.url('BlogLink-Category', 'fdid', pdict.CurrentHttpParameterMap.fdid.stringValue || pdict.fdid)}"/>

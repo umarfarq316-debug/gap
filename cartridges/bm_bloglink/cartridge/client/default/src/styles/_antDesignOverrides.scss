@@ -1,0 +1,36 @@
+/* Overrides for AntDesign styles */
+
+@import './functions';
+
+.ant-layout-sider-trigger {
+    bottom: rem-calc(40);
+}
+
+.ql-editor {
+    min-height: rem-calc(400);
+    padding: rem-calc(10);
+}
+
+.ant-row {
+    .ant-form-item-row {
+        flex-direction: column;
+    }
+}
+
+.ant-form-item {
+    width: 100%;
+}
+
+.ant-form-item-label {
+    text-align: left;
+}
+
+.addproduct-shopthis {
+    display: block;
+    width: 100%;
+    margin-bottom: rem-calc(24);
+}
+
+.shop-this-story-help-text {
+    opacity: 0.7;
+}
