@@ -301,11 +301,11 @@ function createCarousel(imgs, $productContainer) {
 
     if (imgs.length > 1) {
         thumbnails.show();
-        brCarousel.find(".product-image").addClass("col-lg-6");
+        // brCarousel.find(".product-image").addClass("col-lg-6");
         gapCarousel.addClass("js-carousel-init");
     } else {
         thumbnails.hide();
-        brCarousel.find(".product-image").removeClass("col-lg-6");
+        // brCarousel.find(".product-image").removeClass("col-lg-6");
         gapCarousel.removeClass("js-carousel-init");
     }
 

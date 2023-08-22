@@ -340,3 +340,8 @@
 .sfcc-recom-prods .recently-viewed .slick-list  .slick-track.hasDuplicate [data-slick-index="0"] {
     order: 0;
 }
+
+.product-container-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}

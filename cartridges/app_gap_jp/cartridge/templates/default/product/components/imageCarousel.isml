@@ -73,10 +73,10 @@
  <iselse>
     <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
-            <div class="product-image-container d-flex">
+            <div class="product-image-container d-md-flex">
                 <div class="br-carousel main-images pdp-images row ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''}">
                     <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
-                        <div class="product-image zoom-box col-12 ${pdict.carouselObjects.length > 1 ? 'col-lg-6' : ''}" id="img-container">
+                        <div class="product-image zoom-box col-12" id="img-container">
                             <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
                                 <video class="product-video" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
                                     <source src="${carouselObject.url}" type="video/mp4">
@@ -99,6 +99,8 @@
                     </isloop>
                     <div class="arrow-controls"></div>
                 </div>
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="zoom-viewer"></div>
             </div>
         </div>
     </div>
