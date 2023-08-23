@@ -97,8 +97,8 @@
                             </isif>
                         </div>
                     </isloop>
-                    <div class="arrow-controls"></div>
                 </div>
+                <div class="arrow-controls"></div>
                 <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
                 <div class="zoom-viewer"></div>
             </div>

@@ -343,5 +343,9 @@
 
 .product-container-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    font-size: 0;
+    .product-image {
+        width: 50% !important;
+        display: inline-block;
+    }
 }
