@@ -14,8 +14,8 @@ module.exports = { function() {
     } else {
         TLA = "ban";
     }
-    (function(r, e , o) {
-        var w=window,d=document,t,s,x;
+    (function (r, e, o) {
+        var w=window, d=document, t, s, x;
         w.tfcapi=t=w.tfcapi||function(){t.q=t.q||[]; t.q.push(arguments);};
         t('init', {storeKey: r, environment: e, ...o});
         x=d.getElementsByTagName('script')[0];
