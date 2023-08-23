@@ -6,7 +6,7 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets");
         var brandID = brandHelper.getActiveBrandId();
-
+        assets.addJs("/js/truefit.js");
         assets.addJs("/js/productDetail.js");
         assets.addCss("/css/product/pdp-" + brandID + ".css");
 
@@ -17,6 +17,9 @@
         };
     </isscript>
 
+    <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page" />
+    <input class="isProduction" value="${require("dw/system/System").getInstanceType() == require("dw/system/System").PRODUCTION_SYSTEM}" type="hidden">
+    <input class="activeBrandID" type="hidden" value="${brandID}"/>
     <isset name="product" value="${pdict.product}" scope="page" />
     <isset name="isQuickView" value="${false}" scope="page" />
     <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
@@ -88,7 +91,10 @@
                                     <isinclude template="product/components/variationAttribute" />
                                 </div>
                             </isloop>
-
+                        <isif condition="${tfConfiguration && tfConfiguration.enable}">
+                            <div class="tfc-fitrec-product" data-styleid="${product.id}" data-locale="ja_JP">
+                            </div>
+                        </isif>
                             <!-- Size Chart -->
                             <isif condition="${product.variationAttributes && product.sizeChartId}">
                                 <div class="size-chart">
