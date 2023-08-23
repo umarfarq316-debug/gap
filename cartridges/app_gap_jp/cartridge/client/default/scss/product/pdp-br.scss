@@ -342,10 +342,130 @@
 }
 
 .product-container-grid {
-    display: grid;
     font-size: 0;
     .product-image {
         width: 50% !important;
         display: inline-block;
+    }
+}
+
+.brPDP {
+    .is-sticky {
+        max-width: 400px;
+        margin: 0px auto;
+    }
+    .product-name {
+        text-align: center;
+        margin-bottom: 0;
+        font-family: 'Banana';
+    }
+    .pricing-rating-container{
+        justify-content: center !important;
+    }
+    .attribute-selector-button.selectable.selected.client-selectable, .attribute-selector-button.selectable.selected {
+        background: transparent;
+        color: black;
+        border: 0;
+        border-bottom: 1px solid black !important;
+        border-radius: 0;
+    }
+    .attribute-selector-button.unselectable, .attribute-selector-button.not-available {
+        border: 0 !important;
+        background: transparent !important;
+        text-decoration: line-through;
+    }
+    .color-attribute .swatch-circle .slash-line {
+        position: absolute;
+        width: 5.365rem;
+        height: 0.271rem;
+        left: -0.5rem;
+        top: 1.8rem;
+        background: #fff;
+        border: 1px solid #404040;
+        border-radius: 0.2rem;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-180deg);
+    }
+    .attribute-selector-button.not-available::after {
+        content: "";
+        display: none;
+    }
+    .attribute-selector-button.selectable {
+        background: transparent;
+        color: black;
+        border: 0 !important;
+    }
+    .swatch-circle.swatch-value, .pdp-color-swatches .color-attribute .swatch-circle.selected {
+        border-radius: 0 !important;
+    }
+    .review-section {
+        justify-content: center;
+    }
+    .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-stars-container {
+        text-align: center;
+    }
+    .p-w-r .pr-snippet-stars {
+        background: transparent;
+    }
+    .tabBr {
+        justify-content: center;
+
+        .nav-link.active {
+            border-bottom: 2px solid black !important;
+            border-radius: 0;
+            outline: 0 !important;
+            border-right: 0 !important;
+            border-left: 0 !important;
+            font-weight: bold;
+        }
+        .nav-link {
+            border: 0 !important;
+            border-bottom: 2px solid rgb(185, 183, 175) !important;
+            font-size: 12px;
+        }
+        .tab-pane.fade li {
+            font-size: 12px;
+        }
+    }
+    .attribute .swatches-group .swatches-pricing {
+        justify-content: center;
+    }
+    .availability-message-container {
+        justify-content: center;
+    }
+    .pr-snippet-write-review-link.pr-underline {
+        color: black;
+    }
+    .color-value.swatch-circle.swatch-value.selected.unselectable {
+        border: 0 !important;
+        border-bottom: 1px solid black !important;
+        background: transparent !important;
+    }
+    .color-attribute {
+        background: transparent !important;
+    }
+    .color-value.swatch-circle.swatch-value.selectable {
+        padding: 2px;
+        background: transparent;
+    }
+    .product-number-rating .ratings {
+        background: transparent;
+    }
+    .pdp-color-swatches .swatches-group-items {
+        justify-content: center;
+    }
+    .tab-pane.fade li {
+        text-align: left;
+    }
+    .prices-add-to-cart-actions {
+        background: transparent;
+    }
+    .simple-quantity .variation-attribute-label {
+        display: none;
+    }
+    .quantity-select.custom-select.form-control.svg-bg-icon-arrow-down {
+        height: 56px;
+        border-right: 0;
+        width: 80px;
     }
 }
