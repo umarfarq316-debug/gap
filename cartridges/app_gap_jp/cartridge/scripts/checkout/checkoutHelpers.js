@@ -414,7 +414,7 @@ function getGaiaxOrderData(orderModel) {
 }
 
 /**
- * Get Order line item details for Gaiax
+ * Get Order line item details for TrueFit
  * @param {Object} orderModel - Order Model
  * @returns {Object} Order line item details
  */
@@ -427,7 +427,7 @@ function getTFOrderData(orderModel) {
         if (orderModel.items && orderModel.items.items.length > 0) {
             orderModel.items.items.forEach(function (lineItem) {
                 var lineItemData = {
-                    productId: lineItem.id.length > 6 ? lineItem.id.substring(0, 6) : lineItem.id, //?
+                    productId: lineItem.id.length > 6 ? lineItem.id.substring(0, 6) : lineItem.id,
                     colorId: lineItem.id.substring(0, 9),
                     quantity: lineItem.quantity,
                     price: lineItem.priceTotal.unitPrice,
