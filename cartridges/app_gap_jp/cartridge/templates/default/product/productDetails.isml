@@ -194,7 +194,7 @@
                     <!-- Product Images Carousel -->
                     <isinclude template="product/components/imageCarousel" />
 
-                    <div class="col-12 col-lg-6 product-details-block">
+                    <div class="col-12 col-lg-6 product-details-block brPDP">
                         <div class="is-sticky">
                             <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
@@ -206,6 +206,9 @@
                                     </isif>
                                 </h1>
                             </div>
+                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                                <isinclude template="product/components/pidRating" />
+                            </div>
                             <div class="pricing-rating-container">
                                 <!-- Prices -->
                                 <div class="prices">
@@ -213,7 +216,7 @@
                                     <isset name="brand" value="${product.brand}" scope="page" />
                                     <isinclude template="product/components/pricing/main" />
                                 </div>
-                                <div class="review-section">
+                                <div class="review-section ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
                                     <isinclude template="product/components/pidRating" />
                                 </div>
                             </div>
@@ -222,7 +225,7 @@
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
 
-                            <div class="attributes px-0">
+                            <div class="attributes px-0 ${brandHelper.isGAPBrand() ? '' : 'text-center'}">
                                 <!-- Attributes and Quantity -->
                                 <isinclude template="product/components/mainAttributes" />
 
@@ -242,23 +245,43 @@
                                     </div>
                                 </isif>
 
-                                <div class="availability-qty">
-                                    <div class="qty-message-container">
-                                        <div class="simple-quantity form-group">
+                                <div class="availability-message-container ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                                    <isinclude template="product/components/productAvailability" />
+                                </div>
+
+                                <div class="${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                                    <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
+                                        <isinclude template="product/components/productAvailability" />
+                                    </div>
+                                    <div class="prices-add-to-cart-actions mb-4">
+                                        <div class="simple-quantity form-group mt-0">
                                             <isinclude template="product/components/quantity" />
                                         </div>
-                                    </div>
-
-                                    <!-- Product Availability -->
-                                    <div class="availability-message-container">
-                                        <isinclude template="product/components/productAvailability" />
+                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+                                        <isinclude template="product/components/addToCartProduct" />
                                     </div>
                                 </div>
 
-                                <div class="prices-add-to-cart-actions">
-                                    <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
-                                    <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
-                                    <isinclude template="product/components/addToCartProduct" />
+                                <div class="${brandHelper.isGAPBrand() ? '' : 'd-none'}">
+                                    <div class="availability-qty">
+                                        <div class="qty-message-container">
+                                            <div class="simple-quantity form-group">
+                                                <isinclude template="product/components/quantity" />
+                                            </div>
+                                        </div>
+
+                                        <!-- Product Availability -->
+                                        <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
+                                            <isinclude template="product/components/productAvailability" />
+                                        </div>
+                                    </div>
+
+                                    <div class="prices-add-to-cart-actions">
+                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+                                        <isinclude template="product/components/addToCartProduct" />
+                                    </div>
                                 </div>
                                 <isif condition="${!brandHelper.isGAPBrand()}">
                                     <div class="row">
