@@ -284,18 +284,18 @@ function createCarousel(imgs, $productContainer) {
 
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
-    //brCarousel.empty();
+    brCarousel.empty();
 
     for (var i = 0; i < imgs.length; i++) {
         if (imgs[i].isVideo && i==1) {
             thumbnails.find(".carousel-indicators").append("<li><div class=\"carousel-item\"><video class=\"d-block thumbnail-video\"><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"thumbnail-video-play-button\"><div class=\"thumbnail-video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div></li>");
             gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
-            //brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
+            brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
         }
         else {
             thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
             gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-            //brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
         }
     }
 
@@ -307,6 +307,25 @@ function createCarousel(imgs, $productContainer) {
         thumbnails.hide();
         // brCarousel.find(".product-image").removeClass("col-lg-6");
         gapCarousel.removeClass("js-carousel-init");
+    }
+
+    var products = $(".br-carousel").find(".product-image"); // Select the products in the first container
+    // Check if it's desktop or mobile
+    var isDesktop = $(window).width() >= 991;
+    $(".product-container-grid").empty();
+    if (products.length > 2 && isDesktop) {
+        if (products.length % 2 === 0) {
+            // Even number of products
+            var splitIndex = 2;
+            var remainingProducts = products.slice(splitIndex);
+            $(".product-container-grid").append(remainingProducts);
+        } else {
+            // Odd number of products
+            var firstProduct = products.eq(0);
+            var remainingProducts1 = products.slice(1);
+            $(".product-container-grid").append(remainingProducts1);
+            $(".br-carousel").empty().append(firstProduct);
+        }
     }
 
     $("body").trigger("pdpUpdated");
