@@ -20,79 +20,176 @@
 <!-- Tab content -->
 
 <isif condition="${!brandHelper.isGAPBrand()}">
-
-<ul class="nav nav-tabs tabBr" id="myTab" role="tablist">
-  <li class="nav-item active" role="presentation">
-    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true"><isprint value="${Resource.msg('label.item.details', 'product', null)}" /></button>
-  </li>
-  <li class="nav-item" role="presentation">
-    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false"> <isprint value="${Resource.msg('label.item.fit', 'product', null)}" /></button>
-  </li>
-  <li class="nav-item" role="presentation">
-    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false"> <isprint value="${Resource.msg('label.item.materials', 'product', null)}" /></button>
-  </li>
-</ul>
-<div class="tab-content tabBr" id="myTabContent">
-  <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-        <isloop items="${attributes.itemDetails}" var="itemDetails" status="loopstatus">
-            <isif condition="${itemDetails != null && typeof(itemDetails) == "object"}">
-                <isloop items="${itemDetails}" var="itemDetails" status="loopstatus">
-                    <li>
-                        <isprint value="${itemDetails}" encoding="on" />
-                    </li>
-                </isloop>
-            <iselse>
-                <isif condition="${itemDetails != null}">
-                    <li>
-                        <isprint value="${itemDetails}" encoding="on" />
-                    </li>
-                </isif>
-            </isif>
-        </isloop>
-  </div>
-  <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-        <isloop items="${attributes.size}" var="size" status="loopstatus">
-            <isif condition="${size != null && typeof(size) == "object"}">
-                <isloop items="${size}" var="size" status="loopstatus">
-                    <li>
-                        <isprint value="${size}" encoding="on" />
-                    </li>
-                </isloop>
-            <iselse>
-                <isif condition="${size != null}">
-                    <li>
-                        <isprint value="${size}" encoding="on" />
-                    </li>
-                </isif>
-            </isif>
-        </isloop>
-        <!-- Size Chart -->
-        <isif condition="${product.variationAttributes && product.sizeChartId}">
-            <div class="size-chart">
-                <isset name="modalTarget" value="${"productDetailSizeModal"}" scope="page" />
-                <isinclude template="product/components/sizeChart" />
+    <div class="navTabsBR d-none d-lg-block">
+        <ul class="nav nav-tabs tabBr" id="myTab" role="tablist">
+        <li class="nav-item active" role="presentation">
+            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true"><isprint value="${Resource.msg('label.item.details', 'product', null)}" /></button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false"> <isprint value="${Resource.msg('label.item.fit', 'product', null)}" /></button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false"> <isprint value="${Resource.msg('label.item.materials', 'product', null)}" /></button>
+        </li>
+        </ul>
+        <div class="tab-content tabBr" id="myTabContent">
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                    <isloop items="${attributes.itemDetails}" var="itemDetails" status="loopstatus">
+                        <isif condition="${itemDetails != null && typeof(itemDetails) == "object"}">
+                            <isloop items="${itemDetails}" var="itemDetails" status="loopstatus">
+                                <li>
+                                    <isprint value="${itemDetails}" encoding="on" />
+                                </li>
+                            </isloop>
+                        <iselse>
+                            <isif condition="${itemDetails != null}">
+                                <li>
+                                    <isprint value="${itemDetails}" encoding="on" />
+                                </li>
+                            </isif>
+                        </isif>
+                    </isloop>
             </div>
-        </isif>
-  </div>
-  <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
-        <isloop items="${attributes.materialsAndCare}" var="materialsAndCare" status="loopstatus">
-            <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
-                <isloop items="${materialsAndCare}" var="materialsAndCare" status="loopstatus">
-                    <li>
-                        <isprint value="${materialsAndCare}" encoding="on" />
-                    </li>
+            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                    <isloop items="${attributes.size}" var="size" status="loopstatus">
+                        <isif condition="${size != null && typeof(size) == "object"}">
+                            <isloop items="${size}" var="size" status="loopstatus">
+                                <li>
+                                    <isprint value="${size}" encoding="on" />
+                                </li>
+                            </isloop>
+                        <iselse>
+                            <isif condition="${size != null}">
+                                <li>
+                                    <isprint value="${size}" encoding="on" />
+                                </li>
+                            </isif>
+                        </isif>
+                    </isloop>
+                    <!-- Size Chart -->
+                    <isif condition="${product.variationAttributes && product.sizeChartId}">
+                        <div class="size-chart">
+                            <isset name="modalTarget" value="${"productDetailSizeModal"}" scope="page" />
+                            <isinclude template="product/components/sizeChart" />
+                        </div>
+                    </isif>
+            </div>
+            <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                <isloop items="${attributes.materialsAndCare}" var="materialsAndCare" status="loopstatus">
+                    <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
+                        <isloop items="${materialsAndCare}" var="materialsAndCare" status="loopstatus">
+                            <li>
+                                <isprint value="${materialsAndCare}" encoding="on" />
+                            </li>
+                        </isloop>
+                    <iselse>
+                        <isif condition="${materialsAndCare != null}">
+                            <li>
+                                <isprint value="${materialsAndCare}" encoding="on" />
+                            </li>
+                        </isif>
+                    </isif>
                 </isloop>
-            <iselse>
-                <isif condition="${materialsAndCare != null}">
-                    <li>
-                        <isprint value="${materialsAndCare}" encoding="on" />
-                    </li>
-                </isif>
-            </isif>
-        </isloop>
-  </div>
-</div>
+            </div>
+        </div>
+    </div>
+    <div class="tabrBRmobile d-md-none">
+        <div id="content" class="${brandHelper.isGAPBrand() ? 'tab-content' : 'tabs-br'}" role="tablist">
+            <div id="pane-details" class="tab-pane fade show ${brandHelper.isGAPBrand() ? 'active' : 'active'}" role="tabpanel" aria-labelledby="details-tab">
+                <div class="card-header" role="tab" id="heading-details">
+                    <h5 class="mb-0">
+                        <a data-bs-toggle="collapse" href="#collapse-details" aria-expanded="${brandHelper.isGAPBrand() ? 'true' : 'true'}" aria-controls="collapse-details" class="tablinks mobile-collapsible">
+                            <isprint value="${Resource.msg('label.item.details', 'product', null)}" />
+                        </a>
+                    </h5>
+                </div>
+                <div id="collapse-details" class="collapse collapse-content ${brandHelper.isGAPBrand() ? 'show' : 'show'}" data-parent="#content" role="tabpanel" aria-labelledby="heading-details">
+                    <ul>
+                        <isloop items="${attributes.itemDetails}" var="itemDetails" status="loopstatus">
+                            <isif condition="${itemDetails != null && typeof(itemDetails) == "object"}">
+                                <isloop items="${itemDetails}" var="itemDetails" status="loopstatus">
+                                    <li>
+                                        <isprint value="${itemDetails}" encoding="on" />
+                                    </li>
+                                </isloop>
+                            <iselse>
+                                <isif condition="${itemDetails != null}">
+                                    <li>
+                                        <isprint value="${itemDetails}" encoding="on" />
+                                    </li>
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </ul>
+                </div>
+            </div>
 
+            <div id="pane-size" class="tab-pane fade show" role="tabpanel" aria-labelledby="size-tab">
+                <div class="card-header" role="tab" id="heading-size">
+                    <h5 class="mb-0">
+                        <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="false" aria-controls="collapse-size" class="tablinks mobile-collapsible">
+                            <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
+                        </a>
+                    </h5>
+                </div>
+                <div id="collapse-size" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
+                    <ul>
+                        <isloop items="${attributes.size}" var="size" status="loopstatus">
+                            <isif condition="${size != null && typeof(size) == "object"}">
+                                <isloop items="${size}" var="size" status="loopstatus">
+                                    <li>
+                                        <isprint value="${size}" encoding="on" />
+                                    </li>
+                                </isloop>
+                            <iselse>
+                                <isif condition="${size != null}">
+                                    <li>
+                                        <isprint value="${size}" encoding="on" />
+                                    </li>
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </ul>
+                    <!-- Size Chart -->
+                    <isif condition="${product.variationAttributes && product.sizeChartId}">
+                        <div class="size-chart">
+                            <isset name="modalTarget" value="${"productDetailSizeModal"}" scope="page" />
+                            <isinclude template="product/components/sizeChart" />
+                        </div>
+                    </isif>
+                </div>
+            </div>
+
+            <div id="pane-material" class="tab-pane fade show" role="tabpanel" aria-labelledby="material-tab">
+                <div class="card-header" role="tab" id="heading-material">
+                    <h5 class="mb-0">
+                        <a data-bs-toggle="collapse" href="#collapse-material" aria-expanded="false" aria-controls="collapse-material" class="tablinks mobile-collapsible">
+                            <isprint value="${Resource.msg('label.item.materials', 'product', null)}" />
+                        </a>
+                    </h5>
+                </div>
+                <div id="collapse-material" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                    <ul>
+                        <isloop items="${attributes.materialsAndCare}" var="materialsAndCare" status="loopstatus">
+                            <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
+                                <isloop items="${materialsAndCare}" var="materialsAndCare" status="loopstatus">
+                                    <li>
+                                        <isprint value="${materialsAndCare}" encoding="on" />
+                                    </li>
+                                </isloop>
+                            <iselse>
+                                <isif condition="${materialsAndCare != null}">
+                                    <li>
+                                        <isprint value="${materialsAndCare}" encoding="on" />
+                                    </li>
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </isif>
 
 <isif condition="${brandHelper.isGAPBrand()}">

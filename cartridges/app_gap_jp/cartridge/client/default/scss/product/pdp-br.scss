@@ -475,6 +475,10 @@
     }
     .tab-pane.fade li {
         text-align: left;
+
+        @include media-breakpoint-down(sm) {
+            text-align: center;
+        }
     }
     .prices-add-to-cart-actions {
         background: transparent;
