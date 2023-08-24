@@ -17,7 +17,6 @@ import {
     Space,
     Select,
     Divider,
-    Switch,
     Tree
 } from 'antd';
 import { useStoreState, useStoreActions } from 'easy-peasy';
@@ -57,11 +56,11 @@ function Tags() {
     const [locales, setLocales] = useState({ default: 'Default' });
     const [locale, setLocale] = useState('default');
     const [title, setTitle] = useState('');
+    const [pdFolderId, setPdFolderId] = useState('');
     const [tagId, setTagId] = useState('');
     const [tagIdPrefix, setTagIdPrefix] = useState('');
     const [tagName, setTagName] = useState('');
     const [description, setDescription] = useState('');
-    const [online, setOnline] = useState(true);
     const [keywords, setKeywords] = useState([]);
     const [loadingTags, setLoadingTags] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -88,17 +87,19 @@ function Tags() {
     const [form] = Form.useForm();
 
     const setTagData = tagData => {
+        const localeData = locale.replace('_', '-');
         form.resetFields();
-        form.setFieldValue(Resource.msg('labelTitle', 'form', null), tagData.title[locale]);
-        form.setFieldValue(Resource.msg('labelName', 'form', null), tagData.name[locale]);
-        form.setFieldValue(Resource.msg('labelDescription', 'form', null), tagData.description[locale]);
-        form.setFieldValue(Resource.msg('labelKeywords', 'form', null), tagData.keywords[locale]);
+        form.setFieldValue(Resource.msg('namePDFolderId', 'form', null), tagData.pdFolderId);
+        form.setFieldValue(Resource.msg('labelTitle', 'form', null), tagData.title[localeData]);
+        form.setFieldValue(Resource.msg('labelName', 'form', null), tagData.name[localeData]);
+        form.setFieldValue(Resource.msg('labelDescription', 'form', null), tagData.description[localeData]);
+        form.setFieldValue(Resource.msg('labelKeywords', 'form', null), tagData.keywords[localeData]);
         setTagId(id);
-        setTitle(tagData.title ? tagData.title[locale] : '');
-        setTagName(tagData.name ? tagData.name[locale] : '');
-        setDescription(tagData.description ? tagData.description[locale] : '');
-        setOnline(tagData.online);
-        setKeywords(tagData.keywords ? tagData.keywords[locale] : '');
+        setTitle(tagData.title ? tagData.title[localeData] : '');
+        setTagName(tagData.name ? tagData.name[localeData] : '');
+        setDescription(tagData.description ? tagData.description[localeData] : '');
+        setPdFolderId(tagData.pdFolderId);
+        setKeywords(tagData.keywords ? tagData.keywords[localeData] : '');
     };
 
     const handleResetForm = () => {
@@ -107,7 +108,6 @@ function Tags() {
         setTitle('');
         setTagName('');
         setDescription('');
-        setOnline(false);
         setKeywords('');
         navigate('/tags', { replace: true });
     };
@@ -171,7 +171,7 @@ function Tags() {
     });
 
     const createTreeData = (entityStructure) => {
-        let item = {
+        const item = {
             title: entityStructure.id,
             selectable: false,
             key: entityStructure.key,
@@ -179,7 +179,7 @@ function Tags() {
         };
 
         if (entityStructure.articles) {
-            let children = entityStructure.articles.map((value) => {
+            const children = entityStructure.articles.map((value) => {
                 return {
                     title: value.name,
                     key: value.id,
@@ -239,56 +239,66 @@ function Tags() {
     };
 
     const handleFormSubmit = async () => {
-        let res;
         setLoading(true);
 
-        const data = {
+        const localeData = locale.replace('_', '-');
+        let data = {
             id: tagId,
             name: {
-                [locale]: tagName
+                [localeData]: tagName
             },
             title: {
-                [locale]: title
+                [localeData]: title
             },
             description: {
-                [locale]: description
+                [localeData]: description
             },
-            online,
             keywords: {
-                [locale]: keywords
+                [localeData]: keywords
             },
-            locale: locale
+            pdFolderId,
+            locale: localeData
+        };
+
+        const handleUpdateTag = async () => {
+            let res;
+            if (tagId && id) {
+                res = await fetchRequest('PUT', api?.updateTag, { id: tagId }, data, {});
+                if (res.success) {
+                    res.data.prevId = data.prevId;
+                }
+            } else {
+                res = await fetchRequest('POST', api?.addTag, { id: tagId }, data, {});
+                if (!res.success) {
+                    message.error(Resource.msg('errorIdExists', 'articles', null));
+                    setLoading(false);
+                    return;
+                }
+            }
+
+            if (res.success) {
+                message.success(Resource.msg(id ? 'notificationUpdated' : 'notificationAdded', 'tags', null));
+                setLoading(false);
+
+                if (id) {
+                    updateTag(res.data);
+                } else {
+                    addTag(res.data);
+                    handleResetForm();
+                }
+
+                navigate('/tags', { state: { refresh: true } });
+            } else if (res.message) {
+                message.error(res.message);
+                setLoading(false);
+            }
         };
 
         if (id && id !== tagId) {
             data.prevId = id;
         }
 
-        if (tagId && id) {
-            res = await fetchRequest('PUT', api?.updateTag, { id: tagId }, {}, data);
-            if (res.success) {
-                res.data.prevId = data.prevId;
-            }
-        } else {
-            res = await fetchRequest('POST', api?.addTag, { id: tagId }, {}, data);
-        }
-
-        if (res.success) {
-            message.success(Resource.msg(id ? 'notificationUpdated' : 'notificationAdded', 'tags', null));
-            setLoading(false);
-
-            if (id) {
-                updateTag(res.data);
-            } else {
-                addTag(res.data);
-                handleResetForm();
-            }
-
-            navigate('/tags', { state: { refresh: true } });
-        } else {
-            message.error(res.message);
-            setLoading(false);
-        }
+        await handleUpdateTag();
     };
 
     const handleTagSearch = value => {
@@ -305,8 +315,6 @@ function Tags() {
     const handleSortTag = value => {
         setSortQuery(value);
     };
-
-    const handleOnlineCHange = value => setOnline(value);
 
     const handleKeywordsChange = e => {
         setKeywords(e.target.value);
@@ -393,6 +401,22 @@ function Tags() {
                                             <strong className={style.form__title} >
                                                 {Resource.msg(id ? 'pageTitleEdit' : 'pageTitleAdd', 'tags', null)}
                                             </strong>
+                                            <Form.Item label={Resource.msg('labelLocale', 'form', null)}>
+                                                <Select
+                                                    defaultValue='default'
+                                                    className={style.locale}
+                                                    value={locale}
+                                                    onChange={handleLocaleChange}
+                                                >
+                                                    {
+                                                        locales && Object.keys(locales).map(mapLocale => (
+                                                            <Option value={mapLocale} key={mapLocale} >
+                                                                {locales[mapLocale]}
+                                                            </Option>
+                                                        ))
+                                                    }
+                                                </Select>
+                                            </Form.Item>
                                             { tagId && <Item
                                                 label={Resource.msg('labelId', 'form', null)}
                                                 rules={[
@@ -416,6 +440,16 @@ function Tags() {
                                                     </Button>
                                                 </Space>
                                             </Item> }
+                                            <Item
+                                                label={Resource.msg('labelPDFolderId', 'form', null)}
+                                                name={Resource.msg('namePDFolderId', 'form', null)}
+                                            >
+                                                <Input
+                                                    placeholder={Resource.msg('placeholderPDFolderId', 'form', null)}
+                                                    value={pdFolderId}
+                                                    disabled
+                                                />
+                                            </Item>
                                             <Item
                                                 label={Resource.msg('labelTitle', 'form', null)}
                                                 name={Resource.msg('labelTitle', 'form', null)}
@@ -456,32 +490,7 @@ function Tags() {
                                                 />
                                             </Item>
 
-                                            <Form.Item label={Resource.msg('labelLocale', 'form', null)}>
-                                                <Select
-                                                    defaultValue='default'
-                                                    className={style.locale}
-                                                    value={locale}
-                                                    onChange={handleLocaleChange}
-                                                >
-                                                    {
-                                                        locales && Object.keys(locales).map(mapLocale => (
-                                                            <Option value={mapLocale} key={mapLocale} >
-                                                                {locales[mapLocale]}
-                                                            </Option>
-                                                        ))
-                                                    }
-                                                </Select>
-                                            </Form.Item>
-
                                             <Divider />
-                                            <Item label={Resource.msg('labelOnline', 'form', null)}>
-                                                <Switch
-                                                    checked={online}
-                                                    checkedChildren={Resource.msg('labelOnline', 'form', null)}
-                                                    unCheckedChildren={Resource.msg('labelOffline', 'form', null)}
-                                                    onChange={handleOnlineCHange}
-                                                />
-                                            </Item>
                                             <Item
                                                 label={Resource.msg('labelKeywords', 'form', null)}
                                                 name={Resource.msg('labelKeywords', 'form', null)}

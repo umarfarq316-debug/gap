@@ -102,7 +102,6 @@
         background-color: var(--dark-blue) !important;
     }
 
-    &-btn[title='Open Style Manager'],
     &-buttons [title='Preview'],
     &-buttons [title='View code'],
     &-buttons [title='Fullscreen'],
@@ -214,13 +213,13 @@
             width: rem-calc(6);
         }
 
+        &:hover {
+            border-color: var(--soft-blue);
+        }
+
         &:has(input:checked) {
             background-color: var(--soft-blue) !important;
             border-color: transparent;
-        }
-
-        &:hover {
-            border-color: var(--soft-blue);
         }
     }
 }
@@ -388,6 +387,85 @@
 .gjs-trt-trait {
     &__wrp-autoplay,
     &__wrp-loop {
+        display: none;
+    }
+}
+
+.gjs-pn-btn[title='Open Style Manager'] {
+    display: block;
+}
+
+.sp-container {
+    margin-left: rem-calc(-672);
+    margin-top: rem-calc(-256);
+}
+
+.gjs-sm-sector:nth-of-type(-n+2) {
+    display: none;
+}
+
+.gjs-sm-sector:nth-of-type(n+5) {
+    display: none;
+}
+
+.gjs-sm-sector:nth-of-type(n+2) {
+    background-color: var(--dark-blue);
+
+    .gjs-radio-items {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        [type=radio] + label {
+            margin: auto;
+        }
+    }
+
+    input:not([type='checkbox']),
+    select,
+    select option,
+    textarea {
+        background-color: var(--black-blue) !important;
+        color: var(--bg-white);
+        border: rem-calc(1) solid var(--black-blue);
+    }
+
+    .gjs-field-arrows {
+        background-color: var(--black-blue) !important;
+    }
+
+    .gjs-sm-label {
+        color: var(--bg-white);
+    }
+
+    .gjs-fields {
+        border: rem-calc(1) solid var(--medium-blue);
+        border-radius: rem-calc(2);
+    }
+
+    .gjs-sm-property {
+        background-color: var(--dark-blue);
+        width: 100%;
+    }
+
+    #gjs-sm-add {
+        margin-top: rem-calc(-5);
+    }
+
+    .gjs-sm-sector-title {
+        color: var(--bg-white);
+        border-color: var(--medium-blue);
+        background: var(--medium-blue);
+        margin-bottom: rem-calc(3);
+    }
+}
+
+.gjs-rte-actionbar {
+    .gjs-rte-action:last-child {
         display: none;
     }
 }

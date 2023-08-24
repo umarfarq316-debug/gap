@@ -4,18 +4,18 @@
 
 'use strict';
 
-var SearchModel = require('*/cartridge/models/searchModel');
-var Site = require('dw/system/Site');
-var Resource = require('dw/web/Resource');
-var Logger = require('dw/system/Logger');
-var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
-var ContentSearchModel = require('dw/content/ContentSearchModel');
-var URLUtils = require('dw/web/URLUtils');
-var ContentMgr = require('dw/content/ContentMgr');
-var ArrayList = require('dw/util/ArrayList');
-var PreferenceModel = require('*/cartridge/models/preference');
+const SearchModel = require('*/cartridge/models/searchModel');
+const Site = require('dw/system/Site');
+const Resource = require('dw/web/Resource');
+const Logger = require('dw/system/Logger');
+const bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const ContentSearchModel = require('dw/content/ContentSearchModel');
+const URLUtils = require('dw/web/URLUtils');
+const ContentMgr = require('dw/content/ContentMgr');
+const ArrayList = require('dw/util/ArrayList');
+const PreferenceModel = require('*/cartridge/models/preference');
 
-var staticText = {
+const staticText = {
     baseFolder: 'Blogs',
     cleanUpFolder: 'BlogLinkDeleteContents',
     folderTypeForTag: '-t-',
@@ -44,42 +44,13 @@ var staticText = {
 };
 
 /**
- * Check if current multi-language folder is the appropriate for the locale
- * @param {Object} folder - multi-language folder
- * @param {string} locale - current storefront locale
- * @returns {boolean} returns if Locale exists or not.
- */
-function checkLocale(folder, locale) {
-    return !!(folder.locale === locale || locale.indexOf(folder.locale) > -1);
-}
-/**
- * Check if there's an WordPress folder for the current locale
- * @param {Array} folderArr - multi-language folder array
- * @param {string} locale - current storefront locale
- * @returns {boolean} returns folder of Locale is exists
- */
-function checkLocaleArray(folderArr, locale) {
-    try {
-        for (let i = 0; i < folderArr.length; i++) {
-            var folder = folderArr[i];
-            if (checkLocale(folder, locale)) {
-                return true;
-            }
-        }
-    } catch (error) {
-        bloglinkLogger.error('Error in checkLocaleArray at line {0}: {1}', error.lineNumber, error);
-    }
-    return false;
-}
-
-/**
  * Uppercase first letter
  * @param {string} stringValue - a string to be uppercased
  * @return {string} - original string value but uppercased
  */
 function ucFirst(stringValue) {
-    var firstLetter = stringValue.slice(0, 1).toUpperCase();
-    return firstLetter + stringValue.substr(1);
+    const firstLetter = stringValue.slice(0, 1).toUpperCase();
+    return firstLetter + stringValue.substring(1);
 }
 
 /**
@@ -108,7 +79,7 @@ function checkInArray(value, searchArray, key) {
  * @return {number} Returns the result of sorting function.
  */
 function getPreferenceSettings() {
-    var settings = new PreferenceModel();
+    const settings = new PreferenceModel();
     return settings;
 }
 
@@ -117,72 +88,130 @@ function getPreferenceSettings() {
  * @returns {BlogFeeds} returns blog feeds.
  */
 function getBlogFeeds() {
-    var preferences = getPreferenceSettings();
-    var parentFolderId = preferences.BlogLinkFolderId;
-    var wpUrlsJson = preferences.BlogLinkSetOfFeedUrl;
-    var mlUrlsJson = preferences.BlogLinkMultiLanguage;
-    var currentLocale = request.locale.toLowerCase();
-    var wpReadyFeeds = [];
-    var mlReadyFeeds = [];
-    var folderIdArray = [];
-    var activeFolderIds = [];
+    const preferences = getPreferenceSettings();
+    const parentFolderId = preferences.BlogLinkFolderId;
+    const wpUrlsJson = preferences.BlogLinkSetOfFeedUrl;
+    const mlUrlsJson = preferences.BlogLinkMultiLanguage;
+    const currentLocale = request.locale.toLowerCase();
+    const wpReadyFeeds = [];
+    const mlReadyFeeds = [];
+    const folderIdArray = [];
+    const activeFolderIds = [];
 
-    try {
-        if (!empty(wpUrlsJson)) {
-            for (let i = 0; i < wpUrlsJson.length; i++) {
-                var wpUrl = wpUrlsJson[i];
-                var currentFeed = JSON.parse(wpUrl);
-                var name = currentFeed.name.toLowerCase();
-                name = name.replace(/\s/g, '-');
-                var folderId = parentFolderId + '-' + name;
+    /**
+    * Fills the active folder array with the folder ids of the blog feeds
+    */
+    function fillActiveFolderArray() {
+        try {
+            if (!empty(wpUrlsJson)) {
+                for (let i = 0; i < wpUrlsJson.length; i++) {
+                    let wpUrl = wpUrlsJson[i];
+                    let currentFeed = JSON.parse(wpUrl);
+                    let name = currentFeed.name.toLowerCase();
+                    name = name.replace(/\s/g, '-');
+                    let folderId = parentFolderId + '-' + name;
 
-                if (folderIdArray.indexOf(folderId) >= 0) {
-                    throw new Error(Resource.msg('blog.invalidrootfolder', 'bloglink', null));
-                } else {
-                    folderIdArray.push(folderId);
-                    wpReadyFeeds.push(currentFeed);
-                    activeFolderIds.push(folderId);
-                }
-            }
-        }
-    } catch (error) {
-        bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
-    }
-
-    try {
-        if (!empty(mlUrlsJson)) {
-            for (let k = 0; k < mlUrlsJson.length; k++) {
-                var mlUrl = mlUrlsJson[k];
-                var currentFeedMl = JSON.parse(mlUrl);
-
-                var nameMl = currentFeedMl.name.toLowerCase();
-                nameMl = nameMl.replace(/\s/g, '-');
-                var locale = currentFeedMl.locale.toLowerCase();
-                var folderIdMl = parentFolderId + '-' + nameMl + '-' + locale;
-
-                var isSameName = false;
-                for (let j = 0; j < folderIdArray.length; j++) {
-                    if (folderIdArray[j] === folderIdMl) {
-                        isSameName = true;
-                        break;
-                    }
-                }
-                if (!isSameName) {
-                    if (folderIdArray.indexOf(folderIdMl) >= 0) {
+                    if (folderIdArray.indexOf(folderId) >= 0) {
                         throw new Error(Resource.msg('blog.invalidrootfolder', 'bloglink', null));
                     } else {
-                        folderIdArray.push(folderIdMl);
-                        mlReadyFeeds.push(currentFeedMl);
-                        if (currentLocale === locale) {
-                            activeFolderIds.push(folderIdMl);
-                        }
+                        folderIdArray.push(folderId);
+                        wpReadyFeeds.push(currentFeed);
+                        activeFolderIds.push(folderId);
                     }
                 }
             }
+        } catch (error) {
+            bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
         }
-    } catch (error) {
-        bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
     }
+
+    /**
+    * Checks if the folder name is already present in the array
+    * @param {string} folderIdMl - Folder id to be checked
+    * @returns {boolean} - true if the folder name is already present in the array
+    */
+    function ifSameName(folderIdMl) {
+        let isSameName = false;
+        try {
+            for (let j = 0; j < folderIdArray.length; j++) {
+                if (folderIdArray[j] === folderIdMl) {
+                    isSameName = true;
+                    break;
+                }
+            }
+        } catch (error) {
+            bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
+        }
+        return isSameName;
+    }
+
+    /**
+    * Push a feed handler to the array of folderIds and mlReadyFeeds
+    * @param {string} folderIdMl - the folderId to push
+    * @param {Object} currentFeedMl - the current feed object
+    * @param {string} locale - the locale of the current feed
+    * @throws {Error} if the folderId is already in the folderIdArray
+    */
+    function pushFeedHandler(folderIdMl, currentFeedMl, locale) {
+        try {
+            if (folderIdArray.indexOf(folderIdMl) >= 0) {
+                throw new Error(Resource.msg('blog.invalidrootfolder', 'bloglink', null));
+            } else {
+                folderIdArray.push(folderIdMl);
+                mlReadyFeeds.push(currentFeedMl);
+                if (currentLocale === locale) {
+                    activeFolderIds.push(folderIdMl);
+                }
+            }
+        } catch (error) {
+            bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
+        }
+    }
+
+    /**
+    * Handles the ML URLs JSON and creates the corresponding folders
+    * @param {Array} folderIdArray - array of folder ids
+    * @throws {Error} - if the root folder is invalid
+    * @returns {Array} - array of folder ids
+    */
+    function mlUrlJsonHandler() {
+        try {
+            if (!empty(mlUrlsJson)) {
+                for (let k = 0; k < mlUrlsJson.length; k++) {
+                    let mlUrl = mlUrlsJson[k];
+                    let currentFeedMl = JSON.parse(mlUrl);
+
+                    let nameMl = currentFeedMl.name.toLowerCase();
+                    nameMl = nameMl.replace(/\s/g, '-');
+                    let locale = currentFeedMl.locale.toLowerCase();
+                    let folderIdMl = parentFolderId + '-' + nameMl + '-' + locale;
+
+                    if (!ifSameName(folderIdMl)) {
+                        pushFeedHandler(folderIdMl, currentFeedMl, locale);
+                    }
+                }
+            }
+        } catch (error) {
+            bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
+        }
+        return null;
+    }
+
+    /**
+    * Fills the localized active folder array
+    * @throws {Error} if the folderId is invalid
+    */
+    function fillLocalizedActiveFolderArray() {
+        try {
+            mlUrlJsonHandler();
+        } catch (error) {
+            bloglinkLogger.error('Error in getBlogFeeds at line {0}: {1}', error.lineNumber, error);
+        }
+    }
+
+    fillActiveFolderArray();
+    fillLocalizedActiveFolderArray();
+
     return {
         wpReadyFeeds: wpReadyFeeds,
         mlReadyFeeds: mlReadyFeeds,
@@ -197,12 +226,18 @@ function getBlogFeeds() {
  * @return {dw.content.Content[]} - array of Content Assets from all WordPress blogs
  */
 function getWpContentAssets(ignoreSearchParams) {
-    var allContentAssets;
-    var locale = request.locale || request.viewData.locale || null;
-    var params = ignoreSearchParams ? {} : request.httpParameterMap;
-    var apiContentSearch = SearchModel.constructSearch(params);
-    var defaultLocale = Site.current.getDefaultLocale();
-    var blogFeeds = getBlogFeeds();
+    let allContentAssets;
+    let params = ignoreSearchParams ? {} : request.httpParameterMap;
+    let searchParams = {};
+    if (!empty(params) && !ignoreSearchParams) {
+        let parameterNames = params.parameterNames;
+        for (let i = 0; i < parameterNames.length; i++) {
+            let paramName = parameterNames[i];
+            let param = params[paramName];
+            searchParams[paramName] = param.value;
+        }
+    }
+    let apiContentSearch = SearchModel.constructSearch(searchParams);
 
     apiContentSearch.addRefinementValues('BlogLinkPostOnline', 1);
     if (Object.prototype.hasOwnProperty.call(params, 'fdid') && params.fdid.stringValue !== null && params.fdid.intValue !== 0) {
@@ -211,13 +246,6 @@ function getWpContentAssets(ignoreSearchParams) {
         allContentAssets = apiContentSearch.content.asList();
     } else {
         apiContentSearch.setFolderID('Blogs');
-        if (!empty(blogFeeds.mlReadyFeeds) && locale !== defaultLocale && checkLocaleArray(blogFeeds.mlReadyFeeds, locale)) {
-            apiContentSearch.addRefinementValues('BlogLinkArticleLocale', locale);
-        }
-        if (!empty(blogFeeds.wpReadyFeeds) || !empty(ContentMgr.getFolder(staticText.baseFolder))) {
-            apiContentSearch.addRefinementValues('BlogLinkArticleLocale', 'default|' + defaultLocale + '|' + defaultLocale.substr(0, 2));
-        }
-
         apiContentSearch.search();
         allContentAssets = apiContentSearch.content.asList();
     }
@@ -226,17 +254,96 @@ function getWpContentAssets(ignoreSearchParams) {
 }
 
 /**
+ * Return all WordPress folder ids content
+ * @param {boolean} params - determines of the search parameters
+ * @return {dw.content.Content[]} - array of Content Assets from all WordPress blogs
+ */
+function getPDArticles(params) {
+    let allContentAssets;
+    let apiContentSearch = SearchModel.constructSearch(params);
+
+    apiContentSearch.addRefinementValues('BlogLinkPostOnline', 1);
+    if (Object.prototype.hasOwnProperty.call(params, 'fdid') && params.fdid !== null && params.fdid !== 0) {
+        apiContentSearch.setFolderID(params.fdid);
+        apiContentSearch.search();
+        allContentAssets = apiContentSearch;
+    }
+
+    return allContentAssets;
+}
+
+/**
+Returns an object containing information about articles to be displayed in a grid format.
+@param {Object} parameters - An object containing parameters to filter and paginate the articles.
+@param {string} parameters.folderId - The ID of the folder containing the articles.
+@param {number} parameters.start - The index of the first article to be displayed.
+@param {number} parameters.size - The number of articles to be displayed per page.
+@param {string} parameters.srule - The sorting rule to be applied to the articles.
+@returns {Object} - An object containing the folder ID, folder name, an array of article models, sorting options HTML, an array of sort options, a load more link, static text, and a boolean indicating whether there are more articles to be loaded.
+*/
+function articleGridContent(parameters) {
+    const PagingModel = require('dw/web/PagingModel');
+    const PDArticleModel = require('*/cartridge/models/PDArticleModel');
+    const renderTemplateHelper = require('*/cartridge/scripts/renderTemplateHelper');
+
+    let searchArticles = getPDArticles({
+        fdid: parameters.folderId,
+        start: parameters.start,
+        size: parameters.size,
+        srule: parameters.srule
+    });
+    let pageModel = new PagingModel(searchArticles.content, searchArticles.count);
+    pageModel.setStart(parameters.start);
+    pageModel.setPageSize(parameters.size);
+    let articles = pageModel.getPageElements();
+    let articleModels = [];
+    while (articles.hasNext()) {
+        let article = articles.next();
+        let pdArticleModelObject = new PDArticleModel(article);
+        articleModels.push(pdArticleModelObject);
+    }
+    let sortOptions = [];
+
+    for (let index = 0; index < staticText.sortOptions.length; index++) {
+        let sortOption = staticText.sortOptions[index];
+        let urlForFolder = URLUtils.abs('BlogLinkPD-LoadArticles', 'fdid', parameters.folderId, 'start', 0, 'size', parameters.start + parameters.size, 'srule', sortOption);
+        sortOptions.push({
+            id: sortOption,
+            name: Resource.msgf('blog.sortby', 'bloglink', null, ucFirst(sortOption.replace('-', ' '))),
+            url: urlForFolder.toString()
+        });
+    }
+    let sortingOptionsHTML = renderTemplateHelper.getRenderedHtml({ sortoptions: sortOptions, srule: parameters.srule }, 'components/modules/pdSortOptions');
+    let hasMore = pageModel.count > (parameters.start + parameters.size);
+    let folder = ContentMgr.getFolder(parameters.folderId);
+    let loadMoreBtn = {
+        loadMore: hasMore,
+        loadMoreLink: URLUtils.url('BlogLinkPD-LoadArticles', 'fdid', parameters.folderId, 'start', parameters.start + parameters.size, 'size', parameters.size, 'srule', parameters.srule).toString(),
+        loadMoreText: Resource.msg('blog.loadMore', 'bloglink', null)
+    };
+    return {
+        folderId: parameters.folderId,
+        folderName: folder.displayName,
+        articles: articleModels,
+        sortingOptionsHTML: sortingOptionsHTML,
+        sortOptions: sortOptions,
+        staticText: staticText,
+        loadMoreBtn: loadMoreBtn
+    };
+}
+
+/**
  * Gets the main category library folders as defined in Custom Site Preferences
  * @return {BlogMenuCategoryItem[]} - array of blog category items to be displayed in blog menu
  */
 function getMainCategories() {
-    var categories = [];
-    var preferences = getPreferenceSettings();
-    var mainCategories = preferences.BlogLinkMainCategories;
-    var blogFeeds = getBlogFeeds();
-    var activeBlogFolders = blogFeeds.activeFolderIds;
+    const categories = [];
+    const preferences = getPreferenceSettings();
+    const mainCategories = preferences.BlogLinkMainCategories;
+    const blogFeeds = getBlogFeeds();
+    const activeBlogFolders = blogFeeds.activeFolderIds;
     if (preferences.BlogLinkLocalBlogName) {
-        var localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+        const localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
         activeBlogFolders.push(localFolderID);
     }
     try {
@@ -246,12 +353,12 @@ function getMainCategories() {
                 if (categories.length === 4) {
                     break;
                 }
-                var folderId = mainCategories[i];
-                var folder = ContentMgr.getFolder(folderId);
+                let folderId = mainCategories[i];
+                let folder = ContentMgr.getFolder(folderId);
 
                 // add the folder to the array only if its parent is the WordPress folder and if it isn't a tag
-                var isInElement = !empty(folder) && activeBlogFolders.indexOf(folder.parent.ID) > -1;
-                var isTag = isInElement && !empty(folder.custom.isBlogLinkTag) && folder.custom.isBlogLinkTag;
+                let isInElement = !empty(folder) && activeBlogFolders.indexOf(folder.parent.ID) > -1;
+                let isTag = isInElement && !empty(folder.custom.isBlogLinkTag) && folder.custom.isBlogLinkTag;
                 if (!isTag && isInElement) {
                     categories.push({
                         id: folder.ID,
@@ -273,13 +380,49 @@ function getMainCategories() {
  * @return {BlogArchiveArticles} archive - contains the article content asset objects grouped by year and month
  */
 function archiveArticles(articles) {
-    var archive = {
+    let archive = {
         months: [],
         years: []
     };
-    var contentAsset = null;
-    var year = null;
-    var month = null;
+    /**
+    * Updates the year in the archive object
+    * @param {number} year - the year to be updated
+    */
+    function yearUpdate(year) {
+        if (!Object.prototype.hasOwnProperty.call(year, archive)) {
+            if (!Array.isArray(archive[year])) {
+                archive[year] = [];
+            }
+            if (archive.years.indexOf(year) === -1) {
+                archive.years.push(year);
+            }
+        }
+    }
+
+    /**
+    * Update the year and month in the archive
+    * @param {string} year - The year to update
+    * @param {string} month - The month to update
+    */
+    function yearAndMonthUpdate(year, month) {
+        if (!Object.prototype.hasOwnProperty.call(archive[year], month)) {
+            if (!Array.isArray(archive[year][month])) {
+                archive[year][month] = [];
+            }
+            if (!(Object.prototype.hasOwnProperty.call(archive.months, year))) {
+                if (!Array.isArray(archive.months[year])) {
+                    archive.months[year] = [];
+                }
+            }
+            if (archive.months[year].indexOf(month) === -1) {
+                archive.months[year].push(month);
+            }
+        }
+    }
+
+    let contentAsset = null;
+    let year = null;
+    let month = null;
 
     try {
         for (let i = 0; i < articles.length; i++) {
@@ -288,28 +431,9 @@ function archiveArticles(articles) {
             month = staticText.months[parseInt(contentAsset.custom.BlogLinkArticleDateMonth, 10)];
 
             // store the years and months in arrays so they can be looped through in the template
-            if (!Object.prototype.hasOwnProperty.call(year, archive)) {
-                if (!Array.isArray(archive[year])) {
-                    archive[year] = [];
-                }
-                if (archive.years.indexOf(year) === -1) {
-                    archive.years.push(year);
-                }
-            }
 
-            if (!Object.prototype.hasOwnProperty.call(archive[year], month)) {
-                if (!Array.isArray(archive[year][month])) {
-                    archive[year][month] = [];
-                }
-                if (!(Object.prototype.hasOwnProperty.call(archive.months, year))) {
-                    if (!Array.isArray(archive.months[year])) {
-                        archive.months[year] = [];
-                    }
-                }
-                if (archive.months[year].indexOf(month) === -1) {
-                    archive.months[year].push(month);
-                }
-            }
+            yearUpdate(year);
+            yearAndMonthUpdate(year, month);
 
             // store the articles in a multidimensional array, with the year and month as keys
             archive[year][month].push(contentAsset);
@@ -321,44 +445,16 @@ function archiveArticles(articles) {
     return archive;
 }
 
+
 /**
- * Gets the latest articles sorted by the publish date in descending order by default.
- * @param {Object} articleOptions Contains the function parameters.
- * @param {number} options.startFrom The position to start from.
- * @param {number} options.articleCount Number of articles to retrieve.
- * @param {string} options.excludedArticle The ID of the article to be excluded, necessary so that
- * the featured article isn't included twice in the page.
- * @param {string} options.fdid The ID of the category to retrieve articles from; if the value is 0
- * or undefined, then articles from all categories will be returned.
- * @param {boolean} options.archive Specifies whether to retrieve the articles in archive format.
- * @return {BlogLatestArticles} Object containing an array of content assets
- */
-function getLatestArticles(articleOptions) {
-    var contentAsset = null;
-    var options = articleOptions;
-    var latestArticles = {};
-    latestArticles.content = new ArrayList();
-
-    var onlineContent = getWpContentAssets(false);
-    var length = onlineContent.length;
-
-    // adjust the loop parameters
-    options.startFrom = parseInt(options.startFrom, 10);
-    options.articleCount = parseInt(options.articleCount, 10);
-
-    if (options.startFrom > length) {
-        options.startFrom = length;
-    }
-
-    options.articleCount += options.startFrom;
-    if (options.articleCount > length) {
-        options.articleCount = length;
-    }
-    var preferences = getPreferenceSettings();
-    var excludedArticleID = options.excludedArticleID || '';
-    if (preferences.BlogLinkFeaturedArticle && options.action === 'BlogLink-Home') {
-        excludedArticleID += preferences.BlogLinkFeaturedArticle;
-    }
+* Add the latest content assets to the array
+* @param {Object} options - options object containing article count, start from and excluded article
+* @param {Array} onlineContent - array of content assets
+* @param {Object} contentAsset - content asset object
+* @param {Object} latestArticles - object containing the latest articles
+* @param {string} excludedArticleID - string containing the excluded article ID
+*/
+function addLatestContentAssets(options, onlineContent, contentAsset, latestArticles, excludedArticleID) {
     // add the latest content assets to the array
     try {
         for (let j = options.startFrom; j < options.articleCount; j++) {
@@ -375,11 +471,17 @@ function getLatestArticles(articleOptions) {
     } catch (error) {
         bloglinkLogger.error('Error in getLatestArticles at line {0}: {1}', error.lineNumber, error);
     }
-    latestArticles.excludedArticleID = excludedArticleID;
-    // archive articles if specified
-    if (options.archive) {
-        latestArticles.content = archiveArticles(latestArticles.content);
-    }
+}
+
+/**
+* Checks if there are any more content assets left
+* @param {Object} options - the options object
+* @param {Object} onlineContent - the online content object
+* @param {number} length - the length of the online content object
+* @param {Object} latestArticles - the latest articles object
+* @param {Array} excludedArticleID - the array of excluded article IDs
+*/
+function checkRestOfTheAssets(options, onlineContent, length, latestArticles, excludedArticleID) {
     // check if there are any more content assets left
     try {
         if (options.articleCount <= length) {
@@ -393,6 +495,53 @@ function getLatestArticles(articleOptions) {
     } catch (error) {
         bloglinkLogger.error('Error in getLatestArticles at line {0}: {1}', error.lineNumber, error);
     }
+}
+
+/**
+ * Gets the latest articles sorted by the publish date in descending order by default.
+ * @param {Object} articleOptions Contains the function parameters.
+ * @param {number} options.startFrom The position to start from.
+ * @param {number} options.articleCount Number of articles to retrieve.
+ * @param {string} options.excludedArticle The ID of the article to be excluded, necessary so that
+ * the featured article isn't included twice in the page.
+ * @param {string} options.fdid The ID of the category to retrieve articles from; if the value is 0
+ * or undefined, then articles from all categories will be returned.
+ * @param {boolean} options.archive Specifies whether to retrieve the articles in archive format.
+ * @return {BlogLatestArticles} Object containing an array of content assets
+ */
+function getLatestArticles(articleOptions) {
+    let contentAsset = null;
+    const options = articleOptions;
+    let latestArticles = {};
+    latestArticles.content = new ArrayList();
+
+    const onlineContent = getWpContentAssets(false);
+    const length = onlineContent.length;
+
+    // adjust the loop parameters
+    options.startFrom = parseInt(options.startFrom, 10);
+    options.articleCount = parseInt(options.articleCount, 10);
+
+    if (options.startFrom > length) {
+        options.startFrom = length;
+    }
+
+    options.articleCount += options.startFrom;
+    if (options.articleCount > length) {
+        options.articleCount = length;
+    }
+    const preferences = getPreferenceSettings();
+    let excludedArticleID = options.excludedArticleID || '';
+    if (preferences.BlogLinkFeaturedArticle && options.action === 'BlogLink-Home') {
+        excludedArticleID += preferences.BlogLinkFeaturedArticle;
+    }
+    addLatestContentAssets(options, onlineContent, contentAsset, latestArticles, excludedArticleID);
+    latestArticles.excludedArticleID = excludedArticleID;
+    // archive articles if specified
+    if (options.archive) {
+        latestArticles.content = archiveArticles(latestArticles.content);
+    }
+    checkRestOfTheAssets(options, onlineContent, length, latestArticles, excludedArticleID);
 
     return latestArticles;
 }
@@ -405,9 +554,9 @@ function getLatestArticles(articleOptions) {
  * @return {dw.content.Content} Object containing the featured article data.
  */
 function getFeaturedArticle(excludedArticleID) {
-    var preferences = getPreferenceSettings();
-    var featuredArticleAssetId = preferences.BlogLinkFeaturedArticle;
-    var featuredArticle = null;
+    const preferences = getPreferenceSettings();
+    const featuredArticleAssetId = preferences.BlogLinkFeaturedArticle;
+    let featuredArticle = null;
 
     if (!empty(featuredArticleAssetId)) {
         featuredArticle = ContentMgr.getContent(featuredArticleAssetId);
@@ -417,12 +566,12 @@ function getFeaturedArticle(excludedArticleID) {
         return featuredArticle;
     }
 
-    var latestArticlesOptions = {
+    const latestArticlesOptions = {
         startFrom: 0,
         articleCount: 1,
         excludedArticleID: excludedArticleID
     };
-    var latestArticles = getLatestArticles(latestArticlesOptions);
+    const latestArticles = getLatestArticles(latestArticlesOptions);
     if (latestArticles.content.length > 0) {
         featuredArticle = latestArticles.content[0];
     }
@@ -430,30 +579,75 @@ function getFeaturedArticle(excludedArticleID) {
 }
 
 /**
+* Push CMS categories to cmsCategories array
+* @param {dw.object.Folder} parentFolder - the parent folder object
+* @param {Array} cmsCategories - the array of categories
+*/
+function pushCmsCategories(parentFolder, cmsCategories) {
+    for (let j = 0; j < parentFolder.subFolders.length; j++) {
+        let subFolder = parentFolder.subFolders[j];
+        if (empty(subFolder.custom.isBlogLinkTag) || !subFolder.custom.isBlogLinkTag) {
+            let category = {
+                id: subFolder.ID,
+                displayName: subFolder.displayName
+            };
+            cmsCategories.push(category);
+        }
+    }
+}
+
+/**
+* Push the site categories to the categoriesSites array
+* @param {dw.object.Folder} parentFolder - the parent folder object
+* @param {Array} categoriesSites - the array of categories to be pushed
+* @param {string} localFolderID - the local folder ID
+* @param {Array} cmsCategories - the array of categories from CMS
+*/
+function pushSiteCategories(parentFolder, categoriesSites, localFolderID, cmsCategories) {
+    let cmsFolderDescription = {
+        categories: cmsCategories,
+        name: parentFolder.displayName,
+        id: parentFolder.ID
+    };
+    if (parentFolder.ID === localFolderID) {
+        categoriesSites.push(cmsFolderDescription);
+    } else {
+        let folderDescription = JSON.parse(parentFolder.description) || [];
+        for (let j = 0; j < folderDescription.length; j++) {
+            categoriesSites.push(folderDescription[j]);
+        }
+    }
+}
+
+/**
  * Gets all the category library folders from the WordPress parent folders and groups them for column rendering
  * @return {BlogMenuBlogCategories[]} Array of blogs categories objects
  */
 function getCategories() {
-    var categoriesSites = [];
-    var blogFeeds = getBlogFeeds();
-    var preferences = getPreferenceSettings();
-    var activeBlogFolders = blogFeeds.activeFolderIds;
+    let categoriesSites = [];
+    let cmsCategories = [];
+    const blogFeeds = getBlogFeeds();
+    const preferences = getPreferenceSettings();
+    let localFolderID = '';
+    let activeBlogFolders = blogFeeds.activeFolderIds;
     if (preferences.BlogLinkLocalBlogName) {
-        var localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+        localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
         activeBlogFolders.push(localFolderID);
     }
 
     try {
         if (!empty(activeBlogFolders)) {
-            for (let i = 0; i < activeBlogFolders.length; i++) {
-                var folderId = activeBlogFolders[i];
-                var parentFolder = ContentMgr.getFolder(folderId);
+            let folderId;
+            let parentFolder;
 
+            for (let i = 0; i < activeBlogFolders.length; i++) {
+                folderId = activeBlogFolders[i];
+                parentFolder = ContentMgr.getFolder(folderId);
                 if (!empty(parentFolder)) {
-                    var folderDescription = JSON.parse(parentFolder.description) || [];
-                    for (let j = 0; j < folderDescription.length; j++) {
-                        categoriesSites.push(folderDescription[j]);
+                    if (parentFolder.ID === localFolderID) {
+                        pushCmsCategories(parentFolder, cmsCategories);
                     }
+                    pushSiteCategories(parentFolder, categoriesSites, localFolderID, cmsCategories);
                 }
             }
         }
@@ -470,16 +664,16 @@ function getCategories() {
  * @return {dw.content.Content[]} Array containing the popular posts content objects.
  */
 function getPopularPosts(preferences) {
-    var popularPosts = [];
-    var definedPopularPosts = [];
-    var contentAsset = null;
+    let popularPosts = [];
+    let definedPopularPosts = [];
+    let contentAsset = null;
 
     definedPopularPosts = preferences.BlogLinkPopularPosts;
     if (definedPopularPosts.length === 0) {
         return popularPosts;
     }
 
-    var popularPostCount = definedPopularPosts.length;
+    const popularPostCount = definedPopularPosts.length;
 
     // retrieve the specified number of popular posts
     try {
@@ -503,8 +697,8 @@ function getPopularPosts(preferences) {
  * @return {Array} Array that contains the distinct years and months of publication for all articles
  */
 function getArchiveMenu() {
-    var blogsFolder = ContentMgr.getFolder('Blogs');
-    var archiveMenu = JSON.parse(blogsFolder.description);
+    const blogsFolder = ContentMgr.getFolder('Blogs');
+    const archiveMenu = JSON.parse(blogsFolder.description);
 
     return archiveMenu;
 }
@@ -516,15 +710,15 @@ function getArchiveMenu() {
  * @returns {BlogSortOption[]} Sort Options Objects containing id, name and url.
  */
 function getSortOptions(action) {
-    var params = request.httpParameterMap;
-    var sortOptions = [];
-    var fdid = Object.prototype.hasOwnProperty.call(params, 'fdid') && params.fdid !== null ? params.fdid.value : '';
-    var searchPhrase = Object.prototype.hasOwnProperty.call(params, 'q') && params.q !== null ? params.q.value : '';
+    const params = request.httpParameterMap;
+    let sortOptions = [];
+    const fdid = Object.prototype.hasOwnProperty.call(params, 'fdid') && params.fdid !== null ? params.fdid.value : '';
+    const searchPhrase = Object.prototype.hasOwnProperty.call(params, 'q') && params.q !== null ? params.q.value : '';
 
     try {
         for (let index = 0; index < staticText.sortOptions.length; index++) {
-            var sortOption = staticText.sortOptions[index];
-            var urlForFolder = fdid ? ContentSearchModel.urlForFolder('BlogLink-Category', fdid) : URLUtils.url(action);
+            let sortOption = staticText.sortOptions[index];
+            let urlForFolder = fdid ? ContentSearchModel.urlForFolder('BlogLink-Category', fdid) : URLUtils.url(action);
             urlForFolder.append('srule', sortOption);
             if (searchPhrase) {
                 urlForFolder.append('q', searchPhrase);
@@ -547,11 +741,11 @@ function getSortOptions(action) {
  * @return {string[]} tags - the folder IDs of the article tags
  */
 function getArticleTagIds(article) {
-    var tags = [];
+    let tags = [];
 
     try {
         for (let i = 0; i < article.folders.length; i++) {
-            var folder = article.folders[i];
+            let folder = article.folders[i];
             if (folder.custom.isBlogLinkTag !== null) {
                 tags.push(folder.ID);
             }
@@ -575,11 +769,11 @@ function calculateIntersectPercentage(arr1, arr2) {
         return 0;
     }
 
-    var intersection = arr1.filter(function (el) {
+    const intersection = arr1.filter(function (el) {
         return arr2.indexOf(el) !== -1;
     });
 
-    var result = (intersection.length / arr1.length) * 100;
+    const result = (intersection.length / arr1.length) * 100;
     return result;
 }
 
@@ -589,22 +783,22 @@ function calculateIntersectPercentage(arr1, arr2) {
  * @return {dw.content.Content[]} Array containing the related posts content objects.
  */
 function getRelatedPosts(articleId) {
-    var currentArticle = ContentMgr.getContent(articleId);
-    var relatedPosts = [];
+    const currentArticle = ContentMgr.getContent(articleId);
+    let relatedPosts = [];
     if (currentArticle === null) {
         return relatedPosts;
     }
-    var currentArticleTags = getArticleTagIds(currentArticle);
-    var preferences = getPreferenceSettings();
-    var articles = [];
-    var tagPercentage = preferences.BlogLinkRelatedTagPercentageThreshhold;
-    var intersectPercentage = 0;
-    var relatedPostCount = parseInt(preferences.BlogLinkRelatedPostCount, 10) || 3;
-    var contentAssets = getWpContentAssets(false);
+    const currentArticleTags = getArticleTagIds(currentArticle);
+    const preferences = getPreferenceSettings();
+    let articles = [];
+    const tagPercentage = preferences.BlogLinkRelatedTagPercentageThreshhold;
+    let intersectPercentage = 0;
+    let relatedPostCount = parseInt(preferences.BlogLinkRelatedPostCount, 10) || 3;
+    const contentAssets = getWpContentAssets(false);
 
     try {
         for (let i = 0; i < contentAssets.length; i++) {
-            var contentAsset = contentAssets[i];
+            let contentAsset = contentAssets[i];
             if (contentAsset.ID !== articleId) {
                 intersectPercentage = calculateIntersectPercentage(currentArticleTags, getArticleTagIds(contentAsset));
                 if (intersectPercentage >= tagPercentage) {
@@ -640,11 +834,38 @@ function getRelatedPosts(articleId) {
  * @return {dw.catalog.PriceBook} Root price book of the product
  */
 function getRootPriceBook(priceBook) {
-    var rootPriceBook = priceBook;
+    let rootPriceBook = priceBook;
     while (rootPriceBook.parentPriceBook) {
         rootPriceBook = rootPriceBook.parentPriceBook;
     }
     return rootPriceBook;
+}
+
+/**
+* Returns a product object with the given properties
+* @param {Object} prodObj - the product object to be returned
+* @param {dw.catalog.PriceModel} priceModel - the price model of the product
+* @param {dw.catalog.Product} product - the product object
+* @param {string} productImage - the image of the product
+* @param {string} productId - the product ID
+* @param {dw.value.Money} salesPrice - the sales price of the product
+*/
+function getProdObj(prodObj, priceModel, product, productImage, productId, salesPrice) {
+    if (priceModel.priceInfo) {
+        let priceBook = getRootPriceBook(priceModel.priceInfo.priceBook);
+        let listPrice = priceModel.getPriceBookPrice(priceBook.ID);
+        prodObj.listPrice = listPrice;
+    }
+    if (product.productSet) {
+        let minPrice = priceModel.minPrice;
+        prodObj.minPrice = minPrice;
+    }
+    let url = URLUtils.abs('Product-Show', 'pid', productId);
+    prodObj.url = url;
+    prodObj.salesPrice = salesPrice;
+    prodObj.name = product.name;
+    prodObj.productImage = productImage;
+    prodObj.productID = productId;
 }
 
 /**
@@ -653,28 +874,27 @@ function getRootPriceBook(priceBook) {
  * @return {Array} Array of products
  */
 function getArticlesProducts(article) {
-    var ProductMgr = require('dw/catalog/ProductMgr');
-    var products = [];
-    var productIds = [];
+    const ProductMgr = require('dw/catalog/ProductMgr');
+    let products = [];
+    let productIds = [];
     try {
-        var postMeta = JSON.parse(article.custom.BlogLinkPostMeta);
+        const postMeta = JSON.parse(article.custom.BlogLinkPostMeta);
         if (!empty(postMeta) && !empty(postMeta.products)) {
             productIds = postMeta.products;
         }
     } catch (e) {
-        var error = e;
-        bloglinkLogger.error(error.toString());
+        bloglinkLogger.error(e.toString());
     }
 
     try {
         for (let productIndex = 0; productIndex < productIds.length; productIndex++) {
-            var productId = productIds[productIndex].productid;
-            var product = ProductMgr.getProduct(productId);
+            let productId = productIds[productIndex].productid;
+            let product = ProductMgr.getProduct(productId);
             if (!empty(product) && product.isAssignedToSiteCatalog()) {
-                var prodObj = {};
-                var priceModel;
-                var productImage;
-                var productvariation = product.variationModel;
+                let prodObj = {};
+                let priceModel;
+                let productImage;
+                let productvariation = product.variationModel;
                 if (product.master || product.variationGroup) {
                     priceModel = productvariation.variants[0].priceModel;
                     productImage = productvariation.defaultVariant.getImage('medium', 0);
@@ -682,22 +902,8 @@ function getArticlesProducts(article) {
                     priceModel = product.priceModel;
                     productImage = product.getImage('medium', 0);
                 }
-                var salesPrice = priceModel.price;
-                if (priceModel.priceInfo) {
-                    var priceBook = getRootPriceBook(priceModel.priceInfo.priceBook);
-                    var listPrice = priceModel.getPriceBookPrice(priceBook.ID);
-                    prodObj.listPrice = listPrice;
-                }
-                if (product.productSet) {
-                    var minPrice = priceModel.minPrice;
-                    prodObj.minPrice = minPrice;
-                }
-                var url = URLUtils.abs('Product-Show', 'pid', productId);
-                prodObj.url = url;
-                prodObj.salesPrice = salesPrice;
-                prodObj.name = product.name;
-                prodObj.productImage = productImage;
-                prodObj.productID = productId;
+                let salesPrice = priceModel.price;
+                getProdObj(prodObj, priceModel, product, productImage, productId, salesPrice);
                 products.push(prodObj);
             }
         }
@@ -708,36 +914,76 @@ function getArticlesProducts(article) {
 }
 
 /**
- * This retrieves the blog articles
- * @param {boolean} blogArchive blogArchive
- * @param {string} action - action parameter
- * @returns {{
- *  articleTileTemplate: string,
- *  template: string,
- *  archiveMenu: any[],
- *  featuredArticle: {},
- *  popularPosts: [],
- *  articles: [],
- *  srule: string,
- *  category: {
- *      id: string,
- *      name: string
- * }
- *}} blog
- */
+* Gets the page description and keywords for the blog post
+* @param {dw.util.Collection} contentArr - array of content assets
+* @param {boolean} checkOnline - flag to check if the post is online
+* @param {Array} pageDescription - array of page descriptions
+* @param {Array} pageKeywords - array of page keywords
+* @param {Array} articleTags - array of article tags
+*/
+function getPageDescriptionAndKeywords(contentArr, checkOnline, pageDescription, pageKeywords, articleTags) {
+    for (let i = 0; i < contentArr.length; i++) {
+        let contentAsset = contentArr[i];
+        if (!checkOnline || contentAsset.custom.BlogLinkPostOnline === 1) {
+            pageDescription.push(contentAsset.name);
+            articleTags = getArticleTagIds(contentAsset);
+
+            for (let j = 0; j < articleTags.length; j++) {
+                let articleTag = articleTags[j];
+                pageKeywords.push(articleTag);
+            }
+        }
+    }
+}
+
+/**
+* Sets page meta data for the given folder
+* @param {dw.content.Folder} folder - the folder object
+* @param {Object} blog - the blog object
+* @param {Object} category - the category object
+* @param {string} throwMessage - the error message to throw
+* @param {Array} pageDescription - the page description array
+* @param {Array} pageKeywords - the page keywords array
+* @param {Array} articleTags - the article tags array
+*/
+function setPageMeta(folder, blog, category, throwMessage, pageDescription, pageKeywords, articleTags) {
+    const preferences = getPreferenceSettings();
+    if (folder) {
+        const checkOnline = folder.parent.ID === preferences.BlogLinkBlogName || folder.ID === preferences.BlogLinkBlogName;
+        if (folder.parent.ID.indexOf(preferences.BlogLinkFolderId) === -1 && folder.parent.ID.indexOf(preferences.BlogLinkBlogName) === -1) {
+            throw (throwMessage);
+        }
+
+        category.id = folder.ID;
+        category.name = folder.displayName;
+        blog.category = category;
+        let contentArr = folder.onlineContent.toArray();
+        // set page meta data
+        getPageDescriptionAndKeywords(contentArr, checkOnline, pageDescription, pageKeywords, articleTags);
+        blog.setPageMetadata(
+            !empty(folder.pageTitle) ? folder.pageTitle : category.name,
+            !empty(folder.pageDescription) ? folder.pageDescription : pageDescription.join(', ').substring(0, 155),
+            !empty(folder.pageKeywords) ? folder.pageKeywords : pageKeywords.join(', ')
+        );
+    }
+}
+
+/**
+* Gets the blog articles for the blog landing page
+* @param {boolean} blogArchive - whether the page is an archive page
+* @param {string} action - the action of the page
+* @returns {Object} blog - the blog object with page metadata, popular posts, articles, and latest articles options
+*/
 function getArticles(blogArchive, action) {
-    var preferences = getPreferenceSettings();
-    var params = request.httpParameterMap;
-    var startFrom = Object.prototype.hasOwnProperty.call(params, 'start_from') &&
-        params.start_from.intValue ? params.start_from.intValue : 0;
-    var articleLoadCount = Object.prototype.hasOwnProperty.call(params, 'count') &&
-        params.count.intValue ? params.count.intValue : 0;
-    var fdid = Object.prototype.hasOwnProperty.call(params, 'fdid') &&
-        params.fdid.stringValue ? params.fdid.stringValue : '0';
-    var excludedArticleID = params.excludedArticleID.stringValue;
-    var latestArticlesOptions = {};
-    var featuredArticleId = null;
-    var blog = {
+    const preferences = getPreferenceSettings();
+    const params = request.httpParameterMap;
+    const startFrom = Object.prototype.hasOwnProperty.call(params, 'start_from') && params.start_from.stringValue ? params.start_from.stringValue : '0';
+    const articleLoadCount = Object.prototype.hasOwnProperty.call(params, 'count') && params.count.intValue ? params.count.intValue : 0;
+    const fdid = Object.prototype.hasOwnProperty.call(params, 'fdid') && params.fdid.stringValue ? params.fdid.stringValue : '0';
+    const excludedArticleID = params.excludedArticleID.stringValue;
+    let latestArticlesOptions = {};
+    let featuredArticleId = null;
+    const blog = {
         setPageMetadata: function (pageTitle, pageDescription, pageKeywords) { // NOSONAR
             this.pageTitle = pageTitle;
             this.pageDescription = pageDescription;
@@ -747,8 +993,8 @@ function getArticles(blogArchive, action) {
     };
 
     try {
-        var articleTileType = 'articleTile1';
-        var articleCount;
+        let articleTileType = 'articleTile1';
+        let articleCount;
         if (blogArchive) {
             articleCount = articleLoadCount || parseInt(preferences.BlogLinkArchiveArticleCount, 10);
             if (!empty(articleTileType)) {
@@ -783,51 +1029,25 @@ function getArticles(blogArchive, action) {
                 if (blog.featuredArticle) {
                     featuredArticleId = blog.featuredArticle.ID;
                 }
+                blog.pageDescription = preferences.BlogLinkBlogDescription;
+                blog.pageKeywords = preferences.BlogLinkBlogName;
                 blog.setPageMetadata(
                     preferences.BlogLinkBlogName,
-                    blog.pageDescription = preferences.BlogLinkBlogDescription,
-                    blog.pageKeywords = preferences.BlogLinkBlogName
+                    blog.pageDescription,
+                    blog.pageKeywords
                 );
             } else {
                 if (!empty(articleTileType)) {
                     articleTileType = preferences.BlogLinkCategoryArticleTileType;
                 }
                 blog.articleTileTemplate = 'components/article/' + articleTileType;
-                var category = [];
-                var folder = ContentMgr.getFolder(fdid);
-                var pageDescription = [];
-                var pageKeywords = [];
-                var articleTags = [];
-                var throwMessage = 'Category ID is not a valid WordPress folder.';
-                if (folder) {
-                    var checkOnline = folder.parent.ID === preferences.BlogLinkBlogName || folder.ID === preferences.BlogLinkBlogName;
-                    if (folder.parent.ID.indexOf(preferences.BlogLinkFolderId) === -1 && folder.parent.ID.indexOf(preferences.BlogLinkBlogName) === -1) {
-                        throw (throwMessage);
-                    }
-
-                    category.id = folder.ID;
-                    category.name = folder.displayName;
-                    blog.category = category;
-                    var contentArr = folder.onlineContent.toArray();
-                    // set page meta data
-                    for (let i = 0; i < contentArr.length; i++) {
-                        var contentAsset = contentArr[i];
-                        if (!checkOnline || (checkOnline && contentAsset.custom.BlogLinkPostOnline === 1)) {
-                            pageDescription.push(contentAsset.name);
-                            articleTags = getArticleTagIds(contentAsset);
-
-                            for (let j = 0; j < articleTags.length; j++) {
-                                var articleTag = articleTags[j];
-                                pageKeywords.push(articleTag);
-                            }
-                        }
-                    }
-                    blog.setPageMetadata(
-                        !empty(folder.pageTitle) ? folder.pageTitle : category.name,
-                        !empty(folder.pageDescription) ? folder.pageDescription : pageDescription.join(', ').substr(0, 155),
-                        !empty(folder.pageKeywords) ? folder.pageKeywords : pageKeywords.join(', ')
-                    );
-                }
+                let category = [];
+                const folder = ContentMgr.getFolder(fdid);
+                let pageDescription = [];
+                let pageKeywords = [];
+                let articleTags = [];
+                const throwMessage = 'Category ID is not a valid WordPress folder.';
+                setPageMeta(folder, blog, category, throwMessage, pageDescription, pageKeywords, articleTags);
             }
             articleCount = articleLoadCount || parseInt(preferences.BlogLinkPageArticleCount, 10);
             if (articleCount === null || articleCount === 0) {
@@ -845,10 +1065,11 @@ function getArticles(blogArchive, action) {
         };
         blog.popularPosts = getPopularPosts(preferences);
         blog.articles = getLatestArticles(latestArticlesOptions);
+        blog.latestArticlesOptions = latestArticlesOptions;
         blog.srule = Object.prototype.hasOwnProperty.call(params, 'srule') && params.srule.value ? params.srule.value : '';
         return blog;
     } catch (e) {
-        var error = e;
+        const error = e;
         bloglinkLogger.error(error.toString());
         return error;
     }
@@ -861,11 +1082,11 @@ function getArticles(blogArchive, action) {
  * @return {Object} return all blog data
  */
 function getBlogContent(blogArchive, action) {
-    var blogData = getArticles(blogArchive, action);
-    var sOpt = getSortOptions(action);
+    const blogData = getArticles(blogArchive, action);
+    const sOpt = getSortOptions(action);
     blogData.sortOptions = sOpt;
-    var blogMainCategories = getMainCategories();
-    var sitesCategories = getCategories();
+    const blogMainCategories = getMainCategories();
+    const sitesCategories = getCategories();
 
     return {
         blogData: blogData,
@@ -879,7 +1100,7 @@ function getBlogContent(blogArchive, action) {
  * @param {Object} blogData - blog data
  */
 function setBLogMetadata(blogData) {
-    var meta = request.getPageMetaData();
+    const meta = request.getPageMetaData();
     meta.setDescription(blogData.pageDescription);
     meta.setKeywords(blogData.pageKeywords);
     meta.setTitle(blogData.pageTitle);
@@ -891,8 +1112,8 @@ function setBLogMetadata(blogData) {
  * @return {string} library ID
  */
 function getLibraryId() {
-    var libraryID = getPreferenceSettings().BlogLinkImportLibraryId;
-    if (empty(libraryID)) {
+    let libraryID = ContentMgr.getSiteLibrary().ID;
+    if (libraryID === 'Library') {
         libraryID = Site.current.ID;
     }
 
@@ -905,7 +1126,7 @@ function getLibraryId() {
  * @return {number} Object updated
  */
 function getImageAspectRatio(imageAspectRatio) {
-    var imageAspectRatioVal;
+    let imageAspectRatioVal;
 
     if (imageAspectRatio) {
         switch (imageAspectRatio) {
@@ -933,7 +1154,7 @@ function getImageAspectRatio(imageAspectRatio) {
  * @return {string} parsed link
  */
 function parseStaticLink(staticLink) {
-    var parsedString = staticLink;
+    let parsedString = staticLink;
     if (!empty(parsedString) && parsedString.charAt(0) === '"') {
         parsedString = parsedString.substring(1, parsedString.length - 1);
     }
@@ -951,7 +1172,7 @@ function parseStaticLink(staticLink) {
  * @return {string} The resulting, sanitized string.
  */
 function sanitizeString(input) {
-    return input.replace(/&(r|l)squo;/g, '\'')
+    return input.replace(/&[rl]squo;/g, '\'')
         .replace(/&laquo;/g, '&#171;')
         .replace(/&raquo;/g, '&#187;')
         .replace(/&rsaquo;/g, '&#8250;')
@@ -972,6 +1193,9 @@ function sortingFunction(a, b) {
 
 module.exports = {
     static: staticText,
+    getMainCategories: getMainCategories,
+    getCategories: getCategories,
+    articleGridContent: articleGridContent,
     getPreferenceSettings: getPreferenceSettings,
     getRelatedPosts: getRelatedPosts,
     getArticles: getArticles,

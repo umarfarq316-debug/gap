@@ -2,6 +2,7 @@
 <iscomment>
     Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
 </iscomment>
+<isinclude template="blogModules" />
 <isinclude template="blogRequires" />
 
 <isif condition="${pdict.article.folders.length > 0}">
@@ -11,7 +12,7 @@
             <isif condition="${folder.custom.isBlogLinkTag !== null && folder.custom.isBlogLinkTag}">
                 <a href="${URLUtils.url('Search-ShowContent', 'fdid', folder.ID)}" title="${folder.displayName}">
                     <span class="badge badge-secondary">
-                        <isprint value="${folder.displayName}" />
+                        <isrendercontent content="${folder.displayName}" />
                     </span>
                 </a>
                 <isset name="showtagstitle" value="${true}" scope="page"/>
@@ -19,7 +20,7 @@
         </isloop>
         <isif condition="${showtagstitle}" >
             <b class="float-left">
-                <isprint value="${Resource.msg('blog.tags', 'bloglink', null)}" />
+                <isrendercontent content="${Resource.msg('blog.tags', 'bloglink', null)}" />
             </b>
         </isif>
     </p>

@@ -3,13 +3,14 @@
     Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
 </iscomment>
 <isinclude template="blogRequires" />
+<isinclude template="blogModules" />
 
 <isset scope="page" name="articleProducts"
     value="${bloglinkHelper.getArticlesProducts(pdict.article)}" />
 <isif condition="${!empty(articleProducts)}">
     <div class="d-flex justify-content-center">
         <h3 class="h3">
-            <isprint value="${Resource.msg('blog.shopStory', 'bloglink', null)}" />
+            <isrendercontent content="${Resource.msg('blog.shopStory', 'bloglink', null)}" />
         </h3>
     </div>
     <div class="row">

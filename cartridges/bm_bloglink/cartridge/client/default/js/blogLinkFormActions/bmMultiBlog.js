@@ -7,7 +7,7 @@
 
 window.$ = window.jQuery;
 
-var helper = require('./helpers.js');
+const helper = require('./helpers.js');
 /**
  * @description The input that will be rendered
  * @param {*} inputValue - The input value
@@ -17,7 +17,7 @@ function renderInput(inputValue) {
     $('.js-multiblog-header').show();
     const newMultiblogRuleRow = `<tr class='js-multiblog-row'>
             <td><input type='text' class='multiblog__url--input js-multiblog__url--input'
-            value='${inputValue.url}' readonly/></td>
+            value='${inputValue.url.replace(/\s/g, '')}' readonly/></td>
             <td><input type='text' class='multiblog__url--input js-multiblog__url--input'
             value='${inputValue.name}' readonly/></td>
             <td><input type='text' class='multiblog__url--input js-multiblog__url--input'
@@ -36,8 +36,8 @@ function renderInput(inputValue) {
  */
 function handleMultiBlogUpdate() {
     const multiBlogFormInput = $('.js-multiblog__form--input');
-    let multiBlogUrls = [];
-    let inputs = $('.js-multiblog__url--input');
+    const multiBlogUrls = [];
+    const inputs = $('.js-multiblog__url--input');
     for (let i = 0; i < inputs.length; i += 3) {
         let firstValue = inputs[i].value;
         let secondValue = inputs[i + 1].value;
@@ -83,7 +83,7 @@ function addNewInput(inputValue) {
 function handleAddMultiBlog() {
     $('.js-add-multiblog__url').on('click', function () {
         let validFields = true;
-        let inputsValue = $('.js-multiblog__input--input');
+        const inputsValue = $('.js-multiblog__input--input');
 
         for (let i = 0; i < inputsValue.length; i += 3) {
             let inputValue = {
@@ -99,8 +99,8 @@ function handleAddMultiBlog() {
             let urlInvalidInput = $('.js-multiblog-url-invalid');
             let nameInvalidInput = $('.js-multiblog-name-invalid');
 
-            const validUrl = helper.checkIValidInput(inputValue.url, inputPattern.url, urlInvalidInput);
-            const validName = helper.checkIValidInput(inputValue.name, inputPattern.name, nameInvalidInput);
+            let validUrl = helper.checkIValidInput(inputValue.url, inputPattern.url, urlInvalidInput);
+            let validName = helper.checkIValidInput(inputValue.name, inputPattern.name, nameInvalidInput);
 
             validFields = validUrl && validName;
             if (validFields) {

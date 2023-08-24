@@ -8,9 +8,9 @@
 'use strict';
 
 /* Script Modules */
-var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
 
-var server = require('server');
+const server = require('server');
 
 /**
  * Used to show latests blog posts.
@@ -19,18 +19,18 @@ var server = require('server');
  * @param {string} action - describes the action of controller
  */
 function show(blogArchive, action) {
-    var ISML = require('dw/template/ISML');
-    var URLUtils = require('dw/web/URLUtils');
-    var PreferenceModel = require('*/cartridge/models/preference');
-    var preferences = new PreferenceModel();
-    var blogArchiveParam = blogArchive || false;
-    var isEnabledBlogLink = preferences.BlogLinkEnableProduct;
-    var blogName = preferences.BlogLinkBlogName;
-    var actionParam = action === 'BlogLink-Category' ? 'Search-ShowContent' : action;
-    var blogContent = BlogHelper.getBlogContent(blogArchiveParam, actionParam);
+    const ISML = require('dw/template/ISML');
+    const URLUtils = require('dw/web/URLUtils');
+    const PreferenceModel = require('*/cartridge/models/preference');
+    const preferences = new PreferenceModel();
+    const blogArchiveParam = blogArchive || false;
+    const isEnabledBlogLink = preferences.BlogLinkEnableProduct;
+    const blogName = preferences.BlogLinkBlogName;
+    const actionParam = action === 'BlogLink-Category' ? 'Search-ShowContent' : action;
+    const blogContent = BlogHelper.getBlogContent(blogArchiveParam, actionParam);
     BlogHelper.setBLogMetadata(blogContent.blogData);
 
-    var context = {
+    const context = {
         action: actionParam,
         Blog: blogContent.blogData,
         blogArchive: blogArchiveParam,
@@ -74,9 +74,9 @@ server.get('Archive', function () {
  * Shows articles.
  */
 server.get('LoadArticles', function () {
-    var ISML = require('dw/template/ISML');
-    var blogArchive = request.httpParameterMap.archive.booleanValue;
-    var blogData = BlogHelper.getArticles(blogArchive);
+    const ISML = require('dw/template/ISML');
+    const blogArchive = request.httpParameterMap.archive.booleanValue;
+    const blogData = BlogHelper.getArticles(blogArchive);
     if (blogArchive) {
         blogData.template = 'components/blogArchiveArticleTilesComponent';
     } else {
@@ -86,6 +86,25 @@ server.get('LoadArticles', function () {
     ISML.renderTemplate(blogData.template, {
         Blog: blogData
     });
+});
+
+server.use('PDPage', function (req, res, next) {
+    const PageMgr = require('dw/experience/PageMgr');
+    const page = PageMgr.getPage(req.querystring.cid);
+
+    if (!empty(page)) {
+        if (!page.hasVisibilityRules()) {
+            res.cachePeriod = 168; // eslint-disable-line no-param-reassign
+            res.cachePeriodUnit = 'hours'; // eslint-disable-line no-param-reassign
+        }
+        res.page(page.ID, {});
+    } else {
+        // Handle the case where the page does not exist or is not visible
+        res.render('error', {
+            message: 'The requested page does not exist or is not visible.'
+        });
+    }
+    return next();
 });
 
 module.exports = server.exports();

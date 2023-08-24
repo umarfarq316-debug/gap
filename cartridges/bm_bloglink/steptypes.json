@@ -11,7 +11,35 @@
                 "transactional": "false",
                 "timeout-in-seconds": "3600",
                 "parameters": {
-                    "parameter": []
+                    "parameter": [
+
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.BlogLink.pdPageCreatesFolderID",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Asign FolderID to pdPage",
+                "module": "bm_bloglink/cartridge/scripts/jobs/pdPageCreatesFolderID.js",
+                "transactional": "false",
+                "timeout-in-seconds": "360",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "LibraryToProcessPath",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Path to the library export to be processed"
+                        },
+                        {
+                            "@name": "GeneratedLibraryPath",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Path to the generated library to be imported"
+                        }
+                    ]
                 }
             },
             {
@@ -50,7 +78,35 @@
                 "transactional": "false",
                 "timeout-in-seconds": "3600",
                 "parameters": {
-                    "parameter": []
+                    "parameter": [
+                        
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.BlogLink.pdPageCreatesArticleID",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Asign ArticleID to pdPage",
+                "module": "bm_bloglink/cartridge/scripts/jobs/pdPageCreatesArticleID.js",
+                "transactional": "false",
+                "timeout-in-seconds": "360",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "LibraryToProcessPath",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Path to the library export to be processed"
+                        },
+                        {
+                            "@name": "GeneratedLibraryPath",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Path to the generated library to be imported"
+                        }
+                    ]
                 }
             }
         ]

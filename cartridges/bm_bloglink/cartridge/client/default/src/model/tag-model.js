@@ -11,7 +11,7 @@ const tagsModel = {
     tags: [],
     loadMore: false,
     loadMoreTags: action((state, payload) => {
-        var mutateState = state;
+        const mutateState = state;
         mutateState.loadMore = payload;
     }),
     loadTags: action((state, payload) => {

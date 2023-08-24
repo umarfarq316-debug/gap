@@ -17,7 +17,7 @@ function parseInputData(formInput, isParse, addNewInput) {
             let feedData = JSON.parse(formInput.val());
 
             if (typeof feedData === 'object') {
-                var tempArray = [];
+                let tempArray = [];
                 feedData.each(function (value) {
                     tempArray.push(value);
                 });
@@ -59,7 +59,7 @@ function handleRemoveElement(removeBtn, rowQuery, header, updateFunction) {
      * @returns {boolean} - True if the input is valid, false otherwise
      */
 function checkIValidInput(input, pattern, invalidInput) {
-    let valid = input.match(pattern);
+    const valid = new RegExp(pattern).exec(input);
     if (valid) {
         invalidInput.hide();
     } else {

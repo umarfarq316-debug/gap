@@ -2,7 +2,7 @@
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
-var Site = require('dw/system/Site');
+const Site = require('dw/system/Site');
 
 /**
  * Preference Model
@@ -28,7 +28,6 @@ function PreferenceModel() {
     this.preferences.blogLinkUrlDisplay = Site.getCurrent().getCustomPreferenceValue('BlogLinkUrlDisplay');
     this.preferences.blogLinkPopulateArticlePageUrl = Site.getCurrent().getCustomPreferenceValue('BlogLinkPopulateArticlePageUrl');
     this.preferences.blogLinkPopulateCategoryPageUrl = Site.getCurrent().getCustomPreferenceValue('BlogLinkPopulateCategoryPageUrl');
-    this.preferences.blogLinkImportLibraryId = Site.getCurrent().getCustomPreferenceValue('BlogLinkImportLibraryId');
     this.preferences.blogLinkLocalBlogName = Site.getCurrent().getCustomPreferenceValue('BlogLinkLocalBlogName');
     this.preferences.blogLinkLatestPostID = Site.getCurrent().getCustomPreferenceValue('BlogLinkLatestPostID');
     this.preferences.blogLinkPaginationArticle = Site.getCurrent().getCustomPreferenceValue('BlogLinkPaginationArticle');
@@ -266,21 +265,9 @@ function PreferenceModel() {
         writeable: true
     });
 
-    Object.defineProperty(this, 'BlogLinkImportLibraryId', {
-        get: function () {
-            return this.preferences.blogLinkImportLibraryId;
-        },
-        set: function (value) {
-            this.preferences.blogLinkImportLibraryId = value;
-            Site.getCurrent().setCustomPreferenceValue('BlogLinkImportLibraryId', value);
-        },
-        enumerable: true,
-        writeable: true
-    });
-
     Object.defineProperty(this, 'BlogLinkLocalBlogName', {
         get: function () {
-            return this.preferences.blogLinkLocalBlogName;
+            return this.preferences.blogLinkLocalBlogName || '';
         },
         set: function (value) {
             this.preferences.blogLinkLocalBlogName = value;

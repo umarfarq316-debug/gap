@@ -92,12 +92,12 @@ const App = () => {
         )
     ];
     useEffect(() => {
-        let splitLocation = location?.pathname.split('/');
-        let activeNavigation =
-            splitLocation && splitLocation[1]?.length
+        const splitLocation = location?.pathname.split('/');
+        const activeNavigation =
+            splitLocation[1]?.length
                 ? navigation[splitLocation[1]]
                 : navigation?.allarticles;
-        let setEditArticleText =
+        const setEditArticleText =
             (splitLocation && splitLocation[2]?.length > 0)
                 ? Resource.msg('editArticle', 'navigation', null)
                 : Resource.msg('newArticle', 'navigation', null);

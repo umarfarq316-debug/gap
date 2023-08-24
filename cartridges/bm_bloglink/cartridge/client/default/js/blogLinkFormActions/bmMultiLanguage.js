@@ -6,7 +6,7 @@
 
 window.$ = window.jQuery;
 
-var helper = require('./helpers.js');
+const helper = require('./helpers.js');
 /**
  * @description The input that will be rendered
  * @param {*} inputValue The input value
@@ -16,7 +16,7 @@ function renderInput(inputValue) {
     $('.js-multilanguage-header').show();
     const newMultiLanguageRuleRow = `<tr class='js-multilanguage-row'>
             <td><input type='text' class='multilanguage__url--input js-multilanguage__url--input'
-            value='${inputValue.url}' readonly/></td>
+            value='${inputValue.url.replace(/\s/g, '')}' readonly/></td>
             <td><input type='text' class='multilanguage__url--input js-multilanguage__url--input'
             value='${inputValue.name}' readonly/></td>
             <td><input type='text' class='multilanguage__url--input js-multilanguage__url--input'
@@ -36,9 +36,9 @@ function renderInput(inputValue) {
  * @returns {void}
  */
 function handleMultiLanguageUpdate() {
-    const multiLanguageFormInput = $('.js-multilanguage__form--input');
+    let multiLanguageFormInput = $('.js-multilanguage__form--input');
     let multiLanguageUrls = [];
-    let inputs = $('.js-multilanguage__url--input');
+    const inputs = $('.js-multilanguage__url--input');
     for (let i = 0; i < inputs.length; i += 4) {
         let firstValue = inputs[i].value;
         let secondValue = inputs[i + 1].value;
@@ -73,7 +73,7 @@ function handleRemoveElement() {
  * @returns {void}
  */
 function addNewInput(inputValue) {
-    const multiLanguageContainer = $('.js-multilanguage-table-body');
+    let multiLanguageContainer = $('.js-multilanguage-table-body');
     const multiLanguageInput = renderInput(inputValue);
     multiLanguageContainer.append(multiLanguageInput);
     handleRemoveElement();
@@ -105,9 +105,9 @@ function handleAddMultiLanguage() {
             let nameInvalidInput = $('.js-multilanguage-name-invalid');
             let localeInvalidInput = $('.js-multilanguage-locale-invalid');
 
-            const validUrl = helper.checkIValidInput(inputValue.url, inputPattern.url, urlInvalidInput);
-            const validName = helper.checkIValidInput(inputValue.name, inputPattern.name, nameInvalidInput);
-            const validLocale = helper.checkIValidInput(inputValue.locale, inputPattern.locale, localeInvalidInput);
+            let validUrl = helper.checkIValidInput(inputValue.url, inputPattern.url, urlInvalidInput);
+            let validName = helper.checkIValidInput(inputValue.name, inputPattern.name, nameInvalidInput);
+            let validLocale = helper.checkIValidInput(inputValue.locale, inputPattern.locale, localeInvalidInput);
 
             validFields = validUrl && validName && validLocale;
             if (validFields) {

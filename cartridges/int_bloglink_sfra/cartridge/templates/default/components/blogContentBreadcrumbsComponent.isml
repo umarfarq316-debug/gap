@@ -13,7 +13,7 @@
             class="text-primary"
             title="${Resource.msg('blog.blog','bloglink',null)}"
         >
-            <isprint value="${Resource.msg('blog.blog','bloglink',null)}" />
+            <isrendercontent content="${Resource.msg('blog.blog','bloglink',null)}"/>
         </a>
     </li>
     <isif condition="${pdict.content != null}" >
@@ -50,7 +50,7 @@
             <a
                 href="${URLUtils.url('Page-Show','cid',Article.ID)}"
                 class="text-primary"
-                title="<isprint value="${Article.name}" encoding="htmldoublequote" />"
+                title='<isrendercontent content="${Article.name}" />'
             >
                 <isrendercontent content="${Article.name}" />
             </a>
@@ -74,7 +74,7 @@
                 class="text-primary"
                 title="${Resource.msg('blog.archive', 'bloglink', null)}"
             >
-                <isprint value="${Resource.msg('blog.archive', 'bloglink', null)}" />
+                <isrendercontent content="${Resource.msg('blog.archive', 'bloglink', null)}" />
             </a>
         </li>
         <isif condition="${pdict.CurrentHttpParameterMap.blog_year.stringValue !== null}">

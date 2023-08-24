@@ -8,3 +8,5 @@
         --broken-img-url: url(${URLUtils.staticURL("/images/noimagelarge.png")});
     }
 </style>
+
+<link rel="stylesheet" href="${URLUtils.staticURL('/css/bloglink.css')}" />

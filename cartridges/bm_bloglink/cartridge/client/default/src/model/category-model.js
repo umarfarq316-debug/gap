@@ -9,31 +9,43 @@ const api = getGlobalUrls();
 
 const categoriesModel = {
     categories: [],
+    uncategorized: [],
     loadMore: false,
     loadMoreCategories: action((state, payload) => {
-        var mutateState = state;
+        let mutateState = state;
         mutateState.loadMore = payload;
     }),
     loadCategories: action((state, payload) => {
         let mutateState = state;
         mutateState.categories = payload;
     }),
+    loadUncategorized: action((state, payload) => {
+        let mutateState = state;
+        mutateState.uncategorized = payload;
+    }),
     loadServerCategories: thunk(async (actions, payload) => {
-        const { start = 1, size = null, q = '', sort = null, count = null } = payload;
+        let { start = 1, size = null, q = '', sort = null, count = null } = payload;
 
-        const res = await getRequest(api?.categorySearch, { start, size, q, sort, count });
-        const { success, data } = res;
-
+        let res = await getRequest(api?.categorySearch, { start, size, q, sort, count });
+        let { success, data } = res;
         if (success) {
+            actions.loadUncategorized(data.uncategorized ? [data.uncategorized] : []);
             actions.loadCategories(data.foldersData.length ? data.foldersData : []);
             actions.loadMoreCategories(data.loadMore);
         }
+    }),
+    getUncategorized: computed((state) => () => {
+        let uncategorized = state.uncategorized;
+        if (uncategorized.length > 0) {
+            uncategorized[0].key = state.categories.length;
+        }
+        return uncategorized;
     }),
     getById: computed((state) => (id) => {
         return state.categories.find((cat) => cat.id === id);
     }),
     getAll: computed((state) => () => {
-        const mapped = state.categories.map((cat, index) => ({
+        let mapped = state.categories.map((cat, index) => ({
             ...cat,
             key: index
         }));
@@ -47,7 +59,7 @@ const categoriesModel = {
         state.categories = state.categories.filter((cat) => cat.id !== payload.id);
     }),
     update: action((state, payload) => {
-        const index = state.categories.findIndex((cat) => cat.id === (payload.prevId || payload.id));
+        let index = state.categories.findIndex((cat) => cat.id === (payload.prevId || payload.id));
         state.categories[index] = payload;
     })
 };

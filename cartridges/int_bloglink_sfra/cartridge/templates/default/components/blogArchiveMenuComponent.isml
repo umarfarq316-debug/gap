@@ -3,6 +3,7 @@
     Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
 </iscomment>
 <isinclude template="blogRequires" />
+<isinclude template="blogModules" />
 
 <isif condition="${pdict.Blog.archiveMenu.years.length > 0}">
     <aside class="blog-archive-menu">
@@ -24,7 +25,7 @@
             <div class="blog-year-wrapper">
                 <span class="blog-year">
                     <a href="${URLUtils.url('BlogLink-Archive', 'blog_year', year)}" title="${year}">
-                        <isprint value="${year}" />
+                        <isrendercontent content="${year}" />
                     </a>
                 </span>
                 <span class="blog-archive-menu__expand js-expand-months">
@@ -34,7 +35,7 @@
                     <isloop items="${pdict.Blog.archiveMenu.months[year]}" var="month">
                         <span class="blog-month">
                             <a href="${URLUtils.url('BlogLink-Archive', 'blog_year', year, 'blog_month', month)}" title="${month}">
-                                <isprint value="${month}" />
+                                <isrendercontent content="${month}" />
                             </a>
                         </span>
                     </isloop>

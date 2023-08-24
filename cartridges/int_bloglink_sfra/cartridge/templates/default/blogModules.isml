@@ -2,10 +2,6 @@
 <iscomment>
     Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
 </iscomment>
-<ismodule template="components/modules/articleProduct"
-    name="articleproduct"
-    attribute="product"
-/>
 <ismodule template="components/modules/shopStory"
     name="shopstory"
     attribute="article"

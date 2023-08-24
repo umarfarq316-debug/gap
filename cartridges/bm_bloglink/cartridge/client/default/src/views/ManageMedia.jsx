@@ -61,8 +61,8 @@ const ManageMedia = () => {
         if (fileList.length > 0) {
             fileList.forEach(img => {
                 const newName = img.name.replace(/\s/g, '-');
-                var imageData = new File([img?.originFileObj], img?.name, { type: img?.type });
-                var renamedFile = new File([imageData], newName);
+                const imageData = new File([img?.originFileObj], img?.name, { type: img?.type });
+                const renamedFile = new File([imageData], newName);
                 formData.append('file', renamedFile);
             });
         }
@@ -73,8 +73,8 @@ const ManageMedia = () => {
             'POST',
             api?.uploadMedia,
             {},
-            { 'Content-Type': 'multipart/form-data' },
-            formData
+            formData,
+            { 'Content-Type': 'multipart/form-data' }
         );
 
         const { uploadedImages, failedToUploadImages } = res;
@@ -141,7 +141,7 @@ const ManageMedia = () => {
     const handleConfirmDelete = async () => {
         setLoadingImages(true);
         setShowConfirmDelete(false);
-        let imageList = checkedList.map(id => {
+        const imageList = checkedList.map(id => {
             return media.find(idMedia => {
                 return idMedia.id === id;
             });
@@ -151,6 +151,7 @@ const ManageMedia = () => {
             'DELETE',
             api?.deleteMedia,
             { imageList: JSON.stringify(imageList) },
+            {},
             { 'Content-Type': 'application/json' }
         );
 
@@ -252,7 +253,7 @@ const ManageMedia = () => {
                                 </Popconfirm>
                             </>
                         )}
-                        {!manageMode && media && media.length > 0 && (
+                        {!manageMode && media?.length > 0 && (
                             <Button type="primary" onClick={handleManageToggle}>
                                 {Resource.msg('ctaManage', 'global', null)}
                             </Button>
@@ -298,7 +299,7 @@ const ManageMedia = () => {
                 <Col className="gutter-row" span={16}>
                     <Card>
                         <Spin tip={Resource.msg('loading', 'global', null)} spinning={loadingImages}>
-                            {media && media.length ? renderGallery() : <Empty />}
+                            {media?.length ? renderGallery() : <Empty />}
                             {manageMode && media.length > 0 && (
                                 <Checkbox.Group
                                     className={styles.checkboxOverlay}

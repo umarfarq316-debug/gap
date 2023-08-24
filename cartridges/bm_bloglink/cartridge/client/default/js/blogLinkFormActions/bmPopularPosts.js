@@ -6,7 +6,7 @@
 
 window.$ = window.jQuery;
 
-var helper = require('./helpers.js');
+const helper = require('./helpers.js');
 /**
  * @description The input that will be rendered
  * @param {*} inputValue - input to be rendered
@@ -32,7 +32,7 @@ function renderInput(inputValue) {
 function handlePopularArticleUpdate() {
     const popularArticleFormInput = $('.js-popular-article__form--input');
     let popularArticleData = [];
-    let input = $('.js-popular-article__element--input');
+    const input = $('.js-popular-article__element--input');
     for (let i = 0; i < input.length; i++) {
         popularArticleData.push(input[i].value);
     }
@@ -81,7 +81,7 @@ function handleAddPopularPost() {
         let inputsValue = $('.js-popular-article__input--input');
 
         for (let i = 0; i < inputsValue.length; i++) {
-            const isAdded = addNewInput(inputsValue[i].value);
+            let isAdded = addNewInput(inputsValue[i].value);
             if (isAdded) {
             inputsValue[i].value = '';
             }

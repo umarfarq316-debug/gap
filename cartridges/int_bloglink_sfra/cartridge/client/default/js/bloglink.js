@@ -15,8 +15,8 @@
     * @returns {string} returns month and year
     */
     function getSelectedPeriodElements(year, month) {
-        var yearParam = year;
-        var monthParam = month;
+        let yearParam = year;
+        let monthParam = month;
         if (yearParam) {
             $('.blog-year-wrapper .blog-year').each(function (i, yearEl) {
                 if ($(yearEl).find('a').text() === yearParam) {
@@ -39,7 +39,8 @@
 
     $(document).ready(function () {
         $('.blog-content-asset').find('[style]').removeAttr('style');
-        var WpiController = {
+
+        const WpiController = {
             cache: {},
 
             // cache elements which will be selected multiple times
@@ -60,7 +61,7 @@
                 WpiController.archiveMenuDate();
                 $('body').on('click', '#fa-link', function (event) {
                     event.preventDefault();
-                    var $temp = $('<input>');
+                    const $temp = $('<input>');
                     $('body').append($temp);
                     $temp.val($('#shareUrl').val()).select();
                     document.execCommand('copy');
@@ -69,25 +70,53 @@
             },
 
             articlesRequestConfigs: function () {
-                var fdid = 0;
-                var blogYear = null;
-                var blogMonth = null;
-                var lastPrintedPeriod = null;
-                var isArchive = false;
-
-                // add the category id to the ajax request if it is a category page
-                if (WpiController.cache.blogCategoryId.length === 1) {
-                    fdid = WpiController.cache.blogCategoryId.val();
+                /**
+                * Returns the FDID for the blog category
+                * @param {Object} WpiController - the WpiController object
+                * @returns {number} - the FDID for the blog category
+                */
+                function getFdid() {
+                    let result = 0;
+                    // add the category id to the ajax request if it is a category page
+                    if (WpiController.cache.blogCategoryId.length === 1) {
+                        result = WpiController.cache.blogCategoryId.val();
+                    }
+                    return result;
                 }
 
-                // add the year to the ajax request
-                if (WpiController.cache.blogYear.length === 1) {
-                    blogYear = WpiController.cache.blogYear.val();
+                /**
+                * Returns the year from the WpiController cache
+                * @param {Object} WpiController - the WpiController object
+                * @returns {number} result - the year from the WpiController cache
+                */
+                function getYear() {
+                    let result = null;
+                    // add the year to the ajax request
+                    if (WpiController.cache.blogYear.length === 1) {
+                        result = WpiController.cache.blogYear.val();
+                    }
+                    return result;
                 }
-                // add the month to the ajax request
-                if (WpiController.cache.blogMonth.length === 1) {
-                    blogMonth = WpiController.cache.blogMonth.val();
+
+                /**
+                * Returns the month from the WpiController cache
+                * @param {WpiController} WpiController - the WpiController object
+                * @returns {string} - the month from the WpiController cache
+                */
+                function getMonth() {
+                    let result = null;
+                    // add the month to the ajax request
+                    if (WpiController.cache.blogMonth.length === 1) {
+                        result = WpiController.cache.blogMonth.val();
+                    }
+                    return result;
                 }
+
+                let fdid = getFdid();
+                let blogYear = getYear();
+                let blogMonth = getMonth();
+                let lastPrintedPeriod = null;
+                let isArchive = false;
 
                 // set the call url
                 if ($('#blog-archive-title').length === 1) {
@@ -110,14 +139,14 @@
                     $('body').prepend('<div class="spinner" id="spinner"></div>');
                     $('#wrapper').css({ opacity: '0.4' });
 
-                    var {
+                    const {
                         fdid, blogYear, blogMonth, lastPrintedPeriod, isArchive
                     } = WpiController.articlesRequestConfigs();
 
-                    var callUrl = $(this).attr('href');
-                    var excludedArticleID = $(this).data('list');
-                    var srule = $('#srule').val();
-                    var startFrom = WpiController.cache.blogArticles.find('> article').length;
+                    const callUrl = $(this).attr('href');
+                    const excludedArticleID = $(this).data('list');
+                    const srule = $('#srule').val();
+                    const startFrom = $('#article-count').data('article-count');
                     $.ajax({
                         url: callUrl,
                         type: 'GET',
@@ -133,6 +162,7 @@
                         },
                         success: function (response) {
                             $('#load-more').parent().remove();
+                            $('#article-count').remove();
                             WpiController.cache.blogArticles.append(response);
                             $('#spinner').remove();
                             $('#wrapper').css({ opacity: '1' });
@@ -148,15 +178,15 @@
                     $('body').prepend('<div class="spinner" id="spinner"></div>');
                     $('#wrapper').css({ opacity: '0.4' });
 
-                    var {
+                    const {
                         fdid, blogYear, blogMonth, lastPrintedPeriod, isArchive
                     } = WpiController.articlesRequestConfigs();
 
-                    var callUrl = $(this).data('link');
+                    const callUrl = $(this).data('link');
 
-                    var srule = $(this).val();
+                    const srule = $(this).val();
                     $('#srule').val(srule);
-                    var sortSelectTag = $(this);
+                    const sortSelectTag = $(this);
 
                     $.ajax({
                         url: callUrl,
@@ -182,10 +212,10 @@
                 });
             },
             archiveMenuDate: function () {
-                var yearInp = $('#blog-month').val();
-                var monthInp = $('#blog-year').val();
+                const yearInp = $('#blog-month').val();
+                const monthInp = $('#blog-year').val();
 
-                var { month, year } = getSelectedPeriodElements(monthInp, yearInp);
+                const { month, year } = getSelectedPeriodElements(monthInp, yearInp);
 
                 if (month) {
                     $(month).addClass('date-cheked');
@@ -216,13 +246,21 @@
                 $(this).parents('.dropdown-menu').first().find('.show')
                 .removeClass('show');
             }
-            var $subMenu = $(this).next('.dropdown-menu');
+            const $subMenu = $(this).next('.dropdown-menu');
             $subMenu.toggleClass('show');
-            $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function () {
-                $('.dropdown-submenu .show').removeClass('show');
-            });
             return false;
         });
+
+        const observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
+                if (!mutation.target.classList.contains('show')) {
+                    $(mutation.target).find('.show').removeClass('show');
+                }
+            });
+        });
+        const target = document.querySelector('#bloglink-menu');
+        observer.observe(target, { attributes: true, attributeFilter: ['class'] });
+
 
         WpiController.init();
     });

@@ -10,14 +10,14 @@
         <sub-pipelines>
             <pipeline name="BlogLinkCMS" />
         </sub-pipelines>
-        <icon>images/osf_logo.png</icon>
+        <icon>images/bloglink_logo.png</icon>
     </menuaction>
 
     <menuitem id="custom_module_bloglink" position="2600" site="true">
         <name xml:lang="x-default">BlogLINK</name>
         <short_description xml:lang="x-default">BlogLINK</short_description>
         <description xml:lang="x-default">BlogLINK</description>
-        <icon>images/osf_logo.png</icon>
+        <icon>images/bloglink_logo.png</icon>
     </menuitem>
 
     <menuaction id="osf_bm_bloglink_config" menupath="custom_module_bloglink" position="1" site="true">
@@ -28,7 +28,7 @@
         <sub-pipelines>
             <pipeline name="BlogLinkConfig" />
         </sub-pipelines>
-        <icon>images/osf_logo.png</icon>
+        <icon>images/bloglink_logo.png</icon>
     </menuaction>
 
 </extensions>

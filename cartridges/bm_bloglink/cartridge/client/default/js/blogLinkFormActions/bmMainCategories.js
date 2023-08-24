@@ -6,7 +6,7 @@
 
 window.$ = window.jQuery;
 
-var helper = require('./helpers.js');
+const helper = require('./helpers.js');
 /**
  * @description The input that will be rendered
  * @param {*} inputValue The input value
@@ -32,8 +32,8 @@ function renderInput(inputValue) {
  */
 function handleMainCategoriesUpdate() {
     const mainCategoriesFormInput = $('.js-main-categories__form--input');
-    let mainCategoriesData = [];
-    let input = $('.js-main-categories__element--input');
+    const mainCategoriesData = [];
+    const input = $('.js-main-categories__element--input');
     for (let i = 0; i < input.length; i++) {
         mainCategoriesData.push(input[i].value);
     }
@@ -45,8 +45,8 @@ function handleMainCategoriesUpdate() {
  * @returns {void}
  */
 function handleDisableAddButton() {
-    let totalInputs = $('.js-main-categories__element--input');
-    let maxNumberOfCategories = 3;
+    const totalInputs = $('.js-main-categories__element--input');
+    const maxNumberOfCategories = 3;
     if (totalInputs.length > maxNumberOfCategories) {
         $('.js-add-main-category').prop('disabled', true);
     }
@@ -91,7 +91,7 @@ function addNewInput(inputValue) {
  */
 function handleAddMainCategories() {
     $('.js-add-main-category').on('click', function () {
-        let inputsValue = $('.js-main-categories__input--input');
+        const inputsValue = $('.js-main-categories__input--input');
 
         for (let i = 0; i < inputsValue.length; i++) {
             addNewInput(inputsValue[i].value);

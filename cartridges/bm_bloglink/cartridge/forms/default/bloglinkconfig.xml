@@ -103,8 +103,6 @@
         </options>
     </field>
 
-    <field formid="importlibraryid" label="forms.config.importlibraryid.label" type="string"/>
-
     <field formid="localblogname" label="forms.config.localblogname.label" description="forms.config.localblogname.description" type="string" regexp="^[A-Za-z0-9-_]*$" binding="BlogLinkLocalBlogName"/>
 
     <field formid="articlepagination" label="forms.config.articlepagination.label" description="forms.config.articlepagination.description" type="integer" min="0" binding="BlogLinkPaginationArticle"/>

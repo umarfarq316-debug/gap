@@ -75,6 +75,11 @@ img {
     }
 }
 
+.renderContent img,
+.renderContent video {
+    max-width: 100%;
+}
+
 .blog-featured-article {
     border-bottom: 0.0625rem solid $lightGray;
     margin: 0 1.25rem 1.25rem;
@@ -94,6 +99,10 @@ img {
             width: 30rem;
         }
     }
+}
+
+.blog-name > a {
+    color: currentcolor !important;
 }
 
 .blog-archive-menu {
@@ -120,7 +129,7 @@ img {
             padding: 0.625rem 0;
             text-transform: uppercase;
             letter-spacing: 0.125rem;
-            color: $darkGray;
+            color: $darkGray !important;
             font-weight: bold;
             text-align: center;
             font-size: 0.875rem;
@@ -136,7 +145,7 @@ img {
             text-align: left;
             text-transform: uppercase;
             letter-spacing: 0.125rem;
-            color: $darkGray;
+            color: $darkGray !important;
             padding: 0.625rem 1.25rem;
             font-size: 0.75rem;
         }

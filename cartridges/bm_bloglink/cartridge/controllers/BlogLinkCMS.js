@@ -2,22 +2,23 @@
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
-var Resource = require('dw/web/Resource');
-var ISML = require('dw/template/ISML');
-var cmsHelpers = require('*/cartridge/scripts/bmHelpers/cmsHelpers');
-var params = request.httpParameterMap;
-var ArticleModel = require('*/cartridge/models/articleModel');
-var FolderModel = require('*/cartridge/models/folderModel');
-var ContentMgr = require('dw/content/ContentMgr');
-var Service = require('*/cartridge/scripts/services/bloglinkServices');
-var MediaModel = require('*/cartridge/models/mediaModel');
-var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-var Logger = require('dw/system/Logger');
-var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const Resource = require('dw/web/Resource');
+const ISML = require('dw/template/ISML');
+const cmsHelpers = require('*/cartridge/scripts/bmHelpers/cmsHelpers');
+const params = request.httpParameterMap;
+const ArticleModel = require('*/cartridge/models/articleModel');
+const FolderModel = require('*/cartridge/models/folderModel');
+const ContentMgr = require('dw/content/ContentMgr');
+const Service = require('*/cartridge/scripts/services/bloglinkServices');
+const MediaModel = require('*/cartridge/models/mediaModel');
+const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+const Logger = require('dw/system/Logger');
+const bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const preferences = BlogHelper.getPreferenceSettings();
 
-var sessionUserName = session.getUserName();
+const sessionUserName = session.getUserName();
 if (sessionUserName === 'storefront') {
-    var auth = Service.validateAuth(request.httpHeaders.get('authorization'));
+    const auth = Service.validateAuth(request.httpHeaders.get('authorization'));
     if (auth.error) {
         throw Error('Unauthorized Access');
     }
@@ -29,7 +30,7 @@ if (sessionUserName === 'storefront') {
  */
 function renderJSON(object) {
     response.setContentType('application/json');
-    var json = JSON.stringify(object);
+    const json = JSON.stringify(object);
     response.writer.print(json);
 }
 
@@ -37,9 +38,9 @@ function renderJSON(object) {
  * This functions renders initial CMS template
  */
 function dashboard() {
-    var blogFolder = ContentMgr.getFolder('Blogs');
+    const blogFolder = ContentMgr.getFolder('Blogs');
     if (blogFolder === null) {
-        var serviceStatus = Service.blogLinkJobExecute(Service.constants.JOB_CREATE_BLOGS_FOLDER);
+        const serviceStatus = Service.blogLinkJobExecute(Service.constants.JOB_CREATE_BLOGS_FOLDER);
         if (serviceStatus.error) {
             bloglinkLogger.error('Error in dashboard endpoint when trying to create the Blogs folder: {0}', serviceStatus.message);
         }
@@ -56,11 +57,11 @@ function dashboard() {
  * @param {string} cid - content id
  */
 function getArticle(cid) {
-    var contentID = cid;
-    var contentObject = ArticleModel.getArticle(contentID);
+    const contentID = cid;
+    const contentObject = ArticleModel.getArticle(contentID);
     if (!empty(contentObject)) {
-        var articleObject = new ArticleModel(contentObject);
-        var articleFolders = articleObject.getFolders();
+        const articleObject = new ArticleModel(contentObject);
+        const articleFolders = articleObject.getFolders();
         articleObject.featuredMedia = BlogHelper.parseStaticLink(articleObject.featuredMedia);
         if (!empty(articleFolders)) {
             articleObject.tags = articleFolders.tags;
@@ -94,8 +95,8 @@ function showArticle() {
  * Deletes article by id
  */
 function deleteArticle() {
-    var contentID = params.id.stringValue;
-    var contentObject = ArticleModel.deleteArticle(contentID);
+    const contentID = params.id.stringValue;
+    const contentObject = ArticleModel.deleteArticle(contentID);
     if (!empty(contentObject)) {
         if (contentObject.success === true) {
             renderJSON({
@@ -120,7 +121,7 @@ function deleteArticle() {
  * Creates article
  */
 function createArticle() {
-    var contentObject = ArticleModel.createArticle();
+    const contentObject = ArticleModel.createArticle();
     if (!empty(contentObject) && contentObject.success === true) {
         getArticle(contentObject.articleID);
 
@@ -137,13 +138,18 @@ function createArticle() {
  * Updated article
  */
 function updateArticle() {
-    var contentID = params.id.stringValue;
-    var contentObject = ArticleModel.updateArticle(contentID);
+    const contentID = params.id.stringValue;
+    const contentObject = ArticleModel.updateArticle(contentID);
 
-    if (!empty(contentObject)) {
-        for (var index in contentObject.tags) {
+    /**
+    * Handles tags for a given content object
+    * @param {Object} contentObject - the content object with tags
+    * @param {string} contentID - the ID of the content object
+    */
+    function handleTags() {
+        for (let index in contentObject.tags) {
             if (Object.prototype.hasOwnProperty.call(contentObject.tags, index)) {
-                var tag = contentObject.tags[index];
+                let tag = contentObject.tags[index];
                 if (tag.add && tag.add === true) {
                     ArticleModel.create(contentID, tag.id);
                 } else if (tag.remove && tag.remove === true) {
@@ -151,18 +157,65 @@ function updateArticle() {
                 }
             }
         }
+    }
 
-        for (var index2 in contentObject.category) {
+    /**
+    * Handles categories for a content object
+    * @param {Object} contentObject - the content object
+    * @param {string} contentID - the content ID
+    * @param {Object} preferences - the preferences object
+    */
+    function handleCategories() {
+        for (let index2 in contentObject.category) {
             if (Object.prototype.hasOwnProperty.call(contentObject.category, index2)) {
-                var cat = contentObject.category[index2];
+                let cat = contentObject.category[index2];
+                if (cat.id === 'uncategorized' && contentObject.category.length > 1) {
+                    cat.remove = true;
+                }
+                if (contentObject.category.length === 1 && cat.remove === true) {
+                    ArticleModel.create(contentID, preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase());
+                }
                 if (cat.add && cat.add === true) {
                     ArticleModel.create(contentID, cat.id);
                 } else if (cat.remove && cat.remove === true) {
+                    if (cat.id === 'uncategorized') {
+                        cat.id = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+                    }
                     ArticleModel.delete(contentID, cat.id);
                 }
             }
         }
+    }
 
+    if (!empty(contentObject)) {
+        handleTags();
+        handleCategories();
+
+        if (contentObject.success === true) {
+            getArticle(contentObject.articleID);
+        } else {
+            renderJSON({
+                message: Resource.msg('blog.error.updatearticle', 'bloglink', null),
+                success: false
+            });
+        }
+    } else {
+        renderJSON({
+            message: Resource.msg('blog.error.updatearticle', 'bloglink', null),
+            success: false
+        });
+    }
+}
+
+/**
+ * Sets the published status of an article
+ * @param {string} contentID - the ID of the article to be published
+ */
+function setPublished() {
+    const contentID = params.id.stringValue;
+    const contentObject = ArticleModel.setPublished(contentID);
+
+    if (!empty(contentObject)) {
         if (contentObject.success === true) {
             getArticle(contentObject.articleID);
             // Limit for quota 'api.dw.net.HTTPClient.send()' exceeded. Limit is 8, actual is 9.
@@ -184,7 +237,7 @@ function updateArticle() {
  * Function search and return article
  */
 function articleSearch() {
-    var contentObject = cmsHelpers.searchArticles();
+    const contentObject = cmsHelpers.searchArticles();
 
     if (contentObject !== null) {
         renderJSON({
@@ -204,11 +257,11 @@ function articleSearch() {
  * @param {string} fid folder id
  */
 function show(fid) {
-    var folderID = fid;
-    var contentObject = FolderModel.getFolder(folderID);
-    var folder = ContentMgr.getFolder(fid);
+    const folderID = fid;
+    const contentObject = FolderModel.getFolder(folderID);
+    const folder = ContentMgr.getFolder(fid);
     if (!empty(contentObject)) {
-        var folderObject = new FolderModel(contentObject);
+        const folderObject = new FolderModel(contentObject);
         folderObject.articleCount = folder.content.length;
         renderJSON({
             data: folderObject,
@@ -226,8 +279,8 @@ function show(fid) {
  * Deletes tag or category folder
  */
 function deleteTagOrCategory() {
-    var folderID = params.id.stringValue;
-    var contentObject = FolderModel.deleteFolder(folderID);
+    const folderID = params.id.stringValue;
+    const contentObject = FolderModel.deleteFolder(folderID);
     if (!empty(contentObject)) {
         if (contentObject.success === true) {
             renderJSON({
@@ -252,7 +305,7 @@ function deleteTagOrCategory() {
  * @param {string} isTag folder id
  */
 function create(isTag) {
-    var contentObject = FolderModel.createFolder(isTag);
+    const contentObject = FolderModel.createFolder(isTag);
     if (!empty(contentObject)) {
         if (contentObject.success === true) {
             show(contentObject.folderID);
@@ -269,8 +322,8 @@ function create(isTag) {
  * Updates folder
  */
 function update() {
-    var folderID = params.id.stringValue;
-    var contentObject = FolderModel.updateFolder(folderID);
+    const folderID = params.id.stringValue;
+    const contentObject = FolderModel.updateFolder(folderID);
     if (!empty(contentObject)) {
         if (contentObject.success === true) {
             show(contentObject.ID);
@@ -288,7 +341,7 @@ function update() {
  * @param {string} isTag tag id
  */
 function search(isTag) {
-    var contentObject = cmsHelpers.searchFolders(isTag);
+    const contentObject = cmsHelpers.searchFolders(isTag);
     if (contentObject.success) {
         renderJSON({
             data: contentObject.data,
@@ -307,7 +360,7 @@ function search(isTag) {
  */
 function getLibraryImages() {
     if (request.getHttpMethod() === 'GET') {
-        var media = new MediaModel().getLibraryImages();
+        const media = new MediaModel().getLibraryImages();
         renderJSON({
             success: true,
             data: media
@@ -318,14 +371,14 @@ function getLibraryImages() {
  * @description Creates image from received form data.
  */
 function uploadImage() {
-    var status = new MediaModel().uploadImage();
+    const status = new MediaModel().uploadImage();
     renderJSON(status);
 }
 /**
  * @description this function delete image
  */
 function deleteImage() {
-    var status = new MediaModel().deleteImage();
+    const status = new MediaModel().deleteImage();
     renderJSON(status);
 }
 
@@ -403,8 +456,8 @@ function updateCategory() {
  * Returns a list of products that have ID or Name the same as the key provided
  */
 function findProduct() {
-    var key = request.httpParameterMap.key.stringValue || '';
-    var products = cmsHelpers.findProductByKey(key);
+    const key = request.httpParameterMap.key.stringValue || '';
+    const products = cmsHelpers.findProductByKey(key);
 
     renderJSON({
         success: true,
@@ -417,6 +470,7 @@ showArticle.public = true;
 deleteArticle.public = true;
 createArticle.public = true;
 updateArticle.public = true;
+setPublished.public = true;
 articleSearch.public = true;
 showCategory.public = true;
 categorySearch.public = true;
@@ -439,6 +493,7 @@ exports.ShowArticle = showArticle;
 exports.DeleteArticle = deleteArticle;
 exports.CreateArticle = createArticle;
 exports.UpdateArticle = updateArticle;
+exports.SetPublished = setPublished;
 exports.ArticleSearch = articleSearch;
 exports.ShowCategory = showCategory;
 exports.CategorySearch = categorySearch;

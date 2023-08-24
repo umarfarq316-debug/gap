@@ -8,12 +8,12 @@
     /**
      * @description BlogLinkModuleConfiguration constructor
      */
-    var bmMainCategories = require('./blogLinkFormActions/bmMainCategories.js');
-    var bmMultiBlog = require('./blogLinkFormActions/bmMultiBlog.js');
-    var bmMultiLanguage = require('./blogLinkFormActions/bmMultiLanguage.js');
-    var bmPopularPosts = require('./blogLinkFormActions/bmPopularPosts.js');
-    var bmValidation = require('./blogLinkFormActions/bmValidation.js');
-    var BlogLinkModuleConfiguration = {};
+    const bmMainCategories = require('./blogLinkFormActions/bmMainCategories.js');
+    const bmMultiBlog = require('./blogLinkFormActions/bmMultiBlog.js');
+    const bmMultiLanguage = require('./blogLinkFormActions/bmMultiLanguage.js');
+    const bmPopularPosts = require('./blogLinkFormActions/bmPopularPosts.js');
+    const bmValidation = require('./blogLinkFormActions/bmValidation.js');
+    const BlogLinkModuleConfiguration = {};
 
     BlogLinkModuleConfiguration.initMainCategories = bmMainCategories.init;
     BlogLinkModuleConfiguration.initMultiBlog = bmMultiBlog.init;

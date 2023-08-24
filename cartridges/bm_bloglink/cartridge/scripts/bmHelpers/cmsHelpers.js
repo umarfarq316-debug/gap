@@ -4,24 +4,24 @@
  */
 
 
-var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-var Logger = require('dw/system/Logger');
-var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+const Logger = require('dw/system/Logger');
+const bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
 /**
  * @description Get resources files in Client application
  * @returns {string} Resource translations to be passed to application
  */
 function getResourcesJSON() {
-    var Resource = require('dw/web/Resource');
-    var Locale = require('dw/util/Locale');
-    var Site = require('dw/system/Site');
-    var allowedLocales = Site.getCurrent().getAllowedLocales();
-    var locale = {};
+    const Resource = require('dw/web/Resource');
+    const Locale = require('dw/util/Locale');
+    const Site = require('dw/system/Site');
+    const allowedLocales = Site.getCurrent().getAllowedLocales();
+    let locale = {};
     for (let index = 0; index < allowedLocales.length; index++) {
-        var lc = allowedLocales[index];
+        let lc = allowedLocales[index];
         locale[lc] = Locale.getLocale(lc).displayName + '-' + lc;
     }
-    var translations = {
+    let translations = {
 
         locale: locale,
         form: {
@@ -30,9 +30,11 @@ function getResourcesJSON() {
             placeholderArticleDescription: Resource.msg('form.placeholderArticleDescription', 'cms', null),
             placeholderArticleExcerpt: Resource.msg('form.placeholderArticleExcerpt', 'cms', null),
             placeholderArticleId: Resource.msg('form.placeholderArticleId', 'cms', null),
+            placeholderPDPageId: Resource.msg('form.placeholderPDPageId', 'cms', null),
             placeholderArticleMeta: Resource.msg('form.placeholderArticleMeta', 'cms', null),
             placeholderCategoryId: Resource.msg('form.placeholderCategoryId', 'cms', null),
             placeholderCategoryTitle: Resource.msg('form.placeholderCategoryTitle', 'cms', null),
+            placeholderPDFolderId: Resource.msg('form.placeholderPDFolderId', 'cms', null),
             placeholderCategoryName: Resource.msg('form.placeholderCategoryName', 'cms', null),
             placeholderCategoryDescription: Resource.msg('form.placeholderCategoryDescription', 'cms', null),
             placeholderTagId: Resource.msg('form.placeholderTagId', 'cms', null),
@@ -44,6 +46,8 @@ function getResourcesJSON() {
             placeholderMultiLanguages: Resource.msg('form.placeholderMultiLanguages', 'cms', null),
             placeholderFeaturedArticle: Resource.msg('form.placeholderFeaturedArticle', 'cms', null),
             labelTitle: Resource.msg('form.labelTitle', 'cms', null),
+            namePDFolderId: Resource.msg('form.namePDFolderId', 'cms', null),
+            labelPDFolderId: Resource.msg('form.labelPDFolderId', 'cms', null),
             labelContent: Resource.msg('form.labelContent', 'cms', null),
             labelSearchable: Resource.msg('form.labelSearchable', 'cms', null),
             labelIgnorable: Resource.msg('form.labelIgnorable', 'cms', null),
@@ -51,6 +55,7 @@ function getResourcesJSON() {
             labelOffline: Resource.msg('form.labelOffline', 'cms', null),
             labelLocale: Resource.msg('form.labelLocale', 'cms', null),
             labelId: Resource.msg('form.labelId', 'cms', null),
+            labelPDPageID: Resource.msg('form.labelPDPageID', 'cms', null),
             labelSeo: Resource.msg('form.labelSeo', 'cms', null),
             labelName: Resource.msg('form.labelName', 'cms', null),
             labelDescription: Resource.msg('form.labelDescription', 'cms', null),
@@ -65,7 +70,6 @@ function getResourcesJSON() {
             labelBlogName: Resource.msg('form.labelBlogName', 'cms', null),
             labelBlogDescription: Resource.msg('form.labelBlogDescription', 'cms', null),
             labelMultiLanguages: Resource.msg('form.labelMultiLanguages', 'cms', null),
-            labelSharedLibraryId: Resource.msg('form.labelSharedLibraryId', 'cms', null),
             labelFolderId: Resource.msg('form.labelFolderId', 'cms', null),
             labelfeaturedArticle: Resource.msg('form.labelfeaturedArticle', 'cms', null),
 
@@ -95,6 +99,7 @@ function getResourcesJSON() {
             ctaCancel: Resource.msg('global.ctaCancel', 'cms', null),
             ctaAddNew: Resource.msg('global.ctaAddNew', 'cms', null),
             ctaLoadMore: Resource.msg('global.ctaLoadMore', 'cms', null),
+            ctaDraft: Resource.msg('global.ctaDraft', 'cms', null),
             ctaPublish: Resource.msg('global.ctaPublish', 'cms', null),
             ctaActions: Resource.msg('global.ctaActions', 'cms', null),
             ctaSave: Resource.msg('global.ctaSave', 'cms', null),
@@ -117,7 +122,9 @@ function getResourcesJSON() {
             notificationDelete: Resource.msg('articles.notificationDelete', 'cms', null),
             notificationAdded: Resource.msg('articles.notificationAdded', 'cms', null),
             notificationUpdated: Resource.msg('articles.notificationUpdated', 'cms', null),
+            notificationSaveDrawer: Resource.msg('articles.notificationSaveDrawer', 'cms', null),
             confirmationDelete: Resource.msg('articles.confirmationDelete', 'cms', null),
+            confirmationPublish: Resource.msg('articles.confirmationPublish', 'cms', null),
             tableColumnId: Resource.msg('articles.tableColumnId', 'cms', null),
             tableColumnTitle: Resource.msg('articles.tableColumnTitle', 'cms', null),
             tableColumnCategories: Resource.msg('articles.tableColumnCategories', 'cms', null),
@@ -128,6 +135,7 @@ function getResourcesJSON() {
             ctaArticleSettings: Resource.msg('articles.ctaArticleSettings', 'cms', null),
             drawerTitle: Resource.msg('articles.drawerTitle', 'cms', null),
             errorNameMissing: Resource.msg('articles.errorNameMissing', 'cms', null),
+            errorIdExists: Resource.msg('articles.errorIdExists', 'cms', null),
             errorContentMissing: Resource.msg('articles.errorContentMissing', 'cms', null),
             errorArticleNotAssigned: Resource.msg('articles.errorArticleNotAssigned', 'cms', null),
             confirmationSaveTitle: Resource.msg('articles.confirmationSaveTitle', 'cms', null),
@@ -215,12 +223,13 @@ function getResourcesJSON() {
  * @returns {string} Global Urls to be passed to application
  */
 function getRoutesJSON() {
-    var URLUtils = require('dw/web/URLUtils');
-    var urls = {
+    const URLUtils = require('dw/web/URLUtils');
+    const urls = {
         articleSearch: URLUtils.https('BlogLinkCMS-ArticleSearch').toString(),
         showArticle: URLUtils.https('BlogLinkCMS-ShowArticle').toString(),
         addArticle: URLUtils.https('BlogLinkCMS-CreateArticle').toString(),
         updateArticle: URLUtils.https('BlogLinkCMS-UpdateArticle').toString(),
+        setPublished: URLUtils.https('BlogLinkCMS-SetPublished').toString(),
         deleteArticle: URLUtils.https('BlogLinkCMS-DeleteArticle').toString(),
         tagSearch: URLUtils.https('BlogLinkCMS-TagSearch').toString(),
         getTag: URLUtils.https('BlogLinkCMS-ShowTag').toString(),
@@ -246,13 +255,13 @@ function getRoutesJSON() {
  * @return {boolean} Whether the credentials for CMS module are provided or not
  */
 function hasOcapiCredentials() {
-    var BlogService = require('*/cartridge/scripts/services/bloglinkServices');
-    var LocalServiceRegistry = require('dw/svc/LocalServiceRegistry');
-    var serviceCallback = BlogService.blogLinkCMSOCAPICall();
-    var service = LocalServiceRegistry.createService('BlogLinkOCAPIAuth', serviceCallback);
-    var clientId = service.getConfiguration().getCredential().user;
-    var clientSecret = service.getConfiguration().getCredential().password;
-    var hasCredentials = true;
+    const BlogService = require('*/cartridge/scripts/services/bloglinkServices');
+    const LocalServiceRegistry = require('dw/svc/LocalServiceRegistry');
+    const serviceCallback = BlogService.blogLinkCMSOCAPICall();
+    const service = LocalServiceRegistry.createService('BlogLinkOCAPIAuth', serviceCallback);
+    const clientId = service.getConfiguration().getCredential().user;
+    const clientSecret = service.getConfiguration().getCredential().password;
+    let hasCredentials = true;
     if (empty(clientId) || empty(clientSecret)) {
         hasCredentials = false;
     }
@@ -264,10 +273,10 @@ function hasOcapiCredentials() {
  * @returns {string} BlogLink Settings
  */
 function getBlogSettings() {
-    var settingsObject = BlogHelper.getPreferenceSettings();
-    var ocapiCredentials = hasOcapiCredentials();
+    const settingsObject = BlogHelper.getPreferenceSettings();
+    const ocapiCredentials = hasOcapiCredentials();
 
-    var settings = {
+    const settings = {
         folderID: settingsObject.BlogLinkFolderId,
         localBlogName: settingsObject.BlogLinkLocalBlogName,
         ocapiCredentials: ocapiCredentials,
@@ -287,18 +296,18 @@ function getBlogSettings() {
  * @returns {Array} products
  */
 function findProductByKey(key) {
-    var ProductSearchModel = require('dw/catalog/ProductSearchModel');
-    var ProductMgr = require('dw/catalog/ProductMgr');
-    var productSearchModel = new ProductSearchModel();
+    const ProductSearchModel = require('dw/catalog/ProductSearchModel');
+    const ProductMgr = require('dw/catalog/ProductMgr');
+    const productSearchModel = new ProductSearchModel();
     productSearchModel.setRecursiveCategorySearch(true);
     productSearchModel.setSearchPhrase(key);
     productSearchModel.search();
-    var mappingObjects = productSearchModel.getProductSearchHits();
-    var products = [];
-    var isAssignedToCatalog = false;
+    const mappingObjects = productSearchModel.getProductSearchHits();
+    const products = [];
+    let isAssignedToCatalog = false;
 
     if (key !== '') {
-        var product = ProductMgr.getProduct(key);
+        let product = ProductMgr.getProduct(key);
         if (product && product.variant && product.isAssignedToSiteCatalog() === true) {
             products.push({
                 ID: product.ID,
@@ -309,7 +318,7 @@ function findProductByKey(key) {
     }
 
     while (mappingObjects.hasNext()) {
-        var obj = mappingObjects.next();
+        let obj = mappingObjects.next();
         isAssignedToCatalog = obj.product.isAssignedToSiteCatalog();
 
         if (isAssignedToCatalog === true) {
@@ -329,15 +338,15 @@ function findProductByKey(key) {
  * @return {array} articles
  */
 function searchFolders(isTag) {
-    var FolderModel = require('*/cartridge/models/folderModel');
-    var ContentMgr = require('dw/content/ContentMgr');
-    var searchedFolders = FolderModel.searchFolder(isTag);
-    var response = {
+    const FolderModel = require('*/cartridge/models/folderModel');
+    const ContentMgr = require('dw/content/ContentMgr');
+    const searchedFolders = FolderModel.searchFolder(isTag);
+    let response = {
         success: false,
         data: searchedFolders,
         loadMore: false
     };
-    var folders = [];
+    let folders = [];
     if (!searchedFolders.folder) {
         return searchedFolders;
     }
@@ -346,32 +355,48 @@ function searchFolders(isTag) {
             response.loadMore = true;
         }
         for (let i = 0; i < searchedFolders.folder.length; i++) {
-            var folderModelHit = new FolderModel(searchedFolders.folder[i]);
-            var folder = ContentMgr.getFolder(folderModelHit.id);
+            let folderModelHit = new FolderModel(searchedFolders.folder[i]);
+            let folder = ContentMgr.getFolder(folderModelHit.id);
 
-            var folderData = {
+            let folderData = {
                 id: folderModelHit.id,
                 title: folderModelHit.title,
                 name: folderModelHit.name,
                 publishDate: folderModelHit.publishDate,
                 articleCount: folder.content.length,
-                articles: []
+                articles: [],
+                folderId: folder.parent.ID
             };
             folder.content.toArray().forEach(function (article) {
                 folderData.articles.push({ id: article.ID, name: article.name });
             });
             folders.push(folderData);
         }
-
-        response = {
-            success: true,
-            data: {
-                foldersData: folders,
-                total: searchedFolders.total,
-                loadMore: response.loadMore
-            }
-        };
     }
+    const preferences = BlogHelper.getPreferenceSettings();
+    const localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+    const localFolder = ContentMgr.getFolder(localFolderID);
+
+    response = {
+        success: true,
+        data: {
+            foldersData: folders,
+            total: searchedFolders.total,
+            loadMore: response.loadMore,
+            uncategorized: {
+                id: 'uncategorized',
+                title: 'uncategorized',
+                name: 'uncategorized',
+                articleCount: localFolder.content.length,
+                articles: [],
+                folderId: localFolder.parent.ID
+            }
+        }
+    };
+    localFolder.content.toArray().forEach(function (article) {
+        response.data.uncategorized.articles.push({ id: article.ID, name: article.name });
+    });
+
     return response;
 }
 
@@ -380,9 +405,9 @@ function searchFolders(isTag) {
  * @return {array} articles
  */
 function searchArticles() {
-    var ArticleModel = require('*/cartridge/models/articleModel');
-    var searchedArticles = ArticleModel.searchArticle();
-    var response = {
+    const ArticleModel = require('*/cartridge/models/articleModel');
+    const searchedArticles = ArticleModel.searchArticle();
+    let response = {
         articles: [],
         total: 0,
         loadMore: false
@@ -392,17 +417,18 @@ function searchArticles() {
         if (searchedArticles.hits.length < searchedArticles.total) {
             response.loadMore = true;
         }
-        var activeArticlesTotal = 0;
+        let activeArticlesTotal = 0;
         for (let i = 0; i < searchedArticles.hits.length; i++) {
-            var articleModelHit = new ArticleModel(searchedArticles.hits[i]);
-            var folders = articleModelHit.getFolders();
+            let articleModelHit = new ArticleModel(searchedArticles.hits[i]);
+            let folders = articleModelHit.getFolders();
 
-            var articleData = {
+            let articleData = {
                 id: articleModelHit.id,
                 title: articleModelHit.title,
                 publishDate: articleModelHit.publishDate,
                 categories: folders.categories,
-                tags: folders.tags
+                tags: folders.tags,
+                online: articleModelHit.online
             };
             response.articles.push(articleData);
             activeArticlesTotal += 1;
@@ -418,7 +444,7 @@ function searchArticles() {
  */
 function hasValidLicense() {
     try {
-        var OSFLicenseManager = require('*/cartridge/scripts/utils/osfLicenseManager');
+        const OSFLicenseManager = require('*/cartridge/scripts/utils/osfLicenseManager');
         return OSFLicenseManager.getLicenseStatus('DWWPI').isValid;
     } catch (error) {
         return false;
@@ -432,9 +458,9 @@ function hasValidLicense() {
 * @returns {string} The page-url element value.
  */
 function createPageUrlForArticle(categories) {
-    var preferences = BlogHelper.getPreferenceSettings();
-    var populate = preferences.BlogLinkPopulateArticlePageUrl.value;
-    var pageURL = '';
+    const preferences = BlogHelper.getPreferenceSettings();
+    const populate = preferences.BlogLinkPopulateArticlePageUrl.value;
+    let pageURL = '';
     if (populate !== 'no' && !empty(categories)) {
         pageURL = categories[0].id.split('-c-')[1].toLowerCase();
     }
@@ -448,9 +474,9 @@ function createPageUrlForArticle(categories) {
  * @returns {string} The page-url element value.
  */
 function createPageUrlForFolder(categoryName, isTag) {
-    var preferences = BlogHelper.getPreferenceSettings();
-    var populate = preferences.BlogLinkPopulateCategoryPageUrl.value;
-    var pageURL = '';
+    const preferences = BlogHelper.getPreferenceSettings();
+    const populate = preferences.BlogLinkPopulateCategoryPageUrl.value;
+    let pageURL = '';
     if (populate !== 'no' && !empty(categoryName)) {
         pageURL = (isTag ? 'tags' : 'categories') + '/' + categoryName.replace(' ', '-', 'g').toString().toLowerCase();
     }
@@ -463,12 +489,12 @@ function createPageUrlForFolder(categoryName, isTag) {
  * @return {Object} Object updated
  */
 function normalizeLocalesValue(ocapiObjectArgs) {
-    var Site = require('dw/system/Site');
-    var ocapiObject = ocapiObjectArgs;
+    const Site = require('dw/system/Site');
+    let ocapiObject = ocapiObjectArgs;
     if (empty(ocapiObject)) {
         ocapiObject = {};
     }
-    var locales = Site.current.allowedLocales.toArray();
+    const locales = Site.current.allowedLocales.toArray();
     locales.forEach(function (locale) {
         if (!Object.prototype.hasOwnProperty.call(ocapiObject, locale)) {
             ocapiObject[locale] = '';
@@ -484,8 +510,8 @@ function normalizeLocalesValue(ocapiObjectArgs) {
  */
 function handleServiceErrorLog(serviceResponse) {
     if (!serviceResponse.ok) {
-        var errMsg = JSON.parse(serviceResponse.errorMessage);
-        var errorMessage = errMsg && errMsg.fault && errMsg.fault.message;
+        const errMsg = JSON.parse(serviceResponse.errorMessage);
+        const errorMessage = errMsg && errMsg.fault && errMsg.fault.message;
         bloglinkLogger.error(errorMessage);
     }
 }
@@ -495,17 +521,18 @@ function handleServiceErrorLog(serviceResponse) {
  * @return {boolean} whether folder successfully created or not
  */
 function createLocalFeedFolder(feedName) {
-    var Site = require('dw/system/Site');
-    var BlogService = require('*/cartridge/scripts/services/bloglinkServices');
-    var url = 'https://' + Site.current.httpsHostName + '/s/-/dw/data/v22_10/libraries/' + BlogHelper.getLibraryId();
-    var requestBody = {
+    const Site = require('dw/system/Site');
+    const BlogService = require('*/cartridge/scripts/services/bloglinkServices');
+    let result = false;
+    const url = 'https://' + Site.current.httpsHostName + '/s/-/dw/data/v22_10/libraries/' + BlogHelper.getLibraryId();
+    const requestBody = {
         name: feedName,
         parent_folder_id: BlogHelper.static.baseFolder,
         c_BlogLinkIsLocal: 1,
         c_BlogLinkIsImported: 0,
         online: true
     };
-    var createdFolderResponse = BlogService.blogLinkCMSOCAPICall({
+    const createdFolderResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'PUT',
         url: url + '/folders/' + feedName,
         body: requestBody
@@ -514,9 +541,9 @@ function createLocalFeedFolder(feedName) {
     handleServiceErrorLog(createdFolderResponse);
 
     if (createdFolderResponse.ok) {
-        return true;
+        result = true;
     }
-    return false;
+    return result;
 }
 
 /**
@@ -527,10 +554,10 @@ function createLocalFeedFolder(feedName) {
  * @return {string} article id
  */
 function generateArticleID(feedName, postID, title) {
-    var blogLinkUrlDisplay = BlogHelper.getPreferenceSettings().BlogLinkUrlDisplay;
-    var articleID = '';
+    const blogLinkUrlDisplay = BlogHelper.getPreferenceSettings().BlogLinkUrlDisplay;
+    let articleID = '';
     if (blogLinkUrlDisplay.value === 'title' && !empty(title.default)) {
-        articleID = title.default.toLowerCase().replace(/&#038;/g, '&').replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '').replace(/[^a-zA-Z0-9]+/g, '-');
+        articleID = title.default.toLowerCase().replace(/&#038;/g, '&').replace(/^(?:[^a-zA-Z0-9]+)|(?:[^a-zA-Z0-9]+$)/g, '').replace(/[^a-zA-Z0-9]+/g, '-');
     } else {
         articleID = BlogHelper.static.articlePrefix + feedName + '-' + postID;
     }
@@ -544,7 +571,7 @@ function generateArticleID(feedName, postID, title) {
  * @return {string} The resulting, sanitized string.
  */
 function sanitizeString(input) {
-    return input.replace(/&(r|l)squo;/g, '\'')
+    return input.replace(/&[rl]squo;/g, '\'')
         .replace(/&laquo;/g, '&#171;')
         .replace(/&raquo;/g, '&#187;')
         .replace(/&rsaquo;/g, '&#8250;')
@@ -562,11 +589,11 @@ function sanitizeString(input) {
  * @return {string} folder id
  */
 function generateFolderID(feedName, isTag, name) {
-    var folderID = '';
+    let folderID = '';
     if (isTag) {
-        folderID = feedName + '-t-' + sanitizeString(name.toLowerCase().replace(/&#038;/g, '&').replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '').replace(/[^a-zA-Z0-9]+/g, '-'));
+        folderID = feedName + '-t-' + sanitizeString(name.toLowerCase().replace(/&#038;/g, '&').replace(/^(?:[^a-zA-Z0-9]+)|(?:[^a-zA-Z0-9]+$)/g, '').replace(/[^a-zA-Z0-9]+/g, '-'));
     } else {
-        folderID = feedName + '-c-' + sanitizeString(name.toLowerCase().replace(/&#038;/g, '&').replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '').replace(/[^a-zA-Z0-9]+/g, '-'));
+        folderID = feedName + '-c-' + sanitizeString(name.toLowerCase().replace(/&#038;/g, '&').replace(/^(?:[^a-zA-Z0-9]+)|(?:[^a-zA-Z0-9]+$)/g, '').replace(/[^a-zA-Z0-9]+/g, '-'));
     }
     return folderID;
 }
@@ -577,12 +604,12 @@ function generateFolderID(feedName, isTag, name) {
  * @return {Object} parsed request body object
  */
 function generateBody(requestBody) {
-    var Resource = require('dw/web/Resource');
-    var requestObject = {};
+    const Resource = require('dw/web/Resource');
+    let requestObject = {};
     try {
         requestObject = JSON.parse(requestBody);
     } catch (error) {
-        var errorMessage = Resource.msg('blog.error.generatebody', 'bloglink', null);
+        const errorMessage = Resource.msg('blog.error.generatebody', 'bloglink', null);
         bloglinkLogger.error(errorMessage);
     }
     return requestObject;

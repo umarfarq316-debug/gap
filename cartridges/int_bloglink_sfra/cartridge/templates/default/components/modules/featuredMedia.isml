@@ -3,17 +3,20 @@
     Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
 </iscomment>
 <isinclude template="blogRequires" />
+<isinclude template="blogModules" />
 
 <isif condition="${pdict.article.custom.BlogLinkArticleFeaturedMedia !== null}">
     <isif condition="${pdict.article.custom.BlogLinkArticleFeaturedMediaIsVideo === true}">
-        <iframe frameborder="0" allowfullscreen="" src="${pdict.article.custom.BlogLinkArticleFeaturedMedia}"></iframe>
+        <div class="embed-responsive embed-responsive-16by9">
+            <iframe class="embed-responsive-item" frameborder="0" allowfullscreen="" src="${pdict.article.custom.BlogLinkArticleFeaturedMedia}"></iframe>
+        </div>
     <iselse>
-        <a href="${URLUtils.url('Page-Show', 'cid', pdict.article.ID)}" title="<isprint value="${pdict.article.name}" encoding="htmldoublequote" />">
-            <img class="card-img-top"  src="${bloglinkHelper.parseStaticLink(pdict.article.custom.BlogLinkArticleFeaturedMedia)}" alt="<isprint value="${pdict.article.name}" encoding="htmldoublequote" />" />
+        <a href="${URLUtils.url('Page-Show', 'cid', pdict.article.ID)}" title='<isrendercontent content="${pdict.article.name}" />'>
+            <img class="card-img-top"  src="${bloglinkHelper.parseStaticLink(pdict.article.custom.BlogLinkArticleFeaturedMedia)}" alt='<isrendercontent content="${pdict.article.name}" />' />
         </a>
     </isif>
 <iselseif condition="${pdict.useplaceholder}" />
-    <a href="${URLUtils.url('Page-Show', 'cid', pdict.article.ID)}" title="<isprint value="${pdict.article.name}" encoding="htmldoublequote" />">
-        <img class="card-img-top"  src="${URLUtils.staticURL('/images/noimagelarge.png')}" alt="<isprint value="${pdict.article.name}" encoding="htmldoublequote" />" />
+    <a href="${URLUtils.url('Page-Show', 'cid', pdict.article.ID)}" title='<isrendercontent content="${pdict.article.name}" />' >
+        <img class="card-img-top"  src="${URLUtils.staticURL('/images/noimagelarge.png')}" alt='<isrendercontent content="${pdict.article.name}" />' />
     </a>
 </isif>

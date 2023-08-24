@@ -17,7 +17,6 @@ import {
     Space,
     Select,
     Divider,
-    Switch,
     Tree
 } from 'antd';
 import { useStoreState, useStoreActions } from 'easy-peasy';
@@ -47,6 +46,7 @@ function Categories() {
     const [sortQuery, setSortQuery] = useState('date-recent');
     const getCategory = useStoreState((state) => state.categories.getById(id));
     const categories = useStoreState((state) => state.categories.getAll());
+    const uncategorized = useStoreState((state) => state.categories.getUncategorized());
     const loadMore = useStoreState((state) =>state.categories.loadMore);
     const [locales, setLocales] = useState({ default: 'Default' });
     const globalSettings = getGlobalSettings();
@@ -55,15 +55,14 @@ function Categories() {
     const [folderLoadCount, setFolderLoadCount] = useState(pageSize);
     const [locale, setLocale] = useState('default');
     const [title, setTitle] = useState('');
+    const [pdFolderId, setPdFolderId] = useState('');
     const [categoryId, setCategoryId] = useState('');
     const [categoryIdPrefix, setCategoryIdPrefix] = useState('');
     const [categoryName, setCategoryName] = useState('');
     const [description, setDescription] = useState('');
-    const [online, setOnline] = useState(true);
     const [keywords, setKeywords] = useState([]);
     const [loadingCategories, setLoadingCategories] = useState(false);
     const [loading, setLoading] = useState(false);
-
 
     useEffect(() => {
         setLoadingCategories(true);
@@ -81,23 +80,29 @@ function Categories() {
         {
             pattern: new RegExp(/^[^<>/]*$/),
             message: Resource.msg('errorSpecialCharacters', 'global', null)
+        },
+        {
+            pattern: new RegExp(/^(?!\d)[a-zA-Z0-9]*$/),
+            message: Resource.msg('errorSpecialCharacters', 'global', null)
         }
     ];
 
     const [form] = Form.useForm();
 
     const setCategoryData = categoryData => {
+        const localeData = locale.replace('_', '-');
         form.resetFields();
-        form.setFieldValue(Resource.msg('labelTitle', 'form', null), categoryData.title[locale]);
-        form.setFieldValue(Resource.msg('labelName', 'form', null), categoryData.name[locale]);
-        form.setFieldValue(Resource.msg('labelDescription', 'form', null), categoryData.description[locale]);
-        form.setFieldValue(Resource.msg('labelKeywords', 'form', null), categoryData.keywords[locale]);
+        form.setFieldValue(Resource.msg('namePDFolderId', 'form', null), categoryData.pdFolderId);
+        form.setFieldValue(Resource.msg('labelTitle', 'form', null), categoryData.title[localeData]);
+        form.setFieldValue(Resource.msg('labelName', 'form', null), categoryData.name[localeData]);
+        form.setFieldValue(Resource.msg('labelDescription', 'form', null), categoryData.description[localeData]);
+        form.setFieldValue(Resource.msg('labelKeywords', 'form', null), categoryData.keywords[localeData]);
         setCategoryId(id);
-        setTitle(categoryData.title ? categoryData.title[locale] : '');
-        setCategoryName(categoryData.name ? categoryData.name[locale] : '');
-        setDescription(categoryData.description ? categoryData.description[locale] : '');
-        setOnline(categoryData.online);
-        setKeywords(categoryData.keywords ? categoryData.keywords[locale] : '');
+        setTitle(categoryData.title ? categoryData.title[localeData] : '');
+        setCategoryName(categoryData.name ? categoryData.name[localeData] : '');
+        setDescription(categoryData.description ? categoryData.description[localeData] : '');
+        setPdFolderId(categoryData.pdFolderId);
+        setKeywords(categoryData.keywords ? categoryData.keywords[localeData] : '');
     };
 
     const handleResetForm = () => {
@@ -106,7 +111,6 @@ function Categories() {
         setTitle('');
         setCategoryName('');
         setDescription('');
-        setOnline(false);
         setKeywords('');
         navigate('/categories', { replace: true });
     };
@@ -117,13 +121,12 @@ function Categories() {
                 setLoading(true);
                 const loadedCategories = await getRequest(api?.getCategory, { id });
                 const { success, data: categoryData } = loadedCategories;
-
                 if (success) {
                     setCategoryData(categoryData);
                     setCategoryIdPrefix(categoryData.id.split('-c-')[0] + '-c-');
                     setLoading(false);
                 } else {
-                    message.error(categoryData.message);
+                    navigate('/categories', { state: { refresh: true } });
                     setLoading(false);
                 }
             }());
@@ -170,7 +173,7 @@ function Categories() {
         });
 
     const createTreeData = (entityStructure) => {
-        let item = {
+        const item = {
             title: entityStructure.id,
             selectable: false,
             key: entityStructure.key,
@@ -178,7 +181,7 @@ function Categories() {
         };
 
         if (entityStructure.articles) {
-            let children = entityStructure.articles.map((value) => {
+            const children = entityStructure.articles.map((value) => {
                 return {
                     title: value.name,
                     key: value.id,
@@ -224,11 +227,13 @@ function Categories() {
         {
             title: Resource.msg('ctaActions', 'global', null),
             render: (_, record) => (
-                <DDButton menu={renderDelete(record)}>
-                    <Link to={'/categories/' + record.id}>
-                        {Resource.msg('ctaEdit', 'global', null)}
-                    </Link>
-                </DDButton>
+                <div style={{ display: record.id === 'uncategorized' ? 'none' : 'block' }}>
+                    <DDButton menu={renderDelete(record)}>
+                        <Link to={'/categories/' + record.id}>
+                            {Resource.msg('ctaEdit', 'global', null)}
+                        </Link>
+                    </DDButton>
+                </div>
             )
         }
     ];
@@ -238,56 +243,65 @@ function Categories() {
     };
 
     const handleFormSubmit = async () => {
-        let res;
         setLoading(true);
-
-        const data = {
+        const localeData = locale.replace('_', '-');
+        let data = {
             id: categoryId,
             name: {
-                [locale]: categoryName
+                [localeData]: categoryName
             },
             title: {
-                [locale]: title
+                [localeData]: title
             },
             description: {
-                [locale]: description
+                [localeData]: description
             },
-            online,
             keywords: {
-                [locale]: keywords
+                [localeData]: keywords
             },
-            locale: locale
+            pdFolderId,
+            locale: localeData
+        };
+
+        const handleUpdateCategory = async () => {
+            let res;
+            if (categoryId && id) {
+                res = await fetchRequest('PUT', api?.updateCategory, { id: categoryId }, data, {});
+                if (res.success) {
+                    res.data.prevId = data.prevId;
+                }
+            } else {
+                res = await fetchRequest('POST', api?.addCategory, { id: categoryId }, data, {});
+                if (!res.success) {
+                    message.error(Resource.msg('errorIdExists', 'articles', null));
+                    setLoading(false);
+                    return;
+                }
+            }
+
+            if (res.success) {
+                message.success(Resource.msg(id ? 'notificationUpdated' : 'notificationAdded', 'categories', null));
+                setLoading(false);
+
+                if (id) {
+                    updateCategory(res.data);
+                } else {
+                    addCategory(res.data);
+                    handleResetForm();
+                }
+
+                navigate('/categories', { state: { refresh: true } });
+            } else if (res.message) {
+                message.error(res.message);
+                setLoading(false);
+            }
         };
 
         if (id && id !== categoryId) {
             data.prevId = id;
         }
 
-        if (categoryId && id) {
-            res = await fetchRequest('PUT', api?.updateCategory, { id: categoryId }, {}, data);
-            if (res.success) {
-                res.data.prevId = data.prevId;
-            }
-        } else {
-            res = await fetchRequest('POST', api?.addCategory, { id: categoryId }, {}, data);
-        }
-
-        if (res.success) {
-            message.success(Resource.msg(id ? 'notificationUpdated' : 'notificationAdded', 'categories', null));
-            setLoading(false);
-
-            if (id) {
-                updateCategory(res.data);
-            } else {
-                addCategory(res.data);
-                handleResetForm();
-            }
-
-            navigate('/categories', { state: { refresh: true } });
-        } else {
-            message.error(res.message);
-            setLoading(false);
-        }
+        await handleUpdateCategory();
     };
 
     const handleCategorySearch = value => {
@@ -304,8 +318,6 @@ function Categories() {
     const handleSortCategory = value => {
         setSortQuery(value);
     };
-
-    const handleOnlineChange = value => setOnline(value);
 
     const handleKeywordsChange = e => {
         setKeywords(e.target.value);
@@ -360,7 +372,7 @@ function Categories() {
                                 <Spin tip={Resource.msg('loading', 'global', null)} spinning={loadingCategories}>
                                     <Table
                                         columns={tableColumns}
-                                        dataSource={categories}
+                                        dataSource={categories.concat(uncategorized)}
                                         pagination={false}
                                         scroll={{ y: 400 }}
                                     />
@@ -392,6 +404,24 @@ function Categories() {
                                             <strong className={style.form__title} >
                                                 {Resource.msg(id ? 'pageTitleEdit' : 'pageTitleAdd', 'categories', null)}
                                             </strong>
+
+                                            <Form.Item label={Resource.msg('labelLocale', 'form', null)}>
+                                                    <Select
+                                                        defaultValue='default'
+                                                        className={style.locale}
+                                                        value={locale}
+                                                        onChange={handleLocaleChange}
+                                                    >
+                                                        {
+                                                            locales && Object.keys(locales).map(mapLocale => (
+                                                                <Option value={mapLocale} key={mapLocale} >
+                                                                    {locales[mapLocale]}
+                                                                </Option>
+                                                            ))
+                                                        }
+                                                    </Select>
+                                                </Form.Item>
+
                                             {categoryId && <Item
                                                 label={Resource.msg('labelId', 'form', null)}
                                                 rules={[
@@ -416,9 +446,19 @@ function Categories() {
                                                 </Space>
                                             </Item> }
                                             <Item
+                                                label={Resource.msg('labelPDFolderId', 'form', null)}
+                                                name={Resource.msg('namePDFolderId', 'form', null)}
+                                            >
+                                                <Input
+                                                    placeholder={Resource.msg('placeholderPDFolderId', 'form', null)}
+                                                    value={pdFolderId}
+                                                    disabled
+                                                />
+                                            </Item>
+                                            <Item
                                                 label={Resource.msg('labelTitle', 'form', null)}
                                                 name={Resource.msg('labelTitle', 'form', null)}
-                                                rules={rules}
+                                                rules={[rules[0], rules[1]]}
                                             >
                                                 <Input
                                                     showCount
@@ -431,7 +471,7 @@ function Categories() {
                                             <Item
                                                 label={Resource.msg('labelName', 'form', null)}
                                                 name={Resource.msg('labelName', 'form', null)}
-                                                rules={rules}
+                                                rules={[rules[0], rules[1]]}
                                             >
                                                 <Input
                                                     showCount
@@ -444,7 +484,7 @@ function Categories() {
                                             <Item
                                                 label={Resource.msg('labelDescription', 'form', null)}
                                                 name={Resource.msg('labelDescription', 'form', null)}
-                                                rules={rules}
+                                                rules={[rules[0], rules[1]]}
                                             >
                                                 <Input
                                                     showCount
@@ -455,32 +495,7 @@ function Categories() {
                                                 />
                                             </Item>
 
-                                            <Form.Item label={Resource.msg('labelLocale', 'form', null)}>
-                                                <Select
-                                                    defaultValue='default'
-                                                    className={style.locale}
-                                                    value={locale}
-                                                    onChange={handleLocaleChange}
-                                                >
-                                                    {
-                                                        locales && Object.keys(locales).map(mapLocale => (
-                                                            <Option value={mapLocale} key={mapLocale} >
-                                                                {locales[mapLocale]}
-                                                            </Option>
-                                                        ))
-                                                    }
-                                                </Select>
-                                            </Form.Item>
-
                                             <Divider />
-                                            <Item label={Resource.msg('labelOnline', 'form', null)}>
-                                                <Switch
-                                                    checked={online}
-                                                    checkedChildren={Resource.msg('labelOnline', 'form', null)}
-                                                    unCheckedChildren={Resource.msg('labelOffline', 'form', null)}
-                                                    onChange={handleOnlineChange}
-                                                />
-                                            </Item>
                                             <Item
                                                 label={Resource.msg('labelKeywords', 'form', null)}
                                                 name={Resource.msg('labelKeywords', 'form', null)}

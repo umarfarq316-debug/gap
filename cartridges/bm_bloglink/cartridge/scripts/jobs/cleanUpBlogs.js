@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -7,17 +8,16 @@
  * Deletes all of the blogs in the site library.
  */
 
-var ContentMgr = require('dw/content/ContentMgr');
-var Logger = require('dw/system/Logger');
-var File = require('dw/io/File');
-var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
-var Status = require('dw/system/Status');
-var Resource = require('dw/web/Resource');
-var OSFLicenseManager = require('*/cartridge/scripts/utils/osfLicenseManager');
-var XMLIndentingStreamWriter = require('dw/io/XMLIndentingStreamWriter');
-var FileWriter = require('dw/io/FileWriter');
-var ContentSearchModel = require('dw/content/ContentSearchModel');
-var Site = require('dw/system/Site');
+const ContentMgr = require('dw/content/ContentMgr');
+const Logger = require('dw/system/Logger');
+const File = require('dw/io/File');
+const bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const Status = require('dw/system/Status');
+const Resource = require('dw/web/Resource');
+const XMLIndentingStreamWriter = require('dw/io/XMLIndentingStreamWriter');
+const FileWriter = require('dw/io/FileWriter');
+const ContentSearchModel = require('dw/content/ContentSearchModel');
+const Site = require('dw/system/Site');
 
 /**
  * Clean Up Blogs: Deletes all content assets created from blogs from the site library.
@@ -25,15 +25,17 @@ var Site = require('dw/system/Site');
  * status
  */
 exports.execute = function () {
-    var BlogHelper = null;
+    let BlogHelper = null;
+    let OSFLicenseManager = null;
     try {
+        OSFLicenseManager = require('*/cartridge/scripts/utils/osfLicenseManager');
         BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
     } catch (e) {
-        return new Status(Status.OK);
+        return new Status(Status.OK, null, Resource.msg('bloglink.not.available', 'bloglink', null));
     }
-    var errorMessage = null;
+    let errorMessage = null;
     try {
-        var license = OSFLicenseManager.getLicenseStatus('DWWPI');
+        const license = OSFLicenseManager.getLicenseStatus('DWWPI');
         if (!license.isValid) {
             errorMessage = Resource.msg('license.validation.result.invalid', 'bloglink', null);
             bloglinkLogger.error(errorMessage);
@@ -46,9 +48,16 @@ exports.execute = function () {
 
         return new Status(Status.ERROR);
     }
-    var separator = File.SEPARATOR;
-    var folderPath = File.IMPEX + separator + 'src' + separator + BlogHelper.static.cleanUpFolder;
-    var folder = new File(folderPath);
+
+    const preferences = BlogHelper.getPreferenceSettings();
+    const isBloglinkEnabled = preferences.BlogLinkEnableProduct;
+    if (!isBloglinkEnabled) {
+        return new Status(Status.OK, null, Resource.msg('bloglink.not.enabled', 'bloglink', null));
+    }
+
+    const separator = File.SEPARATOR;
+    const folderPath = File.IMPEX + separator + 'src' + separator + BlogHelper.static.cleanUpFolder;
+    const folder = new File(folderPath);
     try {
         if (!folder.exists()) {
             folder.mkdir();
@@ -59,33 +68,32 @@ exports.execute = function () {
         bloglinkLogger.error(errorMessage);
         return new Status(Status.ERROR);
     }
-    var libPath = folderPath + '/cleanup.xml';
-    var libFile = new File(libPath);
-    var writer = new FileWriter(libFile, 'UTF-8');
-    var xsw = new XMLIndentingStreamWriter(writer);
+    const libPath = folderPath + '/cleanup.xml';
+    const libFile = new File(libPath);
+    const writer = new FileWriter(libFile, 'UTF-8');
+    const xsw = new XMLIndentingStreamWriter(writer);
     try {
-        var baseFolder = ContentMgr.getFolder(BlogHelper.static.baseFolder);
-        var apiContentSearchModel = new ContentSearchModel();
+        const baseFolder = ContentMgr.getFolder(BlogHelper.static.baseFolder);
+        const apiContentSearchModel = new ContentSearchModel();
         apiContentSearchModel.setRecursiveFolderSearch(true);
         apiContentSearchModel.addRefinementValues('BlogLinkIsImported', '1');
         apiContentSearchModel.setFolderID(BlogHelper.static.baseFolder);
         apiContentSearchModel.search();
-        var allContentAssets = apiContentSearchModel.content.asList();
+        const allContentAssets = apiContentSearchModel.content.asList();
         bloglinkLogger.info(Resource.msgf('cleanUpBlogs.content.assets', 'bloglink', null, allContentAssets.length));
         bloglinkLogger.info(Resource.msgf('cleanUpBlogs.folders', 'bloglink', null, baseFolder.subFolders.length));
         bloglinkLogger.info(Resource.msgf('cleanUpBlogs.writing.file', 'bloglink', null, libPath));
-        var preferences = Site.current.getPreferences().custom;
-        var importLibraryId = preferences.BlogLinkImportLibraryId;
         xsw.setIndent('    ');
         xsw.writeStartDocument();
         xsw.writeStartElement('library');
         xsw.writeNamespace('xmlns', 'http://www.demandware.com/xml/impex/library/2006-10-31');
-        if (importLibraryId) {
+        const importLibraryId = BlogHelper.getLibraryId();
+        if (importLibraryId !== Site.current.ID) {
             xsw.writeAttribute('library-id', importLibraryId);
         }
         bloglinkLogger.info(Resource.msg('cleanUpBlogs.writing.folders', 'bloglink', null));
-        for (let i = 0; i < baseFolder.subFolders.length; i++) {
-            var subFolder = baseFolder.subFolders[i];
+        for (let i = 0; i < baseFolder.subFolders.length; i += 1) {
+            let subFolder = baseFolder.subFolders[i];
             if (subFolder.custom.BlogLinkIsImported === 1) {
                 xsw.writeStartElement('folder');
                 xsw.writeAttribute('folder-id', baseFolder.subFolders[i].ID);
@@ -94,8 +102,8 @@ exports.execute = function () {
             }
         }
         bloglinkLogger.info(Resource.msg('cleanUpBlogs.writing.content.assets', 'bloglink', null));
-        for (let i = 0; i < allContentAssets.length; i++) {
-            var content = allContentAssets[i];
+        for (let i = 0; i < allContentAssets.length; i += 1) {
+            let content = allContentAssets[i];
             xsw.writeStartElement('content');
             xsw.writeAttribute('content-id', content.ID);
             xsw.writeAttribute('mode', 'delete');

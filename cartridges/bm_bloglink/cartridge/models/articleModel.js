@@ -6,17 +6,15 @@
  * @module ArticleModel
  */
 
-var Site = require('dw/system/Site');
-var BlogService = require('*/cartridge/scripts/services/bloglinkServices');
-var Transaction = require('dw/system/Transaction');
-var ContentMgr = require('dw/content/ContentMgr');
-var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-var LocalServiceRegistry = require('dw/svc/LocalServiceRegistry');
-var preferences = BlogHelper.getPreferenceSettings();
-var cmsHelpers = require('*/cartridge/scripts/bmHelpers/cmsHelpers');
-var url = 'https://' + Site.current.httpsHostName + '/s/-/dw/data/v22_10/libraries/' + BlogHelper.getLibraryId();
-var Logger = require('dw/system/Logger');
-var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const Site = require('dw/system/Site');
+const BlogService = require('*/cartridge/scripts/services/bloglinkServices');
+const Transaction = require('dw/system/Transaction');
+const ContentMgr = require('dw/content/ContentMgr');
+const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+const LocalServiceRegistry = require('dw/svc/LocalServiceRegistry');
+const preferences = BlogHelper.getPreferenceSettings();
+const cmsHelpers = require('*/cartridge/scripts/bmHelpers/cmsHelpers');
+const url = 'https://' + Site.current.httpsHostName + '/s/-/dw/data/v22_10/libraries/' + BlogHelper.getLibraryId();
 
 /**
  * @description function adds missing locales for content to OCAPI Object
@@ -24,11 +22,11 @@ var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
  * @return {Object} Object updated
  */
 function normalizeLocalesValueForContent(ocapiObjectArgs) {
-    var ocapiObject = ocapiObjectArgs;
+    let ocapiObject = ocapiObjectArgs;
     if (empty(ocapiObject)) {
         ocapiObject = {};
     }
-    var locales = Site.current.allowedLocales.toArray();
+    const locales = Site.current.allowedLocales.toArray();
     locales.forEach(function (locale) {
         if (!Object.prototype.hasOwnProperty.call(ocapiObject, locale)) {
             ocapiObject[locale] = {
@@ -47,10 +45,10 @@ function normalizeLocalesValueForContent(ocapiObjectArgs) {
  * @return {Object} Object updated
  */
 function updateStaticImageLink(ocapiObjectArgs) {
-    var ocapiObj = ocapiObjectArgs;
-    var siteCurrentHostname = Site.current.httpsHostName;
-    var libraryID = BlogHelper.getLibraryId();
-    var linkTest = new RegExp('"https?://' + siteCurrentHostname + '/on/demandware.static/-/(.*?)' + libraryID + '(.*?)/default/(.*?)/images/bloglink/(.*?)"', 'img');
+    let ocapiObj = ocapiObjectArgs;
+    const siteCurrentHostname = Site.current.httpsHostName;
+    const libraryID = BlogHelper.getLibraryId();
+    const linkTest = new RegExp('"https?://' + siteCurrentHostname + '/on/demandware.static/-/(.*?)' + libraryID + '(.*?)/default/(.*?)/images/bloglink/(.*?)"', 'img');
     ocapiObj = ocapiObj.replace(linkTest, '"images/bloglink/$4?$staticlink$"');
     return ocapiObj;
 }
@@ -61,10 +59,10 @@ function updateStaticImageLink(ocapiObjectArgs) {
  * @return {Object} Object updated
  */
 function updateStaticImageLinkInContent(ocapiObjectArgs) {
-    var ocapiObj = ocapiObjectArgs;
-    var objKeys = Object.keys(ocapiObj);
-    for (var index = 0; index < objKeys.length; index++) {
-        var locale = objKeys[index];
+    let ocapiObj = ocapiObjectArgs;
+    let objKeys = Object.keys(ocapiObj);
+    for (let index = 0; index < objKeys.length; index++) {
+        let locale = objKeys[index];
         ocapiObj[locale].source = updateStaticImageLink(ocapiObj[locale].source);
     }
     return ocapiObj;
@@ -103,38 +101,39 @@ function wrapQuotes(stringToWrap) {
 
 /**
  * @description Constructor for ArticleModel
- * @param {Object} Object Plain object that matches the model properties
+ * @param {Object} article Plain object that matches the model properties
  * @constructor ArticleModel
  */
-function ArticleModel(Object) {
-    this.id = Object.id;
-    this.name = cmsHelpers.normalizeLocalesValue(Object.name);
-    if (Object.page_title) {
-        this.title = cmsHelpers.normalizeLocalesValue(Object.page_title);
+function ArticleModel(article) {
+    this.id = article.id;
+    this.name = cmsHelpers.normalizeLocalesValue(article.name);
+    if (article.page_title) {
+        this.title = cmsHelpers.normalizeLocalesValue(article.page_title);
     }
-    this.description = cmsHelpers.normalizeLocalesValue(Object.page_description);
-    this.excerpt = cmsHelpers.normalizeLocalesValue(Object.description);
-    this.keywords = cmsHelpers.normalizeLocalesValue(Object.page_keywords);
-    this.online = parseInt(Object.c_BlogLinkPostOnline, 10);
-    this.creationDate = Object.creation_date;
-    this.modificationDate = Object.last_modified;
-    this.publishDate = Object.c_BlogLinkArticleDate;
-    if (Object.c_body) {
-        this.content = normalizeLocalesValueForContent(Object.c_body);
+    this.description = cmsHelpers.normalizeLocalesValue(article.page_description);
+    this.excerpt = cmsHelpers.normalizeLocalesValue(article.description);
+    this.keywords = cmsHelpers.normalizeLocalesValue(article.page_keywords);
+    this.online = parseInt(article.c_BlogLinkPostOnline, 10);
+    this.pdPageId = article.c_BlogLinkPDPageID;
+    this.creationDate = article.creation_date;
+    this.modificationDate = article.last_modified;
+    this.publishDate = article.c_BlogLinkArticleDate;
+    if (article.c_body) {
+        this.content = normalizeLocalesValueForContent(article.c_body);
     }
 
-    this.featuredMedia = Object.c_BlogLinkArticleFeaturedMedia || '';
-    this.postMeta = Object.c_BlogLinkPostMeta;
-    this.locale = Object.c_BlogLinkArticleLocale;
-    this.template = Object.template || BlogService.constants.IMPORT_ARTICLE_TEMPLATE;
+    this.featuredMedia = article.c_BlogLinkArticleFeaturedMedia || '';
+    this.postMeta = article.c_BlogLinkPostMeta;
+    this.locale = article.c_BlogLinkArticleLocale;
+    this.template = article.template || BlogService.constants.IMPORT_ARTICLE_TEMPLATE;
 }
 
 ArticleModel.getArticle = function (articleID) {
-    var serviceResponse = BlogService.blogLinkCMSOCAPICall({
+    const serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'GET',
         url: url + '/content/' + articleID
     });
-    var responseObject = null;
+    let responseObject = null;
     if (serviceResponse.ok) {
         responseObject = JSON.parse(serviceResponse.object);
     }
@@ -142,24 +141,28 @@ ArticleModel.getArticle = function (articleID) {
 };
 
 ArticleModel.prototype.getFolders = function () {
-    var serviceResponse = BlogService.blogLinkCMSOCAPICall({
+    const serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'GET',
         url: url + '/content/' + this.id + '/folders'
     });
-    var articleFolders = null;
+    let articleFolders = null;
     if (serviceResponse.ok) {
         articleFolders = {
             tags: [],
             categories: [],
             parentFolderId: ''
         };
-        var responseObject = JSON.parse(serviceResponse.object);
-        for (var index in responseObject.hits) {
+        let localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+        let responseObject = JSON.parse(serviceResponse.object);
+        for (let index in responseObject.hits) {
             if (Object.prototype.hasOwnProperty.call(responseObject.hits, index)) {
-                var hit = responseObject.hits[index];
-                var folder = {
+                let hit = responseObject.hits[index];
+                let folder = {
                     id: hit.id
                 };
+                if (folder.id === localFolderID) {
+                    folder.id = 'uncategorized';
+                }
                 if (hit.id.indexOf('-t-') > -1) {
                     articleFolders.tags.push(folder);
                 } else {
@@ -188,7 +191,7 @@ ArticleModel.delete = function (contentId, folderId) {
 
 
 ArticleModel.deleteArticle = function (articleID) {
-    var serviceResponse = BlogService.blogLinkCMSOCAPICall({
+    const serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'DELETE',
         url: url + '/content/' + articleID
     });
@@ -196,48 +199,104 @@ ArticleModel.deleteArticle = function (articleID) {
     return serviceResponse.ok ? { success: true } : { success: false };
 };
 
+/**
+* Builds the OCAPI body for the given request object
+* @param {Object} requestObject - the request object containing the article details
+* @returns {Object} OCAPIBody - the OCAPI body object
+*/
+function buildOCAPIBody(requestObject) {
+    const OCAPIBody = {
+        name: requestObject.name,
+        page_title: requestObject.title,
+        description: requestObject.excerpt,
+        page_description: requestObject.description,
+        page_keywords: requestObject.keywords,
+        page_url: cmsHelpers.createPageUrlForArticle(requestObject.category),
+        online: true,
+        c_BlogLinkPDPageID: requestObject.pdPageId,
+        searchable: true,
+        c_BlogLinkPostOnline: requestObject.online,
+        c_BlogLinkArticleDate: new Date().toISOString(),
+        c_body: updateStaticImageLinkInContent(requestObject.content),
+        c_BlogLinkArticleFeaturedMedia: updateStaticImageLink(wrapQuotes(requestObject.featuredMedia)),
+        c_BlogLinkPostMeta: requestObject.postMeta,
+        c_BlogLinkArticleLocale: requestObject.locale || 'default',
+        c_BlogLinkArticleDateYear: new Date().getYear(),
+        c_BlogLinkArticleDateMonth: new Date().getMonth(),
+        c_BlogLinkArticleDateInMilliseconds: new Date().getTime(),
+        template: requestObject.template || BlogService.constants.IMPORT_ARTICLE_TEMPLATE,
+        c_BlogLinkIsLocal: 1,
+        c_BlogLinkIsImported: 0
+    };
+
+    return OCAPIBody;
+}
+
+/**
+* Checks if an article exists in the CMS
+* @param {string} contentID - the content ID of the article
+* @returns {boolean} - true if the article exists, false otherwise
+*/
+function articleExists(contentID) {
+    const articleExistsResponse = BlogService.blogLinkCMSOCAPICall({
+        method: 'GET',
+        url: url + '/content/' + contentID
+    });
+
+    return articleExistsResponse.ok;
+}
+
+/**
+* Creates tags and categories for an article
+* @param {Array} tags - an array of tags
+* @param {Array} categories - an array of categories
+* @param {string} contentID - the content ID of the article
+* @param {string} localFolderID - the local folder ID of the article
+*/
+function createTagsAndCategories(tags, categories, contentID, localFolderID) {
+    for (let m in tags) {
+        if (Object.prototype.hasOwnProperty.call(tags, m)) {
+            let tag = tags[m];
+            ArticleModel.create(contentID, tag.id);
+        }
+    }
+
+    for (let n in categories) {
+        if (Object.prototype.hasOwnProperty.call(categories, n)) {
+            let category = categories[n];
+            ArticleModel.create(contentID, category.id);
+        }
+    }
+
+    if (tags.length < 1 && categories.length < 1) {
+        ArticleModel.create(contentID, localFolderID);
+    }
+}
+
 ArticleModel.createArticle = function () {
-    var requestBody = request.httpParameterMap.requestBodyAsString;
-    var requestObject = cmsHelpers.generateBody(requestBody);
-    var response = {
+    const requestBody = request.httpParameterMap.requestBodyAsString;
+    const requestObject = cmsHelpers.generateBody(requestBody);
+    const response = {
         success: false,
         articleID: null
     };
 
-    var OCAPIBody = {};
-    OCAPIBody.name = requestObject.name;
-    OCAPIBody.page_title = requestObject.title;
-    OCAPIBody.description = requestObject.excerpt;
-    OCAPIBody.page_description = requestObject.description;
-    OCAPIBody.page_keywords = requestObject.keywords;
-    OCAPIBody.page_url = cmsHelpers.createPageUrlForArticle(requestObject.category);
-    OCAPIBody.online = true;
-    OCAPIBody.searchable = true;
-    OCAPIBody.c_BlogLinkPostOnline = requestObject.online;
-    OCAPIBody.c_BlogLinkArticleDate = new Date().toISOString();
-    OCAPIBody.c_body = updateStaticImageLinkInContent(requestObject.content);
-    OCAPIBody.c_BlogLinkArticleFeaturedMedia = updateStaticImageLink(wrapQuotes(requestObject.featuredMedia));
-    OCAPIBody.c_BlogLinkPostMeta = requestObject.postMeta;
-    OCAPIBody.c_BlogLinkArticleLocale = requestObject.locale || 'default';
-    var date = new Date();
-    OCAPIBody.c_BlogLinkArticleDateYear = date.getYear();
-    OCAPIBody.c_BlogLinkArticleDateMonth = date.getMonth();
-    OCAPIBody.c_BlogLinkArticleDateInMilliseconds = date.getTime();
-    OCAPIBody.template = requestObject.template || BlogService.constants.IMPORT_ARTICLE_TEMPLATE;
-    OCAPIBody.c_BlogLinkIsLocal = 1;
-    OCAPIBody.c_BlogLinkIsImported = 0;
-    var lowerCaseFeedName = preferences.BlogLinkLocalBlogName.toLowerCase();
-    var postID = preferences.BlogLinkLatestPostID + 1;
+    const OCAPIBody = buildOCAPIBody(requestObject);
+    const postID = preferences.BlogLinkLatestPostID + 1;
+    const contentID = cmsHelpers.generateArticleID(preferences.BlogLinkLocalBlogName.toLowerCase(), preferences.BlogLinkLatestPostID + 1, requestObject.name);
 
-    var contentID = cmsHelpers.generateArticleID(lowerCaseFeedName, postID, requestObject.name);
+    if (articleExists(contentID)) {
+        response.articleID = contentID;
+        return response;
+    }
 
-    var localFolderID = preferences.BlogLinkFolderId + '-' + lowerCaseFeedName;
-    var isLocalFolder = ContentMgr.getFolder(localFolderID);
+    const localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+    let isLocalFolder = ContentMgr.getFolder(localFolderID);
     if (!isLocalFolder) {
         isLocalFolder = cmsHelpers.createLocalFeedFolder(localFolderID);
     }
 
-    var serviceResponse = BlogService.blogLinkCMSOCAPICall({
+    let serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'PUT',
         url: url + '/content/' + contentID,
         body: OCAPIBody
@@ -245,29 +304,15 @@ ArticleModel.createArticle = function () {
     cmsHelpers.handleServiceErrorLog(serviceResponse);
 
     if (serviceResponse.ok && isLocalFolder) {
-        if (contentID.indexOf(BlogHelper.static.articlePrefix) === -1) {
+        if (contentID.indexOf(BlogHelper.static.articlePrefix) !== -1) {
             Transaction.wrap(function () {
-                try {
+                if (session.getUserName() !== 'storefront') {
                     preferences.BlogLinkLatestPostID = postID;
-                } catch (error) {
-                    bloglinkLogger.error(error.toString());
                 }
             });
         }
 
-        for (var m in requestObject.tags) {
-            if (Object.prototype.hasOwnProperty.call(requestObject.tags, m)) {
-                var tag = requestObject.tags[m];
-                this.create(contentID, tag.id);
-            }
-        }
-
-        for (var n in requestObject.category) {
-            if (Object.prototype.hasOwnProperty.call(requestObject.category, n)) {
-                var category = requestObject.category[n];
-                this.create(contentID, category.id);
-            }
-        }
+        createTagsAndCategories(requestObject.tags, requestObject.category, contentID, localFolderID);
 
         serviceResponse = BlogService.blogLinkJobExecute(BlogService.constants.JOB_CONTENT_SEARCH_INDEX_INCREMENTAL, {
             body: {
@@ -279,44 +324,44 @@ ArticleModel.createArticle = function () {
         serviceResponse = BlogService.blogLinkJobExecute(BlogService.constants.JOB_CREATE_BLOG_MENU_CACHE, {});
         cmsHelpers.handleServiceErrorLog(serviceResponse);
 
-        response = {
-            success: true,
-            articleID: contentID
-        };
+        response.success = true;
+        response.articleID = contentID;
     }
+
     return response;
 };
 
 ArticleModel.updateArticle = function (articleID) {
-    var requestBody = request.httpParameterMap.requestBodyAsString;
-    var requestObject = cmsHelpers.generateBody(requestBody);
-    var response = {
+    const requestBody = request.httpParameterMap.requestBodyAsString;
+    const requestObject = cmsHelpers.generateBody(requestBody);
+    let response = {
         success: false,
         tags: [],
         category: [],
         articleID: null
     };
 
-    var OCAPIBody = {};
+    const OCAPIBody = {};
     OCAPIBody.id = requestObject.id;
     OCAPIBody.name = requestObject.name;
     OCAPIBody.page_title = requestObject.title;
     OCAPIBody.description = requestObject.excerpt;
     OCAPIBody.page_description = requestObject.description;
     OCAPIBody.page_keywords = requestObject.keywords;
+    OCAPIBody.c_BlogLinkPDPageID = requestObject.pdPageId;
     OCAPIBody.c_BlogLinkPostOnline = requestObject.online;
     OCAPIBody.c_BlogLinkArticleDate = new Date().toISOString();
     OCAPIBody.c_BlogLinkArticleDateInMilliseconds = new Date().getTime();
-    var date = new Date();
+    const date = new Date();
     OCAPIBody.c_BlogLinkArticleDateYear = date.getYear();
     OCAPIBody.c_BlogLinkArticleDateMonth = date.getMonth();
     OCAPIBody.c_body = updateStaticImageLinkInContent(requestObject.content);
     OCAPIBody.c_BlogLinkArticleFeaturedMedia = updateStaticImageLink(wrapQuotes(requestObject.featuredMedia));
     OCAPIBody.c_BlogLinkPostMeta = requestObject.postMeta;
     OCAPIBody.c_BlogLinkArticleLocale = requestObject.locale;
-    var tags = requestObject.tags;
-    var category = requestObject.category;
-    var serviceResponse = BlogService.blogLinkCMSOCAPICall({
+    const tags = requestObject.tags;
+    const category = requestObject.category;
+    let serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'PATCH',
         url: url + '/content/' + articleID,
         body: OCAPIBody
@@ -342,70 +387,115 @@ ArticleModel.updateArticle = function (articleID) {
     return response;
 };
 
-ArticleModel.searchArticle = function () {
-    var params = request.httpParameterMap;
-    var articleLoadCount = Object.prototype.hasOwnProperty.call(params, 'count') &&
-        params.count.intValue ? params.count.intValue : 0;
-    var query = params.q.stringValue && !empty(params.q) && params.q !== null ? params.q.stringValue : '';
-    var sort = params.sort.stringValue && !empty(params.sort) && params.sort !== null ? params.sort.stringValue : '';
-    var start = params.start.intValue ? params.start.intValue : 0;
-    var size = articleLoadCount || (params.size.intValue ? params.size.intValue : 10);
-    var language = params.language.stringValue && !empty(params.language) && params.language !== null ? params.language.stringValue : '';
-    var response = null;
-    var serviceCallback = BlogService.blogLinkCMSOCAPICall();
-    var service = LocalServiceRegistry.createService('BlogLinkOCAPIAuth', serviceCallback);
-    var clientId = service.getConfiguration().getCredential().user;
-    var localFolderID;
-    if (preferences.BlogLinkLocalBlogName) {
-        localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+ArticleModel.setPublished = function (articleID) {
+    const requestBody = request.httpParameterMap.requestBodyAsString;
+    const requestObject = cmsHelpers.generateBody(requestBody);
+    let response = {
+        success: false,
+        articleID: null,
+        online: null
+    };
+
+    const OCAPIBody = {};
+    OCAPIBody.id = requestObject.id;
+    OCAPIBody.c_BlogLinkPostOnline = requestObject.online;
+    OCAPIBody.c_BlogLinkPDPageID = requestObject.pdPageId;
+    OCAPIBody.c_BlogLinkArticleDate = new Date().toISOString();
+    OCAPIBody.c_BlogLinkArticleDateInMilliseconds = new Date().getTime();
+    const date = new Date();
+    OCAPIBody.c_BlogLinkArticleDateYear = date.getYear();
+    OCAPIBody.c_BlogLinkArticleDateMonth = date.getMonth();
+    const online = requestObject.online;
+    let serviceResponse = BlogService.blogLinkCMSOCAPICall({
+        method: 'PATCH',
+        url: url + '/content/' + articleID,
+        body: OCAPIBody
+    });
+    if (serviceResponse.ok) {
+        serviceResponse = BlogService.blogLinkJobExecute(BlogService.constants.JOB_CONTENT_SEARCH_INDEX_INCREMENTAL, {
+            body: {
+                site_scope: [Site.current.ID]
+            }
+        });
+        cmsHelpers.handleServiceErrorLog(serviceResponse);
+
+        serviceResponse = BlogService.blogLinkJobExecute(BlogService.constants.JOB_CREATE_BLOG_MENU_CACHE, {});
+        cmsHelpers.handleServiceErrorLog(serviceResponse);
+
+        response = {
+            success: true,
+            articleID: OCAPIBody.id,
+            online: online
+        };
     }
-    var shopUrl = 'https://' + Site.current.httpsHostName + '/s/' + Site.current.ID + '/dw/shop/v20_10/content_search?refine=fdid=' + localFolderID + '&client_id=' + clientId;
-    size--;
+    return response;
+};
+
+/**
+* Builds the shop URL for the blog link
+* @param {string} query - the search query
+* @param {string} language - the language of the search query
+* @returns {string} the shop URL
+*/
+function buildShopUrl(query, language) {
+    const localFolderID = preferences.BlogLinkLocalBlogName ? preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase() : '';
+    const clientId = LocalServiceRegistry.createService('BlogLinkOCAPIAuth', BlogService.blogLinkCMSOCAPICall()).getConfiguration().getCredential().user;
+    let shopUrl = 'https://' + Site.current.httpsHostName + '/s/' + Site.current.ID + '/dw/shop/v20_10/content_search?refine=fdid=' + localFolderID + '&client_id=' + clientId;
+
     if (query) {
-        shopUrl = shopUrl + '&q=' + query.replace(/\s/g, '+');
+        shopUrl += '&q=' + query;
     }
 
     if (query && language) {
-        shopUrl = shopUrl + '&locale=' + language;
+        shopUrl += '&locale=' + language;
     }
 
-    var serviceResponse = BlogService.blogLinkCMSOCAPICall({
+    return shopUrl;
+}
+
+/**
+* Sorts the given articles according to the specified sort criteria
+* @param {Array} articles - the array of articles to be sorted
+* @param {string} sort - the sort criteria (asc, desc, recent)
+* @returns {Array} - the sorted array of articles
+*/
+function sortArticles(articles, sort) {
+    return articles.sort(function (a, b) {
+        if (sort === 'asc') {
+            return a.id.toUpperCase().localeCompare(b.id.toUpperCase());
+        }
+        if (sort === 'desc') {
+            return b.id.toUpperCase().localeCompare(a.id.toUpperCase());
+        }
+        if (sort === 'recent') {
+            return b.c_BlogLinkArticleDate.localeCompare(a.c_BlogLinkArticleDate);
+        }
+        return 0;
+    });
+}
+
+ArticleModel.searchArticle = function () {
+    const params = request.httpParameterMap;
+    const articleLoadCount = params.count.intValue || 0;
+    const query = params.q && !empty(params.q) ? params.q.stringValue : '';
+    const sort = params.sort && !empty(params.sort) ? params.sort.stringValue : '';
+    const start = params.start.intValue || 0;
+    let size = articleLoadCount || (params.size.intValue || 10);
+    const language = params.language && !empty(params.language) ? params.language.stringValue : '';
+    let response = null;
+
+    const shopUrl = buildShopUrl(query, language);
+    const serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'GET',
         url: shopUrl
     });
 
     if (serviceResponse.ok) {
-        var responseObject = JSON.parse(serviceResponse.object);
-        var articles = [];
+        const responseObject = JSON.parse(serviceResponse.object);
+        let articles = [];
         if (responseObject.count && responseObject.count > 0) {
-            var sorter = responseObject.hits.sort(function (a, b) {
-                if (sort === 'asc') {
-                    if (a.id.toUpperCase() > b.id.toUpperCase()) {
-                        return 1;
-                    } else if (a.id.toUpperCase() < b.id.toUpperCase()) {
-                        return -1;
-                    }
-                    return 0;
-                }
-                if (sort === 'desc') {
-                    if (a.id.toUpperCase() < b.id.toUpperCase()) {
-                        return 1;
-                    } else if (a.id.toUpperCase() > b.id.toUpperCase()) {
-                        return -1;
-                    }
-                    return 0;
-                }
-                if (sort === 'recent') {
-                    if (a.c_BlogLinkArticleDate < b.c_BlogLinkArticleDate) {
-                        return 1;
-                    } else if (a.c_BlogLinkArticleDate > b.c_BlogLinkArticleDate) {
-                        return -1;
-                    }
-                    return 0;
-                }
-                return 0;
-            });
-            var end = start + size;
+            const sorter = sortArticles(responseObject.hits, sort);
+            const end = start + size;
             articles = sorter.slice(start - 1, end);
             response = {
                 hits: articles,

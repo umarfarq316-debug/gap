@@ -95,22 +95,22 @@ export async function getRequest(url, params, origin = true) {
  * @param {string} method - HTTP method for request POST|PUT|DELETE
  * @param {string} url - URL entry point the request will go to
  * @param {Object} params - Form Data passed to controller
- * @param {Object} headers - Headers object
  * @param {Object} payload - body content
+ * @param {Object} headers - Headers object
  * @param {boolean} origin - Hostname passed to the function
  * @returns {Promise} Promise of the AJAX request
  */
 export async function fetchRequest(
-    method = 'POST',
+    method,
     url,
     params,
+    payload,
     headers = {
         'Content-Type': 'application/x-www-form-urlencoded'
     },
-    payload,
     origin = true
 ) {
-    let data = {
+    const data = {
         ...params,
         payload,
         ...getCsrfToken()

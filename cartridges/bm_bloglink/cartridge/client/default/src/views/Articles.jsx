@@ -16,11 +16,12 @@ import {
     Input,
     Select,
     Space,
-    Divider
+    Divider,
+    Badge
 } from 'antd';
 import { useStoreState, useStoreActions } from 'easy-peasy';
 import { Link, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { getGlobalUrls, fetchRequest, getGlobalSettings } from '../helpers';
 import styles from './Articles.module.scss';
 import Resource from '../helpers/resources';
@@ -46,6 +47,7 @@ function Articles() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
     const api = getGlobalUrls();
+    const articleRef = useRef(null);
 
     useEffect(() => {
         setLoading(true);
@@ -61,6 +63,7 @@ function Articles() {
         if (res.success) {
             setLoading(false);
             deleteArticle({ id });
+            loadArticles({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount });
             message.success(Resource.msg('notificationDelete', 'articles', null));
             navigate('/', { replace: true });
         } else {
@@ -68,7 +71,34 @@ function Articles() {
             setLoading(false);
         }
     };
-    const renderDelete = (record) => ({
+
+    const handlePublish = async (record) => {
+        let id = record.id;
+        if (record.categories.some(category => category.id !== 'uncategorized')) {
+            setLoading(true);
+            const onlineValue = 1;
+
+            const data = {
+                id: id,
+                online: onlineValue
+            };
+
+            const res = await fetchRequest('PUT', api?.setPublished, { id: id }, data, {});
+            if (res.success) {
+                message.success(Resource.msg('notificationUpdated', 'articles', null));
+                setLoading(false);
+                loadArticles({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount });
+                navigate('/', { replace: true });
+            } else {
+            message.error(res.message);
+            setLoading(false);
+            }
+        } else {
+            message.error(Resource.msg('errorArticleNotAssigned', 'articles', null));
+        }
+    };
+
+    const renderButtons = (record) => ({
         items: [
             {
                 key: '2',
@@ -86,11 +116,40 @@ function Articles() {
                         </a>
                     </Popconfirm>
                 )
+            },
+            {
+                key: '3',
+                label: (
+                    <Popconfirm
+                        title={Resource.msg('confirmationPublish', 'articles', null)}
+                        onConfirm={() => { handlePublish(record); }}
+                        okText={Resource.msg('ctaYes', 'global', null)}
+                        placement="top"
+                        cancelText={Resource.msg('ctaNo', 'global', null)}
+                    >
+                        <a href="#">
+                        {Resource.msg('ctaPublish', 'global', null)}
+                        </a>
+                    </Popconfirm>
+                )
             }
         ]
     });
 
     const columns = [
+        {
+            dataIndex: 'online',
+            width: 50,
+            render: (_, { online }) => (
+                <>
+                    {online > 0 ? (
+                        <Badge status="success" title="online" count="on" />
+                    ) : (
+                        <Badge status="error" title="ofline" count="off"/>
+                    )}
+                </>
+            )
+        },
         {
             title: Resource.msg('tableColumnId', 'articles', null),
             dataIndex: 'id'
@@ -104,7 +163,7 @@ function Articles() {
             title: Resource.msg('tableColumnCategories', 'articles', null),
             dataIndex: 'categories',
             render: (_, { categories }) => {
-                return categories?.map((category) => <Link to={'/categories/' + category.id} key={category.id}> {category.id} </Link>);
+                return categories?.map((category) => <Link className={styles.categories} to={'/categories/' + category.id} key={category.id}> {category.id} </Link>);
             }
         },
         {
@@ -131,7 +190,7 @@ function Articles() {
         {
             title: Resource.msg('ctaActions', 'global', null),
             render: (_, record) => (
-                <DDButton menu={renderDelete(record)}>
+                <DDButton menu={renderButtons(record)}>
                     <Link to={'/managearticle/' + record.id}>
                         {Resource.msg('ctaEdit', 'global', null)}
                     </Link>
@@ -158,6 +217,15 @@ function Articles() {
 
     const handleLoadMore = () => {
         setArticleLoadCount(articleLoadCount + pageSize);
+        if (articleRef.current) {
+            const currentArticles = articleRef.current.querySelector('.ant-table-tbody');
+            if (currentArticles) {
+                const lastArticle = currentArticles.lastChild;
+                if (lastArticle) {
+                    lastArticle.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
     };
     return (
         <>
@@ -205,6 +273,7 @@ function Articles() {
                             columns={columns}
                             dataSource={articles}
                             pagination={false}
+                            ref={articleRef}
                             scroll={{ y: 500 }}
                             />
                         </Spin>

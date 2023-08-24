@@ -4,17 +4,17 @@
 
 'use strict';
 
-var HashMap = require('dw/util/HashMap');
-var File = require('dw/io/File');
-var FileWriter = require('dw/io/FileWriter');
-var Logger = require('dw/system/Logger');
-var bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
-var Calendar = require('dw/util/Calendar');
-var StringUtils = require('dw/util/StringUtils');
-var Resource = require('dw/web/Resource');
-var XMLIndentingStreamWriter = require('dw/io/XMLIndentingStreamWriter');
-var Site = require('dw/system/Site');
-var ContentMgr = require('dw/content/ContentMgr');
+const HashMap = require('dw/util/HashMap');
+const File = require('dw/io/File');
+const FileWriter = require('dw/io/FileWriter');
+const Logger = require('dw/system/Logger');
+const bloglinkLogger = Logger.getLogger('bloglink', 'bloglink');
+const Calendar = require('dw/util/Calendar');
+const StringUtils = require('dw/util/StringUtils');
+const Resource = require('dw/web/Resource');
+const XMLIndentingStreamWriter = require('dw/io/XMLIndentingStreamWriter');
+const Site = require('dw/system/Site');
+const ContentMgr = require('dw/content/ContentMgr');
 
 /**
  * Normalize url for service call
@@ -32,8 +32,10 @@ function normalizeServiceRequestURL(url) {
  * @returns {string} - the url for WP Public API
  */
 function constructWPComRequestURL(feedElementURL, apiTemplate) {
-    var url = normalizeServiceRequestURL(feedElementURL);
-    var siteName = url.match(/(.*?):\/\/(.*?)\//)[2];
+    const url = normalizeServiceRequestURL(feedElementURL);
+    const regex = /(.*?):\/\/(.*?)\//;
+    const match = regex.exec(url);
+    const siteName = match[2];
     return apiTemplate.replace('{siteName}', siteName);
 }
 
@@ -41,25 +43,21 @@ function constructWPComRequestURL(feedElementURL, apiTemplate) {
  * Function reads rss response feed file cleans it, writes in a separate file in preparation for feed parsing
  */
 function parseAndCleanFile() {
-    var FileReader = require('dw/io/FileReader');
-    var separator = File.SEPARATOR;
-    var inputFilePath = File.IMPEX + separator + 'src' + separator + 'blogLinkServiceResponse.txt';
-    var inputFile = new File(inputFilePath);
-    var inputFileReader = new FileReader(inputFile);
+    const FileReader = require('dw/io/FileReader');
+    const separator = File.SEPARATOR;
+    const inputFilePath = File.IMPEX + separator + 'src' + separator + 'blogLinkServiceResponse.txt';
+    const inputFile = new File(inputFilePath);
+    const inputFileReader = new FileReader(inputFile);
 
-    var outputFilePath = File.IMPEX + separator + 'src' + separator + 'blogLinkServiceResponseParsed.txt';
-    var outputFile = new File(outputFilePath);
+    const outputFilePath = File.IMPEX + separator + 'src' + separator + 'blogLinkServiceResponseParsed.txt';
+    const outputFile = new File(outputFilePath);
     if (outputFile.exists()) {
         outputFile.remove();
     }
-    var outputFileWriter = new FileWriter(outputFile, 'UTF-8');
-    var trueVar = true;
+    const outputFileWriter = new FileWriter(outputFile, 'UTF-8');
+    let xmlString = inputFileReader.readLine();
 
-    while (trueVar) {
-        var xmlString = inputFileReader.readLine();
-        if (xmlString == null) {
-            break;
-        }
+    while (xmlString !== null) {
         xmlString = xmlString.replace(/<title>/g, '<title><![CDATA[');
         xmlString = xmlString.replace(/<\/title>/g, ']]></title>');
         xmlString = xmlString.replace(/<pubDate>/g, '<pubDate><![CDATA[');
@@ -67,7 +65,7 @@ function parseAndCleanFile() {
         xmlString = xmlString.replace(/<link>/g, '<link><![CDATA[');
         xmlString = xmlString.replace(/<\/link>/g, ']]></link>');
 
-        var regex = new RegExp('<!--*?.*-->', 'g');
+        const regex = '/<[*]?.*?-->/g';
         xmlString = xmlString.replace(regex, '');
 
         // replacements for namespaced tags
@@ -87,6 +85,8 @@ function parseAndCleanFile() {
         xmlString = xmlString.replace(/dc:category/g, 'dcCategory');
         xmlString = xmlString.replace(/dc:articleid/g, 'dcArticleid');
         outputFileWriter.writeLine(xmlString);
+
+        xmlString = inputFileReader.readLine();
     }
 
     inputFileReader.close();
@@ -99,10 +99,10 @@ function parseAndCleanFile() {
  * @return {Array} Array of unserialized product IDs
  */
 function unserialize(dataWP) {
-    var utf8Overhead = function (str) {
-        var s = str.length;
-        for (var i = str.length - 1; i >= 0; i--) {
-            var code = str.charCodeAt(i);
+    const utf8Overhead = function (str) {
+        let s = str.length;
+        for (let i = str.length - 1; i >= 0; i--) {
+            let code = str.charCodeAt(i);
             if (code > 0x7f && code <= 0x7ff) {
                 s++;
             } else if (code > 0x7ff && code <= 0xffff) {
@@ -115,10 +115,10 @@ function unserialize(dataWP) {
         return s - 1;
     };
 
-    var readUntil = function (data, offset, stopchr) { // NOSONAR
-        var i = 2;
-        var buf = [];
-        var chr = data.slice(offset, offset + 1);
+    const readUntil = function (data, offset, stopchr) { // NOSONAR
+        let i = 2;
+        let buf = [];
+        let chr = data.slice(offset, offset + 1);
         while (chr !== stopchr) {
             if ((i + offset) > data.length) {
                 bloglinkLogger.error('Error', 'Invalid');
@@ -129,11 +129,11 @@ function unserialize(dataWP) {
         }
         return [buf.length, buf.join('')];
     };
-    var readChrs = function (data, offset, length) { // NOSONAR
+    const readChrs = function (data, offset, length) { // NOSONAR
         let i;
-        var chr;
-        var buf = [];
-        var loopLength = length;
+        let chr;
+        let buf = [];
+        let loopLength = length;
         for (i = 0; i < loopLength; i++) {
             chr = data.slice(offset + (i - 1), offset + i);
             buf.push(chr);
@@ -150,33 +150,32 @@ function unserialize(dataWP) {
      * @return {string} Returns third element of array
      */
     function unserializer(data, offsetInput) { // NOSONAR
-        var dtype;
-        var dataoffset;
-        var keyandchrs;
-        var keys;
-        var contig;
-        var length;
-        var array;
-        var readdata;
-        var readData;
-        var ccount;
-        var stringlength;
-        var i;
-        var key;
-        var kprops;
-        var kchrs;
-        var vprops;
-        var vchrs;
-        var value;
-        var chrs = 0;
-        var offset = offsetInput;
-        var typeconvert = function (x) {
+        let dataoffset;
+        let keyandchrs;
+        let keys;
+        let contig;
+        let length;
+        let array;
+        let readdata;
+        let readData;
+        let ccount;
+        let stringlength;
+        let i;
+        let key;
+        let kprops;
+        let kchrs;
+        let vprops;
+        let vchrs;
+        let value;
+        let chrs = 0;
+        let offset = offsetInput;
+        let typeconvert = function (x) {
             return x;
         };
         if (!offset) {
             offset = 0;
         }
-        dtype = (data.slice(offset, offset + 1)).toLowerCase();
+        const dtype = (data.slice(offset, offset + 1)).toLowerCase();
         dataoffset = offset + 2;
         switch (dtype) {
             case 'i':
@@ -263,20 +262,74 @@ function unserialize(dataWP) {
 }
 
 /**
+* Constructs an error message based on the feed URL and error message
+* @param {string} feedUrl - the feed URL
+* @param {string} errorMessage - the error message
+* @returns {string} - the constructed error message
+*/
+function constructErrorMessage(feedUrl, errorMessage) {
+    let message = Resource.msg('blog.import.notfound', 'bloglink', null) + '\n' + Resource.msg('blog.import.checkfeedtype', 'bloglink', null) + '\n';
+    if (feedUrl.indexOf('/users') > -1) {
+        message += Resource.msgf('blog.error.getusers', 'bloglink', null, feedUrl, errorMessage);
+    } else if (feedUrl.indexOf('/media') > -1) {
+        message += Resource.msgf('blog.error.getmedia', 'bloglink', null, feedUrl, errorMessage);
+    } else if (feedUrl.indexOf('/tags') > -1) {
+        message += Resource.msgf('blog.error.gettags', 'bloglink', null, feedUrl, errorMessage);
+    } else {
+        message += Resource.msgf('blog.error.getposts', 'bloglink', null, feedUrl, errorMessage);
+    }
+    return message;
+}
+
+/**
+* Handles the not found error
+* @param {Object} result - The result object
+* @param {string} feedUrl - The feed URL
+* @param {dw.util.Collection} objects - The objects collection
+* @returns {dw.util.Iterator} - The statement iterator
+*/
+function handleNotFoundError(result, feedUrl, objects) {
+    let statement = null;
+    if (result.error === 404) {
+        const message = constructErrorMessage(feedUrl, result.errorMessage);
+        bloglinkLogger.error(message);
+        statement = objects.iterator();
+    }
+    return statement;
+}
+
+/**
+* Handles an unauthorized error
+* @param {Object} result - the result object
+* @param {string} message - the message to be logged
+* @param {dw.util.Collection} objects - the collection of objects
+* @returns {dw.util.Iterator} - the statement iterator
+*/
+function handleUnauthorizedError(result, message, objects) {
+    let statement = null;
+    if (result.error === 401) {
+        message = Resource.msg('blog.import.checkfeedtype', 'bloglink', null) + '\n' + Resource.msgf('blog.error.blogdata', 'bloglink', null, result.errorMessage);
+        bloglinkLogger.error(message);
+        statement = objects.iterator();
+    }
+    return statement;
+}
+
+/**
  * This function retrieves all elements of a given type using the WordPress v2 api
  * @param {string} feedUrl - url for retrieving collection
  * @returns {Object[]} - Array if json objects returned by api
  */
 function apiV2GetObjects(feedUrl) {
-    var ArrayList = require('dw/util/ArrayList');
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var objects = new ArrayList();
-    var headers = [{
+    const ArrayList = require('dw/util/ArrayList');
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    const objects = new ArrayList();
+    const headers = [{
         name: 'Content-Type',
         value: 'application/json'
     }];
-    var result = BlogLinkServices.wpServiceCall(feedUrl, headers, [], false);
-    var message = '';
+    let result = BlogLinkServices.wpServiceCall(feedUrl, headers, [], false);
+    let message = '';
     if (result.error === 404) {
         message = Resource.msg('blog.import.notfound', 'bloglink', null) + '\n' + Resource.msg('blog.import.checkfeedtype', 'bloglink', null) + '\n';
         if (feedUrl.indexOf('/users') > -1) {
@@ -291,24 +344,21 @@ function apiV2GetObjects(feedUrl) {
         bloglinkLogger.error(message);
         return objects.iterator();
     }
-    if (result.error === 401) {
-        message = Resource.msg('blog.import.checkfeedtype', 'bloglink', null) + '\n' + Resource.msgf('blog.error.blogdata', 'bloglink', null, result.errorMessage);
-        bloglinkLogger.error(message);
-        return objects.iterator();
-    }
-    var totalPages = 1;
-    var responseHeadersKeys = result.object.responseHeaders.keySet().toArray();
+    handleNotFoundError(result, feedUrl, objects);
+    handleUnauthorizedError(result, message, objects);
+    let totalPages = 1;
+    const responseHeadersKeys = result.object.responseHeaders.keySet().toArray();
     responseHeadersKeys.forEach(function (key) {
         if (key.toLowerCase() === 'x-wp-totalpages') {
             totalPages = result.object.responseHeaders[key][0];
         }
     });
 
-    var tempObjects = JSON.parse(result.object.text);
+    let tempObjects = JSON.parse(result.object.text);
     objects.add(tempObjects);
     if (totalPages > 1) {
         for (let pageIndex = 2; totalPages >= pageIndex; pageIndex++) {
-            var parameters = [{
+            let parameters = [{
                 name: 'page',
                 value: pageIndex
             }];
@@ -326,11 +376,11 @@ function apiV2GetObjects(feedUrl) {
  * @returns {dw.util.HashMap.<string, BlogPostCategory>} HashMap of blog post category objects
  */
 function apiV2GetCategories(feedElement) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_CATEGORIES;
-    var categoriesHashMap = new HashMap();
-    var categories;
-    var category;
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    let feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_CATEGORIES;
+    let categoriesHashMap = new HashMap();
+    let categories;
+    let category;
     try {
         categories = apiV2GetObjects(feedUrl);
     } catch (e) {
@@ -356,11 +406,11 @@ function apiV2GetCategories(feedElement) {
  * @returns {dw.util.HashMap.<string, BlogPostMedia>} HashMap of blog post media objects
  */
 function apiV2GetMedias(feedElement) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_MEDIA;
-    var mediasHashMap = new HashMap();
-    var medias;
-    var media;
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    let feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_MEDIA;
+    let mediasHashMap = new HashMap();
+    let medias;
+    let media;
     try {
         medias = apiV2GetObjects(feedUrl);
     } catch (e) {
@@ -385,11 +435,11 @@ function apiV2GetMedias(feedElement) {
  * @returns {dw.util.HashMap.<string, BlogUser>} HashMap of blog account objects
  */
 function apiV2GetUsers(feedElement) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_USERS;
-    var usersHashMap = new HashMap();
-    var users;
-    var user;
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    let feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_USERS;
+    let usersHashMap = new HashMap();
+    let users;
+    let user;
     try {
         users = apiV2GetObjects(feedUrl);
     } catch (e) {
@@ -413,11 +463,11 @@ function apiV2GetUsers(feedElement) {
  * @returns {dw.util.HashMap.<string, BlogPostTag>} HashMap of blog post tag objects
  */
 function apiV2GetTags(feedElement) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_TAGS;
-    var tagsHashMap = new HashMap();
-    var tags;
-    var tag;
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    let feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_TAGS;
+    let tagsHashMap = new HashMap();
+    let tags;
+    let tag;
     try {
         tags = apiV2GetObjects(feedUrl);
     } catch (e) {
@@ -442,25 +492,25 @@ function apiV2GetTags(feedElement) {
  * @returns {dw.util.ArrayList.<Object>} - Array of post objects
  */
 function apiV2GetPosts(feedElement) {
-    var ArrayList = require('dw/util/ArrayList');
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var readyPosts = new ArrayList();
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_POSTS;
-    var postObjects;
+    const ArrayList = require('dw/util/ArrayList');
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    let readyPosts = new ArrayList();
+    let feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V2_POSTS;
+    let postObjects;
     try {
         postObjects = apiV2GetObjects(feedUrl);
     } catch (e) {
         feedUrl = constructWPComRequestURL(feedElement.url, BlogLinkServices.constants.API_COM_V2_POSTS);
         postObjects = apiV2GetObjects(feedUrl);
     }
-    var catObjects = apiV2GetCategories(feedElement);
-    var tagObjects = apiV2GetTags(feedElement);
-    var userObjects = apiV2GetUsers(feedElement);
-    var mediaObjects = apiV2GetMedias(feedElement);
+    const catObjects = apiV2GetCategories(feedElement);
+    const tagObjects = apiV2GetTags(feedElement);
+    const userObjects = apiV2GetUsers(feedElement);
+    const mediaObjects = apiV2GetMedias(feedElement);
 
     while (postObjects.hasNext()) {
-        var postObject = postObjects.next();
-        var post = {};
+        let postObject = postObjects.next();
+        let post = {};
         post.attachments = new ArrayList();
         post.author = {};
         post.categories = new ArrayList();
@@ -471,33 +521,37 @@ function apiV2GetPosts(feedElement) {
         post.tags = new ArrayList();
         post.title = postObject.title.rendered;
         post.url = postObject.link;
-        var postMeta = {};
-        var postProducts = postObject['post-meta-fields'].products;
-        if (!empty(postProducts)) {
-            postMeta.products = unserialize(postProducts);
+        let postMeta = {};
+        let wpMeta = postObject['post-meta-fields'];
+        if (!empty(wpMeta)) {
+            let postProducts = wpMeta.products;
+            if (!empty(postProducts)) {
+                postMeta.products = unserialize(postProducts);
+            }
         }
+
         post.postMeta = postMeta;
         for (let catindex = 0; catindex < postObject.categories.length; catindex++) {
-            var catId = 'c' + postObject.categories[catindex];
-            var category = catObjects.get(catId);
+            let catId = 'c' + postObject.categories[catindex];
+            let category = catObjects.get(catId);
             if (!empty(category)) {
                 post.categories.push(category);
             }
         }
         for (let tagIndex = 0; tagIndex < postObject.tags.length; tagIndex++) {
-            var tagId = 't' + postObject.tags[tagIndex];
-            var tag = tagObjects.get(tagId);
+            let tagId = 't' + postObject.tags[tagIndex];
+            let tag = tagObjects.get(tagId);
             if (!empty(tag)) {
                 post.tags.push(tag);
             }
         }
-        var userId = 'u' + postObject.author;
-        var user = userObjects.get(userId);
+        let userId = 'u' + postObject.author;
+        let user = userObjects.get(userId);
         if (!empty(user)) {
             post.author = user;
         }
-        var featureMediaId = 'm' + postObject.featured_media;
-        var featureMedia = mediaObjects.get(featureMediaId);
+        let featureMediaId = 'm' + postObject.featured_media;
+        let featureMedia = mediaObjects.get(featureMediaId);
         if (!empty(featureMedia)) {
             post.attachments.push(featureMedia);
         }
@@ -513,34 +567,38 @@ function apiV2GetPosts(feedElement) {
  * @returns {Object[]} - Array of post objects
  */
 function apiV1GetPosts(feedElement) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var readyPosts = [];
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V1;
-    var headers = [{
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    let readyPosts = [];
+    const feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.API_SUFIX_V1;
+    const headers = [{
         name: 'Content-Type',
         value: 'application/json'
     }];
-    var result = BlogLinkServices.wpServiceCall(feedUrl, headers, [], false);
-    var finalJson = JSON.parse(result.object.text);
-    if (finalJson.count_total > finalJson.count) {
-        var parameters = [{
-            name: 'count',
-            value: finalJson.count_total
-        }];
-        result = BlogLinkServices.wpServiceCall(feedUrl, headers, parameters, false);
-        finalJson = JSON.parse(result.object.text);
-    }
-    for (let index = 0; index < finalJson.posts.length; index++) {
-        var post = finalJson.posts[index];
-        var postMeta = {};
-        var postProducts = post.custom_fields.products;
-        if (!empty(postProducts)) {
-            postMeta.products = unserialize(postProducts);
+    try {
+        let result = BlogLinkServices.wpServiceCall(feedUrl, headers, [], false);
+        let finalJson = JSON.parse(result.object.text);
+        if (finalJson.count_total > finalJson.count) {
+            let parameters = [{
+                name: 'count',
+                value: finalJson.count_total
+            }];
+            result = BlogLinkServices.wpServiceCall(feedUrl, headers, parameters, false);
+            finalJson = JSON.parse(result.object.text);
         }
-        post.postMeta = postMeta;
-        readyPosts.push(post);
+        for (let index = 0; index < finalJson.posts.length; index++) {
+            let post = finalJson.posts[index];
+            let postMeta = {};
+            let postProducts = post.custom_fields.products;
+            if (!empty(postProducts)) {
+                postMeta.products = unserialize(postProducts);
+            }
+            post.postMeta = postMeta;
+            readyPosts.push(post);
+        }
+    } catch (e) {
+        const errorMessage = Resource.msgf('blog.error.getposts', 'bloglink', null, e.message);
+        bloglinkLogger.error(errorMessage);
     }
-
     return readyPosts;
 }
 
@@ -550,10 +608,12 @@ function apiV1GetPosts(feedElement) {
  * @returns {Object[]} readyPosts
  */
 function getApiPosts(feedElement) {
-    var readyPosts = [];
+    let readyPosts = [];
     try {
+        bloglinkLogger.info(Resource.msg('info.getting.posts.using.api.v1', 'bloglink', null));
         readyPosts = apiV1GetPosts(feedElement);
     } catch (e) {
+        bloglinkLogger.info(Resource.msg('info.getting.posts.using.api.v2', 'bloglink', null));
         readyPosts = apiV2GetPosts(feedElement);
     }
     return readyPosts;
@@ -567,13 +627,13 @@ function getApiPosts(feedElement) {
  * @return {boolean} Whether the article belongs to the category.
  */
 function rssCheckIfTag(title, articleID, url) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var cleanTitle = title.toString().toLowerCase().replace(/ |&/g, '-');
-    var headers = [{
+    const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+    const cleanTitle = title.toString().toLowerCase().replace(/[ |&]/g, '-');
+    const headers = [{
         name: 'Content-Type',
         value: 'text/xml'
     }];
-    var parameters = [{
+    const parameters = [{
         name: 'tag',
         value: encodeURIComponent(cleanTitle)
     },
@@ -582,13 +642,13 @@ function rssCheckIfTag(title, articleID, url) {
         value: '1'
     }
     ];
-    var result = BlogLinkServices.wpServiceCall(url, headers, parameters, false);
+    const result = BlogLinkServices.wpServiceCall(url, headers, parameters, false);
     if (empty(result) || (!empty(result.object) && result.object.statusCode !== 200) || !result.ok) {
-        var serviceErrorMessage = empty(result) ? Resource.msg('blog.error.service.unavailable', 'bloglink', null) : result.errorMessage;
-        var errorMessage = Resource.msgf('blog.error.getrss', 'bloglink', null, serviceErrorMessage);
+        const serviceErrorMessage = empty(result) ? Resource.msg('blog.error.service.unavailable', 'bloglink', null) : result.errorMessage;
+        const errorMessage = Resource.msgf('blog.error.getrss', 'bloglink', null, serviceErrorMessage);
         bloglinkLogger.error(errorMessage);
     } else {
-        var message = result.object.text.toString();
+        const message = result.object.text.toString();
         if (message.indexOf('<item>') !== -1) {
             if (message.indexOf('?p=' + articleID + '</guid>') !== -1) {
                 return true;
@@ -599,124 +659,136 @@ function rssCheckIfTag(title, articleID, url) {
 }
 
 /**
- * This function parses the rss response and outputs an array of post objects
- * @param {string} feedUrl - URL of the feed
- * @returns {Object[]} - array of post objects
- */
+* Parses the source object and sets the postMeta property of the ContentObj
+* @param {string} source - the source string to be parsed
+* @param {Object} ContentObj - the object to set the postMeta property
+*/
+function parseSourceObject(source, ContentObj) {
+    try {
+        const sourceObject = JSON.parse(source);
+        const postProducts = sourceObject.products;
+        const postMeta = {};
+        if (!empty(postProducts)) {
+            postMeta.products = unserialize(postProducts);
+        }
+        ContentObj.postMeta = postMeta;
+    } catch (e) {
+        ContentObj.postMeta = {};
+    }
+}
+
+/**
+* Parses an item object from an RSS feed
+* @param {Object} itemObj - the item object from the RSS feed
+* @param {string} feedUrl - the URL of the RSS feed
+* @param {Array} readyTag - an array of tags already found in the feed
+* @param {Array} readyCategory - an array of categories already found in the feed
+* @returns {Object} ContentObj - an object containing the parsed content
+*/
+function parseItemObject(itemObj, feedUrl, readyTag, readyCategory) {
+    const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+    const ContentObj = {};
+    const folders = [];
+    const categories = [];
+    const tags = [];
+
+    const title = itemObj.title.toString();
+    const description = itemObj.description.toString().replace(/&#8230;/g, '').replace(/[[\]']+/mgi, '');
+    const articleLink = decodeURIComponent(itemObj.link.toString());
+    const articleId = itemObj.guid.split('?p=')[1].toString();
+    const calendar = new Calendar(new Date(itemObj.pubDate.toString()));
+    const datePublished = StringUtils.formatCalendar(calendar, 'yyyy-MM-dd HH:mm:ss');
+    const content = itemObj.contentEncoded.toString();
+    const author = itemObj.dcCreator.toString();
+    const cats = itemObj.category;
+
+    let categoryTitle = '';
+    let isTag = false;
+
+    for (let catIndex = 0; catIndex < cats.length(); catIndex++) {
+        const cat = cats[catIndex];
+        categoryTitle = cat.toString();
+
+        if (readyTag.indexOf(categoryTitle) >= 0) {
+            tags.push({ title: categoryTitle });
+            isTag = true;
+        } else if (readyCategory.indexOf(categoryTitle) >= 0) {
+            categories.push({ title: categoryTitle });
+            isTag = false;
+        } else {
+            isTag = rssCheckIfTag(categoryTitle, articleId, feedUrl);
+            if (isTag) {
+                tags.push({ title: categoryTitle });
+            } else {
+                categories.push({ title: categoryTitle });
+            }
+        }
+
+        if (isTag) {
+            readyTag.push(categoryTitle);
+        } else {
+            readyCategory.push(categoryTitle);
+        }
+
+        if (!BlogHelper.checkInArray(categoryTitle, folders, 'title')) {
+            folders.push({ title: categoryTitle, isTag: isTag });
+        }
+    }
+
+    const source = itemObj.source.toString();
+    ContentObj.title = title;
+    ContentObj.content = content;
+    ContentObj.excerpt = description;
+    ContentObj.url = articleLink;
+    ContentObj.id = articleId;
+    ContentObj.date = datePublished;
+    ContentObj.categories = categories;
+    ContentObj.tags = tags;
+    ContentObj.author = { name: author };
+    ContentObj.folders = folders;
+
+    parseSourceObject(source, ContentObj);
+
+    return ContentObj;
+}
+
+/**
+* Parses the response from the blog link service
+* @param {string} feedUrl - the URL of the feed
+* @returns {Array} - an array of parsed posts, tags and categories
+*/
 function rssParseResponse(feedUrl) {
-    var FileReader = require('dw/io/FileReader');
-    var XMLStreamReader = require('dw/io/XMLStreamReader');
-    var XMLStreamConstants = require('dw/io/XMLStreamConstants');
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-    parseAndCleanFile();
-    var separator = File.SEPARATOR;
-    var outFilePath = File.IMPEX + separator + 'src' + separator + 'blogLinkServiceResponseParsed.txt';
-    var xmlFile = new File(outFilePath);
-    var xmlFileReader = new FileReader(xmlFile);
-    var xmlReader = new XMLStreamReader(xmlFileReader);
+    try {
+        const FileReader = require('dw/io/FileReader');
+        const XMLStreamReader = require('dw/io/XMLStreamReader');
+        const XMLStreamConstants = require('dw/io/XMLStreamConstants');
+        parseAndCleanFile();
+        const separator = File.SEPARATOR;
+        const outFilePath = File.IMPEX + separator + 'src' + separator + 'blogLinkServiceResponseParsed.txt';
+        const xmlFile = new File(outFilePath);
+        const xmlFileReader = new FileReader(xmlFile);
+        let xmlReader = new XMLStreamReader(xmlFileReader);
 
-    var readyPosts = [];
-    var readyTag = [];
-    var readyCategory = [];
+        let readyPosts = [];
+        let readyTag = [];
+        let readyCategory = [];
 
-    while (xmlReader.hasNext()) {
-        if (xmlReader.next() === XMLStreamConstants.START_ELEMENT) {
-            var localElementName = xmlReader.getLocalName();
-            if (localElementName === 'item') {
-                try {
-                    var ContentObj = {};
-                    var folders = [];
-                    var categories = [];
-                    var tags = [];
-
-                    var itemObj = xmlReader.readXMLObject();
-                    var title = itemObj.title.toString();
-                    var description = itemObj.description.toString().replace(/&#8230;/g, '').replace(/[[\]']+/mgi, '');
-                    var articleLink = decodeURIComponent(itemObj.link.toString());
-                    var articleId = itemObj.guid.split('?p=')[1].toString();
-                    var calendar = new Calendar(new Date(itemObj.pubDate.toString()));
-                    var datePublished = StringUtils.formatCalendar(calendar, 'yyyy-MM-dd HH:mm:ss');
-                    var content = itemObj.contentEncoded.toString();
-                    var author = itemObj.dcCreator.toString();
-                    var cats = itemObj.category;
-                    var categoryTitle = '';
-                    var isTag = false;
-                    for (let catIndex = 0; catIndex < cats.length(); catIndex++) {
-                        var cat = cats[catIndex];
-                        categoryTitle = cat.toString();
-
-                        if (readyTag.indexOf(categoryTitle) >= 0) {
-                            tags.push({
-                                title: categoryTitle
-                            });
-                            isTag = true;
-                        } else if (readyCategory.indexOf(categoryTitle) >= 0) {
-                            categories.push({
-                                title: categoryTitle
-                            });
-                            isTag = false;
-                        } else {
-                            // check if category is in fact a tag
-                            isTag = rssCheckIfTag(categoryTitle, articleId, feedUrl);
-                            if (isTag) {
-                                tags.push({
-                                    title: categoryTitle
-                                });
-                            } else {
-                                categories.push({
-                                    title: categoryTitle
-                                });
-                            }
-                        }
-
-                        if (isTag) {
-                            readyTag.push(categoryTitle);
-                        } else {
-                            readyCategory.push(categoryTitle);
-                        }
-
-                        // save category in folder array if it hasn't been stored already
-                        if (!BlogHelper.checkInArray(categoryTitle, folders, 'title')) {
-                            folders.push({
-                                title: categoryTitle,
-                                isTag: isTag
-                            });
-                        }
-                    }
-                    var source = itemObj.source.toString();
-                    ContentObj.title = title;
-                    ContentObj.content = content;
-                    ContentObj.excerpt = description;
-                    ContentObj.url = articleLink;
-                    ContentObj.id = articleId;
-                    ContentObj.date = datePublished;
-                    ContentObj.categories = categories;
-                    ContentObj.tags = tags;
-                    ContentObj.author = {
-                        name: author
-                    };
-                    ContentObj.folders = folders;
-                    try {
-                        var sourceObject = JSON.parse(source);
-                        var postProducts = sourceObject.products;
-                        var postMeta = {};
-                        if (!empty(postProducts)) {
-                            postMeta.products = unserialize(postProducts);
-                        }
-                        ContentObj.postMeta = postMeta;
-                    } catch (e) {
-                        ContentObj.postMeta = {};
-                    }
-                    readyPosts.push(ContentObj);
-                } catch (e) {
-                    var errorMessage = Resource.msgf('blog.error.getrss', 'bloglink', null, e.toString());
-                    bloglinkLogger.error(errorMessage);
+        while (xmlReader.hasNext()) {
+            if (xmlReader.next() === XMLStreamConstants.START_ELEMENT) {
+                let localElementName = xmlReader.getLocalName();
+                if (localElementName === 'item') {
+                    const itemObj = xmlReader.readXMLObject();
+                    const contentObj = parseItemObject(itemObj, feedUrl, readyTag, readyCategory);
+                    readyPosts.push(contentObj);
                 }
             }
         }
+        xmlReader.close();
+        return readyPosts;
+    } catch (e) {
+        bloglinkLogger.error('Error in rssParseResponse at line {0}: {1}', e);
+        return [];
     }
-    xmlReader.close();
-    return readyPosts;
 }
 
 /**
@@ -725,7 +797,7 @@ function rssParseResponse(feedUrl) {
  * @returns {string} cleaned xml response
  */
 function rssCleanResponse(response) {
-    var message = response.object.text;
+    let message = response.object.text;
     // clean up the response
     message = message.toString().trim();
     message = message.replace(/<title>/g, '<title><![CDATA[');
@@ -735,7 +807,7 @@ function rssCleanResponse(response) {
     message = message.replace(/<link>/g, '<link><![CDATA[');
     message = message.replace(/<\/link>/g, ']]></link>');
 
-    var regex = new RegExp('<!--*?.*-->', 'g');
+    const regex = '/<[*]?.*?-->/g';
     message = message.replace(regex, '');
 
     // replacements for namespaced tags
@@ -764,16 +836,21 @@ function rssCleanResponse(response) {
  * @returns {Object[]} readyPosts
  */
 function getPostsRSS(feedElement) {
-    var BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
-    var readyPosts = [];
-    var feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.RSS_SUFIX;
-    var headers = [{
-        name: 'Content-Type',
-        value: 'text/xml'
-    }];
-    var result = BlogLinkServices.wpServiceCall(feedUrl, headers, []);
-    var message = rssCleanResponse(result);
-    readyPosts = rssParseResponse(message, feedUrl);
+    let readyPosts = [];
+    try {
+        bloglinkLogger.info(Resource.msg('info.getting.posts.using.rss', 'bloglink', null));
+        const BlogLinkServices = require('*/cartridge/scripts/services/bloglinkServices');
+        const feedUrl = normalizeServiceRequestURL(feedElement.url) + BlogLinkServices.constants.RSS_SUFIX;
+        const headers = [{
+            name: 'Content-Type',
+            value: 'text/xml'
+        }];
+        const result = BlogLinkServices.wpServiceCall(feedUrl, headers, []);
+        const message = rssCleanResponse(result);
+        readyPosts = rssParseResponse(message);
+    } catch (error) {
+        bloglinkLogger.error('Error in getPosts at line {0}: {1}', error);
+    }
     return readyPosts;
 }
 
@@ -786,16 +863,20 @@ function getPostsRSS(feedElement) {
  * @param {boolean} isTag tag or category
  */
 function writePageAttributesForFolder(populate, xsw, categoryName, isTag) {
-    if (populate === 'no') {
-        xsw.writeEmptyElement('page-attributes');
-    } else {
-        var pageUrl = (isTag ? 'tags' : 'categories') + '/' + categoryName.toString().replace(' ', '-', 'g').toLowerCase();
-        xsw.writeStartElement('page-attributes');
-        xsw.writeStartElement('page-url');
-        xsw.writeAttribute('xml:lang', 'x-default');
-        xsw.writeCharacters(pageUrl);
-        xsw.writeEndElement();
-        xsw.writeEndElement();
+    try {
+        if (populate === 'no') {
+            xsw.writeEmptyElement('page-attributes');
+        } else {
+            const pageUrl = (isTag ? 'tags' : 'categories') + '/' + categoryName.toString().replace(' ', '-', 'g').toLowerCase();
+            xsw.writeStartElement('page-attributes');
+            xsw.writeStartElement('page-url');
+            xsw.writeAttribute('xml:lang', 'x-default');
+            xsw.writeCharacters(pageUrl);
+            xsw.writeEndElement();
+            xsw.writeEndElement();
+        }
+    } catch (e) {
+        bloglinkLogger.error('Error in writePageAttributesForFolder at line {0}: {1}', e);
     }
 }
 
@@ -954,12 +1035,12 @@ function writeFolderRefinements(xsw) {
  * @return {Object} Object with archive years and months
  */
 function getNewArchiveMenu() {
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-    var archiveMenu = [];
-    var onlineContent = BlogHelper.getWpContentAssets(true);
-    var contentAsset = null;
-    var year = null;
-    var month = null;
+    const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+    let archiveMenu = [];
+    const onlineContent = BlogHelper.getWpContentAssets(true);
+    let contentAsset = null;
+    let year = null;
+    let month = null;
 
     archiveMenu = {
         years: [],
@@ -1004,19 +1085,19 @@ function getNewArchiveMenu() {
  * @return {Object} Object with menu information
  */
 function getNewMainMenu(feedID) {
-    var categoriesSites = [];
-    var subFolder = null;
+    const categoriesSites = [];
+    let subFolder = null;
 
     if (!empty(feedID)) {
-        var parentFolder = ContentMgr.getFolder(feedID);
-        var categories = [];
+        const parentFolder = ContentMgr.getFolder(feedID);
+        let categories = [];
 
         if (!empty(parentFolder)) {
             for (let j = 0; j < parentFolder.onlineSubFolders.length; j++) {
                 subFolder = parentFolder.onlineSubFolders[j];
 
                 if (empty(subFolder.custom.isBlogLinkTag) || !subFolder.custom.isBlogLinkTag) {
-                    var category = {
+                    let category = {
                         id: subFolder.ID,
                         displayName: subFolder.displayName
                     };
@@ -1048,13 +1129,13 @@ function getNewMainMenu(feedID) {
  * @param {array} posts - posts from all feeds
  */
 function writeMenuInformation(xsw, folderInfo, cache) {
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+    const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
     if (cache.isCacheMenu) {
         xsw.writeStartElement('description');
         xsw.writeCharacters(JSON.stringify(getNewMainMenu(folderInfo.id)));
         xsw.writeEndElement();
     } else if (cache.isCacheArchive || folderInfo.id === BlogHelper.static.baseFolder) {
-        var archiveMenu = JSON.stringify(getNewArchiveMenu());
+        const archiveMenu = JSON.stringify(getNewArchiveMenu());
         xsw.writeStartElement('description');
         xsw.writeCharacters(archiveMenu);
         xsw.writeEndElement();
@@ -1070,69 +1151,72 @@ function writeMenuInformation(xsw, folderInfo, cache) {
  * @param {string} folderInfo.parent- folder parent id
  * @param {string} folderInfo.template- folder rendering template
  * @param {Object} conditions - folder information conditions
- * @param {array} posts - posts from all feeds
  * @param {string} conditions.populateCategoryPageUrl - is url populated with tag/category
  * @param {boolean} conditions.isTag - is folder a tag
  * @param {boolean} conditions.lastFeedEXecution - determines if the last feed is processing
  */
-function writeFolderInfo(xsw, folderInfo, conditions, posts) {
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-    var preferences = BlogHelper.getPreferenceSettings();
-    var localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
-    xsw.writeStartElement('folder');
-    xsw.writeAttribute('folder-id', folderInfo.id);
-    // folders body start
-    xsw.writeStartElement('display-name');
-    xsw.writeAttribute('xml:lang', 'x-default');
-    xsw.writeCharacters(folderInfo.name);
-    xsw.writeEndElement();
-
-    writeMenuInformation(xsw, folderInfo, conditions, posts);
-
-    xsw.writeStartElement('online-flag');
-    xsw.writeCharacters('true');
-    xsw.writeEndElement();
-    if (folderInfo.template) {
-        xsw.writeStartElement('template');
-        xsw.writeCharacters(folderInfo.template);
+function writeFolderInfo(xsw, folderInfo, conditions) {
+    try {
+        const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+        const preferences = BlogHelper.getPreferenceSettings();
+        const localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
+        xsw.writeStartElement('folder');
+        xsw.writeAttribute('folder-id', folderInfo.id);
+        // folders body start
+        xsw.writeStartElement('display-name');
+        xsw.writeAttribute('xml:lang', 'x-default');
+        xsw.writeCharacters(folderInfo.name);
         xsw.writeEndElement();
-    }
-    xsw.writeStartElement('parent');
-    xsw.writeCharacters(folderInfo.parent);
-    xsw.writeEndElement();
-    writePageAttributesForFolder(conditions.populateCategoryPageUrl, xsw, folderInfo.name, conditions.isTag);
-    if (folderInfo.id === BlogHelper.static.baseFolder) {
-        writeFolderRefinements(xsw);
-    }
 
-    if (folderInfo.id !== BlogHelper.static.baseFolder && folderInfo.id !== localFolderID) {
+        writeMenuInformation(xsw, folderInfo, conditions);
+
+        xsw.writeStartElement('online-flag');
+        xsw.writeCharacters('true');
+        xsw.writeEndElement();
+        if (folderInfo.template) {
+            xsw.writeStartElement('template');
+            xsw.writeCharacters(folderInfo.template);
+            xsw.writeEndElement();
+        }
+        xsw.writeStartElement('parent');
+        xsw.writeCharacters(folderInfo.parent);
+        xsw.writeEndElement();
+        writePageAttributesForFolder(conditions.populateCategoryPageUrl, xsw, folderInfo.name, conditions.isTag);
+        if (folderInfo.id === BlogHelper.static.baseFolder) {
+            writeFolderRefinements(xsw);
+        }
+
+        if (folderInfo.id !== BlogHelper.static.baseFolder && folderInfo.id !== localFolderID) {
         // custom attributes start
-        xsw.writeStartElement('custom-attributes');
-        if (conditions.isTag) {
+            xsw.writeStartElement('custom-attributes');
+            if (conditions.isTag) {
+                xsw.writeStartElement('custom-attribute');
+                xsw.writeAttribute('attribute-id', 'isBlogLinkTag');
+                xsw.writeAttribute('xml:lang', 'x-default');
+                xsw.writeCharacters('true');
+                xsw.writeEndElement();
+            }
+
             xsw.writeStartElement('custom-attribute');
-            xsw.writeAttribute('attribute-id', 'isBlogLinkTag');
+            xsw.writeAttribute('attribute-id', 'BlogLinkIsLocal');
             xsw.writeAttribute('xml:lang', 'x-default');
-            xsw.writeCharacters('true');
+            xsw.writeCharacters(0);
+            xsw.writeEndElement();
+
+            xsw.writeStartElement('custom-attribute');
+            xsw.writeAttribute('attribute-id', 'BlogLinkIsImported');
+            xsw.writeCharacters(1);
+            xsw.writeEndElement();
+
+            // custom attributes end
             xsw.writeEndElement();
         }
 
-        xsw.writeStartElement('custom-attribute');
-        xsw.writeAttribute('attribute-id', 'BlogLinkIsLocal');
-        xsw.writeAttribute('xml:lang', 'x-default');
-        xsw.writeCharacters(0);
+        // folders body end
         xsw.writeEndElement();
-
-        xsw.writeStartElement('custom-attribute');
-        xsw.writeAttribute('attribute-id', 'BlogLinkIsImported');
-        xsw.writeCharacters(1);
-        xsw.writeEndElement();
-
-        // custom attributes end
-        xsw.writeEndElement();
+    } catch (error) {
+        bloglinkLogger.error('Error while writing folder info: ' + error);
     }
-
-    // folders body end
-    xsw.writeEndElement();
 }
 
 /**
@@ -1152,13 +1236,18 @@ function useTitleAsArticleUrl(BlogLinkUrlDisplay) {
  * @returns {string} content asset id
  */
 function generateContentId(useTitleAsContentId, articleLink, defaultContentId) {
-    var generatedContentId = defaultContentId;
-    if (useTitleAsContentId && articleLink && articleLink.length > 0) {
-        var articleLinkSeperated = articleLink.split('/');
-        articleLinkSeperated.pop();
-        generatedContentId = articleLinkSeperated.pop();
+    try {
+        let generatedContentId = defaultContentId;
+        if (useTitleAsContentId && articleLink && articleLink.length > 0) {
+            const articleLinkSeperated = articleLink.split('/');
+            articleLinkSeperated.pop();
+            generatedContentId = articleLinkSeperated.pop();
+        }
+        return generatedContentId;
+    } catch (error) {
+        bloglinkLogger.error('Error while generating content id: ' + error);
+        return defaultContentId;
     }
-    return generatedContentId;
 }
 
 /**
@@ -1171,11 +1260,11 @@ function generateContentId(useTitleAsContentId, articleLink, defaultContentId) {
  * @returns {number} iterationCountParam
  */
 function writeLinks(feedName, linkOnwerElements, iterationCount, xsw, folderTypeIdStringFragment) {
-    var iterationCountParam = iterationCount;
+    let iterationCountParam = iterationCount;
     if (!empty(linkOnwerElements)) {
         for (let i = 0; i < linkOnwerElements.length; i++) {
-            var linkElement = linkOnwerElements[i];
-            var title = linkElement.title.toString().toLowerCase();
+            let linkElement = linkOnwerElements[i];
+            let title = linkElement.title.toString().toLowerCase();
             xsw.writeEmptyElement(iterationCountParam === 0 ? 'classification-link' : 'folder-link');
             xsw.writeAttribute('folder-id', feedName + folderTypeIdStringFragment + title);
             iterationCountParam++;
@@ -1196,11 +1285,101 @@ function writePageUrlForArticle(populate, xsw, categories) {
         xsw.writeEmptyElement('page-url');
         xsw.writeAttribute('xml:lang', 'x-default');
     } else {
-        var folderID = categories[0].title.toString().replace(' ', '-', 'g').toLowerCase();
+        const folderID = categories[0].title.toString().replace(' ', '-', 'g').toLowerCase();
         xsw.writeStartElement('page-url');
         xsw.writeAttribute('xml:lang', 'x-default');
         xsw.writeCharacters(folderID);
         xsw.writeEndElement();
+    }
+}
+
+/**
+* Process tags for a post
+* @param {Object} post - post object
+* @param {Object} postInfo - post info object
+* @param {string} folderID - folder ID
+* @param {boolean} populateCategoryPageUrl - whether to populate category page URL
+* @param {Array} readyTag - array of ready tags
+* @param {Object} xsw - XMLStreamWriter object
+*/
+function processTags(post, postInfo, folderID, populateCategoryPageUrl, readyTag, xsw) {
+    try {
+        const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+        if (!empty(post.tags)) {
+            for (let k = 0; k < post.tags.length; k++) {
+                const tag = post.tags[k];
+                const tagSlug = tag.title.toString().toLowerCase();
+                if (readyTag.indexOf(tagSlug) === -1) {
+                    readyTag.push(tagSlug);
+                    const tagID = postInfo.lowerCaseFeedName + BlogHelper.static.folderTypeForTag + tagSlug;
+                    const tagParent = folderID + '-' + postInfo.lowerCaseFeedName;
+                    const tagName = tag.title.toString();
+
+                    const folderInfo = {
+                        id: tagID,
+                        name: tagName,
+                        parent: tagParent,
+                        template: 'content/categoryLandingPage.isml',
+                        isLocal: postInfo.isLocal,
+                        IsImported: postInfo.IsImported
+                    };
+                    const folderInfoConditions = {
+                        populateCategoryPageUrl: populateCategoryPageUrl,
+                        isTag: true
+                    };
+                    writeFolderInfo(xsw, folderInfo, folderInfoConditions);
+                }
+            }
+        }
+    } catch (error) {
+        bloglinkLogger.error('Error while processing tags: ' + error);
+    }
+}
+
+/**
+* Processes posts and creates folders for categories and tags
+* @param {Array} posts - array of posts
+* @param {Object} postInfo - post info object
+* @param {string} folderID - folder id
+* @param {boolean} populateCategoryPageUrl - whether to populate category page url
+* @param {Array} readyCategory - array of ready categories
+* @param {Array} readyTag - array of ready tags
+* @param {Object} xsw - xml stream writer
+*/
+function processPosts(posts, postInfo, folderID, populateCategoryPageUrl, readyCategory, readyTag, xsw) {
+    try {
+        const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+        for (let post of posts) {
+            if (!empty(post.categories)) {
+                for (let j = 0; j < post.categories.length; j++) {
+                    let category = post.categories[j];
+                    let categorySlug = category.title.toString().toLowerCase();
+                    if (readyCategory.indexOf(categorySlug) === -1) {
+                        readyCategory.push(categorySlug);
+                        let categoryID = postInfo.lowerCaseFeedName + BlogHelper.static.folderTypeForCategory + categorySlug;
+                        let categoryName = category.title.toString();
+                        let categoryParent = folderID + '-' + postInfo.lowerCaseFeedName;
+
+                        let folderInfo = {
+                            id: categoryID,
+                            name: categoryName,
+                            parent: categoryParent,
+                            template: 'content/categoryLandingPage.isml',
+                            isLocal: postInfo.isLocal,
+                            IsImported: postInfo.IsImported
+                        };
+                        let folderInfoConditions = {
+                            populateCategoryPageUrl: populateCategoryPageUrl,
+                            isTag: false
+                        };
+                        writeFolderInfo(xsw, folderInfo, folderInfoConditions);
+                    }
+                }
+            }
+            processTags(post, postInfo, folderID, populateCategoryPageUrl, readyTag, xsw);
+        }
+    } catch (error) {
+        bloglinkLogger.error('Error in processPosts: ' + error);
     }
 }
 
@@ -1216,29 +1395,30 @@ function writePageUrlForArticle(populate, xsw, categories) {
  * @return {string} The name of the file that was written.
  */
 function writePostXml(posts, postInfo) {
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-    var preferences = Site.current.getPreferences().custom;
-    var libFile = new File(postInfo.path);
-    var writer = new FileWriter(libFile, 'UTF-8');
-    var xsw = new XMLIndentingStreamWriter(writer);
+    const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+    const preferences = Site.current.getPreferences().custom;
+    const libFile = new File(postInfo.path);
+    const writer = new FileWriter(libFile, 'UTF-8');
+    const xsw = new XMLIndentingStreamWriter(writer);
     try {
-        var folderID = preferences.BlogLinkFolderId;
-        var populateCategoryPageUrl = preferences.BlogLinkPopulateCategoryPageUrl.value;
-        var populateArticlePageUrl = preferences.BlogLinkPopulateArticlePageUrl.value;
-        var importLibraryId = preferences.BlogLinkImportLibraryId;
-        var urlDisplay = preferences.BlogLinkUrlDisplay.value;
-        var readyTag = [];
-        var readyCategory = [];
-        var i;
-        var post;
-        var folderInfo = {};
-        var folderInfoConditions = {};
+        const folderID = preferences.BlogLinkFolderId;
+        const populateCategoryPageUrl = preferences.BlogLinkPopulateCategoryPageUrl.value;
+        const populateArticlePageUrl = preferences.BlogLinkPopulateArticlePageUrl.value;
+
+        const importLibraryId = BlogHelper.getLibraryId();
+        const urlDisplay = preferences.BlogLinkUrlDisplay.value;
+        const readyTag = [];
+        const readyCategory = [];
+        let i;
+        let post;
+        let folderInfo = {};
+        let folderInfoConditions = {};
 
         xsw.setIndent('    ');
         xsw.writeStartDocument();
         xsw.writeStartElement('library');
         xsw.writeNamespace('xmlns', 'http://www.demandware.com/xml/impex/library/2006-10-31');
-        if (importLibraryId) {
+        if (importLibraryId !== Site.current.ID) {
             xsw.writeAttribute('library-id', importLibraryId);
         }
 
@@ -1253,7 +1433,7 @@ function writePostXml(posts, postInfo) {
             isTag: false
         };
 
-        writeFolderInfo(xsw, folderInfo, folderInfoConditions, posts);
+        writeFolderInfo(xsw, folderInfo, folderInfoConditions);
 
         folderInfo = {
             id: folderID + '-' + postInfo.lowerCaseFeedName,
@@ -1268,76 +1448,22 @@ function writePostXml(posts, postInfo) {
             isTag: false
         };
         if (posts.length) {
-            writeFolderInfo(xsw, folderInfo, folderInfoConditions, posts);
-            for (i = 0; i < posts.length; i++) {
-                post = posts[i];
-                if (!empty(post.categories)) {
-                    for (let j = 0; j < post.categories.length; j++) {
-                        var category = post.categories[j];
-                        var categorySlug = category.title.toString().toLowerCase();
-                        if (readyCategory.indexOf(categorySlug) === -1) {
-                            readyCategory.push(categorySlug);
-                            var categoryID = postInfo.lowerCaseFeedName + BlogHelper.static.folderTypeForCategory + categorySlug;
-                            var categoryName = category.title.toString();
-                            var categoryParent = folderID + '-' + postInfo.lowerCaseFeedName;
-
-                            folderInfo = {
-                                id: categoryID,
-                                name: categoryName,
-                                parent: categoryParent,
-                                template: 'content/categoryLandingPage.isml',
-                                isLocal: postInfo.isLocal,
-                                IsImported: postInfo.IsImported
-                            };
-                            folderInfoConditions = {
-                                populateCategoryPageUrl: populateCategoryPageUrl,
-                                isTag: false
-                            };
-                            writeFolderInfo(xsw, folderInfo, folderInfoConditions);
-                        }
-                    }
-                }
-                if (!empty(post.tags)) {
-                    for (let k = 0; k < post.tags.length; k++) {
-                        var tag = post.tags[k];
-                        var tagSlug = tag.title.toString().toLowerCase();
-                        if (readyTag.indexOf(tagSlug) === -1) {
-                            readyTag.push(tagSlug);
-                            var tagID = postInfo.lowerCaseFeedName + BlogHelper.static.folderTypeForTag + tagSlug;
-                            var tagParent = folderID + '-' + postInfo.lowerCaseFeedName;
-                            var tagName = tag.title.toString();
-
-                            folderInfo = {
-                                id: tagID,
-                                name: tagName,
-                                parent: tagParent,
-                                template: 'content/categoryLandingPage.isml',
-                                isLocal: postInfo.isLocal,
-                                IsImported: postInfo.IsImported
-                            };
-                            folderInfoConditions = {
-                                populateCategoryPageUrl: populateCategoryPageUrl,
-                                isTag: true
-                            };
-                            writeFolderInfo(xsw, folderInfo, folderInfoConditions);
-                        }
-                    }
-                }
-            }
+            writeFolderInfo(xsw, folderInfo, folderInfoConditions);
+            processPosts(posts, postInfo, folderID, populateCategoryPageUrl, readyCategory, readyTag, xsw);
 
             for (i = 0; i < posts.length; i++) {
                 post = posts[i];
-                var patternDate = 'yyyy-MM-dd HH:mm:ss';
-                var calendar = new Calendar();
+                let patternDate = 'yyyy-MM-dd HH:mm:ss';
+                let calendar = new Calendar();
                 calendar.parseByFormat(post.date.toString(), patternDate);
-                var published = StringUtils.formatCalendar(calendar, 'yyyy-MM-dd\'T\'HH:mm:ss.SSS\'+0000\'');
-                var publishedDate = calendar.time;
-                var year = publishedDate.getFullYear().toString();
-                var month = publishedDate.getMonth().toString();
-                var milliseconds = publishedDate.getTime();
-                var useTitle = useTitleAsArticleUrl(urlDisplay);
-                var defaultContentId = 'blog-article-' + postInfo.lowerCaseFeedName + '-' + post.id;
-                var contentId = generateContentId(useTitle, post.url, defaultContentId);
+                let published = StringUtils.formatCalendar(calendar, 'yyyy-MM-dd\'T\'HH:mm:ss.SSS\'+0000\'');
+                let publishedDate = calendar.time;
+                let year = publishedDate.getFullYear().toString();
+                let month = publishedDate.getMonth().toString();
+                let milliseconds = publishedDate.getTime();
+                let useTitle = useTitleAsArticleUrl(urlDisplay);
+                let defaultContentId = 'blog-article-' + postInfo.lowerCaseFeedName + '-' + post.id;
+                let contentId = generateContentId(useTitle, post.url, defaultContentId);
 
                 post.excerpt = post.excerpt.replace(/<a(.*?)\/a>/mgi, '').replace(/<(.*?)>/mgi, '');
 
@@ -1420,30 +1546,30 @@ function writePostXml(posts, postInfo) {
                     xsw.writeEndElement();
                 } else {
                     // try to check if there any video in the text
-                    var postContent = post.content;
+                    let postContent = post.content;
                     postContent = postContent.replace(/<script(.*?)\/script>/gmi, '');
-                    var mediaLink = '';
-                    var isMediaLinkVideo = false;
-                    var iFramePos = postContent.indexOf('<iframe');
-                    var searchableContent = '';
+                    let mediaLink = '';
+                    let isMediaLinkVideo = false;
+                    const iFramePos = postContent.indexOf('<iframe');
+                    let searchableContent = '';
                     if (iFramePos > -1) {
                         searchableContent = postContent.substr(iFramePos);
                     } else {
                         searchableContent = postContent;
                     }
 
-                    var srcPos = searchableContent.indexOf('src="');
-                    var srcDelimiter = '"';
+                    let srcPos = searchableContent.indexOf('src="');
+                    let srcDelimiter = '"';
                     if (srcPos === -1) {
                         srcPos = searchableContent.indexOf('src=\'');
                         srcDelimiter = '\'';
                     }
 
                     if (srcPos > -1) {
-                        var srcValuePos = srcPos + 5;
+                        const srcValuePos = srcPos + 5;
 
-                        var substrFromImageSrc = searchableContent.substr(srcValuePos);
-                        mediaLink = substrFromImageSrc.substr(0, substrFromImageSrc.indexOf(srcDelimiter));
+                        const substrFromImageSrc = searchableContent.substring(srcValuePos);
+                        mediaLink = substrFromImageSrc.substring(0, substrFromImageSrc.indexOf(srcDelimiter));
 
                         if (iFramePos > -1) {
                             isMediaLinkVideo = true;
@@ -1505,7 +1631,7 @@ function writePostXml(posts, postInfo) {
                 xsw.writeEndElement();
                 if (!empty(post.categories) || !empty(post.tags)) {
                     xsw.writeStartElement('folder-links');
-                    var iteration = writeLinks(postInfo.lowerCaseFeedName, post.categories, 0, xsw, BlogHelper.static.folderTypeForCategory);
+                    const iteration = writeLinks(postInfo.lowerCaseFeedName, post.categories, 0, xsw, BlogHelper.static.folderTypeForCategory);
                     writeLinks(postInfo.lowerCaseFeedName, post.tags, iteration, xsw, BlogHelper.static.folderTypeForTag);
                     xsw.writeEndElement();
                 }
@@ -1529,34 +1655,33 @@ function writePostXml(posts, postInfo) {
  * @return {string} The name of the file that was written.
  */
 function writeBaseFolderXml(path) {
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-    var preferences = Site.current.getPreferences().custom;
-    var libFile = new File(path);
-    var writer = new FileWriter(libFile, 'UTF-8');
-    var xsw = new XMLIndentingStreamWriter(writer);
+    const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+    const libFile = new File(path);
+    const writer = new FileWriter(libFile, 'UTF-8');
+    const xsw = new XMLIndentingStreamWriter(writer);
     try {
-        var importLibraryId = preferences.BlogLinkImportLibraryId;
+        const importLibraryId = BlogHelper.getLibraryId();
 
         xsw.setIndent('    ');
         xsw.writeStartDocument();
         xsw.writeStartElement('library');
         xsw.writeNamespace('xmlns', 'http://www.demandware.com/xml/impex/library/2006-10-31');
-        if (importLibraryId) {
+        if (importLibraryId !== Site.current.ID) {
             xsw.writeAttribute('library-id', importLibraryId);
         }
 
-        var folderInfo = {
+        const folderInfo = {
             id: BlogHelper.static.baseFolder,
             name: BlogHelper.static.baseFolder,
             parent: 'root',
             template: ''
         };
-        var folderInfoConditions = {
+        const folderInfoConditions = {
             populateCategoryPageUrl: 'no',
             isTag: false
         };
 
-        writeFolderInfo(xsw, folderInfo, folderInfoConditions, null);
+        writeFolderInfo(xsw, folderInfo, folderInfoConditions);
 
         xsw.writeEndElement();
         xsw.writeEndDocument();
@@ -1578,38 +1703,37 @@ function writeBaseFolderXml(path) {
  * @return {string} The name of the file that was written.
  */
 function writeFoldersWithCache(path) {
-    var BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-    var preferences = Site.current.getPreferences().custom;
-    var libFile = new File(path);
-    var writer = new FileWriter(libFile, 'UTF-8');
-    var xsw = new XMLIndentingStreamWriter(writer);
-    var baseFolder = ContentMgr.getFolder(BlogHelper.static.baseFolder);
-    var feedsFolders = baseFolder.ID ? baseFolder.subFolders.toArray() : [];
+    const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
+    const libFile = new File(path);
+    const writer = new FileWriter(libFile, 'UTF-8');
+    const xsw = new XMLIndentingStreamWriter(writer);
+    const baseFolder = ContentMgr.getFolder(BlogHelper.static.baseFolder);
+    const feedsFolders = baseFolder.ID ? baseFolder.subFolders.toArray() : [];
 
     try {
-        var importLibraryId = preferences.BlogLinkImportLibraryId;
+        const importLibraryId = BlogHelper.getLibraryId();
 
         xsw.setIndent('    ');
         xsw.writeStartDocument();
         xsw.writeStartElement('library');
         xsw.writeNamespace('xmlns', 'http://www.demandware.com/xml/impex/library/2006-10-31');
-        if (importLibraryId) {
+        if (importLibraryId !== Site.current.ID) {
             xsw.writeAttribute('library-id', importLibraryId);
         }
 
-        var folderInfo = {
+        let folderInfo = {
             id: BlogHelper.static.baseFolder,
             name: BlogHelper.static.baseFolder,
             parent: 'root',
             template: ''
         };
-        var folderInfoConditions = {
+        let folderInfoConditions = {
             populateCategoryPageUrl: 'no',
             isTag: false,
             isCacheArchive: true
         };
 
-        writeFolderInfo(xsw, folderInfo, folderInfoConditions, null);
+        writeFolderInfo(xsw, folderInfo, folderInfoConditions);
 
         if (feedsFolders.length) {
             for (let i = 0; i < feedsFolders.length; i++) {
@@ -1624,7 +1748,7 @@ function writeFoldersWithCache(path) {
                     isTag: false,
                     isCacheMenu: true
                 };
-                writeFolderInfo(xsw, folderInfo, folderInfoConditions, null);
+                writeFolderInfo(xsw, folderInfo, folderInfoConditions);
             }
         }
 

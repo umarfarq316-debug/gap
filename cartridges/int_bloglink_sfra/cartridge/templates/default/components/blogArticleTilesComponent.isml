@@ -6,4 +6,5 @@
 <isloop items="${pdict.Blog.articles.content}" var="article">
     <isinclude template="${pdict.Blog.articleTileTemplate}" />
 </isloop>
+<div id='article-count' data-article-count="${pdict.Blog.latestArticlesOptions.articleCount}"></div>
 <isloadmore loadmore="${pdict.Blog.articles.loadMore}" />

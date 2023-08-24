@@ -7,29 +7,29 @@ import { getGlobalUrls, getRequest } from '../helpers';
 
 const api = getGlobalUrls();
 
-const articlesModel = {
+let articlesModel = {
     articles: [],
     products: [],
     loadMore: false,
     loadMoreArticles: action((state, payload) => {
-        var mutateState = state;
+        let mutateState = state;
         mutateState.loadMore = payload;
     }),
     loadArticles: action((state, payload) => {
-        var mutateState = state;
+        let mutateState = state;
         mutateState.articles = payload;
     }),
     loadServerArticles: thunk(async (actions, payload) => {
-        const { start = 1, size = null, q = '', sort = null, count = null } = payload;
-        const res = await getRequest(api?.articleSearch, { start, size, q, sort, count });
-        const { success, data } = res;
+        let { start = 1, size = null, q = '', sort = null, count = null } = payload;
+        let res = await getRequest(api?.articleSearch, { start, size, q, sort, count });
+        let { success, data } = res;
         if (success) {
             actions.loadArticles(data.articles.length ? data.articles : []);
             actions.loadMoreArticles(data.loadMore);
         }
     }),
     getById: computed((state) => (id) => {
-        var result;
+        let result;
         if (id) {
             result = state.articles.find(article => article.id.toString() === id.toString());
         }
@@ -37,7 +37,7 @@ const articlesModel = {
         return result;
     }),
     getAll: computed((state) => () => {
-        const mapped = state.articles.map((article, index) => ({
+        let mapped = state.articles.map((article, index) => ({
             ...article,
             key: index
         }));
@@ -45,16 +45,16 @@ const articlesModel = {
         return mapped;
     }),
     add: action((state, payload) => {
-        var mutateState = state;
-        mutateState.articles = [...state?.articles, payload];
+        let mutateState = state;
+        mutateState.articles = [...state.articles, payload];
     }),
     remove: action((state, payload) => {
-        var mutateState = state;
+        let mutateState = state;
         mutateState.articles = state.articles.filter(article => article.id !== payload.id);
     }),
     update: action((state, payload) => {
-        var mutateState = state;
-        const index = state.articles.findIndex(article => article.id === (payload.prevId || payload.id));
+        let mutateState = state;
+        let index = state.articles.findIndex(article => article.id === (payload.prevId || payload.id));
 
         mutateState.articles[index] = payload;
     }),
@@ -62,13 +62,13 @@ const articlesModel = {
         return state.products;
     }),
     loadProducts: action((state, payload) => {
-        var mutateState = state;
+        let mutateState = state;
         mutateState.products = payload;
     }),
     findProducts: thunk(async (actions, payload) => {
-        const { key } = payload;
-        const res = await getRequest(api?.findProduct, { key });
-        const { success, data } = res;
+        let { key } = payload;
+        let res = await getRequest(api?.findProduct, { key });
+        let { success, data } = res;
         if (success) {
             actions.loadProducts(data);
         }

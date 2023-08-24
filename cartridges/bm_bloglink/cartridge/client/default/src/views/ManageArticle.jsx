@@ -63,6 +63,7 @@ function ManageArticle() {
     const [online, setOnline] = useState(1);
     const [locale, setLocale] = useState('default');
     const [articleId, setArticleId] = useState('');
+    const [pdPageId, setPDPageID] = useState('');
     const [articleName, setArticleName] = useState('');
     const [seoDescription, setSeoDescription] = useState('');
     const [seoExcerpt, setSeoExcerpt] = useState('');
@@ -74,11 +75,16 @@ function ManageArticle() {
     const [categories, setCategories] = useState([]);
     const [openDrawer, setOpenDrawer] = useState(false);
     const [openDrawerConfirmation, setOpenDrawerConfirmation] = useState(false);
+    const [openConfirmationModal, setOpenConfirmationModal] = useState(false);
     const [productSearchKey, setProductSearchKey] = useState('');
     const [shopThisStoryProducts, setShopThisStoryProducts] = useState([]);
     const [productSearchValue, setProductSearchValue] = useState('');
     const [validateName, setValidateName] = useState('warning');
     const [helpName, setHelpName] = useState(null);
+    const [changeSEOTitle, setchangeSEOTitle] = useState(false);
+    const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
+    const [newLocale, setNewLocale] = useState();
+
 
     useEffect(() => {
         setLoading(true);
@@ -99,7 +105,7 @@ function ManageArticle() {
     }, [productSearchKey]);
 
     const handleSuggestionClick = (value) => {
-        var trimValue = value.trim();
+        const trimValue = value.trim();
         setProductSearchKey('');
         setProductSearchValue('');
         setShopThisStoryProducts(previousProducts => {
@@ -132,29 +138,31 @@ function ManageArticle() {
     const [form] = Form.useForm();
 
     const setArticleData = (articleData, isConfigSaved) => {
+        const localeData = locale.replace('_', '-');
         form.resetFields();
-        form.setFieldValue(Resource.msg('labelTitle', 'form', null), articleData.title[locale]);
-        form.setFieldValue(Resource.msg('labelName', 'form', null), articleData.name[locale]);
-        form.setFieldValue(Resource.msg('labelDescription', 'form', null), articleData.description[locale]);
-        form.setFieldValue(Resource.msg('labelExcerpt', 'form', null), articleData.excerpt[locale]);
-        form.setFieldValue(Resource.msg('labelKeywords', 'form', null), articleData.keywords[locale]);
+        form.setFieldValue(Resource.msg('labelTitle', 'form', null), articleData.title[localeData]);
+        form.setFieldValue(Resource.msg('labelName', 'form', null), articleData.name[localeData]);
+        form.setFieldValue(Resource.msg('labelDescription', 'form', null), articleData.description[localeData]);
+        form.setFieldValue(Resource.msg('labelExcerpt', 'form', null), articleData.excerpt[localeData]);
+        form.setFieldValue(Resource.msg('labelKeywords', 'form', null), articleData.keywords[localeData]);
         setArticle(articleData);
-        setContent(articleData.content ? articleData.content[locale] : '');
+        setContent(articleData.content ? articleData.content[localeData] : '');
+        setPDPageID(articleData.pdPageId);
         setOnline(articleData.online);
         setFeaturedMedia(articleData.featuredMedia);
         setTags(articleData.tags);
-        setKeywords(articleData.keywords ? articleData.keywords[locale] : '');
+        setKeywords(articleData.keywords ? articleData.keywords[localeData] : '');
         setCategories(articleData.categories);
-        setSeoTitle(articleData.title ? articleData.title[locale] : '');
-        setSeoDescription(articleData.description ? articleData.description[locale] : '');
-        setSeoExcerpt(articleData.excerpt ? articleData.excerpt[locale] : '');
+        setSeoTitle(articleData.title ? articleData.title[localeData] : '');
+        setSeoDescription(articleData.description ? articleData.description[localeData] : '');
+        setSeoExcerpt(articleData.excerpt ? articleData.excerpt[localeData] : '');
         if (articleData.postMeta) {
             const postMetaParse = JSON.parse(articleData.postMeta);
             setShopThisStoryProducts(postMetaParse.products ? postMetaParse.products : []);
         }
         if (isConfigSaved) {
-            setArticleName(articleData.name ? articleData.name[locale] : '');
-            editor.setComponents(articleData.content ? articleData.content[locale]?.markup : '');
+            setArticleName(articleData.name ? articleData.name[localeData] : '');
+            editor.setComponents(articleData.content ? articleData.content[localeData]?.markup : '');
         }
     };
 
@@ -162,7 +170,7 @@ function ManageArticle() {
         if (id) {
             setLoading(true);
             (async () => {
-                let loadedArticle = await getRequest(api?.showArticle, { id: id });
+                const loadedArticle = await getRequest(api?.showArticle, { id: id });
                 const { success, data: articleData } = loadedArticle;
                 if (success && articleData) {
                     setServerArticleData(articleData);
@@ -172,97 +180,114 @@ function ManageArticle() {
             })();
             setArticleId(id);
         }
-    }, [id]);
+    }, [id, locale]);
 
     const handleFormSubmit = async () => {
-        let res;
         setLoading(true);
-        var filteredCategories = categories.filter(category => category.remove !== true && !category.remove);
-        var filteredTags = tags.filter(tag => tag.remove !== true && !tag.remove);
-        if (!filteredTags.length && !filteredCategories.length) {
+        const filteredCategories = categories.filter(category => category.remove !== true && !category.remove);
+        const filteredTags = tags.filter(tag => tag.remove !== true && !tag.remove);
+
+        const handleInvalidForm = () => {
             setOpenDrawer(true);
             message.error(Resource.msg('errorArticleNotAssigned', 'articles', null));
             setLoading(false);
-            return;
-        }
-        if (!articleName.trim()) {
+        };
+
+        const handleEmptyArticleName = () => {
             setValidateName('error');
             message.error(Resource.msg('errorNameMissing', 'articles', null));
             setLoading(false);
-            return;
-        }
-
-        const data = {
-            id: articleId,
-            title: {
-                [locale]: seoTitle
-            },
-            online: online,
-            name: {
-                [locale]: articleName
-            },
-            description: {
-                [locale]: seoDescription
-            },
-            excerpt: {
-                [locale]: seoExcerpt
-            },
-            tags,
-            featuredMedia,
-            keywords: {
-                [locale]: keywords
-            },
-            locale,
-            postMeta: JSON.stringify({
-                products: shopThisStoryProducts
-            }),
-            content: {
-                [locale]: {
-                    _type: 'markup_text',
-                    markup: getContent(editor),
-                    source: getContent(editor)
-                }
-            },
-            category: categories
         };
 
-        if (id && id !== articleId) {
-            data.prevId = id;
-        }
+        const handleUpdateArticle = async () => {
+            const localeData = locale.replace('_', '-');
+            const data = {
+                id: articleId,
+                title: {
+                    [localeData]: seoTitle
+                },
+                name: {
+                    [localeData]: articleName
+                },
+                description: {
+                    [localeData]: seoDescription
+                },
+                excerpt: {
+                    [localeData]: seoExcerpt
+                },
+                keywords: {
+                    [localeData]: keywords
+                },
+                tags,
+                featuredMedia,
+                online: online,
+                locale: localeData,
+                postMeta: JSON.stringify({
+                    products: shopThisStoryProducts
+                }),
+                content: {
+                    [localeData]: {
+                        _type: 'markup_text',
+                        markup: getContent(editor),
+                        source: getContent(editor)
+                    }
+                },
+                category: categories,
+                pdPageId: pdPageId
+            };
 
-        if (articleId && id) {
-            res = await fetchRequest('PUT', api?.updateArticle, { id: articleId }, {}, data);
-        } else {
-            res = await fetchRequest('POST', api?.addArticle, { id: articleId }, {}, data);
-        }
+            if (id && id !== articleId) {
+                data.prevId = id;
+            }
 
-        if (res.success) {
-            message.success(Resource.msg(id ? 'notificationUpdated' : 'notificationAdded', 'articles', null));
+            let res;
+            if (articleId && id) {
+                res = await fetchRequest('PUT', api?.updateArticle, { id: articleId }, data, {});
+            } else {
+                res = await fetchRequest('POST', api?.addArticle, { id: articleId }, data, {});
+                if (!res.success) {
+                    message.error(Resource.msg('errorIdExists', 'articles', null));
+                    setLoading(false);
+                    setchangeSEOTitle(true);
+                    return;
+                }
+            }
 
-            navigate('/', { replace: true });
+            if (res.success) {
+                message.success(Resource.msg(id ? 'notificationUpdated' : 'notificationAdded', 'articles', null));
+                navigate('/', { replace: true });
+            } else if (res.message) {
+                message.error(res.message);
+            }
             setLoading(false);
+        };
+
+        if ((!filteredTags.length && !filteredCategories.length) && (online === 1)) {
+            handleInvalidForm();
+        } else if (!(articleName ?? '').trim()) {
+            handleEmptyArticleName();
         } else {
-            message.error(res.message);
-            setLoading(false);
+            await handleUpdateArticle();
         }
     };
 
-    const handleLocaleChange = (selectedLocale) => {
-        setLocale(selectedLocale);
-        if (id) {
-            setSeoDescription(serverArticleData.description[selectedLocale]);
-            setSeoExcerpt(serverArticleData.excerpt[selectedLocale]);
-            setSeoTitle(serverArticleData.title ? serverArticleData.title[selectedLocale] : '');
-            setKeywords(serverArticleData.keywords[selectedLocale]);
-            setArticleName(serverArticleData.name[selectedLocale]);
-            editor.setComponents(serverArticleData.content[selectedLocale].source);
+    const handleLocaleChange = (selectedLocale, isMainSelect) => {
+        const selectedLocaleData = selectedLocale.replace('_', '-');
+        if (isMainSelect && serverArticleData && (((articleName !== serverArticleData.name[locale])) || ((getContent(editor) !== serverArticleData.content[locale]?.source)))) {
+            if (!isConfirmationOpen) {
+                setNewLocale(selectedLocaleData);
+                setOpenDrawer(false);
+                setOpenConfirmationModal(true);
+            }
+        } else {
+            setLocale(selectedLocaleData);
         }
     };
 
     const filterFolders = (mainArr, secondaryArr) => {
-        let arrAdd = mainArr.map(mainFolder => secondaryArr.some(secondaryFolder => mainFolder.id === secondaryFolder) ?
+        const arrAdd = mainArr.map(mainFolder => secondaryArr.some(secondaryFolder => mainFolder.id === secondaryFolder) ?
                      mainFolder : { id: mainFolder.id, remove: true });
-        let arrRemove = [];
+        const arrRemove = [];
         secondaryArr.forEach(secondaryFolder => {
           if (!arrAdd.some(mainFolder => secondaryFolder === mainFolder.id)) {
             arrRemove.push({ id: secondaryFolder, add: true });
@@ -308,6 +333,9 @@ function ManageArticle() {
         }
         const { value } = e.target;
         setArticleName(value);
+       if (changeSEOTitle) {
+            setSeoTitle(value);
+        }
     };
 
     const handleSeoDescriptionChange = e => {
@@ -325,11 +353,10 @@ function ManageArticle() {
     };
 
     const handleCloseDrawer = () => {
-        if (id) {
-            setArticleData(serverArticleData, false);
-        }
         setOpenDrawer(false);
         setOpenDrawerConfirmation(false);
+        setOpenConfirmationModal(false);
+        setArticleData(serverArticleData, false);
     };
 
     const handleCloseDrawerConfirmation = () => {
@@ -338,10 +365,92 @@ function ManageArticle() {
 
     const handleCancelDrawerConfirmation = () => {
         setOpenDrawerConfirmation(false);
+        setOpenConfirmationModal(false);
     };
 
-    const handleSaveDrawer = () => {
+    const handleCloseModal = () => {
+        setOpenConfirmationModal(false);
+        setLocale(newLocale);
+    };
+
+    const handleSaveDrawer = async () => {
+        const filteredCategories = categories.filter(category => category.remove !== true && !category.remove);
+        const filteredTags = tags.filter(tag => tag.remove !== true && !tag.remove);
+        if ((!filteredTags.length && !filteredCategories.length) && (online === 1)) {
+            setOpenDrawer(true);
+            message.error(Resource.msg('errorArticleNotAssigned', 'articles', null));
+            setLoading(false);
+            return;
+        }
+        if (!articleName.trim()) {
+            setOpenDrawer(false);
+            setValidateName('error');
+            message.error(Resource.msg('errorNameMissing', 'articles', null));
+            setLoading(false);
+            return;
+        }
+        if (id) {
+            let response;
+            const localeData = locale.replace('_', '-');
+            const data = {
+                id: articleId,
+                title: {
+                    [localeData]: seoTitle
+                },
+                name: {
+                    [localeData]: articleName
+                },
+                description: {
+                    [localeData]: seoDescription
+                },
+                excerpt: {
+                    [localeData]: seoExcerpt
+                },
+                keywords: {
+                    [localeData]: keywords
+                },
+                tags,
+                featuredMedia,
+                online: online,
+                locale: localeData,
+                postMeta: JSON.stringify({
+                    products: shopThisStoryProducts
+                }),
+                content: {
+                    [localeData]: {
+                        _type: 'markup_text',
+                        markup: getContent(editor),
+                        source: getContent(editor)
+                    }
+                },
+                category: categories,
+                pdPageId: pdPageId
+            };
+
+            if (id && id !== articleId) {
+                data.prevId = id;
+            }
+
+            response = await fetchRequest('PUT', api?.updateArticle, { id: articleId }, data, {});
+
+            if (response.success) {
+                message.success(Resource.msg('notificationSaveDrawer', 'articles', null));
+
+                if (newLocale) {
+                    setLocale(newLocale);
+                    setNewLocale(null);
+                }
+                setLoading(false);
+            } else if (response.message) {
+                message.error(response.message);
+                setLoading(false);
+            }
+            setLoading(false);
+
+            setIsConfirmationOpen(false);
+        }
         setOpenDrawer(false);
+        setOpenConfirmationModal(false);
         setOpenDrawerConfirmation(false);
     };
 
@@ -351,8 +460,8 @@ function ManageArticle() {
 
     const handleRemovePostProduct = productID => {
         setShopThisStoryProducts(previousProducts => {
-            let mutatePrevProducts = previousProducts;
-            var index = mutatePrevProducts.indexOf(productID);
+            const mutatePrevProducts = previousProducts;
+            const index = mutatePrevProducts.indexOf(productID);
             if (index !== -1) {
                 mutatePrevProducts.splice(index, 1);
             }
@@ -377,6 +486,19 @@ function ManageArticle() {
         message.success(Resource.msg('idCopiedWithSuccess', 'global', null));
     };
 
+    const handleSaveAsDraft = () => {
+        if (seoTitle === '') {
+            setSeoTitle(articleName);
+        }
+        setOnline(0);
+    };
+
+    const handlePublish = () => {
+        if (seoTitle === '') {
+            setSeoTitle(articleName);
+        }
+        setOnline(1);
+    };
     return (
         <Spin tip={Resource.msg('loading', 'global', null)} spinning={loading}>
             <Form
@@ -409,6 +531,37 @@ function ManageArticle() {
                 <Row gutter={32}>
                     <Col span={24}>
                         <Card>
+                            <Modal
+                                title={Resource.msg('confirmationSaveTitle', 'articles', null)}
+                                open={openDrawerConfirmation}
+                                onCancel={handleCancelDrawerConfirmation}
+                                footer={[
+                                    <Button key="back" onClick={handleCloseDrawer}>
+                                        {Resource.msg('ctaNo', 'global', null)}
+                                    </Button>,
+                                    <Button key="submit" type="primary" onClick={handleSaveDrawer}>
+                                        {Resource.msg('ctaSave', 'global', null)}
+                                    </Button>
+                                ]}
+                            >
+                                <p>{Resource.msg('confirmationSaveDescription', 'articles', null)}</p>
+                            </Modal>
+                            <Form.Item label={Resource.msg('labelLocale', 'form', null)}>
+                                <Select
+                                    defaultValue='default'
+                                    className={styles.locale}
+                                    value={locale}
+                                    onChange={(e) => handleLocaleChange(e, true)}
+                                >
+                                    {
+                                        locales && Object.keys(locales).map(mapLocale => (
+                                            <Option value={mapLocale} key={mapLocale} >
+                                                {locales[mapLocale]}
+                                            </Option>
+                                        ))
+                                    }
+                                </Select>
+                            </Form.Item>
                             <Form.Item label={Resource.msg('labelName', 'form', null)}
                             name={Resource.msg('labelName', 'form', null)}
                             required
@@ -444,11 +597,22 @@ function ManageArticle() {
                                         </Button>
                                     </Link>
                                 </Col>
-                                <Col span={8} offset={8}>
+                                <Col span={16}>
                                     <Row justify='end' align='middle'>
-                                        <Button type='primary' htmlType='submit'>
-                                            {Resource.msg('ctaPublish', 'global', null)}
-                                        </Button>
+                                        <Col>
+                                            <Row justify='start' align='middle' className={styles.btn__draft}>
+                                                <Button type='default' onClick={handleSaveAsDraft} htmlType='submit'>
+                                                    {Resource.msg('ctaDraft', 'global', null)}
+                                                </Button>
+                                            </Row>
+                                        </Col>
+                                        <Col>
+                                            <Row justify='end' align='middle'>
+                                            <Button type='primary' onClick={handlePublish} htmlType='submit'>
+                                                    {Resource.msg('ctaPublish', 'global', null)}
+                                                </Button>
+                                            </Row>
+                                        </Col>
                                     </Row>
                                 </Col>
                             </Row>
@@ -487,6 +651,18 @@ function ManageArticle() {
                                         </Button>
                                     </Space>
                                 </Form.Item>}
+                                <Form.Item
+                                    label={Resource.msg('labelPDPageID', 'form', null)}
+                                >
+                                    <Space>
+                                        <Input
+                                            className={styles.id}
+                                            placeholder={Resource.msg('placeholderPDPageId', 'form', null)}
+                                            value={pdPageId}
+                                            disabled
+                                        />
+                                    </Space>
+                                </Form.Item>
                                 <Form.Item label={Resource.msg('labelOnline', 'form', null)}>
                                     <Switch
                                         checked={online}
@@ -519,14 +695,16 @@ function ManageArticle() {
                                             <Form.Item
                                                 label={Resource.msg('labelTitle', 'form', null)}
                                                 name={Resource.msg('labelTitle', 'form', null)}
-                                                rules={rules}
+                                                rules={[rules[1]]}
                                             >
                                                 <Input
                                                     showCount
                                                     maxLength={100}
                                                     placeholder={Resource.msg('placeholderArticleTitle', 'form', null)}
                                                     value={seoTitle}
-                                                    onChange={(e) => setSeoTitle(e.target.value)}
+                                                    onChange={(e) => {
+                                                        setSeoTitle(e.target.value);
+}}
                                                 />
                                             </Form.Item>
                                         </Col>
@@ -638,7 +816,7 @@ function ManageArticle() {
                                         <Col span={24}>
                                             {allCategories && allCategories.length > 0 ? (
                                                 <Group
-                                                   options={ allCategories.map(categoryObj => ({ label: categoryObj.name[locale] || categoryObj.name.default, value: categoryObj.id }))}
+                                                   options={ allCategories.map(categoryObj => ({ label: categoryObj.name[locale?.replace('_', '-')] || categoryObj.name.default, value: categoryObj.id }))}
                                                     value={ categories.map(curCategory => (!curCategory.remove && curCategory.id)) }
                                                     onChange={ handleCategoryChange }/>
                                             ) : (
@@ -658,7 +836,7 @@ function ManageArticle() {
                                             {allTags && allTags.length > 0 ? (
                                                 <Group
                                                     onChange={handleTagsChange}
-                                                    options={ allTags.map(tagObj => ({ label: tagObj.name[locale] || tagObj.name.default, value: tagObj.id }))}
+                                                    options={ allTags.map(tagObj => ({ label: tagObj.name[locale?.replace('_', '-')] || tagObj.name.default, value: tagObj.id }))}
                                                     value={ tags.map(curTag => (!curTag.remove && curTag.id)) }
                                                 />
                                             ) : (
@@ -694,10 +872,10 @@ function ManageArticle() {
                     </Drawer>
                     <Modal
                         title={Resource.msg('confirmationSaveTitle', 'articles', null)}
-                        open={openDrawerConfirmation}
+                        open={openConfirmationModal}
                         onCancel={handleCancelDrawerConfirmation}
                         footer={[
-                            <Button key="back" onClick={handleCloseDrawer}>
+                            <Button key="back" onClick={handleCloseModal}>
                                 {Resource.msg('ctaNo', 'global', null)}
                             </Button>,
                             <Button key="submit" type="primary" onClick={handleSaveDrawer}>

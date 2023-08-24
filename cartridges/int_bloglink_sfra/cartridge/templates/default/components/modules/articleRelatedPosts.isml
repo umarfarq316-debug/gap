@@ -10,7 +10,7 @@
 <isif condition="${blogRelatedPosts !== null}">
     <div class="blog-related-posts">
         <h3 class="h3 text-center">
-            <isprint value="${Resource.msg('blog.relatedPosts', 'bloglink', null)}" />
+            <isrendercontent content="${Resource.msg('blog.relatedPosts', 'bloglink', null)}" />
         </h3>
         <div class="row">
             <isloop items="${blogRelatedPosts}" var="article">

@@ -9,7 +9,7 @@
 
 // eslint-disable-next-line no-extend-native
 Array.prototype.filter = function (iterator, context) {
-    var results = [];
+    const results = [];
 
     this.each(function (value, index) {
         if (iterator.call(context, value, index, this)) {
