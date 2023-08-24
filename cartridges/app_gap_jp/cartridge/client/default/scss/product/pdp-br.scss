@@ -475,9 +475,10 @@
     }
     .tab-pane.fade li {
         text-align: left;
-
+    }
+    .pdp-attributes-section .tabs-br .card-header {
         @include media-breakpoint-down(sm) {
-            text-align: center;
+            text-align: left;
         }
     }
     .prices-add-to-cart-actions {
@@ -502,4 +503,8 @@
     .textRed .price-value {
         color: #d00000 !important;
     }
+}
+
+.product-name {
+    font-family: 'Banana';
 }
