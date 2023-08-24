@@ -6,9 +6,13 @@
 
 .PDP-page #maincontent {
     background: $light-gray;
+    .row {
+    --bs-gutter-x: 0;
+    }
 }
 
 .product-detail {
+    max-width: none;
     .product-name {
         font-weight: 400;
         margin-bottom: rem-calc(16);
@@ -68,6 +72,9 @@
             margin: 0;
             max-width: none;
         }
+    }
+    .recommendations .carousel-inner .glide-slides .glide-slide {
+        padding: 0;
     }
 }
 
