@@ -486,6 +486,10 @@
         height: 56px;
         border-right: 0;
         width: 80px;
+
+        @include media-breakpoint-down(sm) {
+            height: 50px;
+        }
     }
     .marketing-flags {
         flex-direction: row;
