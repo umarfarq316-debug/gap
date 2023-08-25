@@ -414,6 +414,43 @@ function getGaiaxOrderData(orderModel) {
 }
 
 /**
+ * Get Order line item details for TrueFit
+ * @param {Object} orderModel - Order Model
+ * @returns {Object} Order line item details
+ */
+function getTFOrderData(orderModel) {
+    var tfConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration");
+    var tfLogger = require("dw/system/Logger").getLogger("Truefit", "Truefit");
+
+    if (tfConfiguration && tfConfiguration.enable) {
+        var lineItems = [];
+        if (orderModel.items && orderModel.items.items.length > 0) {
+            orderModel.items.items.forEach(function (lineItem) {
+                var lineItemData = {
+                    productId: lineItem.id.length > 6 ? lineItem.id.substring(0, 6) : lineItem.id,
+                    colorId: lineItem.id.substring(0, 9),
+                    quantity: lineItem.quantity,
+                    price: lineItem.priceTotal.unitPrice,
+                    currency: "JPY",
+                    size: lineItem.sizeWithLengthAttribute,
+                    sku: lineItem.id
+                };
+                lineItems.push(lineItemData);
+            });
+        }
+
+        var trueFitOrderData = {
+            orderId : orderModel.orderNumber,
+            locale: "ja_JP",
+            item : lineItems
+        };
+
+        tfLogger.info("Truefit Order Data: {0}", JSON.stringify(trueFitOrderData));
+
+        return trueFitOrderData;
+    }
+}
+/**
  * Sends a confirmation to the current user
  * @param {dw.order.Order} order - The current user's order
  * @returns {Boolean}
@@ -474,5 +511,6 @@ module.exports = Object.assign(module.superModule, {
     getGaiaxOrderData:getGaiaxOrderData,
     sendConfirmationEmail: sendConfirmationEmail,
     redeemAppliedCoupons: redeemAppliedCoupons,
-    handlePayments: handlePayments
+    handlePayments: handlePayments,
+    getTFOrderData: getTFOrderData
 });
