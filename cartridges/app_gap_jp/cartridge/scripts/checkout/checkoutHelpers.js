@@ -442,7 +442,7 @@ function getTFOrderData(orderModel) {
         var trueFitOrderData = {
             orderId : orderModel.orderNumber,
             locale: "ja_JP",
-            item : lineItems
+            products : lineItems
         };
 
         tfLogger.info("Truefit Order Data: {0}", JSON.stringify(trueFitOrderData));
