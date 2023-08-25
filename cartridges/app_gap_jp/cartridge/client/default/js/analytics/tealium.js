@@ -27,6 +27,16 @@ function sliceAndConcatForQuickAdd(data, fit) {
     return pagename;
 }
 
+// Formats the page name for QuickAddStart
+function sliceAndConcatForQuickAddStart(data) {
+    var slice = data.split(":");
+    var pagename = "";
+    for (var i=0; i < slice.length; i++) {
+        pagename += i == slice.length-1 ? ("" + "QuickAddStart") : (slice[i] + ":");
+    }
+    return pagename;
+}
+
 // Formats the Refinement values
 function formatRefinementText(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
@@ -355,7 +365,7 @@ module.exports = {
     },
     // QuickAddStart
     QuickAddStart: function () {
-        $(document).on("utag:quickAddStart", function (e, product_id) {
+        $(document).on("utag:quickAddStart", function (e, product_Data) {
             var utagData = window.utag_data;
             if (typeof window.utag_data === "undefined") {
                 return;
@@ -382,10 +392,19 @@ module.exports = {
                 }
             }
 
-            window.utag.link({
+            var pageName = sliceAndConcatForQuickAddStart(utagData.page_name);
+            window.utag.view({
                 business_unit_id: utagData.business_unit_id,
-                event_name: "QuickAddStart",
-                product_id: product_id ? product_id : "",
+                event_name: "quickadd_start",
+                page_name : pageName,
+                page_type : "QuickAddStart",
+                product_category: utagData.category_name,
+                product_category_id: utagData.category_id,
+                product_brand: utagData.brand_code,
+                product_id: product_Data.pid ? product_Data.pid : "",
+                product_cc_id: product_Data.pid ? product_Data.pid : "",
+                product_name: product_Data.productName ? product_Data.productName : "",
+                product_size:"",
                 sfcc: utagData.sfcc
             });
         });
