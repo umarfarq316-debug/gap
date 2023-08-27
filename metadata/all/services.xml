@@ -3,26 +3,26 @@
 
     <service-credential service-credential-id="BlogLink.http.cred">
         <url/>
-        <user-id/>
-        <password/>
-    </service-credential>
-
-    <service-credential service-credential-id="BlogLinkOCAPI.cred">
-        <url/>
-        <user-id/>
-        <password/>
-    </service-credential>
-
-    <service-credential service-credential-id="BlogLinkOCAPIAuth.cred">
-        <url>https://account.demandware.com/dwsso/oauth2/access_token</url>
-        <user-id/>
-        <password/>
+        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
+        <password masked="true">********</password>
     </service-credential>
 
     <service-credential service-credential-id="BlogLinkJobExecution.cred">
         <url/>
-        <user-id/>
-        <password encrypted="true" encryption-type="common.export"></password>
+        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
+        <password masked="true">********</password>
+    </service-credential>
+
+    <service-credential service-credential-id="BlogLinkOCAPI.cred">
+        <url/>
+        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
+        <password masked="true">********</password>
+    </service-credential>
+
+    <service-credential service-credential-id="BlogLinkOCAPIAuth.cred">
+        <url>https://account.demandware.com/dwsso/oauth2/access_token</url>
+        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
+        <password masked="true">********</password>
     </service-credential>
 
     <service-credential service-credential-id="OSFLicenseManagerService.http.cred">
@@ -540,17 +540,32 @@
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix/>
-        <comm-log-enabled>false</comm-log-enabled>
+        <log-prefix>BlogLink</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>BlogLink.http.prof</profile-id>
         <credential-id>BlogLink.http.cred</credential-id>
+    </service>
+
+    <service service-id="BlogLinkJobExecution">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix/>
+        <log-prefix>BlogLinkJobExecution</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>BlogLinkJobExecution.prof</profile-id>
+        <credential-id>BlogLinkJobExecution.cred</credential-id>
     </service>
 
     <service service-id="BlogLinkOCAPI">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix/>
-        <comm-log-enabled>false</comm-log-enabled>
+        <log-prefix>BlogLinkOCAPI</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>true</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>BlogLinkOCAPI.prof</profile-id>
@@ -561,32 +576,12 @@
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix/>
-        <comm-log-enabled>false</comm-log-enabled>
+        <log-prefix>BlogLinkOCAPIAuth</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>true</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>BlogLinkOCAPI.prof</profile-id>
         <credential-id>BlogLinkOCAPIAuth.cred</credential-id>
-    </service>
-
-    <service service-id="BlogLinkJobExecution">
-        <service-type>HTTP</service-type>
-        <enabled>true</enabled>
-        <log-prefix/>
-        <comm-log-enabled>false</comm-log-enabled>
-        <force-prd-enabled>true</force-prd-enabled>
-        <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>BlogLinkJobExecution.prof</profile-id>
-        <credential-id>BlogLinkJobExecution.cred</credential-id>
-    </service>
-
-    <service service-id="OSFLicenseManagerService.http">
-        <service-type>HTTP</service-type>
-        <enabled>true</enabled>
-        <log-prefix/>
-        <comm-log-enabled>false</comm-log-enabled>
-        <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>OSFLicenseManagerService.http.prof</profile-id>
-        <credential-id>OSFLicenseManagerService.http.cred</credential-id>
     </service>
 
     <service service-id="OSFLicenseManagerActivationService.http">
