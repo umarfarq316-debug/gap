@@ -1,5 +1,328 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <library xmlns="http://www.demandware.com/xml/impex/library/2006-10-31">
+    <!-- Blog Link Folders -->
+
+    <folder folder-id="Blogs">
+        <display-name xml:lang="x-default">Blogs</display-name>
+        <description xml:lang="x-default">{"years":["2023"],"months":{"2023":["August"]}}</description>
+        <online-flag>true</online-flag>
+        <parent>root</parent>
+        <page-attributes/>
+        <refinement-definitions>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="BlogLinkArticleDateYear" system="false">
+                <display-name xml:lang="x-default">Year</display-name>
+                <sort-mode>value-count</sort-mode>
+                <sort-direction>descending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="BlogLinkArticleDateMonth" system="false">
+                <display-name xml:lang="x-default">Month</display-name>
+                <sort-mode>value-count</sort-mode>
+                <sort-direction>descending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="BlogLinkArticleLocale" system="false">
+                <display-name xml:lang="x-default">Locale</display-name>
+                <sort-mode>value-count</sort-mode>
+                <sort-direction>descending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="BlogLinkIsImported" system="false">
+                <display-name xml:lang="x-default">IsImported</display-name>
+                <sort-mode>value-count</sort-mode>
+                <sort-direction>descending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="BlogLinkIsLocal" system="false">
+                <display-name xml:lang="x-default">IsLocal</display-name>
+                <sort-mode>value-count</sort-mode>
+                <sort-direction>descending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="BlogLinkPostOnline" system="false">
+                <display-name xml:lang="x-default">IsOnline</display-name>
+                <sort-mode>value-count</sort-mode>
+                <sort-direction>descending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+            <refinement-definition type="attribute" bucket-type="none" attribute-id="name" system="true">
+                <display-name xml:lang="x-default">Name</display-name>
+                <sort-mode>value-name</sort-mode>
+                <sort-direction>ascending</sort-direction>
+                <cutoff-threshold>5</cutoff-threshold>
+            </refinement-definition>
+        </refinement-definitions>
+    </folder>
+
+    <folder folder-id="Gap-blog">
+        <display-name xml:lang="x-default">Gap-blog</display-name>
+        <description xml:lang="x-default">[{"categories":[{"id":"Gap-blog-c-test-category-2","displayName":"Test Category 2"},{"id":"Gap-blog-c-test-category-1","displayName":"Test Category 1"}],"id":"Gap-blog","name":"Gap-blog"}]</description>
+        <online-flag>true</online-flag>
+        <parent>Blogs</parent>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+        </custom-attributes>
+    </folder>
+
+    <folder folder-id="Gap-blog-c-test-category-1">
+        <display-name xml:lang="x-default">Test Category 1</display-name>
+        <display-name xml:lang="ja-JP">Test Category 1</display-name>
+        <online-flag>true</online-flag>
+        <template>content/categoryLandingPage.isml</template>
+        <parent>Gap-blog</parent>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Category 1</page-title>
+            <page-title xml:lang="ja-JP">Test Category 1</page-title>
+            <page-description xml:lang="x-default">Test Category 1</page-description>
+            <page-description xml:lang="ja-JP">Test Category 1 Description</page-description>
+            <page-keywords xml:lang="x-default">Test Category</page-keywords>
+            <page-keywords xml:lang="ja-JP">Catergory</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="isBlogLinkTag">false</custom-attribute>
+        </custom-attributes>
+    </folder>
+
+    <folder folder-id="Gap-blog-c-test-category-2">
+        <display-name xml:lang="x-default">Test Category 2</display-name>
+        <display-name xml:lang="ja-JP">Test Category 2</display-name>
+        <online-flag>true</online-flag>
+        <template>content/categoryLandingPage.isml</template>
+        <parent>Gap-blog</parent>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Category 2</page-title>
+            <page-title xml:lang="ja-JP">Test Category 2</page-title>
+            <page-description xml:lang="x-default">Test Category 2</page-description>
+            <page-description xml:lang="ja-JP">Test Category 2 Description</page-description>
+            <page-keywords xml:lang="x-default">Test Category</page-keywords>
+            <page-keywords xml:lang="ja-JP">Category</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="isBlogLinkTag">false</custom-attribute>
+        </custom-attributes>
+    </folder>
+
+    <folder folder-id="Gap-blog-t-test-tag-1">
+        <display-name xml:lang="x-default">Test Tag 1</display-name>
+        <display-name xml:lang="ja-JP">Test Tag 1</display-name>
+        <online-flag>true</online-flag>
+        <template>content/categoryLandingPage.isml</template>
+        <parent>Gap-blog</parent>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Tag 1</page-title>
+            <page-title xml:lang="ja-JP">Test Tag 1</page-title>
+            <page-description xml:lang="x-default">Test Tag 1</page-description>
+            <page-description xml:lang="ja-JP">Test Tag 1 Description</page-description>
+            <page-keywords xml:lang="x-default">Test Tag</page-keywords>
+            <page-keywords xml:lang="ja-JP">Tag</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="isBlogLinkTag">true</custom-attribute>
+        </custom-attributes>
+    </folder>
+
+    <folder folder-id="Gap-blog-t-test-tag-2">
+        <display-name xml:lang="x-default">Test Tag 2</display-name>
+        <display-name xml:lang="ja-JP">Test Tag 2</display-name>
+        <online-flag>true</online-flag>
+        <template>content/categoryLandingPage.isml</template>
+        <parent>Gap-blog</parent>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Tag 2</page-title>
+            <page-title xml:lang="ja-JP">Test Tag 2</page-title>
+            <page-description xml:lang="x-default">Test Tag 2</page-description>
+            <page-description xml:lang="ja-JP">Test Tag 2 Description</page-description>
+            <page-keywords xml:lang="x-default">Test Tag</page-keywords>
+            <page-keywords xml:lang="ja-JP">Tag</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="isBlogLinkTag">true</custom-attribute>
+        </custom-attributes>
+    </folder>
+
+
+    <content content-id="blog-article-blog-2">
+        <display-name xml:lang="x-default">Test Article 1</display-name>
+        <display-name xml:lang="ja-JP">Test Article 1</display-name>
+        <description xml:lang="x-default">Test Article 1</description>
+        <description xml:lang="ja-JP">test-article-1</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <template>content/content/blogPageContent.isml</template>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Article 1</page-title>
+            <page-title xml:lang="ja-JP">Test Article 1</page-title>
+            <page-description xml:lang="x-default">Test Article 1</page-description>
+            <page-description xml:lang="ja-JP">Test Article 1 Description</page-description>
+            <page-keywords xml:lang="ja-JP">Article, Test Article</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-27T19:25:17.284+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693164317284</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleLocale">ja-JP</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 1&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 1 Subtitle&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <folder-link folder-id="Gap-blog-t-test-tag-1"/>
+            <folder-link folder-id="Gap-blog-c-test-category-1"/>
+            <folder-link folder-id="Gap-blog-t-test-tag-2"/>
+            <folder-link folder-id="Gap-blog-c-test-category-2"/>
+        </folder-links>
+    </content>
+
+    <content content-id="blog-article-blog-3">
+        <display-name xml:lang="x-default">Test Article 2</display-name>
+        <display-name xml:lang="ja-JP">Test Article 2</display-name>
+        <description xml:lang="x-default">Test Article 2</description>
+        <description xml:lang="ja-JP">test-article-2</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <template>content/content/blogPageContent.isml</template>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Article 2</page-title>
+            <page-title xml:lang="ja-JP">Test Article 2</page-title>
+            <page-description xml:lang="x-default">Test Article 2</page-description>
+            <page-description xml:lang="ja-JP">Test Article 2 Description</page-description>
+            <page-keywords xml:lang="ja-JP">Article, Test Article, Test Article 2</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-27T19:10:58.201+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693163458201</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleLocale">default</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 2&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 2 subtitle&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <folder-link folder-id="Gap-blog-t-test-tag-2"/>
+            <folder-link folder-id="Gap-blog-c-test-category-2"/>
+        </folder-links>
+    </content>
+
+    <content content-id="blog-article-blog-4">
+        <display-name xml:lang="x-default">Test Article 4</display-name>
+        <display-name xml:lang="ja-JP">Test Article 4</display-name>
+        <description xml:lang="x-default">Test Article 4</description>
+        <description xml:lang="ja-JP">Test-Article-4</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <template>content/content/blogPageContent.isml</template>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Article 4</page-title>
+            <page-title xml:lang="ja-JP">Test Article 4</page-title>
+            <page-description xml:lang="x-default">Test Article 4</page-description>
+            <page-description xml:lang="ja-JP">Test Article 4</page-description>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-27T19:16:34.594+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693163794594</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleLocale">ja-JP</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 4&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 4&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <folder-link folder-id="Gap-blog-t-test-tag-2"/>
+            <folder-link folder-id="Gap-blog-c-test-category-1"/>
+        </folder-links>
+    </content>
+
+    <content content-id="blog-article-blog-5">
+        <display-name xml:lang="x-default">Test Article 3</display-name>
+        <display-name xml:lang="ja-JP">Test Article 3</display-name>
+        <description xml:lang="x-default">Test Article 3</description>
+        <description xml:lang="ja-JP">Test-Article-3</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <template>content/content/blogPageContent.isml</template>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Article 3</page-title>
+            <page-title xml:lang="ja-JP">Test Article 3</page-title>
+            <page-description xml:lang="x-default">Test Article 3</page-description>
+            <page-description xml:lang="ja-JP">Test Article 3</page-description>
+            <page-keywords xml:lang="ja-JP">Test Article 3</page-keywords>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-27T19:12:14.283+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693163534283</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleLocale">default</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 3&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Test Article 3&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <folder-link folder-id="Gap-blog-t-test-tag-1"/>
+            <folder-link folder-id="Gap-blog-c-test-category-2"/>
+        </folder-links>
+    </content>
+
+    <content content-id="blog-article-blog-6">
+        <display-name xml:lang="x-default">Test Article 5</display-name>
+        <description xml:lang="x-default">Test-Article-5</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <template>content/content/blogPageContent.isml</template>
+        <page-attributes>
+            <page-title xml:lang="x-default">Test Article 5</page-title>
+            <page-description xml:lang="x-default">Test Article 5</page-description>
+            <page-keywords xml:lang="x-default">Test Article</page-keywords>
+            <page-url xml:lang="x-default">test-category-2</page-url>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-27T19:27:58.923+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693164478923</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleLocale">default</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}#ikpe{padding:10px;}#iv5z{height:350px;}#icri{height:350px;width:615px;}&lt;/style&gt;&lt;div id="ikpe"&gt;Test Article 5&lt;/div&gt;&lt;iframe frameborder="0" id="iv5z" src="https://maps.google.com/maps?&amp;z=1&amp;t=q&amp;output=embed"&gt;&lt;/iframe&gt;&lt;video allowfullscreen="allowfullscreen" id="icri" src="img/video2.webm" controls="controls"&gt;&lt;/video&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <folder-link folder-id="Gap-blog-t-test-tag-1"/>
+            <folder-link folder-id="Gap-blog-t-test-tag-2"/>
+            <folder-link folder-id="Gap-blog-c-test-category-2"/>
+        </folder-links>
+    </content>
 
     <content content-id="01fc2b169ffc3a3ddaa670e239">
         <display-name xml:lang="x-default">Image And Text Component</display-name>
@@ -2620,5 +2943,5 @@
         <online-flag>true</online-flag>
         <page-attributes/>
     </content>
-
+    <!-- Blog Link Content Assets -->
 </library>
