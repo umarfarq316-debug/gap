@@ -539,7 +539,6 @@
     <service service-id="BlogLink.http.get">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
-        <log-prefix/>
         <log-prefix>BlogLink</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
@@ -551,7 +550,6 @@
     <service service-id="BlogLinkJobExecution">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
-        <log-prefix/>
         <log-prefix>BlogLinkJobExecution</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>true</force-prd-enabled>
@@ -563,7 +561,6 @@
     <service service-id="BlogLinkOCAPI">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
-        <log-prefix/>
         <log-prefix>BlogLinkOCAPI</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>true</force-prd-enabled>
@@ -575,7 +572,6 @@
     <service service-id="BlogLinkOCAPIAuth">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
-        <log-prefix/>
         <log-prefix>BlogLinkOCAPIAuth</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>true</force-prd-enabled>
