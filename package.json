@@ -23,8 +23,8 @@
         "fix:isml": "isml-linter --autofix"
     },
     "cartridges": [
-        "int_bloglink_sfra",
-        "app_gap_jp"
+        "app_gap_jp",
+        "int_bloglink_sfra"
     ],
     "aliasJS": {
         "base": "cartridges/app_storefront_base/cartridge/client/default/js",
