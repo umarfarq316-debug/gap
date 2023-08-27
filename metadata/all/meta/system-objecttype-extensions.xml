@@ -1424,6 +1424,7 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <!-- Blog Link -->
             <attribute-definition attribute-id="BlogLinkArticleDateInMilliseconds">
                 <display-name xml:lang="x-default">Article Date In Milliseconds</display-name>
                 <description xml:lang="x-default">Article creation date in milliseconds. This allows the sorting of newest to oldest and vice versa.</description>
@@ -1551,6 +1552,15 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="BlogLinkPDPageID">
+                <display-name xml:lang="en-US">Bloglink Page Designer Page ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Standard">
@@ -1630,6 +1640,7 @@
                 <attribute attribute-id="BlogLinkIsImported"/>
                 <attribute attribute-id="BlogLinkIsLocal"/>
                 <attribute attribute-id="BlogLinkPostOnline"/>
+                <attribute attribute-id="BlogLinkPDPageID"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -2046,6 +2057,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <!-- Blog Link -->
+            <attribute-definition attribute-id="BlogLinkPdFolderId">
+                <display-name xml:lang="x-default">BlogLink Page Designer Folder ID</display-name>
+                <type>string</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="isBlogLinkTag">
                 <display-name xml:lang="x-default">Is BlogLink Tag</display-name>
                 <description xml:lang="x-default">Marks the current folder as a blogLink tag</description>
@@ -2097,6 +2116,7 @@
             </attribute-group>
             <attribute-group group-id="BlogLink">
                 <display-name xml:lang="x-default">BlogLink</display-name>
+                <attribute attribute-id="BlogLinkPdFolderId"/>
                 <attribute attribute-id="isBlogLinkTag"/>
                 <attribute attribute-id="BlogLinkIsImported"/>
                 <attribute attribute-id="BlogLinkIsLocal"/>
@@ -7305,6 +7325,7 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+             <!-- Blog Link -->
             <attribute-definition attribute-id="BlogLinkEnableProduct">
                 <display-name xml:lang="x-default">Enable BlogLink</display-name>
                 <description xml:lang="x-default">Enable BlogLink</description>
@@ -7497,13 +7518,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
                 <default-value>articleTile1</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="BlogLinkImportLibraryId">
-                <display-name xml:lang="x-default">Shared Library ID</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="BlogLinkLocalBlogName">
                 <display-name xml:lang="x-default">Local Blog Name</display-name>
@@ -7846,7 +7860,6 @@
                 <attribute attribute-id="BlogLinkUrlDisplay"/>
                 <attribute attribute-id="BlogLinkPopulateArticlePageUrl"/>
                 <attribute attribute-id="BlogLinkPopulateCategoryPageUrl"/>
-                <attribute attribute-id="BlogLinkImportLibraryId"/>
                 <attribute attribute-id="BlogLinkLocalBlogName"/>
                 <attribute attribute-id="BlogLinkPaginationArticle"/>
                 <attribute attribute-id="BlogLinkPaginationCategory"/>
