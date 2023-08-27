@@ -138,7 +138,7 @@
 td {
     padding-bottom: rem-calc(20);
 
-    input[type="text"] {
+    input[type='text'] {
         @include input;
 
         margin-right: rem-calc(24);
@@ -164,10 +164,10 @@ td {
     flex-direction: column;
     margin-right: rem-calc(30);
 
-    input[type="text"],
-    input[type="url"],
-    input[type="number"],
-    input[type="password"],
+    input[type='text'],
+    input[type='url'],
+    input[type='number'],
+    input[type='password'],
     select {
         @include input;
 
@@ -207,7 +207,7 @@ td {
 
 .form-control-label {
     &::after {
-        content: "*";
+        content: '*';
         color: $red;
     }
 }

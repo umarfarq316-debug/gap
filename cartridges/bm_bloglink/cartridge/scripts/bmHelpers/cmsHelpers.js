@@ -1,8 +1,8 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
-
 
 const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
 const Logger = require('dw/system/Logger');
@@ -17,7 +17,7 @@ function getResourcesJSON() {
     const Site = require('dw/system/Site');
     const allowedLocales = Site.getCurrent().getAllowedLocales();
     let locale = {};
-    for (let index = 0; index < allowedLocales.length; index++) {
+    for (let index = 0; index < allowedLocales.length; index += 1) {
         let lc = allowedLocales[index];
         locale[lc] = Locale.getLocale(lc).displayName + '-' + lc;
     }
@@ -354,7 +354,7 @@ function searchFolders(isTag) {
         if (searchedFolders.folder.length < searchedFolders.total) {
             response.loadMore = true;
         }
-        for (let i = 0; i < searchedFolders.folder.length; i++) {
+        for (let i = 0; i < searchedFolders.folder.length; i += 1) {
             let folderModelHit = new FolderModel(searchedFolders.folder[i]);
             let folder = ContentMgr.getFolder(folderModelHit.id);
 
@@ -418,7 +418,7 @@ function searchArticles() {
             response.loadMore = true;
         }
         let activeArticlesTotal = 0;
-        for (let i = 0; i < searchedArticles.hits.length; i++) {
+        for (let i = 0; i < searchedArticles.hits.length; i += 1) {
             let articleModelHit = new ArticleModel(searchedArticles.hits[i]);
             let folders = articleModelHit.getFolders();
 
@@ -450,7 +450,6 @@ function hasValidLicense() {
         return false;
     }
 }
-
 
 /**
  * Create page-url element for a cms post.

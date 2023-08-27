@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -130,7 +131,7 @@ function PDArticleModel(Article) {
         this.classificationCategory.url = URLUtils.abs('Search-ShowContent', 'fdid', Article.folders[0].ID).toString();
     }
     if (!empty(Article.folders)) {
-        for (let i = 0; i < Article.folders.length; i++) {
+        for (let i = 0; i < Article.folders.length; i += 1) {
             let folder = Article.folders[i];
             let folderObject = {
                 id: folder.ID,

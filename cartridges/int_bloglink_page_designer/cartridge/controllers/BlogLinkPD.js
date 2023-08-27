@@ -5,6 +5,7 @@
  * Controller for managing the gathering and display of wordpress articles on page
  * @module controllers/BlogLink
  */
+
 'use strict';
 
 /* Script Modules */

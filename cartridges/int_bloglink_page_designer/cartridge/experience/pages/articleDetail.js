@@ -5,7 +5,6 @@ const HashMap = require('dw/util/HashMap');
 const PageRenderHelper = require('*/cartridge/experience/utilities/PageRenderHelper.js');
 const ContentMgr = require('dw/content/ContentMgr');
 
-
 /**
  * Renders the page
  * @param {dw.experience.PageScriptContext} context The page script context object.

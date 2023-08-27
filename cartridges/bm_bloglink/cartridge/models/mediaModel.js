@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -30,7 +31,7 @@ MediaModel.prototype.getLibraryImages = function () {
         return lhs.lastModified() < rhs.lastModified() ? 1 : -1;
     });
     let images = [];
-    for (let i = 0; i < files.length; i++) {
+    for (let i = 0; i < files.length; i += 1) {
         let image = files[i];
         let value = 'images/bloglink/' + image.name;
         let src = URLUtils.httpsStatic(URLUtils.CONTEXT_LIBRARY, this.library, value);

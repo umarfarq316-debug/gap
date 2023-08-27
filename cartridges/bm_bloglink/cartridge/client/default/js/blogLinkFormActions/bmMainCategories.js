@@ -34,7 +34,7 @@ function handleMainCategoriesUpdate() {
     const mainCategoriesFormInput = $('.js-main-categories__form--input');
     const mainCategoriesData = [];
     const input = $('.js-main-categories__element--input');
-    for (let i = 0; i < input.length; i++) {
+    for (let i = 0; i < input.length; i += 1) {
         mainCategoriesData.push(input[i].value);
     }
     mainCategoriesFormInput.val(JSON.stringify(mainCategoriesData));
@@ -93,7 +93,7 @@ function handleAddMainCategories() {
     $('.js-add-main-category').on('click', function () {
         const inputsValue = $('.js-main-categories__input--input');
 
-        for (let i = 0; i < inputsValue.length; i++) {
+        for (let i = 0; i < inputsValue.length; i += 1) {
             addNewInput(inputsValue[i].value);
             inputsValue[i].value = '';
         }

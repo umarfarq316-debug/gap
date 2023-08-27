@@ -33,7 +33,7 @@ function handlePopularArticleUpdate() {
     const popularArticleFormInput = $('.js-popular-article__form--input');
     let popularArticleData = [];
     const input = $('.js-popular-article__element--input');
-    for (let i = 0; i < input.length; i++) {
+    for (let i = 0; i < input.length; i += 1) {
         popularArticleData.push(input[i].value);
     }
     popularArticleFormInput.val(JSON.stringify(popularArticleData));
@@ -80,10 +80,10 @@ function handleAddPopularPost() {
     $('.js-add-popular-article').on('click', function () {
         let inputsValue = $('.js-popular-article__input--input');
 
-        for (let i = 0; i < inputsValue.length; i++) {
+        for (let i = 0; i < inputsValue.length; i += 1) {
             let isAdded = addNewInput(inputsValue[i].value);
             if (isAdded) {
-            inputsValue[i].value = '';
+                inputsValue[i].value = '';
             }
         }
 

@@ -20,8 +20,12 @@ let articlesModel = {
         mutateState.articles = payload;
     }),
     loadServerArticles: thunk(async (actions, payload) => {
-        let { start = 1, size = null, q = '', sort = null, count = null } = payload;
-        let res = await getRequest(api?.articleSearch, { start, size, q, sort, count });
+        let {
+            start = 1, size = null, q = '', sort = null, count = null
+        } = payload;
+        let res = await getRequest(api?.articleSearch, {
+            start, size, q, sort, count
+        });
         let { success, data } = res;
         if (success) {
             actions.loadArticles(data.articles.length ? data.articles : []);

@@ -45,14 +45,13 @@ function validateSubmit() {
  * @description Initialize
  * @returns {void}
  */
- function init() {
+function init() {
     validateSubmit();
     $(document).ready(function () {
         $('textarea').each(function () {
             $(this).val($(this).val().trim());
-        }
-    );
-});
+        });
+    });
 }
 
 module.exports = {

@@ -101,15 +101,15 @@ function parseAndCleanFile() {
 function unserialize(dataWP) {
     const utf8Overhead = function (str) {
         let s = str.length;
-        for (let i = str.length - 1; i >= 0; i--) {
+        for (let i = str.length - 1; i >= 0; i -= 1) {
             let code = str.charCodeAt(i);
             if (code > 0x7f && code <= 0x7ff) {
-                s++;
+                s += 1;
             } else if (code > 0x7ff && code <= 0xffff) {
                 s += 2;
             }
             if (code >= 0xDC00 && code <= 0xDFFF) {
-                i--;
+                i -= 1;
             }
         }
         return s - 1;
@@ -134,7 +134,7 @@ function unserialize(dataWP) {
         let chr;
         let buf = [];
         let loopLength = length;
-        for (i = 0; i < loopLength; i++) {
+        for (i = 0; i < loopLength; i += 1) {
             chr = data.slice(offset + (i - 1), offset + i);
             buf.push(chr);
             loopLength -= utf8Overhead(chr);
@@ -229,7 +229,7 @@ function unserialize(dataWP) {
                 dataoffset += chrs + 2;
                 length = parseInt(keys, 10);
                 contig = true;
-                for (i = 0; i < length; i++) {
+                for (i = 0; i < length; i += 1) {
                     kprops = unserializer(data, dataoffset);
                     kchrs = kprops[1];
                     key = kprops[2];
@@ -245,7 +245,7 @@ function unserialize(dataWP) {
                 }
                 if (contig) {
                     array = new Array(length);
-                    for (i = 0; i < length; i++) {
+                    for (i = 0; i < length; i += 1) {
                         array[i] = readdata[i];
                     }
                     readdata = array;
@@ -357,7 +357,7 @@ function apiV2GetObjects(feedUrl) {
     let tempObjects = JSON.parse(result.object.text);
     objects.add(tempObjects);
     if (totalPages > 1) {
-        for (let pageIndex = 2; totalPages >= pageIndex; pageIndex++) {
+        for (let pageIndex = 2; totalPages >= pageIndex; pageIndex += 1) {
             let parameters = [{
                 name: 'page',
                 value: pageIndex
@@ -531,14 +531,14 @@ function apiV2GetPosts(feedElement) {
         }
 
         post.postMeta = postMeta;
-        for (let catindex = 0; catindex < postObject.categories.length; catindex++) {
+        for (let catindex = 0; catindex < postObject.categories.length; catindex += 1) {
             let catId = 'c' + postObject.categories[catindex];
             let category = catObjects.get(catId);
             if (!empty(category)) {
                 post.categories.push(category);
             }
         }
-        for (let tagIndex = 0; tagIndex < postObject.tags.length; tagIndex++) {
+        for (let tagIndex = 0; tagIndex < postObject.tags.length; tagIndex += 1) {
             let tagId = 't' + postObject.tags[tagIndex];
             let tag = tagObjects.get(tagId);
             if (!empty(tag)) {
@@ -585,7 +585,7 @@ function apiV1GetPosts(feedElement) {
             result = BlogLinkServices.wpServiceCall(feedUrl, headers, parameters, false);
             finalJson = JSON.parse(result.object.text);
         }
-        for (let index = 0; index < finalJson.posts.length; index++) {
+        for (let index = 0; index < finalJson.posts.length; index += 1) {
             let post = finalJson.posts[index];
             let postMeta = {};
             let postProducts = post.custom_fields.products;
@@ -705,7 +705,7 @@ function parseItemObject(itemObj, feedUrl, readyTag, readyCategory) {
     let categoryTitle = '';
     let isTag = false;
 
-    for (let catIndex = 0; catIndex < cats.length(); catIndex++) {
+    for (let catIndex = 0; catIndex < cats.length(); catIndex += 1) {
         const cat = cats[catIndex];
         categoryTitle = cat.toString();
 
@@ -853,7 +853,6 @@ function getPostsRSS(feedElement) {
     }
     return readyPosts;
 }
-
 
 /**
  * Writes page-attributes element for xml representation of WordPress category/tag
@@ -1048,7 +1047,7 @@ function getNewArchiveMenu() {
     };
 
     // loop through all content assets and store the months and years in arrays
-    for (let i = 0; i < onlineContent.length; i++) {
+    for (let i = 0; i < onlineContent.length; i += 1) {
         contentAsset = onlineContent[i];
         year = contentAsset.custom.BlogLinkArticleDateYear;
         month = parseInt(contentAsset.custom.BlogLinkArticleDateMonth, 10);
@@ -1068,11 +1067,11 @@ function getNewArchiveMenu() {
     archiveMenu.years.sort(BlogHelper.sortingFunction);
 
     // sort the months in descending order
-    for (let j = 0; j < archiveMenu.years.length; j++) {
+    for (let j = 0; j < archiveMenu.years.length; j += 1) {
         year = archiveMenu.years[j];
         archiveMenu.months[year].sort(BlogHelper.sortingFunction);
 
-        for (let key = 0; key < archiveMenu.months[year].length; key++) {
+        for (let key = 0; key < archiveMenu.months[year].length; key += 1) {
             archiveMenu.months[year][key] = BlogHelper.static.months[archiveMenu.months[year][key]];
         }
     }
@@ -1093,7 +1092,7 @@ function getNewMainMenu(feedID) {
         let categories = [];
 
         if (!empty(parentFolder)) {
-            for (let j = 0; j < parentFolder.onlineSubFolders.length; j++) {
+            for (let j = 0; j < parentFolder.onlineSubFolders.length; j += 1) {
                 subFolder = parentFolder.onlineSubFolders[j];
 
                 if (empty(subFolder.custom.isBlogLinkTag) || !subFolder.custom.isBlogLinkTag) {
@@ -1262,12 +1261,12 @@ function generateContentId(useTitleAsContentId, articleLink, defaultContentId) {
 function writeLinks(feedName, linkOnwerElements, iterationCount, xsw, folderTypeIdStringFragment) {
     let iterationCountParam = iterationCount;
     if (!empty(linkOnwerElements)) {
-        for (let i = 0; i < linkOnwerElements.length; i++) {
+        for (let i = 0; i < linkOnwerElements.length; i += 1) {
             let linkElement = linkOnwerElements[i];
             let title = linkElement.title.toString().toLowerCase();
             xsw.writeEmptyElement(iterationCountParam === 0 ? 'classification-link' : 'folder-link');
             xsw.writeAttribute('folder-id', feedName + folderTypeIdStringFragment + title);
-            iterationCountParam++;
+            iterationCountParam += 1;
         }
     }
 
@@ -1306,7 +1305,7 @@ function processTags(post, postInfo, folderID, populateCategoryPageUrl, readyTag
     try {
         const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
         if (!empty(post.tags)) {
-            for (let k = 0; k < post.tags.length; k++) {
+            for (let k = 0; k < post.tags.length; k += 1) {
                 const tag = post.tags[k];
                 const tagSlug = tag.title.toString().toLowerCase();
                 if (readyTag.indexOf(tagSlug) === -1) {
@@ -1351,7 +1350,7 @@ function processPosts(posts, postInfo, folderID, populateCategoryPageUrl, readyC
         const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
         for (let post of posts) {
             if (!empty(post.categories)) {
-                for (let j = 0; j < post.categories.length; j++) {
+                for (let j = 0; j < post.categories.length; j += 1) {
                     let category = post.categories[j];
                     let categorySlug = category.title.toString().toLowerCase();
                     if (readyCategory.indexOf(categorySlug) === -1) {
@@ -1451,7 +1450,7 @@ function writePostXml(posts, postInfo) {
             writeFolderInfo(xsw, folderInfo, folderInfoConditions);
             processPosts(posts, postInfo, folderID, populateCategoryPageUrl, readyCategory, readyTag, xsw);
 
-            for (i = 0; i < posts.length; i++) {
+            for (i = 0; i < posts.length; i += 1) {
                 post = posts[i];
                 let patternDate = 'yyyy-MM-dd HH:mm:ss';
                 let calendar = new Calendar();
@@ -1627,7 +1626,6 @@ function writePostXml(posts, postInfo) {
                 xsw.writeCharacters(1);
                 xsw.writeEndElement();
 
-
                 xsw.writeEndElement();
                 if (!empty(post.categories) || !empty(post.tags)) {
                     xsw.writeStartElement('folder-links');
@@ -1736,7 +1734,7 @@ function writeFoldersWithCache(path) {
         writeFolderInfo(xsw, folderInfo, folderInfoConditions);
 
         if (feedsFolders.length) {
-            for (let i = 0; i < feedsFolders.length; i++) {
+            for (let i = 0; i < feedsFolders.length; i += 1) {
                 folderInfo = {
                     id: feedsFolders[i].ID,
                     name: feedsFolders[i].displayName,

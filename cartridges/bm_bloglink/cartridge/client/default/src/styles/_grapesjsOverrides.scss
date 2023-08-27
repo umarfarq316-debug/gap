@@ -416,11 +416,11 @@
         flex-direction: column;
         justify-content: center;
 
-        input[type="radio"] {
+        input[type='radio'] {
             display: none;
         }
 
-        [type=radio] + label {
+        [type='radio'] + label {
             margin: auto;
         }
     }

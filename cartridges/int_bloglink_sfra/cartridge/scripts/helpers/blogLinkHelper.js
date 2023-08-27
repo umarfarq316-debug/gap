@@ -62,7 +62,7 @@ function ucFirst(stringValue) {
  */
 function checkInArray(value, searchArray, key) {
     try {
-        for (let i = 0; i < searchArray.length; i++) {
+        for (let i = 0; i < searchArray.length; i += 1) {
             if (searchArray[i][key] === value) {
                 return true;
             }
@@ -104,7 +104,7 @@ function getBlogFeeds() {
     function fillActiveFolderArray() {
         try {
             if (!empty(wpUrlsJson)) {
-                for (let i = 0; i < wpUrlsJson.length; i++) {
+                for (let i = 0; i < wpUrlsJson.length; i += 1) {
                     let wpUrl = wpUrlsJson[i];
                     let currentFeed = JSON.parse(wpUrl);
                     let name = currentFeed.name.toLowerCase();
@@ -133,7 +133,7 @@ function getBlogFeeds() {
     function ifSameName(folderIdMl) {
         let isSameName = false;
         try {
-            for (let j = 0; j < folderIdArray.length; j++) {
+            for (let j = 0; j < folderIdArray.length; j += 1) {
                 if (folderIdArray[j] === folderIdMl) {
                     isSameName = true;
                     break;
@@ -177,7 +177,7 @@ function getBlogFeeds() {
     function mlUrlJsonHandler() {
         try {
             if (!empty(mlUrlsJson)) {
-                for (let k = 0; k < mlUrlsJson.length; k++) {
+                for (let k = 0; k < mlUrlsJson.length; k += 1) {
                     let mlUrl = mlUrlsJson[k];
                     let currentFeedMl = JSON.parse(mlUrl);
 
@@ -231,7 +231,7 @@ function getWpContentAssets(ignoreSearchParams) {
     let searchParams = {};
     if (!empty(params) && !ignoreSearchParams) {
         let parameterNames = params.parameterNames;
-        for (let i = 0; i < parameterNames.length; i++) {
+        for (let i = 0; i < parameterNames.length; i += 1) {
             let paramName = parameterNames[i];
             let param = params[paramName];
             searchParams[paramName] = param.value;
@@ -304,7 +304,7 @@ function articleGridContent(parameters) {
     }
     let sortOptions = [];
 
-    for (let index = 0; index < staticText.sortOptions.length; index++) {
+    for (let index = 0; index < staticText.sortOptions.length; index += 1) {
         let sortOption = staticText.sortOptions[index];
         let urlForFolder = URLUtils.abs('BlogLinkPD-LoadArticles', 'fdid', parameters.folderId, 'start', 0, 'size', parameters.start + parameters.size, 'srule', sortOption);
         sortOptions.push({
@@ -348,7 +348,7 @@ function getMainCategories() {
     }
     try {
         if (!empty(mainCategories) && mainCategories.length > 0) {
-            for (let i = 0; i < mainCategories.length; i++) {
+            for (let i = 0; i < mainCategories.length; i += 1) {
                 // Limit the results to no more than four categories.
                 if (categories.length === 4) {
                     break;
@@ -425,7 +425,7 @@ function archiveArticles(articles) {
     let month = null;
 
     try {
-        for (let i = 0; i < articles.length; i++) {
+        for (let i = 0; i < articles.length; i += 1) {
             contentAsset = articles[i];
             year = contentAsset.custom.BlogLinkArticleDateYear;
             month = staticText.months[parseInt(contentAsset.custom.BlogLinkArticleDateMonth, 10)];
@@ -445,7 +445,6 @@ function archiveArticles(articles) {
     return archive;
 }
 
-
 /**
 * Add the latest content assets to the array
 * @param {Object} options - options object containing article count, start from and excluded article
@@ -457,14 +456,14 @@ function archiveArticles(articles) {
 function addLatestContentAssets(options, onlineContent, contentAsset, latestArticles, excludedArticleID) {
     // add the latest content assets to the array
     try {
-        for (let j = options.startFrom; j < options.articleCount; j++) {
+        for (let j = options.startFrom; j < options.articleCount; j += 1) {
             if (j < onlineContent.length) {
                 contentAsset = onlineContent[j];
                 if (contentAsset.ID !== options.excludedArticle && !excludedArticleID.indexOf(contentAsset.ID) > -1) {
                     latestArticles.content.push(contentAsset);
                     excludedArticleID += contentAsset.ID;
                 } else {
-                    options.articleCount++;
+                    options.articleCount += 1;
                 }
             }
         }
@@ -485,7 +484,7 @@ function checkRestOfTheAssets(options, onlineContent, length, latestArticles, ex
     // check if there are any more content assets left
     try {
         if (options.articleCount <= length) {
-            for (let k = options.articleCount; k < length; k++) {
+            for (let k = options.articleCount; k < length; k += 1) {
                 if (Object.prototype.hasOwnProperty.call(onlineContent, k) && onlineContent[k].ID !== options.excludedArticle && !excludedArticleID.indexOf(onlineContent[k].ID) > -1) {
                     latestArticles.loadMore = true;
                     break;
@@ -584,7 +583,7 @@ function getFeaturedArticle(excludedArticleID) {
 * @param {Array} cmsCategories - the array of categories
 */
 function pushCmsCategories(parentFolder, cmsCategories) {
-    for (let j = 0; j < parentFolder.subFolders.length; j++) {
+    for (let j = 0; j < parentFolder.subFolders.length; j += 1) {
         let subFolder = parentFolder.subFolders[j];
         if (empty(subFolder.custom.isBlogLinkTag) || !subFolder.custom.isBlogLinkTag) {
             let category = {
@@ -613,7 +612,7 @@ function pushSiteCategories(parentFolder, categoriesSites, localFolderID, cmsCat
         categoriesSites.push(cmsFolderDescription);
     } else {
         let folderDescription = JSON.parse(parentFolder.description) || [];
-        for (let j = 0; j < folderDescription.length; j++) {
+        for (let j = 0; j < folderDescription.length; j += 1) {
             categoriesSites.push(folderDescription[j]);
         }
     }
@@ -640,7 +639,7 @@ function getCategories() {
             let folderId;
             let parentFolder;
 
-            for (let i = 0; i < activeBlogFolders.length; i++) {
+            for (let i = 0; i < activeBlogFolders.length; i += 1) {
                 folderId = activeBlogFolders[i];
                 parentFolder = ContentMgr.getFolder(folderId);
                 if (!empty(parentFolder)) {
@@ -677,7 +676,7 @@ function getPopularPosts(preferences) {
 
     // retrieve the specified number of popular posts
     try {
-        for (let i = 0; i < popularPostCount; i++) {
+        for (let i = 0; i < popularPostCount; i += 1) {
             contentAsset = ContentMgr.getContent(definedPopularPosts[i]);
             if (!empty(contentAsset) && !empty(contentAsset.name)) {
                 if (contentAsset.custom.BlogLinkPostOnline === 1) {
@@ -716,7 +715,7 @@ function getSortOptions(action) {
     const searchPhrase = Object.prototype.hasOwnProperty.call(params, 'q') && params.q !== null ? params.q.value : '';
 
     try {
-        for (let index = 0; index < staticText.sortOptions.length; index++) {
+        for (let index = 0; index < staticText.sortOptions.length; index += 1) {
             let sortOption = staticText.sortOptions[index];
             let urlForFolder = fdid ? ContentSearchModel.urlForFolder('BlogLink-Category', fdid) : URLUtils.url(action);
             urlForFolder.append('srule', sortOption);
@@ -744,7 +743,7 @@ function getArticleTagIds(article) {
     let tags = [];
 
     try {
-        for (let i = 0; i < article.folders.length; i++) {
+        for (let i = 0; i < article.folders.length; i += 1) {
             let folder = article.folders[i];
             if (folder.custom.isBlogLinkTag !== null) {
                 tags.push(folder.ID);
@@ -797,7 +796,7 @@ function getRelatedPosts(articleId) {
     const contentAssets = getWpContentAssets(false);
 
     try {
-        for (let i = 0; i < contentAssets.length; i++) {
+        for (let i = 0; i < contentAssets.length; i += 1) {
             let contentAsset = contentAssets[i];
             if (contentAsset.ID !== articleId) {
                 intersectPercentage = calculateIntersectPercentage(currentArticleTags, getArticleTagIds(contentAsset));
@@ -821,7 +820,7 @@ function getRelatedPosts(articleId) {
         relatedPostCount = articles.length;
     }
 
-    for (let j = 0; j < relatedPostCount; j++) {
+    for (let j = 0; j < relatedPostCount; j += 1) {
         relatedPosts.push(articles[j].contentAsset);
     }
 
@@ -887,7 +886,7 @@ function getArticlesProducts(article) {
     }
 
     try {
-        for (let productIndex = 0; productIndex < productIds.length; productIndex++) {
+        for (let productIndex = 0; productIndex < productIds.length; productIndex += 1) {
             let productId = productIds[productIndex].productid;
             let product = ProductMgr.getProduct(productId);
             if (!empty(product) && product.isAssignedToSiteCatalog()) {
@@ -922,13 +921,13 @@ function getArticlesProducts(article) {
 * @param {Array} articleTags - array of article tags
 */
 function getPageDescriptionAndKeywords(contentArr, checkOnline, pageDescription, pageKeywords, articleTags) {
-    for (let i = 0; i < contentArr.length; i++) {
+    for (let i = 0; i < contentArr.length; i += 1) {
         let contentAsset = contentArr[i];
         if (!checkOnline || contentAsset.custom.BlogLinkPostOnline === 1) {
             pageDescription.push(contentAsset.name);
             articleTags = getArticleTagIds(contentAsset);
 
-            for (let j = 0; j < articleTags.length; j++) {
+            for (let j = 0; j < articleTags.length; j += 1) {
                 let articleTag = articleTags[j];
                 pageKeywords.push(articleTag);
             }

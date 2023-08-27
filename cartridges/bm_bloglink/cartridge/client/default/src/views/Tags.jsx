@@ -22,7 +22,9 @@ import {
 import { useStoreState, useStoreActions } from 'easy-peasy';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
-import { getGlobalUrls, fetchRequest, getRequest, getGlobalResources, getGlobalSettings } from '../helpers';
+import {
+    getGlobalUrls, fetchRequest, getRequest, getGlobalResources, getGlobalSettings
+} from '../helpers';
 import style from './Tags.module.scss';
 import Resource from '../helpers/resources';
 
@@ -68,7 +70,9 @@ function Tags() {
     useEffect(() => {
         setLoadingTags(true);
         setLocales(getGlobalResources().locale);
-        loadTags({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: folderLoadCount }).then(() => {
+        loadTags({
+            start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: folderLoadCount
+        }).then(() => {
             setLoadingTags(false);
         });
     }, [pageSize, searchQuery, sortQuery, folderLoadCount]);
@@ -79,7 +83,7 @@ function Tags() {
             message: Resource.msg('required', 'form', null)
         },
         {
-            pattern: new RegExp(/^[^<>/]*$/),
+            pattern: /^[^<>/]*$/,
             message: Resource.msg('errorSpecialCharacters', 'global', null)
         }
     ];

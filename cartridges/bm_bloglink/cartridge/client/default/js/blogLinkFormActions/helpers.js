@@ -24,7 +24,7 @@ function parseInputData(formInput, isParse, addNewInput) {
                 feedData = tempArray;
             }
 
-            for (let i = 0; i < feedData.length; i++) {
+            for (let i = 0; i < feedData.length; i += 1) {
                 let inputObj = isParse ? JSON.parse(feedData[i]) : feedData[i];
                 addNewInput(inputObj);
             }

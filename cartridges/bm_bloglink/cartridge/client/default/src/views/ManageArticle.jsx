@@ -28,7 +28,9 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import WebBuilder, { editor, getContent } from '../components/WebBuilder.jsx';
 import { useStoreActions, useStoreState } from 'easy-peasy';
-import { getGlobalUrls, fetchRequest, getRequest, getGlobalResources } from '../helpers';
+import {
+    getGlobalUrls, fetchRequest, getRequest, getGlobalResources
+} from '../helpers';
 import styles from './ManageArticle.module.scss';
 import Resource from '../helpers/resources';
 import FeaturedMedia from '../components/FeaturedMedia.jsx';
@@ -85,13 +87,16 @@ function ManageArticle() {
     const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
     const [newLocale, setNewLocale] = useState();
 
-
     useEffect(() => {
         setLoading(true);
         setLocales(getGlobalResources().locale);
         Promise.all([
-            loadCategories({ start: 1, size: null, q: '', sort: 'date-recent' }),
-            loadTags({ start: 1, size: null, q: '', sort: 'date-recent' }),
+            loadCategories({
+                start: 1, size: null, q: '', sort: 'date-recent'
+            }),
+            loadTags({
+                start: 1, size: null, q: '', sort: 'date-recent'
+            }),
             loadMedia()
         ]).then(()=> {
             setLoading(false);
@@ -114,15 +119,14 @@ function ManageArticle() {
     };
 
     const renderProductSuggetions = productOptions.length && productOptions.map(product => ({
-            value: product.id,
-            label: (
-                <div onClick={() => handleSuggestionClick(product.ID)}>
-                    <img src={product.image} alt={product.name} width="100" className={styles.suggestions__image} />
-                    <h3 className={styles.suggestions__headline}> {product.name} </h3>
-                </div>
-            )
-        })
-    );
+        value: product.id,
+        label: (
+            <div onClick={() => handleSuggestionClick(product.ID)}>
+                <img src={product.image} alt={product.name} width="100" className={styles.suggestions__image} />
+                <h3 className={styles.suggestions__headline}> {product.name} </h3>
+            </div>
+        )
+    }));
 
     const rules = [
         {
@@ -130,7 +134,7 @@ function ManageArticle() {
             message: Resource.msg('required', 'form', null)
         },
         {
-            pattern: new RegExp(/^[^<>/]*$/),
+            pattern: /^[^<>/]*$/,
             message: Resource.msg('errorSpecialCharacters', 'global', null)
         }
     ];
@@ -285,13 +289,13 @@ function ManageArticle() {
     };
 
     const filterFolders = (mainArr, secondaryArr) => {
-        const arrAdd = mainArr.map(mainFolder => secondaryArr.some(secondaryFolder => mainFolder.id === secondaryFolder) ?
-                     mainFolder : { id: mainFolder.id, remove: true });
+        const arrAdd = mainArr.map(mainFolder => secondaryArr.some(secondaryFolder => mainFolder.id === secondaryFolder)
+            ? mainFolder : { id: mainFolder.id, remove: true });
         const arrRemove = [];
         secondaryArr.forEach(secondaryFolder => {
-          if (!arrAdd.some(mainFolder => secondaryFolder === mainFolder.id)) {
-            arrRemove.push({ id: secondaryFolder, add: true });
-          }
+            if (!arrAdd.some(mainFolder => secondaryFolder === mainFolder.id)) {
+                arrRemove.push({ id: secondaryFolder, add: true });
+            }
         });
 
         return [...arrAdd, ...arrRemove];
@@ -333,7 +337,7 @@ function ManageArticle() {
         }
         const { value } = e.target;
         setArticleName(value);
-       if (changeSEOTitle) {
+        if (changeSEOTitle) {
             setSeoTitle(value);
         }
     };
@@ -563,12 +567,12 @@ function ManageArticle() {
                                 </Select>
                             </Form.Item>
                             <Form.Item label={Resource.msg('labelName', 'form', null)}
-                            name={Resource.msg('labelName', 'form', null)}
-                            required
-                            hasFeedback
-                            validateStatus={ validateName }
-                            help={ helpName }
-                            rules={[rules[1]]}
+                                name={Resource.msg('labelName', 'form', null)}
+                                required
+                                hasFeedback
+                                validateStatus={ validateName }
+                                help={ helpName }
+                                rules={[rules[1]]}
                             >
                                 <Input
                                     placeholder={Resource.msg('placeholderArticleName', 'form', null)}
@@ -608,7 +612,7 @@ function ManageArticle() {
                                         </Col>
                                         <Col>
                                             <Row justify='end' align='middle'>
-                                            <Button type='primary' onClick={handlePublish} htmlType='submit'>
+                                                <Button type='primary' onClick={handlePublish} htmlType='submit'>
                                                     {Resource.msg('ctaPublish', 'global', null)}
                                                 </Button>
                                             </Row>
@@ -704,7 +708,7 @@ function ManageArticle() {
                                                     value={seoTitle}
                                                     onChange={(e) => {
                                                         setSeoTitle(e.target.value);
-}}
+                                                    }}
                                                 />
                                             </Form.Item>
                                         </Col>
@@ -778,9 +782,9 @@ function ManageArticle() {
                                                     <Card size='small'>
                                                         <Space size='small' wrap>
                                                             {shopThisStoryProducts.length ? shopThisStoryProducts.map(product => (
-                                                                    <Tag closable key={product.productid} onClose={() => handleRemovePostProduct(product)}>
-                                                                        { product.productid }
-                                                                    </Tag>
+                                                                <Tag closable key={product.productid} onClose={() => handleRemovePostProduct(product)}>
+                                                                    { product.productid }
+                                                                </Tag>
                                                             )) : Resource.msg('shopThisStoryProductDefaultText', 'articles', null)}
                                                         </Space>
                                                     </Card>
@@ -816,7 +820,7 @@ function ManageArticle() {
                                         <Col span={24}>
                                             {allCategories && allCategories.length > 0 ? (
                                                 <Group
-                                                   options={ allCategories.map(categoryObj => ({ label: categoryObj.name[locale?.replace('_', '-')] || categoryObj.name.default, value: categoryObj.id }))}
+                                                    options={ allCategories.map(categoryObj => ({ label: categoryObj.name[locale?.replace('_', '-')] || categoryObj.name.default, value: categoryObj.id }))}
                                                     value={ categories.map(curCategory => (!curCategory.remove && curCategory.id)) }
                                                     onChange={ handleCategoryChange }/>
                                             ) : (

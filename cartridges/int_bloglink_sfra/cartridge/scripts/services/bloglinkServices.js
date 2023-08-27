@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -125,7 +126,6 @@ BlogServices.blogLinkCMSOCAPICall = function (parameters) {
     };
 };
 
-
 BlogServices.blogLinkJobExecute = function (job, params) {
     const LocalServiceRegistry = require('dw/svc/LocalServiceRegistry');
     const Site = require('dw/system/Site');
@@ -194,11 +194,11 @@ BlogServices.wpServiceCall = function (url, headers, parameters, saveToFile) {
     };
     const service = LocalServiceRegistry.createService(this.constants.HTTP_SERVICE, serviceCallback);
     service.URL = url;
-    for (let headerIndex = 0; headerIndex < headers.length; headerIndex++) {
+    for (let headerIndex = 0; headerIndex < headers.length; headerIndex += 1) {
         let header = headers[headerIndex];
         service.addHeader(header.name, header.value);
     }
-    for (let parameterIndex = 0; parameterIndex < parameters.length; parameterIndex++) {
+    for (let parameterIndex = 0; parameterIndex < parameters.length; parameterIndex += 1) {
         let parameter = parameters[parameterIndex];
         service.addParam(parameter.name, parameter.value);
     }

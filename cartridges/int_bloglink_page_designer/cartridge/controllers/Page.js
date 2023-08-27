@@ -47,5 +47,4 @@ server.prepend('Show', cache.applyDefaultCache, consentTracking.consent, functio
     next();
 }, pageMetaData.computedPageMetaData);
 
-
 module.exports = server.exports();

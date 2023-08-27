@@ -11,7 +11,9 @@ import {
     TagOutlined,
     PictureOutlined
 } from '@ant-design/icons';
-import { Layout, Menu, Row, Alert } from 'antd';
+import {
+    Layout, Menu, Row, Alert
+} from 'antd';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getGlobalSettings } from './helpers';
@@ -35,7 +37,6 @@ function getItem(label, key, icon, children) {
         label
     };
 }
-
 
 const App = () => {
     const globalSettings = getGlobalSettings();
@@ -93,14 +94,12 @@ const App = () => {
     ];
     useEffect(() => {
         const splitLocation = location?.pathname.split('/');
-        const activeNavigation =
-            splitLocation[1]?.length
-                ? navigation[splitLocation[1]]
-                : navigation?.allarticles;
-        const setEditArticleText =
-            (splitLocation && splitLocation[2]?.length > 0)
-                ? Resource.msg('editArticle', 'navigation', null)
-                : Resource.msg('newArticle', 'navigation', null);
+        const activeNavigation = splitLocation[1]?.length
+            ? navigation[splitLocation[1]]
+            : navigation?.allarticles;
+        const setEditArticleText = (splitLocation && splitLocation[2]?.length > 0)
+            ? Resource.msg('editArticle', 'navigation', null)
+            : Resource.msg('newArticle', 'navigation', null);
         setEditArticle(setEditArticleText);
         setSelectedKeys([activeNavigation?.id]);
     }, [location]);
@@ -125,8 +124,8 @@ const App = () => {
                 />
             </Sider>
             <Layout>
-                <Row>{localBlogName == null || ocapiCmsSettings === false ?
-                    <Alert className={styles.warning}
+                <Row>{localBlogName == null || ocapiCmsSettings === false
+                    ? <Alert className={styles.warning}
                         message={Resource.msg('warningCms', 'global', null)}
                         description={Resource.msg('notificationCms', 'global', null)}
                         type="warning"

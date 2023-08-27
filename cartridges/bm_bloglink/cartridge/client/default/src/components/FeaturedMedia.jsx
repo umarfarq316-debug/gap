@@ -1,4 +1,3 @@
-
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -16,7 +15,9 @@ import {
     message,
     Popconfirm
 } from 'antd';
-import { InboxOutlined, DeleteOutlined, PlusOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import {
+    InboxOutlined, DeleteOutlined, PlusOutlined, CheckOutlined, CloseOutlined
+} from '@ant-design/icons';
 import React, { useState } from 'react';
 import styles from './FeaturedMedia.module.scss';
 import Resource from '../helpers/resources';
@@ -30,7 +31,9 @@ import Resource from '../helpers/resources';
  * @param {Function} setFeaturedMedia - setFeaturedMedia function
  * @returns {JSX.Element} - FeaturedMedia component
  */
-function FeaturedMedia({ api, media, loadMedia, featuredMedia, setFeaturedMedia }) {
+function FeaturedMedia({
+    api, media, loadMedia, featuredMedia, setFeaturedMedia
+}) {
     const [imageModal, setImageModal] = useState(false);
     const { Dragger } = Upload;
     const [mediaUrl, setMediaUrl] = useState('');
@@ -141,15 +144,13 @@ function FeaturedMedia({ api, media, loadMedia, featuredMedia, setFeaturedMedia 
                             </Col>
                             <Col className={styles.featuredMediaList}>
                                 {
-                                    media.map((record) =>
-                                        <span className={styles.thumbnail} key={record.id}>
-                                            <Image
-                                                src={record.src}
-                                                preview={false}
-                                                onClick={() => handleFeaturedMediaChange(record.src)}
-                                            />
-                                        </span>
-                                    )
+                                    media.map((record) => <span className={styles.thumbnail} key={record.id}>
+                                        <Image
+                                            src={record.src}
+                                            preview={false}
+                                            onClick={() => handleFeaturedMediaChange(record.src)}
+                                        />
+                                    </span>)
                                 }
                             </Col>
                         </Row>

@@ -51,7 +51,9 @@ function Articles() {
 
     useEffect(() => {
         setLoading(true);
-        loadArticles({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount }).then(() => {
+        loadArticles({
+            start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
+        }).then(() => {
             setLoading(false);
         });
     }, [pageSize, searchQuery, sortQuery, articleLoadCount]);
@@ -63,7 +65,9 @@ function Articles() {
         if (res.success) {
             setLoading(false);
             deleteArticle({ id });
-            loadArticles({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount });
+            loadArticles({
+                start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
+            });
             message.success(Resource.msg('notificationDelete', 'articles', null));
             navigate('/', { replace: true });
         } else {
@@ -87,11 +91,13 @@ function Articles() {
             if (res.success) {
                 message.success(Resource.msg('notificationUpdated', 'articles', null));
                 setLoading(false);
-                loadArticles({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount });
+                loadArticles({
+                    start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
+                });
                 navigate('/', { replace: true });
             } else {
-            message.error(res.message);
-            setLoading(false);
+                message.error(res.message);
+                setLoading(false);
             }
         } else {
             message.error(Resource.msg('errorArticleNotAssigned', 'articles', null));
@@ -128,7 +134,7 @@ function Articles() {
                         cancelText={Resource.msg('ctaNo', 'global', null)}
                     >
                         <a href="#">
-                        {Resource.msg('ctaPublish', 'global', null)}
+                            {Resource.msg('ctaPublish', 'global', null)}
                         </a>
                     </Popconfirm>
                 )
@@ -171,8 +177,8 @@ function Articles() {
             dataIndex: 'tags',
             render: (_, { tags }) => (
                 <>
-                    {tags?.length > 0 &&
-                        tags.map((tag) => {
+                    {tags?.length > 0
+                        && tags.map((tag) => {
                             return (
                                 <Tag className={styles.tags} color="#2db7f5" key={tag.id}>
                                     <Link to={'/tags/' + tag.id}> {tag.id} </Link>
@@ -198,7 +204,6 @@ function Articles() {
             )
         }
     ];
-
 
     const handleSearchArticle = value => {
         setSearchQuery(value);
@@ -270,11 +275,11 @@ function Articles() {
                     <Space direction="vertical" size="middle" className={styles.cardSpace}>
                         <Spin tip={Resource.msg('loading', 'global', null)} spinning={loading}>
                             <Table
-                            columns={columns}
-                            dataSource={articles}
-                            pagination={false}
-                            ref={articleRef}
-                            scroll={{ y: 500 }}
+                                columns={columns}
+                                dataSource={articles}
+                                pagination={false}
+                                ref={articleRef}
+                                scroll={{ y: 500 }}
                             />
                         </Spin>
 

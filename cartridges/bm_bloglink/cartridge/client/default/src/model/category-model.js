@@ -24,9 +24,13 @@ const categoriesModel = {
         mutateState.uncategorized = payload;
     }),
     loadServerCategories: thunk(async (actions, payload) => {
-        let { start = 1, size = null, q = '', sort = null, count = null } = payload;
+        let {
+            start = 1, size = null, q = '', sort = null, count = null
+        } = payload;
 
-        let res = await getRequest(api?.categorySearch, { start, size, q, sort, count });
+        let res = await getRequest(api?.categorySearch, {
+            start, size, q, sort, count
+        });
         let { success, data } = res;
         if (success) {
             actions.loadUncategorized(data.uncategorized ? [data.uncategorized] : []);

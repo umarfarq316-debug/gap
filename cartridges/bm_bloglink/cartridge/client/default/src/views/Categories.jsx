@@ -22,7 +22,9 @@ import {
 import { useStoreState, useStoreActions } from 'easy-peasy';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
-import { getGlobalUrls, fetchRequest, getRequest, getGlobalResources, getGlobalSettings } from '../helpers';
+import {
+    getGlobalUrls, fetchRequest, getRequest, getGlobalResources, getGlobalSettings
+} from '../helpers';
 import style from './Categories.module.scss';
 import Resource from '../helpers/resources';
 
@@ -67,7 +69,9 @@ function Categories() {
     useEffect(() => {
         setLoadingCategories(true);
         setLocales(getGlobalResources().locale);
-        loadCategories({ start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: folderLoadCount }).then(() => {
+        loadCategories({
+            start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: folderLoadCount
+        }).then(() => {
             setLoadingCategories(false);
         });
     }, [pageSize, searchQuery, sortQuery, folderLoadCount]);
@@ -78,11 +82,11 @@ function Categories() {
             message: Resource.msg('required', 'form', null)
         },
         {
-            pattern: new RegExp(/^[^<>/]*$/),
+            pattern: /^[^<>/]*$/,
             message: Resource.msg('errorSpecialCharacters', 'global', null)
         },
         {
-            pattern: new RegExp(/^(?!\d)[a-zA-Z0-9]*$/),
+            pattern: /^(?!\d)[a-zA-Z0-9]*$/,
             message: Resource.msg('errorSpecialCharacters', 'global', null)
         }
     ];
@@ -152,25 +156,25 @@ function Categories() {
 
     const renderDelete = (record) => ({
         items: [
-                {
-                    key: '2',
-                    danger: true,
-                    label: (
-                        <Popconfirm
-                            title={Resource.msg('confirmationDelete', 'categories', null)}
-                            onConfirm={() => handleConfirmDeleteCategory(record.id)}
-                            okText={Resource.msg('ctaYes', 'global', null)}
-                            placement='top'
-                            cancelText={Resource.msg('ctaNo', 'global', null)}
-                        >
-                            <a href='#'>
-                                {Resource.msg('ctaDelete', 'global', null)}
-                            </a>
-                        </Popconfirm>
-                    )
-                }
-            ]
-        });
+            {
+                key: '2',
+                danger: true,
+                label: (
+                    <Popconfirm
+                        title={Resource.msg('confirmationDelete', 'categories', null)}
+                        onConfirm={() => handleConfirmDeleteCategory(record.id)}
+                        okText={Resource.msg('ctaYes', 'global', null)}
+                        placement='top'
+                        cancelText={Resource.msg('ctaNo', 'global', null)}
+                    >
+                        <a href='#'>
+                            {Resource.msg('ctaDelete', 'global', null)}
+                        </a>
+                    </Popconfirm>
+                )
+            }
+        ]
+    });
 
     const createTreeData = (entityStructure) => {
         const item = {
@@ -406,21 +410,21 @@ function Categories() {
                                             </strong>
 
                                             <Form.Item label={Resource.msg('labelLocale', 'form', null)}>
-                                                    <Select
-                                                        defaultValue='default'
-                                                        className={style.locale}
-                                                        value={locale}
-                                                        onChange={handleLocaleChange}
-                                                    >
-                                                        {
-                                                            locales && Object.keys(locales).map(mapLocale => (
-                                                                <Option value={mapLocale} key={mapLocale} >
-                                                                    {locales[mapLocale]}
-                                                                </Option>
-                                                            ))
-                                                        }
-                                                    </Select>
-                                                </Form.Item>
+                                                <Select
+                                                    defaultValue='default'
+                                                    className={style.locale}
+                                                    value={locale}
+                                                    onChange={handleLocaleChange}
+                                                >
+                                                    {
+                                                        locales && Object.keys(locales).map(mapLocale => (
+                                                            <Option value={mapLocale} key={mapLocale} >
+                                                                {locales[mapLocale]}
+                                                            </Option>
+                                                        ))
+                                                    }
+                                                </Select>
+                                            </Form.Item>
 
                                             {categoryId && <Item
                                                 label={Resource.msg('labelId', 'form', null)}

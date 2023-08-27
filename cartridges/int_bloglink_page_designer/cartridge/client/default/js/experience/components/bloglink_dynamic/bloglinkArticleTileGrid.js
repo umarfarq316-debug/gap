@@ -21,8 +21,8 @@ function getArticle(clone, article) {
         if (article.categories.length > 0) {
             let categoryFields = '';
             article.categories.forEach(category => {
-                categoryFields +=
-                        `<a href="${category.url}" title="${category.name}">
+                categoryFields
+                        += `<a href="${category.url}" title="${category.name}">
                             <span class="badge badge-primary">${category.name}</span>
                         </a>`;
             });
@@ -58,7 +58,7 @@ function updateLoadMoreButton(loadMoreLink, loadMore) {
 */
 async function getHref(href) {
     const response = await fetch(href);
-    return await response.json();
+    return response.json();
 }
 
 /**

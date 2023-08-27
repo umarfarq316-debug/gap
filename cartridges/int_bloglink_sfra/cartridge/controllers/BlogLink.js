@@ -5,6 +5,7 @@
  * Controller for managing the gathering and display of wordpress articles on page
  * @module controllers/BlogLink
  */
+
 'use strict';
 
 /* Script Modules */
@@ -45,7 +46,6 @@ function show(blogArchive, action) {
         ISML.renderTemplate(blogContent.blogData.template, context);
     }
 }
-
 
 /**
  * Used to show latests blog posts.

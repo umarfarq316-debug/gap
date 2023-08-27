@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -215,7 +216,7 @@ function sorterFunction(a, b, sort) {
     if (sort === 'name-ascending') {
         if (getLocalizedAttribute(a.name).toUpperCase() > getLocalizedAttribute(b.name).toUpperCase()) {
             return 1;
-        } else if (getLocalizedAttribute(a.name).toUpperCase() < getLocalizedAttribute(b.name).toUpperCase()) {
+        } if (getLocalizedAttribute(a.name).toUpperCase() < getLocalizedAttribute(b.name).toUpperCase()) {
             return -1;
         }
         return 0;
@@ -223,7 +224,7 @@ function sorterFunction(a, b, sort) {
     if (sort === 'name-descending') {
         if (getLocalizedAttribute(a.name).toUpperCase() < getLocalizedAttribute(b.name).toUpperCase()) {
             return 1;
-        } else if (getLocalizedAttribute(a.name).toUpperCase() > getLocalizedAttribute(b.name).toUpperCase()) {
+        } if (getLocalizedAttribute(a.name).toUpperCase() > getLocalizedAttribute(b.name).toUpperCase()) {
             return -1;
         }
         return 0;
@@ -231,7 +232,7 @@ function sorterFunction(a, b, sort) {
     if (sort === 'date-recent') {
         if (a.last_modified < b.last_modified) {
             return 1;
-        } else if (a.last_modified > b.last_modified) {
+        } if (a.last_modified > b.last_modified) {
             return -1;
         }
         return 0;
@@ -241,14 +242,14 @@ function sorterFunction(a, b, sort) {
 
 FolderModel.searchFolder = function (isTag) {
     const params = request.httpParameterMap;
-    const folderLoadCount = Object.prototype.hasOwnProperty.call(params, 'count') &&
-        params.count.intValue ? params.count.intValue : 0;
+    const folderLoadCount = Object.prototype.hasOwnProperty.call(params, 'count')
+        && params.count.intValue ? params.count.intValue : 0;
     const localFolderID = preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase();
     const query = params.q.stringValue && !empty(params.q) && params.q !== null ? params.q.stringValue : '';
     const sort = params.sort.stringValue && !empty(params.sort) && params.sort !== null ? params.sort.stringValue : '';
     const start = params.start.intValue ? params.start.intValue : 0;
     let size = folderLoadCount || (params.size.intValue ? params.size.intValue : 10);
-    size--;
+    size -= 1;
     let response;
     const serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'GET',

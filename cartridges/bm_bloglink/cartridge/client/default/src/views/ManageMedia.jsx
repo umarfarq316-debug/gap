@@ -80,7 +80,7 @@ const ManageMedia = () => {
         const { uploadedImages, failedToUploadImages } = res;
 
         if (res.success && failedToUploadImages.length === 0) {
-            for (let i = 0; i < uploadedImages.length; i++) {
+            for (let i = 0; i < uploadedImages.length; i += 1) {
                 addMedia({
                     id: uploadedImages[i].id,
                     name: uploadedImages[i].name,
@@ -170,13 +170,13 @@ const ManageMedia = () => {
             navigate('/managemedia', { replace: true });
         } else {
             if (imageList.length > 0) {
-            imageList.forEach(image => {
-                if (failedToRemoveImages.includes(image.name)) {
-                    message.error(`${Resource.msg('notificationDeleteFail', 'media', null)} : ${image.name}`);
-                } else {
-                    message.success(`${Resource.msg('notificationDelete', 'media', null)} : ${image.name}`);
-                }
-            });
+                imageList.forEach(image => {
+                    if (failedToRemoveImages.includes(image.name)) {
+                        message.error(`${Resource.msg('notificationDeleteFail', 'media', null)} : ${image.name}`);
+                    } else {
+                        message.success(`${Resource.msg('notificationDelete', 'media', null)} : ${image.name}`);
+                    }
+                });
             }
             setLoadingImages(true);
             loadMedia().then(() => {
@@ -206,12 +206,11 @@ const ManageMedia = () => {
         setCheckAllImages(e.target.checked);
     };
 
-    const renderGallery = () =>
-        media.map((record) => (
-            <span className="thumbnail" key={record.id}>
-                <Image width={200} height={200} className={styles.image} src={record.src} />
-            </span>
-        ));
+    const renderGallery = () => media.map((record) => (
+        <span className="thumbnail" key={record.id}>
+            <Image width={200} height={200} className={styles.image} src={record.src} />
+        </span>
+    ));
 
     return (
         <>

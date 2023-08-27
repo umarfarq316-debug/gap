@@ -234,7 +234,6 @@
                 });
             },
 
-
             init: function () {
                 WpiController.initializeCache();
                 WpiController.initializeEvents();
@@ -244,7 +243,7 @@
         $('.dropdown-menu a.dropdown-toggle').on('click', function () {
             if (!$(this).next().hasClass('show')) {
                 $(this).parents('.dropdown-menu').first().find('.show')
-                .removeClass('show');
+                    .removeClass('show');
             }
             const $subMenu = $(this).next('.dropdown-menu');
             $subMenu.toggleClass('show');
@@ -260,7 +259,6 @@
         });
         const target = document.querySelector('#bloglink-menu');
         observer.observe(target, { attributes: true, attributeFilter: ['class'] });
-
 
         WpiController.init();
     });

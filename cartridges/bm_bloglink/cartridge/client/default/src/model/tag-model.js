@@ -18,9 +18,13 @@ const tagsModel = {
         state.tags = payload;
     }),
     loadServerTags: thunk(async (actions, payload) => {
-        const { start = 1, size = null, q = '', sort = null, count = null } = payload;
+        const {
+            start = 1, size = null, q = '', sort = null, count = null
+        } = payload;
 
-        const res = await getRequest(api?.tagSearch, { start, size, q, sort, count });
+        const res = await getRequest(api?.tagSearch, {
+            start, size, q, sort, count
+        });
         const { success, data } = res;
 
         if (success) {

@@ -1,4 +1,5 @@
 'use strict';
+
 /**
  *  Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
  */
@@ -61,7 +62,7 @@ function updateStaticImageLink(ocapiObjectArgs) {
 function updateStaticImageLinkInContent(ocapiObjectArgs) {
     let ocapiObj = ocapiObjectArgs;
     let objKeys = Object.keys(ocapiObj);
-    for (let index = 0; index < objKeys.length; index++) {
+    for (let index = 0; index < objKeys.length; index += 1) {
         let locale = objKeys[index];
         ocapiObj[locale].source = updateStaticImageLink(ocapiObj[locale].source);
     }
@@ -188,7 +189,6 @@ ArticleModel.delete = function (contentId, folderId) {
         url: url + '/folder_assignments/' + contentId + '/' + folderId
     });
 };
-
 
 ArticleModel.deleteArticle = function (articleID) {
     const serviceResponse = BlogService.blogLinkCMSOCAPICall({

@@ -22,7 +22,7 @@ module.exports.render = function (context, modelIn) {
 
     let relatedPosts = BlogHelper.getRelatedPosts(content.assetId);
     if (relatedPosts) {
-        for (let i = 0; i < relatedPosts.length; i++) {
+        for (let i = 0; i < relatedPosts.length; i += 1) {
             let article = ContentMgr.getContent(relatedPosts[i].ID);
             let articleModel = new PDArticleModel(article);
             relatedPosts[i] = articleModel;
