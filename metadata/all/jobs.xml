@@ -1,5 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
+    <job job-id="BlogLINKCreateMenuCache" priority="0">
+        <description/>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_267">
+                <all-storefront-sites/>
+            </contexts>
+            <flow-template template-id="template_267">
+                <step step-id="BlogLINKCreateMenuCache" type="custom.BlogLink.CreateMenuCache" enforce-restart="false">
+                    <description/>
+                    <parameters/>
+                </step>
+                <step step-id="ImportBlogContent" type="ImportContent" enforce-restart="false">
+                    <description>ImportBlogContent</description>
+                    <parameters>
+                        <parameter name="FileNamePattern">.*\_cache_upload.*\.xml</parameter>
+                        <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                        <parameter name="ImportMode">Merge</parameter>
+                        <parameter name="ImportFailedHandling">WARN</parameter>
+                        <parameter name="AfterImportFileHandling">Archive</parameter>
+                        <parameter name="ArchiveFolder">archive</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-11-23Z</date>
+                <time>06:35:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="cleanup-wordpress" priority="0">
+        <description/>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_154">
+                <all-storefront-sites/>
+            </contexts>
+            <flow-template template-id="template_154">
+                <step step-id="CleanUpBlogs" type="custom.BlogLink.CleanUpBlogs" enforce-restart="false">
+                    <description/>
+                    <parameters/>
+                    <rules>
+                        <on-exit status="ERROR">
+                            <stop-job/>
+                        </on-exit>
+                    </rules>
+                </step>
+                <step step-id="DeleteBlogs" type="ImportContent" enforce-restart="true">
+                    <description>Delete Blogs</description>
+                    <parameters>
+                        <parameter name="WorkingFolder">BlogLinkDeleteContents</parameter>
+                        <parameter name="FileNamePattern">cleanup.xml</parameter>
+                        <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                        <parameter name="ImportMode">Delete</parameter>
+                        <parameter name="ImportFailedHandling">WARN</parameter>
+                        <parameter name="AfterImportFileHandling">Archive</parameter>
+                        <parameter name="ArchiveFolder">archive</parameter>
+                    </parameters>
+                </step>
+                <step step-id="ReindexContentSearch" type="SearchReindex" enforce-restart="false">
+                    <description>Reindex Content Search</description>
+                    <parameters>
+                        <parameter name="Product related search indexes">false</parameter>
+                        <parameter name="Active data search index">false</parameter>
+                        <parameter name="Content search index">true</parameter>
+                        <parameter name="Indexer Type">Full Index Rebuild</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <split sequential="false">
+            <contexts template-ref="template_155">
+                <all-storefront-sites/>
+            </contexts>
+            <flow-template template-id="template_155">
+                <step step-id="BlogLinkInitialFolder" type="IncludeStepsFromJob" enforce-restart="false">
+                    <description/>
+                    <parameters>
+                        <parameter name="JobID">BlogLinkInitialFolder</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <rules>
+            <on-running runtime-threshold="60m" enabled="false">
+                <mark-job-as-hanging/>
+            </on-running>
+        </rules>
+        <triggers>
+            <run-once enabled="false">
+                <date>2023-02-27Z</date>
+                <time>13:52:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
 
     <job job-id="import-wordpress" priority="0">
         <description>Import articles from the specified WordPress blog</description>
@@ -74,119 +173,19 @@
                 <recurrence>
                     <date-from>2020-02-19Z</date-from>
                     <date-to>2030-12-01Z</date-to>
-                    <start-time>23:20:16.000Z</start-time>
+                    <start-time>23:20:00.000Z</start-time>
                     <interval>1d</interval>
                     <day-of-week>
                         <weekday>Friday</weekday>
-                        <weekday>Wednesday</weekday>
-                        <weekday>Monday</weekday>
-                        <weekday>Tuesday</weekday>
-                        <weekday>Thursday</weekday>
-                        <weekday>Saturday</weekday>
                         <weekday>Sunday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Monday</weekday>
+                        <weekday>Wednesday</weekday>
                     </day-of-week>
                 </recurrence>
             </run-recurring>
-        </triggers>
-    </job>
-
-    <job job-id="CreateMenuCache" priority="0">
-        <description/>
-        <parameters/>
-        <split sequential="false">
-            <contexts template-ref="template_267">
-                <all-storefront-sites/>
-            </contexts>
-            <flow-template template-id="template_267">
-                <step step-id="CreateMenuCache" type="custom.BlogLink.CreateMenuCache" enforce-restart="false">
-                    <description/>
-                    <parameters/>
-                </step>
-                <step step-id="ImportBlogContent" type="ImportContent" enforce-restart="false">
-                    <description>ImportBlogContent</description>
-                    <parameters>
-                        <parameter name="FileNamePattern">.*\_cache_upload.*\.xml</parameter>
-                        <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
-                        <parameter name="ImportMode">Merge</parameter>
-                        <parameter name="ImportFailedHandling">WARN</parameter>
-                        <parameter name="AfterImportFileHandling">Archive</parameter>
-                        <parameter name="ArchiveFolder">archive</parameter>
-                    </parameters>
-                </step>
-            </flow-template>
-        </split>
-        <rules/>
-        <triggers>
-            <run-once enabled="false">
-                <date>2022-11-23Z</date>
-                <time>06:35:57.000Z</time>
-            </run-once>
-        </triggers>
-    </job>
-
-    <job job-id="cleanup-wordpress" priority="0">
-        <description/>
-        <parameters/>
-        <split sequential="false">
-            <contexts template-ref="template_154">
-                <all-storefront-sites/>
-            </contexts>
-            <flow-template template-id="template_154">
-                <step step-id="CleanUpBlogs" type="custom.BlogLink.CleanUpBlogs" enforce-restart="false">
-                    <description/>
-                    <parameters/>
-                    <rules>
-                        <on-exit status="ERROR">
-                            <stop-job/>
-                        </on-exit>
-                    </rules>
-                </step>
-                <step step-id="DeleteBlogs" type="ImportContent" enforce-restart="true">
-                    <description>Delete Blogs</description>
-                    <parameters>
-                        <parameter name="WorkingFolder">BlogLinkDeleteContents</parameter>
-                        <parameter name="FileNamePattern">cleanup.xml</parameter>
-                        <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
-                        <parameter name="ImportMode">Delete</parameter>
-                        <parameter name="ImportFailedHandling">WARN</parameter>
-                        <parameter name="AfterImportFileHandling">Archive</parameter>
-                        <parameter name="ArchiveFolder">archive</parameter>
-                    </parameters>
-                </step>
-                <step step-id="ReindexContentSearch" type="SearchReindex" enforce-restart="false">
-                    <description>Reindex Content Search</description>
-                    <parameters>
-                        <parameter name="Product related search indexes">false</parameter>
-                        <parameter name="Active data search index">false</parameter>
-                        <parameter name="Content search index">true</parameter>
-                        <parameter name="Indexer Type">Full Index Rebuild</parameter>
-                    </parameters>
-                </step>
-            </flow-template>
-        </split>
-        <split sequential="false">
-            <contexts template-ref="template_155">
-                <all-storefront-sites/>
-            </contexts>
-            <flow-template template-id="template_155">
-                <step step-id="BlogLinkInitialFolder" type="IncludeStepsFromJob" enforce-restart="false">
-                    <description/>
-                    <parameters>
-                        <parameter name="JobID">BlogLinkInitialFolder</parameter>
-                    </parameters>
-                </step>
-            </flow-template>
-        </split>
-        <rules>
-            <on-running runtime-threshold="60m" enabled="false">
-                <mark-job-as-hanging/>
-            </on-running>
-        </rules>
-        <triggers>
-            <run-once enabled="false">
-                <date>2023-02-27Z</date>
-                <time>13:52:00.000Z</time>
-            </run-once>
         </triggers>
     </job>
 
@@ -219,7 +218,7 @@
         <triggers>
             <run-once enabled="false">
                 <date>2022-10-30Z</date>
-                <time>23:13:37.000Z</time>
+                <time>23:13:00.000Z</time>
             </run-once>
         </triggers>
     </job>
