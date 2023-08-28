@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                         <iselseif condition="${pdict.order.returnDate.length > 0}">
-                            <div class="order-return btn btn-secondary my-3 w-100 mb-0">
+                            <div class="order-return btn btn-secondary my-3 w-100 mb-0" id="generate-pdfguest">
                                 <isprint value="${Resource.msg('order.status.return.download.details','order',null)}" encoding="on" />
                             </div>
                             <isinclude template="account/order/returnOrderReceipt" />
