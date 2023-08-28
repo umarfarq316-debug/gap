@@ -5,7 +5,7 @@
 <div class="form-group">
     <select id="shipmentSelector-${lineItem ? lineItem.UUID : 'default'}"
         name="shipmentSelector"
-        class="addressSelector form-control custom-select svg-bg-icon-arrow-down"
+        class="addressSelector form-control custom-select svg-bg-icon-arrow-down dynamicaddresslist"
         data-create-shipment-url="${URLUtils.https('CheckoutAddressServices-CreateNewAddress')}"
     >
         <isinclude template="checkout/shipping/shipmentSelectorOptions" />

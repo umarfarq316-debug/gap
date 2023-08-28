@@ -9,6 +9,7 @@ var formHelpers = require("base/checkout/formErrors");
 var scrollAnimate = require("base/components/scrollAnimate");
 var toolTip = require("../components/toolTip");
 var address = require("../components/address");
+const { error } = require("jquery");
 
 
 /**
@@ -590,6 +591,37 @@ var address = require("../components/address");
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
                     if (!$("#checkout-main").hasClass("multi-ship")) {
                         $("body").trigger("shipping:selectSingleShipping");
+                        
+                        var url = $("#shippingUrl").val();
+                        $.ajax({
+                            url: url,
+                            method: "GET",
+                            success: function (data) {
+                                if (!data.error) {
+                                    var selectelement = $(".dynamicaddresslist");
+                                    selectelement.empty();
+                                    selectelement.append("<option value='new'>お届け先住所を選択</option>");
+                                    // Loop through the addressList in the JSON data and create options
+                                    data.addressList.forEach(function (address) {
+                                        var option = $("<option>");
+                                        option.attr("data-first-name", address.fn);
+                                        option.attr("data-last-name", address.ln);
+                                        option.attr("data-address", `${address.a1}, ${address.a2}`);
+                                        option.attr("data-city", address.city);
+                                        option.attr("data-state-code", address.state);
+                                        option.attr("data-country-code", address.zip);
+                                        option.attr("data-phone", address.phone);
+                                        if (address.default) {
+                                            option.prop("selected", "selected");
+                                        }
+                                        option.val("ab_" + address.id); // Set the value attribute
+                                        option.text(`${address.fn} ${address.ln}, ${address.a1}, ${address.a2}, ${address.city}, ${address.state}, ${address.zip},${address.phone}`);
+                                        // Append the option to the select element
+                                        selectelement.append(option);
+                                    });
+                                }
+                            }
+                        });
                     }
                     removeThreatMatrix();
                     members.gotoStage("shipping");
