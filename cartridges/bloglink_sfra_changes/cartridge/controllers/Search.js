@@ -17,7 +17,7 @@ server.extend(module.superModule);
 */
 function renderCMS(res, folder, folderId) {
     const fdid = !empty(folder) ? folder.ID : folderId;
-    res.render(folder.template, {
+    res.render(folder.template || 'content/categoryLandingPage', {
         fdid: fdid
     });
 }

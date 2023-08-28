@@ -31,25 +31,28 @@
             <preference preference-id="BlogLinkBlogName">GAP JP Blog</preference>
             <preference preference-id="BlogLinkCategoryArticleTileType">articleTile1</preference>
             <preference preference-id="BlogLinkEnableProduct">true</preference>
-            <preference preference-id="BlogLinkFeaturedArticle">blog-article-blog-2</preference>
-            <preference preference-id="BlogLinkFolderId">Gap</preference>
+            <preference preference-id="BlogLinkFeaturedArticle">featured-article-1</preference>
+            <preference preference-id="BlogLinkFolderId">blog</preference>
             <preference preference-id="BlogLinkHomeArticleTileType">articleTile1</preference>
             <preference preference-id="BlogLinkImageAspectRatio">aspectratio11</preference>
             <preference preference-id="BlogLinkImageObjectFit">cover</preference>
             <preference preference-id="BlogLinkLatestPostID">6</preference>
-            <preference preference-id="BlogLinkLocalBlogName">Blog</preference>
+            <preference preference-id="BlogLinkLocalBlogName">jp</preference>
             <preference preference-id="BlogLinkMainCategories">
-                <value>Gap-blog-c-test-category-1</value>
-                <value>Gap-blog-c-test-category-2</value>
-                <value>Gap-blog-t-test-tag-1</value>
-                <value>Gap-blog-t-test-tag-2</value>
+                <value>blog-jp-c-test-category-1</value>
+                <value>blog-jp-c-test-category-2</value>
+                <value>blog-jp-t-test-tag-1</value>
+                <value>blog-jp-t-test-tag-2</value>
             </preference>
             <preference preference-id="BlogLinkPageArticleCount">3</preference>
             <preference preference-id="BlogLinkPaginationArticle">8</preference>
             <preference preference-id="BlogLinkPaginationCategory">8</preference>
             <preference preference-id="BlogLinkPaginationTag">8</preference>
             <preference preference-id="BlogLinkPopularPosts">
-                <value>blog-article-blog-3</value>
+                <value>popular-post-1-br</value>
+                <value>popular-post-2-br</value>
+                <value>popular-post-1-gap</value>
+                <value>popular-post-2-gap</value>
             </preference>
             <preference preference-id="BlogLinkPopulateArticlePageUrl">yes</preference>
             <preference preference-id="BlogLinkPopulateCategoryPageUrl">yes</preference>
