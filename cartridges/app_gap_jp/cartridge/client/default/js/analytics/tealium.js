@@ -18,11 +18,11 @@ function sliceAndConcat(data, fit) {
 }
 
 // Formats the page name for Quick Add
-function sliceAndConcatForQuickAdd(data, fit) {
+function sliceAndConcatForQuickAdd(data) {
     var slice = data.split(":");
     var pagename = "";
     for (var i=0; i < slice.length; i++) {
-        pagename += i == slice.length-1 ? (fit + ":" + "QuickAdd") : (slice[i] + ":");
+        pagename += i == slice.length-1 ? ("QuickAdd") : (slice[i] + ":");
     }
     return pagename;
 }
@@ -332,15 +332,15 @@ module.exports = {
                     });
                 }
             } else {
-                pageName = sliceAndConcatForQuickAdd(utagData.page_name, product.fit);
+                pageName = sliceAndConcatForQuickAdd(utagData.page_name);
                 viewData = {
                     business_unit_id : utagData.business_unit_id,
                     channel : utagData.channel,
                     event_name : "cart_add",
                     page_name : pageName,
                     page_type : "QuickAdd",
-                    product_brand : utagData.product_brand,
-                    product_category : [product.categories.name],
+                    product_brand : utagData.brand_code,
+                    product_category : utagData.category_name,
                     product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
                     product_markdown_amount : product_markdown_amount,
                     product_id : [product.masterId],
