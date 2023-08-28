@@ -9,7 +9,6 @@ var formHelpers = require("base/checkout/formErrors");
 var scrollAnimate = require("base/components/scrollAnimate");
 var toolTip = require("../components/toolTip");
 var address = require("../components/address");
-const { error } = require("jquery");
 
 
 /**
