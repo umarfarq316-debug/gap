@@ -401,7 +401,7 @@ module.exports = {
                 product_category: utagData.category_name,
                 product_category_id: utagData.category_id,
                 product_brand: utagData.brand_code,
-                product_id: product_Data.pid ? product_Data.pid : "",
+                product_id: product_Data.pid ? product_Data.pid.slice(0, 6) : "",
                 product_cc_id: product_Data.pid ? product_Data.pid : "",
                 product_name: product_Data.productName ? product_Data.productName : "",
                 product_size:"",
