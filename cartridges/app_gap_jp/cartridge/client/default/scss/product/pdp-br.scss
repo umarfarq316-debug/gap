@@ -61,6 +61,13 @@
                 left: 100%;
             }
         }
+        .slick-arrow {
+            display: none !important;
+        }
+        .product-tile .tile-body {
+            padding-left: rem-calc(10);
+            padding-left: rem-calc(10);
+        }
     }
 
     .pdp-images {
