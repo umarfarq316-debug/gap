@@ -299,7 +299,7 @@ function preparePackages(orderDetails) {
 
                 if (itemDetail.unitStatuses[0].status == "RETURNED") {
                     item.returnQty = itemDetail.unitStatuses[0].quantity;
-                    item.retrnPrice = lineProduct.pricing.currentPrice * item.returnQty;
+                    item.retrnPrice = lineProduct.pricing.paidPrice * item.returnQty;
                     item.returnPrice = getFormattedPrice(item.retrnPrice);
                 }
 
@@ -371,8 +371,6 @@ function getOrderDetails(req) {
     //API includes
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
-    var HashMap = require("dw/util/HashMap");
-    var returnOrder_ID = [];
     var linkedOrderID = [];
 
     var orderModel = {
@@ -434,8 +432,6 @@ function getOrderDetails(req) {
                 var unitStatuses = orderDetails.itemDetails[i].unitStatuses;
                 if (unitStatuses[0].status == "RETURNED") {
                     timeStamp = unitStatuses[0].timeStamp;
-                    var retOrder_ID = unitStatuses[0].returnOrderId;
-                    returnOrder_ID.push(retOrder_ID);
                     var cal = new Calendar(new Date(timeStamp));
                     var formatCal = StringUtils.formatCalendar(cal, "YYYY/MM/dd");
                     if (returnDate.indexOf(formatCal) === -1) {
@@ -445,34 +441,34 @@ function getOrderDetails(req) {
                 }
             }
         }  
-        var itemPrice = new HashMap();
         var returnItemTotalSum = 0;
         var returnedSubTotal;
         var subTotalAmount;
         var returnedOrderSubTotal;
-        var taxAmount;
-        var currentIndex = -1;               
+        var taxAmount; 
+        var returnedOrderNum = []; 
+        var paidPrice;         
         for (let z= 0; z < orderDetails.itemDetails.length; z++) {
             var unitStatuse = orderDetails.itemDetails[z].unitStatuses;
+            if (unitStatuse[0].status == "RETURNED") {
+                paidPrice = orderDetails.itemDetails[z].product.pricing.paidPrice;
+            }
             for (let j= 0; j < orderDetails.linkedOrders.length; j++) {
-                var linkedorderNumber = orderDetails.linkedOrders[j].orderNumber;                
+                var linkedorderNumber = orderDetails.linkedOrders[j].orderNumber;
                 if (unitStatuse[0].status == "RETURNED" && linkedorderNumber == unitStatuse[0].returnOrderId) {
                     linkedOrderID.push(linkedorderNumber);
-                    var amount = unitStatuse[0].taxes[0].taxableAmount;
-                    if (amount) {
-                        if (linkedOrderID.indexOf(linkedorderNumber) !== currentIndex) {
-                            returnItemTotalSum = 0;
-                        }
-                        returnItemTotalSum += amount;
+                    if (returnedOrderNum.indexOf(orderDetails.orderNumber) == -1) {
+                        returnedOrderNum.push(orderDetails.orderNumber);
+                    }
+                    if (paidPrice) {
+                        returnItemTotalSum += paidPrice;
                         returnedSubTotal = getFormattedPrice(returnItemTotalSum);
                         subTotalAmount = returnItemTotalSum - 525;
                         returnedOrderSubTotal = getFormattedPrice(subTotalAmount);
-                        taxAmount = getFormattedPrice(subTotalAmount * (10/110));
+                        taxAmount = getFormattedPrice(Math.ceil(subTotalAmount * (10/110)));
                         var returingAmount = [];
                         returingAmount.push({returnedSubTotal: returnedSubTotal, returnedOrderSubTotal: returnedOrderSubTotal, taxAmount: taxAmount});
-                        itemPrice.put(linkedorderNumber, returingAmount);
-                        currentIndex = linkedOrderID.indexOf(linkedorderNumber);
-                    } 
+                    }
                 }
             }
         }
@@ -483,11 +479,11 @@ function getOrderDetails(req) {
             new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
         ) : "";
         orderModel.pdfOrderDate = pdfOrderDate;
-        orderModel.returnedOrderSubTotal = returnedOrderSubTotal;
         orderModel.returnCharges = orderDetails.returnCharges;
         orderModel.returnItemTotalSum = getFormattedPrice(returnItemTotalSum);
         orderModel.itemDetails = orderDetails.itemDetails;
-        orderModel.itemPrice = itemPrice;
+        orderModel.itemPrice = returingAmount;
+        orderModel.returnedOrderNum = returnedOrderNum;
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
     }
