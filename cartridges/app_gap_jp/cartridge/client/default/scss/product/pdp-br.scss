@@ -455,11 +455,16 @@
     .p-w-r .pr-snippet-stars {
         background: transparent;
     }
+    #quantity-1 {
+        background-color: transparent !important;
+    }
+    #myTab {
+        border-bottom: 2px solid gray;
+    }
     .tabBr {
-        justify-content: center;
+        justify-content: space-between;
 
         .nav-link.active {
-            border-bottom: 2px solid black !important;
             border-radius: 0;
             outline: 0 !important;
             border-right: 0 !important;
@@ -467,9 +472,11 @@
             font-weight: bold;
         }
         .nav-link {
-            border: 0 !important;
-            border-bottom: 2px solid rgb(185, 183, 175) !important;
+            border: 0;
             font-size: 12px;
+        }
+        .nav-link.active {
+            border-bottom: 2px solid black !important;
         }
         .tab-pane.fade li {
             font-size: 12px;
@@ -531,6 +538,10 @@
     }
     .textRed .price-value {
         color: $dark-red !important;
+    }
+    .pr-snippet-read-and-write {
+        width: 100% !important;
+        text-align: center;
     }
 }
 
