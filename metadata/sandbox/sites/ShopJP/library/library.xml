@@ -230,7 +230,7 @@
     </folder>
 
     <content content-id="featured-article-1-br">
-        <display-name xml:lang="x-default">featured-article-1-br</display-name>
+        <display-name xml:lang="x-default">Featured Article 1</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
@@ -256,7 +256,7 @@
     </content>
 
     <content content-id="featured-article-1-gap">
-        <display-name xml:lang="x-default">featured-article-1-gap</display-name>
+        <display-name xml:lang="x-default">Featured Article 1</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
@@ -455,7 +455,7 @@
     </content>
 
     <content content-id="home-blog-article-1-gap">
-        <display-name xml:lang="x-default">home-blog-article-1-gap</display-name>
+        <display-name xml:lang="x-default">Home Blog Article GAP 1</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
@@ -464,17 +464,17 @@
             <page-url xml:lang="x-default">home-blog</page-url>
         </page-attributes>
         <custom-attributes>
-            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-28T08:27:44.000+0000</custom-attribute>
-            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693211264839</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-29T14:37:09.514+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693319829514</custom-attribute>
             <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
             <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
-            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/4e6cc33b6865aad25e1d1c1727663eb6.jpg?$staticlink$"</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
             <custom-attribute attribute-id="BlogLinkArticleLocale">default</custom-attribute>
             <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
             <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
             <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
             <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}.osf-bl-row{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap;padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}.osf-bl-cell{min-height:75px;flex-grow:1;flex-basis:100%;}#i37k{color:black;width:615px;height:404px;}@media (max-width: 768px){.osf-bl-row{flex-wrap:wrap;}}&lt;/style&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Home Article 1 (GAP)&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;img id="i37k" src="images/bloglink/2023-04-06 15_22_43-Free Logo Maker - Get Custom Logo Designs in Minutes _ Looka - Brave.png?$staticlink$"/&gt;&lt;/div&gt;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}.osf-bl-row{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap;padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}.osf-bl-cell{min-height:75px;flex-grow:1;flex-basis:100%;}@media (max-width: 768px){.osf-bl-row{flex-wrap:wrap;}}&lt;/style&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Home Article 1 (GAP)&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;br/&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;</custom-attribute>
         </custom-attributes>
         <folder-links>
             <folder-link folder-id="blog-jp-c-home-blog"/>
@@ -482,25 +482,26 @@
     </content>
 
     <content content-id="home-blog-article-2-gap">
-        <display-name xml:lang="x-default">home-blog-article-2-gap</display-name>
+        <display-name xml:lang="x-default">Home Article 2 GAP</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
         <page-attributes>
-            <page-title xml:lang="x-default">Hoe Article 2 GAP</page-title>
+            <page-title xml:lang="x-default">Home Article 2 GAP</page-title>
             <page-url xml:lang="x-default">home-blog</page-url>
         </page-attributes>
         <custom-attributes>
-            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-28T08:29:55.000+0000</custom-attribute>
-            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693211395192</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-29T14:35:10.439+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693319710439</custom-attribute>
             <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
             <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleFeaturedMedia">"images/bloglink/dummy image.png?$staticlink$"</custom-attribute>
             <custom-attribute attribute-id="BlogLinkArticleLocale">default</custom-attribute>
             <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
             <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
             <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[]}</custom-attribute>
             <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}.osf-bl-row{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap;padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}.osf-bl-cell{min-height:75px;flex-grow:1;flex-basis:100%;}#iv9fx{padding:10px;}#ilfdh{color:black;width:526px;height:498px;}@media (max-width: 768px){.osf-bl-row{flex-wrap:wrap;}}&lt;/style&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Home Blog Article 2 (GAP)&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Hello World&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;div id="iv9fx"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;img id="ilfdh" src="images/bloglink/4e6cc33b6865aad25e1d1c1727663eb6.jpg?$staticlink$"/&gt;&lt;/div&gt;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}.osf-bl-row{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap;padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}.osf-bl-cell{min-height:75px;flex-grow:1;flex-basis:100%;}#iv9fx{padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}@media (max-width: 768px){.osf-bl-row{flex-wrap:wrap;}}&lt;/style&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Home Blog Article 2 (GAP)&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Hello World&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;div id="iv9fx"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquaLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</custom-attribute>
         </custom-attributes>
         <folder-links>
             <folder-link folder-id="blog-jp-c-home-blog"/>
@@ -508,7 +509,7 @@
     </content>
 
     <content content-id="popular-post-1-br">
-        <display-name xml:lang="x-default">popular-post-1-br</display-name>
+        <display-name xml:lang="x-default">Popular Post BR 1</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
@@ -534,7 +535,7 @@
     </content>
 
     <content content-id="popular-post-1-gap">
-        <display-name xml:lang="x-default">popular-post-1-gap</display-name>
+        <display-name xml:lang="x-default">Popular Post GAP 1</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
@@ -560,12 +561,12 @@
     </content>
 
     <content content-id="popular-post-2-br">
-        <display-name xml:lang="x-default">popular-post-2-br</display-name>
+        <display-name xml:lang="x-default">Popular Post BR 2</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
         <page-attributes>
-            <page-title xml:lang="x-default">Popular Post BR 1</page-title>
+            <page-title xml:lang="x-default">Popular Post BR 2</page-title>
             <page-url xml:lang="x-default">test-blog</page-url>
         </page-attributes>
         <custom-attributes>
@@ -586,12 +587,12 @@
     </content>
 
     <content content-id="popular-post-2-gap">
-        <display-name xml:lang="x-default">popular-post-2-gap</display-name>
+        <display-name xml:lang="x-default">Popular Post GAP 2</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <template>content/content/blogPageContent.isml</template>
         <page-attributes>
-            <page-title xml:lang="x-default">Popular Post GAP 1</page-title>
+            <page-title xml:lang="x-default">Popular Post GAP 2</page-title>
             <page-url xml:lang="x-default">test-blog</page-url>
         </page-attributes>
         <custom-attributes>
@@ -3230,5 +3231,75 @@
         <online-flag>true</online-flag>
         <page-attributes/>
     </content>
+
     <!-- Blog Link Content Assets -->
+
+    <content content-id="41c73f297adf29184a3e43ef85">
+        <type>component.bloglink_assets.blogLinkArticle</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "articleID" : "blog-link-shop-story-1-gap",
+  "showPlaceholderImage" : false,
+  "templateID" : 3
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="96a58ca717c171da3cea51bdad">
+        <type>component.bloglink_assets.blogLinkArticle</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "articleID" : "home-blog-article-1-gap",
+  "showPlaceholderImage" : false,
+  "templateID" : 2
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="00f9368c722ba279b5e09c56d4">
+        <type>component.bloglink_assets.blogLinkArticle</type>
+        <config>{
+  "visibility" : [ ]
+}</config>
+        <data xml:lang="x-default">{
+  "articleID" : "home-blog-article-2-gap",
+  "showPlaceholderImage" : false,
+  "templateID" : 1
+}</data>
+        <online-flag>true</online-flag>
+        <page-attributes/>
+    </content>
+
+    <content content-id="blog-link-shop-story-1-gap">
+        <display-name xml:lang="x-default">Shop the story GAP BLOG</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <template>content/content/blogPageContent.isml</template>
+        <page-attributes>
+            <page-title xml:lang="x-default">Shop the story GAP BLOG</page-title>
+            <page-url xml:lang="x-default">test-blog</page-url>
+        </page-attributes>
+        <custom-attributes>
+            <custom-attribute attribute-id="BlogLinkArticleDate">2023-08-29T12:18:00.000+0000</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateInMilliseconds">1693311518777</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateMonth">7</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleDateYear">2023</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkArticleLocale">default</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsImported">0</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkIsLocal">1</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostMeta">{"products":[{"productid":"000335786"},{"productid":"000314241"},{"productid":"000730212"}]}</custom-attribute>
+            <custom-attribute attribute-id="BlogLinkPostOnline">1</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;}.osf-bl-row{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap;padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}.osf-bl-cell{min-height:75px;flex-grow:1;flex-basis:100%;}#ijl2o{padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;}#i3n0r{color:rgb(217, 131, 166);}@media (max-width: 768px){.osf-bl-row{flex-wrap:wrap;}}&lt;/style&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Insert title here&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;&lt;section class="bdg-sect"&gt;&lt;h1 class="heading"&gt;Insert title here&lt;/h1&gt;&lt;p class="paragraph"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua&lt;/p&gt;&lt;/section&gt;&lt;div class="osf-bl-row"&gt;&lt;div class="osf-bl-cell"&gt;&lt;div id="ijl2o"&gt;Insert your text here&lt;/div&gt;&lt;/div&gt;&lt;div class="osf-bl-cell"&gt;&lt;a id="i3n0r"&gt;Link&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+            <folder-link folder-id="blog-jp-c-test-blog"/>
+        </folder-links>
+    </content>
+
 </library>

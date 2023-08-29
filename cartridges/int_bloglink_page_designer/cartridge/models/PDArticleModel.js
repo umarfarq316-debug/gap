@@ -61,7 +61,7 @@ function getArticleFeatureImage(Article) {
 function getFeaturedMedia(Article) {
     let result = '';
     if (!empty(Article.custom)) {
-        result = BlogHelper.parseStaticLink(Article.custom.BlogLinkArticleFeaturedMedia) || URLUtils.staticURL('/experience/components/bloglink_assets/articlenotfound.png').toString();
+        result = BlogHelper.parseStaticLink(Article.custom.BlogLinkArticleFeaturedMedia);
     }
     return result;
 }

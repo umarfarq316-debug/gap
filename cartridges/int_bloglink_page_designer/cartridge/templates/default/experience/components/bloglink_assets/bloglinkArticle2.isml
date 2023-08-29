@@ -1,0 +1,29 @@
+<isinclude template="pdBlogModules" />
+<isinclude template="blogRequires" />
+
+<isset name="article" value="${pdict.content}" scope="page" />
+
+<isif condition="${!empty(article)}">
+    <div class="d-flex justify-content-center">
+        <h3 class="h3">
+            <ispdarticletitle article="${article}" islink="${true}" />
+        </h3>
+    </div>
+    <article class="d-flex flex-row card mb-3" >
+        <div class="col-3">
+            <ispdfeaturedmedia article="${article}" useplaceholder="${pdict.showPlaceholderImage}" />
+        </div>
+        <section class="col-9 blog-content-asset">
+            <header>
+                <div class="d-flex justify-content-between">
+                    <ispdarticlecategories article="${article}" />
+                </div>
+            </header>
+
+            <div class="renderContent">
+                <ispdrendercontent content="${article.content}" />
+            </div>
+            <ispdarticletags article="${article}" />
+        </section>
+    </article>
+</isif>

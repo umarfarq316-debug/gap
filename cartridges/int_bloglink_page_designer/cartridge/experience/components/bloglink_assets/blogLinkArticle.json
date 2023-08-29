@@ -1,0 +1,35 @@
+{
+    "name": "BlogLink Article",
+    "group": "bloglink_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "configurations",
+            "name": "Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "articleID",
+                    "name": "Article ID",
+                    "description": "Specify content asset ID",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "templateID",
+                    "name": "Tile Template ID",
+                    "description": "Specify article template ID",
+                    "type": "enum",
+                    "values": [1, 2, 3],
+                    "required": true
+                },
+                {
+                    "id": "showPlaceholderImage",
+                    "name": "Show Placeholder Image",
+                    "description": "Use Placeholder image if article has no featured media image",
+                    "type": "boolean",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}
