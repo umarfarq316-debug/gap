@@ -263,7 +263,6 @@ server.replace(
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
-        var OrderMgr = require("dw/order/OrderMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.track");
 
         var breadcrumbs = [
@@ -272,23 +271,13 @@ server.replace(
                 url: URLUtils.https("Login-Show").toString()
             }
         ];
-        var guestOrerDetails;
-        var guestUserFullName;
+
         if (req.form.trackOrderEmail && req.form.trackOrderNumber) {
             var orderModel = orderHelpers.getOrderDetails(req);
-            var addressLength = Object.keys(orderModel.billing.billingAddress.address).length;
-            if (addressLength == 0) {
-                var guestOrderNum = req.form.trackOrderNumber;
-                guestOrerDetails = OrderMgr.getOrder(guestOrderNum);
-                if (guestOrerDetails.billingAddress) {
-                    guestUserFullName = guestOrerDetails.billingAddress.fullName; 
-                }                 
-            }
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
-                isComingFromOrderTrack: true,
-                guestUserFullName: guestUserFullName
+                isComingFromOrderTrack: true
             });
         } else {
             res.redirect(URLUtils.url("Login-Show"));
