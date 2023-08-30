@@ -62,7 +62,9 @@
             }
         }
         .slick-arrow {
+            @include media-breakpoint-down(md) {
             display: none !important;
+            }
         }
         .product-tile .tile-body {
             padding-left: rem-calc(10);
@@ -109,6 +111,11 @@
     }
     .recommendations .carousel-inner .glide-slides .glide-slide {
         padding: 0;
+        .product {
+            .price , .tile-body-footer , .marketing-flags {
+                display: none;
+            }
+        }
     }
 }
 
