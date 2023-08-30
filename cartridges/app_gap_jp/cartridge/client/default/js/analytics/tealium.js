@@ -395,6 +395,7 @@ module.exports = {
             var pageName = sliceAndConcatForQuickAddStart(utagData.page_name);
             window.utag.view({
                 business_unit_id: utagData.business_unit_id,
+                channel: utagData.channel,
                 event_name: "quickadd_start",
                 page_name : pageName,
                 page_type : "QuickAddStart",
