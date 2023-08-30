@@ -24,11 +24,7 @@
             <div class="details" style="margin: 20px 0;">
                 <div class="customer-name">
                     <isprint value="${Resource.msg("returned.order.status.customer.name", "order", null)}" encoding="off" />
-                    <isif condition="${(pdict.order.billing.billingAddress.address.firstName) && (pdict.order.billing.billingAddress.address.lastName)}">
-                        <isprint value="${pdict.order.billing.billingAddress.address.firstName}" /> <isprint value="${pdict.order.billing.billingAddress.address.lastName}" />
-                    <iselse/>
-                        <isprint value="${pdict.guestUserFullName}" />
-                    </isif>
+                    <isprint value="${pdict.order.billing.billingAddress.address.firstName}" /> <isprint value="${pdict.order.billing.billingAddress.address.lastName}" />
                 </div>
                 <div class="original-order-date">
                     <isprint value="${Resource.msg("original.order.date", "order", null)}" encoding="off" />
