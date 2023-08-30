@@ -10,7 +10,7 @@
     <field formid="address1" label="label.input.address1" type="string" mandatory="true" binding="address1" max-length="50"
            missing-error="address.address1.missing" range-error="error.message.100orless"/>
     <field formid="address2" label="label.input.address2" type="string" mandatory="false" binding="address2"
-           max-length="100" missing-error="address.address1.missing" range-error="error.message.100orless"/>
+           max-length="50" missing-error="address.address1.missing" range-error="error.message.100orless"/>
     <field formid="apartmentname" label="label.input.apartment" type="string" mandatory="false" binding="address2"
            max-length="100" range-error="error.message.100orless"/>
     <field formid="city" label="label.input.city" type="string" mandatory="true" binding="city" min-length="2"
