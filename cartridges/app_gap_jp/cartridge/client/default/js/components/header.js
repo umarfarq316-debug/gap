@@ -231,4 +231,28 @@ module.exports = function () {
     
     retainMenu();
 
+    var selectedLinkId = sessionStorage.getItem('selectedLinkId');
+    var selectedSubLinkId = sessionStorage.getItem('selectedSubLinkId');
+    
+    if (selectedLinkId) {
+        $('#' + selectedLinkId).addClass('selected');
+    }
+    
+    if (selectedSubLinkId) {
+        $('#' + selectedSubLinkId).addClass('selected');
+        $('#' + selectedSubLinkId).parents('.main-nav-link').find('.dropdown-toggle').addClass('active');
+    }
+    
+    // Handle top-level menu clicks
+    $('.menu-group .dropdown-toggle').click(function(e) {
+       // e.preventDefault();
+        sessionStorage.setItem('selectedLinkId', $(this).attr('id'));
+    });
+
+    // Handle sub-menu clicks
+    $('.menu-group .dropdown-link').click(function(e) {
+        // e.preventDefault();
+        sessionStorage.setItem('selectedSubLinkId', $(this).attr('id'));
+    });
+
 };
