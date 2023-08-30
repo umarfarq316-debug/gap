@@ -170,7 +170,7 @@ module.exports = {
                 validateInvalidFields($form);
             }
 
-            if ($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) {
+            if (($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) || ($(this).val() == "")) {
                 this.setCustomValueError($(this).data("range-error"));
                 $(this).trigger("invalid");
             } else {
