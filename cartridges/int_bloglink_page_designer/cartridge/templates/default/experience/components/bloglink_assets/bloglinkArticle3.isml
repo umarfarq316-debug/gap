@@ -9,14 +9,19 @@
             <h3 class="h3">
                 <ispdarticletitle article="${article}" islink="${true}" />
             </h3>
+            <header>
+                <isif condition="${pdict.showArticleDate}">
+                    <ispdarticledate article="${article}" />
+                </isif>
+                <isif condition="${pdict.showCategories}">
+                    <div class="d-flex justify-content-between">
+                        <ispdarticlecategories article="${article}" />
+                    </div>
+                </isif>
+            </header>
         </div>
         <ispdfeaturedmedia article="${article}" useplaceholder="${pdict.showPlaceholderImage}" />
         <section class="blog-content-asset">
-            <header>
-                <div class="d-flex justify-content-between">
-                    <ispdarticlecategories article="${article}" />
-                </div>
-            </header>
 
             <div class="renderContent">
                 <ispdrendercontent content="${article.content}" />

@@ -15,9 +15,14 @@
         </div>
         <section class="col-9 blog-content-asset">
             <header>
-                <div class="d-flex justify-content-between">
-                    <ispdarticlecategories article="${article}" />
-                </div>
+                <isif condition="${pdict.showArticleDate}">
+                    <ispdarticledate article="${article}" />
+                </isif>
+                <isif condition="${pdict.showCategories}">
+                    <div class="d-flex justify-content-between">
+                        <ispdarticlecategories article="${article}" />
+                    </div>
+                </isif>
             </header>
 
             <div class="renderContent">

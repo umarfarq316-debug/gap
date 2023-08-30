@@ -27,19 +27,11 @@ module.exports.render = function (context, modelIn) {
 
         model.content = new PDArticleModel(article);
         model.showPlaceholderImage = content.showPlaceholderImage || false;
-        model.showPlaceholderImage = content.showPlaceholderImage || false;
+        model.showArticleDate = content.showArticleDate || false;
+        model.showCategories = content.showCategories || false;
 
-        if (article.online) {
-            switch (content.templateID) {
-                case 1:
-                    return new Template('experience/components/bloglink_assets/bloglinkArticle1').render(model).text;
-                case 2:
-                    return new Template('experience/components/bloglink_assets/bloglinkArticle2').render(model).text;
-                case 3:
-                    return new Template('experience/components/bloglink_assets/bloglinkArticle3').render(model).text;
-                default:
-                    break;
-            }
+        if (article.online && content.templateID) {
+            return new Template('experience/components/bloglink_assets/' + content.templateID).render(model).text;
         }
     } catch (error) {
         bloglinkLogger.error(error.toString());

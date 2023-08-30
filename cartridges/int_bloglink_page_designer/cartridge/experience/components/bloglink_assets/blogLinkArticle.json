@@ -18,8 +18,22 @@
                     "name": "Tile Template ID",
                     "description": "Specify article template ID",
                     "type": "enum",
-                    "values": [1, 2, 3],
+                    "values": ["bloglinkArticle1", "bloglinkArticle2", "bloglinkArticle3"],
                     "required": true
+                },
+                {
+                    "id": "showCategories",
+                    "name": "Display Categories",
+                    "description": "Display categories assigned to article",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "showArticleDate",
+                    "name": "Display Article Date",
+                    "description": "Display article creation date",
+                    "type": "boolean",
+                    "required": false
                 },
                 {
                     "id": "showPlaceholderImage",

@@ -2272,6 +2272,15 @@
     <content-link content-id="67bcb975fa209938910700c9f6" type="page.storePage.brandPoints">
       <position>0.0</position>
     </content-link>
+    <content-link content-id="00f9368c722ba279b5e09c56d4" type="page.storePage.main">
+      <position>8.0</position>
+    </content-link>
+    <content-link content-id="96a58ca717c171da3cea51bdad" type="page.storePage.main">
+      <position>9.0</position>
+    </content-link>
+    <content-link content-id="41c73f297adf29184a3e43ef85" type="page.storePage.main">
+      <position>10.0</position>
+    </content-link>
   </content-links>
   <sitemap-included-flag>false</sitemap-included-flag>
 </content>
@@ -3240,9 +3249,11 @@
   "visibility" : [ ]
 }</config>
         <data xml:lang="x-default">{
+  "showCategories" : true,
+  "showArticleDate" : true,
   "articleID" : "blog-link-shop-story-1-gap",
-  "showPlaceholderImage" : false,
-  "templateID" : 3
+  "showPlaceholderImage" : true,
+  "templateID" : "bloglinkArticle3"
 }</data>
         <online-flag>true</online-flag>
         <page-attributes/>
@@ -3254,9 +3265,11 @@
   "visibility" : [ ]
 }</config>
         <data xml:lang="x-default">{
+  "showCategories" : true,
+  "showArticleDate" : true,
   "articleID" : "home-blog-article-1-gap",
   "showPlaceholderImage" : false,
-  "templateID" : 2
+  "templateID" : "bloglinkArticle2"
 }</data>
         <online-flag>true</online-flag>
         <page-attributes/>
@@ -3268,9 +3281,11 @@
   "visibility" : [ ]
 }</config>
         <data xml:lang="x-default">{
+  "showCategories" : true,
+  "showArticleDate" : true,
   "articleID" : "home-blog-article-2-gap",
   "showPlaceholderImage" : false,
-  "templateID" : 1
+  "templateID" : "bloglinkArticle1"
 }</data>
         <online-flag>true</online-flag>
         <page-attributes/>

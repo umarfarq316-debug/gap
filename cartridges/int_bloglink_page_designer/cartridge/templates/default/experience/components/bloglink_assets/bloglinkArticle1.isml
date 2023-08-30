@@ -12,15 +12,20 @@
     <article class="d-flex flex-row card mb-3" >
         <section class="blog-content-asset col-9">
             <header>
-                <div class="d-flex justify-content-between">
-                    <ispdarticlecategories article="${article}" />
-                </div>
+                <isif condition="${pdict.showArticleDate}">
+                    <ispdarticledate article="${article}" />
+                </isif>
+                <isif condition="${pdict.showCategories}">
+                    <div class="d-flex justify-content-between">
+                        <ispdarticlecategories article="${article}" />
+                    </div>
+                    <ispdarticletags article="${article}" />
+                </isif>
             </header>
 
             <div class="renderContent">
                 <ispdrendercontent content="${article.content}" />
             </div>
-            <ispdarticletags article="${article}" />
         </section>
         <div class="col-3">
             <ispdfeaturedmedia article="${article}" useplaceholder="${pdict.showPlaceholderImage}" />
