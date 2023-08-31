@@ -170,12 +170,22 @@ module.exports = {
                 validateInvalidFields($form);
             }
 
-            if (($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) || ($(this).val() == "")) {
-                this.setCustomValueError($(this).data("range-error"));
-                $(this).trigger("invalid");
+            if (this.hasAttribute("required")) {
+                if (($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) || ($(this).val() == "")) {
+                    this.setCustomValueError($(this).data("range-error"));
+                    $(this).trigger("invalid");
+                } else {
+                    this.removeCustomValueError();
+                    $(this).removeClass("is-invalid");
+                }
             } else {
-                this.removeCustomValueError();
-                $(this).removeClass("is-invalid");
+                if (($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length)) {
+                    this.setCustomValueError($(this).data("range-error"));
+                    $(this).trigger("invalid");
+                } else {
+                    this.removeCustomValueError();
+                    $(this).removeClass("is-invalid");
+                }
             }
 
             checkValid($form);
