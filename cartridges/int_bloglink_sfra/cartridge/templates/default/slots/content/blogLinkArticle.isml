@@ -18,13 +18,13 @@
                                 <isarticlecategories article="${article}" />
                             </div>
                         </header>
+                        <isfeaturedmedia article="${article}" useplaceholder="${false}" />
 
                         <div class="renderContent">
                             <isrendercontent content="${article.custom.body}" />
                         </div>
                         <isarticletags article="${article}" />
                     </section>
-                    <ispdfeaturedmedia article="${article}" useplaceholder="${true}" />
                 </div>
             <iselse>
                 <iscomment> If the article is not exist or not online, show the error message </iscomment>
