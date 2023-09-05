@@ -177,6 +177,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     .nav-link {
                         @include media-breakpoint-up(lg) {
                             color: $black;
+                            &.selected {
+                                color: #929292;
+                            }
                         }
                     }
                 }
@@ -241,6 +244,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                         .nav-link {
                             @include media-breakpoint-up(lg) {
                                 color: $black;
+                                &.selected {
+                                    color: #929292;
+                                }
                             }
                         }
                     }
@@ -367,6 +373,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     .nav-link {
                         @include media-breakpoint-up(lg) {
                             color: $white;
+                            &.selected {
+                                color: #929292;
+                            }
                         }
                     }
                 }

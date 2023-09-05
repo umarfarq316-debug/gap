@@ -47,6 +47,9 @@
             @include media-breakpoint-up(lg) {
                 font-size: rem-calc(12);
                 color: $menu-item;
+                &.selected {
+                    color: #929292 !important;
+                }
             }
         }
     }
@@ -106,6 +109,11 @@
 
     .dropdown-link {
         color: $menu-item;
+        @include media-breakpoint-up(lg) {
+            &.selected{
+                color: #929292 !important;
+            }
+        }
     }
 
     .dropdown-menu-last {
@@ -229,8 +237,18 @@
 
 @include media-breakpoint-up(lg) {
     .main-menu-container {
+        .dropdown-menu.show {
+            box-shadow: 0px 5px 5px 0px rgba(0,0,0,0.2);
+        }
         .dropdown-menu.show > .dropdown-menu-inner {
             max-width: rem-calc(1108);
+            column-count: unset;
+            display: flex;
+            justify-content: space-evenly;
+            .dropdown-link.dropdown-collapse {
+                text-transform: uppercase;
+            }
         }
+
     }
 }
