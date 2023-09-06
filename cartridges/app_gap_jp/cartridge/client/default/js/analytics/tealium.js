@@ -399,13 +399,13 @@ module.exports = {
                 event_name: "quickadd_start",
                 page_name : pageName,
                 page_type : "QuickAddStart",
-                product_category: utagData.category_name,
-                product_category_id: utagData.category_id,
-                product_brand: utagData.brand_code,
-                product_id: product_Data.pid ? product_Data.pid.slice(0, 6) : "",
-                product_cc_id: product_Data.pid ? product_Data.pid : "",
-                product_name: product_Data.productName ? product_Data.productName : "",
-                product_size:"",
+                product_category: [utagData.category_name],
+                product_category_id: [utagData.category_id],
+                product_brand: [utagData.brand_code],
+                product_id: product_Data.pid ? [product_Data.pid.slice(0, 6)] : "",
+                product_cc_id: product_Data.pid ? [product_Data.pid] : "",
+                product_name: product_Data.productName ? [product_Data.productName] : "",
+                product_size: [""],
                 sfcc: utagData.sfcc
             });
         });
