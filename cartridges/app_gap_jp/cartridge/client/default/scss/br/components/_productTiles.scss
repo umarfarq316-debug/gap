@@ -1,6 +1,12 @@
 .product-tile,
 .product-details-block {
     .tile-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        color: $white;
+        padding: 0px 1.25rem 1.25rem;
+        width: 100%;
         .price {
             font-size: rem-calc(12);
             line-height: 1.6rem;

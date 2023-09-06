@@ -64,15 +64,25 @@
 
 .container {
     .product-grid {
+        margin: 0;
+        padding: 0;
         .marketing-heading {
             color: $venus;
             font-size: rem-calc(23);
             line-height: rem-calc(32);
             font-weight: 700;
         }
+
+        .marketing-banner,
+        [class*="col-"] {
+            padding: 0;
+            @include media-breakpoint-up(lg) {
+                padding: 0 ;
+            }
+        }
     }
 }
-
+        
 .result-heading {
     color: $ivory;
     font-size: rem-calc(23);
@@ -262,4 +272,11 @@
 
 .header-message-br .header-inner-msg {
     padding: 12px 0 !important;
+}
+
+
+.product-list-section {
+    @include media-breakpoint-up (lg) {
+        width: calc(100%) !important;
+    }
 }

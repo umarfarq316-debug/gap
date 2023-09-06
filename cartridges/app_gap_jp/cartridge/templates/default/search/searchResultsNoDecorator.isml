@@ -1,162 +1,326 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="categoryCustomAttributes" value="${pdict.apiProductSearch.category.custom}" scope="page" />
 
-<div class="container search-results px-lg-6">
-    <div class="row">
-        <div class="col-12 px-0 px-lg-3">
-            <isif condition="${pdict.productSearch.isCategorySearch}">
-                <div class="top-category-content d-flex flex-column d-none">
-                    <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
-                    <div class="order-1 breadcrumbs-container">
-                        <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+<isif condition="${IsGAPBrand}">
+    <iscomment> GAP PLP Page layout  </iscomment>
+    <div class="container search-results px-lg-6">
+        <div class="row">
+            <div class="col-12 px-0 px-lg-3">
+                <isif condition="${pdict.productSearch.isCategorySearch}">
+                    <div class="top-category-content d-flex flex-column d-none">
+                        <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
+                        <div class="order-1 breadcrumbs-container">
+                            <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+                        </div>
                     </div>
-                </div>
-                <iscomment>  main category banner   </iscomment>
-                <isif condition="${categoryCustomAttributes.mainBannerImage }">
-                    <a href="${categoryCustomAttributes.mainBannerUrl}" class="main-banner-image">
-                        <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
-                    </a>
+                    <iscomment>  main category banner   </iscomment>
+                    <isif condition="${categoryCustomAttributes.mainBannerImage }">
+                        <a href="${categoryCustomAttributes.mainBannerUrl}" class="main-banner-image">
+                            <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
+                        </a>
+                    </isif>
+                    <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${pdict.apiProductSearch.category}"/>
+                    <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
+                    <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
+                    <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
+                    <h1 class="header page-title p-0 m-0 position-absolute opacity-0 back-layer">
+                        <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                        <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                            <isprint value="${pdict.tzaAttributes.h1}"/>
+                        <iselse>
+                            <isprint value="${pdict.productSearch.category && pdict.productSearch.category.name}"/>
+                        </isif>
+                    </h1>
                 </isif>
-                <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${pdict.apiProductSearch.category}"/>
-                <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
-                <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
-                <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
-                <h1 class="header page-title p-0 m-0 position-absolute opacity-0 back-layer">
-                    <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
-                    <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
-                        <isprint value="${pdict.tzaAttributes.h1}"/>
-                    <iselse>
-                        <isprint value="${pdict.productSearch.category && pdict.productSearch.category.name}"/>
-                    </isif>
-                </h1>
-            </isif>
 
-            <div class="tab-content">
-                <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
-                    <isinclude template="search/pageHeading" />
+                <div class="tab-content">
+                    <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
+                        <isinclude template="search/pageHeading" />
 
-                    <isif condition="${pdict.productSearch.productIds.length > 0}">
-                        <div class="d-lg-none">
-                            <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                <div class="matching-result-count px-2">
-                                    <span class="search-matching-results">
-                                        <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
-                                    </span>
-                                </div>
-                            <iselse>
-                                <div class="matching-result-count px-2">
-                                    <span class="search-matching-results">
-                                        <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
-                                    </span>
-                                </div>
-                            </isif>
-                        </div>
-                        <div class="search-applied-container d-flex mb-lg-2">
-                            <isif condition="${pdict.productSearch.productIds.length > 0}">
-                                <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
-                                    <isinclude template="search/appliedFilterChips" />
-                                </div>
-                            </isif>
-                            <div class="d-flex search-filter-section">
-                                <div class="col-6 d-lg-none filter-button px-0">
-                                    <button type="button" class="btn btn-primary filter-results col-12">
-                                        <isinlinesvg svg_src="icon-sliders" svg_width="24" />
-                                        ${Resource.msg('button.filter', 'search', null)}
-                                    </button>
-                                </div>
-                                <div class="col-6 col-lg-12 px-0 sort-by-section">
-                                    <div class="sort-container position-relative">
-                                        <isinclude template="search/sortOrderMenu" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </isif>
-
-                    <!--- Refinements reset link --->
-                    <div class="d-none">
-                        <isinclude template="search/components/resetLink" />
-                    </div>
-                </div>
-
-                <div class="no-result-clear-filter">
-                    <isinclude template="search/components/resetLink" />
-                </div>
-
-                <isif condition="${pdict.productSearch.productIds.length > 0}">
-                    <iscomment>  Refinement bar  </iscomment>
-                    <div class="row g-0">
-                        <div class="refinement-bar col-lg-3 d-lg-block">
-                            <div class="d-none d-lg-block">
-                                <isinclude template="search/components/resetLink" />
+                        <isif condition="${pdict.productSearch.productIds.length > 0}">
+                            <div class="d-lg-none">
                                 <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                    <div class="matching-result-count">
+                                    <div class="matching-result-count px-2">
                                         <span class="search-matching-results">
                                             <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
                                         </span>
                                     </div>
                                 <iselse>
-                                    <div class="matching-result-count">
+                                    <div class="matching-result-count px-2">
                                         <span class="search-matching-results">
                                             <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                         </span>
                                     </div>
                                 </isif>
                             </div>
-                            <isinclude url="${pdict.refineurl}"/>
-                        </div>
-
-                        <div class="col-sm-12 col-lg-9 ps-lg-0 product-list-section">
-                            <iscomment>  Product Grid  </iscomment>
-                            <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
-                                <isinclude template="search/productGrid" />
+                            <div class="search-applied-container d-flex mb-lg-2">
+                                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                                    <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
+                                        <isinclude template="search/appliedFilterChips" />
+                                    </div>
+                                </isif>
+                                <div class="d-flex search-filter-section">
+                                    <div class="col-6 d-lg-none filter-button px-0">
+                                        <button type="button" class="btn btn-primary filter-results col-12">
+                                            <isinlinesvg svg_src="icon-sliders" svg_width="24" />
+                                            ${Resource.msg('button.filter', 'search', null)}
+                                        </button>
+                                    </div>
+                                    <div class="col-6 col-lg-12 px-0 sort-by-section">
+                                        <div class="sort-container position-relative">
+                                            <isinclude template="search/sortOrderMenu" />
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+                        </isif>
+
+                        <!--- Refinements reset link --->
+                        <div class="d-none">
+                            <isinclude template="search/components/resetLink" />
                         </div>
                     </div>
-                </isif>
-            </div>
-            <iscomment> Content Grid </iscomment>
-            <div class="tab-pane container p-0" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
-                <div id="content-search-results" class="content-grid-header"></div>
-            </div>
-        </div>
-    </div>
-    <isif condition="${pdict.productSearch.productIds.length > 0}">
-        <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
-        <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
-        <isif condition="${!pdict.productSearch.isCategorySearch}">
-            <iscomment> Product carousel on search result page for GAP and BR </iscomment>
-            <isif condition="${recommendationConfig.searchresult > 0}">
-                    <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-                        <div class="noresult-container-carousel">
-                            <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
-                        </div>
-                    <iselse>
-                        <div class="noresult-container-carousel">
-                            <isslot id="search-results-recommendations-br1" description="Product carousel on search result page" context="global" />
+
+                    <div class="no-result-clear-filter">
+                        <isinclude template="search/components/resetLink" />
+                    </div>
+
+                    <isif condition="${pdict.productSearch.productIds.length > 0}">
+                        <iscomment>  Refinement bar  </iscomment>
+                        <div class="row g-0">
+                            <div class="refinement-bar col-lg-3 d-lg-block">
+                                <div class="d-none d-lg-block">
+                                    <isinclude template="search/components/resetLink" />
+                                    <isif condition="${!pdict.productSearch.isCategorySearch}">
+                                        <div class="matching-result-count">
+                                            <span class="search-matching-results">
+                                                <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                                            </span>
+                                        </div>
+                                    <iselse>
+                                        <div class="matching-result-count">
+                                            <span class="search-matching-results">
+                                                <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
+                                            </span>
+                                        </div>
+                                    </isif>
+                                </div>
+                                <isinclude url="${pdict.refineurl}"/>
+                            </div>
+
+                            <div class="col-sm-12 col-lg-9 ps-lg-0 product-list-section">
+                                <iscomment>  Product Grid  </iscomment>
+                                <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
+                                    <isinclude template="search/productGrid" />
+                                </div>
+                            </div>
                         </div>
                     </isif>
-                    <isif condition="${recommendationConfig.searchresult === 2}">
+                </div>
+                <iscomment> Content Grid </iscomment>
+                <div class="tab-pane container p-0" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
+                    <div id="content-search-results" class="content-grid-header"></div>
+                </div>
+            </div>
+        </div>
+        <isif condition="${pdict.productSearch.productIds.length > 0}">
+            <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+            <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
+            <isif condition="${!pdict.productSearch.isCategorySearch}">
+                <iscomment> Product carousel on search result page for GAP and BR </iscomment>
+                <isif condition="${recommendationConfig.searchresult > 0}">
                         <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
                             <div class="noresult-container-carousel">
-                                <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                                <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
                             </div>
                         <iselse>
                             <div class="noresult-container-carousel">
-                                <isslot id="search-results-recommendations-br2" description="Product carousel on search result page" context="global" />
+                                <isslot id="search-results-recommendations-br1" description="Product carousel on search result page" context="global" />
                             </div>
                         </isif>
+                        <isif condition="${recommendationConfig.searchresult === 2}">
+                            <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                                <div class="noresult-container-carousel">
+                                    <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                                </div>
+                            <iselse>
+                                <div class="noresult-container-carousel">
+                                    <isslot id="search-results-recommendations-br2" description="Product carousel on search result page" context="global" />
+                                </div>
+                            </isif>
+                    </isif>
                 </isif>
             </isif>
         </isif>
-    </isif>
-    <div class="recom-return-back d-none">
-        <div   class="add-to-cart-modal-carousel-quickview modal-recommend" id= "quickview-recommend-addtocart-modal">
-            <isif condition="${IsGAPBrand}">
-                <isslot id="popupmodal-gap" context="global" description="Recommendation" />
-            <iselse>
-                <isslot id="popupmodal-br" context="global" description="Recommendation" />
-            </isif>
+        <div class="recom-return-back d-none">
+            <div   class="add-to-cart-modal-carousel-quickview modal-recommend" id= "quickview-recommend-addtocart-modal">
+                <isif condition="${IsGAPBrand}">
+                    <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+                <iselse>
+                    <isslot id="popupmodal-br" context="global" description="Recommendation" />
+                </isif>
+            </div>
         </div>
     </div>
-</div>
+<iselse>
+    <iscomment> BR PLP Page layout  </iscomment>
+    <div class="container search-results">
+        <div class="row">
+            <div class="col-12 px-0">
+                <isif condition="${pdict.productSearch.isCategorySearch}">
+                    <div class="top-category-content d-flex flex-column d-none">
+                        <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
+                        <div class="order-1 breadcrumbs-container">
+                            <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+                        </div>
+                    </div>
+                    <iscomment>  main category banner   </iscomment>
+                    <isif condition="${categoryCustomAttributes.mainBannerImage }">
+                        <a href="${categoryCustomAttributes.mainBannerUrl}" class="main-banner-image">
+                            <img src="${categoryCustomAttributes.mainBannerImage.absURL}" alt="">
+                        </a>
+                    </isif>
+                    <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${pdict.apiProductSearch.category}"/>
+                    <isslot id="category-description" context="category" description="Category Description " context-object="${pdict.apiProductSearch.category}"/>
+                    <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
+                    <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
+                    <h1 class="header page-title p-0 m-0 position-absolute opacity-0 back-layer">
+                        <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                        <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                            <isprint value="${pdict.tzaAttributes.h1}"/>
+                        <iselse>
+                            <isprint value="${pdict.productSearch.category && pdict.productSearch.category.name}"/>
+                        </isif>
+                    </h1>
+                </isif>
+
+                <div class="tab-content">
+                    <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
+                        <isinclude template="search/pageHeading" />
+
+                        <isif condition="${pdict.productSearch.productIds.length > 0}">
+                            <div class="d-lg-none">
+                                <isif condition="${!pdict.productSearch.isCategorySearch}">
+                                    <div class="matching-result-count px-2">
+                                        <span class="search-matching-results">
+                                            <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                                        </span>
+                                    </div>
+                                <iselse>
+                                    <div class="matching-result-count px-2">
+                                        <span class="search-matching-results">
+                                            <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
+                                        </span>
+                                    </div>
+                                </isif>
+                            </div>
+                            <div class="search-applied-container d-flex mb-lg-2">
+                                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                                    <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
+                                        <isinclude template="search/appliedFilterChips" />
+                                    </div>
+                                </isif>
+                                <div class="d-flex search-filter-section">
+                                    <div class="col-6 d-lg-none filter-button px-0">
+                                        <button type="button" class="btn btn-primary filter-results col-12">
+                                            <isinlinesvg svg_src="icon-sliders" svg_width="24" />
+                                            ${Resource.msg('button.filter', 'search', null)}
+                                        </button>
+                                    </div>
+                                    <div class="col-6 col-lg-12 px-0 sort-by-section">
+                                        <div class="sort-container position-relative">
+                                            <isinclude template="search/sortOrderMenu" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </isif>
+
+                        <!--- Refinements reset link --->
+                        <div class="d-none">
+                            <isinclude template="search/components/resetLink" />
+                        </div>
+                    </div>
+
+                    <div class="no-result-clear-filter">
+                        <isinclude template="search/components/resetLink" />
+                    </div>
+
+                    <isif condition="${pdict.productSearch.productIds.length > 0}">
+                        <iscomment>  Refinement bar  </iscomment>
+                        <div class="row g-0">
+                            <div class="refinement-bar col-lg-3 d-none">
+                                <div class="d-none d-lg-block">
+                                    <isinclude template="search/components/resetLink" />
+                                    <isif condition="${!pdict.productSearch.isCategorySearch}">
+                                        <div class="matching-result-count">
+                                            <span class="search-matching-results">
+                                                <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                                            </span>
+                                        </div>
+                                    <iselse>
+                                        <div class="matching-result-count">
+                                            <span class="search-matching-results">
+                                                <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
+                                            </span>
+                                        </div>
+                                    </isif>
+                                </div>
+                                <isinclude url="${pdict.refineurl}"/>
+                            </div>
+
+                            <div class="col-sm-12 product-list-section">
+                                <iscomment>  Product Grid  </iscomment>
+                                <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
+                                    <isinclude template="search/productGrid" />
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+                </div>
+                <iscomment> Content Grid </iscomment>
+                <div class="tab-pane container p-0" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
+                    <div id="content-search-results" class="content-grid-header"></div>
+                </div>
+            </div>
+        </div>
+        <isif condition="${pdict.productSearch.productIds.length > 0}">
+            <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+            <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
+            <isif condition="${!pdict.productSearch.isCategorySearch}">
+                <iscomment> Product carousel on search result page for GAP and BR </iscomment>
+                <isif condition="${recommendationConfig.searchresult > 0}">
+                        <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                            <div class="noresult-container-carousel">
+                                <isslot id="search-results-recommendations-gap1" description="Product carousel on search result page" context="global" />
+                            </div>
+                        <iselse>
+                            <div class="noresult-container-carousel">
+                                <isslot id="search-results-recommendations-br1" description="Product carousel on search result page" context="global" />
+                            </div>
+                        </isif>
+                        <isif condition="${recommendationConfig.searchresult === 2}">
+                            <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                                <div class="noresult-container-carousel">
+                                    <isslot id="search-results-recommendations-gap2" description="Product carousel on search result page" context="global" />
+                                </div>
+                            <iselse>
+                                <div class="noresult-container-carousel">
+                                    <isslot id="search-results-recommendations-br2" description="Product carousel on search result page" context="global" />
+                                </div>
+                            </isif>
+                    </isif>
+                </isif>
+            </isif>
+        </isif>
+        <div class="recom-return-back d-none">
+            <div   class="add-to-cart-modal-carousel-quickview modal-recommend" id= "quickview-recommend-addtocart-modal">
+                <isif condition="${IsGAPBrand}">
+                    <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+                <iselse>
+                    <isslot id="popupmodal-br" context="global" description="Recommendation" />
+                </isif>
+            </div>
+        </div>
+    </div>
+</isif>
