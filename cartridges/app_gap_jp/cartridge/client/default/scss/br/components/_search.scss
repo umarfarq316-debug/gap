@@ -64,15 +64,31 @@
 
 .container {
     .product-grid {
-        .marketing-heading {
-            color: $venus;
-            font-size: rem-calc(23);
-            line-height: rem-calc(32);
-            font-weight: 700;
+        margin: 0;
+        padding: 0;
+        .marketing-heading { 
+            line-height: rem-calc(32); 
+            color: $black;
+            font-size: 24px;
+            line-height: 3.2rem;
+            font-weight: 400;
+            font-family: 'Banana';
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 0.2rem;
+            padding: rem-calc(32) 0; 
+        }
+
+        .marketing-banner,
+        [class*="col-"] {
+            padding: 0;
+            @include media-breakpoint-up(lg) {
+                padding: 0 ;
+            }
         }
     }
 }
-
+        
 .result-heading {
     color: $ivory;
     font-size: rem-calc(23);
@@ -262,4 +278,11 @@
 
 .header-message-br .header-inner-msg {
     padding: 12px 0 !important;
+}
+
+
+.product-list-section {
+    @include media-breakpoint-up (lg) {
+        width: calc(100%) !important;
+    }
 }
