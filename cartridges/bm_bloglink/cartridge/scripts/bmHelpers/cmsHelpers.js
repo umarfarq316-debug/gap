@@ -312,7 +312,7 @@ function findProductByKey(key) {
             products.push({
                 ID: product.ID,
                 name: product.name,
-                image: product.getImage('large', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })
+                image: product.getImage('hi-res', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })
             });
         }
     }
@@ -325,7 +325,7 @@ function findProductByKey(key) {
             products.push({
                 ID: obj.product.ID,
                 name: obj.product.name,
-                image: (obj.product.getImage('large', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })).toString()
+                image: (obj.product.getImage('hi-res', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })).toString()
             });
         }
     }
