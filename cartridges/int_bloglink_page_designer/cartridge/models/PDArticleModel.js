@@ -37,7 +37,7 @@ function getPublishDate(Article) {
     } else {
         result = new Date();
     }
-    return result.toLocaleDateString();
+    return result;
 }
 
 /**
