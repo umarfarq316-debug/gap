@@ -184,6 +184,7 @@
             &.selected {
                 background-color: $prussian-blue;
                 color: $white;
+                pointer-events: none;
             }
 
             &.not-available {
