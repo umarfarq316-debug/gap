@@ -1,20 +1,20 @@
 
-<div class="returnPDF d-none" id="totalpagePdfTop">
+<div class="returnPDF" id="totalpagePdfTop">
     <isloop items="${pdict.order.returnedOrderNum}" var="returnedOrderNum" status="loopstatus">
         <div class="totalpagePdf" id="totalpagePdf">
             <div class="gapandbrlogo" style="display: inline-block; margin-top: 20px;">
                 <span>
-                    <img class="product-image" src="${URLUtils.staticURL('/images/gap_pdf.png')}" alt="cart icon" width="150" height="150" style="width: 25px; height: 25px; -webkit-print-color-adjust: exact; position: relative; z-index: 999;"/>
+                    <img class="product-image" src="${URLUtils.staticURL('/images/gap_60.svg')}" alt="cart icon" />
                 </span>
                 <span>
-                    <img class="product-image" src="${URLUtils.staticURL('/images/br_pdf.png')}" alt="cart icon" style="width: 25px; height: 25px; -webkit-print-color-adjust: exact;"/>
+                    <img class="product-image" src="${URLUtils.staticURL('/images/br_60.svg')}" alt="cart icon" />
                 </span>
             </div>
-            <div class="header-order-statement" style="text-align: right; margin-top: -25px; font-weight: bold;">
+            <div class="header-order-statement" style="text-align: right; margin-top: -25px; font-weight: bold; margin-right: 30px;">
                 <isprint value="${Resource.msg("returned.order.statemant", "order", null)}" encoding="off" />
             </div>
 
-            <div class="company-name-and-num my-3" style="text-align: right; margin-right: 30px !important; margin-top: 30px !important;">
+            <div class="company-name-and-num my-3" style="text-align: right; margin-right: 50px !important; margin-top: 30px !important;">
                 <isprint value="${Resource.msg("company.name", "order", null)}" encoding="off" />
                 <div class="company-num">
                     <isprint value="${Resource.msg("company.registration", "order", null)}" encoding="off" />
