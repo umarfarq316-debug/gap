@@ -24,8 +24,10 @@
 
             <div class="details" style="margin: 20px 0;">
                 <div class="customer-name">
-                    <isprint value="${Resource.msg("returned.order.status.customer.name", "order", null)}" encoding="off" />
-                    <isprint value="${pdict.order.billing.billingAddress.address.firstName}" /> <isprint value="${pdict.order.billing.billingAddress.address.lastName}" />
+                    <isif condition="${pdict.order.billing.billingAddress.address.firstName}">
+                        <isprint value="${Resource.msg("returned.order.status.customer.name", "order", null)}" encoding="off" />
+                        <isprint value="${pdict.order.billing.billingAddress.address.firstName}" /> <isprint value="${pdict.order.billing.billingAddress.address.lastName}" />
+                    </isif>
                 </div>
                 <div class="original-order-date">
                     <isprint value="${Resource.msg("original.order.date", "order", null)}" encoding="off" />
@@ -151,7 +153,7 @@
                         </tr>
                         <tr>
                             <td><p style="margin-bottom: 0px;"><isprint value="${Resource.msg("returned.order.shipping.fee", "order", null)}" encoding="off" /></p></td>
-                            <td style="width: 22%;"><p style="margin-bottom: 0px;"><isprint value="${}" /></p></td>
+                            <td style="width: 22%;"><p style="margin-bottom: 0px;"><isprint value="${pdict.order.returnShipmentFee}" /></p></td>
                         </tr>
                         <tr>
                             <td><p style="margin-bottom: 0px;"><isprint value="${Resource.msg("returned.order.sub.total", "order", null)}" encoding="off" /></p></td>

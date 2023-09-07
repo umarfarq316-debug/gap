@@ -447,7 +447,8 @@ function getOrderDetails(req) {
         var returnedOrderSubTotal;
         var taxAmount; 
         var returnedOrderNum = []; 
-        var paidPrice;         
+        var paidPrice; 
+        var returnShippingFee;         
         for (let z= 0; z < orderDetails.itemDetails.length; z++) {
             var unitStatuse = orderDetails.itemDetails[z].unitStatuses;
             if (unitStatuse[0].status == "RETURNED") {
@@ -462,8 +463,9 @@ function getOrderDetails(req) {
                     }
                     if (paidPrice) {
                         returnItemTotalSum += paidPrice;
+                        returnShippingFee = orderDetails.returnCharges.returnShippingFee;
                         returnedSubTotal = getFormattedPrice(returnItemTotalSum);
-                        subTotalAmount = returnItemTotalSum - 525;
+                        subTotalAmount = returnItemTotalSum - returnShippingFee;
                         returnedOrderSubTotal = getFormattedPrice(subTotalAmount);
                         taxAmount = getFormattedPrice(Math.ceil(subTotalAmount * (10/110)));
                         var returingAmount = [];
@@ -474,7 +476,7 @@ function getOrderDetails(req) {
         }
         
         orderModel.returnDate = returnDate;
-        
+        orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
         var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
             new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
         ) : "";
