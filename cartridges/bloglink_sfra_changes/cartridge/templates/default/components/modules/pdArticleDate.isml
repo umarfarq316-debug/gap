@@ -4,6 +4,6 @@
 </iscomment>
 <isif condition="${pdict.article.publishDate !== null}">
     <p class="article-publish-date">
-        <isprint value="${pdict.article.publishDate}" style="DATE_LONG"/>
+        <isprint value="${pdict.article.publishDate.toLocaleDateString()}" style="DATE_LONG"/>
     </p>
 </isif>
