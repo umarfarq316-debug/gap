@@ -160,6 +160,7 @@ function processPromotionElement(xmlReader) {
 			switch (xmlReader.getEventType()) {
 				case XMLStreamConstants.START_ELEMENT:
 					localName = xmlReader.getLocalName();
+					var content;
 
 					if (localName && promotionRuleText.contains(localName)) {
 						processPromotionRules(xmlReader, promoID, promoMap);
@@ -171,7 +172,12 @@ function processPromotionElement(xmlReader) {
 							Logger.debug(" error while fetching attribute " + error);
 						}
 						xmlReader.next();
-						var content = xmlReader.getText();
+						if (localName == "details") {
+							var promoID = promoMap.get("promoID");
+							content = PromotionMgr.getPromotion(promoID).getDetails().markup.replace(/\r?\n/g, " ");
+						} else {
+							content = xmlReader.getText();
+						}
 						if (!langVal || langVal.equalsIgnoreCase("x-default")) {
 							promoMap.put(localName, content);
 						}
