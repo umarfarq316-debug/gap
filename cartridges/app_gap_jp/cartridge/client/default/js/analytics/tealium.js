@@ -17,6 +17,26 @@ function sliceAndConcat(data, fit) {
     return pagename;
 }
 
+// Formats the page name for Quick Add
+function sliceAndConcatForQuickAdd(data) {
+    var slice = data.split(":");
+    var pagename = "";
+    for (var i=0; i < slice.length; i++) {
+        pagename += i == slice.length-1 ? ("QuickAdd") : (slice[i] + ":");
+    }
+    return pagename;
+}
+
+// Formats the page name for QuickAddStart
+function sliceAndConcatForQuickAddStart(data) {
+    var slice = data.split(":");
+    var pagename = "";
+    for (var i=0; i < slice.length; i++) {
+        pagename += i == slice.length-1 ? ("" + "QuickAddStart") : (slice[i] + ":");
+    }
+    return pagename;
+}
+
 // Formats the Refinement values
 function formatRefinementText(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
@@ -265,6 +285,8 @@ module.exports = {
             var pageName = sliceAndConcat(utagData.page_name, product.fit);
             var viewData = {};
 
+            var CatID = data.queryString;
+            var catIdValue = CatID.split("=")[1];
             if (data.favorite) {
                 viewData = {
                     business_unit_id : utagData.business_unit_id,
@@ -281,7 +303,7 @@ module.exports = {
                 };
 
                 window.utag.link(viewData);
-            } else {
+            } else if (catIdValue !== "null") {
                 viewData = {
                     business_unit_id : utagData.business_unit_id,
                     channel : utagData.channel,
@@ -309,7 +331,83 @@ module.exports = {
                         product_category_id: product.categories.ID
                     });
                 }
+            } else {
+                pageName = sliceAndConcatForQuickAdd(utagData.page_name);
+                viewData = {
+                    business_unit_id : utagData.business_unit_id,
+                    channel : utagData.channel,
+                    event_name : "cart_add",
+                    page_name : pageName,
+                    page_type : "QuickAdd",
+                    product_brand : [utagData.brand_code],
+                    product_category : [utagData.category_name],
+                    product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
+                    product_markdown_amount : product_markdown_amount,
+                    product_id : [product.masterId],
+                    product_name : [product.productName],
+                    product_quantity : prod_qty,
+                    product_sku : [product.id],
+                    sfcc: utagData.sfcc,
+                    hashed_customer_email: utagData.hashed_customer_email
+                };
+
+                window.utag.view(viewData);
+
+                // add PDP category info to browser storage after added to bag, if available
+                if (getUrlSearchParam("cid") != "undefined") {
+                    setTealiumProductData(product.id, {
+                        product_category: product.categories.name,
+                        product_category_id: product.categories.ID
+                    });
+                }
             }
+        });
+    },
+    // QuickAddStart
+    QuickAddStart: function () {
+        $(document).on("utag:quickAddStart", function (e, product_Data) {
+            var utagData = window.utag_data;
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }
+
+            if (utagData.product_category && utagData.product_category.length) {
+                var newProductCategory = [];
+                var newCategoryIDs = [];
+
+                if (utagData.product_sku && utagData.product_sku.length) {
+                    // iterate through the product category and category id arrays and replace with the product category data persisted in the browser storage
+                    for (var i=0; i < utagData.product_sku.length; i++) {
+                        var productData = getTealiumProductData(utagData.product_sku[i]);
+
+                        var category = productData && productData.product_category ? productData.product_category : utagData.product_category[i];
+                        var categoryID = productData && productData.product_category_id ? productData.product_category_id : utagData.product_category_id[i];
+                        newProductCategory.push(category);
+                        newCategoryIDs.push(categoryID);
+                    }
+
+                    // set new value to product category and category id arrays
+                    utagData.product_category = newProductCategory;
+                    utagData.product_category_id = newCategoryIDs;
+                }
+            }
+
+            var pageName = sliceAndConcatForQuickAddStart(utagData.page_name);
+            window.utag.view({
+                business_unit_id: utagData.business_unit_id,
+                channel: utagData.channel,
+                event_name: "quickadd_start",
+                page_name : pageName,
+                page_type : "QuickAddStart",
+                product_category: [utagData.category_name],
+                product_category_id: [utagData.category_id],
+                product_brand: [utagData.brand_code],
+                product_id: product_Data.pid ? [product_Data.pid.slice(0, 6)] : "",
+                product_cc_id: product_Data.pid ? [product_Data.pid] : "",
+                product_name: product_Data.productName ? [product_Data.productName] : "",
+                product_size: [""],
+                sfcc: utagData.sfcc
+            });
         });
     },
 

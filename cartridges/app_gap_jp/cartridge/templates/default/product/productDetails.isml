@@ -1,12 +1,13 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
+<isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 
 <isdecorate template="common/layout/page">
 
     <isscript>
         var assets = require("*/cartridge/scripts/assets");
         var brandID = brandHelper.getActiveBrandId();
-
+        assets.addJs("/js/truefit.js");
         assets.addJs("/js/productDetail.js");
         assets.addCss("/css/product/pdp-" + brandID + ".css");
 
@@ -17,6 +18,8 @@
         };
     </isscript>
 
+    <input class="isProduction" value="${require("dw/system/System").getInstanceType() == require("dw/system/System").PRODUCTION_SYSTEM}" type="hidden">
+    <input class="activeBrandID" type="hidden" value="${brandID}"/>
     <isset name="product" value="${pdict.product}" scope="page" />
     <isset name="isQuickView" value="${false}" scope="page" />
     <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
@@ -88,7 +91,6 @@
                                     <isinclude template="product/components/variationAttribute" />
                                 </div>
                             </isloop>
-
                             <!-- Size Chart -->
                             <isif condition="${product.variationAttributes && product.sizeChartId}">
                                 <div class="size-chart">
@@ -143,6 +145,9 @@
 
             <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
                 <isinclude template="gaiax/gaiax"/>
+            </isif>
+            <isif condition="${!brandHelper.isGAPBrand() && pixleeConfiguration && pixleeConfiguration.pdpWidgetEnable}">
+                <isinclude template="pixlee/pixleeWidget"/>
             </isif>
             <div class="recommendations mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">

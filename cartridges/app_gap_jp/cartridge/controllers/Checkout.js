@@ -231,7 +231,8 @@ server.replace(
             reportingURLs: reportingURLs,
             oAuthReentryEndpoint: 2,
             actionUrls: {
-                submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString()
+                submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
+                shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
             },
             totals: totalsModel,
             addressList: addressList,
@@ -241,6 +242,30 @@ server.replace(
             stage : pageId
         });
 
+        return next();
+    }
+);
+
+server.get(    
+    "UpdateSelectAddress",
+    server.middleware.https,
+    function (req, res, next) {
+        var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+        var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
+        // Gets the address list by calling GAP service API
+        var addressList = [];
+        var addressListResult = profileAddressHelper.getAddressList(AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING);
+    
+        if (!empty(addressListResult) && addressListResult.valid) {
+            var addresses = addressListResult.addressList;
+    
+            // Move the default address to the beginning
+            addresses.forEach(function (address) {
+                address.default ? addressList.unshift(address) : addressList.push(address);
+            });
+        }
+    
+        res.json(addressListResult);
         return next();
     }
 );
