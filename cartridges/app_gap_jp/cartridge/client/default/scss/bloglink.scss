@@ -130,15 +130,14 @@
 
     }
 
+    article:not(:last-of-type) {
+        border-bottom: 1px solid $border-color;
+    }
+
     .card {
         width: 100%;
         height: fit-content;
         border: 0;
-
-        &::after {
-            content: "";
-            border-top: 1px solid $border-color;
-        }
         
         .blog-head-image {
             display: flex;

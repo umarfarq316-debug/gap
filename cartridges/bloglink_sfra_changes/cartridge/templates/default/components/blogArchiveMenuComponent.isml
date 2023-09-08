@@ -14,7 +14,7 @@
             <input type="hidden" name="blog_month" value="${pdict.CurrentHttpParameterMap.blog_month.stringValue}" id="blog-month" />
         </isif>
         <isloop items="${pdict.Blog.archiveMenu.years}" var="year">
-            <div class="blog-year-wrapper">
+            <div class="blog-year-wrapper ${pdict.Blog.articles.content[year] ? '' : 'pt-2'}">
                 <span class="blog-year">
                     <a href="${URLUtils.url('BlogLink-Archive', 'blog_year', year)}" title="${year}">
                         <isrendercontent content="${year}" />

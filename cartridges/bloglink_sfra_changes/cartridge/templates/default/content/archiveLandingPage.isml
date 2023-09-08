@@ -56,7 +56,7 @@
                     </p>
                 </isloop>
             </isloop>
-            <div class="col-12 col-md-9 order-2 order-md-1">
+            <div class="col-12 col-md-9 order-2 order-md-1 pb-3">
                 <section class="blog-archive-articles" id="blog-articles">
                     <isinclude template="components/blogArchiveArticleTilesComponent" />
                 </section>

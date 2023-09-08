@@ -45,7 +45,7 @@
         <iscomment>Article display section</iscomment>
         <input type="hidden" name="srule" id="srule" value="${pdict.Blog.srule || 'newest'}" />
         <div class="row col-12">
-            <section class="blog-articles col-md-9 col-sm-12" id="blog-articles">
+            <section class="blog-articles col-md-9 col-sm-12 pb-3" id="blog-articles">
                 <iscomment>Sort Options</iscomment>
                 <isinclude template="components/blogArticleTilesComponent" />
             </section>
