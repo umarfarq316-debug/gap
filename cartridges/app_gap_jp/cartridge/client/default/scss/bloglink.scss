@@ -1,25 +1,57 @@
+@import "./variables";
 @import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins/breakpoints";
 
 /* GENERAL STYLES */
 
 .navbar {
+
+    .menu-group {
+        @include media-breakpoint-down(sm) {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+    }
+
     .bloglinks-nav {
         display: flex;
         align-items: center;
         gap: 48px;
 
         @include media-breakpoint-down(sm) {
+            flex-direction: row;
             gap: 2px
         }
 
+        .nav-item {
+            box-shadow: none;
+        }
+
+        .dropdown-menu {
+            top: 3.7rem;
+        }
+
         .blog-link {
+            padding: 10px 0 0 15px;
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
-            color: $black;
+            color: $menu-gray;
+            text-decoration: none;
         }
+
+        .dropdown-menu-last {
+            display: block;
+            position: static;
+
+            .dropdown-link {
+                padding: 10px 0 0 15px;
+                text-decoration: none;
+                width: fit-content;
+                color: $tundora;
+                font-size: 1.2rem;
+            }
+        }       
     }
 }
 
@@ -82,6 +114,14 @@
 
 .blog-readmore {
     text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.card-img-top {
+    aspect-ratio: var(--image-aspect-ratio);
 }
 
 .blog-articles {
@@ -99,6 +139,16 @@
             content: "";
             border-top: 1px solid $border-color;
         }
+        
+        .blog-head-image {
+            display: flex;
+            justify-content: center;
+    
+            .card-img-top {
+                max-width: 50%;
+                height: fit-content;
+            }
+        }
     }
 }
 
@@ -109,7 +159,7 @@
     height: auto;
 
     .card {
-        width: 300px;
+        width: fit-content;
         height: fit-content;
         border: 0;
 
@@ -125,6 +175,16 @@
         .popular-blog-title {
             text-decoration: none;
             text-align: center;
+        }
+
+        .blog-head-image {
+            display: flex;
+            justify-content: center;
+    
+            .card-img-top {
+                max-width: 50%;
+                height: fit-content;
+            }
         }
     }
 }
@@ -154,11 +214,46 @@
         @include media-breakpoint-only(md) {
             width: 280px;
         }
+
+        .blog-head-image {
+            display: flex;
+            justify-content: center;
+    
+            .card-img-top {
+                max-width: 50%;
+                height: fit-content;
+            }
+        }
     }
 }
 
 .blog-featured-article {
     text-align: center;
+    
+    h2 {
+        a {
+            display: flex;
+            justify-content: center;
+
+            .card-img-top {
+                max-width: 50%;
+                height: fit-content;
+            }
+        }
+    }
+}
+
+.archive-sort-filters {
+    align-items: center;
+    justify-content: space-between;
+
+    .clear-date-filter {
+        padding-right: 38px;
+        
+        .date-filter-button {
+            display: inline;
+        }
+    }
 }
 
 .blog-content-asset {
@@ -168,16 +263,65 @@
     }
 }
 
+
+.badge {
+    color: $prussian-blue;
+    padding-left: 0;
+}
+
 .sort-blog-link {
     margin: 2.25rem 0;
     border: 1px solid;
+    padding: 0;
+
+    @include media-breakpoint-only(md) {
+        width: 30%;
+    }
+
+    @include media-breakpoint-down(sm) {
+        width: 50%;
+    }
 
 }
 
 .blog-archive-menu {
-    .blog-year-wrapper,
-    .blog-archive-menu__expand,
-    .blog-month a {
-        text-align: center;
+    position: relative;
+    bottom: 31px;
+
+    .blog-year-wrapper {
+        display: flex;
+        flex-direction: column;
+
+        .blog-year {
+            border-bottom: 1px solid $border-color;
+            text-align: center;
+            
+            a {
+                text-decoration: none;
+            }
+        }
+
+        .blog-month {
+            padding: 10px 0;
+            
+            a {
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+
+.social-container {
+    .social-icons {
+        li a {
+            border: 0;
+            margin: 0;
+        }
+    }
+
+    .fa {
+        color: $tundora;
+        font-size: 1.875em;
     }
 }

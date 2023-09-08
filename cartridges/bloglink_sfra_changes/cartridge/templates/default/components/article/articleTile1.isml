@@ -8,6 +8,9 @@
 <article>
     <div class="card mb-3">
         <div class="blog-header">
+            <p class="card-text">
+                <isarticlecategories article="${article}" />
+            </p>
             <h5 class="card-title">
                 <isarticletitle article="${article}" islink="${true}" />
             </h5>
@@ -17,9 +20,6 @@
         </div>
         <isfeaturedmedia article="${article}" useplaceholder="${true}" />
         <div class="card-body">
-            <p class="card-text">
-                <isarticlecategories article="${article}" />
-            </p>
             <p class="card-text">
                 <isarticleshortdescription class="card-text" article="${article}" />
             </p>

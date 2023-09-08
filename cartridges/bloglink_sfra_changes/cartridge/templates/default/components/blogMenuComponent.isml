@@ -6,70 +6,78 @@
 <isinclude template="blogRequires" />
 
 <isif condition="${pdict.sitesCategories !== null}">
-    <nav class="navbar navbar-expand-sm bg-transparent justify-content-center">
-        <ul class="navbar-nav bloglinks-nav">
-            <isif condition="${pdict.sitesCategories.length > 0}">
-                <li  id="bloglink-menu" class="nav-item dropdown">
-                    <a
-                        href="${'#'}"
-                        class="nav-link dropdown-toggle blog-link"
-                        title="${Resource.msg('blog.allCategories', 'bloglink', null)}"
-                        role="button"
-                        data-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                    >
-                        <isrendercontent content="${Resource.msg('blog.allCategories', 'bloglink', null)}" />
-                    </a>
-                    <ul class="dropdown-menu">
-                        <isloop items="${pdict.sitesCategories}" var="siteCategories">
-                            <li class="dropdown-submenu">
-                                <a
-                                    href="${'#'}"
-                                    class="dropdown-item dropdown-toggle blog-link"
-                                >
-                                    <isrendercontent content="${siteCategories.name}" />
-                                </a>
-                                <isset name="blogCategories" value="${siteCategories.categories}" scope="page"/>
-                                <ul class="dropdown-menu">
-                                    <isloop items="${blogCategories}" var="blogCategory">
-                                        <li>
-                                            <a
-                                                class="dropdown-item text-primary"
-                                                href="${URLUtils.url('Search-ShowContent', 'fdid', blogCategory.id)}"
-                                                title='<isrendercontent content="${blogCategory.displayName}" />'
-                                            >
-                                                <isrendercontent content="${blogCategory.displayName}" />
-                                            </a>
-                                        </li>
-                                    </isloop>
+    <nav class="navbar navbar-expand-sm bg-transparent justify-content-center multilevel-dropdown">
+        <div class="menu-group">
+            <ul class="navbar-nav bloglinks-nav">
+                <isif condition="${pdict.sitesCategories.length > 0}">
+                    <li  id="bloglink-menu" class="nav-item dropdown nav-item-selected">
+                        <a
+                            href="${'#'}"
+                            class="nav-link dropdown-toggle blog-link"
+                            title="${Resource.msg('blog.allCategories', 'bloglink', null)}"
+                            role="button"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                        >
+                            <isrendercontent content="${Resource.msg('blog.allCategories', 'bloglink', null)}" />
+                        </a>
+                        <div class="dropdown-menu">
+                            <isloop items="${pdict.sitesCategories}" var="siteCategories">
+                                <ul class="dropdown-submenu dropdown-menu-inner">
+                                    <li class="dropdown-item dropdown nav-subcategory multilevel-dropdown">
+                                        <a
+                                            href="${'#'}"
+                                            class="dropdown-item blog-link"
+                                            role="button"
+                                            data-toggle="dropdown"
+                                            aria-haspopup="true"
+                                            aria-expanded="false"
+                                        >
+                                            <isrendercontent content="${siteCategories.name}" />
+                                        </a>
+                                        <isset name="blogCategories" value="${siteCategories.categories}" scope="page"/>
+                                        <ul class="dropdown-menu dropdown-menu-last">
+                                            <isloop items="${blogCategories}" var="blogCategory">
+                                                <li class="dropdwon-item">
+                                                    <a
+                                                        class="dropdown-link"
+                                                        href="${URLUtils.url('Search-ShowContent', 'fdid', blogCategory.id)}"
+                                                        title='<isrendercontent content="${blogCategory.displayName}" />'
+                                                    >
+                                                        <isrendercontent content="${blogCategory.displayName}" />
+                                                    </a>
+                                                </li>
+                                            </isloop>
+                                        </ul>
+                                    </li>
                                 </ul>
-                            </li>
-                        </isloop>
-                    </ul>
-                </li>
-            </isif>
-            <isloop items="${pdict.blogMainCategories}" var="category">
+                            </isloop>
+                        </div>
+                    </li>
+                </isif>
+                <isloop items="${pdict.blogMainCategories}" var="category">
+                    <li class="nav-item">
+                        <a
+                            href="${URLUtils.url('Search-ShowContent', 'fdid', category.id)}"
+                            class="nav-link blog-link"
+                            title='<isrendercontent content="${category.name}" />'
+                        >
+                            <isrendercontent content="${category.name}" />
+                        </a>
+                    </li>
+                </isloop>
                 <li class="nav-item">
                     <a
-                        href="${URLUtils.url('Search-ShowContent', 'fdid', category.id)}"
                         class="nav-link blog-link"
-                        title='<isrendercontent content="${category.name}" />'
+                        href="${URLUtils.url('BlogLink-Archive')}"
+                        title="${Resource.msg('blog.archive', 'bloglink', null)}"
                     >
-                        <isrendercontent content="${category.name}" />
+                        <isrendercontent content="${Resource.msg('blog.archive', 'bloglink', null)}" />
                     </a>
                 </li>
-            </isloop>
-            <li class="nav-item">
-                <a
-                    class="nav-link blog-link"
-                    href="${URLUtils.url('BlogLink-Archive')}"
-                    title="${Resource.msg('blog.archive', 'bloglink', null)}"
-                >
-                    <isrendercontent content="${Resource.msg('blog.archive', 'bloglink', null)}" />
-                </a>
-            </li>
-        </ul>
+            </ul>
+        </div>
     </nav>
 
 </isif>
