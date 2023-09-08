@@ -1,0 +1,8 @@
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/truefit.js");
+</isscript>
+<isset name="tfOrderData" value="${pdict.tfOrderData}" scope="page"/>
+<script>
+    tfcapi('track', 'checkout', tfOrderData);
+</script>
