@@ -647,10 +647,18 @@
                     "enable": true,
                     "apiKey": "Ccj9ULReyJr51ojSnaYu",
                     "homepagePixleeWidgetId": "4324215",
-                    "scriptUrl": "https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js",
+                    "scriptUrl":"https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js",
                     "pdpWidgetEnable": true,
                     "widgetId": "16721735",
                     "accountId": "1527"
+                }
+            }</preference>
+            <preference preference-id="tfConfiguration">{               
+                "gap": {
+                    "enable": true
+                },
+                "br": {
+                    "enable": true
                 }
             }</preference>
             <preference preference-id="plpGridSize">8.0</preference>
