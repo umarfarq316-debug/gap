@@ -613,6 +613,7 @@
     .attribute-selector-button.selectable.selected {
         background: $prussian-blue;
         color: white !important;
+        pointer-events: none;
     }
     .modal-footer {
         .col-12 {
