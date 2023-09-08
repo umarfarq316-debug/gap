@@ -25,6 +25,53 @@ function getPidValue($el) {
 }
 
 /**
+ * Retrieves the relevant pid value
+ * @param {jquery} $el - DOM container for a given add to cart button
+ * @return {string} - value to be used when adding product to cart
+ */
+function generatePDF() {
+    // Get the content from the specified HTML element
+    const pdfContent = document.getElementById("totalpagePdfTop").innerHTML;
+
+    // Create a new window to open the print dialog
+    const printWindow = window.open("", "_blank", "height=600,width=800");
+
+    // Write the content to the new window
+    printWindow.document.write("<html><head><title>PDF Export</title></head><body>");
+    printWindow.document.write(pdfContent);
+    printWindow.document.write("</body></html>");
+
+    // Close the document write so the document is ready for printing
+    printWindow.document.close();
+
+    // Use the window.print() function to trigger the print dialog
+    printWindow.print();
+}
+// document.getElementById("generate-pdf").addEventListener("click", generatePDF);
+$("#generate-pdf").on("click", function () { generatePDF(); });
+
+function generatePDFGuest() {
+    // Get the content from the specified HTML element
+    const pdfContent = document.getElementById("totalpagePdfTop").innerHTML;
+
+    // Create a new window to open the print dialog
+    const printWindow = window.open("", "_blank", "height=600,width=800");
+
+    // Write the content to the new window
+    printWindow.document.write("<html><head><title>PDF Export</title></head><body>");
+    printWindow.document.write(pdfContent);
+    printWindow.document.write("</body></html>");
+
+    // Close the document write so the document is ready for printing
+    printWindow.document.close();
+
+    // Use the window.print() function to trigger the print dialog
+    printWindow.print();
+}
+// document.getElementById("generate-pdf").addEventListener("click", generatePDF);
+$("#generate-pdfguest").on("click", function () { generatePDFGuest(); });
+
+/**
  * Retrieve contextual quantity selector
  * @param {jquery} $el - DOM container for the relevant quantity
  * @return {jquery} - quantity selector DOM container
@@ -1121,5 +1168,7 @@ module.exports = {
 
     getPidValue: getPidValue,
     getQuantitySelected: getQuantitySelected,
+    generatePDF: generatePDF,
+    generatePDFGuest: generatePDFGuest,
     miniCartReportingUrl: miniCartReportingUrl
 };
