@@ -1,5 +1,5 @@
 
-<div class="returnPDF" id="totalpagePdfTop">
+<div class="returnPDF d-none" id="totalpagePdfTop">
     <isloop items="${pdict.order.returnedOrderNum}" var="returnedOrderNum" status="loopstatus">
         <div class="totalpagePdf" id="totalpagePdf">
             <div class="gapandbrlogo" style="display: inline-block; margin-top: 20px;">
