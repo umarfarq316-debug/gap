@@ -274,7 +274,6 @@ server.replace(
 
         if (req.form.trackOrderEmail && req.form.trackOrderNumber) {
             var orderModel = orderHelpers.getOrderDetails(req);
-
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
@@ -342,6 +341,7 @@ server.append("Confirm", function (req, res, next) {
     viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
+    viewData.tfOrderData = JSON.stringify(COHelpers.getTFOrderData(viewData.order));
     res.setViewData(viewData);
 
     next();

@@ -6838,6 +6838,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="tfConfiguration">
+                <display-name xml:lang="x-default">Truefit Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="threatMatrixOrgId">
                 <display-name xml:lang="x-default">Threat Matrix Org Id</display-name>
                 <type>string</type>
@@ -7344,6 +7350,10 @@
                 <attribute attribute-id="agentID"/>
                 <attribute attribute-id="licenseKey"/>
                 <attribute attribute-id="applicationID"/>
+            </attribute-group>
+            <attribute-group group-id="TrueFit">
+                <display-name xml:lang="x-default">Truefit Configuration</display-name>
+                <attribute attribute-id="tfConfiguration"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

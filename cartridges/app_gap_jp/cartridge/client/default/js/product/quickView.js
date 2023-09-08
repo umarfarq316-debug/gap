@@ -81,6 +81,11 @@ function fillModalElement(selectedValueUrl, masterID) {
             $.spinner().stop();
             var pid = data.product.id;
             var url = data.prodUrl;
+            var product_Data = {
+                pid: pid,
+                productName: data.product.productName
+            }; 
+            $(document).trigger("utag:quickAddStart", product_Data);
             var wishListItems = $(".wishlist-items").data("wishlistItems") ? $(".wishlist-items").data("wishlistItems") : "";
             if (wishListItems) {
                 var elementIndex = wishListItems.findIndex(function (element) {

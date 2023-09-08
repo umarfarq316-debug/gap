@@ -594,27 +594,6 @@ Object.assign(search, {
         });
     },
 
-    /**
-     * This is to ensure that the images are loaded before showing the section
-     * This is to avoid the scroll to wrong anchor issue
-     */
-    showEBBSection: function () {
-        window.addEventListener("load", function () {
-            var images = document.querySelectorAll(".plp-category img.tile-image");
-            var imagesLoaded = 0;
-
-            for (var i = 0; i < images.length; i++) {
-                var img = new window.Image();
-                img.src = images[i].src;
-                img.onload = function () {
-                    imagesLoaded++;
-                    if (imagesLoaded === images.length) {
-                        $(".top-category-content").removeClass("d-none");
-                    }
-                };
-            }
-        });
-    },
     //show the reset link even when there is noajax call and have preferences
     reloadOnNavigation : function () {
         window.onpopstate = function () {
