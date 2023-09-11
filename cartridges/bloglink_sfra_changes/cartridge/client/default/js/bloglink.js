@@ -47,6 +47,7 @@ window.jQuery = window.$ = require("jquery");
             // cache elements which will be selected multiple times
             initializeCache: function () {
                 WpiController.cache = {
+                    blogMain: $('#maincontent'),
                     blogArticles: $('#blog-articles'),
                     blogCategoryId: $('#blog-category-id'),
                     blogYear: $('#blog-year'),
@@ -135,7 +136,7 @@ window.jQuery = window.$ = require("jquery");
             },
             // retrieves articles and adds them to the page
             loadArticles: function () {
-                WpiController.cache.blogArticles.on('click', '#load-more', function (e) {
+                WpiController.cache.blogMain.on('click', '#load-more', function (e) {
                     e.preventDefault();
                     $('body').prepend('<div class="spinner" id="spinner"></div>');
                     $('#wrapper').css({ opacity: '0.4' });
@@ -174,7 +175,7 @@ window.jQuery = window.$ = require("jquery");
 
             // handle sort option selection
             sortArticles: function () {
-                WpiController.cache.blogArticles.on('change', '.js-article-sorting', function (e) {
+                WpiController.cache.blogMain.on('change', '.js-article-sorting', function (e) {
                     e.preventDefault();
                     $('body').prepend('<div class="spinner" id="spinner"></div>');
                     $('#wrapper').css({ opacity: '0.4' });
@@ -205,7 +206,6 @@ window.jQuery = window.$ = require("jquery");
                         success: function (response) {
                             $('#load-more').parent().remove();
                             WpiController.cache.blogArticles.html(response);
-                            WpiController.cache.blogArticles.prepend(sortSelectTag);
                             $('#spinner').remove();
                             $('#wrapper').css({ opacity: '1' });
                         }
