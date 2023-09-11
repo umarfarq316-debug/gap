@@ -107,6 +107,40 @@
     }
 }
 
+.content-article-slot {
+    .content-asset {
+        border-bottom: 1px solid $border-color;
+
+        .blog-content-asset {
+            header {
+                min-height: 5rem;
+            }
+        }
+    }
+}
+
+.blog-article-container {
+    margin-top: 15px;
+
+    .blog-head-image {
+        display: flex;
+        justify-content: center;
+
+        .card-img-top {
+            max-width: 50%;
+            height: fit-content;
+        }
+    }
+
+    .blog-content-asset {
+        .renderContent {
+            max-height: 200px;
+            clip-path: inset(0);
+            line-height: 1.7;
+        }
+    }
+}
+
 .blog-name {
     font-size: 3.2rem;
     line-height: 5.6rem;
@@ -119,7 +153,7 @@
 
 .breadcrumb-item {
     .blog-home-link {
-        color: $black;
+        color: $scorpion;
         padding: 0;
         font-size: 1.2rem;
         line-height: 1.6rem;
@@ -293,13 +327,6 @@
         .date-filter-button {
             display: inline;
         }
-    }
-}
-
-.blog-content-asset {
-    .blog-feature-article,
-    .blog-popular-article {
-        padding: 0;
     }
 }
 

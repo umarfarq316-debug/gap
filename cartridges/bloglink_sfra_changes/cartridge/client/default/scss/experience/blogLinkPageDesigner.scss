@@ -104,12 +104,12 @@
     }
 
     .article-tile-link {
-
         @include media-breakpoint-down(sm) {
             display: flex;
             align-items: center;
             height: 100%;
         }
+        
         .card-img-top {
             padding: 10px;
             aspect-ratio: var(--image-aspect-ratio);

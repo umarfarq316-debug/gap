@@ -5,9 +5,9 @@
 
 <isif condition="${!empty(article)}">
     <div class="d-flex blog-home-header">
-        <h3 class="h4">
+        <h4 class="h4">
             <ispdarticletitle article="${article}" islink="${true}" />
-        </h3>
+        </h4>
     </div>
     <article class="d-flex flex-row card mb-3 blog-card-home" >
         <section class="blog-content-asset col-9">
