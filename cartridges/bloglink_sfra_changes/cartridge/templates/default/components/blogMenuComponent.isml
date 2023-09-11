@@ -13,7 +13,7 @@
                     <li  id="bloglink-menu" class="nav-item dropdown nav-item-selected">
                         <a
                             href="${'#'}"
-                            class="nav-link dropdown-toggle blog-link"
+                            class="nav-link blog-link"
                             title="${Resource.msg('blog.allCategories', 'bloglink', null)}"
                             role="button"
                             data-toggle="dropdown"

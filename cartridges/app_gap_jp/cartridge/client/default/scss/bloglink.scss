@@ -1,6 +1,7 @@
 @import "./variables";
-@import "bootstrap/scss/functions";
 @import "bootstrap/scss/mixins/breakpoints";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
 
 /* GENERAL STYLES */
 
@@ -18,9 +19,45 @@
         align-items: center;
         gap: 48px;
 
-        @include media-breakpoint-down(sm) {
+        @include media-breakpoint-down(md) {
             flex-direction: row;
-            gap: 2px
+            gap: 2px;
+
+            .nav-item {
+                padding: 0 10px;
+                line-height: 20px;
+                position: relative;
+
+                &:first-of-type {
+                    padding-left: 0;
+
+                    @include media-breakpoint-up(md) {
+                        padding-left: rem-calc(56);
+                    }
+                }
+
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 1px;
+                    height: 12px;
+                    background-color: $bright-gray;
+                    position: absolute;
+                    right: 0;
+                    top: 12px;
+                    // border-right: 1px solid red;
+                }
+
+                &:last-of-type {
+                    &::after {
+                        display: none;
+                    }
+                }
+                
+                .dropdown-menu {
+                    display: none;
+                }
+            }
         }
 
         .nav-item {
@@ -38,6 +75,10 @@
             font-weight: 400;
             color: $menu-gray;
             text-decoration: none;
+
+            @include media-breakpoint-down(sm) {
+                padding: 10px 0;
+            }
         }
 
         .dropdown-menu-last {

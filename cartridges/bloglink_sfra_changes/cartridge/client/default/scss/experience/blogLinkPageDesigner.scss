@@ -1,0 +1,129 @@
+@import "~gap/variables";
+
+.homepage-gap {
+    .blog-home-header {
+        border-top: 1px solid $border-color;
+    }
+    .blog-card-home {
+        .blog-content-asset {
+            display: flex;
+            flex-direction: column;
+
+            .blog-readmore-home {
+                margin: 0 auto;
+                padding-top: 60px;
+
+                @include media-breakpoint-down(sm) {
+                    padding-top: 20px;
+                }
+
+                .article-tile-read-more-url {
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+        
+        h6 {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            min-height: fit-content;
+
+            .article-publish-date {
+                padding-left: 10px;
+                padding-top: 10px;
+                height: fit-content;
+                width: 100%;
+            }
+            
+            .blog-category-home {
+                width: 100%;
+            }
+
+            .article-tile-categories {
+                padding-left: 4px;
+                padding-top: 12px;
+                width: 100%;
+                text-align: right;
+            }
+        }
+
+        .renderContent {
+            height: 180px;
+            clip-path: inset(0);
+        }
+    }
+
+    .shop-blog-home {
+        h6 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: fit-content;
+
+            .article-publish-date {
+                padding-top: 10px;
+            }
+        }
+
+        .article-tile-link {
+            display: flex;
+            justify-content: center;
+
+            .card-img-top {
+                max-width: 50%;
+                height: fit-content;
+            }
+        }
+
+        .renderContent {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .blog-readmore-home {
+            justify-content: center;
+            padding-top: 30px;
+
+            @include media-breakpoint-down(sm) {
+                padding-top: 20px;
+            }
+            
+            .article-tile-read-more-url {
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    .article-tile-link {
+
+        @include media-breakpoint-down(sm) {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        .card-img-top {
+            padding: 10px;
+            aspect-ratio: var(--image-aspect-ratio);
+        }
+    }
+
+    .article-tile-title {
+        text-decoration: none;
+        color: black;
+        padding-left: 10px;
+        justify-content: left;
+    }
+
+    .badge {
+        color: $prussian-blue;
+    }
+}
