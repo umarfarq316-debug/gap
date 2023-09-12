@@ -16,13 +16,16 @@ function getSortRuleDefault(productSearch, rootCategory) {
     var Resource = require("dw/web/Resource");
 
     var defaultSortingRuleID = preferences.getValueFromBrandSpecificJson("defaultSortingRuleID");
-
+    var setupSortingRuleOpt = require("*/cartridge/scripts/helpers/setupSortingRuleOpt");
+    var sortId = setupSortingRuleOpt.setSortingRuleOpt(productSearch.searchPhrase);
     var sortingRuleID = defaultSortingRuleID != null ? defaultSortingRuleID : Resource.msg("default.brand.specific.sorting.id", "product", null);
     var category = productSearch.category ? productSearch.category : rootCategory;
-
-    return category.defaultSortingRule ? category.defaultSortingRule.ID : sortingRuleID;
+    if (sortId) {
+        return sortId;
+    } else {
+        return category.defaultSortingRule ? category.defaultSortingRule.ID : sortingRuleID;
+    }   
 }
-
 /**
  * @constructor
  * @classdesc Model that encapsulates product sort options

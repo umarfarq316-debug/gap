@@ -250,4 +250,21 @@
             </attribute-group>
         </group-definitions>
     </custom-type>
+
+    <custom-object type-id="keywordGroupSortingConfigure" object-id="sortID">
+        <object-attribute attribute-id="KeywordSortConfigJSON">
+            { &#13;
+                "gap": { 		&#13;
+                            "カーゴパンツ": "most-popular",  &#13;
+                            "カーゴ":   "most-popular",&#13;
+                            "水着":   "price-low-to-high"&#13;
+                    },&#13;
+                "br": { &#13;
+                            "カーゴパンツ": "most-popular",  &#13;
+                            "カーゴ":   "most-popular",&#13;
+                            "水着":   "price-low-to-high"&#13;
+                }&#13;
+            }     
+        </object-attribute>
+    </custom-object>
 </metadata>
