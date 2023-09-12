@@ -215,6 +215,9 @@
                                     </isif>
                                 </h1>
                             </div>
+                            <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
+                                <isinclude template="product/components/marketingFlags" />
+                            </div>
                             <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
                                 <isinclude template="product/components/pidRating" />
                             </div>
@@ -230,9 +233,6 @@
                                 </div>
                             </div>
 
-                            <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
-                                <isinclude template="product/components/marketingFlags" />
-                            </div>
 
                             <div class="attributes px-0 ${brandHelper.isGAPBrand() ? '' : 'text-center'}">
                                 <!-- Attributes and Quantity -->
@@ -262,7 +262,7 @@
                                     <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
                                         <isinclude template="product/components/productAvailability" />
                                     </div>
-                                    <div class="prices-add-to-cart-actions mb-4">
+                                    <div class="prices-add-to-cart-actions mb-3">
                                         <div class="simple-quantity form-group mt-0">
                                             <isinclude template="product/components/quantity" />
                                         </div>
