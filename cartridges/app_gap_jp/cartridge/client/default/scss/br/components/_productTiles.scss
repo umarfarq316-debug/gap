@@ -5,7 +5,7 @@
         bottom: 0;
         left: 0;
         color: $white;
-        padding: 0px 1.25rem 1.25rem;
+        padding: rem-calc(20);
         width: 100%;
         .price {
             font-size: rem-calc(12);
@@ -18,18 +18,31 @@
 
             .sales {
                 font-weight: 400;
+                font-family: "Lynstone-regular";
+            }
+            .strike-through ,  del{
+                color: $white;
+                font-family: "Lynstone-regular";
             }
         }
 
         .pdp-link {
+            padding-bottom: rem-calc(8);
             a {
-                font-size: rem-calc(12);
+                font-size: rem-calc(15);
                 line-height: 1.6rem;
+                color: $white;
+                text-transform: uppercase;
+                font-family: "Lynstone-regular";
+                letter-spacing: 0.5px;
             }
         }
     }
 
     .marketing-flags {
         flex-direction: column;
+    }
+    .image-container .quickview {
+        z-index: 3;
     }
 }
