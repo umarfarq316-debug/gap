@@ -1,0 +1,29 @@
+<isset name="isProduction" scope="page" value="${require("dw/system/System").getInstanceType() == require("dw/system/System").PRODUCTION_SYSTEM}"/>
+<isset name="activeBrandID" scope="page" value="${brandHelper.isGAPBrand() ? "gap" : "ban"}"/>
+<isif condition="${isProduction}">
+    <isset name="instanceID" value="prod" scope="page"/>
+<iselse/>
+    <isset name="instanceID" value="staging" scope="page"/>
+</isif>
+<script>
+;(function (r, e, o) {
+    var w = window, d = document,t,s,x;
+    w.tfcapi = t =
+      w.tfcapi ||
+      function () {
+        t.q = t.q || []
+        t.q.push(arguments)
+      }
+    t('init', { storeKey: r, environment: e, ...o })
+    x = d.getElementsByTagName('script')[0]
+    s = d.createElement('script')
+    s.type = 'text/javascript'
+    s.async = true
+    s.crossorigin = 'anonymous'
+    s.src = 'https://cdn.truefitcorp.com/fitrec/global/js/tf-integration.js?storeKey=' + r;
+    x.parentNode.insertBefore(s, x)
+  })("${activeBrandID}", "${instanceID}" ,{autoCalculate:true})
+</script>
+<script>
+   tfcapi('track', 'checkout', JSON.parse("${pdict.tfOrderData}".replaceAll("&quot;", '"')));
+</script>
