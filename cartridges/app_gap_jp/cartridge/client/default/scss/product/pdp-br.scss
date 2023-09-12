@@ -428,18 +428,20 @@
         background: transparent;
         color: black;
         border: 0;
-        border-bottom: 1px solid black !important;
+        border-bottom: 2px solid black !important;
         border-radius: 0;
     }
     .attribute-selector-button.unselectable, .attribute-selector-button.not-available {
         border: 0 !important;
         background: transparent !important;
         text-decoration: line-through;
+        text-decoration-thickness: 2px;
+        text-decoration-color: black;
     }
     .color-attribute .swatch-circle .slash-line {
         position: absolute;
         width: 5.365rem;
-        height: 0.271rem;
+        height: 0;
         left: -0.5rem;
         top: 1.8rem;
         background: #fff;
@@ -448,9 +450,15 @@
         -webkit-transform: rotate(-45deg);
         transform: rotate(-180deg);
     }
+    .pdp-color-swatches .color-attribute .unselectable:not(.selected) {
+        overflow: hidden;
+    }
     .attribute-selector-button.not-available::after {
         content: "";
         display: none;
+    }
+    .pdp-color-swatches .color-attribute {
+        margin-right: 0;
     }
     .attribute-selector-button.selectable {
         background: transparent;
@@ -493,7 +501,11 @@
             border-bottom: 2px solid black !important;
         }
         .tab-pane.fade li {
-            font-size: 12px;
+            color: var(--brand-accent-b-1000, #000);
+            font-family: Lynstone;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
         }
     }
     .attribute .swatches-group .swatches-pricing {
@@ -507,15 +519,28 @@
     }
     .color-value.swatch-circle.swatch-value.selected.unselectable {
         border: 0 !important;
-        border-bottom: 1px solid black !important;
+        border-bottom: 2px solid black !important;
         background: transparent !important;
+        height: 50px;
+        padding-bottom: 10px;
+        margin-top: -1px;
     }
     .color-attribute {
         background: transparent !important;
     }
+    .form-group .custom-select.svg-bg-icon-arrow-down {
+        background-size: 1.2rem;
+    }
+    .tab-pane.fade {
+        padding: 20px 10px;
+    }
     .color-value.swatch-circle.swatch-value.selectable {
-        padding: 2px;
+        padding: 1px;
         background: transparent;
+    }
+    .swatches__color {
+        border: 1px solid black;
+        height: 40px;
     }
     .product-number-rating .ratings {
         background: transparent;
@@ -549,6 +574,7 @@
     .marketing-flags {
         flex-direction: row;
         justify-content: center;
+        text-align: center;
     }
     .textRed .price-value {
         color: $dark-red !important;
@@ -556,6 +582,19 @@
     .pr-snippet-read-and-write {
         width: 100% !important;
         text-align: center;
+    }
+    .marketing-flag.flag-no-borders {
+        width: 100%;
+        display: block;
+    }
+    .attributes, .size-chart {
+        box-shadow: none;
+    }
+    .list-unstyled.availability-msg li {
+        background: #666;
+        color: white;
+        padding: 10px;
+        border-radius: 20px;
     }
 }
 
