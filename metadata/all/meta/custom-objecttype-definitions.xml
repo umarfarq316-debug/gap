@@ -251,4 +251,27 @@
         </group-definitions>
     </custom-type>
 
+    <custom-type type-id="keywordGroupSortingConfigure">
+        <display-name xml:lang="x-default">keyword Group Sorting Configuration</display-name>
+        <staging-mode>source-to-target</staging-mode>
+        <storage-scope>site</storage-scope>
+        <key-definition attribute-id="sortingGroupID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="KeywordSortConfigJSON">
+            <type>text</type>
+            <localizable-flag>false</localizable-flag>
+            <mandatory-flag>false</mandatory-flag>
+            <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="keyWordAttributes">
+                <attribute attribute-id="KeywordSortConfigJSON"/>
+                <attribute attribute-id="sortingGroupID"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
 </metadata>
