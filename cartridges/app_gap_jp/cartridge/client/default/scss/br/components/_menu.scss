@@ -164,8 +164,11 @@
 
         @include media-breakpoint-down(lg) {
             top: 53px;
+            .navbar {
+                overflow-y:auto;
+            }
         }
-
+        
         .close-menu {
             background-color: $light-gray;
         }
@@ -241,10 +244,7 @@
             box-shadow: 0px 5px 5px 0px rgba(0,0,0,0.2);
         }
         .dropdown-menu.show > .dropdown-menu-inner {
-            max-width: rem-calc(1108);
-            column-count: unset;
-            display: flex;
-            justify-content: space-evenly;
+            max-width: rem-calc(810);
             .dropdown-link.dropdown-collapse {
                 text-transform: uppercase;
             }
