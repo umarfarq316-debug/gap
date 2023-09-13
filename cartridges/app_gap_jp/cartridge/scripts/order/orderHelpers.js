@@ -463,7 +463,7 @@ function getOrderDetails(req) {
                     }
                     if (paidPrice) {
                         returnItemTotalSum += paidPrice;
-                        returnShippingFee = orderDetails.returnCharges.returnShippingFee;
+                        returnShippingFee = Math.abs(orderDetails.returnCharges.returnShippingFee);
                         returnedSubTotal = getFormattedPrice(returnItemTotalSum);
                         subTotalAmount = returnItemTotalSum - returnShippingFee;
                         returnedOrderSubTotal = getFormattedPrice(subTotalAmount);
