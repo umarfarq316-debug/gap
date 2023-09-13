@@ -133,11 +133,29 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .main-menu {
             .main-nav-link {
+                letter-spacing: 2px;
+                @include media-breakpoint-up(lg) {
+                    padding: 1.2rem 3.2rem;
+                &:hover{
+                    border-bottom: 0;
+                    .nav-link {
+                        @include media-breakpoint-up(lg) {
+                            border-bottom: 2px solid $black;
+                        }
+                    }
+                }
+                }
                 .nav-link {
                     @include media-breakpoint-up(lg) {
                         color: $white;
+                        padding: 0;
                     }
                 }
+            }
+            li.dropdown-item.dropdown.nav-subcategory a.dropdown-collapse {
+                border-bottom: 1px solid #929292;
+                color: #000;
+                font-family: 'Lynstone';
             }
         }
         .site-search {
@@ -526,6 +544,14 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 padding-left: 0;
                 font-size: rem-calc(14);
             }
+        }
+        .dropdown-menu.dropdown-menu-last .dropdown-link {
+            letter-spacing: 1px;
+            font-family: "Lynstone-regular";
+            font-weight: lighter;
+            color: $grey8;
+            text-transform: capitalize;
+            -webkit-font-smoothing: antialiased;
         }
     }
 
