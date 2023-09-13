@@ -618,7 +618,7 @@ var address = require("../components/address");
                                             ? `${address.fn} ${address.ln}, ${address.a1}, ${address.a2}, ${address.city}, ${address.state}, ${address.zip}, ${address.phone}`
                                             : `${address.fn} ${address.ln}, ${address.a1}, ${address.city}, ${address.state}, ${address.zip}, ${address.phone}`;
                                         option.text(addressValue);
-                                                                                // Append the option to the select element
+                                        // Append the option to the select element
                                         selectelement.append(option);
                                     });
                                 }
