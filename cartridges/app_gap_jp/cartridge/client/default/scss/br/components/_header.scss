@@ -552,6 +552,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             color: $grey8;
             text-transform: capitalize;
             -webkit-font-smoothing: antialiased;
+            white-space: initial;
         }
     }
 
