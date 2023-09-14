@@ -21,6 +21,13 @@
                             <isrendercontent content="${article.custom.body}" />
                         </div>
                         <isarticletags article="${article}" />
+                        <span class="d-flex justify-content-center pb-1">
+                            <isarticlereadmore
+                                article="${article}"
+                                text="${Resource.msg('blog.readMore', 'bloglink', null)}"
+                                classes="text-primary"
+                            />
+                        </span>
                     </section>
                 </div>
             <iselse>

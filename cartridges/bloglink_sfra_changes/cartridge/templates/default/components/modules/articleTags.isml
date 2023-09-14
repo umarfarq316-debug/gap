@@ -7,7 +7,7 @@
 
 <isif condition="${pdict.article.folders.length > 0}">
     <isset name="showtagstitle" value="${false}" scope="page"/>
-    <p>
+    <p class="article-tags">
         <isset name="showtagstitle" value="${true}" scope="page"/>
         <isif condition="${showtagstitle}">
             <b class="float-left">

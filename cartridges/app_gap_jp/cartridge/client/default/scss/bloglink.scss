@@ -134,9 +134,20 @@
 
     .blog-content-asset {
         .renderContent {
-            max-height: 200px;
-            clip-path: inset(0);
-            line-height: 1.7;
+            p:first-child {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                -webkit-line-clamp: 3;
+            }
+
+            p:not(:first-child) {
+                display: none;
+            }
+        }
+
+        .article-tags {
+            display: none;
         }
     }
 }
@@ -188,6 +199,7 @@
 }
 
 .blog-readmore {
+    color: $prussian-blue;
     text-decoration: none;
 
     &:hover {
