@@ -17,7 +17,7 @@
     <isif condition="${!empty(article)}">
         <div class="content-asset">
             <section class="blog-content-asset">
-                <header>
+                <h6>
                     <div class="d-flex justify-content-center">
                         <h3 class="h3">
                             <ispdarticletitle article="${article}" islink="${false}" />
@@ -27,7 +27,7 @@
                         <ispdarticledate article="${article}" />
                         <ispdarticlecategories article="${article}" />
                     </div>
-                </header>
+                </h6>
                 <div class="renderContent">
                     <ispdrendercontent content="${article.content}" />
                 </div>
