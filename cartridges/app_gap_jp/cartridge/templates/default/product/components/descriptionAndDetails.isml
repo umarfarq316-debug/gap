@@ -34,6 +34,7 @@
         </ul>
         <div class="tab-content tabBr" id="myTabContent">
             <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <ul>
                     <isloop items="${attributes.itemDetails}" var="itemDetails" status="loopstatus">
                         <isif condition="${itemDetails != null && typeof(itemDetails) == "object"}">
                             <isloop items="${itemDetails}" var="itemDetails" status="loopstatus">
@@ -49,8 +50,10 @@
                             </isif>
                         </isif>
                     </isloop>
+                </ul>
             </div>
             <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                <ul>
                     <isloop items="${attributes.size}" var="size" status="loopstatus">
                         <isif condition="${size != null && typeof(size) == "object"}">
                             <isloop items="${size}" var="size" status="loopstatus">
@@ -66,6 +69,7 @@
                             </isif>
                         </isif>
                     </isloop>
+                </ul>
                     <!-- Size Chart -->
                     <isif condition="${product.variationAttributes && product.sizeChartId}">
                         <div class="size-chart">
@@ -75,21 +79,23 @@
                     </isif>
             </div>
             <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
-                <isloop items="${attributes.materialsAndCare}" var="materialsAndCare" status="loopstatus">
-                    <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
-                        <isloop items="${materialsAndCare}" var="materialsAndCare" status="loopstatus">
-                            <li>
-                                <isprint value="${materialsAndCare}" encoding="on" />
-                            </li>
-                        </isloop>
-                    <iselse>
-                        <isif condition="${materialsAndCare != null}">
-                            <li>
-                                <isprint value="${materialsAndCare}" encoding="on" />
-                            </li>
+                <ul>
+                    <isloop items="${attributes.materialsAndCare}" var="materialsAndCare" status="loopstatus">
+                        <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
+                            <isloop items="${materialsAndCare}" var="materialsAndCare" status="loopstatus">
+                                <li>
+                                    <isprint value="${materialsAndCare}" encoding="on" />
+                                </li>
+                            </isloop>
+                        <iselse>
+                            <isif condition="${materialsAndCare != null}">
+                                <li>
+                                    <isprint value="${materialsAndCare}" encoding="on" />
+                                </li>
+                            </isif>
                         </isif>
-                    </isif>
-                </isloop>
+                    </isloop>
+                </ul>
             </div>
         </div>
     </div>
