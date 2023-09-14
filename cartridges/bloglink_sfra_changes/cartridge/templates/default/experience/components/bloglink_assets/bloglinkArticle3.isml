@@ -6,9 +6,9 @@
 <isif condition="${!empty(article)}">
     <article class="card mb-3 shop-blog-home" >
         <div class="d-flex justify-content-center">
-            <h3 class="h4">
+            <h4 class="h4">
                 <ispdarticletitle article="${article}" islink="${true}" />
-            </h3>
+            </h4>
         </div>
         <h6>
             <isif condition="${pdict.showArticleDate}">

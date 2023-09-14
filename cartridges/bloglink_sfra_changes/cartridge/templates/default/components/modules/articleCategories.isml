@@ -6,7 +6,7 @@
 <isinclude template="blogRequires" />
 
 <isif condition="${pdict.article.folders.length > 0}" >
-    <p class="d-flex-inline justify-content-end">
+    <p class="d-flex-inline justify-content-end article-tile-categories">
         <isloop items="${pdict.article.folders}" var="folder">
             <isif condition="${folder.custom.isBlogLinkTag === null || !folder.custom.isBlogLinkTag}">
                 <a href="${URLUtils.abs('Search-ShowContent', 'fdid', folder.ID)}" title="${folder.displayName}" class="text-decoration-none">

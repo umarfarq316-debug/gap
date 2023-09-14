@@ -19,13 +19,13 @@
                     <div class="d-flex blog-category-home">
                         <ispdarticlecategories article="${article}" />
                     </div>
-                    <ispdarticletags article="${article}" />
                 </isif>
             </h6>
 
             <div class="renderContent">
                 <ispdrendercontent content="${article.content}" />
             </div>
+            <ispdarticletags article="${article}" />
             <span class="d-flex blog-readmore-home">
                 <ispdarticlereadmore
                     article="${article}"

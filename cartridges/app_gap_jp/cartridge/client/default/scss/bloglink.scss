@@ -45,7 +45,6 @@
                     position: absolute;
                     right: 0;
                     top: 12px;
-                    // border-right: 1px solid red;
                 }
 
                 &:last-of-type {
@@ -91,6 +90,10 @@
                 width: fit-content;
                 color: $tundora;
                 font-size: 1.2rem;
+
+                &:hover {
+                    text-decoration: underline;
+                }
             }
         }       
     }
@@ -235,6 +238,12 @@
                 height: fit-content;
             }
         }
+    }
+}
+
+.blog-landing-artile-tile2 {
+    .article-tile-categories {
+        float: right;
     }
 }
 
@@ -394,6 +403,10 @@
 .social-container {
     .social-icons {
         li a {
+            display: block;
+            width: 4rem;
+            height: 4rem;
+            padding: 0.3rem;
             border: 0;
             margin: 0;
         }

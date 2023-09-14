@@ -8,12 +8,12 @@
 <article>
     <div class="card mb-3">
         <div class="blog-header">
-            <p class="card-text">
-                <isarticlecategories article="${article}" />
-            </p>
             <h5 class="card-title">
                 <isarticletitle article="${article}" islink="${true}" />
             </h5>
+            <p class="card-text">
+                <isarticlecategories article="${article}" />
+            </p>
             <div class="blog-date">
                 <isarticledate article="${article}" />
             </div>
