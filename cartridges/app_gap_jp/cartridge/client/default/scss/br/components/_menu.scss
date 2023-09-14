@@ -63,6 +63,7 @@
     }
 
     .dropdown-menu-inner {
+        margin-top: 0;
         background-color: $light-gray;
         @include media-breakpoint-down(lg) {
             .back-button-placeholder {

@@ -646,6 +646,31 @@ $(document).ready (function () {
 
     // to fix spinner loading issue on product tile white space
     $('.product').on('click', e => { setTimeout(function () {$(".veil").hide();}, 0); });
+
+    // code to show alternative image on hover of PLP product tile 
+
+    $('.product').on('mouseover', '.image-container', function () {
+        var tileImage = $(this).find('.tile-image');
+        var tileSecImage = $(this).find('.tile-image-sec');
+        if (tileSecImage.length > 0) {
+            tileImage.attr('src', tileSecImage.attr('src'));
+            tileImage.attr('data-src', tileSecImage.attr('src'));
+            tileImage.parent().find("source").attr("data-srcset", tileSecImage.attr('data-firstsrc'));
+            tileImage.parent().find("source").attr("srcset", tileSecImage.attr('data-firstsrc'));
+        }
+    });
+
+    $('.product').on('mouseout', '.image-container', function () {
+        var tileImage = $(this).find('.tile-image');
+        var tileSecImage = $(this).find('.tile-image-sec');
+        if (tileSecImage.length > 0) {
+            tileImage.attr('src', tileImage.attr('data-firstsrc'));
+            tileImage.attr('data-src', tileImage.attr('data-firstsrc'));
+            tileImage.parent().find("source").attr("data-srcset", tileImage.attr('data-firstsrc'));
+            tileImage.parent().find("source").attr("srcset", tileImage.attr('data-firstsrc'));
+        }
+
+    });
     
 });
 

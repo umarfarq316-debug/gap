@@ -288,3 +288,7 @@
         width: calc(100%) !important;
     }
 }
+
+.page[data-action="Search-Show"] {
+    background-color: $light-gray;
+}
