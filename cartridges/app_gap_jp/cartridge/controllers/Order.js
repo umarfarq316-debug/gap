@@ -274,7 +274,6 @@ server.replace(
 
         if (req.form.trackOrderEmail && req.form.trackOrderNumber) {
             var orderModel = orderHelpers.getOrderDetails(req);
-
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
