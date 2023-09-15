@@ -147,6 +147,15 @@ module.exports = {
         if ($("#shipmentSelector-default").is(":visible") && $("[name=\"addressSelector\"]").find("option:selected")) {
             displayOrHideCheckoutNextButton(true);
             $(document).find(".shipping-address-block").addClass("d-none");
+        } else {
+            $("[name=\"shipmentSelector\"]").on("change", function () {
+                var optionSelected = $(this).find("option:selected");
+                var addressLine = optionSelected.data("address1");
+                if (addressLine) {
+                    displayOrHideCheckoutNextButton(true);
+                    $(document).find(".shipping-address-block").addClass("d-none");
+                }
+            });
         }
     },
 
