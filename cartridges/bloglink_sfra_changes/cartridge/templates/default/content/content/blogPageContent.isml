@@ -32,7 +32,7 @@
             <isif condition="${!empty(article) && isArticleOnline}">
                 <div class="content-asset">
                     <section class="blog-content-asset">
-                        <header>
+                        <h6>
                             <div class="d-flex justify-content-center">
                                 <h4 class="h4">
                                     <isarticletitle article="${article}" islink="${false}" />
@@ -42,7 +42,7 @@
                                 <isarticledate article="${article}" />
                                 <isarticlecategories article="${article}" />
                             </div>
-                        </header>
+                        </h6>
 
                         <div class="renderContent">
                             <isrendercontent content="${article.custom.body}" />

@@ -16,7 +16,7 @@
             <ispdrendercontent content="${pdict.shopStoryTitle}" />
         </h3>
     </div>
-    <div class="row">
+    <div class="row blog-shop-content">
         <isloop iterator="${pdict.articlesProducts}" alias="product">
             <div class="col-6 col-md-3">
                 <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'showQuickView', true)}" />
