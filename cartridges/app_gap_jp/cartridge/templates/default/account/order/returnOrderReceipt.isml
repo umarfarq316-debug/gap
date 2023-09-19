@@ -4,10 +4,10 @@
         <div class="totalpagePdf" id="totalpagePdf">
             <div class="gapandbrlogo" style="display: inline-block; margin-top: 20px;">
                 <span>
-                    <img style="width: 60px; height: 60px; -webkit-print-color-adjust: exact;" class="product-image" src="${URLUtils.staticURL('/images/gap_60.png')}" alt="gap logo" />
+                    <img style="width:60px; height: 60px; -webkit-print-color-adjust: exact;" class="product-image" src="${URLUtils.staticURL('/images/gap_60_2.png')}" alt="gap logo" />
                 </span>
                 <span>
-                    <img style="width: 60px; height: 60px; -webkit-print-color-adjust: exact;" class="product-image" src="${URLUtils.staticURL('/images/br_60.png')}" alt="br logo" />
+                    <img style="width:60px;height: 60px; -webkit-print-color-adjust: exact;" class="product-image" src="${URLUtils.staticURL('/images/br_60_2.png')}" alt="br logo" />
                 </span>
             </div>
             <div class="header-order-statement" style="text-align: right; margin-top: -25px; font-weight: bold; margin-right: 30px;">
@@ -145,7 +145,7 @@
             </table>
             <isset name="value" value="${pdict.order.itemPrice}" scope="page" />
             <div class="amount-details" style="text-align: right; border-top: 2px solid black;">
-                <div class="returned-order-total" style="margin-top: 30px;">
+                <div class="returned-order-total" style="margin-top: 30px; margin-bottom: 40px;">
                     <table style="width: 100%; text-align: right;">
                         <tr>
                             <td><p style="margin-bottom: 0px;"><isprint value="${Resource.msg("returned.order.item.total", "order", null)}" encoding="off" /></p></td>
