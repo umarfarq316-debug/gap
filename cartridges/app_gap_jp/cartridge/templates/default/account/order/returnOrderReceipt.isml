@@ -4,10 +4,10 @@
         <div class="totalpagePdf" id="totalpagePdf">
             <div class="gapandbrlogo" style="display: inline-block; margin-top: 20px;">
                 <span>
-                    <img class="product-image" src="${URLUtils.staticURL('/images/gap_60.svg')}" alt="cart icon" />
+                    <img style="width: 60px; height: 60px; -webkit-print-color-adjust: exact;" class="product-image" src="${URLUtils.staticURL('/images/gap_60.png')}" alt="gap logo" />
                 </span>
                 <span>
-                    <img class="product-image" src="${URLUtils.staticURL('/images/br_60.svg')}" alt="cart icon" />
+                    <img style="width: 60px; height: 60px; -webkit-print-color-adjust: exact;" class="product-image" src="${URLUtils.staticURL('/images/br_60.png')}" alt="br logo" />
                 </span>
             </div>
             <div class="header-order-statement" style="text-align: right; margin-top: -25px; font-weight: bold; margin-right: 30px;">
@@ -61,7 +61,7 @@
                 <isprint value="${Resource.msg("returned.order.transaction.details", "order", null)}" encoding="off" />
             </div>
 
-            <table class="return-order-details mt-3 w-100" style="border-collapse: collapse; width: 100%; margin-bottom: 100px; text-align: left;">
+            <table class="return-order-details mt-3 w-100" style="border-collapse: collapse; width: 100%; margin-bottom: 100px; text-align: left; font-size:14px;">
                 <tr class="transaction-details" style="border-bottom: 2px solid black; padding-bottom: 20px;">
                     <th style="font-weight: bold;">
                         <div class="returned-item-id">
