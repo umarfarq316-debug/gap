@@ -612,7 +612,7 @@ var address = require("../components/address");
                                         }
                                         option.attr("data-city", address.city);
                                         option.attr("data-state-code", address.state);
-                                        option.attr("data-country-code", address.zip);
+                                        option.attr("data-country-code", address.country);
                                         option.attr("data-phone", address.phone);
                                         if (address.default) {
                                             option.prop("selected", "selected");
