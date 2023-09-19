@@ -26,7 +26,7 @@
                 <div class="customer-name">
                     <isif condition="${pdict.order.billing.billingAddress.address.firstName}">
                         <isprint value="${Resource.msg("returned.order.status.customer.name", "order", null)}" encoding="off" />
-                        <isprint value="${pdict.order.billing.billingAddress.address.firstName}" /> <isprint value="${pdict.order.billing.billingAddress.address.lastName}" />
+                        <isprint value="${pdict.order.billing.billingAddress.address.lastName}" /> <isprint value="${pdict.order.billing.billingAddress.address.firstName}" />
                     </isif>
                 </div>
                 <div class="original-order-date">
