@@ -485,9 +485,10 @@
     }
     #myTab {
         border-bottom: 2px solid gray;
+        margin-top: 8px;
     }
     .tabBr {
-        justify-content: space-between;
+        justify-content: space-around;
 
         .nav-link.active {
             border-radius: 0;
@@ -499,13 +500,17 @@
         .nav-link {
             border: 0;
             font-size: 12px;
+            padding-left: 21px;
+            padding-right: 20px;
+            position: relative;
+            top: 1px;
         }
         .nav-link.active {
             border-bottom: 2px solid black !important;
         }
         .tab-pane.fade li {
             color: var(--brand-accent-b-1000, #000);
-            font-family: Lynstone;
+            font-family: "Lynstone-regular";
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
@@ -534,8 +539,10 @@
     .form-group .custom-select.svg-bg-icon-arrow-down {
         background-size: 1.2rem;
     }
-    .tab-pane.fade {
-        padding: 20px 10px;
+    .tab-pane.fade { 
+        @include media-breakpoint-up(md) { 
+            padding: 16px 10px 16px 20px; 
+        }
     }
     .color-value.swatch-circle.swatch-value.selectable {
         padding: 1px;
