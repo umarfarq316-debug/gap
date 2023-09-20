@@ -141,8 +141,9 @@ function fileValidate(file) {
     var logDate = new Date(formatlogDate);
 
     var status = false;
-    if (bladeIndex) {
+    if (bladeIndex > -1) {
         var nameComparator = fileName.substr(0, bladeIndex + 5);
+        Logger.info("nameComparator ..."+nameComparator);
         if (nameArray.indexOf(nameComparator) >= 0 && logDate > logMaxAge) {
             status = true;
         }
