@@ -610,7 +610,7 @@ var address = require("../components/address");
                                         } else {
                                             option.attr("data-address", `${address.a1}`);
                                         }
-                                                                                option.attr("data-city", address.city);
+                                        option.attr("data-city", address.city);
                                         option.attr("data-state-code", address.state);
                                         option.attr("data-country-code", address.country);
                                         option.attr("data-phone", address.phone);
@@ -623,7 +623,7 @@ var address = require("../components/address");
                                         } else {
                                             option.text(`${address.fn} ${address.ln}, ${address.a1}, ${address.city}, ${address.state}, ${address.zip},${address.phone}`);
                                         }
-                                                                                // Append the option to the select element
+                                        // Append the option to the select element
                                         selectelement.append(option);
                                     });
                                 }
