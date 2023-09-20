@@ -131,4 +131,184 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
     return apiProductSearch;
 };
 
+/**
+ * Set search configuration values
+ *
+ * @param {dw.catalog.ProductSearchModel} apiProductSearch - API search instance
+ * @param {Object} params - Provided HTTP query parameters
+ * @return {dw.catalog.ProductSearchModel} - API search instance
+ * @param {Object} httpParameterMap - Query params
+ */
+function setupSearch(apiProductSearch, params, httpParameterMap) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var searchModelHelper = require("*/cartridge/scripts/search/search");
+
+    var sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
+    var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
+
+    searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
+
+    if (params.preferences) {
+        searchModelHelper.addRefinementValues(apiProductSearch, params.preferences);
+    }
+
+    return apiProductSearch;
+}
+
+/**
+ * Set search configuration values
+ *
+ * @param {dw.catalog.ProductSearchModel} apiProductSearch - API search instance
+ * @param {Object} params - Provided HTTP query parameters
+ * @return {dw.catalog.ProductSearchModel} - API search instance
+ * @param {Object} httpParameterMap - Query params
+ */
+function setupSortingRule(apiProductSearch, params, httpParameterMap) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var searchModelHelper = require("*/cartridge/scripts/search/search");
+    var setupSortingRuleOpt = require("*/cartridge/scripts/helpers/setupSortingRuleOpt");
+    var sortId = setupSortingRuleOpt.setSortingRuleOpt(params.q);
+    var sortingRule; 
+    if (sortId) {
+        sortingRule = sortId ? CatalogMgr.getSortingRule(sortId) : null;
+    } else {
+        sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
+    }
+    var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
+
+    searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
+
+    if (params.preferences) {
+        searchModelHelper.addRefinementValues(apiProductSearch, params.preferences);
+    }
+
+    return apiProductSearch;
+}
+
+/**
+ * Set the cache values
+ *
+ * @param {Object} res - The response object
+ */
+function applyCache(res) {
+    res.cachePeriod = 1; // eslint-disable-line no-param-reassign
+    res.cachePeriodUnit = "hours"; // eslint-disable-line no-param-reassign
+    res.personalized = true; // eslint-disable-line no-param-reassign
+}
+
+/**
+ * Retrieve a category's template filepath if available
+ *
+ * @param {dw.catalog.ProductSearchModel} apiProductSearch - API search instance
+ * @return {string} - Category's template filepath
+ */
+function getCategoryTemplate(apiProductSearch) {
+    return apiProductSearch.category ? apiProductSearch.category.template : "";
+}
+
+/**
+ * performs a search
+ *
+ * @param {Object} req - Provided HTTP query parameters
+ * @param {Object} res - Provided HTTP query parameters
+ * @return {Object} - an object with relevant search information
+ * @param {Object} httpParameterMap - Query params
+ */
+base.search = function (req, res) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var URLUtils = require("dw/web/URLUtils");
+    var ProductSearchModel = require("dw/catalog/ProductSearchModel");
+
+    var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
+    var ProductSearch = require("*/cartridge/models/search/productSearch");
+    var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
+    var schemaHelper = require("*/cartridge/scripts/helpers/structuredDataHelper");
+
+    var apiProductSearch = new ProductSearchModel();
+    var categoryTemplate = "";
+    var maxSlots = 4;
+    var productSearch;
+    var reportingURLs;
+
+    var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;
+    var actionUrl = res.viewData.action;
+    if (searchRedirect) {
+        return { searchRedirect: searchRedirect.getLocation() };
+    }
+
+    if (actionUrl == "Search-Show") {
+        apiProductSearch = setupSortingRule(apiProductSearch, req.querystring, req.httpParameterMap);
+    } else {
+        apiProductSearch = setupSearch(apiProductSearch, req.querystring, req.httpParameterMap);
+    }
+   
+    apiProductSearch.search();
+
+    if (!apiProductSearch.personalizedSort) {
+        applyCache(res);
+    }
+    categoryTemplate = getCategoryTemplate(apiProductSearch);
+    productSearch = new ProductSearch(
+        apiProductSearch,
+        req.querystring,
+        req.querystring.srule,
+        CatalogMgr.getSortingOptions(),
+        CatalogMgr.getSiteCatalog().getRoot()
+    );
+
+    pageMetaHelper.setPageMetaTags(req.pageMetaData, productSearch);
+
+    var canonicalUrl = URLUtils.url("Search-Show", "cgid", req.querystring.cgid);
+    var refineurl = URLUtils.url("Search-Refinebar");
+    var allowedParams = ["q", "cgid", "pmin", "pmax", "srule", "pmid"];
+    var isRefinedSearch = false;
+
+    Object.keys(req.querystring).forEach(function (element) {
+        if (allowedParams.indexOf(element) > -1) {
+            refineurl.append(element, req.querystring[element]);
+        }
+
+        if (["pmin", "pmax"].indexOf(element) > -1) {
+            isRefinedSearch = true;
+        }
+
+        if (element === "preferences") {
+            var i = 1;
+            isRefinedSearch = true;
+            Object.keys(req.querystring[element]).forEach(function (preference) {
+                refineurl.append("prefn" + i, preference);
+                refineurl.append("prefv" + i, req.querystring[element][preference]);
+                i++;
+            });
+        }
+    });
+
+    if (productSearch.searchKeywords !== null && !isRefinedSearch) {
+        reportingURLs = reportingUrlsHelper.getProductSearchReportingURLs(productSearch);
+    }
+
+    var result = {
+        productSearch: productSearch,
+        maxSlots: maxSlots,
+        reportingURLs: reportingURLs,
+        refineurl: refineurl,
+        canonicalUrl: canonicalUrl,
+        apiProductSearch: apiProductSearch
+    };
+
+    if (productSearch.isCategorySearch && !productSearch.isRefinedCategorySearch && categoryTemplate && apiProductSearch.category.parent.ID === "root") {
+        pageMetaHelper.setPageMetaData(req.pageMetaData, productSearch.category);
+        result.category = apiProductSearch.category;
+        result.categoryTemplate = categoryTemplate;
+    }
+
+    if (!categoryTemplate || categoryTemplate === "rendering/category/categoryproducthits") {
+        result.schemaData = schemaHelper.getListingPageSchema(productSearch.productIds);
+    }
+
+    return result;
+};
+
 module.exports = base;

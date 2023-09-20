@@ -655,10 +655,10 @@
             }</preference>
             <preference preference-id="tfConfiguration">{               
                 "gap": {
-                    "enable": false
+                    "enable": true
                 },
                 "br": {
-                    "enable": false
+                    "enable": true
                 }
             }</preference>
             <preference preference-id="plpGridSize">8.0</preference>

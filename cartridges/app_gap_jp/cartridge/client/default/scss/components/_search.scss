@@ -613,6 +613,7 @@
     .attribute-selector-button.selectable.selected {
         background: $prussian-blue;
         color: white !important;
+        pointer-events: none;
     }
     .modal-footer {
         .col-12 {
@@ -897,4 +898,8 @@
 
 .header-message-gap .header-inner-msg {
     padding: 12px 0 !important;
+}
+
+.transaction-details {
+    border-bottom: 2px solid black;
 }
