@@ -69,9 +69,12 @@
         .product-tile .tile-body {
             padding-left: rem-calc(10);
             padding-left: rem-calc(10);
+            .marketing-flags {
+                display: none !important;
+            }
         }
         .slick-dots {
-            display: none;
+            display: none !important;
         }
     }
 
