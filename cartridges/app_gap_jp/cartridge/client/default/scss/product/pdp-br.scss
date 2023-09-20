@@ -435,11 +435,7 @@
         border-radius: 0;
     }
     .attribute-selector-button.unselectable, .attribute-selector-button.not-available {
-        border: 0 !important;
-        background: transparent !important;
-        text-decoration: line-through;
-        text-decoration-thickness: 2px;
-        text-decoration-color: black;
+        color: black !important;
     }
     .color-attribute .swatch-circle .slash-line {
         position: absolute;
@@ -456,9 +452,23 @@
     .pdp-color-swatches .color-attribute .unselectable:not(.selected) {
         overflow: hidden;
     }
+    .selected-color-name {
+        margin-bottom: 16px !important;
+    }
+    .variation-attribute-label.size {
+        margin-bottom: 20px !important;
+        margin-top: 30px !important;
+    }
+    .swatches-group {
+        margin-bottom: 30px !important;
+    }
     .attribute-selector-button.not-available::after {
         content: "";
-        display: none;
+        width: 30px !important;
+        left: 0 !important;
+        right: 0;
+        margin: auto;
+        transform: rotate(0) !important;
     }
     .pdp-color-swatches .color-attribute {
         margin-right: 0;
