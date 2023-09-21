@@ -20,14 +20,7 @@
             p_img_type="${'productTile'}"
             p_alt="${product.productName}"
             p_title="${product.images ? product.images['hi-res'][0].title : ''}"
-            p_alt_img="${!empty(product.images.medium[1]) ? product.images.medium[1].url : ''}"
-        />
-        <ispicture
-            p_img_class="${'tile-image-sec d-none'}"
-            p_src="${product.images ? product.images['hi-res'][1].url : ''}"
-            p_img_type="${'productTile'}"
-            p_alt="${product.productName}"
-            p_title="${product.images ? product.images['hi-res'][1].title : ''}"
+            p_alt_img="${product.images ? product.images['hi-res'][1].url : ''}"
         />
     </a>
     </isif>
