@@ -3,7 +3,8 @@
     Property of OSF GLOBAL SERVICES INC. , an OSF Digital company. OSF remains the sole owner of all right, title and interest in the software. Do not copy, sell, reverse engineer or otherwise attempt to derive or obtain information about the functioning, manufacture or operation therein.
 </iscomment>
 <isif condition="${pdict.article.publishDate !== null}">
+    <isset name="BlogHelper" value="${require('*/cartridge/scripts/helpers/blogLinkHelper')}" scope="page" />
     <p class="article-publish-date">
-        <isprint value="${pdict.article.publishDate.toLocaleDateString()}" style="DATE_LONG"/>
+        <isprint value="${BlogHelper.translateStaticText(pdict.article.publishDate.toLocaleDateString())}" style="DATE_LONG"/>
     </p>
 </isif>

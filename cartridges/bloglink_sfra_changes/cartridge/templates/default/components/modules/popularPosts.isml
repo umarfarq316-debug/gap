@@ -6,7 +6,7 @@
 <isinclude template="blogRequires" />
 
 <isset name="articles" value="${pdict.articles}" scope="page"/>
-<aside class="blog-popular-posts col-md-3 col-sm-3">
+<aside class="blog-popular-posts col-md-3 col-sm-3 p-0">
     <h4 class="h4 text-center">
         <isrendercontent content="${Resource.msg('blog.popularPosts', 'bloglink', null)}" />
     </h4>

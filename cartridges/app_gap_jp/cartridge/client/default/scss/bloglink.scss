@@ -212,6 +212,7 @@
 
 .card-img-top {
     aspect-ratio: var(--image-aspect-ratio);
+    object-fit: var(--image-object-fit);
 }
 
 .blog-articles {
@@ -259,6 +260,7 @@
         width: fit-content;
         height: fit-content;
         border: 0;
+        margin: 0 auto;
 
         &:not(:last-child)::after {
             content: "";
@@ -313,10 +315,8 @@
             justify-content: center;
     
             .card-img-top {
-                @include media-breakpoint-up(md) {
-                    max-width: 50%;
-                    height: fit-content;
-                }
+                max-width: 50%;
+                height: fit-content;
             }
         }
     }
@@ -412,4 +412,8 @@
         color: $tundora;
         font-size: 1.875em;
     }
+}
+
+.fa-expand {
+    display: none !important;
 }

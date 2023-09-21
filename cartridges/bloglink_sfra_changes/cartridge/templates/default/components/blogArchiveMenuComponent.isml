@@ -32,7 +32,7 @@
                     <isloop items="${pdict.Blog.archiveMenu.months[year]}" var="month">
                         <span class="blog-month">
                             <a href="${URLUtils.url('BlogLink-Archive', 'blog_year', year, 'blog_month', month)}" title="${month}">
-                                <isrendercontent content="${month}" />
+                                <isrendercontent content="${BlogHelper.translateStaticText(month)}" />
                             </a>
                         </span>
                     </isloop>
