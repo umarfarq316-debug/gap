@@ -55,9 +55,9 @@
 
     <div class="row">
         <div class="col-sm-12 full-input">
-            <div class="form-group crm-form-field
+            <div class="form-group crm-form-field customer-prefecture
                     ${pdict.registrationForm.customer.address.states.stateCode.mandatory === true ? 'required' : ''}
-                    ${pdict.registrationForm.customer.address.states.stateCode.htmlName}"
+                    ${pdict.registrationForm.customer.address.states.stateCode.htmlName} ${!dmSubscribed ? 'd-none' : ''}"
                     >
                 <select class="form-control custom-select svg-bg-icon-arrow-down" id="customer${'default'}"
                     <isprint value=${pdict.registrationForm.customer.address.states.stateCode.attributes} encoding="off"/>
