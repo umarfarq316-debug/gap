@@ -69,6 +69,11 @@
         .product-tile .tile-body {
             padding-left: rem-calc(10);
             padding-left: rem-calc(10);
+            position: static;
+            color: $black;
+            .pdp-link a{
+                color: $black;
+            }
             .marketing-flags {
                 display: none !important;
             }
@@ -409,6 +414,9 @@
         display: inline-block;
         .product-video , img {
             width: 100%;
+        }
+        img {
+            cursor: zoom-in;
         }
     }
     .video-play-button {
