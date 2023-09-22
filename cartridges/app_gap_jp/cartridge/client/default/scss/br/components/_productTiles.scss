@@ -48,6 +48,9 @@
     .marketing-flags {
         flex-direction: column;
         color: $white !important;
+        .marketing-flag {
+            color: $white !important;
+        }
     }
     .image-container .quickview {
         z-index: 3;

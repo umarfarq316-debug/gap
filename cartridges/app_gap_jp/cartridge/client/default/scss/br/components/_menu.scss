@@ -246,6 +246,9 @@
         }
         .dropdown-menu.show > .dropdown-menu-inner {
             max-width: rem-calc(810);
+            -moz-column-count: 3; 
+            -webkit-column-count: 3;
+            column-count: 3;
             .dropdown-link.dropdown-collapse {
                 text-transform: uppercase;
             }

@@ -154,8 +154,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
             li.dropdown-item.dropdown.nav-subcategory a.dropdown-collapse {
                 border-bottom: 1px solid #929292;
-                color: #000;
+                color: $black;
                 font-family: 'Lynstone';
+                &:hover {
+                    color: $grey5 ;
+                }
             }
         }
         .site-search {
@@ -547,8 +550,6 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
         .dropdown-menu.dropdown-menu-last .dropdown-link {
             letter-spacing: 1px;
-            font-family: "Lynstone-regular";
-            font-weight: lighter;
             color: $grey8;
             text-transform: capitalize;
             -webkit-font-smoothing: antialiased;
