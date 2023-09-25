@@ -10,6 +10,7 @@ const Logger = require("dw/system/Logger");
 const bloglinkLogger = Logger.getLogger("bloglink", "bloglink");
 const Site = require("dw/system/Site");
 const URLUtils = require("dw/web/URLUtils");
+const ContentSearchModel = require("dw/content/ContentSearchModel");
 
 const brandCodeMap = JSON.parse(Site.getCurrent().getCustomPreferenceValue("brandCodeMap"));
 
@@ -140,7 +141,7 @@ function getPageDescriptionAndKeywords(contentArr, checkOnline, pageDescription,
 * @param {Array} articleTags - the article tags array
 */
 function setPageMeta(folder, blog, category, throwMessage, pageDescription, pageKeywords, articleTags) {
-    const preferences = getPreferenceSettings();
+    const preferences = blogLinkHelper.getPreferenceSettings();
     if (folder) {
         const checkOnline = folder.parent.ID === preferences.BlogLinkBlogName || folder.ID === preferences.BlogLinkBlogName;
         if (folder.parent.ID.indexOf(preferences.BlogLinkFolderId) === -1 && folder.parent.ID.indexOf(preferences.BlogLinkBlogName) === -1) {
