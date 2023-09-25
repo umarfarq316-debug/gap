@@ -331,6 +331,18 @@
                 height: fit-content;
             }
         }
+
+        .article-2-img-block {
+            .blog-head-image {
+                display: block;
+                text-align: center;
+            }
+            .card-img-top {
+                @include media-breakpoint-down(lg) {
+                    max-width: 100%;
+                }
+            }
+        }
     }
 }
 
