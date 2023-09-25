@@ -123,22 +123,42 @@
                 </h1>
                 <div class="dashboard__section">
                     <div class="form-group">
-                        <label for="${pdict.form.featuredarticle.htmlName}">
-                            ${Resource.msg('forms.config.featuredarticle.label', 'bloglink', null)}
+                        <label for="${pdict.form.featuredarticlegap.htmlName}">
+                            ${Resource.msg('forms.config.featuredarticle.gap.label', 'bloglink', null)}
                         </label>
                         <div class="input-validation">
                             <input
                                 type="text"
-                                name="${pdict.form.featuredarticle.htmlName}"
-                                value="${!empty(pdict.form.featuredarticle) ? pdict.form.featuredarticle.htmlValue : ''}"
-                                pattern="${pdict.form.featuredarticle.regEx}"
+                                name="${pdict.form.featuredarticlegap.htmlName}"
+                                value="${!empty(pdict.form.featuredarticlegap) ? pdict.form.featuredarticlegap.htmlValue : ''}"
+                                pattern="${pdict.form.featuredarticlegap.regEx}"
                             />
                             <div class="is-invalid" hidden>
                                 ${Resource.msg('error.message.invalid.input', 'bloglink', null)}
                             </div>
                         </div>
                         <p class="form-group__input-description">
-                            ${Resource.msg(pdict.form.featuredarticle.description, 'bloglink', null)}
+                            ${Resource.msg(pdict.form.featuredarticlegap.description, 'bloglink', null)}
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="${pdict.form.featuredarticlebr.htmlName}">
+                            ${Resource.msg('forms.config.featuredarticle.br.label', 'bloglink', null)}
+                        </label>
+                        <div class="input-validation">
+                            <input
+                                type="text"
+                                name="${pdict.form.featuredarticlebr.htmlName}"
+                                value="${!empty(pdict.form.featuredarticlebr) ? pdict.form.featuredarticlebr.htmlValue : ''}"
+                                pattern="${pdict.form.featuredarticlebr.regEx}"
+                            />
+                            <div class="is-invalid" hidden>
+                                ${Resource.msg('error.message.invalid.input', 'bloglink', null)}
+                            </div>
+                        </div>
+                        <p class="form-group__input-description">
+                            ${Resource.msg(pdict.form.featuredarticlebr.description, 'bloglink', null)}
                         </p>
                     </div>
 

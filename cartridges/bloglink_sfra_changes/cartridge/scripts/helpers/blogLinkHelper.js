@@ -8,7 +8,10 @@ const ContentMgr = require("dw/content/ContentMgr");
 const ArrayList = require("dw/util/ArrayList");
 const Logger = require("dw/system/Logger");
 const bloglinkLogger = Logger.getLogger("bloglink", "bloglink");
+const Site = require("dw/system/Site");
+const URLUtils = require("dw/web/URLUtils");
 
+const brandCodeMap = JSON.parse(Site.getCurrent().getCustomPreferenceValue("brandCodeMap"));
 
 const months = {
     January: "1月",
@@ -40,6 +43,33 @@ const sortingOptions = {
 function ucFirst(stringValue) {
     const firstLetter = stringValue.slice(0, 1).toUpperCase();
     return firstLetter + stringValue.substring(1);
+}
+
+/**
+* Converts a string to sentence case
+* @param {string} str - the string to convert
+* @returns {string} - the string converted to sentence case
+*/
+function toSentenceCase(str) {
+    return str.replace(/\w\S*/g, function (txt) {
+        return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+    });
+}
+
+/**
+* Checks if the given article ID is a brand article
+* @param {string} articleID - The article ID
+* @returns {boolean} - true if the article is a brand article, false otherwise
+*/
+function isBrandArticle(articleID) {
+    let activeBrandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+    if (Object.keys(brandCodeMap).some(function (brand) {
+        return articleID.indexOf(brand) > -1;
+    })) {
+        return articleID.indexOf(activeBrandID) > -1;
+    } else {
+        return true;
+    }
 }
 
 /**
@@ -249,7 +279,7 @@ function addLatestContentAssets(options, onlineContent, contentAsset, latestArti
         for (let j = options.startFrom; j < options.articleCount; j += 1) {
             if (j < onlineContent.length) {
                 contentAsset = onlineContent[j];
-                if (contentAsset.ID !== options.excludedArticle && !excludedArticleID.indexOf(contentAsset.ID) > -1) {
+                if (contentAsset.ID !== options.excludedArticle && !excludedArticleID.indexOf(contentAsset.ID) > -1 && isBrandArticle(contentAsset.ID)) {
                     latestArticles.content.push(contentAsset);
                     excludedArticleID += contentAsset.ID;
                 } else {
@@ -270,8 +300,9 @@ function addLatestContentAssets(options, onlineContent, contentAsset, latestArti
  * @return {dw.content.Content} Object containing the featured article data.
  */
 function getFeaturedArticle(excludedArticleID) {
+    let activeBrandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
     const preferences = blogLinkHelper.getPreferenceSettings();
-    const featuredArticleAssetId = preferences.BlogLinkFeaturedArticle;
+    const featuredArticleAssetId = preferences["BlogLinkFeaturedArticle" + toSentenceCase(activeBrandID)];
     let featuredArticle = null;
 
     if (!empty(featuredArticleAssetId)) {
@@ -332,6 +363,7 @@ function checkRestOfTheAssets(options, onlineContent, length, latestArticles, ex
  * @return {BlogLatestArticles} Object containing an array of content assets
  */
 function getLatestArticles(articleOptions) {
+    let activeBrandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
     let contentAsset = null;
     const options = articleOptions;
     let latestArticles = {};
@@ -354,8 +386,8 @@ function getLatestArticles(articleOptions) {
     }
     const preferences = blogLinkHelper.getPreferenceSettings();
     let excludedArticleID = options.excludedArticleID || "";
-    if (preferences.BlogLinkFeaturedArticle && options.action === "BlogLink-Home") {
-        excludedArticleID += preferences.BlogLinkFeaturedArticle;
+    if (preferences["BlogLinkFeaturedArticle" + toSentenceCase(activeBrandID)] && options.action === "BlogLink-Home") {
+        excludedArticleID += preferences["BlogLinkFeaturedArticle" + toSentenceCase(activeBrandID)];
     }
     addLatestContentAssets(options, onlineContent, contentAsset, latestArticles, excludedArticleID);
     latestArticles.excludedArticleID = excludedArticleID;
@@ -389,7 +421,7 @@ function getPopularPosts(preferences) {
     try {
         for (let i = 0; i < popularPostCount; i += 1) {
             contentAsset = ContentMgr.getContent(definedPopularPosts[i]);
-            if (!empty(contentAsset) && !empty(contentAsset.name)) {
+            if (!empty(contentAsset) && !empty(contentAsset.name) && isBrandArticle(contentAsset.ID)) {
                 if (contentAsset.custom.BlogLinkPostOnline === 1) {
                     popularPosts.push(contentAsset);
                 }
@@ -408,7 +440,7 @@ function getPopularPosts(preferences) {
 * @param {string} action - the action of the page
 * @returns {Object} blog - the blog object with page metadata, popular posts, articles, and latest articles options
 */
-function getArticles (blogArchive, action) {
+function getArticles(blogArchive, action) {
     const preferences = blogLinkHelper.getPreferenceSettings();
     const params = request.httpParameterMap;
     const startFrom = Object.prototype.hasOwnProperty.call(params, "start_from") && params.start_from.stringValue ? params.start_from.stringValue : "0";
@@ -513,7 +545,7 @@ function getArticles (blogArchive, action) {
 * Translates static text into the current locale
 * @returns {string} - the translated static text
 */
-blogLinkHelper.translatestatic = function (prop) {
+blogLinkHelper.translateStaticText = function (prop) {
     var translatedText = sortingOptions[prop];
 
     if (translatedText == null) {

@@ -31,7 +31,8 @@
             <preference preference-id="BlogLinkBlogName">GAP JP Blog</preference>
             <preference preference-id="BlogLinkCategoryArticleTileType">articleTile1</preference>
             <preference preference-id="BlogLinkEnableProduct">true</preference>
-            <preference preference-id="BlogLinkFeaturedArticle">featured-article-1</preference>
+            <preference preference-id="BlogLinkFeaturedArticleGap">featured-article-1</preference>
+            <preference preference-id="BlogLinkFeaturedArticleBr">featured-article-1</preference>
             <preference preference-id="BlogLinkFolderId">blog</preference>
             <preference preference-id="BlogLinkHomeArticleTileType">articleTile1</preference>
             <preference preference-id="BlogLinkImageAspectRatio">aspectratio11</preference>

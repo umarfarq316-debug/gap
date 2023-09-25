@@ -9,7 +9,8 @@
 
     <field formid="bloglinkname" label="forms.config.bloglinkname.label" description="forms.config.bloglinkname.description" type="string" binding="BlogLinkBlogName"/>
 
-    <field formid="featuredarticle" label="forms.config.featuredarticle.label" description="forms.config.featuredarticle.description" type="string" regexp="^[A-Za-z0-9-_]*$" binding="BlogLinkFeaturedArticle"/>
+    <field formid="featuredarticlegap" label="forms.config.featuredarticle.gap.label" description="forms.config.featuredarticle.description" type="string" regexp="^[A-Za-z0-9-_]*$" binding="BlogLinkFeaturedArticleGap"/>
+    <field formid="featuredarticlebr" label="forms.config.featuredarticle.br.label" description="forms.config.featuredarticle.description" type="string" regexp="^[A-Za-z0-9-_]*$" binding="BlogLinkFeaturedArticleBr"/>
 
     <field formid="articlesdisplayed" label="forms.config.articlesdisplayed.label" description="forms.config.articlesdisplayed.description" type="integer" min="0" default-value="3" binding="BlogLinkPageArticleCount"/>
 

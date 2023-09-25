@@ -12,7 +12,8 @@ function PreferenceModel() {
     this.preferences = {};
     this.preferences.blogLinkEnableProduct = Site.getCurrent().getCustomPreferenceValue('BlogLinkEnableProduct');
     this.preferences.blogLinkBlogName = Site.getCurrent().getCustomPreferenceValue('BlogLinkBlogName');
-    this.preferences.blogLinkFeaturedArticle = Site.getCurrent().getCustomPreferenceValue('BlogLinkFeaturedArticle');
+    this.preferences.blogLinkFeaturedArticleGap = Site.getCurrent().getCustomPreferenceValue('BlogLinkFeaturedArticleGap');
+    this.preferences.blogLinkFeaturedArticleBr = Site.getCurrent().getCustomPreferenceValue('BlogLinkFeaturedArticleBr');
     this.preferences.blogLinkPageArticleCount = Site.getCurrent().getCustomPreferenceValue('BlogLinkPageArticleCount');
     this.preferences.blogLinkPopularPosts = Site.getCurrent().getCustomPreferenceValue('BlogLinkPopularPosts');
     this.preferences.blogLinkRelatedTagPercentageThreshhold = Site.getCurrent().getCustomPreferenceValue('BlogLinkRelatedTagPercentageThreshhold');
@@ -61,13 +62,25 @@ function PreferenceModel() {
         writeable: true
     });
 
-    Object.defineProperty(this, 'BlogLinkFeaturedArticle', {
+    Object.defineProperty(this, 'BlogLinkFeaturedArticleGap', {
         get: function () {
-            return this.preferences.blogLinkFeaturedArticle;
+            return this.preferences.blogLinkFeaturedArticleGap;
         },
         set: function (value) {
-            this.preferences.blogLinkFeaturedArticle = value;
-            Site.getCurrent().setCustomPreferenceValue('BlogLinkFeaturedArticle', value);
+            this.preferences.blogLinkFeaturedArticleGap = value;
+            Site.getCurrent().setCustomPreferenceValue('BlogLinkFeaturedArticleGap', value);
+        },
+        enumerable: true,
+        writeable: true
+    });
+
+    Object.defineProperty(this, 'BlogLinkFeaturedArticleBr', {
+        get: function () {
+            return this.preferences.blogLinkFeaturedArticleBr;
+        },
+        set: function (value) {
+            this.preferences.blogLinkFeaturedArticleBr = value;
+            Site.getCurrent().setCustomPreferenceValue('BlogLinkFeaturedArticleBr', value);
         },
         enumerable: true,
         writeable: true

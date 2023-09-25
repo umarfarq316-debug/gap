@@ -7451,7 +7451,15 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="BlogLinkFeaturedArticle">
+            <attribute-definition attribute-id="BlogLinkFeaturedArticleGap">
+                <display-name xml:lang="x-default">WordPress Featured Article</display-name>
+                <description xml:lang="x-default">The content asset ID of the article will be set as featured</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="BlogLinkFeaturedArticleBr">
                 <display-name xml:lang="x-default">WordPress Featured Article</display-name>
                 <description xml:lang="x-default">The content asset ID of the article will be set as featured</description>
                 <type>string</type>
@@ -7881,7 +7889,8 @@
                 <display-name xml:lang="x-default">BlogLink Configuration</display-name>
                 <attribute attribute-id="BlogLinkEnableProduct"/>
                 <attribute attribute-id="BlogLinkBlogName"/>
-                <attribute attribute-id="BlogLinkFeaturedArticle"/>
+                <attribute attribute-id="BlogLinkFeaturedArticleGap"/>
+                <attribute attribute-id="BlogLinkFeaturedArticleBr"/>
                 <attribute attribute-id="BlogLinkPageArticleCount"/>
                 <attribute attribute-id="BlogLinkPopularPosts"/>
                 <attribute attribute-id="BlogLinkRelatedTagPercentageThreshhold"/>
