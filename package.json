@@ -24,8 +24,6 @@
     },
     "cartridges": [
         "int_bloglink_sfra",
-        "bm_bloglink",
-        "int_bloglink_page_designer",
         "bloglink_sfra_changes",
         "app_gap_jp"
     ],
