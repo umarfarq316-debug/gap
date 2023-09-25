@@ -5,6 +5,7 @@
 <isdecorate template="application/MenuFrame">
     <isif condition="${pdict.authorized}">
         <link rel="stylesheet" href="${URLUtils.httpsStatic('src/index.css')}" />
+        <input type="hidden" name="editor_stylesheet" value="${URLUtils.httpsStatic('css/fonts.css')}">
 
         <noscript>
             ${Resource.msg('dashboard.jsRequired', 'cms', null)}

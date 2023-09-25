@@ -8,10 +8,11 @@ import plugin1 from 'grapesjs-preset-webpage';
 import plugin2 from 'grapesjs-blocks-basic';
 import plugin3 from 'grapesjs-custom-code';
 import Resource from '../helpers/resources';
-import { getGlobalUrls } from '../helpers';
+import { getGlobalUrls, getEditorStylesheet } from '../helpers';
 
 let editor;
 const api = getGlobalUrls();
+const editorStylesheet = getEditorStylesheet();
 
 /**
  * @component
@@ -93,10 +94,23 @@ function WebBuilder({
                 defaults: []
             },
             blockManager: {},
-            layerManager: {}
+            layerManager: {},
+            canvas: {
+                styles: [editorStylesheet],
+            },
         });
 
         editor.on('load', () => {
+            let styleManager = editor.StyleManager;
+            let fontProperty = styleManager.getProperty('typography', 'font-family');
+            let options = fontProperty.getOptions() || [];
+            options = options.concat([
+                { id: '"Lynstone", "kozuka-gothic-pro", sans-serif', label: 'Lynstone' },
+                { id: '"Banana", "kozuka-gothic-pro", sans-serif', label: 'Banana' }
+            ]);
+            fontProperty.setOptions(options);
+            styleManager.render();
+
             if (content) {
                 editor.setComponents(content);
             }

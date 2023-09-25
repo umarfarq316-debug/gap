@@ -59,6 +59,11 @@ export function getCsrfToken() {
     return result;
 }
 
+export function getEditorStylesheet() {
+    const stylesheet = document.querySelector('[name="editor_stylesheet"]');
+    return stylesheet.value;
+}
+
 /**
  * @function
  * @description GET request

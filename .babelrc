@@ -1,0 +1,30 @@
+{
+    "presets": [
+        [
+            "@babel/preset-react", {
+                "runtime": "automatic"
+            }
+        ],
+        [
+            "@babel/preset-env", {
+                "targets": {
+                    "browsers": "last 2 versions"
+                },
+                "modules": false,
+                "loose": false
+            }
+        ]
+    ],
+    "plugins": [
+        "transform-class-properties",
+        "@babel/plugin-proposal-object-rest-spread",
+        ["@babel/transform-runtime", {
+            "regenerator": true
+        }]
+    ],
+    "env": {
+        "test": {
+            "plugins": ["transform-es2015-modules-commonjs"]
+        }
+    }
+}
