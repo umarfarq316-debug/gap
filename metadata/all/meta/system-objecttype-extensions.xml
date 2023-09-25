@@ -1462,6 +1462,44 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+
+            <attribute-definition attribute-id="BlogLinkArticleDateInMilliseconds">
+                <display-name xml:lang="x-default">Article Date In Milliseconds</display-name>
+                <description xml:lang="x-default">Article creation date in milliseconds. This allows the sorting of newest to oldest and vice versa.</description>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="BlogLinkArticleDate">
+                <display-name xml:lang="x-default">Article Date</display-name>
+                <description xml:lang="x-default">Article creation date and time</description>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="BlogLinkArticleFeaturedMedia">
+                <display-name xml:lang="x-default">Article Featured Media</display-name>
+                <description xml:lang="x-default">Link to the article featured image or video</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="BlogLinkArticleFeaturedMediaIsVideo">
+                <display-name xml:lang="x-default">Article Featured Media Is Video</display-name>
+                <description xml:lang="x-default">Specifies whether the featured media of the article is a video</description>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="BlogLinkArticleLink">
                 <display-name xml:lang="x-default">WordPress Article Link</display-name>
                 <description xml:lang="x-default">Article link</description>

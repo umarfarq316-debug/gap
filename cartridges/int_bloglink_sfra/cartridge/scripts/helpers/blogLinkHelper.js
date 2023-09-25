@@ -285,7 +285,6 @@ function articleGridContent(parameters) {
     const PagingModel = require('dw/web/PagingModel');
     const PDArticleModel = require('*/cartridge/models/PDArticleModel');
     const renderTemplateHelper = require('*/cartridge/scripts/renderTemplateHelper');
-    let activeBrandID = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
 
     let searchArticles = getPDArticles({
         fdid: parameters.folderId,
@@ -301,9 +300,7 @@ function articleGridContent(parameters) {
     while (articles.hasNext()) {
         let article = articles.next();
         let pdArticleModelObject = new PDArticleModel(article);
-        if (article.ID.indexOf(activeBrandID) !== -1) {
-            articleModels.push(pdArticleModelObject);
-        }
+        articleModels.push(pdArticleModelObject);
     }
     let sortOptions = [];
 
@@ -459,12 +456,10 @@ function archiveArticles(articles) {
 function addLatestContentAssets(options, onlineContent, contentAsset, latestArticles, excludedArticleID) {
     // add the latest content assets to the array
     try {
-        let activeBrandID = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
-        for (let j = options.startFrom; j < options.articleCount; j++) {
+        for (let j = options.startFrom; j < options.articleCount; j += 1) {
             if (j < onlineContent.length) {
                 contentAsset = onlineContent[j];
-                if (contentAsset.ID !== options.excludedArticle
-                    && !excludedArticleID.indexOf(contentAsset.ID) > -1 && contentAsset.ID.indexOf(activeBrandID) > -1) {
+                if (contentAsset.ID !== options.excludedArticle && !excludedArticleID.indexOf(contentAsset.ID) > -1) {
                     latestArticles.content.push(contentAsset);
                     excludedArticleID += contentAsset.ID;
                 } else {
@@ -537,8 +532,7 @@ function getLatestArticles(articleOptions) {
     const preferences = getPreferenceSettings();
     let excludedArticleID = options.excludedArticleID || '';
     if (preferences.BlogLinkFeaturedArticle && options.action === 'BlogLink-Home') {
-        let brandID = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
-        excludedArticleID += preferences.BlogLinkFeaturedArticle + brandID;
+        excludedArticleID += preferences.BlogLinkFeaturedArticle;
     }
     addLatestContentAssets(options, onlineContent, contentAsset, latestArticles, excludedArticleID);
     latestArticles.excludedArticleID = excludedArticleID;
@@ -559,9 +553,8 @@ function getLatestArticles(articleOptions) {
  * @return {dw.content.Content} Object containing the featured article data.
  */
 function getFeaturedArticle(excludedArticleID) {
-    let brandID = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
     const preferences = getPreferenceSettings();
-    const featuredArticleAssetId = preferences.BlogLinkFeaturedArticle + brandID;
+    const featuredArticleAssetId = preferences.BlogLinkFeaturedArticle;
     let featuredArticle = null;
 
     if (!empty(featuredArticleAssetId)) {
@@ -673,7 +666,6 @@ function getPopularPosts(preferences) {
     let popularPosts = [];
     let definedPopularPosts = [];
     let contentAsset = null;
-    let activeBrandID = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
 
     definedPopularPosts = preferences.BlogLinkPopularPosts;
     if (definedPopularPosts.length === 0) {
@@ -686,7 +678,7 @@ function getPopularPosts(preferences) {
     try {
         for (let i = 0; i < popularPostCount; i += 1) {
             contentAsset = ContentMgr.getContent(definedPopularPosts[i]);
-            if (!empty(contentAsset) && !empty(contentAsset.name) && contentAsset.ID.indexOf(activeBrandID) !== -1) {
+            if (!empty(contentAsset) && !empty(contentAsset.name)) {
                 if (contentAsset.custom.BlogLinkPostOnline === 1) {
                     popularPosts.push(contentAsset);
                 }
@@ -802,12 +794,11 @@ function getRelatedPosts(articleId) {
     let intersectPercentage = 0;
     let relatedPostCount = parseInt(preferences.BlogLinkRelatedPostCount, 10) || 3;
     const contentAssets = getWpContentAssets(false);
-    let activeBrandID = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
 
     try {
         for (let i = 0; i < contentAssets.length; i += 1) {
             let contentAsset = contentAssets[i];
-            if (contentAsset.ID !== articleId && contentAsset.ID.indexOf(activeBrandID) !== -1) {
+            if (contentAsset.ID !== articleId) {
                 intersectPercentage = calculateIntersectPercentage(currentArticleTags, getArticleTagIds(contentAsset));
                 if (intersectPercentage >= tagPercentage) {
                     if (!checkInArray(contentAsset.ID, articles, 'contentAssetId')) {

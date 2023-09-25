@@ -206,7 +206,7 @@ ArticleModel.deleteArticle = function (articleID) {
 */
 function buildOCAPIBody(requestObject) {
     const OCAPIBody = {
-        name: requestObject.title,
+        name: requestObject.name,
         page_title: requestObject.title,
         description: requestObject.excerpt,
         page_description: requestObject.description,

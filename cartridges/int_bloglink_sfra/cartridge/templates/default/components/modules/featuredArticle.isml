@@ -8,7 +8,7 @@
 <section class="blog-featured-article">
     <header>
         <isset name="article" value="${pdict.article}" scope="page"/>
-        <isfeaturedmedia class="w-50" article="${article}" />
+        <isfeaturedmedia class="w-50" article="${article}" useplaceholder="${true}" />
         <h3>
             <isarticletitle article="${article}" islink="${true}" />
         </h3>

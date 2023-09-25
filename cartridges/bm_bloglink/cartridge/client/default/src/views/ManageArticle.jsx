@@ -266,7 +266,7 @@ function ManageArticle() {
             setLoading(false);
         };
 
-        if ((!filteredTags.length && !filteredCategories.length) && (online === 1)) {
+        if (((!filteredTags.length && !filteredCategories.length) || (filteredCategories.length && filteredCategories[0].id === 'uncategorized')) && (online === 1)) {
             handleInvalidForm();
         } else if (!(articleName ?? '').trim()) {
             handleEmptyArticleName();

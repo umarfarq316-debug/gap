@@ -312,7 +312,7 @@ function findProductByKey(key) {
             products.push({
                 ID: product.ID,
                 name: product.name,
-                image: product.getImage('hi-res', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })
+                image: product.getImage('large', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })
             });
         }
     }
@@ -325,7 +325,7 @@ function findProductByKey(key) {
             products.push({
                 ID: obj.product.ID,
                 name: obj.product.name,
-                image: (obj.product.getImage('hi-res', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })).toString()
+                image: (obj.product.getImage('large', 0).getImageURL({ scaleWidth: 100, format: 'jpg' })).toString()
             });
         }
     }
@@ -520,12 +520,13 @@ function handleServiceErrorLog(serviceResponse) {
  * @return {boolean} whether folder successfully created or not
  */
 function createLocalFeedFolder(feedName) {
+    const settingsObject = BlogHelper.getPreferenceSettings();
     const Site = require('dw/system/Site');
     const BlogService = require('*/cartridge/scripts/services/bloglinkServices');
     let result = false;
     const url = 'https://' + Site.current.httpsHostName + '/s/-/dw/data/v22_10/libraries/' + BlogHelper.getLibraryId();
     const requestBody = {
-        name: feedName,
+        name: settingsObject.BlogLinkLocalBlogName,
         parent_folder_id: BlogHelper.static.baseFolder,
         c_BlogLinkIsLocal: 1,
         c_BlogLinkIsImported: 0,

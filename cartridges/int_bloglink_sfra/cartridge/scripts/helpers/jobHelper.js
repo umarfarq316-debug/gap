@@ -598,6 +598,7 @@ function apiV1GetPosts(feedElement) {
     } catch (e) {
         const errorMessage = Resource.msgf('blog.error.getposts', 'bloglink', null, e.message);
         bloglinkLogger.error(errorMessage);
+        throw errorMessage;
     }
     return readyPosts;
 }
@@ -1348,7 +1349,8 @@ function processTags(post, postInfo, folderID, populateCategoryPageUrl, readyTag
 function processPosts(posts, postInfo, folderID, populateCategoryPageUrl, readyCategory, readyTag, xsw) {
     try {
         const BlogHelper = require('*/cartridge/scripts/helpers/blogLinkHelper');
-        for (let post of posts) {
+        for (let postsIndex = 0; postsIndex < posts.length; postsIndex += 1) {
+            let post = posts[postsIndex];
             if (!empty(post.categories)) {
                 for (let j = 0; j < post.categories.length; j += 1) {
                     let category = post.categories[j];
