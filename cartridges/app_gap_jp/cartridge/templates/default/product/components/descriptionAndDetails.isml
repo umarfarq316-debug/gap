@@ -159,7 +159,7 @@
                     <!-- Size Chart -->
                     <isif condition="${product.variationAttributes && product.sizeChartId}">
                         <div class="size-chart">
-                            <isset name="modalTarget" value="${"productDetailSizeModal"}" scope="page" />
+                            <isset name="modalTarget" value="${"productDetailSizeModalMobile"}" scope="page" />
                             <isinclude template="product/components/sizeChart" />
                         </div>
                     </isif>
