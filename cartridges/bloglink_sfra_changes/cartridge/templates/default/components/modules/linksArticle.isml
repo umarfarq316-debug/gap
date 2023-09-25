@@ -15,7 +15,7 @@
         <li>
             <a rel="noreferrer noopener"
                 href="https://pinterest.com/pin/create/button/?url=${articleUrlencode}&description=${escapedArticleName}&media=${articleFeatureImage}"
-                title='<isrendercontent content="${pdict.article.pageTitle}" />'
+                title='${pdict.article.pageTitle}'
                 class="share-icons"
                 target="_blank">
                 <i class="fa fa-pinterest"></i>
@@ -25,7 +25,7 @@
             <a
                 rel="noreferrer noopener"
                 href="https://www.facebook.com/share.php?u=${articleUrlencode}"
-                title='<isrendercontent content="${pdict.article.pageTitle}" />'
+                title='${pdict.article.pageTitle}'
                 class="share-icons"
                 target="_blank"
             >
@@ -36,8 +36,8 @@
             <a
                 rel="noreferrer noopener"
                 href="https://twitter.com/share?url=${articleUrlencode}&text=${pdict.article.name}"
-                title='<isrendercontent content="${pdict.article.pageTitle}" />'
-                aria-label='<isrendercontent content="${pdict.article.pageTitle}" />'
+                title='${pdict.article.pageTitle}'
+                aria-label='${pdict.article.pageTitle}'
                 data-share="twitter"
                 class="share-icons"
                 target="_blank"
@@ -48,10 +48,10 @@
         <li>
             <a
                 href="#copy-link-message"
-                class="share-icons"
+                class="share-icons copy-link"
                 id="fa-link"
                 role="button"
-                title='<isrendercontent content="${pdict.article.pageTitle}" />'
+                title='${pdict.article.pageTitle}'
             >
                 <i class="fa fa-link"></i>
             </a>

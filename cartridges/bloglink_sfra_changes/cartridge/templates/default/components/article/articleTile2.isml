@@ -11,7 +11,7 @@
     </h4>
     <div class="card-body">
         <div class="row">
-            <div class="col-4">
+            <div class="col-4 pe-0 article-2-img-block">
                 <isfeaturedmedia article="${article}" useplaceholder="${true}" />
             </div>
             <div class="col-8">

@@ -52,7 +52,7 @@
                         display: none;
                     }
                 }
-                
+
                 .dropdown-menu {
                     display: none;
                 }
@@ -95,7 +95,7 @@
                     text-decoration: underline;
                 }
             }
-        }       
+        }
     }
 }
 
@@ -106,7 +106,7 @@
         .separator {
             margin: 0 1.4rem;
         }
-        
+
     }
 }
 
@@ -229,14 +229,26 @@
         width: 100%;
         height: fit-content;
         border: 0;
-        
+
         .blog-head-image {
             display: flex;
             justify-content: center;
-    
+
             .card-img-top {
                 max-width: 50%;
                 height: fit-content;
+            }
+        }
+
+        .article-2-img-block {
+            .blog-head-image {
+                display: block;
+                text-align: center;
+            }
+            .card-img-top {
+                @include media-breakpoint-down(lg) {
+                    max-width: 100%;
+                }
             }
         }
     }
@@ -266,7 +278,7 @@
             content: "";
             border-bottom: 1px solid $border-color;
         }
-        
+
         .popular-blog-date {
             text-align: center;
         }
@@ -279,7 +291,7 @@
         .blog-head-image {
             display: flex;
             justify-content: center;
-    
+
             .card-img-top {
                 max-width: 50%;
                 height: fit-content;
@@ -299,7 +311,7 @@
         flex-direction: column;
         gap: 5px;
     }
-    
+
     .card {
         border: 0;
         width: 100%;
@@ -309,11 +321,11 @@
             content: "";
             border-top: 1px solid $border-color;
         }
-        
+
         .blog-head-image {
             display: flex;
             justify-content: center;
-    
+
             .card-img-top {
                 max-width: 50%;
                 height: fit-content;
@@ -324,7 +336,7 @@
 
 .blog-featured-article {
     text-align: center;
-    
+
     h2 {
         a {
             display: flex;
@@ -379,7 +391,7 @@
         .blog-year {
             border-bottom: 1px solid $border-color;
             text-align: center;
-            
+
             a {
                 text-decoration: none;
             }
@@ -387,7 +399,7 @@
 
         .blog-month {
             padding: 10px 0;
-            
+
             a {
                 text-decoration: none;
             }
@@ -416,4 +428,40 @@
 
 .fa-expand {
     display: none !important;
+}
+
+.bloglink-nav-modal {
+    background: transparent;
+
+    .modal-content {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        border: 0;
+        padding: 0;
+
+        .modal-header {
+            height: 40px;
+            background-color: transparent;
+            border: 0;
+
+            .bloglink-menu-close {
+                width: 40px;
+            }
+        }
+
+        .modal-body {
+            border: 0;
+
+            li {
+                line-height: 21px;
+            }
+
+            a {
+                text-decoration: none;
+                box-shadow: none;
+            }
+        }
+    }
+
 }

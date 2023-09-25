@@ -241,6 +241,58 @@ window.jQuery = window.$ = require("jquery");
             }
         };
 
+        $('li#bloglink-menu').on('click', function (e) {
+            var isMobile = window.matchMedia('only screen and (max-width: 991px)');
+            if (isMobile.matches) {
+                e.preventDefault();
+                var $menuContent = $(this).find('.nav-subcategory').clone();
+
+                if (!$('.bloglink-nav-modal').length) {
+                    var modalString = "<div class='modal modal-popup fade bloglink-nav-modal position-absolute opacity-100' id='bloglink-nav-modal' aria-modal='true' role='dialog'>" +
+                        "   <div class='modal-container'>" +
+                        "       <div class='modal-content'>" +
+                        "           <div class='modal-header'>" +
+                        "               <h5 class='modal-title'></h5>" +
+                        "               <i class='svg-icon svg-bg-icon-close bloglink-menu-close' data-bs-dismiss='modal' aria-label='Close'></i>" +
+                        "           </div>" +
+                        "           <div class='modal-body' ></div>" +
+                        "       </div>" +
+                        "   </div>" +
+                        "</div>";
+
+                    $("body").append(modalString);
+                }
+
+                $('.bloglink-nav-modal .modal-body').html($menuContent);
+                $('.bloglink-nav-modal').css('top', $('header').outerHeight() + 40);
+                $('.bloglink-nav-modal').attr('aria-hidden', 'false');
+                $('.bloglink-nav-modal').addClass('show');
+                $('.bloglink-nav-modal').slideDown(300);
+            }
+        });
+
+        $(document).on('click', '.bloglink-menu-close', function () {
+            $('.bloglink-nav-modal').remove();
+        });
+
+        $('a.copy-link').on('click', function (e) {
+            e.preventDefault();
+            var $icon = $(this).html();
+            var copyText = $('#shareUrl').val();
+
+            document.addEventListener('copy', function (e) {
+                e.clipboardData.setData('text/plain', copyText);
+                e.preventDefault();
+            }, true);
+
+            document.execCommand('copy');
+            $(this).text('Copied');
+
+            setTimeout(function () {
+                $('a.copy-link').html($icon);
+            }, 1000);
+        });
+
         $('.dropdown-menu a.dropdown-toggle').on('click', function () {
             if (!$(this).next().hasClass('show')) {
                 $(this).parents('.dropdown-menu').first().find('.show')
