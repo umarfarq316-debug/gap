@@ -52,7 +52,7 @@ function Articles() {
     useEffect(() => {
         setLoading(true);
         loadArticles({
-            start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
+            start: 0, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
         }).then(() => {
             setLoading(false);
         });
@@ -66,7 +66,7 @@ function Articles() {
             setLoading(false);
             deleteArticle({ id });
             loadArticles({
-                start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
+                start: 0, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
             });
             message.success(Resource.msg('notificationDelete', 'articles', null));
             navigate('/', { replace: true });
@@ -92,7 +92,7 @@ function Articles() {
                 message.success(Resource.msg('notificationUpdated', 'articles', null));
                 setLoading(false);
                 loadArticles({
-                    start: 1, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
+                    start: 0, size: pageSize, q: searchQuery, sort: sortQuery, count: articleLoadCount
                 });
                 navigate('/', { replace: true });
             } else {

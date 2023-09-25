@@ -496,7 +496,8 @@ ArticleModel.searchArticle = function () {
         if (responseObject.count && responseObject.count > 0) {
             const sorter = sortArticles(responseObject.hits, sort);
             const end = start + size;
-            articles = sorter.slice(start - 1, end);
+            articles = sorter.slice(start, end);
+
             response = {
                 hits: articles,
                 total: sorter.length

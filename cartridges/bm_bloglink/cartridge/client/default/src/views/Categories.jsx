@@ -178,7 +178,7 @@ function Categories() {
 
     const createTreeData = (entityStructure) => {
         const item = {
-            title: entityStructure.id,
+            title: entityStructure.id === 'uncategorized' ? 'uncategorized-articles' : entityStructure.id,
             selectable: false,
             key: entityStructure.key,
             children: []
@@ -379,6 +379,7 @@ function Categories() {
                                         dataSource={categories.concat(uncategorized)}
                                         pagination={false}
                                         scroll={{ y: 400 }}
+                                        rowClassName={(record) => (record.id === 'uncategorized' ? 'uncategorized-row' : 'category-row')}
                                     />
                                 </Spin>
                             </Card>
