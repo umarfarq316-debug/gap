@@ -291,4 +291,10 @@
 
 .page[data-action="Search-Show"] {
     background-color: $light-gray;
+    footer {
+        margin-top: rem-calc(20);
+        @include media-breakpoint-up(lg) {
+            margin-top: rem-calc(20);
+        }
+    }
 }
