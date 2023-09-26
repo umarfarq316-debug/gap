@@ -64,9 +64,12 @@ function toSentenceCase(str) {
 */
 function isBrandArticle(articleID) {
     let activeBrandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
-    if (Object.keys(brandCodeMap).some(function (brand) {
-        return articleID.indexOf(brand) > -1;
-    })) {
+    let hasBrandSuffix = Object.keys(brandCodeMap).some(function (brand) {
+        var idChunks = articleID.split("-");
+        return brand === idChunks[idChunks.length - 1];
+    });
+
+    if (hasBrandSuffix) {
         return articleID.indexOf(activeBrandID) > -1;
     } else {
         return true;
