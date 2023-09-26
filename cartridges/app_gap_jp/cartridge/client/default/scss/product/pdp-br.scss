@@ -77,11 +77,6 @@
             border-radius: 0%;
             height: rem-calc(40);
             width: rem-calc(16);
-            position: absolute;
-            top: calc(50% - rem-calc(16));
-            padding: rem-calc(4);
-            text-indent: 200%;
-            z-index: 1;
         
             &.slick-next {
                 background-image: url("../../images/left_arrow_white.svg");
