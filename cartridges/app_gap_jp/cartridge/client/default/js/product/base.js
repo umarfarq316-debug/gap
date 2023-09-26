@@ -847,6 +847,14 @@ module.exports = {
                     $productContainer);
             }
         });
+       
+        $('.filtercloseimg').click (function () {
+            $('.filtersmain').hide();
+        });
+
+        $('.apply-filter-buttons').click (function () {
+            $('.filtersmain').hide();
+        });
     },
 
     addToCart: function () {

@@ -16,4 +16,5 @@
             </isloop>
         </div>
     </div>
+    <isinclude template="search/components/resetLink" />
 </div>
