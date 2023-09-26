@@ -30,6 +30,13 @@
                 margin-bottom: rem-calc(30);
             }
         }
+
+        .site-search {
+            margin-left: auto;
+            margin-right: auto;
+            background-color: transparent;
+            border-bottom: 1px solid $ivory;
+        }
     }
 
     .site-search {
