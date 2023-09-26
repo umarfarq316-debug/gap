@@ -629,7 +629,7 @@
     .quantity-select.custom-select.form-control.svg-bg-icon-arrow-down {
         height: 56px;
         border-right: 0;
-        width: 80px;
+        width: 65px;
 
         @include media-breakpoint-down(sm) {
             height: 50px;
@@ -660,6 +660,32 @@
         padding: 10px;
         border-radius: 20px;
     }
+    .js-attribute-selector.attribute-selector-button.unselectable.not-available {
+        background: transparent !important;
+    }
+    .product-availability {
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
+        color: $tundora;
+
+        .low-stock-warning {
+            display: flex;
+            align-items: center;
+            gap: rem-calc(9);
+            margin-top: rem-calc(2);
+
+            &::before {
+                content: "";
+                position: relative;
+                top: 0.2rem;
+                width: 1.8rem;
+                height: 2.5rem;
+                background-image: url($icon-alarm-pdp);
+                background-repeat: no-repeat;
+                background-size: rem-calc(18);
+            }
+        } 
+    }
 }
 
 .reviews .p-w-r {
@@ -672,4 +698,10 @@
 
 .product-name {
     font-family: 'Banana';
+}
+.product-detail .product-name-mobile {
+    text-align: center;
+}
+.marketing-flags .flag-no-borders {
+    display: block;
 }
