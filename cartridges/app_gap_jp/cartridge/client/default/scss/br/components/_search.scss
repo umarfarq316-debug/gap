@@ -410,11 +410,37 @@
 .search-applied-container {
     width: 100%;
     padding: 0px;
-    position: fixed;
-    top: 50vh;
     z-index: 100;
 }
+.sticky-filter {
+    position: fixed;
 
+    .filters-results-br {
+        background: black !important;
+        opacity: 0.7;
+        color: white;
+        padding: 9px 0;
+        border-radius: 15px;
+        margin-top: 9px;
+    }
+    .filters-results-br:hover {
+        color: white !important;
+    }
+    .sort-container {
+        background: black !important;
+        opacity: 0.7;
+        color: white;
+        border-radius: 15px;
+        padding-right: 20px;
+        margin-left: 10px;
+    }
+    .sort-by .custom-select {
+        color: white !important;
+    }
+}
+.search-filter-section .svg-icon-sort > svg > rect {
+    fill: transparent;
+}
 .applied-filters {
     .secondary-bar.reset-container {
         padding-bottom: 0 !important;

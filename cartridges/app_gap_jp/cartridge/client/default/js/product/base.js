@@ -847,23 +847,6 @@ module.exports = {
                     $productContainer);
             }
         });
-       
-        $('.filtercloseimg').click (function () {
-            $('.filtersmain').hide();
-            $('.modal-background').hide();
-            $('body').removeClass('no-scroll');
-        });
-        $('.filters-results-br').click (function () {
-            $('.hide-on-load').show();
-        });
-        $('.filter-button-br').click (function () {
-            $('.hide-on-load').show();
-        });
-        $('.apply-filter-buttons').click (function () {
-            $('.filtersmain').hide();
-            $('.modal-background').hide();
-            $('body').removeClass('no-scroll');
-        });
     },
 
     addToCart: function () {
