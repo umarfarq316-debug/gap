@@ -194,7 +194,7 @@
                                 <isprint value="${product.productName}"/>
                             </isif>
                         </h2>
-                        <div class="d-flex flex-wrap marketing-flags pdp-flag mb-3 d-md-none">
+                        <div class="text-center flex-wrap marketing-flags pdp-flag mb-3 d-md-none">
                             <isinclude template="product/components/marketingFlags" />
                         </div>
                     </div>

@@ -23,12 +23,22 @@
                 padding-top: rem-calc(24);
                 margin-bottom: rem-calc(16);
             }
+            @include media-breakpoint-down(lg) { 
+                order: 1;
+            }
         }
 
         .no-results-header {
             @include media-breakpoint-up(md) {
                 margin-bottom: rem-calc(30);
             }
+        }
+
+        .site-search {
+            margin-left: auto;
+            margin-right: auto;
+            background-color: transparent;
+            border-bottom: 1px solid $ivory;
         }
     }
 
@@ -57,7 +67,7 @@
         background-color: transparent;
 
         @include media-breakpoint-down(md) {
-            padding-top: rem-calc(16);
+            padding-bottom: rem-calc(16);
         }
     }
 }
@@ -291,6 +301,12 @@
 
 .page[data-action="Search-Show"] {
     background-color: $light-gray;
+    footer {
+        margin-top: rem-calc(20);
+        @include media-breakpoint-up(lg) {
+            margin-top: rem-calc(20);
+        }
+    }
 }
 
 .filtersmain {

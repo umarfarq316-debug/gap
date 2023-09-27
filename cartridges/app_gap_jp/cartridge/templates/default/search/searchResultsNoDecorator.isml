@@ -191,9 +191,9 @@
                         <isinclude template="search/pageHeading" />
 
                         <isif condition="${pdict.productSearch.productIds.length > 0}">
-                            <div class="d-lg-none">
+                            <div class="d-block">
                                 <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                    <div class="matching-result-count px-2">
+                                    <div class="matching-result-count px-2 text-center">
                                         <span class="search-matching-results">
                                             <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
                                         </span>

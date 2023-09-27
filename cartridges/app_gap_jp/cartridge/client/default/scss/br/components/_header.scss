@@ -1,4 +1,4 @@
-.homepage-br {
+.homepage-br , .categoryLandingPage {
     header:not(.sidebarHeader) { // stylelint-disable-line
         color: $white;
 
@@ -550,9 +550,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
         .dropdown-menu.dropdown-menu-last .dropdown-link {
             letter-spacing: 1px;
-            color: $grey8;
+            color: $black;
             text-transform: capitalize;
-            -webkit-font-smoothing: antialiased;
             white-space: initial;
         }
     }
