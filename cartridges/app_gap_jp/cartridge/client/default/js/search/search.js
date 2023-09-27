@@ -672,19 +672,19 @@ $(document).ready (function () {
         });
     }
 
-    $('.filtercloseimg').click (function () {
-        $('.filtersmain').hide();
-        $('.modal-background').hide();
-        $('body').removeClass('no-scroll');
+    $(document).on("click", ".filtercloseimg", function () {
+        $(".filtersmain").hide();
+        $(".modal-background").hide();
+        $("body").removeClass("no-scroll");
     });
     $(document).on("click", ".filters-results-br", function () {
-        $('.hide-on-load').show();
-        $('.filtersmain').show();
+        $(".hide-on-load").show();
+        $("filtersmain").show();
     });
-    $('.filter-button-br').click (function () {
-        $('.hide-on-load').show();
+    $(document).on("click", ".filter-button-br", function () {
+        $(".hide-on-load").show();
     });
-    $(".apply-filter-buttons").click (function () {
+    $(document).on("click", ".apply-filter-buttons", function () {
         $(".filtersmain").hide();
         $(".modal-background").hide();
         $("body").removeClass("no-scroll");
