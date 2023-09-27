@@ -671,7 +671,47 @@ $(document).ready (function () {
             }
         });
     }
-    
+
+    $('.filtercloseimg').click (function () {
+        $('.filtersmain').hide();
+        $('.modal-background').hide();
+        $('body').removeClass('no-scroll');
+    });
+    $(document).on("click", ".filters-results-br", function () {
+        $('.hide-on-load').show();
+        $('.filtersmain').show();
+    });
+    $('.filter-button-br').click (function () {
+        $('.hide-on-load').show();
+    });
+    $(".apply-filter-buttons").click (function () {
+        $(".filtersmain").hide();
+        $(".modal-background").hide();
+        $("body").removeClass("no-scroll");
+    });
+
+    $(document).on("click", ".js-attribute-selector ", function () { 
+        if ($(".js-attribute-selector").hasClass("selected")) {
+            $(".brPDP .quantity-select").show();
+        } else {
+            $("brPDP .quantity-select").hide();
+        }
+    });
+
+    // BR stick filter
+
+    var stickyDiv = $(".search-applied-container");
+    var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
+    var headerHeight = $(".navbar-header").height();
+    $(window).scroll(function() {
+        var scroll = $(window).scrollTop();
+
+        if (scroll >= stickyPosition) {
+            stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 20});
+        } else {
+            stickyDiv.removeClass("sticky-filter");
+        }
+    });
 });
 
 module.exports = search;
