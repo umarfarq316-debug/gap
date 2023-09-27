@@ -177,7 +177,9 @@
                     </div>
                 </div>
                 <!---Membership marketing banner--->
-                <isslot id="account-membership-marketing-banner" context="global" description="Membership Marketing Banner for Account Page" />
+                <isif condition="${pdict.navTabValue !== "failure"}">
+                    <isslot id="account-membership-marketing-banner" context="global" description="Membership Marketing Banner for Account Page" />
+                </isif>
             </div>
         </div>
     </div>
