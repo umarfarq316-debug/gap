@@ -1,5 +1,8 @@
 <!--- Refinements reset link --->
-<isset name="resetLinkCalss" value="${!empty(pdict.isResetLinkVisible) && pdict.isResetLinkVisible ? "" : "d-none"}" scope="page" />
+<isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
+<iscomment> <isset name="resetLinkCalss" value="${!empty(pdict.isResetLinkVisible) && pdict.isResetLinkVisible ? "" : "d-none"}" scope="page" /> </iscomment>
+<isset name="resetLinkCalss" value="${selectedFilters.length > 0 ? "" : "d-none"}" scope="page" />
+
 <div class="clear-filters">
     <div class="${pdict.productSearch.count == 0 ? "text-center no-result-reset-link" : ""}">
         <isif condition="${pdict.productSearch.count == 0}">
