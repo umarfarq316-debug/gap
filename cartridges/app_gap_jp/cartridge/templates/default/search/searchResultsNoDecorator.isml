@@ -218,7 +218,7 @@
                                         <button type="button" class="btn btn-primary filter-results filters-results-br col-12">
                                             <isinlinesvg svg_src="icon-sliders" svg_width="24" />
                                             ${Resource.msg('button.filter', 'search', null)}
-                                            ${selectedFilters.length > 0 ? selectedFilters.length : ''}
+                                            ${selectedFilters.length > 0 ? '(' + selectedFilters.length + ')' : ''}
                                         </button>
                                     </div>
                                     <div class="col-6 px-0 sort-by-section">
