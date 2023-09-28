@@ -55,6 +55,39 @@ module.exports = function () {
     require("./promoCountDown").initialize();
   
     var lastScrollTop = 0;
+
+    $(window).on("scroll", function () {
+        setTimeout(function () {
+            var position = $(window).scrollTop();
+            var searchFilterContainer = $(".search-results-top");
+            searchFilterContainer.css("height", searchFilterContainer.height());
+            var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+
+            if (position > stickyPositionPlpFilters) {
+                var searchAppliedContainer = $(".search-applied-container");
+                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+                var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+
+                searchFilterContainer.addClass("fixed");
+                searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
+                if (position < lastScrollTop) {
+                    refinementBar.css("top", (stickySearchOuterHeight + navBarOuterHeight));
+                } else {
+                    searchAppliedContainer.css("top", 0);
+                    refinementBar.css("top", stickySearchOuterHeight);
+                }
+            } else {
+                searchFilterContainer.removeClass("fixed").css("height", "auto");
+                $(".search-applied-container").removeClass("container px-0 px-lg-6");
+            }
+
+            if ($("#footercontent").isInViewport()) {
+                $(".search-results-top").removeClass("fixed");
+            }
+        }, 100);
+    });
+
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
