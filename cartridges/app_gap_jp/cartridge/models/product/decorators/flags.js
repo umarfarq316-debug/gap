@@ -36,38 +36,41 @@ function getMarketingFlags(product) {
             var startDate = flagObject[key].startDate ? new Date(flagObject[key].startDate) : today;
             var endDate = flagObject[key].endDate ? new Date(flagObject[key].endDate) : today;
 
-            if (today.getTime() < startDate.getTime() || today.getTime() > endDate.getTime()) {
-                continue;
+            if (today.getTime() >= startDate.getTime() && today.getTime() <= endDate.getTime()) {
+                // If the flag is active, set it as the active flag and break the loop
+                var activeFlag = key;
+                if (flagObject[activeFlag]) {
+                    flagObject = flagObject[activeFlag];
+                }
+                // Get position, if no position configured then shown at the last position
+                var position = flagObject.position ? flagObject.position : keys.length ;
+
+                // Get marketingFlag flag value
+                var flagValue = flagObject.marketingFlag;
+
+                // Get color value to style the flag from product attribute or fallback to default color code if no color configured
+                var colorConfig = flagColorConfig ? JSONHelper.parse(flagColorConfig)[brand] : null;
+                var textColor = colorConfig != null && !empty(colorConfig[flagValue]) && !empty(colorConfig[flagValue].fontColor)
+                    ? colorConfig[flagValue].fontColor : Resource.msg("product.flag.color.default", "product", null);
+
+                // Get border color value to style the flag from product attribute or fallback to default transparent border color
+                var borderColor = colorConfig != null && !empty(colorConfig[flagValue]) && !empty(colorConfig[flagValue].borderColor)
+                    ? colorConfig[flagValue].borderColor : Resource.msg("product.flag.border.transparent", "product", null);
+
+                flags.add({
+                    position : position,
+                    value: flagValue,
+                    color: textColor,
+                    borderColor : borderColor
+                });
+                // sort flags based on position
+                var sortedFlags = flags.length > 0 ? flags.toArray().sort((a, b) => { return a.position - b.position;}) : flags;
+                return sortedFlags;
+                break;
             }
-
-            // Get position, if no position configured then shown at the last position
-            var position = flagObject[key].position ? flagObject[key].position : keys.length ;
-
-            // Get marketingFlag flag value
-            var flagValue = flagObject[key].marketingFlag;
-
-            // Get color value to style the flag from product attribute or fallback to default color code if no color configured
-            var colorConfig = flagColorConfig ? JSONHelper.parse(flagColorConfig)[brand] : null;
-            var textColor = colorConfig != null && !empty(colorConfig[flagValue]) && !empty(colorConfig[flagValue].fontColor)
-                ? colorConfig[flagValue].fontColor : Resource.msg("product.flag.color.default", "product", null);
-
-            // Get border color value to style the flag from product attribute or fallback to default transparent border color
-            var borderColor = colorConfig != null && !empty(colorConfig[flagValue]) && !empty(colorConfig[flagValue].borderColor)
-                ? colorConfig[flagValue].borderColor : Resource.msg("product.flag.border.transparent", "product", null);
-
-            flags.add({
-                position : position,
-                value: flagValue,
-                color: textColor,
-                borderColor : borderColor
-            });
 
         }
     }
-
-    // sort flags based on position
-    var sortedFlags = flags.length > 0 ? flags.toArray().sort((a, b) => { return a.position - b.position;}) : flags;
-    return sortedFlags;
 }
 
 module.exports = function (object, apiProduct) {
