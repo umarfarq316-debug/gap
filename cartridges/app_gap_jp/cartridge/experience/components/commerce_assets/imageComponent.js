@@ -5,7 +5,7 @@ var HashMap = require("dw/util/HashMap");
 var ImageTransformation = require("*/cartridge/experience/utilities/ImageTransformation.js");
 
 /**
- * Render logic for Article Layout.
+ * Render logic for Image Component.
  * @param {dw.experience.ComponentScriptContext} context The Component script context object.
  * @returns {string} The template to be displayed
  */
@@ -13,26 +13,25 @@ module.exports.render = function (context) {
     var model = new HashMap();
     var content = context.content;
 
-    model.imageMobile = "";
-    model.imageDesktop = "";
-    model.imglink = content.imglink || null;
-    model.alt = content.alt || null;
+    model.imageBackgroundDesktop = content.imageBackgroundDesktop ? ImageTransformation.getScaledImage(content.imageBackgroundDesktop) : null;
+    model.imageBackgroundMobile = content.imageBackgroundMobile ? ImageTransformation.getScaledImage(content.imageBackgroundMobile) : null;
+    model.svgImageDesktop = content.svgImageDesktop ? content.svgImageDesktop.getFile().getURL() : null;
+    model.svgImageMobile = content.svgImageMobile ? content.svgImageMobile.getFile().getURL() : null;
+    model.imgLink = content.imgLink || "#";
+    model.imgLinkOverlay = content.imgLinkOverlay || "#";
+    model.alt = content.alt || "image";
+    model.altOverlay = content.altOverlay || "overlay image";
     model.overlayText = content.overlayText || null;
-    model.CTAlink1 = content.CTAlink1 || null;
-    model.CTAtext1 = content.CTAtext1 || null;
-    model.CTAlink2 = content.CTAlink2 || null;
-    model.CTAtext2 = content.CTAtext2 || null;
 
-    if (content.imageMobile) {
-        model.imageMobile = ImageTransformation.getScaledImage(content.imageMobile);
-    }
-    if (content.imageDesktop) {
-        model.imageDesktop = ImageTransformation.getScaledImage(content.imageDesktop);
+    if (!model.imageBackgroundMobile) {
+        if (model.imageBackgroundDesktop) {
+            model.imageBackgroundMobile = model.imageBackgroundDesktop;
+        }
     }
 
-    if (!model.imageMobile) {
-        if (model.imageDesktop) {
-            model.imageMobile = model.imageDesktop;
+    if (!model.svgImageMobile) {
+        if (model.svgImageDesktop) {
+            model.svgImageMobile = model.svgImageDesktop;
         }
     }
 

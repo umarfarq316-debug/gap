@@ -1,32 +1,34 @@
-<div id="${pdict.id}" class="image-component">
-    <div class="tile-img">
-        <isif condition="${pdict.imageDesktop && pdict.imglink} ">
-            <a href="${pdict.imglink}">
-                <picture class="d-block position-relative">
-                    <source srcset="${pdict.imageDesktop.src.desktop}" media="(min-width: 1024px)" />
+<div id="${pdict.id}" class="image-component position-relative">
+    <div class="image-component__background">
+        <isif condition="${pdict.imageBackgroundDesktop}">
+            <a href="${pdict.imgLink}">
+                <picture class="d-block w-100">
+                    <source srcset="${pdict.imageBackgroundDesktop.src.desktop}" media="(min-width: 1024px)" />
                     <img
-                        class="image-fluid bnr-image"
-                        src="${pdict.imageMobile.src.mobile}"
+                        class="image-fluid bnr-image w-100"
+                        src="${pdict.imageBackgroundMobile.src.mobile}"
                         alt="<isprint value="${pdict.alt}" encoding="off" />"
                     />
                 </picture>
             </a>
         </isif>
     </div>
-    <div class="overlayText">
+    <div class="image-component__overlay-text position-absolute">
         <isif condition="${pdict.overlayText}">
             <isprint value="${pdict.overlayText}" encoding="off" />
         </isif>
     </div>
-    <div class="button-group">
-        <isif condition="${pdict.CTAlink1}">
-            <a href="${pdict.CTAlink1}" class="btn btn-outline-primary">
-                <isprint value="${pdict.CTAtext1}" encoding="on" />
-            </a>
-        </isif>
-        <isif condition="${pdict.CTAlink2}">
-            <a href="${pdict.CTAlink2}" class="btn btn-outline-primary">
-                <isprint value="${pdict.CTAtext2}" encoding="on" />
+    <div class="image-component__overlay-image position-absolute">
+        <isif condition="${pdict.svgImageDesktop}">
+            <a href="${pdict.imgLinkOverlay}">
+                <picture class="d-block">
+                    <source srcset="${pdict.svgImageDesktop}" media="(min-width: 1024px)" />
+                    <img
+                        class="image-fluid bnr-image"
+                        src="${pdict.svgImageMobile}"
+                        alt="<isprint value="${pdict.altOverlay}" encoding="off" />"
+                    />
+                </picture>
             </a>
         </isif>
     </div>
