@@ -690,14 +690,6 @@ $(document).ready (function () {
         $("body").removeClass("no-scroll");
     });
 
-    $(document).on("click", ".js-attribute-selector ", function () { 
-        if ($(".js-attribute-selector").hasClass("selected")) {
-            $(".brPDP .quantity-select").show();
-        } else {
-            $("brPDP .quantity-select").hide();
-        }
-    });
-
     // BR stick filter
 
     var stickyDiv = $(".search-applied-container");
