@@ -231,4 +231,8 @@ module.exports = function () {
     
     retainMenu();
 
+    $(".mobile-menu-search").click(function () {
+        $("#productSearch.modal.show").addClass("mobile-search-modal");
+    });
+
 };

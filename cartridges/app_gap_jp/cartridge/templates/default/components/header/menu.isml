@@ -1,8 +1,17 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 
 <isif condition="${!pdict.mobileHeader}">
     <nav class="navbar navbar-expand-lg bg-inverse col-12">
+        <isif condition="${IsGAPBrand}">
+            <div class="mobile-menu-search d-md-none font-primary-regular bg-color-cyan" data-bs-toggle="modal" data-bs-target="#productSearch">
+                <span class="svg-icon icon svg-wrapper svg-icon-search ">
+                    <isinlinesvg svg_src="icon-search" svg_width="20" />
+                </span>
+                <span> ${Resource.msg('label.header.banner', 'search', null)} </span>
+            </div>
+        </isif>
         <div class="close-menu clearfix d-none">
             <div class="back pull-left">
                 <button class="link d-flex no-underline" role="button" aria-label="${Resource.msg('label.header.menu.back', 'common', null)}"/>
