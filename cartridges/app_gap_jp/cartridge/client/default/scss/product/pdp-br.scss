@@ -462,6 +462,18 @@
         max-width: 400px;
         margin: 0px auto;
     }
+    .add-to-wishlist-icon {
+        margin: 5px !important;
+        display: flex;
+        align-items: center;
+    }
+    .add-to-wish-list, .remove-from-wishlist {
+        width: 3.8rem !important;
+        height: 3.8rem !important;
+    }
+    .svg-icon-heart-filled-black path {
+        fill: $black;
+    }
     .quantity-select {
         display: none;
     }

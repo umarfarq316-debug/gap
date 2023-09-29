@@ -847,6 +847,14 @@ module.exports = {
                     $productContainer);
             }
         });
+
+        $(document).on("click", ".js-attribute-selector ", function () { 
+            if ($(".js-attribute-selector").hasClass("selected")) {
+                $(".brPDP .quantity-select").show();
+            } else {
+                $("brPDP .quantity-select").hide();
+            }
+        });
     },
 
     addToCart: function () {
