@@ -1,6 +1,6 @@
 "use strict";
 var breakpointUtil = require("../util/breakpoints");
-var breakpointSize  = breakpointUtil.breakpoints.lg;
+var breakpointSize = breakpointUtil.breakpoints.lg;
 var windowWidth = $(window).width();
 
 function collapseSubcateg() {
@@ -16,7 +16,7 @@ function collapseSubcateg() {
 function getNavHeight() {
     if (windowWidth < breakpointSize) {
         $(document).on("click", ".dropdown-toggle", function () {
-            var $logoItem  = $(".logo-item");
+            var $logoItem = $(".logo-item");
             var logoItemHeight = $logoItem.length ? $logoItem.innerHeight() : 0;
             var $memberItem = $(".member-item");
             var memberItemHeight = $memberItem.length ? $memberItem.innerHeight() : 0;
@@ -53,39 +53,39 @@ var modal = require("./modal");
 
 module.exports = function () {
     require("./promoCountDown").initialize();
-  
+
     var lastScrollTop = 0;
 
     $(window).on("scroll", function () {
-        setTimeout(function () {
-            var position = $(window).scrollTop();
-            var searchFilterContainer = $(".search-results-top");
-            searchFilterContainer.css("height", searchFilterContainer.height());
-            var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+        var position = $(window).scrollTop();
+        var searchFilterContainer = $(".search-results-top");
+        var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+        var searchRefinementsWithResults = $(".search-refinements-with-results");
 
-            if (position > stickyPositionPlpFilters) {
-                var searchAppliedContainer = $(".search-applied-container");
-                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
-                var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
-                var navBarOuterHeight = $(".navbar-header").outerHeight();
+        if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
+            var searchAppliedContainer = $(".search-applied-container");
+            var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+            var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
+            var navBarOuterHeight = $(".navbar-header").outerHeight();
+            var searchRefinementsWithResultsHeight =
+                refinementBar.outerHeight() > $(".product-list-section").outerHeight()
+                    ? refinementBar.outerHeight()
+                    : $(".product-list-section").outerHeight();
 
-                searchFilterContainer.addClass("fixed");
-                searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
-                if (position < lastScrollTop) {
-                    refinementBar.css("top", (stickySearchOuterHeight + navBarOuterHeight));
-                } else {
-                    searchAppliedContainer.css("top", 0);
-                    refinementBar.css("top", stickySearchOuterHeight);
-                }
+            searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
+            searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
+            searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
+            if (position < lastScrollTop) {
+                refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
             } else {
-                searchFilterContainer.removeClass("fixed").css("height", "auto");
-                $(".search-applied-container").removeClass("container px-0 px-lg-6");
+                searchAppliedContainer.css("top", 0);
+                refinementBar.css("top", stickySearchOuterHeight);
             }
-
-            if ($("#footercontent").isInViewport()) {
-                $(".search-results-top").removeClass("fixed");
-            }
-        }, 100);
+        } else {
+            searchFilterContainer.removeClass("fixed").css("height", "auto");
+            searchRefinementsWithResults.css("height", "auto");
+            $(".search-applied-container").removeClass("container px-0 px-lg-6");
+        }
     });
 
     $(window).on("scroll", function () {
@@ -96,7 +96,7 @@ module.exports = function () {
         if ($("header.br").length) {
             stickyPosition = $("header").height();
         }
-        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+        if (position < lastScrollTop && position > stickyPosition && !$(".main-menu").hasClass("in")) {
             $("header").addClass("fixed");
             $(".is-sticky").css("top", pdpDetailSticky);
         } else {
@@ -178,10 +178,10 @@ module.exports = function () {
             $("#announcement-overlay").modal("show");
         } else {
             var contentUrl = $(this).closest(".global-overlay-content").data("url");
-            if (typeof (contentUrl) != "undefined") {
+            if (typeof contentUrl != "undefined") {
                 modal.open({
                     id: "announcement-overlay",
-                    url: contentUrl
+                    url: contentUrl,
                 });
             }
         }
@@ -233,8 +233,11 @@ module.exports = function () {
 
         // Add a click event listener to the links
         linkVisited.on("click", function () {
-        // Store the href attribute of the clicked link in local storage
-            localStorage.setItem("selectedLink", $(this).parents(".nav-item.main-nav-link").find("a.nav-link").attr("href"));
+            // Store the href attribute of the clicked link in local storage
+            localStorage.setItem(
+                "selectedLink",
+                $(this).parents(".nav-item.main-nav-link").find("a.nav-link").attr("href")
+            );
         });
 
         staticLinks.on("click", function () {
@@ -243,7 +246,6 @@ module.exports = function () {
         $(".site-logo, .brand-switch, .logo-home").on("click", function () {
             localStorage.removeItem("selectedLink");
         });
-        
     }
 
     var retainMenu = function () {
@@ -261,7 +263,6 @@ module.exports = function () {
             }
         });
     };
-    
-    retainMenu();
 
+    retainMenu();
 };
