@@ -1,28 +1,26 @@
 <div id="${pdict.id}" class="image-component position-relative">
-    <div class="image-component__background">
-        <isif condition="${pdict.imageBackgroundDesktop}">
-            <a href="${pdict.imgLink}">
-                <picture class="d-block w-100">
-                    <source srcset="${pdict.imageBackgroundDesktop.src.desktop}" media="(min-width: 1024px)" />
-                    <img
-                        class="image-fluid bnr-image w-100"
-                        src="${pdict.imageBackgroundMobile.src.mobile}"
-                        alt="<isprint value="${pdict.alt}" encoding="off" />"
-                    />
-                </picture>
-            </a>
+    <div class="d-block">
+        <isif condition="${!empty(pdict.imageBackgroundDesktop)}">
+            <picture class="d-block w-100">
+                <source srcset="${pdict.imageBackgroundDesktop.src.desktop}" media="(min-width: 992px)" />
+                <img
+                    class="image-fluid bnr-image w-100"
+                    src="${pdict.imageBackgroundMobile.src.mobile}"
+                    alt="<isprint value="${pdict.alt}" encoding="off" />"
+                />
+            </picture>
         </isif>
     </div>
-    <div class="image-component__overlay-text position-absolute">
-        <isif condition="${pdict.overlayText}">
-            <isprint value="${pdict.overlayText}" encoding="off" />
-        </isif>
-    </div>
-    <div class="image-component__overlay-image position-absolute">
-        <isif condition="${pdict.svgImageDesktop}">
-            <a href="${pdict.imgLinkOverlay}">
+    <div class="position-absolute top-0 w-100 h-100">
+        <isif condition="${!empty(pdict.svgImageDesktop)}">
+            <a href="${pdict.imgLinkOverlay}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
+                <isif condition="${!empty(pdict.overlayText)}">
+                    <div class="text-center">
+                        <isprint value="${pdict.overlayText}" encoding="off" />
+                    </div>
+                </isif>
                 <picture class="d-block">
-                    <source srcset="${pdict.svgImageDesktop}" media="(min-width: 1024px)" />
+                    <source srcset="${pdict.svgImageDesktop}" media="(min-width: 992px)" />
                     <img
                         class="image-fluid bnr-image"
                         src="${pdict.svgImageMobile}"

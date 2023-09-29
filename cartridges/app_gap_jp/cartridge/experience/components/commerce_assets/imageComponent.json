@@ -5,6 +5,7 @@
     "attribute_definition_groups": [
         {
             "id": "imageBackground",
+            "name": "Background Image",
             "attribute_definitions": [
                 {
                     "id": "imageBackgroundDesktop",
@@ -21,13 +22,6 @@
                     "required": false
                 },
                 {
-                    "id": "imgLink",
-                    "name": "Image Link",
-                    "description": "Specify a redirect URL on image click",
-                    "type": "url",
-                    "required": false
-                },
-                {
                     "id": "alt",
                     "name": "Image Alt Text",
                     "description": "The image alt text shown by the component",
@@ -38,6 +32,7 @@
         },
         {
             "id": "imageOverlay",
+            "name": "Overlay Image",
             "attribute_definitions": [
                 {
                     "id": "svgImageDesktop",
@@ -71,6 +66,7 @@
         },
         {
             "id": "overlayTitle",
+            "name": "Overlay Text",
             "attribute_definitions": [
                 {
                     "id": "overlayText",
