@@ -388,3 +388,5 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
         $(".add-to-cart-modal-carousel .glide-slides").find(".slick-dots > li button").trigger("click");
     }
 });
+
+

@@ -5,6 +5,7 @@
         }
 
         .p-w-r {
+            display: none !important;
             .pr-snippet-stars {
                 .pr-star-v4-0-filled,
                 .pr-star-v4-25-filled,
@@ -134,6 +135,14 @@
                 background-image: url($icon-star-rating-br);
             }
         }
+        .pr-review-snapshot-block, .pr-review-snapshot-block {
+            background: $light-gray !important;
+        }
+    }
+    .pr-review-display , .pr-snippet-stars , 
+    .pr-rd-search-container .pr-rd-search-reviews-input input, 
+    .pr-review-display .pr-rd-sort{
+        background-color: $light-gray !important;
     }
 }
 

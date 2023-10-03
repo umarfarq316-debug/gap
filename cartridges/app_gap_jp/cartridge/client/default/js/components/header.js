@@ -59,18 +59,23 @@ module.exports = function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        var pdpDetailSticky = $(".navbar-header").outerHeight();
         if ($("header.br").length) {
             stickyPosition = $("header").height();
-        }
-        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-            $("header").addClass("fixed");
-            $(".is-sticky").css("top", pdpDetailSticky);
+            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         } else {
-            $("header").removeClass("fixed");
-            $("header").css("height", "auto");
-            $(".is-sticky").css("top", "5px");
+            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         }
+        
         lastScrollTop = position;
     });
 
@@ -230,5 +235,35 @@ module.exports = function () {
     };
     
     retainMenu();
+
+    // script for selected header link for br
+    var selectedLinkId = sessionStorage.getItem("selectedLinkId");
+    var selectedSubLinkId = sessionStorage.getItem("selectedSubLinkId");
+    
+    if (selectedLinkId) {
+        $(".menu-group .dropdown-toggle").removeClass("selected");
+        $("#" + selectedLinkId).addClass("selected");
+        $(".menu-group .dropdown-link").removeClass("selected");
+        sessionStorage.removeItem("selectedSubLinkId");
+    }
+    
+    if (selectedSubLinkId) {
+        $(".menu-group .dropdown-toggle").removeClass("selected");
+        $("#" + selectedSubLinkId).addClass("selected");
+        $("#" + selectedSubLinkId).parents(".main-nav-link").find(".dropdown-toggle").addClass("selected");
+    }
+    
+    // Handle top-level menu clicks
+    $(".menu-group .dropdown-toggle").click(function () {
+        // e.preventDefault();
+        sessionStorage.setItem("selectedLinkId", $(this).attr("id"));
+    });
+
+    // Handle sub-menu clicks
+    $(".menu-group .dropdown-link").click(function () {
+        // e.preventDefault();
+        sessionStorage.setItem("selectedSubLinkId", $(this).attr("id"));
+    });
+    // script for selected header link 
 
 };
