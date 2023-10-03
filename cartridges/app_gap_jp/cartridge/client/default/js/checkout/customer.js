@@ -72,7 +72,7 @@ module.exports = {
 
     updateDMSubscription: function () {
         $("[name=\"dm-subscription\"]").on("change", function () {
-            var dmAddressFields = $(".customer-city, .customer-address-1, .customer-address-2");
+            var dmAddressFields = $(".customer-prefecture, .customer-city, .customer-address-1, .customer-address-2");
             if ($(this).is(":checked")) {
                 $("[name$=\"_customer_dmsubscription\"]").val($(this).val());
 
