@@ -17,7 +17,7 @@ module.exports = function productTile(product, apiProduct, productType) {
     var productSearchHit = productHelper.getProductSearchHit(apiProduct);
     decorators.base(product, apiProduct, productType);
     decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);    
-    decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "single" });
+    decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "all" });
     decorators.ratings(product);
     if (productType === "set") {
         decorators.setProductsCollection(product, apiProduct);
@@ -30,7 +30,7 @@ module.exports = function productTile(product, apiProduct, productType) {
         }        
     }
 
-    decorators.flags(product, apiProduct);
+    decorators.plpflags(product, apiProduct);
     decorators.sizeGuide(product, apiProduct);
 
     return product;
