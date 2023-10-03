@@ -692,18 +692,18 @@ $(document).ready (function () {
 
     // BR stick filter
 
-    var stickyDiv = $(".search-applied-container");
-    var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-    var headerHeight = $(".navbar-header").height();
-    $(window).scroll(function() {
-        var scroll = $(window).scrollTop();
+    // var stickyDiv = $(".search-applied-container");
+    // var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
+    // var headerHeight = $(".navbar-header").height();
+    // $(window).scroll(function() {
+    //     var scroll = $(window).scrollTop();
 
-        if (scroll >= stickyPosition) {
-            stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 20});
-        } else {
-            stickyDiv.removeClass("sticky-filter");
-        }
-    });
+    //     if (scroll >= stickyPosition) {
+    //         stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 20});
+    //     } else {
+    //         stickyDiv.removeClass("sticky-filter");
+    //     }
+    // });
 });
 
 module.exports = search;

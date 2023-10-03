@@ -61,9 +61,9 @@ module.exports = function () {
         var searchFilterContainer = $(".search-results-top");
         var stickyPositionPlpFilters = searchFilterContainer.offset().top;
         var searchRefinementsWithResults = $(".search-refinements-with-results");
+        var searchAppliedContainer = $(".search-applied-container");
 
         if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
-            var searchAppliedContainer = $(".search-applied-container");
             var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
             var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
             var navBarOuterHeight = $(".navbar-header").outerHeight();
@@ -75,16 +75,18 @@ module.exports = function () {
             searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
             searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
             searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
-            if (position < lastScrollTop) {
-                refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
-            } else {
-                searchAppliedContainer.css("top", 0);
-                refinementBar.css("top", stickySearchOuterHeight);
+            if (!$("header.br").length) {
+                if (position < lastScrollTop) {
+                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                } else {
+                    searchAppliedContainer.css("top", 0);
+                    refinementBar.css("top", stickySearchOuterHeight);
+                }
             }
         } else {
             searchFilterContainer.removeClass("fixed").css("height", "auto");
             searchRefinementsWithResults.css("height", "auto");
-            $(".search-applied-container").removeClass("container px-0 px-lg-6");
+            searchAppliedContainer.removeClass("container px-0 px-lg-6");
         }
     });
 
