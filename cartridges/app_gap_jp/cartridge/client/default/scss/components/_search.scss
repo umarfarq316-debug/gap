@@ -337,6 +337,30 @@
     line-height: rem-calc(24);
 }
 
+.search-results-top.fixed {
+    .search-applied-container {
+        position: fixed;
+        width: 100%;
+        background-color: #fff;
+        z-index: 4;
+        left: 0;
+        right: 0;
+    }
+    @include media-breakpoint-up(lg) {
+        .search-applied-container {
+            padding: 29px 0;
+        }
+        ~ .row.g-0 {
+            .refinement-bar {
+                position: fixed;
+            }
+            .product-list-section {
+                margin-left: auto;
+            }
+        }
+    }
+}
+
 @include media-breakpoint-down(lg) {
     .br-section {
         display: flex;
