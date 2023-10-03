@@ -96,10 +96,12 @@ module.exports = {
         }
 
         // if no field change status found, then assume all the mandatory fields need to be fixed
+        var invalidavsresponse = invalidFields.length > 0 ? invalidFields : "";
         invalidFields = invalidFields.length > 0 ? invalidFields : addressHelper.getMandatoryFormFields(AddressValidatorConfig.AVS_MANDATORY_FIELDS);
 
         return {
             valid : false,
+            invalidavsresponse: invalidavsresponse,
             invalidFields : invalidFields,
             originalAddress : addressObj,
             addressVerifiedStatus: !empty(resultObj) && !empty(resultObj.normalizedAddress) ? resultObj.normalizedAddress.verificationStatus : Enums.AVS_STATUS.NotVerified
