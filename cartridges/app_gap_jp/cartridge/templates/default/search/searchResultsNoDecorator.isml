@@ -79,7 +79,7 @@
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <iscomment>  Refinement bar  </iscomment>
-                        <div class="row g-0">
+                        <div class="row g-0 search-refinements-with-results">
                             <div class="refinement-bar hide-on-load col-lg-3 d-lg-block">
                                 <div class="d-none d-lg-block">
                                     <isinclude template="search/components/resetLink" />
@@ -242,7 +242,7 @@
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <iscomment>  Refinement bar  </iscomment>
-                        <div class="row g-0">
+                        <div class="row g-0 search-refinements-with-results">
                             <div class="filtersmain hide-on-load">
                                 <div class="filtersSub"></div>
                                 <div class="refinement-bar col-lg-3">
