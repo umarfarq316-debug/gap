@@ -30,7 +30,7 @@ module.exports = function productTile(product, apiProduct, productType) {
         }        
     }
 
-    decorators.flags(product, apiProduct);
+    decorators.plpflags(product, apiProduct);
     decorators.sizeGuide(product, apiProduct);
 
     return product;
