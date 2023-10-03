@@ -4,6 +4,6 @@
 </iscomment>
 <isif condition="${pdict.article.custom.BlogLinkArticleDate !== null}">
     <p>
-        <isprint value="${BlogHelper.translateStaticText(pdict.article.custom.BlogLinkArticleDate.toLocaleDateString())}" style="DATE_LONG"/>
+        <isprint value="${BlogHelper.formatDate(pdict.article.custom.BlogLinkArticleDate)}" style="DATE_LONG"/>
     </p>
 </isif>

@@ -5,6 +5,6 @@
 <isif condition="${pdict.article.publishDate !== null}">
     <isset name="BlogHelper" value="${require('*/cartridge/scripts/helpers/blogLinkHelper')}" scope="page" />
     <p class="article-publish-date">
-        <isprint value="${BlogHelper.translateStaticText(pdict.article.publishDate.toLocaleDateString())}" style="DATE_LONG"/>
+        <isprint value="${BlogHelper.formatDate(pdict.article.publishDate)}" style="DATE_LONG"/>
     </p>
 </isif>

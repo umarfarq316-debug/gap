@@ -564,6 +564,29 @@ blogLinkHelper.translateStaticText = function (prop) {
 };
 
 /**
+* Formats the given date into a string of the form YYYY年MM月DD日.
+* @param {Date|string} date - the date to be formatted
+* @returns {string} - the formatted date
+*/
+blogLinkHelper.formatDate = function (date) {
+    var formattedDate = "";
+
+    if (date === null || date === undefined) {
+        date = new Date(date);
+    }
+
+    if (typeof date === "string") {
+        date = new Date(date);
+    }
+
+    if (date instanceof Date) {
+        formattedDate = Resource.msgf("blog.article.date.format", "bloglink", null, date.getFullYear().toString(), date.getMonth() + 1, date.getDate());
+    }
+
+    return formattedDate;
+};
+
+/**
  * Checks if value exists in multidimensional array.
  * @param {boolean} blogArchive - specify whether archive blog
  * @param {string} action - action parameter
