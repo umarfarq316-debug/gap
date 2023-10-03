@@ -301,4 +301,8 @@ module.exports = function () {
     });
     // script for selected header link 
 
+    $(".mobile-menu-search").click(function () {
+        $("#productSearch.modal.show").addClass("mobile-search-modal");
+    });
+
 };
