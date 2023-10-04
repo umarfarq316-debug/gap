@@ -1,0 +1,5 @@
+.refinement-bar {
+    @include media-breakpoint-down(lg) {
+        top: 0 !important;
+    }
+}
