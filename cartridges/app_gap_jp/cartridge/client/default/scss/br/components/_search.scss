@@ -531,3 +531,42 @@
 .search-matching-results {
     display: none;
 }
+
+.search-results {
+    &.container , .tab-content {
+        padding: 0 !important;
+    }
+    &.container {
+        .row {
+            --bs-gutter-x:0;
+        }
+    }
+}
+
+.top-category-content {
+    .content-asset-slot,
+    .html-slot-container {
+        order: 2;
+        margin-top: rem-calc(0);
+    }
+    &.ebb-slot-page{
+        .breadcrumbs-container {
+            position: absolute;      
+            top: 140px;
+            padding: 16px;
+            .breadcrumbs-item {
+                color: $white;
+            }
+            .separator {
+                svg {
+                    path {
+                        stroke: $white !important;
+                    }
+                }
+            }
+        }
+    }
+    .catEbb {
+        max-width: 100% !important;
+    }
+}
