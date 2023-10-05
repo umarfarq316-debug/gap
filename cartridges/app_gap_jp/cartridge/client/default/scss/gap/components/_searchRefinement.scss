@@ -3,3 +3,17 @@
         top: 0 !important;
     }
 }
+
+.filter-button .filter-results {
+    @include media-breakpoint-down(lg) {
+        height: auto;
+    }
+}
+
+.search-applied-container .applied-filter-chips {
+    @include media-breakpoint-down(lg) {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        margin-left: 0;
+    }
+}
