@@ -472,7 +472,9 @@
         height: 32px !important;
     }
     .add-to-cart {
-        height: 50px;
+        @include media-breakpoint-up(lg) {
+            height: 50px;
+        }
     }
     .quantity-select.custom-select.form-control.svg-bg-icon-arrow-down {
         height: 50px !important;
