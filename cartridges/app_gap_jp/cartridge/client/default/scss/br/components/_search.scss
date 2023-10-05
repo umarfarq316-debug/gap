@@ -189,6 +189,7 @@
         padding-bottom: rem-calc(72);
 
         @include media-breakpoint-up(md) {
+            margin-top: 50px;
             text-align: left;
             padding-bottom: rem-calc(32);
         }
@@ -569,4 +570,16 @@
     .catEbb {
         max-width: 100% !important;
     }
+}
+.custom-feedback {
+    margin-top: 10px;
+}
+.search-box .search-field:focus {
+    background: white !important;
+}
+.search-box {
+    margin-left: 0rem !important;
+}
+.form-control.search-field {
+    padding-left: 4rem;
 }

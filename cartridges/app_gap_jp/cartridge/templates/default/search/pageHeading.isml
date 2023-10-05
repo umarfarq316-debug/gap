@@ -24,9 +24,12 @@
 
                     <isif condition="${!pdict.productSearch.productIds.length}">
                         <div class="no-results-count">
-                            <div class="matching-result-count">
-                                <span class="search-matching-results">
+                            <div class="matching-result-count text-center">
+                                <span class="search-matching-results d-block">
                                     ${Resource.msg('label.noresults', 'search', null)}
+                                </span>
+                                <span class="search-matching-results d-block">
+                                    ${Resource.msg('label.noresults.two', 'search', null)}
                                 </span>
                             </div>
                         </div>
