@@ -189,6 +189,7 @@
         padding-bottom: rem-calc(72);
 
         @include media-breakpoint-up(md) {
+            margin-top: 50px;
             text-align: left;
             padding-bottom: rem-calc(32);
         }
@@ -530,4 +531,62 @@
 
 .search-matching-results {
     display: none;
+    color: #000 !important;
+    text-align: center;
+    font-family: 'Lynstone';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+}
+
+.search-results {
+    &.container , .tab-content {
+        padding: 0 !important;
+    }
+    &.container {
+        .row {
+            --bs-gutter-x:0;
+        }
+    }
+}
+
+.top-category-content {
+    .content-asset-slot,
+    .html-slot-container {
+        order: 2;
+        margin-top: rem-calc(0);
+    }
+    &.ebb-slot-page{
+        .breadcrumbs-container {
+            position: absolute;      
+            top: 140px;
+            padding: 16px;
+            .breadcrumbs-item {
+                color: $white;
+            }
+            .separator {
+                svg {
+                    path {
+                        stroke: $white !important;
+                    }
+                }
+            }
+        }
+    }
+    .catEbb {
+        max-width: 100% !important;
+    }
+}
+.custom-feedback {
+    margin-top: 10px;
+}
+.search-box .search-field:focus {
+    background: white !important;
+}
+.search-box {
+    margin-left: 0rem !important;
+}
+.form-control.search-field {
+    padding-left: 4rem;
 }

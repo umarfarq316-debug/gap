@@ -704,6 +704,12 @@ $(document).ready (function () {
                 stickyDiv.removeClass("sticky-filter");
             }
         });
+
+        var $topCategoryContent = $(".top-category-content");
+        if ($topCategoryContent.find(".content-asset-slot").length > 0 || $topCategoryContent.find(".html-slot-container").length > 0) {
+            $(".page").addClass("ebb-slot-page"); 
+            $(".top-category-content").addClass("ebb-slot-page");
+        }
     }
 });
 
