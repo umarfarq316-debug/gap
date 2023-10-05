@@ -216,6 +216,7 @@
         }
     }
     .modal-footer {
+        background-color: $light-gray;
         .col-12 {
             @include media-breakpoint-down(sm) {
                 margin: 0;
@@ -231,6 +232,9 @@
         .attribute {
             margin: 0;
         }
+    }
+    .modal-body {
+        background-color: $light-gray;
     }
 }
 .add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
