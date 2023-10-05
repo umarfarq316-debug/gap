@@ -153,11 +153,13 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
             }
             li.dropdown-item.dropdown.nav-subcategory a.dropdown-collapse {
-                border-bottom: 1px solid #929292;
                 color: $black;
                 font-family: 'Lynstone';
                 &:hover {
                     color: $grey5 ;
+                }
+                @include media-breakpoint-up(md) {
+                    border-bottom: 1px solid #929292;
                 }
             }
         }
