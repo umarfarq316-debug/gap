@@ -468,8 +468,26 @@
         align-items: center;
     }
     .add-to-wish-list, .remove-from-wishlist {
-        width: 3.8rem !important;
-        height: 3.8rem !important;
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .add-to-cart {
+        height: 50px;
+    }
+    .quantity-select.custom-select.form-control.svg-bg-icon-arrow-down {
+        height: 50px !important;
+    }
+    .svg-icon.icon.svg-wrapper.svg-icon-heart-black {
+        width: 16px !important;
+        height: 16px !important;
+        position: relative;
+        bottom: 1px;
+    }
+    .svg-icon.icon.svg-wrapper.svg-icon-heart-filled-black {
+        width: 16px !important;
+        height: 16px !important;
+        position: relative;
+        bottom: 1px;
     }
     .svg-icon-heart-filled-black path {
         fill: $black;
