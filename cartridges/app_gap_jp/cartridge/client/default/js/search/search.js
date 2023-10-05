@@ -710,6 +710,42 @@ $(document).ready (function () {
             $(".page").addClass("ebb-slot-page"); 
             $(".top-category-content").addClass("ebb-slot-page");
         }
+    } else {
+        var lastScrollTop = 0;
+
+        $(window).on("scroll", function () {
+            var position = $(window).scrollTop();
+            var searchFilterContainer = $(".search-results-top");
+            var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+            var searchRefinementsWithResults = $(".search-refinements-with-results");
+            var searchAppliedContainer = $(".search-applied-container");
+    
+            if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
+                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+                var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                var searchRefinementsWithResultsHeight =
+                    refinementBar.outerHeight() > $(".product-list-section").outerHeight()
+                        ? refinementBar.outerHeight()
+                        : $(".product-list-section").outerHeight();
+    
+                searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
+                searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
+                searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
+                if (!$("header.br").length) {
+                    if (position < lastScrollTop) {
+                        refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    } else {
+                        searchAppliedContainer.css("top", 0);
+                        refinementBar.css("top", stickySearchOuterHeight);
+                    }
+                }
+            } else {
+                searchFilterContainer.removeClass("fixed").css("height", "auto");
+                searchRefinementsWithResults.css("height", "auto");
+                searchAppliedContainer.removeClass("container px-0 px-lg-6");
+            }
+        });
     }
 });
 
