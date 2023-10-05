@@ -1,4 +1,4 @@
-.homepage-br , .categoryLandingPage {
+.homepage-br , .categoryLandingPage, .ebb-slot-page{
     header:not(.sidebarHeader) { // stylelint-disable-line
         color: $white;
 
@@ -332,7 +332,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
-.PDP-page {
+.PDP-page, .page[data-action="Search-Show"]:not(.ebb-slot-page) {
     header {
         color: $black;
         a {
