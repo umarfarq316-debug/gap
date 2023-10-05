@@ -691,28 +691,62 @@ $(document).ready (function () {
     });
 
     // BR stick filter
-
-    // var stickyDiv = $(".search-applied-container");
-    // var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-    // var headerHeight = $(".navbar-header").height();
-    // $(window).scroll(function() {
-    //     var scroll = $(window).scrollTop();
-
-    //     if (scroll >= stickyPosition) {
-    //         stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 20});
-    //     } else {
-    //         stickyDiv.removeClass("sticky-filter");
-    //     }
-    // });
-
     if ($("header.br").length) {
+        var stickyDiv = $(".search-applied-container");
+        var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
+        var headerHeight = $(".navbar-header").height();
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+    
+            if (scroll >= stickyPosition) {
+                stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 20});
+            } else {
+                stickyDiv.removeClass("sticky-filter");
+            }
+        });
+
         var $topCategoryContent = $(".top-category-content");
         if ($topCategoryContent.find(".content-asset-slot").length > 0 || $topCategoryContent.find(".html-slot-container").length > 0) {
             $(".page").addClass("ebb-slot-page"); 
             $(".top-category-content").addClass("ebb-slot-page");
         }
-    }
+    } else {
+        var lastScrollTop = 0;
+
+        $(window).on("scroll", function () {
+            var position = $(window).scrollTop();
+            var searchFilterContainer = $(".search-results-top");
+            var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+            var searchRefinementsWithResults = $(".search-refinements-with-results");
+            var searchAppliedContainer = $(".search-applied-container");
     
+            if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
+                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+                var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                var searchRefinementsWithResultsHeight =
+                    refinementBar.outerHeight() > $(".product-list-section").outerHeight()
+                        ? refinementBar.outerHeight()
+                        : $(".product-list-section").outerHeight();
+    
+                searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
+                searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
+                searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
+                if (!$("header.br").length) {
+                    if (position < lastScrollTop) {
+                        refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    } else {
+                        searchAppliedContainer.css("top", 0);
+                        refinementBar.css("top", stickySearchOuterHeight);
+                    }
+                }
+            } else {
+                searchFilterContainer.removeClass("fixed").css("height", "auto");
+                searchRefinementsWithResults.css("height", "auto");
+                searchAppliedContainer.removeClass("container px-0 px-lg-6");
+            }
+        });
+    }
 });
 
 module.exports = search;
