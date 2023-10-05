@@ -1,0 +1,22 @@
+[
+    {
+        "id": "default",
+        "currencyCode": "USD"
+    },
+    {
+        "id": "en",
+        "currencyCode": "USD"
+    },
+    {
+        "id": "fr",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_US",
+        "currencyCode": "USD"
+    },
+    {
+        "id": "fr_FR",
+        "currencyCode": "EUR"
+    }
+]

@@ -27,7 +27,7 @@ function getModalHtmlElement() {
         + '</div>'
         + '</div>'
         + '</div>';
-    $('.container.search-results').append(htmlString);
+    $('#maincontent').append(htmlString);
 }
 
 /**
@@ -75,7 +75,7 @@ function fillModalElement(selectedValueUrl, masterID) {
             $('#quickViewModal .enter-message').text(data.enterDialogMessage);
             $('#quickViewModal').modal('show');
             $('body').trigger('quickview:ready');
-            if (PWR_RENDER) {
+            if (typeof PWR_RENDER !== 'undefined' && PWR_RENDER) {
                 setTimeout(PWR_RENDER(), 2000);
             }
             $.spinner().stop();
