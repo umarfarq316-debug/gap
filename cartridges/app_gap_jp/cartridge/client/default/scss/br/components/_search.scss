@@ -654,3 +654,11 @@
 .form-control.search-field {
     padding-left: 4rem;
 }
+
+.soldout-plp {
+    font-size: rem-calc(18);
+
+    @include media-breakpoint-up(lg) {
+        font-size: rem-calc(32);
+    }
+}
