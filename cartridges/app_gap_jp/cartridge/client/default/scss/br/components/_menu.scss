@@ -46,7 +46,7 @@
 
             @include media-breakpoint-up(lg) {
                 font-size: rem-calc(12);
-                color: $menu-item;
+                color: $black;
                 &.selected {
                     color: #929292 !important;
                 }
