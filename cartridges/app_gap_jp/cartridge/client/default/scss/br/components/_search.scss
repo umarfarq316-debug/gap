@@ -298,6 +298,70 @@
     @include media-breakpoint-up (lg) {
         width: calc(100%) !important;
     }
+
+    .product-tile {
+        .image-container a .tile-image {
+            @media screen and (max-width: 415px) {
+                height: 275px;
+            }
+        }
+        .tile-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            color: $white;
+            padding: rem-calc(20);
+            width: 100%;
+            background: linear-gradient(360deg, rgba(0, 0, 0, 0.38) 3.72%, rgba(0, 0, 0, 0.28) 71.64%, rgba(0, 0, 0, 0.12) 87.62%, rgba(0, 0, 0, 0.00) 99.61%);
+            @include media-breakpoint-down(md) { 
+                padding: rem-calc(10);
+            }
+            .price {
+                font-size: rem-calc(12);
+                line-height: 1.6rem;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem-calc(14);
+                    line-height: 2rem;
+                }
+
+                .sales {
+                    font-weight: 400;
+                    font-family: "Lynstone-regular";
+                }
+                .strike-through ,  del{
+                    color: $white;
+                    font-family: "Lynstone-regular";
+                }
+            }
+
+            .pdp-link {
+                padding-bottom: rem-calc(8);
+                a {
+                    font-size: rem-calc(15);
+                    line-height: 1.6rem;
+                    color: $white;
+                    text-transform: uppercase;
+                    font-family: "Lynstone-regular";
+                    letter-spacing: 0.5px;
+                    @include media-breakpoint-down(md) { 
+                        font-size: rem-calc(13);
+                    }
+                }
+            }
+        }
+
+        .marketing-flags {
+            flex-direction: column;
+            color: $white !important;
+            .marketing-flag {
+                color: $white !important;
+            }
+        }
+        .image-container .quickview {
+            z-index: 3;
+        }
+    }
 }
 
 .page[data-action="Search-Show"] {
