@@ -437,7 +437,7 @@ ArticleModel.setPublished = function (articleID) {
 * @param {string} language - the language of the search query
 * @returns {string} the shop URL
 */
-function buildShopUrl(query, language) {
+function buildShopUrl(query, language, sortingRule) {
     const localFolderID = preferences.BlogLinkLocalBlogName ? preferences.BlogLinkFolderId + '-' + preferences.BlogLinkLocalBlogName.toLowerCase() : '';
     const clientId = LocalServiceRegistry.createService('BlogLinkOCAPIAuth', BlogService.blogLinkCMSOCAPICall()).getConfiguration().getCredential().user;
     let shopUrl = 'https://' + Site.current.httpsHostName + '/s/' + Site.current.ID + '/dw/shop/v20_10/content_search?refine=fdid=' + localFolderID + '&client_id=' + clientId;
@@ -448,6 +448,10 @@ function buildShopUrl(query, language) {
 
     if (query && language) {
         shopUrl += '&locale=' + language;
+    }
+
+    if (sortingRule) {
+        shopUrl += '&sort=' + sortingRule;
     }
 
     return shopUrl;
@@ -484,7 +488,12 @@ ArticleModel.searchArticle = function () {
     const language = params.language && !empty(params.language) ? params.language.stringValue : '';
     let response = null;
 
-    const shopUrl = buildShopUrl(query, language);
+    let sortingRule = sort == 'desc' ? 'ID=desc' : 'ID=asc';
+    if (sort == 'recent') {
+        sortingRule = 'lastModified=desc';
+    }
+
+    const shopUrl = buildShopUrl(query, language, sortingRule);
     const serviceResponse = BlogService.blogLinkCMSOCAPICall({
         method: 'GET',
         url: shopUrl
