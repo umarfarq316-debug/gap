@@ -17,14 +17,12 @@
                 <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
             </isobject>
         </div>
-    <iselseif condition="${catCustomAttr === null}">
-        <isif condition="${Orderable}">
-            <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
-                <isobject object="${product.productSearchHit}" view="searchhit">
-                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
-                </isobject>
-            </div>
-        </isif>
+    <iselseif condition="${!catCustomAttr}">
+        <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
+            <isobject object="${product.productSearchHit}" view="searchhit">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
+            </isobject>
+        </div>
     </isif>
 </isloop>
 <iscomment> when the data is fetched for PLP page only </iscomment>
@@ -36,4 +34,4 @@
         </div>
     </isif>
 </isif>
-
+@@@@@@@@
