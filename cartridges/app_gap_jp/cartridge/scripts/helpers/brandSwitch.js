@@ -64,7 +64,7 @@ function getBrandFooterLogo(brand, isGapBrand) {
     if (isGapBrand) {
         logoPath = "images/brand/" + (isActive ? brandName + ".png" : brandName + "-dark.svg");
     } else {
-        logoPath = "images/" + (isActive ? "logo/" + brandName + "-light.svg" : "brand/" + brandName + "-light.png");
+        logoPath = "images/" + (isActive ? "brand/" + brandName + "-dark.svg" : "logo/" + brandName + "-dark.svg");
     }
 
     return URLUtils.staticURL(logoPath);

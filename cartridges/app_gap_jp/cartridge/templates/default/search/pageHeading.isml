@@ -10,20 +10,26 @@
                     <div class="heading-section ${pdict.productSearch.productIds.length ? '' : 'no-results-header'} col-12">
                         <h3 class="result-heading text-center">
                             <span class="search-result-header">
-                                <isprint value="${Resource.msgf('label.resultsfor', 'search', null, pdict.productSearch.searchKeywords)}" />
+                                <isprint value="${Resource.msg('label.productsearch', 'search', null)}" />
                             </span>
                         </h3>
                     </div>
                     <!--- inlineSearch box --->
-                    <div class="search-box-section col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                    <div class="search-box-section col-xs-12 col-sm-12 col-md-12 d-lg-none" data-bs-toggle="modal" data-bs-target="#productSearch">
+                        <isinclude template="search/components/inlineSearchBox" />
+                    </div>
+                    <div class="search-box-section d-none d-lg-block col-lg-3 mx-auto">
                         <isinclude template="search/components/inlineSearchBox" />
                     </div>
 
                     <isif condition="${!pdict.productSearch.productIds.length}">
                         <div class="no-results-count">
-                            <div class="matching-result-count">
-                                <span class="search-matching-results">
+                            <div class="matching-result-count text-center">
+                                <span class="search-matching-results d-block">
                                     ${Resource.msg('label.noresults', 'search', null)}
+                                </span>
+                                <span class="search-matching-results d-block">
+                                    ${Resource.msg('label.noresults.two', 'search', null)}
                                 </span>
                             </div>
                         </div>

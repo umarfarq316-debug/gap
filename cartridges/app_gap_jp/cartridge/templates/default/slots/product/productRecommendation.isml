@@ -8,11 +8,13 @@
             <div class="carousel-title d-flex justify-content-between align-items-center">
                 <div class="col-12 position-relative text-left">
                     <h4 class="recommendations-title">
-                        <isif condition="${slotCustomAttributes.textHeading != null}">
-                            <isprint value="${slotCustomAttributes.textHeading}" encoding="off" />
-                        <iselse>
-                            <isprint value="${Resource.msg('label.noresults.recommendations', 'search', null)}" />
-                        </isif>
+                        <span>
+                            <isif condition="${slotCustomAttributes.textHeading != null}">
+                                <isprint value="${slotCustomAttributes.textHeading}" encoding="off" />
+                            <iselse>
+                                <isprint value="${Resource.msg('label.noresults.recommendations', 'search', null)}" />
+                            </isif>
+                        </span>
                     </h4>
                 </div>
             </div>

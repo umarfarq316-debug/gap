@@ -4,6 +4,8 @@
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
+@import "base/experience/components/einstein/einsteinCarousel";
+@import "~bloglink-sfra/experience/blogLinkPageDesigner";
 
 .storepage {
     width: 100%;
@@ -13,7 +15,7 @@
     .page {
         overflow: hidden;
     }
-    
+
     footer {
         border: 0;
 

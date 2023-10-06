@@ -36,7 +36,8 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
 
         context.product = ProductFactory.get({ pview: context.pview, pid: context.productID });
         context.urls = {
-            product: URLUtils.url("Product-Show", "pid", context.product.id).relative().toString()
+            product: URLUtils.url("Product-Show", "pid", context.product.id).relative().toString(),
+            quickView: URLUtils.url("Product-ShowQuickView", "pid", context.product.id).relative().toString()
         };
     } catch (e) {
         Logger.error(e.toString());

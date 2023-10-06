@@ -115,7 +115,7 @@ function writePromotion(csvWriter, promotion, campaigns) {
     // PMOTN_MKT_DESC
     var details = "";
     if (promotion.getDetails() != null) {
-        details = promotion.getDetails().toString();
+        details = promotion.getDetails().toString() ? promotion.getDetails().toString().replace(/\r?\n/g, " ") : "";
     }
     line.push(details);
 

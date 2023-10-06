@@ -1,0 +1,81 @@
+{
+    "name": "Image Component",
+    "description": "Background image with overlay image and link",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "imageBackground",
+            "name": "Background Image",
+            "attribute_definitions": [
+                {
+                    "id": "imageBackgroundDesktop",
+                    "name": "Desktop Background Image",
+                    "description": "Select a background image for desktop",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageBackgroundMobile",
+                    "name": "Mobile Background Image",
+                    "description": "Select a background image for mobile",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "alt",
+                    "name": "Image Alt Text",
+                    "description": "The image alt text shown by the component",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageOverlay",
+            "name": "Overlay Image",
+            "attribute_definitions": [
+                {
+                    "id": "svgImageDesktop",
+                    "name": "SVG Overlay Image Desktop",
+                    "description": "Select a SVG image to be displayed on desktop",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "svgImageMobile",
+                    "name": "SVG Overlay Image Mobile",
+                    "description": "Select a SVG image to be displayed on mobile",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imgLinkOverlay",
+                    "name": "Overlay Image Link",
+                    "description": "Specify a redirect URL on image click",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "altOverlay",
+                    "name": "Image Alt Text",
+                    "description": "The image alt text shown by the component",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "overlayTitle",
+            "name": "Overlay Text",
+            "attribute_definitions": [
+                {
+                    "id": "overlayText",
+                    "name": "Component Overlay Text",
+                    "type": "markup",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

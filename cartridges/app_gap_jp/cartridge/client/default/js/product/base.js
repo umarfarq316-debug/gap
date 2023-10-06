@@ -348,12 +348,31 @@ function createCarousel(imgs, $productContainer) {
 
     if (imgs.length > 1) {
         thumbnails.show();
-        brCarousel.find(".product-image").addClass("col-lg-6");
+        // brCarousel.find(".product-image").addClass("col-lg-6");
         gapCarousel.addClass("js-carousel-init");
     } else {
         thumbnails.hide();
-        brCarousel.find(".product-image").removeClass("col-lg-6");
+        // brCarousel.find(".product-image").removeClass("col-lg-6");
         gapCarousel.removeClass("js-carousel-init");
+    }
+
+    var products = $(".br-carousel").find(".product-image"); // Select the products in the first container
+    // Check if it's desktop or mobile
+    var isDesktop = $(window).width() >= 991;
+    $(".product-container-grid").empty();
+    if (products.length > 2 && isDesktop) {
+        if (products.length % 2 === 0) {
+            // Even number of products
+            var splitIndex = 2;
+            var remainingProducts = products.slice(splitIndex);
+            $(".product-container-grid").append(remainingProducts);
+        } else {
+            // Odd number of products
+            var firstProduct = products.eq(0);
+            var remainingProducts1 = products.slice(1);
+            $(".product-container-grid").append(remainingProducts1);
+            $(".br-carousel").empty().append(firstProduct);
+        }
     }
 
     $("body").trigger("pdpUpdated");
@@ -826,6 +845,14 @@ module.exports = {
             if ($(".bundle-items", $productContainer).length === 0) {
                 attributeSelect($(e.currentTarget).find("option:selected").data("url"),
                     $productContainer);
+            }
+        });
+
+        $(document).on("click", ".js-attribute-selector ", function () { 
+            if ($(".js-attribute-selector").hasClass("selected")) {
+                $(".brPDP .quantity-select").show();
+            } else {
+                $("brPDP .quantity-select").hide();
             }
         });
     },

@@ -11,6 +11,7 @@ const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const autoprefixer = require("autoprefixer");
 const pkg = require("./package.json");
+const webpack = require("webpack");
 
 class MiniCssExtractPluginCleanup {
     apply(compiler) {
@@ -47,7 +48,12 @@ function getJSBundle(env, cartridge) {
     }
 
     bundle.entry = {};
-    glob.sync(path.resolve(clientPath, "*", "js", "*.js")).forEach((f) => {
+    bundle.name = "js";
+
+    let entries = glob.sync(path.resolve(clientPath, "*", "{js,src}", "*.js").replace(/\\/g, "/"));
+
+    entries = entries.concat(glob.sync(path.resolve(clientPath, "*", "js", "experience", "**", "*.{js,jsx}").replace(/\\/g, "/")));
+    entries.forEach((f) => {
         const key = path.join(path.dirname(path.relative(clientPath, f)), path.basename(f, ".js"));
         bundle.entry[key] = f;
     });
@@ -65,30 +71,54 @@ function getJSBundle(env, cartridge) {
     bundle.module = {
         rules: [
             {
-                test: /\\.(js|jsx)$/,
+                test: /\.(js|jsx)$/,
+                exclude: /node_modules/,
+                loader: "babel-loader",
+            },
+            {
+                test: /\.(jpe?g|gif|png|svg)$/i,
                 use: [
                     {
-                        loader: "babel-loader",
+                        loader: "url-loader",
                         options: {
-                            compact: false,
-                            babelrc: false,
-                            cacheDirectory: true,
-                            presets: ["@babel/preset-env"],
-                            // See https://babeljs.io/docs/en/plugins-list
-                            plugins: ["@babel/plugin-proposal-object-rest-spread"],
+                            limit: 10000,
                         },
                     },
                 ],
             },
+            {
+                test: /\.s[ac]ss$/i,
+                use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
+            },
+            {
+                test: /\.(css)$/,
+                use: ["style-loader", "css-loader"],
+            },
+            {
+                test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
+                use: [
+                    {
+                        loader: "file-loader",
+                        options: {
+                            name: "[name].[ext]",
+                            outputPath: "fonts/"
+                        }
+                    }
+                ]
+            }
         ],
     };
 
     bundle.plugins = [
         new CleanWebpackPlugin({
-            cleanOnceBeforeBuildPatterns: [path.resolve(__dirname, "cartridges", cartridge, "cartridge/static/*/js")],
+            cleanOnceBeforeBuildPatterns: [path.resolve(__dirname, "cartridges", cartridge, "cartridge/static/*/{js,src}")],
             cleanAfterEveryBuildPatterns: [],
         }),
-    ];
+        new MiniCssExtractPlugin(),
+        (env.development || env.staging)
+            ? new webpack.SourceMapDevToolPlugin()
+            : null,
+    ].filter(Boolean);
 
     bundle.optimization = { minimizer: [new TerserPlugin()] };
 
@@ -121,7 +151,9 @@ function getCSSBundle(env, cartridge) {
     }
 
     bundle.entry = {};
-    glob.sync(path.resolve(clientPath, "*", "scss", "**", "*.scss"))
+    bundle.name = "css";
+
+    glob.sync(path.resolve(clientPath, "*", "{css,scss}", "**", "*.scss").replace(/\\/g, "/"))
         .filter((f) => !path.basename(f).startsWith("_"))
         .forEach((f) => {
             const key = path
@@ -158,7 +190,16 @@ function getCSSBundle(env, cartridge) {
                             },
                         },
                     },
-                    { loader: "sass-loader" },
+                    {
+                        loader: "sass-loader",
+                        options: {
+                            sassOptions: {
+                                includePaths: [
+                                    path.resolve(__dirname, "node_modules")
+                                ]
+                            }
+                        }
+                    },
                 ],
             },
             {
@@ -176,6 +217,18 @@ function getCSSBundle(env, cartridge) {
                     },
                 ],
             },
+            {
+                test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
+                use: [
+                    {
+                        loader: "file-loader",
+                        options: {
+                            name: "[name].[ext]",
+                            outputPath: "fonts/"
+                        }
+                    }
+                ]
+            }
         ],
     };
 
@@ -186,7 +239,10 @@ function getCSSBundle(env, cartridge) {
         }),
         new MiniCssExtractPlugin(),
         new MiniCssExtractPluginCleanup(),
-    ];
+        (env.development || env.staging)
+            ? new webpack.SourceMapDevToolPlugin()
+            : null,
+    ].filter(Boolean);
 
     bundle.optimization = {
         minimizer: [

@@ -36,7 +36,8 @@ function watchEinsteinRecommendations($slides) {
 }
 
 function glideSlider() {
-    $(".glide-slides").each(function () {
+    $(".glide-slides, .recommendation-grid").each(function () {
+        $(this).find("script").remove();
         var slideContainer = $(this).closest(".product-carousel");
         $(this).not(".slick-initialized").slick({
             infinite: false,
@@ -288,4 +289,28 @@ module.exports = function () {
     }
 
     glideSlider();
+    $('body').on('carousel:setup', function () {
+        var $carouselInner = $(".experience-einstein-carousel .carousel-inner");
+        $carouselInner.find("script").remove();
+
+        var slideContainer = $carouselInner.closest(".einstein-carousel");
+        $carouselInner.not(".slick-initialized").slick({
+            infinite: false,
+            mobileFirst: true,
+            dots: slideContainer.data("dots") != undefined,
+            arrows: true,
+            slidesToShow: slideContainer.data("sm") ? slideContainer.data("sm") : 2.5,
+            responsive: [
+                {
+                    breakpoint: breakpointUtil.breakpoints.lg,
+                    settings: {
+                        slidesToShow: slideContainer.data("md") ? slideContainer.data("md") : 5.1,
+                    }
+                }
+            ]
+        });
+
+        slideContainer.removeClass("d-none");
+        $("[class^=carousel-control-]").remove();
+    })
 };
