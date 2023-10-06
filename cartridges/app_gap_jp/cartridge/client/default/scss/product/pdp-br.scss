@@ -611,8 +611,9 @@
     .availability-message-container {
         justify-content: center;
     }
-    .pr-snippet-write-review-link.pr-underline {
-        color: black;
+    .pr-snippet-write-review-link.pr-underline , .pr-snippet-review-count {
+        color: $black;
+        text-decoration: none;
     }
     .color-value.swatch-circle.swatch-value.selected.unselectable {
         border: 0 !important;
@@ -678,9 +679,11 @@
     .textRed .price-value {
         color: $dark-red !important;
     }
+    .pr-snippet {
+        display: flex;
+    }
     .pr-snippet-read-and-write {
-        width: 100% !important;
-        text-align: center;
+        margin-left: 8px;
     }
     .marketing-flag.flag-no-borders {
         width: 100%;
@@ -739,4 +742,8 @@
 }
 .marketing-flags .flag-no-borders {
     display: block;
+}
+
+.page[data-action=Product-Show] {
+    background-color: #f6f4eb;
 }

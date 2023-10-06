@@ -334,7 +334,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
-.PDP-page, .page[data-action="Search-Show"]:not(.ebb-slot-page) {
+.PDP-page {
     header {
         color: $black;
         a {
