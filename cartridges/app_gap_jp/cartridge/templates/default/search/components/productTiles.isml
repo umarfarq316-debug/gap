@@ -19,14 +19,12 @@
                 <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
             </isobject>
         </div>
-    <iselseif condition="${catCustomAttr === null}">
-        <isif condition="${Orderable}">
-            <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
-                <isobject object="${product.productSearchHit}" view="searchhit">
-                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
-                </isobject>
-            </div>
-        </isif>
+    <iselseif condition="${!catCustomAttr }">
+        <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
+            <isobject object="${product.productSearchHit}" view="searchhit">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade)}" />
+            </isobject>
+        </div>
     </isif>
 </isloop>
 <iscomment> when the data is fetched for PLP page only </iscomment>

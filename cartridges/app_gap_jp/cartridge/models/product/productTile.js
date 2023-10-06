@@ -16,11 +16,12 @@ module.exports = function productTile(product, apiProduct, productType) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var productSearchHit = productHelper.getProductSearchHit(apiProduct);
     decorators.base(product, apiProduct, productType);
-    if (productSearchHit) {
+    
+    if (productSearchHit && (productSearchHit.maxPrice.value > 0) && (productSearchHit.minPrice.value > 0)) {
         decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);    
-    } else {
+    } else if ((apiProduct.priceModel.maxPrice.value > 0 && apiProduct.priceModel.minPrice.value > 0)) {
         decorators.price(product, apiProduct, promotionCache.promotions);
-    }   
+    }  
     decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "all" });
     decorators.ratings(product);
     if (productType === "set") {
