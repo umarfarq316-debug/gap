@@ -36,6 +36,10 @@
     }
     
     .recommendations {
+        @include media-breakpoint-up(lg) {
+            padding-top: rem-calc(25);
+        }
+
         .recommendations-title , .title {
             font-family: 'Banana';
             color: $black;
@@ -67,7 +71,7 @@
         }
         .slick-arrow {
             @include media-breakpoint-down(md) {
-            display: none !important;
+                display: none !important;
             }
         }
         .slick-arrow {
@@ -77,6 +81,7 @@
             border-radius: 0%;
             height: rem-calc(40);
             width: rem-calc(16);
+            top: calc(50% - rem-calc(40));
         
             &.slick-next {
                 background-image: url("../../images/left_arrow_white.svg");
@@ -128,6 +133,7 @@
 
             @include media-breakpoint-up(lg) {
                 padding: 0;
+                display: flex !important;
             }
 
             @include media-breakpoint-down(lg) {
