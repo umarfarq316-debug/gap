@@ -19,7 +19,7 @@ module.exports = function productTile(product, apiProduct, productType) {
     
     if (productSearchHit && (productSearchHit.maxPrice.value > 0) && (productSearchHit.minPrice.value > 0)) {
         decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);    
-    } else if ((apiProduct.priceModel.maxPrice.value > 0 && apiProduct.priceModel.minPrice.value > 0)) {
+    } else if ((apiProduct && apiProduct.priceModel.maxPrice.value > 0 && apiProduct.priceModel.minPrice.value > 0)) {
         decorators.price(product, apiProduct, promotionCache.promotions);
     }  
     decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "all" });
