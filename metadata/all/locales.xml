@@ -47,14 +47,14 @@
     <locale locale-id="default">
         <fallback-locale/>
         <regional-settings>
-            <decimal-negative-pattern>-#,##0.00</decimal-negative-pattern>
+            <decimal-negative-pattern>- #,##0.00</decimal-negative-pattern>
             <decimal-positive-pattern>#,##0.00</decimal-positive-pattern>
             <decimal-grouping-character>,</decimal-grouping-character>
             <decimal-decimal-separator>.</decimal-decimal-separator>
-            <short-currency-negative-pattern>-#,##0.00</short-currency-negative-pattern>
-            <short-currency-positive-pattern>#,##0.00</short-currency-positive-pattern>
-            <long-currency-negative-pattern>-*#,##0.00</long-currency-negative-pattern>
-            <long-currency-positive-pattern>*#,##0.00</long-currency-positive-pattern>
+            <short-currency-negative-pattern>- #,##0</short-currency-negative-pattern>
+            <short-currency-positive-pattern>#,##0</short-currency-positive-pattern>
+            <long-currency-negative-pattern>* - #,##0</long-currency-negative-pattern>
+            <long-currency-positive-pattern>* #,##0</long-currency-positive-pattern>
             <currency-grouping-character>,</currency-grouping-character>
             <currency-decimal-separator>.</currency-decimal-separator>
             <long-date-pattern>MMM d, yyyy</long-date-pattern>

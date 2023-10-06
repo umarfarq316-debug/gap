@@ -40,5 +40,7 @@ module.exports = function productTile(product, apiProduct, productType) {
     decorators.plpflags(product, apiProduct);
     decorators.sizeGuide(product, apiProduct);
 
+    decorators.availability(product, 1, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);
+
     return product;
 };

@@ -1,8 +1,7 @@
-<isif condition="${pdict.isProductInStock}">
-    <isscript>
-        var assets = require("*/cartridge/scripts/assets.js");
-        assets.addCss("/css/experience/components/commerceAssets/productTile.css");
-    </isscript>
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addCss("/css/experience/components/commerceAssets/productTile.css");
+</isscript>
 
-    <isinclude url="${URLUtils.url("PageDesigner-CommerceAssets_ProductTile", "data", pdict.data)}" />
-</isif>
+<isinclude url="${URLUtils.url("PageDesigner-CommerceAssets_ProductTile", "data", pdict.data)}" />
+
