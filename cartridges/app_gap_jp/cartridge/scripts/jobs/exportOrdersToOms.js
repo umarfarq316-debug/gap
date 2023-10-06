@@ -29,7 +29,14 @@ function exportOrders(params) {
 
         var ordersProcessDayTime = ordersProcessStartDate.getTime();
         // Quries orders for which Order Confirmation Status = Confirmed AND Order Status != Failed AND (Export Status = EXPORT FAILED OR EXPORT READY)
-        var orderIterator = OrderMgr.searchOrders("confirmationStatus = {0} AND status != {1} AND (exportStatus = {2} OR exportStatus = {3}) AND creationDate > {4}", "creationDate asc", Order.CONFIRMATION_STATUS_CONFIRMED, Order.ORDER_STATUS_FAILED, Order.EXPORT_STATUS_FAILED, Order.EXPORT_STATUS_READY, ordersProcessDayTime);
+        var orderIterator = 
+            OrderMgr.searchOrders("confirmationStatus = {0} AND status != {1} AND status != {2} AND (custom.isSyntheticOrder != true) AND (exportStatus = {3} OR exportStatus = {4}) AND creationDate > {5}", "creationDate asc",
+            Order.CONFIRMATION_STATUS_CONFIRMED, 
+            Order.ORDER_STATUS_FAILED,
+            Order.ORDER_STATUS_CANCELLED,
+            Order.EXPORT_STATUS_FAILED, 
+            Order.EXPORT_STATUS_READY, 
+            ordersProcessDayTime);
         Logger.info("Export orders job started. Order count - {0}", orderIterator.count);
         while (orderIterator.hasNext() && count < orderProcessLimit) {
             order = orderIterator.next();
