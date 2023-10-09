@@ -44,7 +44,8 @@
 
         .marketing-flag {
             @extend %ellipsis;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 1;
+            line-height: 1.8;
 
             @include media-breakpoint-down(md) {
                 padding-bottom: 0;
