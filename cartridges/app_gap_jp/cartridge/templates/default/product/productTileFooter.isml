@@ -9,7 +9,7 @@
     </div>
 </isif>
 
-<isif condition="${"marketingFlags" in pdict.display && pdict.display.marketingFlags !== false}">
+<isif condition="${"marketingFlags" in pdict.product && pdict.product.marketingFlags}">
     <div class="d-flex flex-wrap marketing-flags">
         <isinclude template="product/components/marketingFlags" />
     </div>
