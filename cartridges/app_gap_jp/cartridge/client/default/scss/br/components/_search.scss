@@ -418,6 +418,7 @@
         height: 100%;
         transform: translate(0px);
         background-color: rgb(246, 244, 235);
+        padding-top: 20px;
 
         @include media-breakpoint-up(md) {
             max-width: 25%;
@@ -502,6 +503,14 @@
 
     .search-filter-section {
         background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .size-variant-description {
+        display: none;
+    }
+
+    .svg-icon.icon.svg-wrapper.svg-icon-sort path {
+        stroke: $white;
     }
 
     .filters-results-br {
