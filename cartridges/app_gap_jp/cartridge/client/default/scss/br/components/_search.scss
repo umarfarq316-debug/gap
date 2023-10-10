@@ -318,7 +318,7 @@
             width: 100%;
             background: linear-gradient(360deg, rgba(0, 0, 0, 0.38) 3.72%, rgba(0, 0, 0, 0.28) 71.64%, rgba(0, 0, 0, 0.12) 87.62%, rgba(0, 0, 0, 0.00) 99.61%);
             @include media-breakpoint-down(md) { 
-                padding: rem-calc(10);
+                padding: rem-calc(15) rem-calc(8) rem-calc(8);
             }
             .price {
                 font-size: rem-calc(12);
@@ -496,7 +496,7 @@
 .search-applied-container {
     width: 100%;
     padding: 0px;
-    z-index: 100;
+    z-index: 4;
 }
 .sticky-filter {
     position: fixed;
@@ -687,17 +687,4 @@
 }
 .filtersmain .search-matching-results {
     display: none;
-}
-.page[data-action=Search-Show]:not(.ebb-slot-page) header.fixed .main-menu .main-nav-link .nav-link {
-    color: $black;
-}
-.page[data-action=Search-Show]:not(.ebb-slot-page) header.fixed .site-search input {
-    color: $black;
-}
-.page[data-action=Search-Show]:not(.ebb-slot-page) header a {
-    color: $black;
-}
-.page[data-action=Search-Show]:not(.ebb-slot-page) header.fixed .wishlist-link .svg-icon-heart path {
-    color: $black;
-    stroke: $black;
 }

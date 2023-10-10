@@ -695,11 +695,11 @@ $(document).ready (function () {
         var stickyDiv = $(".search-applied-container");
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
         var headerHeight = $(".navbar-header").height();
-        $(window).scroll(function() {
+        $(window).scroll(function () {
             var scroll = $(window).scrollTop();
     
             if (scroll >= stickyPosition) {
-                stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 20});
+                stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 24});
             } else {
                 stickyDiv.removeClass("sticky-filter");
             }
