@@ -2,6 +2,7 @@
 
 var decorators = require("*/cartridge/models/product/decorators/index");
 var promotionCache = require("*/cartridge/scripts/util/promotionCache");
+var Resource = require("dw/web/Resource");
 
 
 /**
