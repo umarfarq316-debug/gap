@@ -651,6 +651,11 @@
             position: absolute;      
             top: 140px;
             padding: 16px;
+            z-index: 3;
+            @include media-breakpoint-down(md) {
+                top: 40px;
+                padding: 16px 0;
+            }
             .breadcrumbs-item {
                 color: $white;
             }
