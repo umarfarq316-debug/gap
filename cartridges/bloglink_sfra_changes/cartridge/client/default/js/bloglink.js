@@ -242,10 +242,9 @@ window.jQuery = window.$ = require("jquery");
         };
 
         $('li#bloglink-menu').on('click', function (e) {
-            e.preventDefault();
-
             var isMobile = window.matchMedia('only screen and (max-width: 991px)');
             if (isMobile.matches) {
+                e.preventDefault();
                 if ($(this).hasClass('expanded')) {
                     $('.bloglink-nav-modal').remove();
                     $(this).removeClass('expanded');
