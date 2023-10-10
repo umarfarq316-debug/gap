@@ -245,15 +245,15 @@ module.exports = function () {
     
     if (selectedLinkId) {
         $(".menu-group .dropdown-toggle").removeClass("selected");
-        $("#" + selectedLinkId).addClass("selected");
+        $("#" + selectedLinkId.replace(/ /g, '\\ ')).addClass("selected");
         $(".menu-group .dropdown-link").removeClass("selected");
         sessionStorage.removeItem("selectedSubLinkId");
     }
     
     if (selectedSubLinkId) {
         $(".menu-group .dropdown-toggle").removeClass("selected");
-        $("#" + selectedSubLinkId).addClass("selected");
-        $("#" + selectedSubLinkId).parents(".main-nav-link").find(".dropdown-toggle").addClass("selected");
+        $("#" + selectedSubLinkId.replace(/ /g, '\\ ')).addClass("selected");
+        $("#" + selectedSubLinkId.replace(/ /g, '\\ ')).parents(".main-nav-link").find(".dropdown-toggle").addClass("selected");
     }
     
     // Handle top-level menu clicks
