@@ -609,6 +609,7 @@
 
         .pr-rd-main-header {
             height: auto !important;
+            color: $black;
             
             h2.pr-rd-review-total {
                 @include media-breakpoint-down(lg) {
