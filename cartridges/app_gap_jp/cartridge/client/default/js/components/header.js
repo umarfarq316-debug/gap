@@ -243,17 +243,21 @@ module.exports = function () {
     var selectedLinkId = sessionStorage.getItem("selectedLinkId");
     var selectedSubLinkId = sessionStorage.getItem("selectedSubLinkId");
     
-    if (selectedLinkId) {
-        $(".menu-group .dropdown-toggle").removeClass("selected");
-        $("#" + selectedLinkId.replace(/ /g, '\\ ')).addClass("selected");
-        $(".menu-group .dropdown-link").removeClass("selected");
-        sessionStorage.removeItem("selectedSubLinkId");
+    if ($('.page[data-action="Search-Show"]').length > 0 || $(".page.PDP-page").length > 0) { 
+        if (selectedLinkId) {
+            $(".menu-group .dropdown-toggle").removeClass("selected");
+            $("#" + CSS.escape(selectedLinkId)).addClass("selected");
+            $(".menu-group .dropdown-link").removeClass("selected");
+            sessionStorage.removeItem("selectedSubLinkId");
+        }
     }
     
-    if (selectedSubLinkId) {
-        $(".menu-group .dropdown-toggle").removeClass("selected");
-        $("#" + selectedSubLinkId.replace(/ /g, '\\ ')).addClass("selected");
-        $("#" + selectedSubLinkId.replace(/ /g, '\\ ')).parents(".main-nav-link").find(".dropdown-toggle").addClass("selected");
+    if ($('.page[data-action="Search-Show"]').length > 0 || $(".page.PDP-page").length > 0) { 
+        if (selectedSubLinkId) {
+            $(".menu-group .dropdown-toggle").removeClass("selected");
+            $("#" + CSS.escape(selectedSubLinkId)).addClass("selected");
+            $("#" + CSS.escape(selectedSubLinkId)).parents(".main-nav-link").find(".dropdown-toggle").addClass("selected");
+        }
     }
     
     // Handle top-level menu clicks
