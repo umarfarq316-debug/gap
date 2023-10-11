@@ -13,21 +13,39 @@
     </div>
     <div class="position-absolute top-0 w-100 h-100">
         <isif condition="${!empty(pdict.svgImageDesktop)}">
-            <a href="${pdict.imgLinkOverlay}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
-                <isif condition="${!empty(pdict.overlayText)}">
-                    <div class="text-center">
-                        <isprint value="${pdict.overlayText}" encoding="off" />
-                    </div>
-                </isif>
-                <picture class="d-block">
-                    <source srcset="${pdict.svgImageDesktop}" media="(min-width: 992px)" />
-                    <img
-                        class="image-fluid bnr-image"
-                        src="${pdict.svgImageMobile}"
-                        alt="<isprint value="${pdict.altOverlay}" encoding="off" />"
-                    />
-                </picture>
-            </a>
+            <isif condition="${!empty(pdict.imageLink)}">
+                <a href="${pdict.imageLink}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
+                    <isif condition="${!empty(pdict.overlayText)}">
+                        <div class="text-center mb-2">
+                            <isprint value="${pdict.overlayText}" encoding="off" />
+                        </div>
+                    </isif>
+                    <picture class="d-block">
+                        <source srcset="${pdict.svgImageDesktop}" media="(min-width: 992px)" />
+                        <img
+                            class="image-fluid bnr-image"
+                            src="${pdict.svgImageMobile}"
+                            alt="<isprint value="${pdict.alt}" encoding="off" />"
+                        />
+                    </picture>
+                </a>
+            <iselse>
+                <div class="h-100 d-flex flex-column align-items-center justify-content-center">
+                    <isif condition="${!empty(pdict.overlayText)}">
+                        <div class="text-center mb-2">
+                            <isprint value="${pdict.overlayText}" encoding="off" />
+                        </div>
+                    </isif>
+                    <picture class="d-block">
+                        <source srcset="${pdict.svgImageDesktop}" media="(min-width: 992px)" />
+                        <img
+                            class="image-fluid bnr-image"
+                            src="${pdict.svgImageMobile}"
+                            alt="<isprint value="${pdict.alt}" encoding="off" />"
+                        />
+                    </picture>
+                </div>
+            </isif>
         </isif>
     </div>
 </div>

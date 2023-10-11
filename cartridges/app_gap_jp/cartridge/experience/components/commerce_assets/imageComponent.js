@@ -17,9 +17,8 @@ module.exports.render = function (context) {
     model.imageBackgroundMobile = content.imageBackgroundMobile ? ImageTransformation.getScaledImage(content.imageBackgroundMobile) : null;
     model.svgImageDesktop = content.svgImageDesktop ? content.svgImageDesktop.getFile().getURL() : null;
     model.svgImageMobile = content.svgImageMobile ? content.svgImageMobile.getFile().getURL() : null;
-    model.imgLinkOverlay = content.imgLinkOverlay || "#";
+    model.imageLink = content.imageLink || null;
     model.alt = content.alt || "image";
-    model.altOverlay = content.altOverlay || "overlay image";
     model.overlayText = content.overlayText || null;
 
     if (!model.imageBackgroundMobile) {
