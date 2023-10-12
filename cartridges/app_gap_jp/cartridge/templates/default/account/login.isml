@@ -18,7 +18,7 @@
             <isif condition="${!empty(pdict.isCRMEnabled) && pdict.isCRMEnabled}">
                 <iscontentasset aid="${pdict.informationBannerAsset}" />
             </isif>
-            <div class="row equal-height">
+            <div class="row">
                 <div class="col-12 col-md-6 text-center login-frame">
                     <div class="card">
                         <div class="card-header">
@@ -47,7 +47,7 @@
                                     </iframe>
                                     <a
                                         id="password-reset"
-                                        class="d-inline-block mb-1 mb-lg-2 password-reset"
+                                        class="d-inline-block password-reset"
                                         title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
                                         data-bs-toggle="modal"
                                         href="${URLUtils.url('Account-PasswordResetDialogForm')}"
@@ -78,7 +78,7 @@
                         </div>
                         <div class="card-body">
                             <iscontentasset aid="create-account-benefits" />
-                            <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn w-100 mb-2 mt-3">
+                            <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn w-100 mt-3">
                                 <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
                             </a>
                         </div>
