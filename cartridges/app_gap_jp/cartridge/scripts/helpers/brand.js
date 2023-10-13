@@ -9,7 +9,7 @@ var Resource = require("dw/web/Resource");
  * @returns {String}
  */
 function getActiveBrandId() {
-    return session.custom.brand ? session.custom.brand.toLowerCase() : null;
+    return session.custom.brand ? session.custom.brand.toLowerCase() : Resource.msg("global.brand.gap", "common", null);
 }
 
 function isGAPBrand() {
