@@ -48,13 +48,11 @@
                     </isobject>
                 </div>
             <iselseif condition="${!catCustomAttr && !showShade}">
-                <isif condition="${Orderable}">
-                    <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
-                        <isobject object="${product.productSearchHit}" view="searchhit">
-                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
-                        </isobject>
-                    </div>
-                </isif>
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                    </isobject>
+                </div>
             </isif>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
