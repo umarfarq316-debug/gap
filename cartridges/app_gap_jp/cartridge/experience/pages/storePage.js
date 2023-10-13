@@ -26,9 +26,12 @@ module.exports.render = function (context, modelIn) {
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
 
-    if (!model.isHome && context.renderParameters) {
+    if (context.renderParameters) {
         var action = require("*/cartridge/scripts/helpers/json").parse(context.renderParameters)["action"];
-        model.isHome = action == "Home-Show" || action == "Default-Start";
+        model.action = action;
+        if (!model.isHome) {
+            model.isHome = action == "Home-Show" || action == "Default-Start";
+        }
     }
 
     if (PageRenderHelper.isInEditMode()) {

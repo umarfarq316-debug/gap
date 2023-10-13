@@ -20,18 +20,22 @@
             </isif>
         </isif>
 
-        <isinclude template="product/components/productTileName" />
-        <isset name="price" value="${product.price}" scope="page" />
-        <isset name="brand" value="${product.brand}" scope="page" />
-        <isif condition="${product.productType === 'set'}">
-            <isinclude template="product/components/pricing/setPrice" />
-        <iselse>
-            <isinclude template="product/components/pricing/main" />
+        <isif condition="${empty(pdict.display.productName) || ("productName" in pdict.display && pdict.display.productName !== false)}">
+            <isinclude template="product/components/productTileName" />
         </isif>
 
-        <isif condition="${pdict.display.ratings !== false}">
-            <isinclude template="product/productTileFooter" />
+        <isset name="price" value="${product.price}" scope="page" />
+        <isset name="brand" value="${product.brand}" scope="page" />
+
+        <isif condition="${empty(pdict.display.price) || ("price" in pdict.display && pdict.display.price !== false)}">
+            <isif condition="${product.productType === 'set'}">
+                <isinclude template="product/components/pricing/setPrice" />
+            <iselse>
+                <isinclude template="product/components/pricing/main" />
+            </isif>
         </isif>
+
+        <isinclude template="product/productTileFooter" />
 
         <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
         <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled() && IsGAPBrand}">
