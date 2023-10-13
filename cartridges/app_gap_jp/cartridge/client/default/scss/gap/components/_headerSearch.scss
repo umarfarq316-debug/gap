@@ -1,0 +1,8 @@
+.suggestions-wrapper,
+.suggestions-wrapper-static {
+    > .container {
+        @include media-breakpoint-down(lg) {
+            border-top: 1px solid $black;
+        }
+    }
+}
