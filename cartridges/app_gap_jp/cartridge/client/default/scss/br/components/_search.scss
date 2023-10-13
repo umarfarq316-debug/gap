@@ -762,3 +762,8 @@
     font-weight: 400;
     line-height: normal;
 }
+.product-carousel {
+    .container-full {
+        max-width: none;
+    }
+}
