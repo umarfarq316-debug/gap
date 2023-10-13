@@ -286,6 +286,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
 
         .suggestions-wrapper {
+            @include media-breakpoint-down(lg) {
+                top: 5rem;
+            }
+
             .suggestions {
                 width: 955px;
                 padding: rem-calc(32);
@@ -293,7 +297,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 @include media-breakpoint-down(lg) {
                     width: 100%;
                     padding: rem-calc(16);
-                    top: rem-calc(2) !important;
+                    top: 0 !important;
                 }
 
                 @include media-breakpoint-between(sm, lg) {
@@ -339,6 +343,13 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             
             .modal-content {
                 border: 0;
+            }
+
+            .backspace-icon {
+                @include media-breakpoint-down(lg) {
+                    top: 1.25rem;
+                    right: 13%;
+                }
             }
 
             .btn-close {
