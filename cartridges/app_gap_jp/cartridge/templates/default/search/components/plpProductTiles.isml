@@ -45,14 +45,12 @@
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
                     </isobject>
                 </div>
-            <iselseif condition="${catCustomAttr === null && showShade === null}">
-                <isif condition="${Orderable}">
-                    <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
-                        <isobject object="${product.productSearchHit}" view="searchhit">
-                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
-                        </isobject>
-                    </div>
-                </isif>
+            <iselseif condition="${!catCustomAttr && !showShade}">
+                <div class="col-6 col-sm-3 plp-category ${!isInStock ? 'OOS' : ''}">
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                    </isobject>
+                </div>
             </isif>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>

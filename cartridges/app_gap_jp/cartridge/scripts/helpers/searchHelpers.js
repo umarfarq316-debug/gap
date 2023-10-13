@@ -119,6 +119,11 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
 
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
+    if (selectedCategory && selectedCategory.custom && selectedCategory.custom.showOOSProduct === true) {
+        apiProductSearch.setOrderableProductsOnly(false);
+    } else {
+        apiProductSearch.setOrderableProductsOnly(true);
+    }
     var defaultSortingRule = selectedCategory && selectedCategory.defaultSortingRule ? selectedCategory.defaultSortingRule: null;
     var sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : defaultSortingRule;
 
@@ -145,6 +150,11 @@ function setupSearch(apiProductSearch, params, httpParameterMap) {
 
     var sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    if (selectedCategory && selectedCategory.custom && selectedCategory.custom.showOOSProduct === true) {
+        apiProductSearch.setOrderableProductsOnly(false);
+    } else {
+        apiProductSearch.setOrderableProductsOnly(true);
+    }
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
 
     searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
@@ -176,6 +186,11 @@ function setupSortingRule(apiProductSearch, params, httpParameterMap) {
         sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
     }
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    if (selectedCategory && selectedCategory.custom && selectedCategory.custom.showOOSProduct === true) {
+        apiProductSearch.setOrderableProductsOnly(false);
+    } else {
+        apiProductSearch.setOrderableProductsOnly(true);
+    }
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
 
     searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
