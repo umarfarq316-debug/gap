@@ -1,4 +1,5 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="order-review d-flex flex-column">
     <span class="total-order-review d-flex flex-row">
         <span class="total-label">
@@ -12,6 +13,10 @@
         </span>
     </span>
     <div class="user-acknowledgement-text">
-        <iscontentasset aid="order-review-user-acknowledgement" />
+        <isif condition="${IsGAPBrand}">
+            <iscontentasset aid="order-review-user-acknowledgement" />
+        <iselse>
+            <iscontentasset aid="order-review-user-acknowledgement-br" />
+        </isif>
     </div>
 </div>
