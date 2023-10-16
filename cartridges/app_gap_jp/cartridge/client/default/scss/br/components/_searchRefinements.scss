@@ -120,5 +120,63 @@
 .clear-filters {
     .reset {
         font-weight: 600;
+        white-space: nowrap;
     }
+}
+
+.search-filter-section {
+    @include media-breakpoint-down(lg) {
+        margin-left: auto;
+    }
+
+    .filter-button,
+    .sort-by-section {
+        width: fit-content;
+    }
+}
+
+.sort-by {
+    padding-right: 35px;
+    height: fit-content;
+
+    .sort-by-arrows {
+        top: 1rem;
+    }
+
+    .custom-select-wrapper .form-custom-select {
+        height: 100%;
+    }
+
+    span.custom-select-wrapper .selected {
+        padding-left: 3.2rem;
+    }
+}
+
+.filter-button .filter-results {
+    padding: 0.8rem 1.6rem;
+}
+
+.filter-results {
+    height: 3.6rem;
+}
+
+.refinement-bar .refinements {
+    position: relative;
+    overflow: auto;
+    max-height: calc(100vh - 129px);
+    padding: 0 16px;
+}
+
+.refinements .title {
+    position: relative;
+
+    .position-relative,
+    .down-arrow,
+    .up-arrow {
+        right: 0;
+    }
+}
+
+.size-variant-description {
+    display: none;
 }
