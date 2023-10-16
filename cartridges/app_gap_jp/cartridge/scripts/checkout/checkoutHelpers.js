@@ -9,6 +9,7 @@ var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "Order");
 var PaymentMgr = require("dw/order/PaymentMgr");
 var HookMgr = require("dw/system/HookMgr");
+var ProductMgr = require("dw/catalog/ProductMgr");
 
 // script modules
 var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
@@ -394,7 +395,7 @@ function getGaiaxOrderData(orderModel) {
         if (orderModel.items && orderModel.items.items.length > 0) {
             orderModel.items.items.forEach(function (lineItem) {
                 var lineItemData = {
-                    id: lineItem.id.length > 9 ? lineItem.id.substring(0, 9) : lineItem.id,
+                    id: lineItem.id,
                     quantity: lineItem.quantity,
                     price:lineItem.priceTotal.unitPrice
                 };
@@ -413,6 +414,19 @@ function getGaiaxOrderData(orderModel) {
     }
 }
 
+function getColorId(pid) {
+    var product = ProductMgr.getProduct(pid);
+    var colorId = !empty(product.custom.color) ? product.custom.color : ""; // color id from variant
+    if (!empty(product) && product.isVariant()) {
+        product = product.getMasterProduct();
+        if (!empty(product.custom.color)) {
+            colorId = product.custom.color; // color id from master
+        }    
+    }
+    
+    return colorId;
+}
+
 /**
  * Get Order line item details for TrueFit
  * @param {Object} orderModel - Order Model
@@ -427,8 +441,8 @@ function getTFOrderData(orderModel) {
         if (orderModel.items && orderModel.items.items.length > 0) {
             orderModel.items.items.forEach(function (lineItem) {
                 var lineItemData = {
-                    productId: lineItem.id.length > 6 ? lineItem.id.substring(0, 6) : lineItem.id,
-                    colorId: lineItem.id.substring(0, 9),
+                    productId: lineItem.id,
+                    colorId: getColorId(lineItem.id),
                     quantity: lineItem.quantity,
                     price: lineItem.priceTotal.unitPrice,
                     currency: "JPY",
