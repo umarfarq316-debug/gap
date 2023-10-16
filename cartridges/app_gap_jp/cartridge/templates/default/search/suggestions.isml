@@ -13,9 +13,11 @@
                     <iscomment> Show only 6 products items for desktop and 4 for mobile </iscomment>
                     <isloop items="${pdict.suggestions.product.products}" var="product" status="listindex" begin="0" end="${pdict.suggestions.maxProductsToShow}" >
                         <isset name="isInStock" value="${cartHelper.isProductInStock(product.id)}" scope="page" />
-                        <li class="col-lg-4 col-md-6 col-sm-6 col-6 item plp-category ${!isInStock ? 'OOS' : ''}" id="product-${listindex.index}" role="option">
-                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.id, 'swatches', false, 'ratings', true)}" />
-                        </li>
+                        <isif condition="${isInStock}">
+                            <li class="col-lg-4 col-md-6 col-sm-6 col-6 item plp-category" id="product-${listindex.index}" role="option">
+                                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.id, 'swatches', false, 'ratings', true)}" />
+                            </li>
+                        </isif>
                     </isloop>
                 </ul>
             </div>

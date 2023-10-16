@@ -86,6 +86,10 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         }
     });
 
+    if (empty(context.display.marketingFlags)) {
+        context.display.marketingFlags = true;
+    }
+
     res.render("product/gridTile.isml", context);
 
     next();

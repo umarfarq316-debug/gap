@@ -2,6 +2,7 @@
 
 var decorators = require("*/cartridge/models/product/decorators/index");
 var promotionCache = require("*/cartridge/scripts/util/promotionCache");
+var Resource = require("dw/web/Resource");
 
 
 /**
@@ -38,7 +39,11 @@ module.exports = function productTile(product, apiProduct, productType) {
         }        
     }
 
-    decorators.plpflags(product, apiProduct);
+    if (session.custom.brand === Resource.msg("global.brand.bananarepublic", "common", null)) {
+        decorators.plpflags(product, apiProduct);
+    } else {
+        decorators.flags(product, apiProduct);
+    }
     decorators.sizeGuide(product, apiProduct);
 
     decorators.availability(product, 1, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);
