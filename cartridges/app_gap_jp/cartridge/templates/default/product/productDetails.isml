@@ -16,6 +16,8 @@
             type: "Product",
             ns: "product"
         };
+        var colorDetails = require("dw/catalog/ProductMgr").getProduct(pdict.product.id);
+        var styleId = colorDetails.masterProduct.ID;
     </isscript>
 
     <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page" />
@@ -94,7 +96,7 @@
                                     </div>
                                 </isloop>
                                 <isif condition="${tfConfiguration && tfConfiguration.enable}">
-                                    <div class="tfc-fitrec-product" data-styleid="${product.id}" data-locale="ja_JP">
+                                    <div class="tfc-fitrec-product" data-styleid="${styleId}" data-locale="ja_JP">
                                     </div>
                                 </isif>
 
