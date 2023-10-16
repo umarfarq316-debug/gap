@@ -381,6 +381,13 @@ function getRenderedPaymentInstruments(req, accountModel) {
 
     return result || null;
 }
+
+function getColorId(pid) {
+    var product = ProductMgr.getProduct(pid);
+    var colorId = !empty(product.custom.color) ? product.custom.color : ""; // color id from variant
+    
+    return colorId;
+}
 /**
  * Get Order line item details for Gaiax
  * @param {Object} orderModel - Order Model
@@ -395,7 +402,7 @@ function getGaiaxOrderData(orderModel) {
         if (orderModel.items && orderModel.items.items.length > 0) {
             orderModel.items.items.forEach(function (lineItem) {
                 var lineItemData = {
-                    id: lineItem.id,
+                    id: getColorId(lineItem.id), // color id
                     quantity: lineItem.quantity,
                     price:lineItem.priceTotal.unitPrice
                 };
@@ -414,17 +421,17 @@ function getGaiaxOrderData(orderModel) {
     }
 }
 
-function getColorId(pid) {
+function getProdId(pid) {
     var product = ProductMgr.getProduct(pid);
-    var colorId = !empty(product.custom.color) ? product.custom.color : ""; // color id from variant
+    var prodId = "";
     if (!empty(product) && product.isVariant()) {
         product = product.getMasterProduct();
-        if (!empty(product.custom.color)) {
-            colorId = product.custom.color; // color id from master
+        if (!empty(product)) {
+            prodId = product.ID;
         }    
     }
     
-    return colorId;
+    return prodId;
 }
 
 /**
@@ -441,7 +448,7 @@ function getTFOrderData(orderModel) {
         if (orderModel.items && orderModel.items.items.length > 0) {
             orderModel.items.items.forEach(function (lineItem) {
                 var lineItemData = {
-                    productId: lineItem.id,
+                    productId: getProdId(lineItem.id),
                     colorId: getColorId(lineItem.id),
                     quantity: lineItem.quantity,
                     price: lineItem.priceTotal.unitPrice,
