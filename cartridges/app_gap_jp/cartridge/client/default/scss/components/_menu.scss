@@ -11,7 +11,6 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     @include media-breakpoint-down($size) {
         .menu-toggleable-left.navbar-toggleable-#{$size} {
             position: fixed;
-            z-index: 1021;
             left: -100%;
             top: 0;
             bottom: 0;
@@ -25,7 +24,7 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                 padding-left: 0;
                 padding-right: 0;
                 overflow-y: auto;
-                z-index: 5;
+                z-index: 1021;
 
                 ~ .btn-close-placeholder {
                     display: flex;
