@@ -154,6 +154,18 @@
             <isif condition="${!brandHelper.isGAPBrand() && pixleeConfiguration && pixleeConfiguration.pdpWidgetEnable}">
                 <isinclude template="pixlee/pixleeWidget"/>
             </isif>
+
+            <!-- BlogLink Articles -->
+            <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('BlogLinkEnableProduct')}">
+                <div class="blog-article-container">
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <isslot id="blog-aricles-pdp-gap" context="global" description="Blog Articles for GAP PDP" context-object="${pdict.product.raw}" />
+                    <iselse/>
+                        <isslot id="blog-aricles-pdp-br" context="global" description="Blog Articles for for BR PDP" context-object="${pdict.product.raw}" />
+                    </isif>
+                </div>
+            </isif>
+
             <div class="recommendations mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />

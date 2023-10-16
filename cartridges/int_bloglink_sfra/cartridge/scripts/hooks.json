@@ -1,0 +1,12 @@
+{
+    "hooks": [
+        {
+            "name": "app.template.htmlHead",
+            "script": "./hooks/templateHooks"
+        },
+        {
+            "name": "app.template.afterFooter",
+            "script": "./hooks/templateHooks"
+        }
+    ]
+}
