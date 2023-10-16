@@ -472,11 +472,10 @@
 }
 
 .noresult-container-carousel {
-    padding-top: rem-calc(36);
+    margin-top: rem-calc(36);
 
     @include media-breakpoint-up(lg) {
-        padding-top: rem-calc(76);
-        background-color: white;
+        margin-top: rem-calc(76);
     }
 }
 
