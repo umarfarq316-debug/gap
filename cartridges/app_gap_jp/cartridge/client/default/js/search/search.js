@@ -565,6 +565,10 @@ Object.assign(search, {
                     lazyInstance.update();
                     $(document).trigger("refresh:wishlistIcon");
                     removeEmptySizeFilters();
+                    if ($("header.br").length) {
+                        var inputFields = require("../components/inputFields");
+                        inputFields.customSelect();
+                    }
 
                     $.spinner().stop();
                 },

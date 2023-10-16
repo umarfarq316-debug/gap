@@ -613,11 +613,6 @@
     border: 0;
     color: black;
     position: relative;
-    font-weight: 400;
-
-    @include media-breakpoint-down(md) {
-        padding-top: 15px !important;
-    }
 
     &:after {
         content: "";
@@ -736,15 +731,6 @@
 }
 .sticky-filter .sort-by .custom-select option {
     color: $black !important;
-}
-
-.filter-results.filters-results-br, .sort-by-list.custom-select {
-    color: var(--br-brand-brand-primary-000, #000) !important;
-    font-family: 'Lynstone';
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
 }
 .product-carousel {
     .container-full {
