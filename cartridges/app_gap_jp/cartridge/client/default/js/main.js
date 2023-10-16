@@ -30,6 +30,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./thirdParty/wcdlazyLoad"));
     processInclude(require("./thirdParty/brscrollTo"));
     processInclude(require("./thirdParty/gapscrollTo"));
+    processInclude(require("./product/quickView"));
 });
 
 require("./util/global");

@@ -56,6 +56,7 @@
         <pipeline-alias pipeline="CustomerService-HelpPage">customerservice</pipeline-alias>
         <pipeline-alias pipeline="Product-GetPrimaryImage">getPrimaryImage</pipeline-alias>
         <pipeline-alias pipeline="Account-Rewards">rewards</pipeline-alias>
+        <pipeline-alias pipeline="BlogLink-Home">blog</pipeline-alias>
     </pipeline-aliases>
     <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>true</pipeline-perform-redirect>

@@ -1,0 +1,20 @@
+{
+    "name": "BlogLink Shop Story",
+    "group": "bloglink_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "configurations",
+            "name": "Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "articleId",
+                    "name": "Article ID",
+                    "description": "Specify Article ID",
+                    "type": "string",
+                    "required": true
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}
