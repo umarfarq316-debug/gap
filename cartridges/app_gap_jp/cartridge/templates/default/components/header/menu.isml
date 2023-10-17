@@ -1,5 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 
 <isif condition="${!pdict.mobileHeader}">
     <nav class="navbar navbar-expand-lg bg-inverse col-12">
