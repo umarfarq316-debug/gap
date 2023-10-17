@@ -3,13 +3,21 @@
 
 var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
+var Site = require("dw/system/Site");
 
 /**
  * Get Current Brand ID from session
  * @returns {String}
  */
 function getActiveBrandId() {
-    return session.custom.brand ? session.custom.brand.toLowerCase() : Resource.msg("global.brand.gap", "common", null);
+    var brHostName = Site.current.preferences.custom.brHostName;
+    if (session.custom.brand) {
+        return session.custom.brand.toLowerCase();
+    } else if (!empty(brHostName) && request.httpHost == brHostName) {
+        return Resource.msg("global.brand.bananarepublic", "common", null);
+    } else {
+        return Resource.msg("global.brand.gap", "common", null);
+    }
 }
 
 function isGAPBrand() {
