@@ -280,7 +280,16 @@ module.exports = function () {
     });
 
     $("#productSearch").on("shown.bs.modal", function () {
+        var $modalInput = $(this).find("input[type='search']");
+
         $("body").addClass("search-modal-open");
+
+        if ($modalInput.length) {
+            setTimeout(function () {
+                $modalInput.click();
+                $modalInput.focus();
+            }, 100);
+        }
     }).on("hidden.bs.modal", function () {
         $("body").removeClass("search-modal-open");
     });

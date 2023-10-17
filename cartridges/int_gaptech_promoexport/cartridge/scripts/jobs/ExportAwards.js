@@ -228,20 +228,20 @@ function processPromotionRules(xmlReader, promoID, promoMap) {
 			switch (localName) {
 				case "product-promotion-rule":
 					var prodDiscount = getDiscount(xmlReader, promoID);
-					promoMap.put("awrdName", "Product Disount");
+					promoMap.put("awrdName", "Product Discount");
 					promoMap.put("discount", prodDiscount);
 
 					break;
 
 				case "order-promotion-rule":
 					var orderDiscount = getDiscount(xmlReader, promoID);
-					promoMap.put("awrdName", "Order Disount");
+					promoMap.put("awrdName", "Order Discount");
 					promoMap.put("discount", orderDiscount);
 					break;
 
 				case "shipping-promotion-rule":
 					var shipDiscount = getDiscount(xmlReader, promoID);
-					promoMap.put("awrdName", "Shipping Disount");
+					promoMap.put("awrdName", "Shipping Discount");
 					promoMap.put("discount", shipDiscount);
 					break;
 			}

@@ -1,11 +1,22 @@
-<div class="tile-body-footer">
-    <isif condition="${pdict.showShade === 'false'}">
-        <div class="ratings">
-            <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
-            <isinclude template="product/components/ratings" />
-        </div>
-    </isif>
-</div>
-<div class="d-flex flex-wrap marketing-flags">
-    <isinclude template="product/components/marketingFlags" />
-</div>
+<isif condition="${"ratings" in pdict.display && pdict.display.ratings !== false}">
+    <div class="tile-body-footer">
+        <isif condition="${pdict.showShade === 'false'}">
+            <div class="ratings">
+                <span class="sr-only d-none">${Resource.msgf('label.product.ratings', 'common', null, product.rating)}</span>
+                <isinclude template="product/components/ratings" />
+            </div>
+        </isif>
+    </div>
+</isif>
+
+<isif condition="${!empty(pdict.display) && "marketingFlags" in pdict.display && pdict.display.marketingFlags !== false}">
+    <div class="d-flex flex-wrap marketing-flags">
+        <isinclude template="product/components/marketingFlags" />
+    </div>
+</isif>
+
+<isif condition="${!empty(pdict.isInStock) && pdict.isInStock === false && "outOfStockStatus" in pdict.display && pdict.display.outOfStockStatus !== false}">
+    <div class="d-flex flex-wrap oos-flag">
+        ${Resource.msgf('label.soldout', 'common', null)}
+    </div>
+</isif>

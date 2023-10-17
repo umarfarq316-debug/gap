@@ -41,7 +41,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         product = ProductFactory.get(productTileParams);
         quickViewUrl = URLUtils.url("Product-ShowQuickView", "pid", product.id)
             .relative().toString();
-        if (product.variationAttributes[0] && product.variationAttributes[0].values.length > 0) {
+        if (product.variationAttributes && product.variationAttributes[0] && product.variationAttributes[0].values.length > 0) {
             prodUrl = product.variationAttributes[0].values[0].url;   
         }          
         productUrl = cgid ? prodUrl + "&cid=" + cgid : prodUrl;      
@@ -85,6 +85,10 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
             context.display[key] = false;
         }
     });
+
+    if (empty(context.display.marketingFlags)) {
+        context.display.marketingFlags = true;
+    }
 
     res.render("product/gridTile.isml", context);
 

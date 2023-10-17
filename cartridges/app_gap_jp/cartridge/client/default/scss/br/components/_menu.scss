@@ -38,6 +38,7 @@
     }
 
     .dropdown-menu {
+        background-color: $light-gray;
         .dropdown-link {
             font-weight: 400;
             font-size: rem-calc(14);
@@ -45,7 +46,10 @@
 
             @include media-breakpoint-up(lg) {
                 font-size: rem-calc(12);
-                color: $menu-item;
+                color: $black;
+                &.selected {
+                    color: #929292 !important;
+                }
             }
         }
     }
@@ -59,6 +63,8 @@
     }
 
     .dropdown-menu-inner {
+        margin-top: 0;
+        background-color: $light-gray;
         @include media-breakpoint-down(lg) {
             .back-button-placeholder {
                 color: $nero;
@@ -104,6 +110,11 @@
 
     .dropdown-link {
         color: $menu-item;
+        @include media-breakpoint-up(lg) {
+            &.selected{
+                color: #929292 !important;
+            }
+        }
     }
 
     .dropdown-menu-last {
@@ -154,8 +165,11 @@
 
         @include media-breakpoint-down(lg) {
             top: 53px;
+            .navbar {
+                overflow-y:auto;
+            }
         }
-
+        
         .close-menu {
             background-color: $light-gray;
         }
@@ -178,6 +192,9 @@
     .dropdown-toggle {
         background: transparent;
     }
+    .dropdown-menu-inner .dropdown-item {
+        background-color: $light-gray;
+    }
 }
 
 .static-links {
@@ -196,4 +213,48 @@
 
 .scrollable-menu {
     display: none;
+}
+
+.menu-toggleable-left {
+    @include media-breakpoint-down($breakpoint-name) {
+        .bg-inverse {
+            background-color: $smoke-white !important;
+            color: $black;
+        }
+        .menu-group {
+            position: relative;
+        }
+    }
+    
+    .search-mobile-only {
+        padding: 14px;
+        background: $black;
+        color: $white;
+        span{
+            vertical-align: middle;
+        }
+        svg {
+            width: 2.4rem;
+        }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .main-menu-container {
+        .dropdown-menu.show {
+            box-shadow: 0px 5px 5px 0px rgba(0,0,0,0.2);
+        }
+        .dropdown-menu.show > .dropdown-menu-inner {
+            max-width: rem-calc(810);
+            -moz-column-count: 3; 
+            -webkit-column-count: 3;
+            column-count: 3;
+            .dropdown-link.dropdown-collapse {
+                text-transform: uppercase;
+            }
+        }
+        .dropdown-item.nav-subcategory {
+            padding: 0 10px;
+        }
+    }
 }

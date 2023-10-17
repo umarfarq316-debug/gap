@@ -241,6 +241,15 @@
         }
     }
 
+    .tfc-fitrec-product {
+        min-height: rem-calc(45);
+        min-width: rem-calc(275);
+
+        @include media-breakpoint-up(lg) {
+            width: rem-calc(350);
+        }
+    }
+
     .prices-add-to-cart-actions {
         border: 0;
         box-shadow: none;
@@ -261,11 +270,11 @@
 
         .sticky-bottom {
              @include media-breakpoint-down(md) {
+                z-index: 3;
                 .add-to-cart {
                 position: fixed;
                 bottom: 0;
                 left: 0;
-                z-index: 999;
                 border: 10px solid;
                 }
                 .add-to-wishlist-icon {

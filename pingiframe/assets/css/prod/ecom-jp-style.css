@@ -1,0 +1,178 @@
+/* version: SFCC_JP_08_18_2023 */
+@font-face {
+    font-family: "Helvetica Neue";
+    src: url("../fonts/helvetica/HelveticaNeue.ttf") format("ttf"), url("../fonts/helvetica/HelveticaNeue.woff") format("woff"), url("../fonts/helvetica/HelveticaNeue.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lynstone";
+    src: url("../fonts/lynstone/lynstone-regular-webfont.ttf") format("ttf"), url("../fonts/lynstone/lynstone-regular-webfont.woff") format("woff"), url("../fonts/lynstone/lynstone-regular-webfont.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lynstone";
+    src: url("../fonts/lynstone/lynstone-semibold-webfont.ttf") format("ttf"), url("../fonts/lynstone/lynstone-semibold-webfont.woff") format("woff"), url("../fonts/lynstone/lynstone-semibold-webfont.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+* {
+    box-sizing: border-box;
+}
+.gap{
+    font-family: "Helvetica Neue", sans-serif;
+}
+.br {
+    font-family: "Lynstone", sans-serif;
+}
+.ping-header,
+.ping-footer-container {
+    display: none;
+}
+.ping-container {
+    color: #2b2b2b;
+}
+.field-wrapper {
+    position: relative;
+}
+.field-wrapper input {
+    background-color: #fff;
+    border: 1px solid #c5c7d0;
+    border-radius: 0;
+    font-size: 16px;
+    height: auto;
+    line-height: 24px;
+    margin: 0;
+    outline: 0;
+    padding: 11px 16px;
+    width: 100%;
+    -webkit-font-smoothing: unset;
+    color: #555;
+}
+.field-wrapper input.is-valid,
+.field-wrapper input.is-invalid {
+    background-repeat: no-repeat;
+    background-position: right calc(8px) center;
+    background-size: calc(14px) calc(14px);
+}
+.field-wrapper input.is-valid {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 7L9 18L4 13' stroke='%233AB200' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    border-color: #00a25b;
+}
+.field-wrapper input.is-invalid {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 6L6 18' stroke='%23d00000' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3Cpath d='M6 6L18 18' stroke='%23d00000' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E");
+    border-color: #d00000;
+}
+.field-wrapper input:focus {
+    border: 1px solid #c5c7d0;
+    background: none;
+}
+.field-wrapper input::placeholder {
+    color: transparent;
+}
+.field-wrapper input ~ label {
+    transition: all 0.1s;
+}
+.field-wrapper input ~ label,
+.field-wrapper input:placeholder-shown:not(:focus) ~ label {
+    background-color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 18px;
+    left: 16px;
+    overflow: hidden;
+    position: absolute;
+    text-overflow: ellipsis;
+    top: 14px;
+    white-space: nowrap;
+    width: auto;
+    color: #555;
+    -webkit-font-smoothing: unset;
+}
+.field-wrapper input:-webkit-autofill ~ label,
+.field-wrapper input:-webkit-autofill:hover ~ label,
+.field-wrapper input:-webkit-autofill:focus ~ label,
+.field-wrapper input:focus + label,
+.field-wrapper input:not(:placeholder-shown) ~ label {
+    color: inherit;
+    font-size: 12px;
+    line-height: 16px;
+    padding: 0 4px;
+    top: -8px;
+}
+.field-wrapper.required label::after {
+    content: "*";
+    display: inline-block;
+}
+.field-wrapper .bar {
+    display: none;
+}
+.ping-error,
+.field-wrapper .error-message {
+    color: #d00000;
+    font-size: 14px;
+    line-height: 20px;
+    padding-left: 16px;
+    padding-top: 5px;
+}
+.ping-button {
+    background-color: #002554;
+    border: 1px solid #002554;
+    color: #fff;
+    cursor: pointer;
+    display: block;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 400;
+    margin: auto;
+    padding: 11px 16px;
+    text-transform: uppercase;
+    width: 100%;
+    max-width: 100%;
+}
+.br .ping-button {
+    background-color: #231f20;
+    border: 1px solid #231f20;
+    font-weight: 600;
+}
+.br .ping-button:disabled,
+.ping-button:disabled {
+    background-color: #e6e9ef;
+    border: 1px solid #e6e9ef;
+    color: #6b6b6b;
+    pointer-events: none;
+}
+
+@media only screen and (max-width: 768px) {
+    input {
+        padding: 7px 16px;
+    }
+}
+
+.password-eye-icon {
+    background-image: url("../images/jp_eye-strike.svg");
+    width: 24px;
+    height: 20px;
+    z-index: 2;
+    position: absolute;
+    top: 14px;
+    background-repeat: no-repeat;
+    right: 16px;
+    background-size: 80%;
+    background-position: center center;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+.password-eye-icon.strike {
+    background-image: url("../images/jp_eye.svg");
+}
+
+.is-invalid   .password-eye-icon { 
+    bottom: 40px;
+}
+

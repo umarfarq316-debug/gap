@@ -55,9 +55,9 @@
 
     <div class="row">
         <div class="col-sm-12 full-input">
-            <div class="form-group crm-form-field
+            <div class="form-group crm-form-field customer-prefecture
                     ${pdict.registrationForm.customer.address.states.stateCode.mandatory === true ? 'required' : ''}
-                    ${pdict.registrationForm.customer.address.states.stateCode.htmlName}"
+                    ${pdict.registrationForm.customer.address.states.stateCode.htmlName} ${!dmSubscribed ? 'd-none' : ''}"
                     >
                 <select class="form-control custom-select svg-bg-icon-arrow-down" id="customer${'default'}"
                     <isprint value=${pdict.registrationForm.customer.address.states.stateCode.attributes} encoding="off"/>
@@ -153,7 +153,6 @@
     <div class="row split-fields lives-field <isif condition="${!!pdict.registrationForm.customer.livewith.mandatory === true}">required</isif>">
         <div class="form-control-label-main pb-0 col-12">
             <isprint value="${pdict.registrationForm.customer.livewith.label}" encoding="htmlcontent" />
-            <isprint value="${Resource.msg('placeholdertext.form.register.required','forms',null)}" encoding="htmlcontent" />
         </div>
         <div class="form-group crm-form-field customer-lives-with col-12 mb-0 d-flex flex-column justify-conetent-center <isif condition="${!!pdict.registrationForm.customer.livewith.mandatory === true}">required</isif>">
             <isloop items="${pdict.registrationForm.customer.livewith.options}" var="livewith" status="loopstatus">

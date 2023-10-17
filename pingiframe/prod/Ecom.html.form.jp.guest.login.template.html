@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- template name: gap.rest.api.email.template.html -->
+<!-- version: SFCC_JP_08_18_2023 -->
+#set( $messageKeyPrefix = "gap.rest.api.email.template." )
+
+<html lang="$locale.getLanguage()" dir="ltr">
+<head>
+    <title>$templateMessages.getMessage($messageKeyPrefix, "title")</title>
+    <base href="$PingFedBaseURL"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+	<link rel="stylesheet" type="text/css" href="assets/css/dw-main.css"/>
+	<link rel="stylesheet" type="text/css" href="assets/css/ecom-jp-style.css"/>
+	<script src="assets/scripts/jquery-2.2.0.min.js"></script>
+    <script src="assets/scripts/ecom-jp-script.js"></script>
+</head>
+
+<body onload="onErrorMessage();">
+
+<div class="ping-container ping-signin login-template">
+    <div class="ping-header">
+        <img src="assets/images/pingid_logo.png" width="40" height="40" />
+        $templateMessages.getMessage($messageKeyPrefix, "title")
+    </div>
+    <div class="ping-body-container">
+        <div>
+            <form method="POST" action="$resumePath" autocomplete="off">
+                <div id="errorMsg" class="ping-messages">
+                    #if($errorMessage)
+                        <div class="ping-error">$templateMessages.getMessage($messageKeyPrefix, $errorMessage)</div>
+                    #end
+                </div>
+				<div class="ping-row">
+					<div class="field-wrapper required">
+						<input type="email" id="email" name="email" size="36" maxlength="50" required autocorrect="off" autocapitalize="off" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'email') *" onKeyPress="return postOnReturn(event)" onfocusout="phChange()" onfocus="phColorChange()"/>
+						<label for="pingGuestLoginEmail"><span>メールアドレス </span></label>
+						<div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div> 
+					</div>
+				</div>
+
+                <div class="ping-buttons">
+                    <input type="hidden" name="ok" value="" />
+                    <input type="hidden" name="adapterState" value="email" />
+
+                    <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "buttonsubmit")">
+                    	お届け先情報の入力に進む
+					</button>
+                </div>
+            </form>
+        </div>
+    </div>
+     <div class="ping-footer-container">
+        <div class="ping-footer">
+            <div class="ping-credits"></div>
+            <div class="ping-copyright">$templateMessages.getMessage("global.footerMessage")</div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+	function validateField(){	
+		var regex = /^[\wäöüÄÖÜß.%+-]+@[\w.-]+\.[\w]{2,6}$/;	
+		var emailValue = document.getElementById('email').value;	
+		//code to trim the email string.	
+		document.getElementById('email').value = emailValue.trim();	
+		if(regex.test(document.getElementById('email').value) == false){	
+			document.getElementById('errorMsg').innerText = "enter a valid email address";
+			document.getElementById('errorMsg').style.color = "#D00000";
+			document.getElementById("inputLabel").style.top = "4rem";
+		   return false;	
+		}else{	
+			return true;	
+		}	
+	}
+    function postOk() {
+	if(validateField()){
+        document.forms[0]['ok'].value = 'clicked';
+        document.forms[0].submit();
+	}
+    }
+
+    function postOnReturn(e) {
+        var keycode;
+        if (window.event) keycode = window.event.keyCode;
+        else if (e) keycode = e.which;
+        else return true;
+
+         if (keycode == 13 ) {	
+			if( !validateField()){	
+				return false;	
+			}else{	
+				document.forms[0].submit();	
+				return false;	
+			}	
+            	
+        } else {
+            return true;
+        }
+    }
+
+    function setFocus() {
+        var platform = navigator.platform;
+        if (platform != null && platform.indexOf("iPhone") == -1) {
+            document.getElementById('email').focus();
+        }
+    }
+	
+	function onErrorMessage(){
+	var isError = document.getElementById("errorMsg").getElementsByClassName("ping-error").length;
+		if(isError){
+		if(screen.width > 1023){
+			document.getElementById("inputLabel").style.top = "4rem";
+			} else{
+				document.getElementById("inputLabel").style.top = "5rem";
+			}
+		}
+	}
+	
+	function phChange(){
+	if(document. getElementById("email").value != ""){
+		document.getElementById("inputLabel").style.marginTop = "-20px";
+		document.getElementById("inputLabel").style.fontSize = "0.75rem";
+		document.getElementById("inputLabel").style.color = "#757575";
+		document.getElementById("inputLabel").style.textTransform = "uppercase";
+	}else{
+		document.getElementById("inputLabel").style.removeProperty('margin-top');
+		document.getElementById("inputLabel").style.removeProperty('font-size');
+		document.getElementById("inputLabel").style.removeProperty('color');
+		document.getElementById("inputLabel").style.removeProperty('text-transform');
+		}
+	}
+	
+	function phColorChange(){
+	if(document. getElementById("email").value != ""){
+		document.getElementById("inputLabel").style.color = "#0466CA";
+	}else{
+		document.getElementById("inputLabel").style.marginTop = "-20px";
+		document.getElementById("inputLabel").style.fontSize = "0.75rem";
+		document.getElementById("inputLabel").style.color = "#0466CA";
+		document.getElementById("inputLabel").style.textTransform = "uppercase";
+	}
+}
+</script>
+
+</body>
+</html>
