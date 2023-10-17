@@ -384,9 +384,6 @@
 }
 
 .pdp-carousels {
-    &.carousel {
-        width: 100% !important;
-    }
     .product-image-container {
         @include media-breakpoint-up(lg) {
             width: 100%;
