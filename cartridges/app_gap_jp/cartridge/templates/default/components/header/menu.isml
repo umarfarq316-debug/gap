@@ -3,12 +3,14 @@
 
 <isif condition="${!pdict.mobileHeader}">
     <nav class="navbar navbar-expand-lg bg-inverse col-12">
-        <div class="mobile-menu-search font-primary-regular bg-color-cyan search-mobile-only d-md-none" data-bs-toggle="modal" data-bs-target="#productSearch">
-            <span class="svg-icon icon svg-wrapper svg-icon-search ">
-                <isinlinesvg svg_src="icon-search" svg_width="20" />
-            </span>
-            <span> ${Resource.msg('label.header.banner', 'search', null)} </span>
-        </div>
+        <isif condition="${IsGAPBrand}">
+            <div class="mobile-menu-search font-primary-regular bg-color-cyan search-mobile-only d-md-none" data-bs-toggle="modal" data-bs-target="#productSearch">
+                <span class="svg-icon icon svg-wrapper svg-icon-search ">
+                    <isinlinesvg svg_src="icon-search" svg_width="20" />
+                </span>
+                <span> ${Resource.msg('label.header.banner', 'search', null)} </span>
+            </div>
+        </isif>
         <div class="close-menu clearfix d-none">
             <div class="back pull-left">
                 <button class="link d-flex no-underline" role="button" aria-label="${Resource.msg('label.header.menu.back', 'common', null)}"/>
