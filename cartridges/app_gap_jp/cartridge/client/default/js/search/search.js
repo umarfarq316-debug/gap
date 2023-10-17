@@ -647,45 +647,46 @@ $(document).ready (function () {
     // to fix spinner loading issue on product tile white space
     $('.product').on('click', e => { setTimeout(function () {$(".veil").hide();}, 0); });
 
-    // TODO: Taken else part for GAP from develop, after merging with develop in to release branch BR related code should be included in IF ELSE 
-    var lastScrollTopSearch = 0;
+    if ($("header.gap").length) {
+        // TODO: Taken else part for GAP from develop, after merging with develop in to release branch BR related code should be included in IF ELSE 
+        var lastScrollTopSearch = 0;
 
-    $(window).on("scroll", function () {
-        var position = $(window).scrollTop();
-        var searchFilterContainer = $(".search-results-top");
-        var stickyPositionPlpFilters = searchFilterContainer.offset().top;
-        var searchRefinementsWithResults = $(".search-refinements-with-results");
-        var searchAppliedContainer = $(".search-applied-container");
+        $(window).on("scroll", function () {
+            var position = $(window).scrollTop();
+            var searchFilterContainer = $(".search-results-top");
+            var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+            var searchRefinementsWithResults = $(".search-refinements-with-results");
+            var searchAppliedContainer = $(".search-applied-container");
 
-        if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
-            var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
-            var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
-            var navBarOuterHeight = $(".navbar-header").outerHeight();
-            var searchRefinementsWithResultsHeight =
-                refinementBar.outerHeight() > $(".product-list-section").outerHeight()
-                    ? refinementBar.outerHeight()
-                    : $(".product-list-section").outerHeight();
+            if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
+                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+                var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                var searchRefinementsWithResultsHeight =
+                    refinementBar.outerHeight() > $(".product-list-section").outerHeight()
+                        ? refinementBar.outerHeight()
+                        : $(".product-list-section").outerHeight();
 
-            searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
-            searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
-            searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
-            if (!$("header.br").length) {
-                if (position < lastScrollTopSearch) {
-                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
-                } else {
-                    searchAppliedContainer.css("top", 0);
-                    refinementBar.css("top", stickySearchOuterHeight);
+                searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
+                searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
+                searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
+                if (!$("header.br").length) {
+                    if (position < lastScrollTopSearch) {
+                        refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    } else {
+                        searchAppliedContainer.css("top", 0);
+                        refinementBar.css("top", stickySearchOuterHeight);
+                    }
                 }
+            } else {
+                searchFilterContainer.removeClass("fixed").css("height", "auto");
+                searchRefinementsWithResults.css("height", "auto");
+                searchAppliedContainer.removeClass("container px-0 px-lg-6");
             }
-        } else {
-            searchFilterContainer.removeClass("fixed").css("height", "auto");
-            searchRefinementsWithResults.css("height", "auto");
-            searchAppliedContainer.removeClass("container px-0 px-lg-6");
-        }
 
-        lastScrollTopSearch = position;
-    });
-    
+            lastScrollTopSearch = position;
+        });
+    }
 });
 
 module.exports = search;

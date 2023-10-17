@@ -17,5 +17,7 @@
             </isloop>
         </div>
     </div>
-    <isinclude template="search/components/resetLink" />
+    <isif condition="${IsGAPBrand}">
+        <isinclude template="search/components/resetLink" />
+    </isif>
 </div>
