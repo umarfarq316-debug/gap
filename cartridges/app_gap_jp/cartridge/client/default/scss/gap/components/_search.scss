@@ -75,6 +75,7 @@
 
         .reset {
             white-space: nowrap;
+            font-weight: bold;
         }
     }
 
@@ -117,5 +118,16 @@
         @include media-breakpoint-up(lg) {
             display: none;
         }
+    }
+}
+
+.noresult-container-carousel {
+    margin-top: 0;
+    padding-top: rem-calc(36);
+    background-color: white;
+
+    @include media-breakpoint-up(lg) {
+        margin-top: 0;
+        padding-top: rem-calc(76);
     }
 }
