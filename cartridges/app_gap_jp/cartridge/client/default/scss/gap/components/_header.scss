@@ -485,3 +485,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
     }
 }
+
+.homepage-gap , .homepage-br {
+    .slick-slide {
+        height: auto;
+    }
+}
