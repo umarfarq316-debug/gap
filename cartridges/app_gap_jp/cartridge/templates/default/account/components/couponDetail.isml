@@ -43,8 +43,14 @@
                 <div class="card-body w-100 d-flex flex-column align-items-center justify-content-center mb-2">
                     <a href="${URLUtils.url("Account-RedeemInStoreCoupons", "rewardId", reward.id)}" class="sqrc-link-btn btn btn-outline-primary w-100"
                         aria-label="${Resource.msg("label.button.qr.show","account",null)}"
+                        data-coupon-id="${reward.id}"
                     >
-                        <isprint value="${Resource.msg("label.button.qr.show","account",null)}" />
+                        <span class="available">
+                            <isprint value="${Resource.msg("label.button.qr.show","account",null)}" />
+                        </span>
+                        <span class="applied d-none">
+                            <isprint value="${Resource.msg("label.button.qr.applied","account",null)}" />
+                        </span>
                     </a>
                     <isif condition="${reward.qrImg}">
                         <div class="coupon-qrc-img text-center d-none">

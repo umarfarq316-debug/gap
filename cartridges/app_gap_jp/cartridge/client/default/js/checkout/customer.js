@@ -159,6 +159,19 @@ module.exports = {
     couponDetail: function () {
         var modal = require("../components/modal");
 
+        $(document).on("modal:shown", function (e, data) { // eslint-disable-line
+            var $sqrcBtn = $(".modal." + data).find(".sqrc-link-btn");
+            if ($sqrcBtn.length) {
+                var couponId = $sqrcBtn.data("coupon-id");
+                var isScanned = $(".coupons-block-container [data-coupon-id=" + couponId + "]").data("scanned");
+                if (isScanned) {
+                    $sqrcBtn.find(".available").addClass("d-none");
+                    $sqrcBtn.find(".applied").removeClass("d-none");
+                    $sqrcBtn.addClass("disabled");
+                }
+            }
+        });
+
         $(document).on("click", ".coupon-detail-link", function (e) {
             e.preventDefault();
             var _this = $(this);
@@ -173,6 +186,8 @@ module.exports = {
         $(document).on("click", "a.sqrc-link-btn", function (e) {
             e.preventDefault();
             var $this = $(this);
+            var couponId = $this.data("coupon-id");
+            var $couponsContainer = $('.coupons-block-container');
 
             if ($(".sqrc-error").length) {
                 $(".sqrc-error").removeClass("d-none");
@@ -188,6 +203,9 @@ module.exports = {
                     if (res.success) {
                         $("a.sqrc-link-btn, .single-code-msg, .coupon-redemption-guideline").addClass("d-none");
                         $(".coupon-qrc-img").removeClass("d-none");
+                        if ($(".single-code-msg").length) {
+                            $couponsContainer.find("[data-coupon-id=" + couponId + "]").data("scanned", true);
+                        }
                         return;
                     }
 
