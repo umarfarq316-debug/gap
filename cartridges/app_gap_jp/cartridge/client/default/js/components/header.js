@@ -1,6 +1,6 @@
 "use strict";
 var breakpointUtil = require("../util/breakpoints");
-var breakpointSize  = breakpointUtil.breakpoints.lg;
+var breakpointSize = breakpointUtil.breakpoints.lg;
 var windowWidth = $(window).width();
 
 function collapseSubcateg() {
@@ -16,7 +16,7 @@ function collapseSubcateg() {
 function getNavHeight() {
     if (windowWidth < breakpointSize) {
         $(document).on("click", ".dropdown-toggle", function () {
-            var $logoItem  = $(".logo-item");
+            var $logoItem = $(".logo-item");
             var logoItemHeight = $logoItem.length ? $logoItem.innerHeight() : 0;
             var $memberItem = $(".member-item");
             var memberItemHeight = $memberItem.length ? $memberItem.innerHeight() : 0;
@@ -53,7 +53,7 @@ var modal = require("./modal");
 
 module.exports = function () {
     require("./promoCountDown").initialize();
-  
+
     var lastScrollTop = 0;
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
@@ -145,10 +145,10 @@ module.exports = function () {
             $("#announcement-overlay").modal("show");
         } else {
             var contentUrl = $(this).closest(".global-overlay-content").data("url");
-            if (typeof (contentUrl) != "undefined") {
+            if (typeof contentUrl != "undefined") {
                 modal.open({
                     id: "announcement-overlay",
-                    url: contentUrl
+                    url: contentUrl,
                 });
             }
         }
@@ -200,8 +200,11 @@ module.exports = function () {
 
         // Add a click event listener to the links
         linkVisited.on("click", function () {
-        // Store the href attribute of the clicked link in local storage
-            localStorage.setItem("selectedLink", $(this).parents(".nav-item.main-nav-link").find("a.nav-link").attr("href"));
+            // Store the href attribute of the clicked link in local storage
+            localStorage.setItem(
+                "selectedLink",
+                $(this).parents(".nav-item.main-nav-link").find("a.nav-link").attr("href")
+            );
         });
 
         staticLinks.on("click", function () {
@@ -210,7 +213,6 @@ module.exports = function () {
         $(".site-logo, .brand-switch, .logo-home").on("click", function () {
             localStorage.removeItem("selectedLink");
         });
-        
     }
 
     var retainMenu = function () {
@@ -228,7 +230,11 @@ module.exports = function () {
             }
         });
     };
-    
+
     retainMenu();
+
+    $(".mobile-menu-search").click(function () {
+        $("#productSearch.modal.show").addClass("mobile-search-modal");
+    });
 
 };

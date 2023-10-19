@@ -14,11 +14,45 @@
                     "description": "The ID of the product to be displayed.",
                     "type": "product",
                     "required": true
+                }
+            ]
+        },
+        {
+            "id": "AttributeOption",
+            "name": "Attribute option",
+            "attribute_definitions": [
+                {
+                    "id": "displayProductName",
+                    "name": "Display Product Name",
+                    "description": "Specify whether or not to display product name in product tile.",
+                    "type": "boolean",
+                    "required": true
+                },
+                {
+                    "id": "displayProductPrice",
+                    "name": "Display Product Price",
+                    "description": "Specify whether or not to display price in product tile.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "displayMarketingFlag",
+                    "name": "Display Marketing Flags",
+                    "description": "Specify whether or not to display marketing flags in product tile.",
+                    "type": "boolean",
+                    "required": false
                 },
                 {
                     "id": "displayRatings",
                     "name": "Display product ratings",
                     "description": "Specify whether or not to display ratings in product tile.",
+                    "type": "boolean",
+                    "required": true
+                },
+                {
+                    "id": "displayOutOfStockStatus",
+                    "name": "Display OOS Product as 'SOLDOUT'",
+                    "description": "Turn off the Search Preferences for “Show Orderable Products Only“",
                     "type": "boolean",
                     "required": true
                 }

@@ -646,7 +646,36 @@ $(document).ready (function () {
 
     // to fix spinner loading issue on product tile white space
     $('.product').on('click', e => { setTimeout(function () {$(".veil").hide();}, 0); });
-    
+
+    if ($("header.gap").length) {
+        // TODO: Taken else part for GAP from develop, after merging with develop in to release branch BR related code should be included in IF ELSE 
+        var lastScrollTopSearch = 0;
+
+        $(window).on("scroll", function () {
+            var position = $(window).scrollTop();
+            var searchResultsTopContainer = $(".search-results-top");
+            var searchAppliedContainer = $(".search-applied-container");
+            var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
+
+            if (position > searchResultsTopContainer.offset().top) {
+                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                searchAppliedContainer.addClass("py-1");
+
+                if (position < lastScrollTopSearch) {
+                    searchAppliedContainer.css("top", navBarOuterHeight);
+                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                } else {
+                    searchAppliedContainer.css("top", 0);
+                    refinementBar.css("top", stickySearchOuterHeight);
+                }                
+            } else {
+                searchAppliedContainer.removeClass("py-1");
+            }
+
+            lastScrollTopSearch = position;
+        });
+    }
 });
 
 module.exports = search;

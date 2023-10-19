@@ -22,12 +22,18 @@ module.exports.render = function (context, modelIn) {
     var serializableModel = {
         productID: context.content && context.content.product ? context.content.product.ID : null,
         pview: "tile",
+        showShade: "false",
         display: {
             swatches: true,
-            ratings: content.displayRatings
+            ratings: content.displayRatings,
+            productName: content.displayProductName,
+            price: content.displayProductPrice,
+            marketingFlags: content.displayMarketingFlag,
+            outOfStockStatus: content.displayOutOfStockStatus
         }
     };
 
+    serializableModel.isInStock = cartHelper.isProductInStock(serializableModel.productID)
     // attach all parameters coming through the modelIn extension
     collections.forEach(model.keySet(), function (key) {
         serializableModel[key] = model.get(key);
@@ -35,7 +41,6 @@ module.exports.render = function (context, modelIn) {
 
     var remoteModel = new HashMap();
     remoteModel.data = JSON.stringify(serializableModel);
-    remoteModel.isProductInStock = cartHelper.isProductInStock(serializableModel.productID);
 
     var expires = new Date();
     expires.setMinutes(expires.getMinutes() + 15); // this handles overflow automatically

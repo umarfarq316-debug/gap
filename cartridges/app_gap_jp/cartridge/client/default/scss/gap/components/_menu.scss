@@ -133,3 +133,65 @@
         }
     }
 }
+
+.menu-toggleable-left.in {
+    .mobile-menu-search {
+        padding: 1.6rem;
+        color: #fff;
+        line-height: 1.6rem;
+        font-size: 1.2rem;
+
+        .svg-icon {
+            height: auto;
+            width: auto;
+        }
+
+        svg {
+            width: 1.8rem;
+            height: 1.8rem;
+        }
+    }
+}
+
+.navbar-header .search-link {
+    .modal.mobile-search-modal {
+        background-color: rgba(0, 0, 0, 0.5);
+
+        .modal-dialog .modal-body-search {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        form .modal-search {
+            background: transparent;
+            padding-top: 0;
+            padding-bottom: 0;
+            padding-left: 2.5rem;
+        }
+
+        form > .svg-icon-search {
+            top: 1.4rem;
+            left: 1.6rem;
+            width: 1.8rem !important;
+            height: 2.2rem;
+            margin: 0;
+
+            svg {
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+
+        .modal-dialog .btn-close {
+            padding-right: 0;
+        }
+
+        .suggestions-wrapper-static {
+            top: 5rem;
+        }
+
+        .default-suggestions {
+            top: 0;
+        }
+    }
+}

@@ -3,6 +3,7 @@ var processInclude = require("base/util");
 
 $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./util/functions"));
+    processInclude(require("base/einsteinCarousel"));
     processInclude(require("base/components/menu"));
     processInclude(require("base/components/cookie"));
     processInclude(require("./components/consentTracking"));
@@ -29,6 +30,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./thirdParty/wcdlazyLoad"));
     processInclude(require("./thirdParty/brscrollTo"));
     processInclude(require("./thirdParty/gapscrollTo"));
+    processInclude(require("./product/quickView"));
 });
 
 require("./util/global");
