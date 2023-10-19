@@ -690,7 +690,7 @@ $(document).ready(function () {
             var searchResultsTopContainer = $(".search-results-top");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-
+    
             if (position > searchResultsTopContainer.offset().top) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();

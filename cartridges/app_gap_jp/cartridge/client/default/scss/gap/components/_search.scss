@@ -29,6 +29,7 @@
 .search-applied-container {
     position: sticky;
     z-index: 1;
+
     @include media-breakpoint-down(lg) {
         gap: 0;
     }
@@ -36,36 +37,7 @@
 
 .search-filter-section {
     @include media-breakpoint-down(lg) {
-        background-color: $white;
-        .search-results-top.fixed {
-            .search-applied-container {
-                position: fixed;
-                width: 100%;
-                z-index: 4;
-                left: 0;
-                right: 0;
-
-                @include media-breakpoint-up(lg) {
-                    padding: 8px 0;
-                }
-
-                .sort-by-section .sort-container {
-                    background-color: #ffffff;
-                }
-            }
-        }
-
-    }
-
-    @include media-breakpoint-up(lg) {
-        ~ .row.g-0 {
-            .refinement-bar {
-                position: fixed;
-            }
-            .product-list-section {
-                margin-left: auto;
-            }
-        }
+        background-color: white;
     }
 }
 
@@ -138,14 +110,4 @@
 
 .sort-by-section {
     background-color: white;
-}
-.noresult-container-carousel {
-    margin-top: 0;
-    padding-top: rem-calc(36);
-    background-color: white;
-
-    @include media-breakpoint-up(lg) {
-        margin-top: 0;
-        padding-top: rem-calc(76);
-    }
 }
