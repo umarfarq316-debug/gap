@@ -820,6 +820,7 @@
 .product-detail .product-name {
     @include media-breakpoint-down(sm) {
         font-size: 16px;
+        margin-top: 30px;
     }
 }
 
