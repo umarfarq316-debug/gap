@@ -700,11 +700,12 @@ $(document).ready(function () {
             var searchResultsTopContainer = $(".search-results-top");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-
+    
             if (position > searchResultsTopContainer.offset().top) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
-                searchAppliedContainer.addClass("py-1");
+    
+                searchAppliedContainer.addClass("py-lg-1");
 
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
@@ -714,40 +715,10 @@ $(document).ready(function () {
                     refinementBar.css("top", stickySearchOuterHeight);
                 }
             } else {
-                searchAppliedContainer.removeClass("py-1");
-                var searchFilterContainer = $(".search-results-top");
-                var stickyPositionPlpFilters = searchFilterContainer.offset().top;
-                var searchRefinementsWithResults = $(".search-refinements-with-results");
-                var searchAppliedContainer = $(".search-applied-container");
-
-                if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
-                    var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
-                    var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
-                    var navBarOuterHeight = $(".navbar-header").outerHeight();
-                    var searchRefinementsWithResultsHeight =
-                        refinementBar.outerHeight() > $(".product-list-section").outerHeight()
-                            ? refinementBar.outerHeight()
-                            : $(".product-list-section").outerHeight();
-
-                    searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
-                    searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
-                    searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
-                    if (!$("header.br").length) {
-                        if (position < lastScrollTopSearch) {
-                            refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
-                        } else {
-                            searchAppliedContainer.css("top", 0);
-                            refinementBar.css("top", stickySearchOuterHeight);
-                        }
-                    }
-                } else {
-                    searchFilterContainer.removeClass("fixed").css("height", "auto");
-                    searchRefinementsWithResults.css("height", "auto");
-                    searchAppliedContainer.removeClass("container px-0 px-lg-6");
-                }
-
-                lastScrollTopSearch = position;
+                searchAppliedContainer.removeClass("py-lg-1");
             }
+
+            lastScrollTopSearch = position;
         });
     }
 });
