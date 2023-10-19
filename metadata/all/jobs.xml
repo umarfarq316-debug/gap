@@ -1280,10 +1280,10 @@
         <parameters/>
         <flow>
             <context site-id="ShopJP"/>
-            <step step-id="EXPORT_CRM_COUPONS" type="ExportCoupons" enforce-restart="false">
+            <step step-id="ExportCouponsXML" type="ExportCoupons" enforce-restart="false">
                 <description>Generate SFCC coupon export file for CRM system</description>
                 <parameters>
-                    <parameter name="FileNamePrefix">coupons/CRM_Coupons</parameter>
+                    <parameter name="ExportFile">export/coupons/coupons</parameter>
                     <parameter name="OverwriteExportFile">true</parameter>
                 </parameters>
                 <rules>
@@ -1291,6 +1291,15 @@
                         <stop-job/>
                     </on-exit>
                 </rules>
+            </step>
+            <step step-id="ConvertXMLtoCSV" type="custom.ReadCouponsFromXMLandWriteInCSV" enforce-restart="false">
+                <description>Read Coupons From XML and Write In CSV</description>
+                <parameters>
+                    <parameter name="attributes">single-code,code</parameter>
+                    <parameter name="ReadFolderLocation">/export/coupons</parameter>
+                    <parameter name="FileName">coupons</parameter>
+                    <parameter name="WriteFolderLocation">/export/coupons</parameter>
+                </parameters>
             </step>
         </flow>
         <rules>

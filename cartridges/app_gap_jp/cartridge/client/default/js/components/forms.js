@@ -24,7 +24,7 @@ module.exports = {
     displayMessage: function (form, responseSuccess, message, button) {
         $.spinner().stop();
 
-        var $feedbackDiv = form.find(".custom-feedback");
+        var $feedbackDiv = form.closest(".site-search").next(".custom-feedback");
 
         if ($feedbackDiv.length != 0 && $feedbackDiv[0].getInnerHTML().length == 0) {
             $feedbackDiv.append(message);

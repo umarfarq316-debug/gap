@@ -649,8 +649,71 @@ $(document).ready (function () {
 
     if ($("header.gap").length) {
         // TODO: Taken else part for GAP from develop, after merging with develop in to release branch BR related code should be included in IF ELSE 
-        var lastScrollTopSearch = 0;
+    // code to show alternative image on hover of PLP product tile 
+    
+    if ($(".br-img").length > 0) {
+        $('.product').on('mouseover', '.image-container', function () {
+            var tileImage = $(this).find('.tile-image');
+            if (tileImage.attr('data-secsrc') !== "null") {
+                tileImage.attr('src', tileImage.attr('data-secsrc'));
+                tileImage.attr('data-src', tileImage.attr('data-secsrc'));
+                tileImage.parent().find("source").attr("data-srcset", tileImage.attr('data-secsrc'));
+                tileImage.parent().find("source").attr("srcset", tileImage.attr('data-secsrc')); 
+            }
+            
+        });
+    
+        $('.product').on('mouseout', '.image-container', function () {
+            var tileImage = $(this).find('.tile-image');
+            if (tileImage.attr('data-secsrc') !== "null") {
+                tileImage.attr('src', tileImage.attr('data-firstsrc'));
+                tileImage.attr('data-src', tileImage.attr('data-firstsrc'));
+                tileImage.parent().find("source").attr("data-srcset", tileImage.attr('data-firstsrc'));
+                tileImage.parent().find("source").attr("srcset", tileImage.attr('data-firstsrc'));
+            }
+        });
+    }
 
+    $(document).on("click", ".filtercloseimg", function () {
+        $(".filtersmain").hide();
+        $(".modal-background").hide();
+        $("body").removeClass("no-scroll");
+    });
+    $(document).on("click", ".filters-results-br", function () {
+        $(".hide-on-load").show();
+        $("filtersmain").show();
+    });
+    $(document).on("click", ".filter-button-br", function () {
+        $(".hide-on-load").show();
+    });
+    $(document).on("click", ".apply-filter-buttons", function () {
+        $(".filtersmain").hide();
+        $(".modal-background").hide();
+        $("body").removeClass("no-scroll");
+    });
+
+    // BR stick filter
+    if ($("header.br").length) {
+        var stickyDiv = $(".search-applied-container");
+        var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
+        var headerHeight = $(".navbar-header").height();
+        $(window).scroll(function () {
+            var scroll = $(window).scrollTop();
+    
+            if (scroll >= stickyPosition) {
+                stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 24});
+            } else {
+                stickyDiv.removeClass("sticky-filter");
+            }
+        });
+
+        var $topCategoryContent = $(".top-category-content");
+        if ($topCategoryContent.find(".content-asset-slot").length > 0 || $topCategoryContent.find(".html-slot-container").length > 0) {
+            $(".page").addClass("ebb-slot-page"); 
+            $(".top-category-content").addClass("ebb-slot-page");
+        }
+    } else {
+        var lastScrollTopSearch = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
             var searchResultsTopContainer = $(".search-results-top");
@@ -671,6 +734,35 @@ $(document).ready (function () {
                 }                
             } else {
                 searchAppliedContainer.removeClass("py-1");
+            var searchFilterContainer = $(".search-results-top");
+            var stickyPositionPlpFilters = searchFilterContainer.offset().top;
+            var searchRefinementsWithResults = $(".search-refinements-with-results");
+            var searchAppliedContainer = $(".search-applied-container");
+    
+            if (position > stickyPositionPlpFilters && !$("#footercontent").isInViewport()) {
+                var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
+                var refinementBar = searchFilterContainer.parent().find(".refinement-bar");
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                var searchRefinementsWithResultsHeight =
+                    refinementBar.outerHeight() > $(".product-list-section").outerHeight()
+                        ? refinementBar.outerHeight()
+                        : $(".product-list-section").outerHeight();
+    
+                searchFilterContainer.css("height", searchFilterContainer.height()).addClass("fixed");
+                searchAppliedContainer.addClass("container px-0 px-lg-6").css("top", navBarOuterHeight);
+                searchRefinementsWithResults.css("height", searchRefinementsWithResultsHeight);
+                if (!$("header.br").length) {
+                    if (position < lastScrollTopSearch) {
+                        refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    } else {
+                        searchAppliedContainer.css("top", 0);
+                        refinementBar.css("top", stickySearchOuterHeight);
+                    }
+                }
+            } else {
+                searchFilterContainer.removeClass("fixed").css("height", "auto");
+                searchRefinementsWithResults.css("height", "auto");
+                searchAppliedContainer.removeClass("container px-0 px-lg-6");
             }
 
             lastScrollTopSearch = position;

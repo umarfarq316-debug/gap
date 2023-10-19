@@ -1,5 +1,7 @@
 <isset name="showOnPLPPage" value="${pdict.enableSwatch.showOnPLPPage !== false && pdict.action == "Search-Show"}" scope="page" />
 <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
@@ -23,7 +25,7 @@
         </isif>
         <iscomment> marketing banner first tile </iscomment>
         <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner && ((subCategoryCustom.firstGridBannerStartTime <= new Date() && subCategoryCustom.firstGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.firstGridBannerStartTime) && empty(subCategoryCustom.firstGridBannerEndTime))|| (subCategoryCustom.firstGridBannerStartTime <= new Date() && empty(subCategoryCustom.firstGridBannerEndTime)))}">
-            <div class="col-6 col-sm-3">
+            <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'}">
                 <isinclude template="search/components/firstMarketingBanner" sf-toolkit="on" />
             </div>
         </isif>
@@ -34,30 +36,28 @@
             <isset name="showShade" value="${ !isInStock && catCustomAttr}" scope="page" />
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
             <isif condition="${Orderable && !showShade}">
-                <div class="col-6 col-sm-3 plp-category ${showShade ? 'OOS' : ''}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${showShade ? 'OOS' : ''}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
                     </isobject>
                 </div>
             <iselseif condition="${!Orderable && showShade}">
-                <div class="col-6 col-sm-3 plp-category ${showShade ? 'OOS' : ''}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${showShade ? 'OOS' : ''}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
                     </isobject>
                 </div>
-            <iselseif condition="${catCustomAttr === null && showShade === null}">
-                <isif condition="${Orderable}">
-                    <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
-                        <isobject object="${product.productSearchHit}" view="searchhit">
-                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
-                        </isobject>
-                    </div>
-                </isif>
+            <iselseif condition="${!catCustomAttr && !showShade}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                    </isobject>
+                </div>
             </isif>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
         <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= new Date() && empty(subCategoryCustom.lastGridBannerEndTime)))}">
-            <div class="col-6 col-sm-3">
+            <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'}">
                 <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
             </div>
         </isif>

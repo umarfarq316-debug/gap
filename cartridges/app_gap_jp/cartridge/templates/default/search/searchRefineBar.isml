@@ -60,10 +60,18 @@
                 </div>
             </div>
         </isloop>
-        <div class="d-lg-none apply-filter">
-            <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
-                <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
-            </button>
-        </div>
+        <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+            <div class="d-lg-none apply-filter">
+                <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
+                    <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
+                </button>
+            </div>
+        <iselse>
+            <div class="apply-filter bg-transparent">
+                <button class="apply-filter-buttons close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif>>
+                    <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
+                </button>
+            </div>
+        </isif>
     </div>
 </div>

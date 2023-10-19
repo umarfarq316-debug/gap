@@ -1,4 +1,5 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+
 <div class="applied-filters d-flex ${IsGAPBrand ? "align-items-center" : ""}">
     <div class="applied-filters-container">
         <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
@@ -17,7 +18,5 @@
             </isloop>
         </div>
     </div>
-    <isif condition="${IsGAPBrand}">
-        <isinclude template="search/components/resetLink" />
-    </isif>
+    <isinclude template="search/components/resetLink" />
 </div>

@@ -16,14 +16,50 @@
         }
 
         .pdp-link {
+            @include media-breakpoint-down(md) {
+                padding-bottom: rem-calc(4) !important;
+            }
+
             a {
                 font-size: rem-calc(12);
                 line-height: 1.6rem;
+
+                @include media-breakpoint-down(md) { 
+                    font-size: rem-calc(11) !important;
+                }
+            }
+        }
+
+        .tile-body-footer {
+            .ratings {
+                @include media-breakpoint-down(md) {
+                    margin-bottom: 0;
+                }
             }
         }
     }
 
     .marketing-flags {
         flex-direction: column;
+
+        .marketing-flag {
+            @extend %ellipsis;
+            -webkit-line-clamp: 1;
+            line-height: 1.8;
+
+            @include media-breakpoint-down(md) {
+                padding-bottom: 0;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .image-container {
+        .quickview {
+            @include media-breakpoint-down(md) {
+                bottom: initial;
+                top: 1rem;
+            }
+        }
     }
 }

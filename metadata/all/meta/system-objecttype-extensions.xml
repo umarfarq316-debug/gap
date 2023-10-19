@@ -7356,7 +7356,7 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-             <attribute-definition attribute-id="KeywordSortingEnable">
+            <attribute-definition attribute-id="KeywordSortingEnable">
                 <display-name xml:lang="x-default">Keyword Sorting Enable</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>

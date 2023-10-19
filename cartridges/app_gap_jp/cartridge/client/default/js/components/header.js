@@ -55,22 +55,28 @@ module.exports = function () {
     require("./promoCountDown").initialize();
 
     var lastScrollTop = 0;
+
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        var pdpDetailSticky = $(".navbar-header").outerHeight();
         if ($("header.br").length) {
             stickyPosition = $("header").height();
-        }
-        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-            $("header").addClass("fixed");
-            $(".is-sticky").css("top", pdpDetailSticky);
+            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         } else {
-            $("header").removeClass("fixed");
-            $("header").css("height", "auto");
-            $(".is-sticky").css("top", "5px");
+            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         }
+        
         lastScrollTop = position;
     });
 
@@ -233,6 +239,39 @@ module.exports = function () {
 
     retainMenu();
 
+    // script for selected header link for br
+    var selectedLinkId = sessionStorage.getItem("selectedLinkId");
+    var selectedSubLinkId = sessionStorage.getItem("selectedSubLinkId");
+    
+    if ($('.page[data-action="Search-Show"]').length > 0 || $(".page.PDP-page").length > 0) { 
+        if (selectedLinkId) {
+            $(".menu-group .dropdown-toggle").removeClass("selected");
+            $("#" + CSS.escape(selectedLinkId)).addClass("selected");
+            $(".menu-group .dropdown-link").removeClass("selected");
+            sessionStorage.removeItem("selectedSubLinkId");
+        }
+    }
+    
+    if ($('.page[data-action="Search-Show"]').length > 0 || $(".page.PDP-page").length > 0) { 
+        if (selectedSubLinkId) {
+            $(".menu-group .dropdown-toggle").removeClass("selected");
+            $("#" + CSS.escape(selectedSubLinkId)).addClass("selected");
+            $("#" + CSS.escape(selectedSubLinkId)).parents(".main-nav-link").find(".dropdown-toggle").addClass("selected");
+        }
+    }
+    
+    // Handle top-level menu clicks
+    $(".menu-group .dropdown-toggle").click(function () {
+        // e.preventDefault();
+        sessionStorage.setItem("selectedLinkId", $(this).attr("id"));
+    });
+
+    // Handle sub-menu clicks
+    $(".menu-group .dropdown-link").click(function () {
+        // e.preventDefault();
+        sessionStorage.setItem("selectedSubLinkId", $(this).attr("id"));
+    });
+    // script for selected header link 
     $(".mobile-menu-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
     });
