@@ -1462,7 +1462,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-
             <attribute-definition attribute-id="BlogLinkArticleDateInMilliseconds">
                 <display-name xml:lang="x-default">Article Date In Milliseconds</display-name>
                 <description xml:lang="x-default">Article creation date in milliseconds. This allows the sorting of newest to oldest and vice versa.</description>
