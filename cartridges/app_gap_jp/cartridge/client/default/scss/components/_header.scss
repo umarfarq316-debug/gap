@@ -234,3 +234,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         padding-bottom: rem-calc(10);
     }
 }
+
+.homepage-gap , .homepage-br {
+    .slick-slide {
+        height: auto;
+    }
+}

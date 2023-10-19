@@ -688,7 +688,7 @@
                     "accountId": "1527"
                 }
             }</preference>
-            <preference preference-id="tfConfiguration">{               
+            <preference preference-id="tfConfiguration">{
                 "gap": {
                     "enable": true
                 },

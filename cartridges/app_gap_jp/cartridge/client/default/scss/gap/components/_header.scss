@@ -362,6 +362,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .modal form {
             @include media-breakpoint-down(lg) {
                 align-items: center;
+                margin: 0;
             }
 
             .modal-search {
@@ -483,3 +484,4 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
     }
 }
+

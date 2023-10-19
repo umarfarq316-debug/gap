@@ -34,6 +34,7 @@ module.exports = {
             if (options.content) {
                 $("#" + options.id).find(".modal-body").html(options.content);
                 $("#" + options.id).modal("show");
+                $(document).trigger("modal:shown", [options.id]);
             }
         }
     },
@@ -45,6 +46,7 @@ module.exports = {
                 if (response && response != null && response.markup != null) {
                     $("#" + options.id).find(".modal-body").html(response.markup);
                     $("#" + options.id).modal("show");
+                    $(document).trigger("modal:shown", [options.id]);
                 }
             },
             error: function () {

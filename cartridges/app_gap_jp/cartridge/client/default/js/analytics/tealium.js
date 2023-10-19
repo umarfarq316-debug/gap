@@ -632,7 +632,7 @@ module.exports = {
                 business_unit_id : utagData.business_unit_id,
                 channel : utagData.channel,
                 page_name : utagData.page_name,
-                page_type : "Error_Page",
+                page_type : "Checkout",
                 sfcc: utagData.sfcc,
                 customer_uuid: utagData.customer_uuid || "",
                 hashed_customer_email: utagData.hashed_customer_email || "",

@@ -288,12 +288,12 @@
                                         </isif>
                                     </div>
                                     <isif condition="${!require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
-                                        <div class="d-flex">
+                                        <div class="d-flex align-items-center mb-2 px-2">
                                            <div class="filtertext">
-                                                <span class="font-weight-bold">絞り込み条件</span>
+                                                <span class="fw-bold">絞り込み条件</span>
                                             </div>
-                                            <div class="filterClose text-right">
-                                                <img src="${URLUtils.staticURL('./images/close.png')}" alt="" class="filtercloseimg pr-2" style="padding-right: 20px; cursor: pointer;">
+                                            <div class="filterClose text-right ms-auto">
+                                                <img src="${URLUtils.staticURL('./images/close.png')}" alt="" class="filtercloseimg" style="cursor: pointer;">
                                             </div>
                                         </div>
                                     </isif>

@@ -32,7 +32,7 @@ module.exports.render = function (context, modelIn) {
             outOfStockStatus: content.displayOutOfStockStatus
         }
     };
-    
+
     serializableModel.isInStock = cartHelper.isProductInStock(serializableModel.productID)
     // attach all parameters coming through the modelIn extension
     collections.forEach(model.keySet(), function (key) {
