@@ -461,8 +461,6 @@
         height: 100%;
         transform: translate(0px);
         background-color: rgb(246, 244, 235);
-        padding-top: 20px;
-        padding-left: 0;
 
         @include media-breakpoint-up(lg) {
             max-width: 25%;
@@ -535,14 +533,6 @@
 
     .search-filter-section {
         background-color: rgba(0, 0, 0, 0.7);
-    }
-
-    .size-variant-description {
-        display: none;
-    }
-
-    .svg-icon.icon.svg-wrapper.svg-icon-sort path {
-        stroke: $white;
     }
 
     .filters-results-br {
@@ -716,21 +706,6 @@
 }
 .filtersmain .search-matching-results {
     display: none;
-}
-.filter-button.filter-button-br {
-    position: relative;
-}
-
-.filter-button.filter-button-br::after {
-    content: "";
-    border: 1px solid #656263;
-    position: absolute;
-    height: calc(100% - 43px);
-    top: 20px;
-    right: 10px;
-}
-.sticky-filter .sort-by .custom-select option {
-    color: $black !important;
 }
 .product-carousel {
     .container-full {

@@ -199,7 +199,7 @@
                                         </span>
                                     </div>
                                 <iselse>
-                                    <div class="matching-result-count px-2 text-center">
+                                    <div class="matching-result-count px-2">
                                         <span class="search-matching-results d-none">
                                             <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                         </span>
