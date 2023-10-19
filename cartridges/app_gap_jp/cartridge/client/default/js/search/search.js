@@ -678,39 +678,8 @@ $(document).ready (function () {
         });
     }
 
-    $(document).on("click", ".filtercloseimg", function () {
-        $(".filtersmain").hide();
-        $(".modal-background").hide();
-        $("body").removeClass("no-scroll");
-    });
-    $(document).on("click", ".filters-results-br", function () {
-        $(".hide-on-load").show();
-        $("filtersmain").show();
-    });
-    $(document).on("click", ".filter-button-br", function () {
-        $(".hide-on-load").show();
-    });
-    $(document).on("click", ".apply-filter-buttons", function () {
-        $(".filtersmain").hide();
-        $(".modal-background").hide();
-        $("body").removeClass("no-scroll");
-    });
-
     // BR stick filter
     if ($("header.br").length) {
-        var stickyDiv = $(".search-applied-container");
-        var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        var headerHeight = $(".navbar-header").height();
-        $(window).scroll(function () {
-            var scroll = $(window).scrollTop();
-    
-            if (scroll >= stickyPosition) {
-                stickyDiv.addClass("sticky-filter"); stickyDiv.css({"top":headerHeight + 24});
-            } else {
-                stickyDiv.removeClass("sticky-filter");
-            }
-        });
-
         var $topCategoryContent = $(".top-category-content");
         if ($topCategoryContent.find(".content-asset-slot").length > 0 || $topCategoryContent.find(".html-slot-container").length > 0) {
             $(".page").addClass("ebb-slot-page"); 
