@@ -312,5 +312,5 @@ module.exports = function () {
 
         slideContainer.removeClass("d-none");
         $("[class^=carousel-control-]").remove();
-    })
+    });
 };

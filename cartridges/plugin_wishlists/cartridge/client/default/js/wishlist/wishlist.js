@@ -407,10 +407,12 @@ module.exports = {
             pid = $(this).data('pid');
             addToCartUrl = $(this).data('url');
             pidsQty = parseInt($(this).closest('.product-info').find('.quantity').val(), 10);
-
+            var tokenValue = $(".api-true.tracking-consent").attr("data-token");
+            
             var form = {
                 pid: pid,
-                quantity: pidsQty
+                quantity: pidsQty,
+                csrf_token: tokenValue
             };
 
             if ($(this).data('option')) {

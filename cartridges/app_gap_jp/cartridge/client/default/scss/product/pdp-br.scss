@@ -468,13 +468,23 @@
 
 .brPDP {
     .is-sticky {
-        max-width: 400px;
+        max-width: 460px;
         margin: 0px auto;
     }
     .add-to-wishlist-icon {
-        margin: 5px !important;
-        display: flex;
-        align-items: center;
+        text-align: center;
+        margin-bottom: 0;
+        font-family: 'Banana';
+        margin-top: 25px;
+        margin-top: 56px;
+        color: var(--text-black-100, #231F20);
+        font-size: 23px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 32px;
+    }
+    .ratings.rb-zeplin-selected .sr-only {
+        display: none;
     }
     .add-to-wish-list, .remove-from-wishlist {
         width: 32px !important;
@@ -514,6 +524,11 @@
     }
     .pricing-rating-container{
         justify-content: center !important;
+        border: 0;
+        border-bottom: 2px solid black !important;
+        border-radius: 0;
+        height: 40px;
+        font-weight: 400;
     }
     .attribute-selector-button.selectable.selected.client-selectable, .attribute-selector-button.selectable.selected {
         background: transparent;
@@ -542,10 +557,21 @@
     }
     .selected-color-name {
         margin-bottom: 16px !important;
+        color: #000;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
     }
     .variation-attribute-label.size {
         margin-bottom: 20px !important;
         margin-top: 30px !important;
+        color: #000;
+        text-align: center;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
     }
     .swatches-group {
         margin-bottom: 30px !important;
@@ -697,6 +723,21 @@
     .marketing-flag.flag-no-borders {
         width: 100%;
         display: block;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px;
+    }
+    .prices .price-value {
+        color: #000;
+        text-align: center;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+    }
+    .attribute .selected-color-name .selected-color {
+        font-weight: 600;
     }
     .attributes, .size-chart {
         box-shadow: none;
@@ -723,13 +764,14 @@
 
             &::before {
                 content: "";
-                position: relative;
-                top: 0.2rem;
+                position: absolute;
+                top: 8px;
                 width: 1.8rem;
                 height: 2.5rem;
-                background-image: url($icon-alarm-pdp);
+                background-image: url("../../images/clock.svg");
                 background-repeat: no-repeat;
                 background-size: rem-calc(18);
+                left: 10px;
             }
         } 
     }
@@ -755,4 +797,34 @@
 
 .page[data-action=Product-Show] {
     background-color: #f6f4eb;
+}
+.product-breadcrumb .breadcrumbs {
+    @include media-breakpoint-down(sm) {
+        border-top: 0 !important;
+    }
+}
+
+.list-unstyled.availability-msg .low-stock-warning {
+    display: inline-block !important;
+    position: relative;
+    padding-left: 35px !important;
+    background: #666 !important;
+}
+.list-unstyled.availability-msg li {
+    background: transparent !important;
+}
+.list-unstyled.availability-msg li:last-child {
+    padding-bottom: 0;
+}
+
+.product-detail .product-name {
+    @include media-breakpoint-down(sm) {
+        font-size: 16px;
+    }
+}
+
+.attributes.px-0.text-center {
+    @include media-breakpoint-down(sm) {
+        margin-top: 0;
+    }
 }

@@ -272,7 +272,6 @@ module.exports = function () {
         sessionStorage.setItem("selectedSubLinkId", $(this).attr("id"));
     });
     // script for selected header link 
-
     $(".mobile-menu-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
     });

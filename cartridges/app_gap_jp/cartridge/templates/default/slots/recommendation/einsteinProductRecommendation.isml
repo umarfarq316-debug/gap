@@ -11,7 +11,7 @@
             <div class="row">
                 <div class="col-12 col-md-12 col-lg-12 value content">
                     <div class="row product-grid recommendation-grid">
-                        <isloop items="${slotcontent.content}" var="product">
+                        <isloop items="${refinedProducts}" var="product">
                             <isobject object="${product}" view="recommendation">
                                 <isinclude url="${URLUtils.url("PageDesigner-CommerceAssets_ProductTile", "pview", "tile", "productID", product.ID)}" />
                             </isobject>
