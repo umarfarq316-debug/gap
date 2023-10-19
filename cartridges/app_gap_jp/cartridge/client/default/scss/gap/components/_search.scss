@@ -36,22 +36,25 @@
 
 .search-filter-section {
     @include media-breakpoint-down(lg) {
-        background-color: white;
-.search-results-top.fixed {
-    .search-applied-container {
-        position: fixed;
-        width: 100%;
-        z-index: 4;
-        left: 0;
-        right: 0;
+        background-color: $white;
+        .search-results-top.fixed {
+            .search-applied-container {
+                position: fixed;
+                width: 100%;
+                z-index: 4;
+                left: 0;
+                right: 0;
 
-        @include media-breakpoint-up(lg) {
-            padding: 8px 0;
+                @include media-breakpoint-up(lg) {
+                    padding: 8px 0;
+                }
+
+                .sort-by-section .sort-container {
+                    background-color: #ffffff;
+                }
+            }
         }
 
-        .sort-by-section .sort-container {
-            background-color: #ffffff;
-        }
     }
 
     @include media-breakpoint-up(lg) {
