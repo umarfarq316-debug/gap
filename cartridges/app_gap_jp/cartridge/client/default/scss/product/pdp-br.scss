@@ -662,7 +662,8 @@
         background: transparent !important;
     }
     .form-group .custom-select.svg-bg-icon-arrow-down {
-        background-size: 1.2rem;
+        background-size: 1rem;
+        background-position: 80%;
     }
     .tab-pane.fade { 
         @include media-breakpoint-up(md) { 
@@ -774,6 +775,34 @@
                 left: 10px;
             }
         } 
+    }
+    .sticky-bottom {
+        .prices-add-to-cart-actions {
+            @include media-breakpoint-down(md) {
+                z-index: 3; 
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                border: 12px solid;
+                border-right: 16px solid;
+                border-left: 16px solid;
+                .add-to-wishlist-icon {
+                    display: none;
+                }
+            } 
+            .form-group .custom-select.svg-bg-icon-arrow-down {
+                background-image: url("../../images/icon-arrow-down-beige.svg");
+            }
+            #quantity-1 {
+                background-color: $black !important;
+                color: $light-gray !important;
+            }
+            .add-to-cart {
+                background-color: $light-gray;
+                color: $black;
+                border-left: 0;
+            }
+        }
     }
 }
 
