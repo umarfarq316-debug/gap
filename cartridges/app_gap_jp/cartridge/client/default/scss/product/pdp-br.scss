@@ -535,6 +535,8 @@
         border: 0;
         border-bottom: 2px solid black !important;
         border-radius: 0;
+        min-width: 40px;
+        height: 40px;
     }
     .attribute-selector-button.unselectable, .attribute-selector-button.not-available {
         color: black !important;
@@ -590,6 +592,8 @@
         background: transparent;
         color: black;
         border: 0 !important;
+        min-width: 40px;
+        height: 40px;
     }
     .swatch-circle.swatch-value, .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border-radius: 0 !important;
@@ -819,7 +823,7 @@
 .product-detail .product-name {
     @include media-breakpoint-down(sm) {
         font-size: 16px;
-        margin-top: 30px;
+        margin-top: 6px;
     }
 }
 
