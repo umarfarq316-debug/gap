@@ -60,21 +60,12 @@ module.exports = function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        if ($("header.br").length) {
-            stickyPosition = $("header").height();
-            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-                $("header").addClass("fixed");
-            } else {
-                $("header").removeClass("fixed");
-                $("header").css("height", "auto");
-            }
+         
+        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+            $("header").addClass("fixed");
         } else {
-            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-                $("header").addClass("fixed");
-            } else {
-                $("header").removeClass("fixed");
-                $("header").css("height", "auto");
-            }
+            $("header").removeClass("fixed");
+            $("header").css("height", "auto");
         }
         
         lastScrollTop = position;
