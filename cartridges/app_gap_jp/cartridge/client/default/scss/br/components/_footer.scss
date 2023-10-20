@@ -304,10 +304,10 @@ footer {
 
     .footer-company-info.footer-wrapper {
         padding-bottom: rem-calc(64);
+        margin-bottom: 0;
 
         @include media-breakpoint-down(lg) {
             padding: rem-calc(10 24 32);
-            margin-bottom: rem-calc(25);
         }
     }
 }
