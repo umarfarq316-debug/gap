@@ -1,11 +1,12 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <!--- Close button --->
 <div class="filter-header">
-    <div class="header-bar d-lg-none">
-        <div class="d-lg-none result-count">
+    <div class="header-bar ${IsGAPBrand ? 'd-lg-none' : 'd-flex justify-content-between'}">
+        <div class="${IsGAPBrand ? 'd-lg-none' : ''} result-count">
             <isprint value="${Resource.msg('button.filter', 'search', null)}" encoding="on" />
         </div>
-        <button class="close overlay-close-button">
+        <button class="close overlay-close-button d-flex">
             <isinlinesvg svg_src="icon-close svg-bg-icon-close" svg_width="20" />
         </button>
     </div>
@@ -13,8 +14,10 @@
 
 <div>
     <div class="d-lg-none">
-        <div class="mobile-applied-filter-chips d-lg-none"></div>
-        <isinclude template="search/components/resetLink" />
+        <isif condition="${IsGAPBrand}">
+            <div class="mobile-applied-filter-chips d-lg-none"></div>
+            <isinclude template="search/components/resetLink" />
+        </isif>
     </div>
     <div class="refinements">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
@@ -68,7 +71,12 @@
             </div>
         <iselse>
             <div class="apply-filter bg-transparent">
-                <button class="apply-filter-buttons close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif>>
+                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                    <div class="applied-filter-chips d-lg-flex align-items-center flex-fill mb-2">
+                        <isinclude template="search/appliedFilterChips" />
+                    </div>
+                </isif>
+                <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif>>
                     <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
                 </button>
             </div>

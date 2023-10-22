@@ -45,28 +45,6 @@
                                     </div>
                                 </isif>
                             </div>
-                            <isif condition="${!IsGAPBrand}">
-                                <div class="search-applied-container d-flex mb-lg-2">
-                                    <isif condition="${pdict.productSearch.productIds.length > 0}">
-                                        <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
-                                            <isinclude template="search/appliedFilterChips" />
-                                        </div>
-                                    </isif>
-                                    <div class="d-flex search-filter-section">
-                                        <div class="col-6 d-lg-none filter-button px-0">
-                                            <button type="button" class="btn btn-primary filter-results col-12">
-                                                <isinlinesvg svg_src="icon-sliders" svg_width="24" />
-                                                ${Resource.msg('button.filter', 'search', null)}
-                                            </button>
-                                        </div>
-                                        <div class="col-6 col-lg-12 px-0 sort-by-section">
-                                            <div class="sort-container position-relative">
-                                                <isinclude template="search/sortOrderMenu" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </isif>
                         </isif>
 
                         <!--- Refinements reset link --->
@@ -75,7 +53,7 @@
                         </div>
                     </div>
 
-                    <isif condition="${IsGAPBrand && pdict.productSearch.productIds.length > 0}">
+                    <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <div class="search-applied-container d-flex mb-lg-2">
                             <isif condition="${pdict.productSearch.productIds.length > 0}">
                                 <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
@@ -231,28 +209,6 @@
                                     </div>
                                 </isif>
                             </div>
-                            <div class="search-applied-container d-flex mb-lg-2">
-                                <isif condition="${pdict.productSearch.productIds.length > 0}">
-                                    <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
-                                        <isinclude template="search/appliedFilterChips" />
-                                    </div>
-                                </isif>
-                                <div class="d-flex search-filter-section">
-                                    <div class="col-6 d-lg-none filter-button px-0">
-                                        <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
-                                        <button type="button" class="btn btn-primary filter-results filters-results-br col-12">
-                                            <isinlinesvg svg_src="icon-sliders" svg_width="24" />
-                                            ${Resource.msg('button.filter', 'search', null)}
-                                            ${selectedFilters.length > 0 ? '(' + selectedFilters.length + ')' : ''}
-                                        </button>
-                                    </div>
-                                    <div class="col-6 col-lg-12 px-0 sort-by-section">
-                                        <div class="sort-container position-relative">
-                                            <isinclude template="search/sortOrderMenu" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </isif>
 
                         <!--- Refinements reset link --->
@@ -261,6 +217,31 @@
                         </div>
                     </div>
 
+                    <isif condition="${pdict.productSearch.productIds.length > 0}">
+                        <div class="search-applied-container d-flex mb-lg-2">
+                            <isif condition="${pdict.productSearch.productIds.length > 0}">
+                                <div class="applied-filter-chips d-lg-flex align-items-center flex-fill ms-0">
+                                    <isinclude template="search/appliedFilterChips" />
+                                </div>
+                            </isif>
+                            <div class="d-flex search-filter-section">
+                                <div class="col-6 filter-button px-0">
+                                    <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
+                                    <button type="button" class="btn btn-primary filter-results col-12">
+                                        <isinlinesvg svg_src="icon-sliders" svg_width="24" />
+                                        ${Resource.msg('button.filter', 'search', null)}
+                                        ${selectedFilters.length > 0 ? '(' + selectedFilters.length + ')' : ''}
+                                    </button>
+                                </div>
+                                <div class="col-6 col-lg-12 px-0 sort-by-section">
+                                    <div class="sort-container position-relative">
+                                        <isinclude template="search/sortOrderMenu" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+
                     <div class="no-result-clear-filter">
                         <isinclude template="search/components/resetLink" />
                     </div>
@@ -268,23 +249,7 @@
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <iscomment>  Refinement bar  </iscomment>
                         <div class="row g-0">
-                            <div class="refinement-bar col-lg-3 d-lg-none">
-                                <div class="d-none d-lg-block">
-                                    <isinclude template="search/components/resetLink" />
-                                    <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                        <div class="matching-result-count">
-                                            <span class="search-matching-results">
-                                                <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
-                                            </span>
-                                        </div>
-                                    <iselse>
-                                        <div class="matching-result-count">
-                                            <span class="search-matching-results">
-                                                <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
-                                            </span>
-                                        </div>
-                                    </isif>
-                                </div>
+                            <div class="refinement-bar col-lg-3">
                                 <isinclude url="${pdict.refineurl}"/>
                             </div>
                             <div class="col-sm-12 product-list-section">
