@@ -133,6 +133,13 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     }
     var cid = brandHelper.getContentId("contact-us-section");
 
+    if (!empty(session.custom.login_url)) {
+        var redirect_url = session.custom.login_url;
+        delete session.custom.login_url;
+        res.redirect(redirect_url);
+        return next();
+    }
+
     if (session.custom.addToWhishList == true) {
         var redirPid = session.custom.pid;
         delete session.custom.redirCgid;
