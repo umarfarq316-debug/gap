@@ -59,12 +59,15 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var ProductSearch = require("*/cartridge/models/search/productSearch"); //product Search instance
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var subCategories = apiProductSearch.category.getOnlineSubCategories().toArray();
+    var mainCategory = apiProductSearch.category;
+    var showOOSProduct = mainCategory.custom.showOOSProduct; 
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
     subCategories.forEach(function (subCategory) {
         var apiSubCategoryProductSearch = new ProductSearchModel();
         var params = { cgid:subCategory.ID};
+        params.showOOSProduct = showOOSProduct;
         if (req.querystring) {
             Object.keys(req.querystring).forEach(function (key) {
                 if (key === "cgid") {
@@ -119,9 +122,13 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
 
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
-    if (selectedCategory && selectedCategory.custom && selectedCategory.custom.showOOSProduct === true) {
-        apiProductSearch.setOrderableProductsOnly(false);
-    } else {
+    var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
+    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) ? parentCat.custom.showOOSProduct : selectedCate);
+    if (!empty(params.q)) {
+        showOOSProduct = true;
+    }
+    if (!showOOSProduct) {
         apiProductSearch.setOrderableProductsOnly(true);
     }
     var defaultSortingRule = selectedCategory && selectedCategory.defaultSortingRule ? selectedCategory.defaultSortingRule: null;
@@ -150,9 +157,13 @@ function setupSearch(apiProductSearch, params, httpParameterMap) {
 
     var sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
-    if (selectedCategory && selectedCategory.custom && selectedCategory.custom.showOOSProduct === true) {
-        apiProductSearch.setOrderableProductsOnly(false);
-    } else {
+    var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
+    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) ? parentCat.custom.showOOSProduct : selectedCate);
+    if (!empty(params.q)) {
+        showOOSProduct = true;
+    }
+    if (!showOOSProduct) {
         apiProductSearch.setOrderableProductsOnly(true);
     }
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
@@ -186,11 +197,6 @@ function setupSortingRule(apiProductSearch, params, httpParameterMap) {
         sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
     }
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
-    if (selectedCategory && selectedCategory.custom && selectedCategory.custom.showOOSProduct === true) {
-        apiProductSearch.setOrderableProductsOnly(false);
-    } else {
-        apiProductSearch.setOrderableProductsOnly(true);
-    }
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
 
     searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);

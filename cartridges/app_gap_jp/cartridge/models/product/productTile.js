@@ -14,11 +14,14 @@ var promotionCache = require("*/cartridge/scripts/util/promotionCache");
  */
 module.exports = function productTile(product, apiProduct, productType) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var productSearchHit = productHelper.getProductSearchHit(apiProduct);
+    var isPrice = (apiProduct && apiProduct.priceModel.maxPrice.value > 0 && apiProduct.priceModel.minPrice.value > 0);
+    if (isPrice) {
+        var productSearchHit = productHelper.getProductSearchHit(apiProduct);
+    }
     decorators.base(product, apiProduct, productType);
     if (productSearchHit) {
         decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);  
-    } else {
+    } else if ((isPrice)) {
         decorators.price(product, apiProduct, promotionCache.promotions);
     }
     decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "single" });
