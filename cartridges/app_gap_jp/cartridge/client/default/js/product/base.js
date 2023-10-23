@@ -1025,11 +1025,11 @@ module.exports = {
                             ]
                         });
                         $slider.slick("refresh");
-                        $(".cart-and-ipay").removeClass("sticky-bottom");
+                        $(".prices-add-to-cart-actions").removeClass("sticky-bottom");
                     });    
                     $("#addToCartSuccess").on("hidden.bs.modal", function () {
                         $(".recom-return-back").append(recom_slider_content);
-                        $(".cart-and-ipay").addClass("sticky-bottom");
+                        $(".prices-add-to-cart-actions").addClass("sticky-bottom");
                     });         
                 }
             }    

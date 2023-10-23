@@ -3,6 +3,7 @@
         color: $white;
 
         .navbar-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
             border: 0;
             position: absolute;
             left: 0;
@@ -50,7 +51,7 @@
         .main-nav-link {
             .nav-link {
                 @include media-breakpoint-up(lg) {
-                    color: $white;
+                    color: $white !important;
                 }
             }
         }
@@ -111,23 +112,23 @@
 }
 
 header:not(.sidebarHeader) { // stylelint-disable-line
-    color: $white;
+    color: $black;
 
     a {
         color: inherit;
     }
 
     .navbar-header {
-        background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
+        background-color: $light-gray;
         transition: all 0.2s ease 0s;
         
         .header-logo {
             img.light {
-                display: block;
+                display: none;
             }
 
             img.dark {
-                display: none;
+                display: block;
             }
         }
 
@@ -147,8 +148,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
                 .nav-link {
                     @include media-breakpoint-up(lg) {
-                        color: $white;
+                        color: $black;
                         padding: 0;
+                        &.selected {
+                            color: #929292;
+                        }
                     }
                 }
             }
@@ -165,19 +169,20 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
         .site-search {
             input {
-                color: $white;
+                color: $black;
                 border-bottom: rem-calc(1) solid $lavender-gray;
+
             }
         }
 
         .minicart {
-            color: $white;
+            color: $black;
         }
 
         .wishlist-link {
             .svg-icon-heart {
                 path {
-                    stroke: $white;
+                    stroke: $black;
                 }
             }
         }
@@ -199,7 +204,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 .main-nav-link {
                     .nav-link {
                         @include media-breakpoint-up(lg) {
-                            color: $black;
+                            color: $black !important;
                             &.selected {
                                 color: #929292;
                             }
@@ -249,6 +254,46 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             top: 0;
             width: 100%;
             z-index: 9;
+
+            .header-logo {
+                img.light {
+                    display: block;
+                }
+
+                img.dark {
+                    display: none;
+                }
+            }
+
+            .main-menu {
+                .main-nav-link {
+                    .nav-link {
+                        @include media-breakpoint-up(lg) {
+                            color: $white;
+                            &.selected {
+                                color: #929292;
+                            }
+                        }
+                    }
+                }
+            }
+            .site-search {
+                input {
+                    color: $white;
+                }
+            }
+
+            .minicart {
+                color: $white;
+            }
+
+            .wishlist-link {
+                .svg-icon-heart {
+                    path {
+                        stroke: $white;
+                    }
+                }
+            }
 
             &:hover {
                 background: $light-gray;
@@ -334,85 +379,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
-.PDP-page {
-    header {
-        color: $black;
-        a {
-            color: inherit;
-        }
-        .navbar-header{
-            background: $light-gray;
-            .header-logo {
-                img.light {
-                    display: none;
-                }
-    
-                img.dark {
-                    display: block;
-                }
-            }
-    
-            .main-menu {
-                .main-nav-link {
-                    .nav-link {
-                        @include media-breakpoint-up(lg) {
-                            color: $black;
-                        }
-                    }
-                }
-            }
-            .site-search {
-                input {
-                    color: $black;
-                }
-            }
-
-            .minicart {
-                color: $black;
-            }
-
-            .wishlist-link {
-                .svg-icon-heart {
-                    path {
-                        stroke: $black;
-                    }
-                }
-            }
-            
-        }
-        &.fixed {
-            .header-logo {
-                img.light {
-                    display: block;
-                }
-    
-                img.dark {
-                    display: none;
-                }
-            }
-    
-            .main-menu {
-                .main-nav-link {
-                    .nav-link {
-                        @include media-breakpoint-up(lg) {
-                            color: $white;
-                            &.selected {
-                                color: #929292;
-                            }
-                        }
-                    }
-                }
-            }
-            .site-search {
-                input {
-                    color: $white;
-                }
-            }
-
-            .minicart {
-                color: $white;
-            }
-
+.homepage-br , .categoryLandingPage, .ebb-slot-page{
+    header:not(.sidebarHeader) { 
+        .navbar-header  {
             .wishlist-link {
                 .svg-icon-heart {
                     path {
@@ -420,9 +389,19 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     }
                 }
             }
+            &:hover{
+                .wishlist-link {
+                    .svg-icon-heart {
+                        path {
+                            stroke: $black;
+                        }
+                    }
+                }
+            }
         }
     }
 }
+
 
 .page[data-action="Search-Show"],
 .page[data-action="Product-Show"],

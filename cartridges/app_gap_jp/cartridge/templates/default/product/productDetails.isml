@@ -16,6 +16,8 @@
             type: "Product",
             ns: "product"
         };
+        var colorDetails = require("dw/catalog/ProductMgr").getProduct(pdict.product.id);
+        var styleId = colorDetails.masterProduct.ID;
     </isscript>
 
     <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page" />
@@ -94,7 +96,7 @@
                                     </div>
                                 </isloop>
                                 <isif condition="${tfConfiguration && tfConfiguration.enable}">
-                                    <div class="tfc-fitrec-product" data-styleid="${product.id}" data-locale="ja_JP">
+                                    <div class="tfc-fitrec-product" data-styleid="${styleId}" data-locale="ja_JP">
                                     </div>
                                 </isif>
 
@@ -153,10 +155,14 @@
                     <isinclude template="gaiax/gaiax"/>
                 </isif>
 
-                <!-- BlogLink Related Articles - GAP -->
+                <!-- BlogLink Articles -->
                 <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('BlogLinkEnableProduct')}">
                     <div class="blog-article-container">
+                        <isif condition="${brandHelper.isGAPBrand()}">
                             <isslot id="blog-aricles-pdp-gap" context="global" description="Blog Articles for GAP PDP" context-object="${pdict.product.raw}" />
+                        <iselse/>
+                            <isslot id="blog-aricles-pdp-br" context="global" description="Blog Articles for for BR PDP" context-object="${pdict.product.raw}" />
+                        </isif>
                     </div>
                 </isif>
 
@@ -253,6 +259,10 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
+                                <isif condition="${tfConfiguration && tfConfiguration.enable}">
+                                    <div class="tfc-fitrec-product" data-styleid="${styleId}" data-locale="ja_JP">
+                                    </div>
+                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
@@ -266,17 +276,19 @@
                                     <isinclude template="product/components/productAvailability" />
                                 </div>
 
-                                <div class="${brandHelper.isGAPBrand() ? 'd-none' : ''}">
-                                    <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
-                                        <isinclude template="product/components/productAvailability" />
-                                    </div>
-                                    <div class="prices-add-to-cart-actions mb-3">
-                                        <div class="simple-quantity form-group mt-0">
-                                            <isinclude template="product/components/quantity" />
+                                <div class="br-pdp ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                                    <div class="quantity-cart-btn"> 
+                                        <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
+                                            <isinclude template="product/components/productAvailability" />
                                         </div>
-                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
-                                        <isinclude template="product/components/addToCartProduct" />
-                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+                                        <div class="prices-add-to-cart-actions">
+                                            <div class="simple-quantity form-group mt-0">
+                                                <isinclude template="product/components/quantity" />
+                                            </div>
+                                            <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                            <isinclude template="product/components/addToCartProduct" />
+                                            <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+                                        </div>
                                     </div>
                                 </div>
 
