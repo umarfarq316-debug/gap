@@ -337,12 +337,6 @@
     }
 }
 
-.applied-filters-container {
-    @include media-breakpoint-up(lg) {
-        order: 1;
-    }
-}
-
 .applied-filters-container .selected-refinement,
 .refinement-bar .selected-refinement {
     border: none;
