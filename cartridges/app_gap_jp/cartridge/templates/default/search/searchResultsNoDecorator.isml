@@ -218,8 +218,9 @@
                     </div>
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
-                        <div class="search-applied-container d-flex mb-lg-2">
-                            <isif condition="${pdict.productSearch.productIds.length > 0}">
+                        <isset name="refinementsApplied" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
+                        <div class="search-applied-container d-flex mb-lg-2 ${refinementsApplied.length > 0 ? 'mb-2' : ''}">
+                            <isif condition="${refinementsApplied.length > 0}">
                                 <div class="applied-filter-chips d-lg-flex align-items-center flex-fill ms-0">
                                     <isinclude template="search/appliedFilterChips" />
                                 </div>

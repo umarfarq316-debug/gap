@@ -173,7 +173,7 @@
         height: fit-content;
         display: flex;
         justify-content: space-between;
-        align-items: inherit;
+        align-items: flex-start;
     
         .position-relative,
         .down-arrow,
@@ -356,13 +356,12 @@
     z-index: 1;
 
     @include media-breakpoint-down(lg) {
-        padding-top: 4px;
         gap: 4px;
     }
 
     .applied-filter-chips {
         @include media-breakpoint-down(lg) {
-            margin: 0;
+            margin: 4px 0 0;
             padding: 0;
             order: 1;
         }
@@ -474,4 +473,5 @@
 .refinements .active .title .up-arrow,
 .refinements .title .down-arrow {
     bottom: 0;
+    top: 8px;
 }
