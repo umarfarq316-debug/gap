@@ -6,7 +6,7 @@
     }
 
     span {
-        color: $ivory;
+        color: $black;
     }
 }
 
@@ -130,7 +130,11 @@
             text-transform: uppercase;
             text-align: center;
             letter-spacing: 0.2rem;
-            padding: rem-calc(32) 0; 
+            padding: rem-calc(32) 0;
+
+            @include media-breakpoint-down(md) {
+                padding: rem-calc(16) 0;
+            }
         }
 
         .marketing-banner,
@@ -276,8 +280,13 @@
             margin: 0;
         }
     }
+    .modal-header,
     .modal-body {
         background-color: $light-gray;
+    }
+
+    .modal-body {
+        padding-top: 0;
     }
 }
 .add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
@@ -375,6 +384,14 @@
                 .sales {
                     font-weight: 400;
                     font-family: "Lynstone-regular";
+
+                    @include media-breakpoint-down(md) {
+                        font-size: rem-calc(12);
+                    }
+                    
+                    .price-value {
+                        color: $white;
+                    }
                 }
                 .strike-through ,  del{
                     color: $white;
@@ -403,6 +420,7 @@
             color: $white !important;
             .marketing-flag {
                 color: $white !important;
+                font-weight: 400;
             }
         }
         .image-container .quickview {
@@ -454,6 +472,16 @@
     &.container {
         .row {
             --bs-gutter-x:0;
+        }
+    }
+
+    .breadcrumbs {
+        .breadcrumbs-item {
+            color: $charcoal-gray;
+        }
+
+        .breadcrumbs-title {
+            color: $black;
         }
     }
 }
