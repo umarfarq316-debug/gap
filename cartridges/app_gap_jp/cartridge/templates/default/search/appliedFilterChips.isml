@@ -9,7 +9,11 @@
                             <isprint value="${filter.displayValue}" encoding="off" />
                         </span>
                         <span class="close">
-                            <isinlinesvg svg_src="icon-close" svg_width="20" />
+                            <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                                <i class="svg-icon svg-bg-icon-close"></i>
+                            <iselse>
+                                <isinlinesvg svg_src="icon-close" svg_width="20" />
+                            </isif>
                         </span>
                     </div>
                 </isif>
