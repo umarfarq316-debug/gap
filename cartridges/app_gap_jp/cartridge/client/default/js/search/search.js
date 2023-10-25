@@ -684,6 +684,7 @@ $(document).ready(function () {
             $(".top-category-content").addClass("ebb-slot-page");
         }
 
+        var lastScrollTopSearchBr = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
             var navBarOuterHeight = $(".navbar-header").outerHeight();
@@ -691,10 +692,17 @@ $(document).ready(function () {
             var searchAppliedContainer = $(".search-applied-container");
     
             if (position > searchResultsTopContainer) {
-                searchAppliedContainer.css("top", navBarOuterHeight).addClass("sticky");
+                searchAppliedContainer.addClass("sticky");
+                if (position < lastScrollTopSearchBr) {
+                    searchAppliedContainer.css("top", navBarOuterHeight);
+                } else {
+                    searchAppliedContainer.css("top", 0);
+                }
             } else {
                 searchAppliedContainer.css("top", 0).removeClass("sticky");
             }
+
+            lastScrollTopSearchBr = position;
         });
     } else {
         var lastScrollTopSearch = 0;

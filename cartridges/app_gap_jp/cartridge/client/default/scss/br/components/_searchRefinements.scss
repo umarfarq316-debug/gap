@@ -327,6 +327,10 @@
             background-color: rgba(0, 0, 0, 0.6);
             color: white;
         }
+
+        .close .svg-icon path {
+            stroke: #FFFFFF;
+        }
     }
 }
 
@@ -334,6 +338,12 @@
     .reset {
         line-height: normal;
         padding: 0;
+    }
+}
+
+.applied-filters-container {
+    @include media-breakpoint-up(lg) {
+        order: 1;
     }
 }
 
@@ -351,5 +361,12 @@
 .search-applied-container .applied-filters-chips {
     @include media-breakpoint-down(lg) {
         padding-left: 16px;
+    }
+}
+
+.applied-filter-chips {
+    .close .svg-icon {
+        width: 0.9rem;
+        height: 0.9rem;
     }
 }

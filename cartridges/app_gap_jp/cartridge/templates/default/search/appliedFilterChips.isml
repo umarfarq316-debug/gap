@@ -9,7 +9,7 @@
                             <isprint value="${filter.displayValue}" encoding="off" />
                         </span>
                         <span class="close">
-                            <i class='svg-icon svg-bg-icon-close'></i>
+                            <isinlinesvg svg_src="icon-close" svg_width="20" />
                         </span>
                     </div>
                 </isif>
