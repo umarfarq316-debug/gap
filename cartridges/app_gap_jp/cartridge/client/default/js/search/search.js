@@ -557,6 +557,10 @@ Object.assign(search, {
                     lazyInstance.update();
                     $(document).trigger("refresh:wishlistIcon");
                     removeEmptySizeFilters();
+                    if ($("header.br").length) {
+                        var inputFields = require("../components/inputFields");
+                        inputFields.customSelect();
+                    }
 
                     $.spinner().stop();
                 },
@@ -671,20 +675,6 @@ $(document).ready(function () {
 
     // BR stick filter
     if ($("header.br").length) {
-        var stickyDiv = $(".search-applied-container");
-        var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        var headerHeight = $(".navbar-header").height();
-        $(window).scroll(function () {
-            var scroll = $(window).scrollTop();
-
-            if (scroll >= stickyPosition) {
-                stickyDiv.addClass("sticky-filter");
-                stickyDiv.css({ top: headerHeight + 24 });
-            } else {
-                stickyDiv.removeClass("sticky-filter");
-            }
-        });
-
         var $topCategoryContent = $(".top-category-content");
         if (
             $topCategoryContent.find(".content-asset-slot").length > 0 ||
@@ -693,6 +683,27 @@ $(document).ready(function () {
             $(".page").addClass("ebb-slot-page");
             $(".top-category-content").addClass("ebb-slot-page");
         }
+
+        var lastScrollTopSearchBr = 0;
+        $(window).on("scroll", function () {
+            var position = $(window).scrollTop();
+            var navBarOuterHeight = $(".navbar-header").outerHeight();
+            var searchResultsTopContainer = $("header").height() - navBarOuterHeight;
+            var searchAppliedContainer = $(".search-applied-container");
+    
+            if (position > searchResultsTopContainer) {
+                searchAppliedContainer.addClass("sticky");
+                if (position < lastScrollTopSearchBr) {
+                    searchAppliedContainer.css("top", navBarOuterHeight);
+                } else {
+                    searchAppliedContainer.css("top", 0);
+                }
+            } else {
+                searchAppliedContainer.css("top", 0).removeClass("sticky");
+            }
+
+            lastScrollTopSearchBr = position;
+        });
     } else {
         var lastScrollTopSearch = 0;
         $(window).on("scroll", function () {
@@ -704,7 +715,6 @@ $(document).ready(function () {
             if (position > searchResultsTopContainer.offset().top) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
-    
                 searchAppliedContainer.addClass("py-lg-1");
 
                 if (position < lastScrollTopSearch) {
