@@ -160,10 +160,17 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 color: $black;
                 font-family: 'Lynstone';
                 &:hover {
-                    color: $grey5 ;
+                    color: $grey5;
+                    text-decoration: none;
+                }
+                &.non-clickable-category {
+                    &:hover {
+                        color: $black ;
+                        text-decoration: none;
+                    }
                 }
                 @include media-breakpoint-up(md) {
-                    border-bottom: 1px solid #929292;
+                    border-bottom: 0.5px solid #929292;
                 }
             }
         }

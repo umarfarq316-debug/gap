@@ -50,6 +50,9 @@
                 &.selected {
                     color: #929292 !important;
                 }
+                &:hover {
+                    text-decoration: underline;
+                }
             }
         }
     }
@@ -240,6 +243,30 @@
     }
 }
 
+@include media-breakpoint-down(md) {
+    .dropdown-item.logo-item {
+        box-shadow: none !important;
+    }
+    .multilevel-dropdown {
+        .dropdown-item,
+        .nav-item {
+            box-shadow: none;
+        }
+    }
+    .main-menu .main-nav-link .nav-link {
+        color: $black;
+    }
+    .menu-toggleable-left .menu-group {
+        overflow: hidden;
+    }
+    .static-links .dropdown-item .dropdown-link, .static-links .dropdown-item .nav-link, .static-links .nav-item .dropdown-link, .static-links .nav-item .nav-link {
+        color: #666;
+    }
+    .menu-toggleable-left .bg-inverse , .bg-color-smoke-white {
+        background: #E9E8E3 !important;
+    }
+}
+
 @include media-breakpoint-up(lg) {
     .main-menu-container {
         .dropdown-menu.show {
@@ -259,3 +286,4 @@
         }
     }
 }
+

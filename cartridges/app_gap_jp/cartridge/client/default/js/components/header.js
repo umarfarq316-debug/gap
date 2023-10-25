@@ -60,7 +60,9 @@ module.exports = function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-         
+        if ($("header.br").length) {
+            stickyPosition = $("header").height();
+        }
         if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
             $("header").addClass("fixed");
         } else {
