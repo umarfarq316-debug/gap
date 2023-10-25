@@ -125,9 +125,7 @@
 }
 
 .search-filter-section {
-    @include media-breakpoint-down(lg) {
-        margin-left: auto;
-    }
+    margin-left: auto;
 
     .filter-button,
     .sort-by-section {
@@ -457,6 +455,13 @@
         border: 1px solid #ccc;
         padding: 4px;
         margin: 0;
+        width: fit-content;
+    }
+
+    .color-selected {
+        border-radius: 0;
+        border-color: #000;
+        border-width: 2px;
     }
 
     .swatch-circle {
