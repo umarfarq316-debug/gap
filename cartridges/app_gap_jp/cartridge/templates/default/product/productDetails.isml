@@ -272,7 +272,7 @@
                                     </div>
                                 </isif>
 
-                                <div class="availability-message-container ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                                <div class="availability-message-container d-none">
                                     <isinclude template="product/components/productAvailability" />
                                 </div>
 
