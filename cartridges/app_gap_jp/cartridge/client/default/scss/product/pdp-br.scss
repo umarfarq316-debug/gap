@@ -852,7 +852,7 @@
 .product-detail .product-name {
     @include media-breakpoint-down(sm) {
         font-size: 16px;
-        margin-top: 6px;
+        margin-top: 8px;
     }
 }
 
@@ -886,4 +886,32 @@
     @include media-breakpoint-down(sm) {
         box-shadow: inset 0 -0.1rem 0 #ccc;
     }
+}
+
+.brPDP .product-name {
+    color: #000;
+}
+.product-detail .prices-add-to-cart-actions .add-to-cart {
+    background-color: #000 !important;
+}
+.brPDP .list-unstyled.availability-msg li {
+    padding: 8px !important;
+    height: 32px !important;
+}
+.brPDP .marketing-flag.flag-no-borders {
+    margin-top: 8px !important;
+}
+.pdp-attributes-section li {
+    color: #000;
+}
+.product-detail .tfc-fitrec-product {
+    min-height: 0;
+}
+#myTab li {
+    width: 33%;
+    justify-content: center;
+    display: flex;
+}
+.brPDP .pricing-rating-container {
+    border-bottom: 0 !important;
 }
