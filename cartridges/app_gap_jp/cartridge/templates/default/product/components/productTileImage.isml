@@ -38,7 +38,7 @@
                 <isif condition="${IsGAPBrand}">
                     <img src="${URLUtils.staticURL('/images/Gap_quickaddtocart.svg')}" class="dark" alt="cart icon" />
                 <iselse>
-                    <img src="${URLUtils.staticURL('/images/BR_add_to_bag.svg')}" class="dark" alt="cart icon" />
+                    <img src="${URLUtils.staticURL('/images/BR_add_to_bag.svg')}" class="dark br-plus-icon" alt="cart icon" />
                 </isif>
             </span>
         </div>

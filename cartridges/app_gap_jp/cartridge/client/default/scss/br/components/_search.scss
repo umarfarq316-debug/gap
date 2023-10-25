@@ -406,7 +406,23 @@
             }
         }
         .image-container .quickview {
+            @include media-breakpoint-down(md) {
+                top: 0;
+                right: 0;
+                width: rem-calc(48);
+                height: rem-calc(48);
+                padding: rem-calc(8);
+                text-align: right;
+            }
+
             z-index: 3;
+        }
+
+        .br-plus-icon {
+            @include media-breakpoint-down(md) {
+                width: rem-calc(20);
+                height: rem-calc(20);
+            }
         }
     }
 }

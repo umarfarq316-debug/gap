@@ -354,6 +354,10 @@
 .search-applied-container {
     position: sticky;
     z-index: 1;
+    
+    @include media-breakpoint-down(md) {
+        gap: 0;
+    }
 
     @include media-breakpoint-down(lg) {
         gap: 4px;

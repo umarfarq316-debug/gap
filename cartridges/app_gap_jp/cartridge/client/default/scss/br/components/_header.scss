@@ -177,8 +177,6 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .site-search {
             input {
                 color: $black;
-                border-bottom: rem-calc(1) solid $lavender-gray;
-
             }
         }
 
@@ -219,13 +217,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                         }
                     }
                 }
+            }
 
-                .site-search {
-                    input {
-                        color: $black;
-                        border-bottom: rem-calc(1) solid $lavender-gray;
-    
-                    }
+            .site-search {
+                input {
+                    color: $black;
                 }
 
                 .minicart {
@@ -555,7 +551,6 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .site-search {
             input {
                 color: $search-input-color;
-                border-bottom: rem-calc(1) solid $lavender-gray;
                 border-radius: 0;
                 font-size: rem-calc(14);
                 line-height: rem-calc(24);
@@ -620,10 +615,17 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 a {
                     color: $ivory;
                     letter-spacing: rem-calc(1);
-                    border-radius: rem-calc(5);
                     padding: rem-calc(13 30);
                     font-weight: 600;
                 }
+            }
+        }
+
+        .suggestions-wrapper {
+            @include media-breakpoint-up(lg) {
+                width: rem-calc(315);
+                border-top: rem-calc(1) solid $black;
+                z-index: 11;
             }
         }
     }
@@ -634,6 +636,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
             .header {
                 margin-left: rem-calc(-52);
+                color: $black;
 
                 @include media-breakpoint-down(lg) {
                     margin-left: rem-calc(-30);
@@ -648,6 +651,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .suggest-product-grid {
             .header {
                 padding-left: rem-calc(26);
+                color: $black;
 
                 @include media-breakpoint-down(lg) {
                     padding-left: rem-calc(4);
@@ -669,14 +673,14 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         div.name {
             span.svg-icon-search {
-                color: $onyx;
+                color: $black;
                 left: 0;
                 top: rem-calc(1);
             }
 
             a {
                 font-family: $font-lynstone;
-                color: $warm-gray;
+                color: $black;
                 margin-left: rem-calc(38);
 
                 @include media-breakpoint-down(lg) {
@@ -809,10 +813,16 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
 .default-suggestions {
     background-color: $light-gray;
+    top: 0;
+
+    @include media-breakpoint-up(lg) {
+        box-shadow: rem-calc(0 4 8 0) rgba(0, 0, 0, 0.10);
+    }
+
     .item {
         .row {
             a {
-                color: $warm-gray;
+                color: $black;
                 margin-bottom: rem-calc(16);
                 text-decoration: none;
             }
@@ -823,6 +833,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
             }
         }
+    }
+
+    .header {
+        margin-top: rem-calc(20);
+        color: $black;
     }
 }
 
