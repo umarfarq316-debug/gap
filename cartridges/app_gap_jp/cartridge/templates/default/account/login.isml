@@ -1,9 +1,4 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
-<isif condition="${customer.authenticated && !empty(pdict.redirectUrl)}">
-    <script>
-        window.top.location.href = "${pdict.redirectUrl}";
-    </script>
-</isif>
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");

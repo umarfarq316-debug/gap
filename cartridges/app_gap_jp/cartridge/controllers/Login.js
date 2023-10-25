@@ -91,6 +91,10 @@ server.replace(
         }
         var redirectUrl = url ? url : "";
 
+        if (!empty(redirectUrl)) {
+            session.custom.login_url = redirectUrl;
+        }
+
         var externalCRMLinks = CRMProfileHelper.getExternalLinks();
 
         res.render("/account/login", {
