@@ -160,10 +160,17 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 color: $black;
                 font-family: 'Lynstone';
                 &:hover {
-                    color: $grey5 ;
+                    color: $grey5;
+                    text-decoration: none;
+                }
+                &.non-clickable-category {
+                    &:hover {
+                        color: $black ;
+                        text-decoration: none;
+                    }
                 }
                 @include media-breakpoint-up(md) {
-                    border-bottom: 1px solid #929292;
+                    border-bottom: 0.5px solid #929292;
                 }
             }
         }
@@ -186,49 +193,50 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
             }
         }
-
-        &:hover {
-            color: $black;
-            background: $light-gray; 
-            .header-logo {
-                img.light {
-                    display: none;
+        @include media-breakpoint-up(md) {
+            &:hover {
+                color: $black;
+                background: $light-gray;
+                .header-logo {
+                    img.light {
+                        display: none;
+                    }
+        
+                    img.dark {
+                        display: block;
+                    }
                 }
-    
-                img.dark {
-                    display: block;
-                }
-            }
-    
-            .main-menu {
-                .main-nav-link {
-                    .nav-link {
-                        @include media-breakpoint-up(lg) {
-                            color: $black !important;
-                            &.selected {
-                                color: #929292;
+        
+                .main-menu {
+                    .main-nav-link {
+                        .nav-link {
+                            @include media-breakpoint-up(lg) {
+                                color: $black !important;
+                                &.selected {
+                                    color: #929292;
+                                }
                             }
                         }
                     }
                 }
-            }
 
-            .site-search {
-                input {
-                    color: $black;
-                    border-bottom: rem-calc(1) solid $lavender-gray;
- 
+                .site-search {
+                    input {
+                        color: $black;
+                        border-bottom: rem-calc(1) solid $lavender-gray;
+    
+                    }
                 }
-            }
 
-            .minicart {
-                color: $black;
-            }
+                .minicart {
+                    color: $black;
+                }
 
-            .wishlist-link {
-                .svg-icon-heart {
-                    path {
-                        stroke: $black;
+                .wishlist-link {
+                    .svg-icon-heart {
+                        path {
+                            stroke: $black;
+                        }
                     }
                 }
             }
