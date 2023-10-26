@@ -302,8 +302,7 @@
 
 .sort-by {
     border: none;
-    width: fit-content;
-
+    
     .svg-icon svg rect {
         fill: transparent;
     }
@@ -388,6 +387,7 @@
         }
 
         .sort-by {
+            width: fit-content;
             .sort-by-arrows {
                 border-color: white;
             }
