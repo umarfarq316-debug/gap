@@ -356,10 +356,8 @@
     }
 
     .product-tile {
-        .image-container a .tile-image {
-            @media screen and (max-width: 415px) {
-                height: 275px;
-            }
+        @include media-breakpoint-down (md) {
+            min-height: auto;
         }
         .tile-body {
             position: absolute;
