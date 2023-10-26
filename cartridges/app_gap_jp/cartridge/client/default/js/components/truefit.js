@@ -7,7 +7,7 @@ module.exports = { function() {
     if (isProduction == true) {
         activeInstance = "prod";
     } else {
-        activeInstance = "staging";
+        activeInstance = "prod";
     }
     if (activeBrandName == "gap") {
         TLA = "gap";
