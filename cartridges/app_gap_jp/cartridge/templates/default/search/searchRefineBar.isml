@@ -52,9 +52,7 @@
                             >
                             <h6 aria-label="${refinement.displayName}" class="refinement-name d-md-block">
                                 <isscript>
-                                    var refinementSelectedValues = refinement.values.filter(function (el) {
-                                        return el.selected;
-                                    });
+                                    var refinementSelectedValues = require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements([refinement]);
                                 </isscript>
                                 <span class="d-block">
                                     <isprint value="${refinement.displayName}" encoding="off" />
