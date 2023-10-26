@@ -19,79 +19,82 @@
                 <iscontentasset aid="${pdict.informationBannerAsset}" />
             </isif>
             <div class="row">
-                <div class="col-12 col-md-6 text-center login-frame">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>${Resource.msg('link.header.login.module', 'login', null)}</h2>
-                            <span>${Resource.msg('label.required.fields', 'forms', null)}</span>
-                        </div>
-                        <div class="card-body">
-                            <isif condition="${!empty(pdict.isCRMEnabled) && pdict.isCRMEnabled}">
-                                <div class="login-membership-account">
-                                    <iscontentasset aid="${pdict.loginMembershipContent}" />
-                                </div>
-                            </isif>
-                            <div class="login-form-nav">
-                                <isif condition="${pdict.profileDeactivated}">
-                                    <div class="remove-coupon-toast-message">
-                                        <div class='alert alert-danger add-to-basket-alert text-center' role='alert'>
-                                            ${Resource.msg('error.message.account.deactivated', 'login', null)}
-                                        </div>
+                <div class="col-lg-6 flex-column login-frame">
+                    <div class="text-center">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>${Resource.msg('link.header.login.module', 'login', null)}</h2>
+                                <span>${Resource.msg('label.required.fields', 'forms', null)}</span>
+                            </div>
+                            <div class="card-body">
+                                <isif condition="${!empty(pdict.isCRMEnabled) && pdict.isCRMEnabled}">
+                                    <div class="login-membership-account">
+                                        <iscontentasset aid="${pdict.loginMembershipContent}" />
                                     </div>
                                 </isif>
-                                <div class="tab-content">
-                                    <iframe class="d-block gap-oauth-iframe js-gap-oauth-form"
-                                        src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
-                                        title="${Resource.msg('login.iframe.title','account',null)}"
-                                        >
-                                    </iframe>
-                                    <a
-                                        id="password-reset"
-                                        class="d-inline-block password-reset"
-                                        title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
-                                        data-bs-toggle="modal"
-                                        href="${URLUtils.url('Account-PasswordResetDialogForm')}"
-                                        data-bs-target="#requestPasswordResetModal"
-                                        >
-                                        ${Resource.msg('link.login.forgotpassword', 'login', null)}
-                                    </a>
-                                    <isinclude template="account/password/requestPasswordResetModal"/>
+                                <div class="login-form-nav">
+                                    <isif condition="${pdict.profileDeactivated}">
+                                        <div class="remove-coupon-toast-message">
+                                            <div class='alert alert-danger add-to-basket-alert text-center' role='alert'>
+                                                ${Resource.msg('error.message.account.deactivated', 'login', null)}
+                                            </div>
+                                        </div>
+                                    </isif>
+                                    <div class="tab-content">
+                                        <iframe class="d-block gap-oauth-iframe js-gap-oauth-form"
+                                            src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
+                                            title="${Resource.msg('login.iframe.title','account',null)}"
+                                            >
+                                        </iframe>
+                                        <a
+                                            id="password-reset"
+                                            class="d-inline-block password-reset"
+                                            title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
+                                            data-bs-toggle="modal"
+                                            href="${URLUtils.url('Account-PasswordResetDialogForm')}"
+                                            data-bs-target="#requestPasswordResetModal"
+                                            >
+                                            ${Resource.msg('link.login.forgotpassword', 'login', null)}
+                                        </a>
+                                        <isinclude template="account/password/requestPasswordResetModal"/>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-footer d-lg-none">
-                            <div class="pb-2">
-                                <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
+                            <div class="card-footer d-lg-none">
+                                <div class="pb-2">
+                                    <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
+                                </div>
+                                <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary w-100">
+                                    <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
+                                </a>
                             </div>
-                            <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary w-100">
-                                <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
-                            </a>
+                        </div>
+                    </div>
+                    <div class="order-track">
+                        <div class="card">
+                            <isinclude template="account/components/trackOrderForm" />
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-6 d-none d-lg-block create-account-module">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>
-                                <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
-                            </h2>
-                        </div>
-                        <div class="card-body">
-                            <iscontentasset aid="create-account-benefits" />
-                            <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn w-100 mt-3">
-                                <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
-                            </a>
+                <div class="col-lg-6 d-flex flex-column create-account-module align-items-center">
+                    <div class="d-none d-lg-block w-100">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>
+                                    <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
+                                </h2>
+                            </div>
+                            <div class="card-body">
+                                <iscontentasset aid="create-account-benefits" />
+                                <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn w-100 mt-3">
+                                    <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
+                                </a>
+                            </div>
                         </div>
                     </div>
+                    <!---Membership marketing banner--->
+                    <isslot id="login-membership-marketing-banner" context="global" description="Membership Marketing Banner for Login Page" />
                 </div>
-                <div class="col-12 col-md-6 order-track">
-                    <div class="card">
-                        <isinclude template="account/components/trackOrderForm" />
-                    </div>
-                </div>
-                <!---Membership marketing banner--->
-                <isslot id="login-membership-marketing-banner" context="global" description="Membership Marketing Banner for Login Page" />
-
             </div>
         </div>
     </div>
