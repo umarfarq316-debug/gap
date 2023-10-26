@@ -244,10 +244,6 @@
     .tfc-fitrec-product {
         min-height: rem-calc(45);
         min-width: rem-calc(275);
-
-        @include media-breakpoint-up(lg) {
-            width: rem-calc(350);
-        }
     }
 
     .prices-add-to-cart-actions {
