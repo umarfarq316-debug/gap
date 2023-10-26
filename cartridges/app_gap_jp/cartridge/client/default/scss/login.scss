@@ -507,7 +507,7 @@
 
     .order-track {
         @include media-breakpoint-up(lg) {
-            padding-right: rem-calc(8);
+            padding-right: 0;
         }
         
         .card {
