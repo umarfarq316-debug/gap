@@ -229,7 +229,7 @@
                                 <div class="col-6 filter-button px-0">
                                     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
                                     <button type="button" class="btn btn-primary filter-results col-12">
-                                        <isinlinesvg svg_src="icon-sliders" svg_width="24" />
+                                        <isinlinesvg svg_src="icon-sliders" svg_width="16" />
                                         ${Resource.msg('button.filter', 'search', null)}
                                         ${selectedFilters.length > 0 ? '(' + selectedFilters.length + ')' : ''}
                                     </button>
