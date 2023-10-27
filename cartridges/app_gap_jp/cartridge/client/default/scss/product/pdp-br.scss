@@ -473,10 +473,9 @@
     }
     .add-to-wishlist-icon {
         text-align: center;
-        margin-bottom: 0;
+        margin: rem-calc(0 0 0 8);
+        margin-right: 0;
         font-family: 'Banana';
-        margin-top: 25px;
-        margin-top: 56px;
         color: var(--text-black-100, #231F20);
         font-size: 23px;
         font-style: normal;
@@ -696,6 +695,7 @@
         }
     }
     .prices-add-to-cart-actions {
+        align-items: center;
         background: transparent;
     }
     .simple-quantity .variation-attribute-label {
@@ -789,9 +789,7 @@
                 border: 12px solid;
                 border-right: 16px solid;
                 border-left: 16px solid;
-                .add-to-wishlist-icon {
-                    display: none;
-                }
+                background: $black;
             } 
             .form-group .custom-select.svg-bg-icon-arrow-down {
                 background-image: url("../../images/icon-arrow-down-beige.svg");
@@ -801,7 +799,7 @@
                 color: $light-gray !important;
             }
             .add-to-cart {
-                background-color: $light-gray;
+                background-color: $light-gray !important;
                 color: $black;
                 border-left: 0;
             }
