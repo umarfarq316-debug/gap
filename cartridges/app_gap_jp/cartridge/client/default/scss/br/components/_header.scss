@@ -640,6 +640,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
                 @include media-breakpoint-down(lg) {
                     margin-left: rem-calc(-30);
+                    padding-top: rem-calc(4);
                 }
 
                 @include media-breakpoint-between(sm, lg) {
@@ -848,4 +849,13 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .announcement-overlay-heading {
     line-height: rem-calc(22);
     color: $ivory;
+}
+
+.suggestions .product-tile .tile-body .pdp-link a {
+    font-size: rem-calc(12) !important;
+    color: #000000 !important;
+}
+
+.suggestions .product-tile .tile-body .price .sales {
+    color: #000000;
 }
