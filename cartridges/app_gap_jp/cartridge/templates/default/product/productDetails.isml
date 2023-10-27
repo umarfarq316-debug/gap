@@ -235,16 +235,18 @@
                             <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
                                 <isinclude template="product/components/pidRating" />
                             </div>
-                            <div class="pricing-rating-container">
-                                <!-- Prices -->
-                                <div class="prices">
-                                    <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
-                                    <isset name="brand" value="${product.brand}" scope="page" />
-                                    <isinclude template="product/components/pricing/main" />
+                            <isif condition="${JSON.stringify(product.variationAttributes[0].values.length) > 1}">
+                                <div class="pricing-rating-container">
+                                    <!-- Prices -->
+                                    <div class="prices">
+                                        <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
+                                        <isset name="brand" value="${product.brand}" scope="page" />
+                                        <isinclude template="product/components/pricing/main" />
+                                    </div>
                                 </div>
-                                <div class="review-section ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
-                                    <isinclude template="product/components/pidRating" />
-                                </div>
+                            </isif>
+                            <div class="review-section ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
+                                <isinclude template="product/components/pidRating" />
                             </div>
 
 
