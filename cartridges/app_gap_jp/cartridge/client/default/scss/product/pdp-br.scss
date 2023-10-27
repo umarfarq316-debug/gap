@@ -789,7 +789,10 @@
                 border: 12px solid;
                 border-right: 16px solid;
                 border-left: 16px solid;
-                background: $black;
+                
+                .add-to-wishlist-icon {
+                    display: none;
+                }
             } 
             .form-group .custom-select.svg-bg-icon-arrow-down {
                 background-image: url("../../images/icon-arrow-down-beige.svg");
