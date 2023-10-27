@@ -682,19 +682,17 @@ $(document).ready(function () {
         var lastScrollTopSearchBr = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
-            var navBarOuterHeight = $(".navbar-header").outerHeight();
-            var searchResultsTopContainer = $("header").height() - navBarOuterHeight;
             var searchAppliedContainer = $(".search-applied-container");
-    
-            if (position > searchResultsTopContainer) {
+
+            if (position > $(".tab-content").offset().top) {
                 searchAppliedContainer.addClass("sticky");
                 if (position < lastScrollTopSearchBr) {
-                    searchAppliedContainer.css("top", navBarOuterHeight);
+                    searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
                 } else {
-                    searchAppliedContainer.css("top", 0);
+                    searchAppliedContainer.css("top", "8px");
                 }
             } else {
-                searchAppliedContainer.css("top", 0).removeClass("sticky");
+                searchAppliedContainer.removeClass("sticky").css("top", "8px");
             }
 
             lastScrollTopSearchBr = position;
