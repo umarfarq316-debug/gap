@@ -300,43 +300,46 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             &:hover {
-                background: $light-gray;
-                .header-logo {
-                    img.light {
-                        display: none;
+                @include media-breakpoint-up(lg) {
+                    background: $light-gray;
+
+                    .header-logo {
+                        img.light {
+                            display: none;
+                        }
+        
+                        img.dark {
+                            display: block;
+                        }
                     }
-    
-                    img.dark {
-                        display: block;
-                    }
-                }
-    
-                .main-menu {
-                    .main-nav-link {
-                        .nav-link {
-                            @include media-breakpoint-up(lg) {
-                                color: $black;
-                                &.selected {
-                                    color: #929292;
+        
+                    .main-menu {
+                        .main-nav-link {
+                            .nav-link {
+                                @include media-breakpoint-up(lg) {
+                                    color: $black;
+                                    &.selected {
+                                        color: #929292;
+                                    }
                                 }
                             }
                         }
                     }
-                }
-                .site-search {
-                    input {
+                    .site-search {
+                        input {
+                            color: $black;
+                        }
+                    }
+        
+                    .minicart {
                         color: $black;
                     }
-                }
-    
-                .minicart {
-                    color: $black;
-                }
-    
-                .wishlist-link {
-                    .svg-icon-heart {
-                        path {
-                            stroke: $black;
+        
+                    .wishlist-link {
+                        .svg-icon-heart {
+                            path {
+                                stroke: $black;
+                            }
                         }
                     }
                 }
