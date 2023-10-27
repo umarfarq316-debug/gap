@@ -1,5 +1,6 @@
 <isset name="showOnPLPPage" value="${pdict.enableSwatch.showOnPLPPage !== false && pdict.action == "Search-Show"}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
@@ -30,6 +31,7 @@
         </isif>
         <iscomment>  looping subcategories products  </iscomment>
         <isloop items="${productSearch.productIds}" var="product">
+            <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
             <isset name="catCustomAttr" value="${ pdict.tzaAttributes.showOOSProduct}" scope="page" />
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
             <isif condition="${Orderable}">
@@ -39,13 +41,13 @@
                     </isobject>
                 </div>
             <iselseif condition="${!Orderable && catCustomAttr}">
-                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${catCustomAttr ? 'OOS' : ''}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr)}" />
                     </isobject>
                 </div>
             <iselseif condition="${!catCustomAttr}">
-                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!catCustomAttr ? 'OOS' : ''}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr)}" />
                     </isobject>

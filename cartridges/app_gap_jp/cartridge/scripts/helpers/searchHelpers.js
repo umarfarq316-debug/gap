@@ -124,7 +124,7 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
     var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
     var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
-    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) ? parentCat.custom.showOOSProduct : selectedCate);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
     if (!empty(params.q)) {
         showOOSProduct = true;
     }
@@ -159,7 +159,7 @@ function setupSearch(apiProductSearch, params, httpParameterMap) {
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
     var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
     var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
-    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) ? parentCat.custom.showOOSProduct : selectedCate);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false) ? parentCat.custom.showOOSProduct : selectedCate);
     if (!empty(params.q)) {
         showOOSProduct = true;
     }
