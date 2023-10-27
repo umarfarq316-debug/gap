@@ -440,8 +440,11 @@
             }
 
             z-index: 3;
-            background: white;
-            border-radius: 50%;
+            
+            @include media-breakpoint-up(lg) {
+                background: white;
+                border-radius: 50%;
+            }
         }
 
         .br-plus-icon {
