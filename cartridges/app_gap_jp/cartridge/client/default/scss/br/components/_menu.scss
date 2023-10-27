@@ -256,9 +256,6 @@
     .main-menu .main-nav-link .nav-link {
         color: $black;
     }
-    .menu-toggleable-left .menu-group {
-        overflow: hidden;
-    }
     .static-links .dropdown-item .dropdown-link, .static-links .dropdown-item .nav-link, .static-links .nav-item .dropdown-link, .static-links .nav-item .nav-link {
         color: #666;
     }
@@ -287,3 +284,13 @@
     }
 }
 
+.br {
+    .navbar {
+        .menu-group {
+            @include media-breakpoint-down(lg) {
+                overflow-x: hidden;
+                overflow-y: scroll;
+            }
+        }
+    }
+}
