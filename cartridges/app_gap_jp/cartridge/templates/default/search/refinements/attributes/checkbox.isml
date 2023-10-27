@@ -1,4 +1,4 @@
-<li class="col-sm-4 col-md-12 ${!refinementValue.selectable ? 'disabled' : ''}" title="${refinementValue.title}">
+<li class="col-sm-4 col-md-12 ${refinementValue.type} ${!refinementValue.selectable ? 'disabled' : ''}" title="${refinementValue.title}">
     <input type="checkbox" autocomplete="off" autofill="off" id="${refinementValue.inputId}"
         name="${refinementValue.inputName}"
         data-href="${refinementValue.url}" class="${!refinementValue.selectable ? 'disabled' : ''}"
