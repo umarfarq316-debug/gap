@@ -57,7 +57,7 @@
                                 </isif>
                             </isif>
                         </div>
-                    <iselseif condition="${colorAttrGroup.colors.length.toFixed() == 1 && !isGapBrand}">
+                    <iselseif condition="${!isGapBrand}">
                         <div class="pricing-rating-container">
                             <!-- Prices -->
                             <div class="prices">
