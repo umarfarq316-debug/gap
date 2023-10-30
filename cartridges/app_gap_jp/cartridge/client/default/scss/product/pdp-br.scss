@@ -894,10 +894,13 @@
 .product-detail .prices-add-to-cart-actions .add-to-cart {
     background-color: #000 !important;
 }
-.brPDP .list-unstyled.availability-msg li {
-    padding: 8px !important;
-    height: 32px !important;
+.brPDP .availability-msg li div {
+    display: none;
 }
+.brPDP .availability-msg li.low-stock-warning div ,.brPDP .availability-msg li div:has(span) {
+    display: block;
+}
+
 .brPDP .marketing-flag.flag-no-borders {
     margin-top: 8px !important;
 }
