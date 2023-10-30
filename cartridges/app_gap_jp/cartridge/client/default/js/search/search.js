@@ -670,15 +670,6 @@ $(document).ready(function () {
 
     // BR stick filter
     if ($("header.br").length) {
-        var $topCategoryContent = $(".top-category-content");
-        if (
-            $topCategoryContent.find(".content-asset-slot").length > 0 ||
-            $topCategoryContent.find(".html-slot-container").length > 0
-        ) {
-            $(".page").addClass("ebb-slot-page");
-            $(".top-category-content").addClass("ebb-slot-page");
-        }
-
         var lastScrollTopSearchBr = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
