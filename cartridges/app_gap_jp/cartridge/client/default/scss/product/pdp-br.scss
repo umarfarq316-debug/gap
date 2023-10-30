@@ -914,6 +914,9 @@
     width: 33%;
     justify-content: center;
     display: flex;
+    button {
+        width: 100%;
+    }
 }
 .brPDP .pricing-rating-container {
     border-bottom: 0 !important;
@@ -923,4 +926,8 @@
 }
 .brPDP #quantity-1 {
     border-radius: 0 !important;
+}
+
+.brPDP .attribute-selector-button.selectable.selected {
+    font-weight: bold !important;
 }
