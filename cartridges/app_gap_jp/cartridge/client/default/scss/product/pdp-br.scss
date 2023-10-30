@@ -922,3 +922,7 @@
 .brPDP #quantity-1 {
     border-radius: 0 !important;
 }
+
+.brPDP .attribute-selector-button.selectable.selected {
+    font-weight: bold !important;
+}
