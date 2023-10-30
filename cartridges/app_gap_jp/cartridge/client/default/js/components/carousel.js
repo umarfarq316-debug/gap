@@ -85,7 +85,15 @@ function getBrSliderConfig(isModal) {
         arrows: true,
         infinite: false,
         mobileFirst: isModal || false,
-        slidesToShow: 1
+        slidesToShow: 1,
+        responsive : [
+            {
+                breakpoint: 1024,
+                settings: {
+                    dots: true
+                }
+            }
+        ]
     };
 }
 

@@ -488,14 +488,14 @@
 
     .breadcrumbs {
         margin: 0;
-
+        padding-left: 16px;
         .breadcrumbs-item {
             color: $charcoal-gray;
         }
 
         .breadcrumbs-title {
             color: $black;
-
+            padding: 32px 0;
             @include media-breakpoint-down(lg) {
                 margin: 0;
                 padding: 32px 0 !important;
@@ -507,34 +507,11 @@
 .top-category-content {
     .content-asset-slot,
     .html-slot-container {
-        @include media-breakpoint-up(md) {
-            order: 2;
-            margin-top: rem-calc(0);
-        }
-    }
-    &.ebb-slot-page{
-        .breadcrumbs-container {
-            @include media-breakpoint-up(md) {
-                position: absolute;      
-                top: 140px;
-                padding: 16px;
-                z-index: 3;
-                .breadcrumbs-item {
-                    color: $white;
-                }
-                .separator {
-                    svg {
-                        path {
-                            stroke: $white !important;
-                        }
-                    }
-                }
-            }
-        }
-    }
+        margin-top: rem-calc(17);
     .catEbb {
         max-width: 100% !important;
     }
+}
 }
 .custom-feedback {
     margin-top: 10px;
