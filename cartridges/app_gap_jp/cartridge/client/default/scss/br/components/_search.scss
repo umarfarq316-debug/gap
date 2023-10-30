@@ -512,23 +512,9 @@
     }
     &.ebb-slot-page{
         .breadcrumbs-container {
-            position: absolute;      
-            top: 140px;
-            padding: 16px;
-            z-index: 3;
-            @include media-breakpoint-down(md) {
-                top: 40px;
-                padding: 16px 0;
-            }
-            .breadcrumbs-item {
-                color: $white;
-            }
-            .separator {
-                svg {
-                    path {
-                        stroke: $white !important;
-                    }
-                }
+            
+            @include media-breakpoint-up(md) {
+                order: 2 !important;
             }
         }
     }
