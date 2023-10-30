@@ -84,7 +84,7 @@ server.replace(
             } else if (pipelineName == "Checkout-Begin") {
                 url = clicks[i].url;
                 break;
-            } else if (pipelineName == "Home-Show") {
+            } else if (pipelineName == "Home-Show" || pipelineName == "Default-Start") {
                 url = clicks[i].url;
                 break;
             }
