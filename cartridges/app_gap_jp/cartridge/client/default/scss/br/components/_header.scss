@@ -1,4 +1,4 @@
-.homepage-br , .categoryLandingPage, .ebb-slot-page{
+.homepage-br , .categoryLandingPage {
     header:not(.sidebarHeader) { // stylelint-disable-line
         color: $white;
 
@@ -428,7 +428,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
-.homepage-br , .categoryLandingPage, .ebb-slot-page{
+.homepage-br , .categoryLandingPage {
     header:not(.sidebarHeader) { 
         .navbar-header  {
             .wishlist-link {
