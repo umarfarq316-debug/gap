@@ -39,6 +39,11 @@
 
     .dropdown-menu {
         background-color: $light-gray;
+
+        @include media-breakpoint-down(lg) {
+            padding-bottom: rem-calc(52);
+        }
+
         .dropdown-link {
             font-weight: 400;
             font-size: rem-calc(14);
@@ -280,6 +285,7 @@
         }
         .dropdown-item.nav-subcategory {
             padding: 0 10px;
+            break-inside: avoid;
         }
     }
 }
