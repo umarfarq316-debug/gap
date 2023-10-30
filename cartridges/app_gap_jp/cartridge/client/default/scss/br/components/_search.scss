@@ -411,7 +411,7 @@
                     font-size: rem-calc(14);
                     line-height: 1.6rem;
                     color: $white;
-                    text-transform: uppercase;
+                    text-transform: capitalize;
                     font-family: "Lynstone-regular";
                     letter-spacing: 0.5px;
                     @include media-breakpoint-down(md) { 
