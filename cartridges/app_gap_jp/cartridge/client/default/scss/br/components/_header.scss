@@ -1,4 +1,4 @@
-.homepage-br , .categoryLandingPage, .ebb-slot-page{
+.homepage-br , .categoryLandingPage {
     header:not(.sidebarHeader) { // stylelint-disable-line
         color: $white;
 
@@ -84,6 +84,100 @@
             .main-nav-link {
                 .nav-link {
                     color: $ivory;
+                }
+            }
+        }
+    }
+}
+
+.ebb-slot-page {
+    @include media-breakpoint-up(md) {
+        header:not(.sidebarHeader) { // stylelint-disable-line
+            color: $white;
+    
+            .navbar-header {
+                background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
+                border: 0;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: auto;
+                z-index: 1011;
+    
+                .header-logo {
+                    img.light {
+                        display: block;
+                    }
+    
+                    img.dark {
+                        display: none;
+                    }
+                }
+    
+                .site-search {
+                    background-color: $header-search-bg;
+    
+                    form {
+                        margin-bottom: 0;
+                    }
+    
+                    input {
+                        color: $white;
+    
+                        &:hover {
+                            color: $black;
+                        }
+    
+                        &::-webkit-search-cancel-button {
+                            background: url($icon-cancel);
+                        }
+                    }
+                }
+    
+                .minicart {
+                    color: $white;
+                }
+    
+                .suggestions-wrapper {
+                    border-top: rem-calc(1) solid $white;
+                }
+    
+                &:hover {
+                    .suggestions-wrapper {
+                        border-top: rem-calc(1) solid $black;
+                    }
+    
+                    input {
+                        color: $black;
+                    }
+                }
+            }
+    
+            .wishlist-link {
+                .svg-icon-heart {
+                    path {
+                        stroke: $white;
+                    }
+                }
+            }
+        }
+    
+        .main-menu {
+            .main-nav-link {
+                .nav-link {
+                    @include media-breakpoint-up(lg) {
+                        color: $white !important;
+                    }
+                }
+            }
+        }
+    
+        .fixed {
+            .main-menu {
+                .main-nav-link {
+                    .nav-link {
+                        color: $ivory;
+                    }
                 }
             }
         }

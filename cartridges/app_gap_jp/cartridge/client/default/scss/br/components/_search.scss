@@ -507,14 +507,28 @@
 .top-category-content {
     .content-asset-slot,
     .html-slot-container {
-        order: 2;
-        margin-top: rem-calc(0);
+        @include media-breakpoint-up(md) {
+            order: 2;
+            margin-top: rem-calc(0);
+        }
     }
     &.ebb-slot-page{
         .breadcrumbs-container {
-            
             @include media-breakpoint-up(md) {
-                order: 2 !important;
+                position: absolute;      
+                top: 140px;
+                padding: 16px;
+                z-index: 3;
+                .breadcrumbs-item {
+                    color: $white;
+                }
+                .separator {
+                    svg {
+                        path {
+                            stroke: $white !important;
+                        }
+                    }
+                }
             }
         }
     }
