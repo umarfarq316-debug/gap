@@ -89,10 +89,8 @@
 
     .dropdown-item {
         &:last-child {
-            .dropdown-menu {
-                @include media-breakpoint-down(lg) {
-                    padding-bottom: rem-calc(52);
-                }
+            @include media-breakpoint-down(lg) {
+                margin-bottom: rem-calc(104);
             }
         }
     }
@@ -169,6 +167,14 @@
 
     .minicart {
         visibility: hidden;
+    }
+}
+
+.menu-toggleable-left {
+    .header-nav {
+        .navbar-expand-lg {
+            overflow-y: hidden;
+        }
     }
 }
 
