@@ -28,7 +28,14 @@
     }
 
     .product-name-mobile {
-        padding-left: rem-calc(16);
+        text-align: center;
+        .marketing-flag {
+            padding-bottom: rem-calc(16);
+            padding-top: rem-calc(6);
+            color: $black !important;
+            line-height: rem-calc(16);
+            font-size: rem-calc(12);
+        }
     }
 
     .product-carousel {
@@ -820,7 +827,7 @@
 .product-name {
     font-family: 'Banana';
 }
-.product-detail .product-name-mobile {
+ .product-detail .product-name-mobile {
     text-align: center;
 }
 .marketing-flags .flag-no-borders {
@@ -853,6 +860,9 @@
     @include media-breakpoint-down(sm) {
         font-size: 16px;
         margin-top: 8px;
+        margin-bottom: 0;
+        line-height: 24px;
+        color: $black;
     }
 }
 
