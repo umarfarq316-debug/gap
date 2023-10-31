@@ -73,7 +73,7 @@
         .main-nav-link {
             .nav-link {
                 @include media-breakpoint-up(lg) {
-                    color: $white !important;
+                    color: $white;
                 }
             }
         }
@@ -143,6 +143,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 color: $black;
             }
         }
+        .nav-link{
+            &.selected {
+                color: #929292;
+            }
+        }
     }
 
     a {
@@ -168,22 +173,19 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 letter-spacing: 2px;
                 @include media-breakpoint-up(lg) {
                     padding: 1.2rem 3.2rem;
-                &:hover{
-                    border-bottom: 0;
-                    .nav-link {
-                        @include media-breakpoint-up(lg) {
-                            border-bottom: 2px solid $black;
+                    &:hover{
+                        border-bottom: 0;
+                        .nav-link {
+                            @include media-breakpoint-up(lg) {
+                                border-bottom: 2px solid $black;
+                            }
                         }
                     }
-                }
                 }
                 .nav-link {
                     @include media-breakpoint-up(lg) {
                         color: $black;
                         padding: 0;
-                        &.selected {
-                            color: #929292;
-                        }
                     }
                 }
             }
@@ -240,7 +242,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     .main-nav-link {
                         .nav-link {
                             @include media-breakpoint-up(lg) {
-                                color: $black !important;
+                                color: $black;
                                 &.selected {
                                     color: #929292;
                                 }
@@ -438,12 +440,32 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     }
                 }
             }
+            
+            .main-menu {
+                .main-nav-link {
+                    .nav-link {
+                        @include media-breakpoint-up(lg) {
+                            color: $white;
+                        }
+                    }
+                }
+            }
+
             &:hover{
                 .wishlist-link {
                     .svg-icon-heart {
                         path {
                             @include media-breakpoint-up(lg) {
                                 stroke: $black;
+                            }
+                        }
+                    }
+                }
+                .main-menu {
+                    .main-nav-link {
+                        .nav-link {
+                            @include media-breakpoint-up(lg) {
+                                color: $black;
                             }
                         }
                     }
