@@ -19,7 +19,7 @@
                     "name": "SVG Overlay Image Desktop",
                     "description": "Select a SVG image to be displayed on desktop",
                     "type": "image",
-                    "required": true
+                    "required": false
                 }
             ]
         },
