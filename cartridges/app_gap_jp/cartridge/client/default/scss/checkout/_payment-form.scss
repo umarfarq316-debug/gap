@@ -208,6 +208,44 @@
             margin: 0 0 rem-calc(8);
             position: relative;
 
+            .tooltip-title-content {
+                align-items: center;
+                display: flex;
+
+                &::before {
+                    content: "";
+                    position: relative;
+                    display: inline-block;
+                    width: rem-calc(20);
+                    height: rem-calc(20);
+                    background-image: url($icon-info-3);
+                    background-repeat: no-repeat;
+                    background-size: rem-calc(20);
+                    margin-right: rem-calc(10);
+                    
+                    @include media-breakpoint-down(lg) {
+                        margin-right: rem-calc(3);
+                    }
+                }
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    display: inline-block;
+                    top: rem-calc(5);
+                    width: rem-calc(12);
+                    height: rem-calc(24);
+                    background-image: url($icon-close-grey);
+                    background-repeat: no-repeat;
+                    background-size: rem-calc(12);
+                    right: 0;
+                    
+                    @include media-breakpoint-down(lg) {
+                        right: rem-calc(-5);
+                    }
+                }
+            }
+
             .svg-icon {
                 margin-right: rem-calc(10);
             }
