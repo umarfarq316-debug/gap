@@ -142,7 +142,13 @@ $(document).ready(function () {
         }
     });
 
-    var $addToCartBtn = $(".product-details-section .cart-and-ipay");
+    var $addToCartBtn;
+    if ($(".br-pdp")) {
+        $addToCartBtn = $(".product-details-section .br-pdp .quantity-cart-btn");
+    } else {
+        $addToCartBtn = $(".product-details-section .cart-and-ipay");
+    }
+   
     var $promoDrawerSlot = $(".promo-drawer-slot"); 
     
     function debounceScroll() {
@@ -388,3 +394,5 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
         $(".add-to-cart-modal-carousel .glide-slides").find(".slick-dots > li button").trigger("click");
     }
 });
+
+

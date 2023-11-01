@@ -1,11 +1,12 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <!--- Close button --->
 <div class="filter-header">
-    <div class="header-bar d-lg-none">
-        <div class="d-lg-none result-count">
+    <div class="header-bar ${require('*/cartridge/scripts/helpers/brand').isGAPBrand() ? 'd-lg-none' : 'd-flex justify-content-between'}">
+        <div class="${require('*/cartridge/scripts/helpers/brand').isGAPBrand() ? 'd-lg-none' : ''} result-count">
             <isprint value="${Resource.msg('button.filter', 'search', null)}" encoding="on" />
         </div>
-        <button class="close overlay-close-button">
+        <button class="close overlay-close-button d-flex">
             <isinlinesvg svg_src="icon-close svg-bg-icon-close" svg_width="20" />
         </button>
     </div>
@@ -13,8 +14,10 @@
 
 <div>
     <div class="d-lg-none">
-        <div class="mobile-applied-filter-chips d-lg-none"></div>
-        <isinclude template="search/components/resetLink" />
+        <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+            <div class="mobile-applied-filter-chips d-lg-none"></div>
+            <isinclude template="search/components/resetLink" />
+        </isif>
     </div>
     <div class="refinements">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
@@ -23,25 +26,65 @@
                 <iscontinue/>
             </isif>
             <isset name="refinementHtmlName" value="${'refinement-' + refinement.displayName.toLowerCase().replace(/ /g, '-')}" scope="page" />
-            <div class="collapsible-sm refinement ${refinementHtmlName} ${refinement.isPriceRefinement ? "price-refinement" : ""}">
+            <div class="collapsible-sm ${refinement.isCategoryRefinement ? 'category-refinement' : ''} refinement ${refinementHtmlName} ${refinement.isPriceRefinement ? "price-refinement" : ""}">
                 <div class="col-sm-12 d-flex justify-content-between align-items-center">
-                    <a class="title text-left text-decoration-none w-100"
-                        data-bs-toggle="collapse" href="${'#' + refinementHtmlName}"
-                        aria-controls="${refinementHtmlName}" role="button"
-                        aria-expanded="false"
-                        >
-                        <h6 aria-label="${refinement.displayName}" class="refinement-name d-md-block">
-                            <isprint value="${refinement.displayName}" encoding="off" />
-                        </h6>
-                        <div class="position-relative">
-                            <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
-                        </div>
-                        <div class="position-relative">
-                            <div class="svg-icon svg-bg-icon-arrow-black up-arrow"></div>
-                        </div>
-                    </a>
+                    <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+                        <a class="title text-left text-decoration-none w-100"
+                            data-bs-toggle="collapse" href="${'#' + refinementHtmlName}"
+                            aria-controls="${refinementHtmlName}" role="button"
+                            aria-expanded="false"
+                            >
+                            <h6 aria-label="${refinement.displayName}" class="refinement-name d-md-block">
+                                <isprint value="${refinement.displayName}" encoding="off" />
+                            </h6>
+                            <div class="position-relative">
+                                <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                            </div>
+                            <div class="position-relative">
+                                <div class="svg-icon svg-bg-icon-arrow-black up-arrow"></div>
+                            </div>
+                        </a>
+                    <iselse>
+                        <a class="title text-left text-decoration-none w-100 collapsed"
+                            data-bs-toggle="collapse" href="${'#' + refinementHtmlName}"
+                            aria-controls="${refinementHtmlName}" role="button"
+                            aria-expanded="false"
+                            >
+                            <h6 aria-label="${refinement.displayName}" class="refinement-name d-md-block">
+                                <isscript>
+                                    var refinementSelectedValues = require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements([refinement]);
+                                </isscript>
+                                <span class="d-block">
+                                    <isprint value="${refinement.displayName}" encoding="off" />
+                                    <isif condition="${refinementSelectedValues.length > 0}">
+                                        <isprint value="${'(' + refinementSelectedValues.length + ')'}" encoding="off" />
+                                    </isif>
+                                </span>
+                                <isif condition="${refinement.isApplied}">
+                                    <div class="selected-refinement-chips">
+                                        <isloop items="${refinementSelectedValues}" var="refinementValue" status="loopstatus">
+                                            <isif condition="${refinementValue.selected}">
+                                                <span>
+                                                    <isprint value="${refinementValue.displayValue}" encoding="off" />
+                                                    <isif condition="${refinementSelectedValues.length > 1 && refinementSelectedValues.length-1 > loopstatus.index}">
+                                                        <span>, </span>
+                                                    </isif>
+                                                </span>
+                                            </isif>
+                                        </isloop>
+                                    </div>
+                                </isif>
+                            </h6>
+                            <div class="position-relative">
+                                <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                            </div>
+                            <div class="position-relative">
+                                <div class="svg-icon svg-bg-icon-arrow-black up-arrow"></div>
+                            </div>
+                        </a>
+                    </isif>
                 </div>
-                <div class="collapse content value ${refinement.isApplied ? 'show' : ''}" id="${refinementHtmlName}">
+                <div class="collapse content value ${refinement.isApplied && require('*/cartridge/scripts/helpers/brand').isGAPBrand() ? 'show' : ''}" id="${refinementHtmlName}">
                     <!--- CATEGORY REFINEMENTS --->
                     <isif condition="${refinement.isCategoryRefinement}">
                         <isset name="categories" value="${refinement.values}" scope="page" />
@@ -60,10 +103,24 @@
                 </div>
             </div>
         </isloop>
-        <div class="d-lg-none apply-filter">
-            <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
-                <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
-            </button>
-        </div>
+        <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+            <div class="d-lg-none apply-filter">
+                <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
+                    <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
+                </button>
+            </div>
+        <iselse>
+            <div class="apply-filter">
+                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                    <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
+                    <div class="applied-filter-chips d-lg-flex align-items-center flex-fill ${selectedFilters.length > 0 ? "mb-2" : ""}">
+                        <isinclude template="search/appliedFilterChips" />
+                    </div>
+                </isif>
+                <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif>>
+                    <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
+                </button>
+            </div>
+        </isif>
     </div>
 </div>

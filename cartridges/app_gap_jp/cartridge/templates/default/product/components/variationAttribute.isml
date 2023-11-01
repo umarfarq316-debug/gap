@@ -20,6 +20,7 @@
         </span>
 
         <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+        <isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
         <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups}">
             <isloop items="${pdict.colorSwatches.groups}" var="colorAttrGroup" >
                 <li class="swatches-group">
@@ -55,6 +56,15 @@
                                     </span>
                                 </isif>
                             </isif>
+                        </div>
+                    <iselseif condition="${!isGapBrand}">
+                        <div class="pricing-rating-container">
+                            <!-- Prices -->
+                            <div class="prices">
+                                <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
+                                <isset name="brand" value="${product.brand}" scope="page" />
+                                <isinclude template="product/components/pricing/main" />
+                            </div>
                         </div>
                     </isif>
                     <div class="swatches__scroll pdp-color-swatches">

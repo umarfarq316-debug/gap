@@ -6,7 +6,7 @@ var breakpointUtil = require("../util/breakpoints");
 var utils = require("../utils");
 var LazyLoad = require("vanilla-lazyload");
 var lazyInstance = new LazyLoad({
-    use_native: true
+    use_native: true,
 });
 var throttle = require("lodash/throttle");
 
@@ -61,7 +61,7 @@ function handleRefinements($results) {
 function parseResults(response, updateRefinementBarOnly) {
     var $results = $(response);
     var specialHandlers = {
-        ".refinements": handleRefinements
+        ".refinements": handleRefinements,
     };
 
     if (!updateRefinementBarOnly) {
@@ -75,7 +75,7 @@ function parseResults(response, updateRefinementBarOnly) {
             ".product-grid",
             ".show-more",
             ".matching-result-count",
-            ".search-applied-container"
+            ".search-applied-container",
         ];
         updateDomElements.forEach(function (selector) {
             updateDom($results, selector);
@@ -116,7 +116,7 @@ function showOrHideResetLink(selectedUrl, plpResetLink) {
                 $(".no-result-clear-filter .clear-filters").empty().html(newButton);
                 $(".no-result-clear-filter button.reset").data("href", resetLink);
             }
-        }
+        },
     });
 }
 
@@ -133,7 +133,10 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
     $.spinner().start();
 
     //1 step fliter clear for filter chips and clear filter link on PLP mobile(on plp filter popup, it is still 2 step operation ie. 1st select or unselect filter and then 2n is click on apply filter button)
-    if ($this.parents(".search-applied-container").length == 1 || $this.parents(".no-result-clear-filter").length == 1) {
+    if (
+        $this.parents(".search-applied-container").length == 1 ||
+        $this.parents(".no-result-clear-filter").length == 1
+    ) {
         updateRefinementBarOnly = false;
     }
 
@@ -144,7 +147,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
         url: $url,
         data: {
             page: $(".grid-footer").data("page-number"),
-            selectedUrl: $url
+            selectedUrl: $url,
         },
         method: "GET",
         success: function (response) {
@@ -154,7 +157,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             var params = urlParams($url);
             var persistenceurl = $(".persistence-link").data("persistenceurl");
             if (persistenceurl != null) {
-                window.router.update({url: persistenceurl + "?" + params });
+                window.router.update({ url: persistenceurl + "?" + params });
             }
             $(attributeId).parent("button").focus();
             $(".search-results-top").addClass("updated-position");
@@ -180,7 +183,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
                             block: "start",
                             inline: "nearest",
                         });
-                    }      
+                    }
                 }
             }
             var IconFilterPLP = sessionStorage.getItem("IconFilterPLP");
@@ -194,7 +197,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
         error: function () {
             $.spinner().stop();
             $(attributeId).parent("button").focus();
-        }
+        },
     });
 }
 
@@ -208,7 +211,7 @@ function initPriceFilterSlider() {
         var sliders = sliderSections[x].getElementsByClassName("slider-bar");
 
         for (var y = 0; y < sliders.length; y++) {
-            if (sliders[y].type ==="range") {
+            if (sliders[y].type === "range") {
                 sliders[y].oninput = getRangeValue;
                 sliders[y].oninput();
             }
@@ -228,7 +231,11 @@ function getRangeValue() {
         var slide1 = parseFloat(slides[0].value);
         var slide2 = parseFloat(slides[1].value);
 
-        if (slide1 > slide2) { var tmp = slide2; slide2 = slide1; slide1 = tmp; }
+        if (slide1 > slide2) {
+            var tmp = slide2;
+            slide2 = slide1;
+            slide1 = tmp;
+        }
 
         var minRange = parent.getElementsByClassName("range-values-min")[0];
         var maxRange = parent.getElementsByClassName("range-values-max")[0];
@@ -271,7 +278,7 @@ function updatePriceRefinementUrl($this, event, IsMobile) {
     params.pmax = pMax;
 
     url = url.split("?")[0]; // fetch url without querystring
-    var newUrl =  utils.appendParamsToUrl(url, params); // adding the params back with updated values of pmin and pmax
+    var newUrl = utils.appendParamsToUrl(url, params); // adding the params back with updated values of pmin and pmax
     $this.data("href", newUrl);
 
     return updateProductGrids($this, event, IsMobile, false);
@@ -309,9 +316,9 @@ function loadMore($target, async, event, trackSessionClick) {
             if (trackSessionClick) {
                 window.session.clickStream.current.addClick({
                     url: showMoreUrl,
-                    selector: $target && $target[0] ? "." + $target[0].classList[$target[0].classList.length -1] : "",
+                    selector: $target && $target[0] ? "." + $target[0].classList[$target[0].classList.length - 1] : "",
                     page: "search",
-                    action: "loadMore"
+                    action: "loadMore",
                 });
             }
             $(".persistence-link").remove();
@@ -329,11 +336,11 @@ function loadMore($target, async, event, trackSessionClick) {
             if (trackSessionClick) {
                 $.spinner().stop();
             }
-        }
+        },
     };
 
     $.ajax(options);
-    
+
     return true;
 }
 
@@ -376,7 +383,7 @@ function removeEmptySizeFilters() {
         }
     });
 }
- 
+
 $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     e.stopPropagation();
     e.stopImmediatePropagation();
@@ -403,23 +410,22 @@ Object.assign(search, {
         var scrollTop = window.session && window.session.current.get("scrollTop");
         var previousSelectedProductID = window.session && window.session.current.get("selectedProduct");
 
-        if (scrollTop || (window.session && window.session.clickStream
-            && window.session.clickStream.current.size())) {
+        if (scrollTop || (window.session && window.session.clickStream && window.session.clickStream.current.size())) {
             $.spinner().start();
         }
 
         if (window.router) {
             if (window.router.routeStatus == "route:popped" && scrollTop && previousSelectedProductID) {
-
                 document.addEventListener("clickStream:processing", function () {
                     $.spinner().start();
                 });
 
                 document.addEventListener("clickStream:processed", function () {
                     $.onRendered(".product[data-pid='" + previousSelectedProductID + "']", function (el) {
-                        scrollTop = window.session.isMobile()
-                            && $(window).width() <breakpointUtil.breakpoints.lg
-                            ? $(el).position().top : scrollTop;
+                        scrollTop =
+                            window.session.isMobile() && $(window).width() < breakpointUtil.breakpoints.lg
+                                ? $(el).position().top
+                                : scrollTop;
                         $(window).scrollTop(scrollTop - 50);
                         setTimeout(function () {
                             $.spinner().stop();
@@ -441,11 +447,14 @@ Object.assign(search, {
             }
         }
 
-        window.addEventListener("scroll", throttle(function () {
-            if (window.session && window.session.current) {
-                window.session.current.set("scrollTop", $(window).scrollTop());
-            }
-        }, 500));
+        window.addEventListener(
+            "scroll",
+            throttle(function () {
+                if (window.session && window.session.current) {
+                    window.session.current.set("scrollTop", $(window).scrollTop());
+                }
+            }, 500)
+        );
 
         $(document).on("click", ".product", function () {
             window.session.current.set("selectedProduct", $(this).data("pid"));
@@ -480,60 +489,43 @@ Object.assign(search, {
         });
     },
     applyFilter: function () {
-        var breakpointSize  = breakpointUtil.breakpoints.lg;
+        var breakpointSize = breakpointUtil.breakpoints.lg;
         var windowWidth = $(window).width();
         // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
         var IsMobile = windowWidth < breakpointSize;
 
         // Handle refinement value selection and reset click
         $(".container")
-            .on("click",
-                ".refinements li button,.filter-value button, .swatch-filter button",
-                function (e) {
-
-                    return updateProductGrids($(this), e, IsMobile, false);
-                })
-            .on("click",
-                ".selected-refinement",
-                function (e) {
-
-                    return updateProductGrids($(this), e, IsMobile, true);
-                })
-            .on("click",
-                ".tab-content button.reset",
-                function (e) {
-
-                    $(".mobile-applied-filter-chips").empty();
-                    return updateProductGrids($(this), e, IsMobile, true);
-                })
+            .on("click", ".refinements li button,.filter-value button, .swatch-filter button", function (e) {
+                return updateProductGrids($(this), e, IsMobile, false);
+            })
+            .on("click", ".selected-refinement", function (e) {
+                return updateProductGrids($(this), e, IsMobile, true);
+            })
+            .on("click", ".tab-content button.reset", function (e) {
+                $(".mobile-applied-filter-chips").empty();
+                return updateProductGrids($(this), e, IsMobile, true);
+            })
             // Handle checkbox and radio refinement selection
-            .on("change",
-                ".refinements [type=\"checkbox\"], .refinements [type=\"radio\"]",
-                function (e) {
-                    return updateProductGrids($(this), e, IsMobile, false);
-                })
+            .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
+                return updateProductGrids($(this), e, IsMobile, false);
+            })
             // Handle price refinement selection
-            .on("change",
-                ".refinements [type=\"range\"]",
-                function (e) {
-                    return updatePriceRefinementUrl($(this), e, IsMobile);
-                })
+            .on("change", '.refinements [type="range"]', function (e) {
+                return updatePriceRefinementUrl($(this), e, IsMobile);
+            })
             // Handle apply filter refinement selection for mobile
-            .on("click",
-                ".refinements .apply-filter-button",
-                function (e) {
-                    e.preventDefault();
-                    $("body").removeClass("no-scroll");
-                    if ($(this).data("href")) {
-                        return updateProductGrids($(this), e, false, true);
-                    }
-                })
+            .on("click", ".refinements .apply-filter-button", function (e) {
+                e.preventDefault();
+                $("body").removeClass("no-scroll");
+                if ($(this).data("href")) {
+                    return updateProductGrids($(this), e, false, true);
+                }
+            })
             // on close of filters
-            .on("click",
-                ".refinement-bar .overlay-close-button",
-                function () {
-                    $("body").removeClass("no-scroll");
-                });
+            .on("click", ".refinement-bar .overlay-close-button", function () {
+                $("body").removeClass("no-scroll");
+            });
 
         // Initializes the slider for price filter
         initPriceFilterSlider();
@@ -558,19 +550,18 @@ Object.assign(search, {
                     var params = urlParams(updateUrl);
                     var persistenceUrl = $(".persistence-link").data("persistenceurl");
                     if (persistenceUrl != null) {
-                        window.router.update({url: persistenceUrl + "?" + params });
+                        window.router.update({ url: persistenceUrl + "?" + params });
                     }
                     var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
                     $("#maincontent")[containerAction]("no-result-container");
                     lazyInstance.update();
                     $(document).trigger("refresh:wishlistIcon");
                     removeEmptySizeFilters();
-
                     $.spinner().stop();
                 },
                 error: function () {
                     $.spinner().stop();
-                }
+                },
             });
         });
         $(".sort-options").each(function (i, el) {
@@ -580,7 +571,6 @@ Object.assign(search, {
                 $(sortSelected).html($(el).html());
             }
         });
-
     },
 
     showMore: function () {
@@ -595,7 +585,7 @@ Object.assign(search, {
     },
 
     //show the reset link even when there is noajax call and have preferences
-    reloadOnNavigation : function () {
+    reloadOnNavigation: function () {
         window.onpopstate = function () {
             location.reload();
         };
@@ -604,63 +594,112 @@ Object.assign(search, {
     // remove the filter that are disabled
     hideDisabledSizeFilter: function () {
         removeEmptySizeFilters();
-    }
+    },
 });
 function swatchesSlider() {
-    $(".swatches-slider").not('.slick-initialized').slick({
-        dots: false,
-        infinite: false,
-        speed: 300,
-        slidesToShow: 5,
-        slidesToScroll: 5,
-        responsive: [
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 4,
-                    slidesToScroll: 4,
-                    infinite: false,
-                    dots: false
-                }
-            }
-        ]
-    });
+    $(".swatches-slider")
+        .not(".slick-initialized")
+        .slick({
+            dots: false,
+            infinite: false,
+            speed: 300,
+            slidesToShow: 5,
+            slidesToScroll: 5,
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 4,
+                        slidesToScroll: 4,
+                        infinite: false,
+                        dots: false,
+                    },
+                },
+            ],
+        });
 }
 
-$(document).ready (function () {
+$(document).ready(function () {
     swatchesSlider();
     function checkArrowsVisibility() {
         $(".swatches-slider").each(function () {
             var slider = $(this);
-            var arrowsVisible = slider.find('.slick-prev').is(':visible') || slider.find('.slick-next').is(':visible');
+            var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
             if (arrowsVisible) {
-            slider.addClass('arrows-visible');
+                slider.addClass("arrows-visible");
             } else {
-            slider.removeClass('arrows-visible');
+                slider.removeClass("arrows-visible");
             }
-            });
-            }
-    
+        });
+    }
+
     checkArrowsVisibility();
     $(window).on("resize", checkArrowsVisibility);
 
     // to fix spinner loading issue on product tile white space
-    $('.product').on('click', e => { setTimeout(function () {$(".veil").hide();}, 0); });
+    $(".product").on("click", (e) => {
+        setTimeout(function () {
+            $(".veil").hide();
+        }, 0);
+    });
 
-    if ($("header.gap").length) {
-        // TODO: Taken else part for GAP from develop, after merging with develop in to release branch BR related code should be included in IF ELSE 
+    // TODO: Taken else part for GAP from develop, after merging with develop in to release branch BR related code should be included in IF ELSE
+    // code to show alternative image on hover of PLP product tile
+
+    if ($(".br-img").length > 0) {
+        $(".product").on("mouseover", ".image-container", function () {
+            var tileImage = $(this).find(".tile-image");
+            if (tileImage.attr("data-secsrc") !== "null") {
+                tileImage.attr("src", tileImage.attr("data-secsrc"));
+                tileImage.attr("data-src", tileImage.attr("data-secsrc"));
+                tileImage.parent().find("source").attr("data-srcset", tileImage.attr("data-secsrc"));
+                tileImage.parent().find("source").attr("srcset", tileImage.attr("data-secsrc"));
+            }
+        });
+
+        $(".product").on("mouseout", ".image-container", function () {
+            var tileImage = $(this).find(".tile-image");
+            if (tileImage.attr("data-secsrc") !== "null") {
+                tileImage.attr("src", tileImage.attr("data-firstsrc"));
+                tileImage.attr("data-src", tileImage.attr("data-firstsrc"));
+                tileImage.parent().find("source").attr("data-srcset", tileImage.attr("data-firstsrc"));
+                tileImage.parent().find("source").attr("srcset", tileImage.attr("data-firstsrc"));
+            }
+        });
+    }
+
+    // BR stick filter
+    if ($("header.br").length) {
+        var lastScrollTopSearchBr = 0;
+        $(window).on("scroll", function () {
+            var position = $(window).scrollTop();
+            var searchAppliedContainer = $(".search-applied-container");
+
+            if (position > $(".tab-content").offset().top) {
+                searchAppliedContainer.addClass("sticky");
+                if (position < lastScrollTopSearchBr) {
+                    searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
+                } else {
+                    searchAppliedContainer.css("top", "8px");
+                }
+            } else {
+                searchAppliedContainer.removeClass("sticky").css("top", "8px");
+            }
+
+            lastScrollTopSearchBr = position;
+        });
+    } else {
         var lastScrollTopSearch = 0;
-
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
             var searchResultsTopContainer = $(".search-results-top");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-
+    
             if (position > searchResultsTopContainer.offset().top) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
-                searchAppliedContainer.addClass("py-1");
+                searchAppliedContainer.addClass("py-lg-1");
 
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
@@ -668,9 +707,9 @@ $(document).ready (function () {
                 } else {
                     searchAppliedContainer.css("top", 0);
                     refinementBar.css("top", stickySearchOuterHeight);
-                }                
+                }
             } else {
-                searchAppliedContainer.removeClass("py-1");
+                searchAppliedContainer.removeClass("py-lg-1");
             }
 
             lastScrollTopSearch = position;

@@ -2,7 +2,8 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="image-container">
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
-    <a href="${pdict.urls.product}">
+    <isif condition="${IsGAPBrand}">
+        <a href="${pdict.urls.product}">
         <ispicture
             p_img_class="${'tile-image'}"
             p_src="${product.images ? product.images['hi-res'][0].url : ''}"
@@ -11,6 +12,19 @@
             p_title="${product.images ? product.images['hi-res'][0].title : ''}"
         />
     </a>
+    <iselse>
+        <a class="br-img" href="${pdict.urls.product}">
+        <ispicture
+            p_img_class="${'tile-image'}"
+            p_src="${product.images ? product.images['hi-res'][0].url : ''}"
+            p_img_type="${'productTile'}"
+            p_alt="${product.productName}"
+            p_title="${product.images ? product.images['hi-res'][0].title : ''}"
+            p_alt_img="${product.images ? product.images['hi-res'][1].url : ''}"
+        />
+    </a>
+    </isif>
+    
     <isset name="enableQuickBuy" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableQuickBuy")}" scope="page" />
     <isif condition="${pdict.display.showQuickView !== false && enableQuickBuy}">
         <div class="quickview hidden-sm-down" data-src="${pdict.urls.quickView}"
@@ -24,7 +38,7 @@
                 <isif condition="${IsGAPBrand}">
                     <img src="${URLUtils.staticURL('/images/Gap_quickaddtocart.svg')}" class="dark" alt="cart icon" />
                 <iselse>
-                    <img src="${URLUtils.staticURL('/images/BR_quickaddtocart.svg')}" class="dark" alt="cart icon" />
+                    <img src="${URLUtils.staticURL('/images/BR_add_to_bag.svg')}" class="dark br-plus-icon" alt="cart icon" />
                 </isif>
             </span>
         </div>

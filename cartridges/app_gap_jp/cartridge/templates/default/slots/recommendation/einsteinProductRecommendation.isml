@@ -6,7 +6,7 @@
     </isscript>
 
     <isset name="refinedProducts" value="${require("*/cartridge/scripts/cart/cartHelpers").refineProductsBasedOnStock(slotcontent.content)}" scope="page" />
-    <isif condition="${refinedProducts && refinedProducts.length > 0}">
+    <isif condition="${slotcontent.content.length > 0}">
         <div class="recommendations">
             <div class="row">
                 <div class="col-12 col-md-12 col-lg-12 value content">

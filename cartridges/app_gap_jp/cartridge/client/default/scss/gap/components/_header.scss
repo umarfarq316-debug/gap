@@ -289,7 +289,6 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             @include media-breakpoint-down(lg) {
                 top: 5rem;
             }
-
             .suggestions {
                 width: 955px;
                 padding: rem-calc(32);

@@ -31,6 +31,7 @@
         <pipeline-alias pipeline="Login-Logout">logout</pipeline-alias>
         <pipeline-alias pipeline="Address-AddAddress">addnewaddress</pipeline-alias>
         <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
+        <pipeline-alias pipeline="BlogLink-Home">blog</pipeline-alias>
         <pipeline-alias pipeline="Cart-Show">cart</pipeline-alias>
         <pipeline-alias pipeline="Account-EditProfile">editprofile</pipeline-alias>
         <pipeline-alias pipeline="StaffStyling-GaiaxShowThumbnail">staffstyling-post</pipeline-alias>

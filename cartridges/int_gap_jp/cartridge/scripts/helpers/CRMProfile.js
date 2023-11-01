@@ -218,9 +218,16 @@ CRMProfile.prototype.getProfileFromAPI = function () {
             var apiResponse = CRMProfileHelper.getCustomerProfile(this.memberID, this.hasSqrcImg);
             this.error = apiResponse.error?apiResponse.error:null;
             var profile = !apiResponse.error ? apiResponse.parseJSON() : null;
-            this.raw = !profile.error && !empty(profile.message) ? profile.message : null;
+            this.raw = profile && !profile.error && !empty(profile.message) ? profile.message : null;
             Transaction.wrap(function () {
-                session.customer.profile.custom.CRMResponse = !apiResponse.error && apiResponse.response ? apiResponse.response : null;
+                var customerProfile = session.customer.profile;
+                customerProfile.custom.CRMResponse = !apiResponse.error && apiResponse.response ? apiResponse.response : null;
+
+                // If the response code is 404, then the customer is not a CRM/Integrated customer
+                // and the isCRMCustomer flag is set to false.
+                if (apiResponse.responseCode == 404) {
+                    customerProfile.custom.isCRMCustomer = false;
+                }
             });
         }
     } catch (error) {

@@ -87,12 +87,21 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     if (isCRMEnabled && (isCRMCustomer || (req.referer && req.referer.indexOf(req.host) == -1))) {
 
         CRMProfile = profileHelper.getCRMProfileData(externalCustomerID, false);
+        isCRMCustomer = profileHelper.getCustomAttribute(currentCustomerProfile, "isCRMCustomer");
+
         if (!isCRMCustomer && !CRMProfile.empty && CRMProfile.active) {
             isCRMCustomer = true;
 
             Transaction.wrap(function () {
                 dwCustomer.profile.custom.isCRMCustomer = true;
             });
+        } else if (!isCRMCustomer && !profileHelper.getCustomAttribute(currentCustomerProfile, "doNotRemindCRMUpgrade")) {
+            // redirect to CRM upgrade page
+            res.redirect(URLUtils.url("Login-Show", "action", "crm_upgrade", "sign_in", "true").toString());
+
+            return next();
+        } else if (!isCRMCustomer) {
+            CRMProfile = null;
         }
 
         var CouponListModel = new CRMCouponsList();
@@ -123,6 +132,13 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         }
     }
     var cid = brandHelper.getContentId("contact-us-section");
+
+    if (!empty(session.custom.login_url)) {
+        var redirect_url = session.custom.login_url;
+        delete session.custom.login_url;
+        res.redirect(redirect_url);
+        return next();
+    }
 
     if (session.custom.addToWhishList == true) {
         var redirPid = session.custom.pid;

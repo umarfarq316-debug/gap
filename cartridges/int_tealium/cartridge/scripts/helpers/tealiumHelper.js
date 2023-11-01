@@ -584,7 +584,7 @@ function buildDataLayer(httpParameterMap) {
         }
 
         if (searchTerm != null) {
-            dl.internal_search_keyword = enc(searchTerm);
+            dl.internal_search_keyword = brandCode + ":" + enc(searchTerm);
         }
 
         if (productId != null) {

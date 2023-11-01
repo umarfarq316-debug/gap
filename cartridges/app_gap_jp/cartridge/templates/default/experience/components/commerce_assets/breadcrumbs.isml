@@ -4,7 +4,7 @@
 
 <isset name="customPreferenceId" value="${"enableBreadcrumbs" + pdict.brandId}" scope="page" />
 <isif condition="${Site.getCurrent().getCustomPreferenceValue(customPreferenceId)}">
-    <div id="${pdict.id}" class="breadcrumbs ${!brandHelper.isGAPBrand() ? 'container mx-auto' : ''}">
+    <div id="${pdict.id}" class="breadcrumbs ${!brandHelper.isGAPBrand() ? ' ' : ''}">
         <isset name="listLength" value="${pdict.breadcrumbList ? pdict.breadcrumbList.length : 0 }" scope="page" />
         <isloop items="${pdict.breadcrumbList}" var="breadcrumb" status="loopStatus" >
             <isset name="breadcrumbName" value="${breadcrumb.split("||")[0]}" scope="page" />

@@ -65,6 +65,7 @@
                                             class="coupon-detail-link overlay-click-disabled btn ${reward.expired ? 'link coupon-details': 'inverted'}"
                                             aria-label="${Resource.msg("label.coupons.view","account",null)}"
                                             data-title="${Resource.msg('label.coupon.detail','account',null)}"
+                                            data-coupon-id="${reward.id}"
                                         >
                                             <isprint value="${Resource.msg("label.coupons.view","account",null)}" />
                                         </a>
