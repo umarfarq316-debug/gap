@@ -16,7 +16,9 @@
                         <isif condition="${subCategoryCustom.marketingBannerHeading}">
                             <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
                         <iselse>
-                            <isprint value="${subCategory.displayName}" encoding="on" />
+                            <isif condition="${!empty(subCategory.subCategories)}">
+                                <isprint value="${subCategory.displayName}" encoding="on" />
+                            </isif>
                         </isif>
                     </h4>
                 </isif>
