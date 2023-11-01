@@ -548,3 +548,18 @@
 .search-svg-icon {
     color: #000000;
 }
+input::placeholder {
+    color: $gray80 !important;
+}
+.form-control-label, .ping-body-container label {
+    color: $gray80 !important;
+}
+.homepage-br .form-control.search-field.header-search-input::placeholder {
+    color: white !important;
+}
+.homepage-br .navbar-header:hover .form-control.search-field.header-search-input::placeholder  {
+    color: black !important;
+}
+.br .search .form-control.search-field.header-search-input::placeholder {
+    color: black !important;
+}
