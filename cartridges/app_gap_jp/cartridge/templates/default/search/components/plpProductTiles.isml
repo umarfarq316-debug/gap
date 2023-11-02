@@ -35,28 +35,25 @@
         <isloop items="${productSearch.productIds}" var="product">
             <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
             <isset name="catCustomAttr" value="${ pdict.tzaAttributes.showOOSProduct}" scope="page" />
-            <isset name="showShade" value="${ !isInStock && catCustomAttr}" scope="page" />
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
-            <isif condition="${Orderable && !showShade}">
-                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${showShade ? 'OOS' : ''}">
+            <isif condition="${Orderable}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
-                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr)}" />
                     </isobject>
                 </div>
-            <iselseif condition="${!Orderable && showShade}">
-                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${showShade ? 'OOS' : ''}">
+            <iselseif condition="${!Orderable && catCustomAttr}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
-                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr)}" />
                     </isobject>
                 </div>
-            <iselseif condition="${catCustomAttr === null && showShade === null}">
-                <isif condition="${Orderable}">
-                    <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
-                        <isobject object="${product.productSearchHit}" view="searchhit">
-                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', showShade)}" />
-                        </isobject>
-                    </div>
-                </isif>
+            <iselseif condition="${!catCustomAttr}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
+                    <isobject object="${product.productSearchHit}" view="searchhit">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr)}" />
+                    </isobject>
+                </div>
             </isif>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
