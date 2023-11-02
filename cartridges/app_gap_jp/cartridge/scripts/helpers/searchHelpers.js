@@ -98,7 +98,7 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
         var categoryProductSearch = base.search(req, res).productSearch;
         var category = apiProductSearch.category;
         plpCount = categoryProductSearch.count;
-        productSearchCategories.push({productSearch: categoryProductSearch, category: category});
+        productSearchCategories.push({productSearch: categoryProductSearch, category: category, isNotSubCategory: true});
         result = {
             productSearchCategories : productSearchCategories,
             category : category,
