@@ -147,7 +147,7 @@
             margin: rem-calc(24) auto 0 0;
             padding: rem-calc(16 16 18);
             width: 100%;
-            height: rem-calc(112);
+            min-height: rem-calc(112);
             max-width: none;
             box-shadow: inset 0 rem-calc(1) 0 $bright-gray;
 
@@ -155,7 +155,7 @@
                 left: 0;
                 right: 0;
                 margin: rem-calc(15) auto 0 rem-calc(8);
-                width: rem-calc(343);
+                min-width: rem-calc(343);
             }
 
             &::after {
@@ -232,9 +232,8 @@
                     content: "";
                     position: absolute;
                     display: inline-block;
-                    top: rem-calc(5);
                     width: rem-calc(12);
-                    height: rem-calc(24);
+                    height: rem-calc(12);
                     background-image: url($icon-close-grey);
                     background-repeat: no-repeat;
                     background-size: rem-calc(12);
