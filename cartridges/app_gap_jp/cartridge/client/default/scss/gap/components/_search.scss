@@ -111,3 +111,9 @@
 .sort-by-section {
     background-color: white;
 }
+input::placeholder {
+    color: $gray80 !important;
+}
+.form-control-label, .ping-body-container label {
+    color: $gray80 !important;
+}
