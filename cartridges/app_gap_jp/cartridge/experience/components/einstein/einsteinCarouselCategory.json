@@ -16,6 +16,34 @@
             ]
         },
         {
+            "id": "background",
+            "name": "Background",
+            "description": "Configuration for background color or image",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundColor",
+                    "name": "Background Color",
+                    "required": false,
+                    "type": "custom",
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "backgroundImage",
+                    "name": "Background Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "backgroundImageMobile",
+                    "name": "Background Image (Mobile)",
+                    "type": "image",
+                    "required": false
+                }
+            ]
+        },
+        {
             "id": "data",
             "name": "Recommendation Rules",
             "description": "The recommender and recommendation tile work against",
@@ -107,7 +135,7 @@
                     "id": "smCarouselSlidesToDisplay",
                     "name": "Number of slides to display on tablets",
                     "type": "enum",
-                    "values": [1, 2, 3, 4, 6],
+                    "values": [1, 2, 3, 4, 5, 6],
                     "required": true
                 }
             ]
@@ -127,7 +155,7 @@
                     "id": "mdCarouselSlidesToDisplay",
                     "name": "Number of slides to display on desktop",
                     "type": "enum",
-                    "values": [1, 2, 3, 4, 6],
+                    "values": [1, 2, 3, 4, 5, 6],
                     "required": true
                 }
             ]
