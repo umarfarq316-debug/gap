@@ -31,7 +31,10 @@
                             </span>
                             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                             <span class="tooltip d-none">
-                                <iscontentasset aid="security-code-tooltip-content" />
+                                <isset name="tooltipContent" value="${require("dw/content/ContentMgr").getContent("security-code-tooltip-content")}" scope="page" />                                
+                                <isif condition="${tooltipContent != null && tooltipContent.online}">
+                                    <isprint value="${tooltipContent.custom.body}" encoding="off" />                                    
+                                </isif>
                             </span>
                         </button>
                     </div>
