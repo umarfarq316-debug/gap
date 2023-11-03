@@ -29,7 +29,7 @@
                                 <isif condition="${refinementValue.selected}">checked</isif>>
 
                             <label class="size-label ${refinementValue.selected ? "selected": ""}" for="gapIncSizeFacetIds_${refinementValue.id}">
-                                <isprint value="${refinementValue.value == 0 ? '00' : refinementValue.value}" encoding="off" />
+                                <isprint value="${refinementValue.value}" encoding="off" />
                                 <isif condition="${refinementValue.subValue && empty(refinementValue.value)}">
                                     <span class="swatch-sub-value">
                                         <isprint value="${refinementValue.subValue}" />
