@@ -308,3 +308,8 @@
         </div>
     </div>
 </isif>
+
+<iscomment> Do not remove this code. This is added as part of product carousel task GAPJP-1080. Even with commented isslot tags, slots are visible in BM.
+    <isslot id="einstein-product-in-a-category-br" context="category" context-object="${pdict.category}" description="Banana Republic Einstein Product In a Category"/>
+    <isslot id="einstein-product-in-a-category-gap" context="category" context-object="${pdict.category}" description="GAP Einstein Product In a Category"/>
+</iscomment>

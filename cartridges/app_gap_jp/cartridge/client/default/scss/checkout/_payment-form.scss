@@ -216,6 +216,7 @@
                     content: "";
                     position: relative;
                     display: inline-block;
+                    flex: none;
                     width: rem-calc(20);
                     height: rem-calc(20);
                     background-image: url($icon-info-3);
