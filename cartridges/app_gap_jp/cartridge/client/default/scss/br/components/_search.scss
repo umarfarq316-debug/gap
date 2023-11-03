@@ -551,7 +551,7 @@
 input::placeholder {
     color: $gray80 !important;
 }
-.form-control-label, .ping-body-container label {
+#trackorder-form-email ~ .form-control-label, input#trackorder-form-number ~ .form-control-label {
     color: $gray80 !important;
 }
 .homepage-br .br .search .form-control.search-field.header-search-input::placeholder {
