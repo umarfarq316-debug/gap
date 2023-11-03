@@ -173,6 +173,22 @@ base.getOrderableStatus = function (productID) {
 base.getAllImages = function (product, type) {
     var images = product.getImages(type);
 
+    if (images.length == 0 && product.master)  {
+        var variants = product.getVariants();
+        if (!empty(variants)) {
+            images = variants[0].getImages(type);
+        } else if (images.length == 0) {
+            var product_variants = product.getVariants().iterator();
+            while (product_variants.hasNext()) {
+                var variant = product_variants.next();
+                images = variant.getImages(type);
+                if (images.length >= 1) {
+                    break;
+                }
+            }
+        }
+    }
+
     // Get alternate images from master product, if product has less than one image or one image
     if (images.length <= 1) {
         var ProductMgr = require("dw/catalog/ProductMgr");

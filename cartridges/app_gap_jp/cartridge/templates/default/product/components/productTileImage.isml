@@ -27,7 +27,7 @@
     
     <isset name="enableQuickBuy" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableQuickBuy")}" scope="page" />
     <isif condition="${pdict.display.showQuickView !== false && enableQuickBuy}">
-        <div class="quickview hidden-sm-down" data-src="${pdict.urls.quickView}"
+        <div class="quickview hidden-sm-down ${pdict.product.available ? '' : 'd-none'}" data-src="${pdict.urls.quickView}"
             data-toggle="modal"
             data-target="#quickViewModal"
             title="${Resource.msgf('button.quickview', 'common', null, product.productName)}"

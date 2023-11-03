@@ -147,7 +147,7 @@
             margin: rem-calc(24) auto 0 0;
             padding: rem-calc(16 16 18);
             width: 100%;
-            height: rem-calc(112);
+            min-height: rem-calc(112);
             max-width: none;
             box-shadow: inset 0 rem-calc(1) 0 $bright-gray;
 
@@ -155,7 +155,7 @@
                 left: 0;
                 right: 0;
                 margin: rem-calc(15) auto 0 rem-calc(8);
-                width: rem-calc(343);
+                min-width: rem-calc(343);
             }
 
             &::after {
@@ -207,6 +207,43 @@
             padding-bottom: rem-calc(9);
             margin: 0 0 rem-calc(8);
             position: relative;
+
+            .tooltip-title-content {
+                align-items: center;
+                display: flex;
+
+                &::before {
+                    content: "";
+                    position: relative;
+                    display: inline-block;
+                    width: rem-calc(20);
+                    height: rem-calc(20);
+                    background-image: url($icon-info-3);
+                    background-repeat: no-repeat;
+                    background-size: rem-calc(20);
+                    margin-right: rem-calc(10);
+                    
+                    @include media-breakpoint-down(lg) {
+                        margin-right: rem-calc(3);
+                    }
+                }
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    display: inline-block;
+                    width: rem-calc(12);
+                    height: rem-calc(12);
+                    background-image: url($icon-close-grey);
+                    background-repeat: no-repeat;
+                    background-size: rem-calc(12);
+                    right: 0;
+                    
+                    @include media-breakpoint-down(lg) {
+                        right: rem-calc(-5);
+                    }
+                }
+            }
 
             .svg-icon {
                 margin-right: rem-calc(10);
