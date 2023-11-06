@@ -134,3 +134,26 @@
         top: calc(50% - 16px);
     }
 }
+
+.einstein-product-carousel {
+    position: relative;
+    height: fit-content;
+
+    .slot-product-carousel {
+        position: absolute;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+
+        .product-carousel-list {
+            width: 100%;
+        }
+    }
+    
+    .recommendations .slick-arrow {
+        top: calc((50% - 16px));
+    }
+}

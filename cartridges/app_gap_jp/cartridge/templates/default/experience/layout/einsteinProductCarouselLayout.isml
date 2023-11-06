@@ -1,4 +1,4 @@
-<div class="product-carousel" data-sm-slides="${pdict.carouselSizeMobile}" data-lg-slides="${pdict.carouselSizeDesktop}"
+<div class="product-carousel product-carousel-${pdict.brand ? pdict.brand : session.custom.brand}" data-sm-slides="${pdict.carouselSizeMobile}" data-lg-slides="${pdict.carouselSizeDesktop}"
     <isif condition="${!empty(pdict.imageDesktop) && !empty(pdict.imageDesktop.src)}">style="background-image: url(${pdict.imageDesktop.src.desktop})"</isif>
 >
     <isif condition="${pdict.title || (pdict.ctaText && pdict.ctaLink)}">
@@ -22,7 +22,7 @@
         </div>
     </isif>
 
-    <div class="container-full-nolimit">
+    <div class="container">
         <div id="${pdict.id}" class="product-slide slide position-relative">
             <div class="carousel-inner w-100 mx-auto" role="listbox">
                 <isreplace/>
