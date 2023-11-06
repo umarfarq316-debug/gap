@@ -112,8 +112,53 @@
     background-color: white;
 }
 input::placeholder {
-    color: $gray80 !important;
+    color: $gray80;
 }
 #trackorder-form-email ~ .form-control-label, input#trackorder-form-number ~ .form-control-label {
     color: $gray80 !important;
+}
+#couponCode ~ label.coupon-code-label {
+    color: $gray80;
+}
+#checkout-main input[type=text] ~ label, #checkout-main input[type=tel] ~ label {
+    color: $gray80;
+}
+.account-page .is-invalid input[type=text] ~ label {
+    color: $gray80 !important;
+}
+.account-page input[type=text]:focus ~ label {
+    color: #555 !important;
+}
+.account-page .is-invalid input[type=email] ~ label {
+    color: $gray80 !important;
+}
+.account-page input[type=email]:focus ~ label {
+    color: #555 !important;
+}
+.account-page .is-invalid input[type=tel] ~ label {
+    color: $gray80 !important;
+}
+.account-page input[type=tel]:focus ~ label {
+    color: #555 !important;
+}
+#currentPassword ~ label {
+    color: $gray80;
+}
+#currentPassword:focus ~ label {
+    color: #555 !important;
+}
+#newPassword ~ label {
+    color: $gray80;
+}
+#newPassword:focus ~ label {
+    color: #555 !important;
+}
+input#currentPassword:not(:invalid) ~ label {
+    color: #555 !important;
+}
+input#newPassword:not(:invalid) ~ label {
+    color: #555 !important;
+}
+.address-form-container input ~ label {
+    color: $gray80;
 }
