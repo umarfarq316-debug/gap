@@ -307,12 +307,18 @@ module.exports = function () {
             mobileFirst: true,
             dots: slideContainer.data("dots") != undefined,
             arrows: true,
-            slidesToShow: slideContainer.data("sm") ? slideContainer.data("sm") : 2.5,
+            slidesToShow: slideContainer.data("xs") ? slideContainer.data("xs") : 2.5,
             responsive: [
                 {
                     breakpoint: breakpointUtil.breakpoints.lg,
                     settings: {
                         slidesToShow: slideContainer.data("md") ? slideContainer.data("md") : 5.1,
+                    }
+                },
+                {
+                    breakpoint: breakpointUtil.breakpoints.sm,
+                    settings: {
+                        slidesToShow: slideContainer.data("sm") ? slideContainer.data("sm") : 3.1,
                     }
                 }
             ]
