@@ -1,7 +1,29 @@
 <isdecorate template="experience/layout/einsteinProductCarouselLayout">
-    <isif condition="${session.custom.brand && session.custom.brand == "br"}">
-        <isslot id="einstein-product-in-a-category-br" context="category" context-object="${pdict.category}" description="Banana Republic Einstein Product In a Category"/>
-    <iselse>
-        <isslot id="einstein-product-in-a-category-gap" context="category" context-object="${pdict.category}" description="GAP Einstein Product In a Category"/>
-    </isif>
+    <div class="pb-1 einstein-product-carousel"
+        <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor.value}"</isif>
+        >
+        <isif condition="${pdict.bgImage}">
+            <figure class="photo-tile-figure">
+                <picture>
+                    <source srcset="${pdict.bgImage.src.desktop}" media="(min-width: 1024px)"/>
+                    <source srcset="${pdict.bgImage.src.tablet}" media="(min-width: 768px)"/>
+                    <source srcset="${pdict.bgImageMobile.src.mobile}" media="(min-width: 300px)"/>
+                    <img
+                        class="photo-tile-image image-fluid" src=""
+                        style="--focal-point-x:${pdict.bgImage.focalPointX}; --focal-point-y:${pdict.bgImage.focalPointY}"
+                        <isif condition="${pdict.bgImage.alt}">alt="${pdict.bgImage.alt}" title="${pdict.bgImage.alt}"</isif>
+                    />
+                </picture>
+            </figure>
+        </isif>
+        <div class="<isif condition="${pdict.bgImage !== null}">slot-product-carousel</isif>">
+            <div class="product-carousel-list">                
+                <isif condition="${session.custom.brand && session.custom.brand == "br"}">
+                    <isslot id="einstein-product-in-a-category-br" context="category" context-object="${pdict.category}" description="Banana Republic Einstein Product In a Category"/>
+                <iselse>
+                    <isslot id="einstein-product-in-a-category-gap" context="category" context-object="${pdict.category}" description="GAP Einstein Product In a Category"/>
+                </isif>
+            </div>       
+        </div>
+    </div>
 </isdecorate>

@@ -14,6 +14,34 @@
             }]
         },
         {
+            "id": "background",
+            "name": "Background",
+            "description": "Configuration for background color or image",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundColor",
+                    "name": "Background Color",
+                    "required": false,
+                    "type": "custom",
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "backgroundImage",
+                    "name": "Background Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "backgroundImageMobile",
+                    "name": "Background Image (Mobile)",
+                    "type": "image",
+                    "required": false
+                }
+            ]
+        },
+        {
             "id": "carouselConfig",
             "name": "Carousel Configuration",
             "description": "Number of product that should be displayed on store front",
