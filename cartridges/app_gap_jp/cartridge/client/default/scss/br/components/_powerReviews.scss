@@ -147,8 +147,9 @@
     .pr-review-display a , .pr-rd-to-top a {
         color: #404040 !important; 
         font-size: 14px;
-        line-height: 24px;
+        line-height: 24px !important;
         font-weight: 700;
+        font-family: "Lynstone-regular";
     }
 }
 
