@@ -849,6 +849,10 @@
                         color: $black;
                     }
                 }
+
+                &:nth-last-of-type(even) {
+                    background-color: $white;
+                }
             }
         }
     }
