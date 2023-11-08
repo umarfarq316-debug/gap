@@ -287,7 +287,7 @@ module.exports = function () {
         if ($modalInput.length) {
             setTimeout(function () {
                 $modalInput.click();
-                $modalInput.focus();
+                $modalInput.select();
             }, 100);
         }
     }).on("hidden.bs.modal", function () {

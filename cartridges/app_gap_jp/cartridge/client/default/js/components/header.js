@@ -128,10 +128,6 @@ module.exports = function () {
         }
     });
 
-    $("body").on("click", ".search-link", function () {
-        $(".header-search-input").focus();
-    });
-
     $("body").on("click", ".borderMsgHeader", function (event) {
         event.preventDefault();
         var isAndroid = navigator.userAgent.toLowerCase().indexOf("android");
