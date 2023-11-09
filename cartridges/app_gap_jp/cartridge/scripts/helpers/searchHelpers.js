@@ -1,6 +1,7 @@
 "use strict";
 
 var base = module.superModule;
+var preferences = require("*/cartridge/scripts/helpers/preference");
 
 
 /**
@@ -127,8 +128,9 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
     if (!empty(params.q)) {
         showOOSProduct = true;
     }
-    if (!showOOSProduct) {
-        apiProductSearch.setOrderableProductsOnly(true);
+    var isEnableShowoos = preferences.getValue("enableShowoos");
+    if (showOOSProduct && isEnableShowoos) {
+        apiProductSearch.setOrderableProductsOnly(false);
     }
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
     var defaultSortingRule = selectedCategory && selectedCategory.defaultSortingRule ? selectedCategory.defaultSortingRule: null;
@@ -164,8 +166,9 @@ function setupSearch(apiProductSearch, params, httpParameterMap) {
     if (!empty(params.q)) {
         showOOSProduct = true;
     }
-    if (!showOOSProduct) {
-        apiProductSearch.setOrderableProductsOnly(true);
+    var isEnableShowoos = preferences.getValue("enableShowoos");
+    if (showOOSProduct && isEnableShowoos) {
+        apiProductSearch.setOrderableProductsOnly(false);
     }
 
     searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
@@ -189,6 +192,19 @@ function setupSortingRule(apiProductSearch, params, httpParameterMap) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var searchModelHelper = require("*/cartridge/scripts/search/search");
     var setupSortingRuleOpt = require("*/cartridge/scripts/helpers/setupSortingRuleOpt");
+    
+    var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
+    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
+    var isEnableShowoos = preferences.getValue("enableShowoos");
+    if (!empty(params.q)) {
+        showOOSProduct = true;
+    }
+    if (showOOSProduct && isEnableShowoos) {
+        apiProductSearch.setOrderableProductsOnly(false);
+    }
+
     var sortId = setupSortingRuleOpt.setSortingRuleOpt(params.q);
     var sortingRule; 
     if (sortId) {
