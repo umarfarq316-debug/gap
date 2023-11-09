@@ -11,7 +11,7 @@
     </li>
     <li class="nav-item  nav-item-materials">
         <a id="tab-material" data-bs-target="#pane-material" aria-controls="pane-material" class="tablinks link nav-link" role="tab" data-bs-toggle="tab" aria-selected="false">
-            <isprint value="${Resource.msg('label.item.materials', 'product', null)}" />
+            <isprint value="${Resource.msg('label.item.materialsgap', 'product', null)}" />
         </a>
     </li>
 </ul>
@@ -270,7 +270,7 @@
         <div class="card-header" role="tab" id="heading-material">
             <h5 class="mb-0">
                 <a data-bs-toggle="collapse" href="#collapse-material" aria-expanded="false" aria-controls="collapse-material" class="tablinks mobile-collapsible">
-                    <isprint value="${Resource.msg('label.item.materials', 'product', null)}" />
+                    <isprint value="${Resource.msg('label.item.materialsgap', 'product', null)}" />
                 </a>
             </h5>
         </div>
