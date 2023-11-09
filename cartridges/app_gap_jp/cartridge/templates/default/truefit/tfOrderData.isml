@@ -1,10 +1,5 @@
-<isset name="isProduction" scope="page" value="${require("dw/system/System").getInstanceType() == require("dw/system/System").PRODUCTION_SYSTEM}"/>
+<isset name="instanceID" scope="page" value="${tfConfiguration && tfConfiguration.instanceGroup ? tfConfiguration.instanceGroup : "staging"}"/>
 <isset name="activeBrandID" scope="page" value="${brandHelper.isGAPBrand() ? "gap" : "ban"}"/>
-<isif condition="${isProduction}">
-    <isset name="instanceID" value="prod" scope="page"/>
-<iselse/>
-    <isset name="instanceID" value="staging" scope="page"/>
-</isif>
 <script>
 ;(function (r, e, o) {
     var w = window, d = document,t,s,x;
