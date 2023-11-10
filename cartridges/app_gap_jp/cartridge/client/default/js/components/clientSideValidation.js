@@ -91,6 +91,19 @@ function validateInvalidFields($form) {
     });
 }
 
+// validates whether the user has selected the gender
+function checkGenderInput() {
+    var $genderRadioButton = $(".form-group.customer-gender input[name='gender']");
+    var $genderHiddenInput = $(".form-group.customer-gender input[name$=\"_customer_gender\"]");
+
+    if (!$genderRadioButton.hasClass("efo_valid")) {
+        $genderHiddenInput.val("");
+    } else {
+        $genderHiddenInput.removeClass("is-invalid");
+        $genderHiddenInput.closest(".form-group").removeClass("is-invalid");
+    }
+}
+
 module.exports = {
     invalid: function () {
         $("form input, form select, form textarea").on("invalid", function (e) {
@@ -238,6 +251,7 @@ module.exports = {
         $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
+            checkGenderInput();
         });
     },
 
@@ -254,7 +268,6 @@ module.exports = {
             $(".submitpaymentvalidate").removeAttr("disabled");
         });
         $("form").on("invalid", function () {
-            $(this).find("[type='submit']").attr("disabled", true);
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").attr("disabled", true);
                 $(".submitpaymentvalidate").removeAttr("disabled");
@@ -275,6 +288,12 @@ module.exports = {
         //Efo customization
         $(".payment-form .card-number-wrapper .crm-profile-submit").on("click", function () {
             $(this).find("p.erme").remove();
+        });
+
+        $(".form-group.customer-gender input[name='gender']").on("click", function () {
+            setTimeout(function () {
+                checkGenderInput();
+            }, 50);
         });
 
         require("./formHandler").clearField();

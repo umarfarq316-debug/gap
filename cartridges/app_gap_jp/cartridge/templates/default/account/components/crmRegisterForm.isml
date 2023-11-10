@@ -8,7 +8,7 @@
             type="text"
             class="form-control"
             id="registration-form-email"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+            data-missing-error="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
             data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
             data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
             aria-describedby="form-email-error"
@@ -163,7 +163,7 @@
         </div>
         <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
             <div class="d-flex gap-4">
-                <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
+                <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"/>
                 <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
                     <div class="d-flex gap-1 radio-options">
                         <input type="radio" name="gender" id="gender-${gender.value.toLowerCase()}" value="${gender.value}">
@@ -174,7 +174,7 @@
                 </isloop>
             </div>
             <div class="invalid-feedback" id="State">
-                <isprint value="${pdict.registrationForm.customer.gender.error}" />
+                <isprint value="${Resource.msg('error.message.gender.not.selected', 'forms', null)}" />
             </div>
         </div>
     </div>
@@ -284,7 +284,7 @@
         </label>
     </div>
 
-    <button type="submit" class="btn btn-block btn-primary w-100 my-4" disabled>
+    <button type="submit" class="btn btn-block btn-primary w-100 my-4">
         ${Resource.msg('button.createaccount.registration', 'registration', null)}
     </button>
 </form>
