@@ -59,6 +59,10 @@
             @include media-breakpoint-up(md) {
                 position: sticky;
                 top: rem-calc(5);
+
+                &.is-sticky-hidden {
+                    position: static;
+                }
             }
         }
     }
