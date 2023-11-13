@@ -296,6 +296,19 @@ module.exports = {
             }, 50);
         });
 
+        $(".form-group.privacy-policy-wrapper input[name='privacy-policy']").on("click", function () {
+            var $this = $(this);
+            var $privacyWrapper = $this.closest(".form-group");
+
+            if (!$this.prop("checked")) {
+                if (!$privacyWrapper.hasClass("is-invalid")) {
+                    $privacyWrapper.addClass("is-invalid");
+                }
+            } else {
+                $privacyWrapper.removeClass("is-invalid");
+            }
+        });
+
         require("./formHandler").clearField();
     },
 

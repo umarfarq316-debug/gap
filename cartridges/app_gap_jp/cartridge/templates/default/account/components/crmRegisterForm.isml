@@ -272,16 +272,19 @@
 
     <input type="text" class="d-none" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
 
-    <div class="privacy-policy d-flex  gap-1 col-12">
-        <isset name="brandId" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
-        <isset name="privacyPolicy" value="${pdict.privacyPolicyUrl}" scope="page" />
-        <isset name="terms" value="${pdict.termsUrl}" scope="page" />
-        <isset name="membershipTermsGap" value="${pdict.membershipTermsGap}" scope="page" />
-        <isset name="membershipTermsBr" value="${pdict.membershipTermsBr}" scope="page" />
-        <input type="checkbox" class="col-2" name="privacy-policy" required id="privacy-policy">
-        <label class="privacy-policy-text" for="privacy-policy">
-            <isprint value="${Resource.msgf('description.privacypolicy.registration.' + brandId , 'registration', null, terms, membershipTermsGap, membershipTermsBr, privacyPolicy)}" encoding="off" />
-        </label>
+    <div class="form-group privacy-policy-wrapper required">
+        <div class="privacy-policy d-flex  gap-1 col-12">
+            <isset name="brandId" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
+            <isset name="privacyPolicy" value="${pdict.privacyPolicyUrl}" scope="page" />
+            <isset name="terms" value="${pdict.termsUrl}" scope="page" />
+            <isset name="membershipTermsGap" value="${pdict.membershipTermsGap}" scope="page" />
+            <isset name="membershipTermsBr" value="${pdict.membershipTermsBr}" scope="page" />
+            <input type="checkbox" class="col-2" name="privacy-policy" required id="privacy-policy" data-missing-error="${Resource.msg('error.message.check.agreement','forms',null)}">
+            <label class="privacy-policy-text" for="privacy-policy">
+                <isprint value="${Resource.msgf('description.privacypolicy.registration.' + brandId , 'registration', null, terms, membershipTermsGap, membershipTermsBr, privacyPolicy)}" encoding="off" />
+            </label>
+        </div>
+        <div class="invalid-feedback" id="privacy-policy"></div>
     </div>
 
     <button type="submit" class="btn btn-block btn-primary w-100 my-4">
