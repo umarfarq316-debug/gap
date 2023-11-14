@@ -99,7 +99,7 @@
             </div>
         </div>
     </div>
-    <div class="tabrBRmobile d-md-none">
+    <div class="tabrBRmobile d-lg-none">
         <div id="content" class="${brandHelper.isGAPBrand() ? 'tab-content' : 'tabs-br'}" role="tablist">
             <div id="pane-details" class="tab-pane fade show ${brandHelper.isGAPBrand() ? 'active' : 'active'}" role="tabpanel" aria-labelledby="details-tab">
                 <div class="card-header" role="tab" id="heading-details">
