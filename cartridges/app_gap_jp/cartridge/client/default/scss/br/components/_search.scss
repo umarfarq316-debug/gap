@@ -608,3 +608,75 @@ input#newPassword:not(:invalid) ~ label {
 .address-form-container input ~ label {
     color: $gray80;
 }
+#reset-password-email ~ label {
+    color: #ccc;
+}
+#reset-password-email:focus ~ label {
+    color: #555;
+}
+.contact-us-form .is-invalid input[type=text] ~ label {
+    color: $gray80 !important;
+}
+.contact-us-form input[type=text]:focus ~ label {
+    color: #555 !important;
+}
+.contact-us-form .is-invalid input[type=email] ~ label {
+    color: $gray80 !important;
+}
+.contact-us-form input[type=email]:focus ~ label {
+    color: #555 !important;
+}
+.contact-us-form .is-invalid input[type=tel] ~ label {
+    color: $gray80 !important;
+}
+.contact-us-form input[type=tel]:focus ~ label {
+    color: #555 !important;
+}
+.contact-us-form input[type=text] ~ label {
+    color: $gray80 !important;
+}
+.contact-us-form input[type=email] ~ label {
+    color: $gray80 !important;
+}
+#contact-comment::placeholder {
+    color: #ccc;
+}
+.email-card .is-invalid input[type=text] ~ label {
+    color: $gray80 !important;
+}
+.email-card input[type=text]:focus ~ label {
+    color: #555 !important;
+}
+.email-card .is-invalid input[type=email] ~ label {
+    color: $gray80 !important;
+}
+.email-card input[type=email]:focus ~ label {
+    color: #555 !important;
+}
+.email-card .is-invalid input[type=tel] ~ label {
+    color: $gray80 !important;
+}
+.email-card input[type=tel]:focus ~ label {
+    color: #555 !important;
+}
+.email-card input[type=text] ~ label {
+    color: $gray80 !important;
+}
+.email-card input[type=email] ~ label {
+    color: $gray80 !important;
+}
+.email-card input[type=tel] ~ label {
+    color: $gray80 !important;
+}
+.form-control.search-field.header-search-input::placeholder {
+    color: #ccc !important;
+}
+.email-card input[type=number] ~ label {
+    color: $gray80 !important;
+}
+.email-card input[type=number]:focus ~ label {
+    color: #555 !important;
+}
+.email-card .is-invalid input[type=number] ~ label {
+    color: $gray80 !important;
+}
