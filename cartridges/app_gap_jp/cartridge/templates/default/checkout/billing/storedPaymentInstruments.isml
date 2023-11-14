@@ -31,14 +31,10 @@
                             </span>
                             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                             <span class="tooltip d-none">
-                                <span class="tooltip-title">
-                                    <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
-                                    <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
-                                    <isinlinesvg svg_src="icon-close" svg_width="12"/>
-                                </span>
-                                <span class="tooltip-content">
-                                    <isprint value="${Resource.msg('tooltip.security.code','creditCard',null)}" encoding="off" />
-                                </span>
+                                <isset name="tooltipContent" value="${require("dw/content/ContentMgr").getContent("security-code-tooltip-content")}" scope="page" />                                
+                                <isif condition="${tooltipContent != null && tooltipContent.online}">
+                                    <isprint value="${tooltipContent.custom.body}" encoding="off" />                                    
+                                </isif>
                             </span>
                         </button>
                     </div>

@@ -136,14 +136,7 @@
             </span>
             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
             <span class="tooltip d-none">
-                <span class="tooltip-title">
-                    <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
-                    <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
-                    <isinlinesvg svg_src="icon-close" svg_width="12"/>
-                </span>
-                <span class="tooltip-content">
-                    <isprint value="${Resource.msg('tooltip.security.code','creditCard',null)}" encoding="off" />
-                </span>
+                <iscontentasset aid="security-code-tooltip-content" />
             </span>
         </button>
     </div>

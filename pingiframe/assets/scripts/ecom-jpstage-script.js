@@ -63,14 +63,6 @@ $(document).ready(function() {
         }
     });
 
-    $("form").on("form-valid", function () {
-        $(this).find(".ping-button").removeAttr("disabled");
-    });
-
-    $("form").on("form-invalid", function () {
-        $(this).find(".ping-button").attr("disabled", true);
-    });
-
     $("form input").on("valid", function () {
         $(this).addClass("is-valid");
         $(this).removeClass("is-invalid"); 

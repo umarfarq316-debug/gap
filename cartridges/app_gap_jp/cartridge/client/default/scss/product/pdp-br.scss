@@ -814,6 +814,48 @@
             }
         }
     }
+
+    .size-chart {
+        .modal-content {
+            background-color: $light-gray;
+        }
+
+        .size-confirmation-header {
+            background-color: $beige;
+        }
+
+        select.sizechartDropdown {
+            background-color: $light-gray !important;
+        }
+
+        .sizeguide-btn.active {
+            background-color: $black;
+        }
+
+        .size-guide-table-wrapper {
+            .chart-column:first-child {
+                background-color: $white-smoke;
+
+                .cellText {
+                    color: $black;
+                }
+            }
+
+            .chart-column {
+                .topRow {
+                    background-color: $white-smoke;
+
+                    .cellText {
+                        color: $black;
+                    }
+                }
+
+                &:nth-last-of-type(even) {
+                    background-color: $white;
+                }
+            }
+        }
+    }
 }
 
 .reviews .p-w-r {

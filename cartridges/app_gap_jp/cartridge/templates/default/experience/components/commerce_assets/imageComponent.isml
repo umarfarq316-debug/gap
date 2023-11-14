@@ -47,5 +47,22 @@
                 </div>
             </isif>
         </isif>
+        <isif condition="${empty(pdict.svgImageDesktop) && empty(pdict.svgImageMobile)}">
+            <isif condition="${!empty(pdict.imageLink)}">
+                <a href="${pdict.imageLink}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
+                    <isif condition="${!empty(pdict.overlayText)}">
+                        <div class="text-center">
+                            <isprint value="${pdict.overlayText}" encoding="off" />
+                        </div>
+                    </isif>
+                </a>
+            <iselse>
+                <isif condition="${!empty(pdict.overlayText)}">
+                    <div class="h-100 d-flex align-items-center justify-content-center">
+                        <isprint value="${pdict.overlayText}" encoding="off" />
+                    </div>
+                </isif>
+            </isif>
+        </isif>
     </div>
 </div>

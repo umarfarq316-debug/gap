@@ -64,6 +64,7 @@ $icon-alarm-pdp: "data:image/svg+xml,%3Csvg width='16' height='18' viewBox='0 0 
 $icon-announcement: "data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z' stroke='%23002554' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 7V11' stroke='%23002554' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='round'/%3E%3Cpath d='M11 14.5V14.6' stroke='%23002554' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E%0A";
 $icon-announcement-black: "data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z' stroke='%23231F20' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 7V11' stroke='%23231F20' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='round'/%3E%3Cpath d='M11 14.5V14.6' stroke='%23231F20' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E%0A";
 $icon-redirect-arrow: "data:image/svg+xml,%3Csvg width='21' height='20' viewBox='0 0 21 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.5 11V17C16.5 18.1046 15.6046 19 14.5 19H3.5C2.39543 19 1.5 18.1046 1.5 17V6C1.5 4.89543 2.39543 4 3.5 4H9.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.5 1H19.5V7' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8.5 12L19.5 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A";
+$icon-info-3: "data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z' stroke='%23404040' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 16V12' stroke='%23404040' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='8' r='1' fill='%23404040'/%3E%3C/svg%3E";
 
 .svg-icon {
     @extend %svg-icon;
@@ -212,4 +213,8 @@ $icon-redirect-arrow: "data:image/svg+xml,%3Csvg width='21' height='20' viewBox=
 
 .svg-bg-icon-close-black {
     background-image: url($icon-close-black);
+}
+
+.svg-bg-icon-info-3 {
+    background-image: url($icon-info-3);
 }

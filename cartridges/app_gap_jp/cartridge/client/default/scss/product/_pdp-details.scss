@@ -31,8 +31,11 @@
         flex: 1 1 auto;
 
         img {
-            cursor: zoom-in;
             width: 100%;
+        }
+
+        .zoom-box img {
+            cursor: zoom-in;
         }
     }
 
@@ -59,6 +62,10 @@
             @include media-breakpoint-up(md) {
                 position: sticky;
                 top: rem-calc(5);
+
+                &.is-sticky-hidden {
+                    position: static;
+                }
             }
         }
     }

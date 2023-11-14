@@ -4,6 +4,8 @@ var Template = require("dw/util/Template");
 var HashMap = require("dw/util/HashMap");
 var PageRenderHelper = require("*/cartridge/experience/utilities/PageRenderHelper.js");
 
+var ImageTransformation = require("*/cartridge/experience/utilities/ImageTransformation.js");
+
 
 /**
  * Render logic for the product.productCarouselByCategory.
@@ -26,6 +28,16 @@ module.exports.render = function (context, modelIn) {
     model.ctaAppearance = content.get("ctaAppearance");
     model.id = "product-carousel-" + PageRenderHelper.safeCSSClass(context.component.getID());
     model.category = context.content.category;
+    var backgroundColor = content.get("backgroundColor");
+    var backgroundImage = content.get("backgroundImage");
+    var backgroundImageMobile = content.get("backgroundImageMobile");
+
+    model.bgColor = backgroundColor ? backgroundColor : null;
+    model.bgImage = backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null;
+    model.bgImageMobile = backgroundImageMobile ? ImageTransformation.getScaledImage(backgroundImageMobile) : 
+                        (backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null);
+
+    model.brand = require('*/cartridge/scripts/helpers/brand').getActiveBrandId();
 
     return new Template("experience/components/product/einsteinProductsInCategory").render(model).text;
 };
