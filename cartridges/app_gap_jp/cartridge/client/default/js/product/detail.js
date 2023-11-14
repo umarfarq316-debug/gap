@@ -142,8 +142,8 @@ $(document).ready(function () {
         }
     });
 
-    var $addToCartBtn;
-    if ($(".br-pdp")) {
+    var $addToCartBtn = "";
+    if ($(".br-pdp").length > 0) {
         $addToCartBtn = $(".product-details-section .br-pdp .quantity-cart-btn");
     } else {
         $addToCartBtn = $(".product-details-section .cart-and-ipay");

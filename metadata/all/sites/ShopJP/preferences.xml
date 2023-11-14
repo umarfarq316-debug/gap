@@ -690,10 +690,12 @@
             }</preference>
             <preference preference-id="tfConfiguration">{
                 "gap": {
-                    "enable": true
+                    "enable": true,
+                    "instanceGroup": "prod"
                 },
                 "br": {
-                    "enable": true
+                    "enable": true,
+                    "instanceGroup": "prod"
                 }
             }</preference>
             <preference preference-id="plpGridSize">8.0</preference>

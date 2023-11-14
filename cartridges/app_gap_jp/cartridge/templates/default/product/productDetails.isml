@@ -21,7 +21,7 @@
     </isscript>
 
     <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page" />
-    <input class="isProduction" value="${require("dw/system/System").getInstanceType() == require("dw/system/System").PRODUCTION_SYSTEM}" type="hidden">
+    <input class="instanceGroup" value="${tfConfiguration && tfConfiguration.instanceGroup ? tfConfiguration.instanceGroup : "staging"}" type="hidden">
     <input class="activeBrandID" type="hidden" value="${brandID}"/>
     <isset name="product" value="${pdict.product}" scope="page" />
     <isset name="isQuickView" value="${false}" scope="page" />
