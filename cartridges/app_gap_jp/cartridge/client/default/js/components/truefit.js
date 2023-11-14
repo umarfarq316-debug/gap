@@ -3,12 +3,7 @@
 module.exports = { function() {
     var TLA, activeInstance;
     var activeBrandName = document.querySelector(".activeBrandID").value;
-    var isProduction = document.querySelector(".isProduction").value;
-    if (isProduction == true) {
-        activeInstance = "prod";
-    } else {
-        activeInstance = "staging";
-    }
+    activeInstance = document.querySelector(".instanceGroup").value;
     if (activeBrandName == "gap") {
         TLA = "gap";
     } else {
