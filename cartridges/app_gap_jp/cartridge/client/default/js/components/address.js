@@ -89,8 +89,10 @@ module.exports = {
                             $form.find("[name$=\"verified\"]").attr("checked", "checked");
                             $(".save-address-error").empty();
                             $form.trigger("valid");
-                            $continueBtn.trigger("click");
-                            displayOrHideCheckoutNextButton(true);
+                            if ($continueBtn.length) {
+                                $continueBtn.trigger("click");
+                                displayOrHideCheckoutNextButton(true);
+                            }
                         }
                     }
 
