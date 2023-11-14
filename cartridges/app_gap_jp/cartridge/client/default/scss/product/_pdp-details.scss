@@ -31,8 +31,11 @@
         flex: 1 1 auto;
 
         img {
-            cursor: zoom-in;
             width: 100%;
+        }
+
+        .zoom-box img {
+            cursor: zoom-in;
         }
     }
 
