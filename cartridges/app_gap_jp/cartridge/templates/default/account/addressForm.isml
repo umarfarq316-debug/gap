@@ -32,7 +32,7 @@
                         placeholder="${pdict.addressForm.lastName.label}"
                         autocomplete="family-name"
                         data-missing-error="${Resource.msg('address.lastname.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
                     <label class="form-control-label" for="lastName">
                         <isprint value="${pdict.addressForm.lastName.label}" encoding="off" />
                     </label>
@@ -51,7 +51,7 @@
                         placeholder="${pdict.addressForm.firstName.label}"
                         autocomplete="given-name"
                         data-missing-error="${Resource.msg('address.firstname.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
                     <label class="form-control-label" for="firstName">
                         <isprint value="${pdict.addressForm.firstName.label}" encoding="off" />
                     </label>
@@ -80,9 +80,9 @@
                         placeholder="${pdict.addressForm.postalCode.label}"
                         autocomplete="off"
                         data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                        data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
-                        data-pattern-mismatch="${Resource.msg('error.message.zipcode.missing', 'forms', null)}">
+                        data-range-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                        data-parse-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.message.7digits', 'forms', null)}">
                     <label class="form-control-label" for="zipCode">
                         <isprint value="${pdict.addressForm.postalCode.label}" encoding="off" />
                     </label>
@@ -130,7 +130,7 @@
                         placeholder="${pdict.addressForm.city.label}"
                         autocomplete="locality"
                         data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.between2and50', 'forms', null)}">
+                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                     <label class="form-control-label" for="city">
                         <isprint value="${pdict.addressForm.city.label}" encoding="off" />
                     </label>
@@ -151,7 +151,7 @@
                         placeholder="${Resource.msg("field.address1.placeholder", "address", null)}"
                         autocomplete="address-line1"
                         data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
+                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                     <label class="form-control-label" for="address1">
                         <isprint value="${Resource.msg('field.billing.address.one','address',null)}" encoding="off" />
                     </label>
