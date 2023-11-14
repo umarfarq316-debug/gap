@@ -633,6 +633,13 @@
                 }
             }
         }
+
+        label.privacy-policy-text {
+            position: initial;
+            font-size: rem-calc(14);
+            line-height: rem-calc(24);
+            white-space: wrap;
+        }
     }
 
     .birthday-selector {
