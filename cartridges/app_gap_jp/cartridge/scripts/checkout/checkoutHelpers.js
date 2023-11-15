@@ -472,6 +472,47 @@ function getTFOrderData(orderModel) {
     }
 }
 /**
+ * Get Order line item details for FindMine
+ * @param {Object} orderModel - Order Model
+ * @returns {Object} Order line item details
+ */
+function getFMOrderData(orderModel) {
+    var fmConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration");
+    var fmLogger = require("dw/system/Logger").getLogger("FindMine", "FindMine");
+    var ProductMgr = require('dw/catalog/ProductMgr');
+    if (fmConfiguration && fmConfiguration.enable) {
+        var lineItems = [];
+        var grossDiscount = 0;
+        if (orderModel.items && orderModel.items.items.length > 0) {
+            orderModel.items.items.forEach(function (lineItem) {
+                var product = ProductMgr.getProduct(lineItem.id);
+                var lineItemData = {
+                    productId: product.masterProduct.ID,
+                    color_id: product.custom.color,
+                    product_sku: lineItem.id,
+                    product_quantity: lineItem.quantity,
+                    product_list_price: lineItem.priceTotal.unitPrice,
+                };
+                lineItems.push(lineItemData);
+                grossDiscount = grossDiscount + lineItem.priceTotal.grossPromotionPrice ? parseFloat(lineItem.priceTotal.grossPromotionPrice.replace(/[^\d.-]/g, '')) : 0;
+            });
+        }
+        var findMineOrderData = {
+            application: fmConfiguration.appID,
+            transaction_id: orderModel.orderNumber,
+            total_price: parseFloat(orderModel.priceTotal.replace(/[^\d.-]/g, '')),
+            total_discount: grossDiscount,
+            customer_id: orderModel.orderEmail,
+            items: lineItems
+        };
+
+        fmLogger.info("FindMine Order Data: {0}", JSON.stringify(findMineOrderData));
+
+        return findMineOrderData;
+    }
+}
+
+/**
  * Sends a confirmation to the current user
  * @param {dw.order.Order} order - The current user's order
  * @returns {Boolean}
@@ -533,5 +574,6 @@ module.exports = Object.assign(module.superModule, {
     sendConfirmationEmail: sendConfirmationEmail,
     redeemAppliedCoupons: redeemAppliedCoupons,
     handlePayments: handlePayments,
-    getTFOrderData: getTFOrderData
+    getTFOrderData: getTFOrderData,
+    getFMOrderData: getFMOrderData
 });

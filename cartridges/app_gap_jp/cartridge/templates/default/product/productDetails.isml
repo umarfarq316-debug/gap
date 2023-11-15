@@ -21,6 +21,7 @@
     </isscript>
 
     <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page" />
+    <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page" />
     <input class="instanceGroup" value="${tfConfiguration && tfConfiguration.instanceGroup ? tfConfiguration.instanceGroup : "staging"}" type="hidden">
     <input class="activeBrandID" type="hidden" value="${brandID}"/>
     <isset name="product" value="${pdict.product}" scope="page" />
@@ -181,7 +182,21 @@
                         </div>
                     </isif>
                 </div>
-
+                <isif condition="${fmConfiguration && fmConfiguration.enable}">
+                    <!-- StartOF Findmine script PDP -->
+                    <div id="findmine-app-container" />
+                    <script type="text/javascript" src="https://js.findmine.com/${fmConfiguration.appID}.module.js"></script>
+                    <script>
+                        window.FindMine.match({
+                            application: "${fmConfiguration.appID}",
+                            product_id: '12345',
+                            product_color_id: '00',
+                            return_pdp_item: true,
+                            fake_result: true
+                        });
+                    </script>
+                    <!-- EndOF Findmine script PDP -->
+                </isif>
                 <!-- Rating and Reviews -->
                 <div class="row">
                     <isinclude template="product/components/reviews" />

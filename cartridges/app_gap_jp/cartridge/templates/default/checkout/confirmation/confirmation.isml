@@ -1,6 +1,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
 <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page"/>
+<isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page"/>
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
@@ -23,6 +24,9 @@
     </isif>
     <isif condition="${tfConfiguration && tfConfiguration.enable}">
         <isinclude template="truefit/tfOrderData" />
+    </isif>
+    <isif condition="${fmConfiguration && fmConfiguration.enable}">
+        <isinclude template="findmine/fmOrderData" />
     </isif>
 
     <div class="container order-confirmation-page ${brandHelper.getActiveBrandId()}">
