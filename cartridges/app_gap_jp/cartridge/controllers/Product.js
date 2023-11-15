@@ -24,7 +24,7 @@ server.extend(module.superModule);
   * @param {renders} - isml
   * @param {serverfunction} - get
   */
-server.replace("Show", cache.applyPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
+server.replace("Show", consentTracking.consent, function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isComingFromPLP = false;
