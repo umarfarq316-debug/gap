@@ -463,7 +463,7 @@
         .product-video , img {
             width: 100%;
         }
-        img {
+        &.zoom-box img {
             cursor: zoom-in;
         }
     }
