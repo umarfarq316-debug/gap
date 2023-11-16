@@ -82,9 +82,9 @@
                 autocomplete="billing postal-code"
                 placeholder="${Resource.msg('field.billing.address.zip.code','address',null)}"
                 data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
-                data-pattern-mismatch="${Resource.msg('error.message.zipcode.missing', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                data-pattern-mismatch="${Resource.msg('error.message.7digits', 'forms', null)}">
             <label class="form-control-label" for="billingZipCode">${Resource.msg('field.billing.address.zip.code','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -134,7 +134,7 @@
                 placeholder="${Resource.msg('field.billing.address.city','address',null)}"
                 autocomplete="billing address-level2"
                 data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between2and50', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label" for="billingAddressCity">${Resource.msg('field.billing.address.city','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
@@ -149,7 +149,7 @@
                 <isprint value=${addressFields.address1.attributes} encoding="off"/>
                 autocomplete="billing address-line1"
                 data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label" for="billingAddressOne">${Resource.msg('field.billing.address.one','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>

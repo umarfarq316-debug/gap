@@ -136,6 +136,9 @@ module.exports = {
                 if (this.validity.valueMissing && $(this).data("missing-error")) {
                     validationMessage = $(this).data("missing-error");
                 }
+                if (this.validity.valueError && $(this).data("invalid-number")) {
+                    validationMessage = $(this).data("invalid-number");
+                }
                 if ($(this).hasClass("is-custom-feedback")) {
                     var form = $(this).closest("form");
                     forms.displayMessage(form, false, validationMessage, form.find("button"));

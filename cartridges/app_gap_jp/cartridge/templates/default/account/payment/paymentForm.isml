@@ -59,8 +59,6 @@
                 </select>
                 <label class="form-control-label" for="expirationMonth">${Resource.msg('field.credit.card.expiration.month','creditCard',null)}</label>
                 <div class="invalid-feedback d-none" id="expirationMonthInvalidMessage"></div>
-                
-                
             </div>
         </div>
         <div class="col-6 pe-0">
@@ -107,6 +105,7 @@
                     <isprint value=${pdict.paymentForm.securityCode.attributes} encoding="off"/>
                     aria-describedby="securityCodeInvalidMessage"
                     data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
+                    data-invalid-number="${Resource.msg("error.security.code.not3or4", "creditCard", null)}"
                     >
 
                 <label class="form-control-label" for="securityCode">${Resource.msg('field.credit.card.security.code','creditCard',null)}</label>
@@ -170,7 +169,7 @@
     <!-- Cancel and Save Buttons -->
     <div class="row row g-0 w-100">
         <div class=" col-12 mb-2 mt-3 payment-form-button-wrapper">
-            <button type="submit" name="save" class="btn btn-save btn-block btn-primary w-100" disabled="disabled" >
+            <button type="submit" name="save" class="btn btn-save btn-block btn-primary w-100">
                 <isprint value="${Resource.msg('button.save','account',null)}" encoding="off" />
             </button>
         </div>
