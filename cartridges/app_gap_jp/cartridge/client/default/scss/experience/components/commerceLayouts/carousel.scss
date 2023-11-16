@@ -89,6 +89,18 @@
 
     &.einstein-carousel-relative {
         position: relative;
+
+        ol {
+            @include media-breakpoint-down(lg) {
+                padding-left: 2rem;
+            }
+        }
+    }
+
+    ol {
+        @include media-breakpoint-down(lg) {
+            padding-left: 0;
+        }
     }
 
     .photo-tile-figure {
@@ -108,6 +120,11 @@
 
     .einstein-carousel {
         padding: 25px 0;
+
+        @include media-breakpoint-down(lg) {
+            display: flex;
+            justify-content: center;
+        }
     }
     
     .einstein-carousel-absolute {

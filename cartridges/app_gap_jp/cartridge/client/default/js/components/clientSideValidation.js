@@ -260,7 +260,9 @@ module.exports = {
 
     initialize: function () {
         $("form").on("valid", function () {
-            $(this).find("[type='submit']").removeAttr("disabled");
+            if ($(this).data("validator-action") !== "do-not-disable-submit-btn") {
+                $(this).find("[type='submit']").attr("disabled", true);
+            }
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").removeAttr("disabled");
                 $(".submitpaymentvalidate").removeAttr("disabled");

@@ -68,6 +68,8 @@
 			formid="currentpassword"
 			label="label.input.currentpassword.profile"
 			mandatory="true"
+			min-length="8"
+			max-length="25"
 			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
 			range-error="error.message.8_24characters"
 			value-error="error.message.currentpasswordnomatch"
