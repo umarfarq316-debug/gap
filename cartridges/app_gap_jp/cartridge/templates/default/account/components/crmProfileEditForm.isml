@@ -15,7 +15,7 @@
                 class="form-control"
                 id="registration-form-lname"
                 data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-                data-range-error="${Resource.msg('error.message.30orless.name','forms',null)}"
+                data-range-error="${Resource.msg('error.message.30orless','forms',null)}"
                 aria-describedby="form-lname-error"
                 placeholder="${Resource.msg('form.placeholdertext.last.name','forms',null)}"
                 <isprint value=${pdict.registrationForm.customer.lastname.attributes} encoding="off" />
@@ -33,7 +33,7 @@
                 class="form-control"
                 id="registration-form-fname"
                 data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-                data-range-error="${Resource.msg('error.message.30orless.name','forms',null)}"
+                data-range-error="${Resource.msg('error.message.30orless','forms',null)}"
                 aria-describedby="form-fname-error"
                 placeholder="${Resource.msg('form.placeholdertext.first.name','forms',null)}"
                 <isprint value=${pdict.registrationForm.customer.firstname.attributes} encoding="off" />
@@ -104,8 +104,8 @@
             type="text"
             class="form-control"
             id="registration-form-email"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form','forms',null)}"
+            data-missing-error="${Resource.msg('error.data.email','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.data.email','forms',null)}"
             data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
             aria-describedby="form-email-error"
             placeholder="${Resource.msg('placeholdertext.form.register','forms',null)}"
@@ -127,10 +127,12 @@
             <div class="d-flex gap-4">
                 <isif condition="${!isProfileEditForm}">
                     <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
+                <iselseif condition="${isProfileEditForm && empty(pdict.registrationForm.customer.gender.htmlValue)}">
+                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"/>
                 </isif>
                 <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
                     <div class="d-flex gap-1 radio-options">
-                        <input type="radio" name="${isProfileEditForm?pdict.registrationForm.customer.gender.htmlName:"gender"}" id="gender-${gender.value.toLowerCase()}" <isif condition="${gender.checked}">checked</isif> value="${gender.value}">
+                        <input type="radio" name="${isProfileEditForm && !empty(pdict.registrationForm.customer.gender.htmlValue) ? pdict.registrationForm.customer.gender.htmlName : "gender"}" id="gender-${gender.value.toLowerCase()}" <isif condition="${gender.checked}">checked</isif> value="${gender.value}">
                         <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
                             <isprint value="${gender.label}" />
                         </label>
@@ -259,7 +261,7 @@
     <iselse>
         <div class="row">
             <div class="col">
-                <button type="submit" class="btn btn-block btn-primary w-100 mt-4 crm-profile-submit" disabled>
+                <button type="submit" class="btn btn-block btn-primary w-100 mt-4 crm-profile-submit">
                     ${Resource.msg('button.crm.upgrade.account', 'account', null)}
                 </button>
             </div>
