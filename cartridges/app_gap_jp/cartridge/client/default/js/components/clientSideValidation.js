@@ -294,6 +294,7 @@ module.exports = {
         });
 
         $(".form-group.customer-gender input[name='gender']").on("click", function () {
+            $(this).closest(".form-group").find("[name$='_customer_gender']").val($(this).val());
             setTimeout(function () {
                 checkGenderInput();
             }, 50);
