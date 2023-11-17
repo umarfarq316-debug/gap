@@ -260,9 +260,7 @@ module.exports = {
 
     initialize: function () {
         $("form").on("valid", function () {
-            if ($(this).data("validator-action") !== "do-not-disable-submit-btn") {
-                $(this).find("[type='submit']").attr("disabled", true);
-            }
+            $(this).find("[type='submit']").removeAttr("disabled");
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").removeAttr("disabled");
                 $(".submitpaymentvalidate").removeAttr("disabled");
@@ -273,6 +271,10 @@ module.exports = {
             $(".submitpaymentvalidate").removeAttr("disabled");
         });
         $("form").on("invalid", function () {
+            if ($(this).data("validator-action")!== "do-not-disable-submit-btn") {
+                $(this).find("[type='submit']").attr("disabled", true);
+            }
+            
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").attr("disabled", true);
                 $(".submitpaymentvalidate").removeAttr("disabled");
