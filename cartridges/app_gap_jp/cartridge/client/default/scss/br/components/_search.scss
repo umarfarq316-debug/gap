@@ -680,3 +680,15 @@ input#newPassword:not(:invalid) ~ label {
 .email-card .is-invalid input[type=number] ~ label {
     color: $gray80 !important;
 }
+#newPasswordConfirm ~ label {
+    color: $gray80;
+}
+#newPasswordConfirm:focus ~ label {
+    color: #555 !important;
+}
+input#newPasswordConfirm:not(:invalid) ~ label {
+    color: #555 !important;
+}
+.account-save-password-group input:not(:placeholder-shown) ~ .form-control-label {
+    color: #555 !important;
+}
