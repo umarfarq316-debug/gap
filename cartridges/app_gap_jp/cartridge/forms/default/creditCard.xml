@@ -47,7 +47,7 @@
     </field>
 
     <field formid="securityCode" label="profile.securitycode" type="string" mandatory="true" binding="securityCode"
-           max-length="4" missing-error="error.card.info.missing.securityCode" />
+           min-length="3" max-length="4" missing-error="error.card.info.missing.securityCode" />
 
     <field formid="saveCard" label="label.save.card" binding="saveCard" type="boolean" mandatory="false" checked="true" />
 
