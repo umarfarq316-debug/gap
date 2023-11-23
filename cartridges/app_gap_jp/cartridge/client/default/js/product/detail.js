@@ -362,6 +362,14 @@ module.exports = {
                 $(".pr-snippet-write-review-link").show();
             }
         });
+    },
+    
+    findMineScroll: function () {
+        $("body").on("click", ".fm-container button", function () {
+            $('html, body').animate({
+                scrollTop: $("#findmine-app-container").offset().top
+            });
+        });
     }
 };
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");
