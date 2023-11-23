@@ -45,7 +45,7 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
         Logger.error(e.toString());
     }
 
-    res.render("experience/components/commerce_assets/product/productTile.isml", context);
+    res.render("product/productTile.isml", context);
 
     next();
 });

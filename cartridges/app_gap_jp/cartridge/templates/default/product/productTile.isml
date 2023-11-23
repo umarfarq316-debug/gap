@@ -1,48 +1,57 @@
-<div class="product-tile">
-    <!-- dwMarker="product" dwContentID="${product.uuid}" -->
-    <isinclude template="product/components/productTileImage" />
-    <div class="tile-body">
-        <isif condition="${pdict.showShade === 'false'}">
-            <isif condition="${pdict.enableSwatch && pdict.enableSwatch.enableSwatch}">
-                <isif condition="${pdict.showOnPLPPage !== "false" && pdict.showOnPLPPage !== null}">
-                    <isif condition="${pdict.display.swatches !== false}">
-                        <isinclude template="product/components/productTileSwatch" />
-                    </isif>
-                <iselseif condition="${pdict.showOnSearchPage !== "false" && pdict.showOnSearchPage !== null}">
-                    <isif condition="${pdict.display.swatches !== false}">
-                        <isinclude template="product/components/productTileSwatch" />
-                    </isif>
-                <iselseif condition="${pdict.showOnRecommendation !== "false" && pdict.showOnRecommendation !== null}">
-                    <isif condition="${pdict.display.swatches !== false}">
-                        <isinclude template="product/components/productTileSwatch" />
+<isset name="showQuickView" value="${false}" scope="page" />
+<isset name="product" value="${pdict.product || product}" scope="page" />
+<isset name="urls" value="${urls}" scope="page" />
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addCss("/css/experience/components/commerceAssets/productTile.css");
+</isscript>
+<div class="product" data-pid="${product.id}">
+    <div class="product-tile ${!empty(pdict.isInStock) && pdict.isInStock === false && "outOfStockStatus" in pdict.display && pdict.display.outOfStockStatus !== false ? 'PDOOS' : ''}">
+        <!-- dwMarker="product" dwContentID="${product.uuid}" -->
+        <isinclude template="product/components/productTileImage" />
+        <div class="tile-body">
+            <isif condition="${pdict.showShade === 'false'}">
+                <isif condition="${pdict.enableSwatch && pdict.enableSwatch.enableSwatch}">
+                    <isif condition="${pdict.showOnPLPPage !== "false" && pdict.showOnPLPPage !== null}">
+                        <isif condition="${pdict.display.swatches !== false}">
+                            <isinclude template="product/components/productTileSwatch" />
+                        </isif>
+                    <iselseif condition="${pdict.showOnSearchPage !== "false" && pdict.showOnSearchPage !== null}">
+                        <isif condition="${pdict.display.swatches !== false}">
+                            <isinclude template="product/components/productTileSwatch" />
+                        </isif>
+                    <iselseif condition="${pdict.showOnRecommendation !== "false" && pdict.showOnRecommendation !== null}">
+                        <isif condition="${pdict.display.swatches !== false}">
+                            <isinclude template="product/components/productTileSwatch" />
+                        </isif>
                     </isif>
                 </isif>
             </isif>
-        </isif>
 
-        <isif condition="${empty(pdict.display.productName) || ("productName" in pdict.display && pdict.display.productName !== false)}">
-            <isinclude template="product/components/productTileName" />
-        </isif>
-
-        <isset name="price" value="${product.price}" scope="page" />
-        <isset name="brand" value="${product.brand}" scope="page" />
-
-        <isif condition="${empty(pdict.display.price) || ("price" in pdict.display && pdict.display.price !== false)}">
-            <isif condition="${product.productType === 'set'}">
-                <isinclude template="product/components/pricing/setPrice" />
-            <iselse>
-                <isinclude template="product/components/pricing/main" />
+            <isif condition="${empty(pdict.display.productName) || ("productName" in pdict.display && pdict.display.productName !== false)}">
+                <isinclude template="product/components/productTileName" />
             </isif>
-        </isif>
 
-        <isinclude template="product/productTileFooter" />
+            <isset name="price" value="${product.price}" scope="page" />
+            <isset name="brand" value="${product.brand}" scope="page" />
 
-        <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-        <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled() && IsGAPBrand}">
-            <div class="wishlist-link">
-                <isinclude template="wishlist/components/addToWishListButtonPLP" />
-            </div>
-        </isif>
+            <isif condition="${empty(pdict.display.price) || ("price" in pdict.display && pdict.display.price !== false)}">
+                <isif condition="${product.productType === 'set'}">
+                    <isinclude template="product/components/pricing/setPrice" />
+                <iselse>
+                    <isinclude template="product/components/pricing/main" />
+                </isif>
+            </isif>
+
+            <isinclude template="product/productTileFooter" />
+
+            <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+            <isif condition="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled() && IsGAPBrand}">
+                <div class="wishlist-link">
+                    <isinclude template="wishlist/components/addToWishListButtonPLP" />
+                </div>
+            </isif>
+        </div>
+        <!-- END_dwmarker -->
     </div>
-    <!-- END_dwmarker -->
 </div>
