@@ -321,6 +321,8 @@ function createCarousel(imgs, $productContainer) {
     var thumbnails = $productContainer.find(".thumbnails");
     var gapCarousel = $productContainer.find(".gap-carousel");
     var brCarousel = $productContainer.find(".br-carousel");
+    var $fmContainer = gapCarousel.find(".fm-container").clone();
+    var $fmContainerBr = brCarousel.find(".fm-container").clone();
 
     var thumbImgSize = "?q=h&w=105";
     var mainImgSize = "?q=h&w=655";
@@ -344,6 +346,13 @@ function createCarousel(imgs, $productContainer) {
             gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
             brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
         }
+    }
+
+    gapCarousel.append($fmContainer);
+    brCarousel.find(".product-image").first().append($fmContainerBr);
+    
+    if ($("#findmine-app-container").length) {
+        $(".fm-container").removeClass("d-none");
     }
 
     if (imgs.length > 1) {
