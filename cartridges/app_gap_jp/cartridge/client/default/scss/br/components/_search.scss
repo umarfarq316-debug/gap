@@ -692,3 +692,21 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .account-save-password-group input:not(:placeholder-shown) ~ .form-control-label {
     color: #555 !important;
 }
+.brPDP {
+    .marketing-flags.pdp-flag {
+        .marketing-flag.flag-no-borders {
+            &:first-child {
+                display: block;
+            }
+            display: none;
+        }
+    }
+}
+.marketing-flags {
+	.marketing-flag.flag-no-borders {
+		&:first-child {
+			display: block;
+		}
+		display: none;
+	}
+}
