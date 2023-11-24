@@ -128,7 +128,7 @@
                 <isif condition="${!isProfileEditForm}">
                     <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
                 <iselseif condition="${isProfileEditForm && empty(pdict.registrationForm.customer.gender.htmlValue)}">
-                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"/>
+                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" />
                 </isif>
                 <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
                     <div class="d-flex gap-1 radio-options">
