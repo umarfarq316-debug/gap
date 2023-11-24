@@ -5,6 +5,66 @@
  * @description Customer account dashboard page
  */
 
+function validateCardExpiryDate() {
+    var monthErrorMsg = $("#expirationMonthInvalidMessage");
+    var yearErrorMsg = $("#expirationYearInvalidMessage");
+    if (monthErrorMsg.text().trim().length > 0) {
+        $(".not-selected-month").show();
+        $(".not-selected-both").hide();
+    } else if (yearErrorMsg.text().trim().length > 0) {
+        $(".not-selected-year").show();
+        $(".not-selected-both").hide();
+    } else {
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+    if (monthErrorMsg.text().trim().length > 0 && yearErrorMsg.text().trim().length > 0) {
+        $(".not-selected-both").show();
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+
+    if ($(this).parent().find(monthErrorMsg).text().trim().length < 0) {
+        $(".not-selected-month").hide();
+    }
+    if ($(this).parent().find(yearErrorMsg).text().trim().length < 0) {
+        $(".not-selected-year").hide();
+    }
+    if (monthErrorMsg.text().trim().length === 0 && yearErrorMsg.text().trim().length === 0) {
+        $(".not-selected-both").hide();
+        $(".not-selected-month").hide();
+        $(".not-selected-year").hide();
+    }
+
+    // Get the entered month and year values
+    var enteredMonth = parseInt($("#expirationMonth").val());
+    var enteredYear = parseInt($("#expirationYear").val());
+
+    // Create a Date object for the current date
+    var currentDate = new Date();
+
+    // Get the current month and year
+    var currentMonth = currentDate.getMonth() + 1;
+    var currentYear = currentDate.getFullYear();
+
+    $(".expiry-date-error").hide();
+    $(".expirationMonth, .expirationYear").removeClass("is-error");
+    // Compare the entered date with the current date
+    if (enteredYear < currentYear || (enteredYear === currentYear && enteredMonth != 0 && enteredMonth < currentMonth)) {
+        $(".past-date-error").show();
+        $(".expirationMonth, .expirationYear").addClass("is-error");
+    } else if (isNaN(enteredYear) && (isNaN(enteredMonth) || enteredMonth == 0)) {
+        $(".not-selected-both").show();
+        $(".expirationMonth, .expirationYear").addClass("is-error");
+    } else if (isNaN(enteredYear)) {
+        $(".not-selected-year").show();
+        $(".expirationYear").addClass("is-error");
+    } else if (isNaN(enteredMonth) || enteredMonth == 0) {
+        $(".not-selected-month").show();
+        $(".expirationMonth").addClass("is-error");
+    }
+}
+
 module.exports = {
     /**
      * @method getPaymentMethods
@@ -114,58 +174,13 @@ $(document).ready(function () {
 
     // for PTJE-938 credit card  month / year  handling error message
 
-    $("select").on("blur", function () {
-        var monthErrorMsg = $("#expirationMonthInvalidMessage");
-        var yearErrorMsg = $("#expirationYearInvalidMessage");
-        if (monthErrorMsg.text().trim().length > 0) {
-            $(".not-selected-month").show();
-            $(".not-selected-both").hide();
-        } else if (yearErrorMsg.text().trim().length > 0) {
-            $(".not-selected-year").show();
-            $(".not-selected-both").hide();
-        } else {
-            $(".not-selected-month").hide();
-            $(".not-selected-year").hide();
+    $(document).on("blur change", ".expiration-date select", function (e) {
+        if (e.cancelable != undefined) {
+            validateCardExpiryDate();
         }
-        if (monthErrorMsg.text().trim().length > 0 && yearErrorMsg.text().trim().length > 0) {
-            $(".not-selected-both").show();
-            $(".not-selected-month").hide();
-            $(".not-selected-year").hide();
-        }
+    });
 
-        if ($(this).parent().find(monthErrorMsg).text().trim().length < 0) {
-            $(".not-selected-month").hide();
-        }
-        if ($(this).parent().find(yearErrorMsg).text().trim().length < 0) {
-            $(".not-selected-year").hide();
-        }
-        if (monthErrorMsg.text().trim().length === 0 && yearErrorMsg.text().trim().length === 0) {
-            $(".not-selected-both").hide();
-            $(".not-selected-month").hide();
-            $(".not-selected-year").hide();
-        }
-
-        // Get the entered month and year values
-        var enteredMonth = parseInt($("#expirationMonth").val());
-        var enteredYear = parseInt($("#expirationYear").val());
-
-        // Create a Date object for the current date
-        var currentDate = new Date();
-
-        // Get the current month and year
-        var currentMonth = currentDate.getMonth() + 1;
-        var currentYear = currentDate.getFullYear();
-
-        // Compare the entered date with the current date
-        if (enteredYear < currentYear || (enteredYear === currentYear && enteredMonth < currentMonth)) {
-            $(".past-date-error").show();
-            $(".expirationMonth").addClass("is-error");
-            $(".expirationYear").addClass("is-error");
-        } else {
-        // Proceed with further actions
-            $(".expirationMonth").removeClass("is-error");
-            $(".expirationYear").removeClass("is-error");
-            $(".past-date-error").hide();
-        }
+    $("form.payment-form [type='submit']").on("click", function () {
+        validateCardExpiryDate();
     });
 });

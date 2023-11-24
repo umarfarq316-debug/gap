@@ -23,7 +23,7 @@
     <field formid="expirationMonth" label="label.input.payment.expirationmonth" type="integer" mandatory="true" binding="expirationMonth" missing-error="payment.card.month.missing"
            value-error="address.field.invalid">
         <options>
-            <option optionid="" label="select.default.month" value=""/>
+            <option optionid="" label="select.default.month" value="0"/>
             <option optionid="01" label="01" value="01"/>
             <option optionid="02" label="02" value="02"/>
             <option optionid="03" label="03" value="03"/>
