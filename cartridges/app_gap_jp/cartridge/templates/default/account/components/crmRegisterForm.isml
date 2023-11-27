@@ -188,8 +188,8 @@
             type="text"
             id="registration-form-birthday"
             class="selected-dob d-none"
-            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-            data-pattern-mismatch="${Resource.msg('error.message.parse.birthday.form','forms',null)}"
+            data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
+            data-pattern-mismatch="${Resource.msg('error.missing.date.message.required','forms',null)}"
             data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
             aria-describedby="form-birthday-error"
             <isprint value=${pdict.registrationForm.customer.birthday.attributes} encoding="off" />
@@ -203,13 +203,12 @@
                     class="year-selector custom-select svg-bg-icon-arrow-down birthday-selector"
                     data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
                     aria-describedby="form-year-error"
-                    required
                     >
                 </select>
                 <label class="form-control-label" for="birthyear">
                     <isprint value="${Resource.msg('field.birthday.year.select','account', null)}" encoding="off" />
                 </label>
-                <div class="invalid-feedback p-0" id="form-year-error"></div>
+                <div class="invalid-feedback p-0 d-none" id="form-year-error"></div>
             </div>
             <div class="form-group required mb-0">
                 <select id="birthmonth"
@@ -217,13 +216,12 @@
                     class="month-selector custom-select svg-bg-icon-arrow-down birthday-selector"
                     data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
                     aria-describedby="form-month-error"
-                    required
                     >
                 </select>
                 <label class="form-control-label" for="birthmonth">
                     <isprint value="${Resource.msg('field.birthday.month.select','account', null)}" encoding="off" />
                 </label>
-                <div class="invalid-feedback p-0" id="form-month-error"></div>
+                <div class="invalid-feedback p-0 d-none" id="form-month-error"></div>
             </div>
             <div class="form-group required mb-0">
                 <select id="birthdate"
@@ -231,13 +229,12 @@
                     class="date-selector me-1 custom-select svg-bg-icon-arrow-down birthday-selector"
                     data-missing-error="${Resource.msg('error.missing.date.message.required','forms',null)}"
                     aria-describedby="form-date-error"
-                    required
                     >
                 </select>
                 <label class="form-control-label" for="birthdate">
                     <isprint value="${Resource.msg('field.birthday.date.select','account', null)}" encoding="off" />
                 </label>
-                <div class="invalid-feedback p-0" id="form-date-error"></div>
+                <div class="invalid-feedback p-0 d-none" id="form-date-error"></div>
             </div>
         </div>
         <div class="invalid-feedback" id="form-birthday-error"></div>
