@@ -20,7 +20,6 @@
         }
         @include media-breakpoint-up(lg) {
             overflow-y: hidden;
-            max-height: 880px;
             overflow-x: hidden;
         }
     }
