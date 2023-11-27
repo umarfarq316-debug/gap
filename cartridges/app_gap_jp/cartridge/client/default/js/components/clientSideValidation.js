@@ -251,7 +251,7 @@ module.exports = {
         $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
-            checkGenderInput();
+            setTimeout(checkGenderInput, 50);
         });
     },
 
