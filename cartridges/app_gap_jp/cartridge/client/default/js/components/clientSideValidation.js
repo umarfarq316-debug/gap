@@ -120,7 +120,7 @@ function validateInputLength(field) {
 
     if (($(field).data("maxlength") && $(field).data("maxlength") < $(field).val().length)
         || ($(field).data("minlength") && $(field).data("minlength") > $(field).val().length)
-        || $(this).hasAttribute("required") && $(this).val() == "") {
+        || field.hasAttribute("required") && $(field).val() == "") {
         field.setCustomValueError($(field).data("range-error"));
         $(field).trigger("invalid");
     } else {
