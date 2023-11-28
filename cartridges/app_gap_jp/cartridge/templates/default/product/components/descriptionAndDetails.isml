@@ -215,13 +215,13 @@
                     <isif condition="${itemDetails != null && typeof(itemDetails) == "object"}">
                         <isloop items="${itemDetails}" var="itemDetails" status="loopstatus">
                             <li>
-                                <isprint value="${itemDetails}" encoding="on" />
+                                <isprint value="${itemDetails}" encoding="off" />
                             </li>
                         </isloop>
                     <iselse>
                         <isif condition="${itemDetails != null}">
                             <li>
-                                <isprint value="${itemDetails}" encoding="on" />
+                                <isprint value="${itemDetails}" encoding="off" />
                             </li>
                         </isif>
                     </isif>
@@ -244,13 +244,13 @@
                     <isif condition="${size != null && typeof(size) == "object"}">
                         <isloop items="${size}" var="size" status="loopstatus">
                             <li>
-                                <isprint value="${size}" encoding="on" />
+                                <isprint value="${size}" encoding="off" />
                             </li>
                         </isloop>
                     <iselse>
                         <isif condition="${size != null}">
                             <li>
-                                <isprint value="${size}" encoding="on" />
+                                <isprint value="${size}" encoding="off" />
                             </li>
                         </isif>
                     </isif>
@@ -280,13 +280,13 @@
                     <isif condition="${materialsAndCare != null && typeof(materialsAndCare) == "object"}">
                         <isloop items="${materialsAndCare}" var="materialsAndCare" status="loopstatus">
                             <li>
-                                <isprint value="${materialsAndCare}" encoding="on" />
+                                <isprint value="${materialsAndCare}" encoding="off" />
                             </li>
                         </isloop>
                     <iselse>
                         <isif condition="${materialsAndCare != null}">
                             <li>
-                                <isprint value="${materialsAndCare}" encoding="on" />
+                                <isprint value="${materialsAndCare}" encoding="off" />
                             </li>
                         </isif>
                     </isif>
