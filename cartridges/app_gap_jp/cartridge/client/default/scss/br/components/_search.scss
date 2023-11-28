@@ -695,10 +695,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .brPDP {
     .marketing-flags.pdp-flag {
         .marketing-flag.flag-no-borders {
-            &:first-child {
-                display: block;
-            }
-            display: none;
+            display: block;
         }
     }
 }
