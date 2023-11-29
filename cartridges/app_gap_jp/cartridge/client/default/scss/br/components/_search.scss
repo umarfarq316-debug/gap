@@ -692,6 +692,18 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .account-save-password-group input:not(:placeholder-shown) ~ .form-control-label {
     color: #555 !important;
 }
+.email-card.cc-card .form-control-label::after {
+    color: #ccc !important;
+}
+.email-card.cc-card .form-group .custom-select ~ .form-control-label::after {
+    color: #555 !important;
+}
+#checkout-main .form-control-label::after {
+    color: #ccc !important;
+}
+#checkout-main .form-group .custom-select ~ .form-control-label::after {
+    color: #555 !important;
+}
 .brPDP {
     .marketing-flags.pdp-flag {
         .marketing-flag.flag-no-borders {
