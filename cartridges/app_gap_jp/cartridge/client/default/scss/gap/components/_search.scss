@@ -258,3 +258,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 #checkout-main .form-group .custom-select ~ .form-control-label::after {
     color: #555 !important;
 }
+.hidecopy {
+    visibility: hidden !important;
+}
