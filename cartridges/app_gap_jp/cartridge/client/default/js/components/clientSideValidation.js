@@ -21,8 +21,13 @@ function validateForm(event) {
         $(this).find("input, select, textarea").each(function () {
             if (!this.validity.valid) {
                 $(this).trigger("invalid", this.validity);
+                valid = false;
             }
         });
+
+        if (!valid) {
+            $(this).trigger("validated");
+        }
     }
     return valid;
 }
@@ -120,7 +125,7 @@ function validateInputLength(field) {
 
     if (($(field).data("maxlength") && $(field).data("maxlength") < $(field).val().length)
         || ($(field).data("minlength") && $(field).data("minlength") > $(field).val().length)
-        || $(this).hasAttribute("required") && $(this).val() == "") {
+        || field.hasAttribute("required") && $(field).val() == "") {
         field.setCustomValueError($(field).data("range-error"));
         $(field).trigger("invalid");
     } else {
@@ -248,10 +253,13 @@ module.exports = {
     },
 
     buttonClick: function () {
-        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
+        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function (e) {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
-            checkGenderInput();
+            validateForm.call($(this).closest("form")[0], e);
+            setTimeout(function () {
+                checkGenderInput();
+            }, 50);
         });
     },
 

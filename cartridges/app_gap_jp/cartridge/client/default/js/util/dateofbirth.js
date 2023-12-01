@@ -25,6 +25,9 @@ DateOfBirthSelector.prototype.init = function (element) {
     this.monthSelect = element.find("select[name='dob-month']");
     this.yearSelect = element.find("select[name='dob-year']");
     this.selectedDateOfBirth = element.find(".selected-dob");
+    this.selectedDay = this.defaultSelectedDay;
+    this.selectedMonth = this.defaultSelectedMonth;
+    this.selectedYear = this.defaultSelectedYear;
 
     this.bindEvents();
     this.renderYears();
@@ -36,9 +39,9 @@ DateOfBirthSelector.prototype.renderYears = function () {
     }
 
     var year = this.maxYear;
-    var yearOptions = ["<option value=''>" + this.yearSelect.data("label") + "</option>"];
+    var yearOptions = ["<option value='" + this.yearSelect.data("label") + "'>" + this.yearSelect.data("label") + "</option>"];
     while (year >= this.minYear) {
-        yearOptions.push("<option value='" + year + "' " + (year === this.defaultSelectedYear ? "selected" : "") + ">" + year + "</option>");
+        yearOptions.push("<option value='" + year + "' " + (year === this.selectedYear ? "selected" : "") + ">" + year + "</option>");
         year--;
     }
 
@@ -51,7 +54,7 @@ DateOfBirthSelector.prototype.renderMonths = function () {
         return;
     }
     this.monthSelect.empty();
-    var monthOptions = ["<option value=''>" + this.monthSelect.data("label") + "</option>"];
+    var monthOptions = ["<option value='" + this.monthSelect.data("label") + "'>" + this.monthSelect.data("label") + "</option>"];
 
     for (var i = 1; i <= this.maxMonth; i++) {
         var mm = i < 10 ? "0" + i : i;
@@ -68,9 +71,9 @@ DateOfBirthSelector.prototype.renderDays = function () {
     }
 
     this.daySelect.empty();
-    var dayOptions = ["<option value=''>" + this.daySelect.data("label") + "</option>"];
+    var dayOptions = ["<option value='" + this.daySelect.data("label") + "'>" + this.daySelect.data("label") + "</option>"];
 
-    var monthSelected = this.selectedMonth || this.defaultSelectedMonth;
+    var monthSelected = this.selectedMonth;
     if (!isNaN(monthSelected)) {
         for (var i = 1; i <= this.maxDays; i++) {
             var dd = i < 10 ? "0" + i : i;
@@ -83,7 +86,14 @@ DateOfBirthSelector.prototype.renderDays = function () {
 };
 
 DateOfBirthSelector.prototype.setDateOfBirth = function () {
+    var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");
+
+    $errorContainer.empty();
+    this.selectedDateOfBirth.removeClass("is-invalid");
+
     if (isNaN(this.selectedYear) || isNaN(this.selectedMonth) || isNaN(this.selectedDay)) {
+        this.selectedDateOfBirth.addClass("is-invalid");
+        $errorContainer.text(this.selectedDateOfBirth.data("missing-error"));
         return;
     }
     this.selectedDateOfBirth.val(this.selectedYear + "-" + this.selectedMonth + "-" + this.selectedDay);
@@ -92,33 +102,33 @@ DateOfBirthSelector.prototype.setDateOfBirth = function () {
 DateOfBirthSelector.prototype.bindEvents = function () {
     var self = this;
 
-    this.daySelect.on("change", function () {
-        self.selectedDay = this.value || self.defaultSelectedDay;
+    this.daySelect.on("change blur", function () {
+        self.selectedDay = this.value;
         self.setDateOfBirth();
     });
 
-    this.monthSelect.on("change", function () {
-        self.selectedMonth = this.value || self.defaultSelectedMonth;
+    this.monthSelect.on("change blur", function () {
+        self.selectedMonth = this.value;
         self.maxDays = self.selectedYear == self.maxYear
             && this.value == self.currentMonth ? self.currentDate : self.daysInMonth[this.value];
 
         if (self.selectedDay && Number(self.selectedDay) > self.maxDays) {
             self.selectedDay = self.defaultSelectedDay;
         } else {
-            self.selectedDay = self.selectedDay || self.defaultSelectedDay;
+            self.selectedDay = self.selectedDay;
         }
 
         self.renderDays();
     });
 
-    this.yearSelect.on("change", function () {
-        self.selectedYear = this.value || self.defaultSelectedYear;
+    this.yearSelect.on("change blur", function () {
+        self.selectedYear = this.value;
         self.maxMonth = this.value == self.maxYear ? self.currentMonth : self.defaultMaxMonth;
 
         if (self.selectedMonth && Number(self.selectedMonth) > self.maxMonth) {
             self.selectedMonth = self.maxMonth;
         } else {
-            self.selectedMonth = self.selectedMonth || self.defaultSelectedMonth;
+            self.selectedMonth = self.selectedMonth;
         }
 
         self.renderMonths();

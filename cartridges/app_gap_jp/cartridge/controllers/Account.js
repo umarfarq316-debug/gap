@@ -408,6 +408,7 @@ server.replace(
                 registrationForm.customer.gender.options.forEach(function (gender) {
                     if (gender.value === customerProfile.gender) {
                         gender.checked = true;
+                        registrationForm.customer.gender.selectedOption = gender;
                     }
                 });
 

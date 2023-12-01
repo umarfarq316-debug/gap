@@ -9,6 +9,7 @@
         <iscontentasset aid="register-address-help-text" />
         <input type="text" class="d-none"
             name="${pdict.registrationForm.customer.dmsubscription.htmlName}" required
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
             <isif condition="${isProfileEditForm}"> value="${pdict.registrationForm.customer.dmsubscription.value}"</isif>
             >
         <input type="radio" name="dm-subscription" id="dm-subscribed" <isif condition="${pdict.registrationForm.customer.dmsubscription.checked}">checked</isif> value="true">
