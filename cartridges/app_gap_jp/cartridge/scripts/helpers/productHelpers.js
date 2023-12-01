@@ -177,7 +177,8 @@ base.getAllImages = function (product, type) {
         var variants = product.getVariants();
         if (!empty(variants)) {
             images = variants[0].getImages(type);
-        } else if (images.length == 0) {
+        }
+        if (images.length == 0) {
             var product_variants = product.getVariants().iterator();
             while (product_variants.hasNext()) {
                 var variant = product_variants.next();

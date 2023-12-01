@@ -73,7 +73,7 @@
                     aria-describedby="expirationYearInvalidMessage"
                     data-missing-error="${Resource.msg('payment.card.year.missing','forms',null)}"
                 >
-                    <option value="${pdict.paymentForm.expirationYear.options[0].htmlValue}">
+                    <option value="${pdict.paymentForm.expirationYear.options[0].label}">
                         <isprint value="${pdict.paymentForm.expirationYear.options[0].label}" encoding="off" />
                     </option>
                     <isloop items=${pdict.expirationYears} var="year">
@@ -88,10 +88,10 @@
         </div>
     </div>
 
-    <div class="not-selected-year">${Resource.msg('error.card.info.notselect.year','address',null)} </div>
-    <div class="not-selected-month">${Resource.msg('error.card.info.notselect.month','address',null)} </div>
-    <div class="not-selected-both">${Resource.msg('error.card.info.notselect.both','address',null)} </div>
-    <div class="past-date-error">${Resource.msg('error.card.past.date','address',null)} </div>
+    <div class="not-selected-year expiry-date-error">${Resource.msg('error.card.info.notselect.year','address',null)} </div>
+    <div class="not-selected-month expiry-date-error">${Resource.msg('error.card.info.notselect.month','address',null)} </div>
+    <div class="not-selected-both expiry-date-error">${Resource.msg('error.card.info.notselect.both','address',null)} </div>
+    <div class="past-date-error expiry-date-error">${Resource.msg('error.card.past.date','address',null)} </div>
 
     <div class="row security-code-field g-0">
         <div class="col-11 col-md-6 ps-0 pe-2 mt-2">

@@ -109,6 +109,11 @@ module.exports = {
             }
 
             $(this).find("[type='submit']").prop("disabled", true);
+        }).on("validated", function () {
+            var errorField = $(".is-invalid:visible .invalid-feedback").first();
+            if (errorField && errorField.length) {
+                scrollAnimate(errorField);
+            }
         });
     },
 

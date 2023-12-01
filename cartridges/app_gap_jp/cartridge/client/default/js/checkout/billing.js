@@ -221,8 +221,8 @@ function updatePaymentInformation(order) {
  */
 function clearCreditCardForm() {
     $("input[name$='_cardNumber']").data("cleave").setRawValue("");
-    $("select[name$='_expirationMonth']").val("");
-    $("select[name$='_expirationYear']").val("");
+    $("select[name$='_expirationMonth'] option:first").attr("selected", "selected");
+    $("select[name$='_expirationYear'] option:first").attr("selected", "selected");
     $("input[name$='_securityCode']").val("");
 }
 

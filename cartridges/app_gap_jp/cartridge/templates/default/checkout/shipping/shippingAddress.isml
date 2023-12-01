@@ -31,7 +31,7 @@
                 placeholder="${shippingAddress && shippingAddress.lastName ? shippingAddress.lastName : Resource.msg('field.shipping.address.last.name','address',null)}" <isprint value="${addressFields.lastName.attributes}" encoding="off"/>
                 autocomplete="shipping family-name"
                 data-missing-error="${Resource.msg('address.lastname.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
             <label class="form-control-label
                     ${addressFields.lastName.mandatory === true ? 'required' : ''}"
                     for="shippingLastName${lineItem ? lineItem.UUID : 'default'}"
@@ -52,7 +52,7 @@
                 placeholder="${shippingAddress && shippingAddress.firstName ? shippingAddress.firstName : Resource.msg('field.shipping.address.first.name','address',null)}" <isprint value="${addressFields.firstName.attributes}" encoding="off"/>
                 autocomplete="shipping given-name"
                 data-missing-error="${Resource.msg('address.firstname.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
             <label class="form-control-label" for="shippingFirstName ${lineItem ? lineItem.UUID : 'default'}"  >
                 <isprint value="${Resource.msg('field.shipping.address.first.name','address',null)}" />
             </label>
@@ -78,9 +78,9 @@
                 placeholder="${shippingAddress && shippingAddress.postalCode ? shippingAddress.postalCode : Resource.msg('field.shipping.address.zip.code','address',null)}" <isprint value="${addressFields.postalCode.attributes}" encoding="off"/>
                 autocomplete="shipping postal-code"
                 data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
-                data-pattern-mismatch="${Resource.msg('error.message.zipcode.missing', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                data-parse-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                data-pattern-mismatch="${Resource.msg('error.message.7digits', 'forms', null)}">
             <label class="form-control-label" for="shippingZipCode${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.zip.code','address',null)}" />
             </label>
@@ -130,7 +130,7 @@
                 placeholder="${shippingAddress && shippingAddress.city ? shippingAddress.city : Resource.msg('field.shipping.address.city','address',null)}" <isprint value="${addressFields.city.attributes}" encoding="off"/>
                 autocomplete="shipping address-level2"
                 data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between2and50', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label" for="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}">
                 ${Resource.msg('field.shipping.address.city','address',null)}
             </label>
@@ -151,7 +151,7 @@
                 placeholder="${Resource.msg("field.shipping.address.one", "address", "")}" <isprint value="${addressFields.address1.attributes}" encoding="off"/>
                 autocomplete="shipping address-line1"
                 data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
             <label class="form-control-label form-label-address" for="shippingAddressOne${lineItem ? lineItem.UUID : 'default'}">
                 <isprint value="${Resource.msg('field.shipping.address.one','address',null)}" />
             </label>

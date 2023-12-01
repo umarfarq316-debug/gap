@@ -62,16 +62,6 @@
                 <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
                 <!----------------------------------------------------------------------------------->
 
-                <div class="alert alert-danger error-message" role="alert">
-                    <p class="error-message-text"></p>
-                </div>
-
-                <div class="alert alert-danger service-error-message d-none" role="alert">
-                    <p>
-                        <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
-                    </p>
-                </div>
-
                 <!-- Step 1: Customer -->
                 <iscomment>We only allow edits for non-registered customers</iscomment>
                 <isif condition="${!pdict.customer.registeredUser}">
@@ -187,6 +177,15 @@
                 <!-- Checkout Workflow Buttons -->
                 <!----------------------------------------------------------------------------------->
                 <div class="next-step-button next-step-button-payment next-step-second">
+                    <div class="alert alert-danger error-message" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
+
+                    <div class="alert alert-danger service-error-message d-none" role="alert">
+                        <p>
+                            <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+                        </p>
+                    </div>
                     <button class="btn btn-primary submit-payment btn-block w-100" disabled type="submit" name="submit" value="submit-payment">
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
