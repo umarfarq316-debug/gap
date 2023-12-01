@@ -21,8 +21,13 @@ function validateForm(event) {
         $(this).find("input, select, textarea").each(function () {
             if (!this.validity.valid) {
                 $(this).trigger("invalid", this.validity);
+                valid = false;
             }
         });
+
+        if (!valid) {
+            $(this).trigger("validated");
+        }
     }
     return valid;
 }
@@ -248,10 +253,13 @@ module.exports = {
     },
 
     buttonClick: function () {
-        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
+        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function (e) {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
-            setTimeout(checkGenderInput, 50);
+            validateForm.call($(this).closest("form")[0], e);
+            setTimeout(function () {
+                checkGenderInput();
+            }, 50);
         });
     },
 
