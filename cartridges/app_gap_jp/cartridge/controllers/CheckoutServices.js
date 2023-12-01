@@ -178,8 +178,8 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         res.json({
             error: true,
             cartError: true,
-            redirectUrl: URLUtils.url("Error-ErrorCode", "err", "01").toString(),
-            errorMessage: Resource.msg("error.technical", "checkout", null)
+            redirectUrl: URLUtils.url("Error-ErrorCode", "err", "02").toString(),
+            errorMessage: Resource.msg("error.technical.fraudDetectionStatus", "checkout", null)
         });
 
         return next();
@@ -244,7 +244,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (calculatedPaymentTransactionTotal.error) {
         res.json({
             error: true,
-            errorMessage: Resource.msg("error.technical", "checkout", null)
+            errorMessage: Resource.msg("error.technical.calculatedPaymentTransactionTotal", "checkout", null)
         });
         return next();
     }
@@ -254,7 +254,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (!order) {
         res.json({
             error: true,
-            errorMessage: Resource.msg("error.technical", "checkout", null)
+            errorMessage: Resource.msg("error.technical.createOrder", "checkout", null)
         });
         return next();
     }
@@ -291,7 +291,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         } else {
             res.json({
                 error: true,
-                errorMessage: Resource.msg("error.technical", "checkout", null)
+                errorMessage: Resource.msg("error.technical.authError", "checkout", null)
             });
         }      
         return next();
@@ -308,7 +308,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             error: true,
             cartError: true,
             redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-            errorMessage: Resource.msg("error.technical", "checkout", null)
+            errorMessage: Resource.msg("error.technical.fraudDetectionStatusfailed", "checkout", null)
         });
 
         return next();
@@ -319,7 +319,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (placeOrderResult.error) {
         res.json({
             error: true,
-            errorMessage: Resource.msg("error.technical", "checkout", null)
+            errorMessage: Resource.msg("error.technical.placeOrder", "checkout", null)
         });
         return next();
     }
