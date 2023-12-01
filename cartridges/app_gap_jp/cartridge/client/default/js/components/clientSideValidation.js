@@ -21,8 +21,13 @@ function validateForm(event) {
         $(this).find("input, select, textarea").each(function () {
             if (!this.validity.valid) {
                 $(this).trigger("invalid", this.validity);
+                valid = false;
             }
         });
+
+        if (!valid) {
+            $(this).trigger("validated");
+        }
     }
     return valid;
 }
@@ -120,7 +125,7 @@ function validateInputLength(field) {
 
     if (($(field).data("maxlength") && $(field).data("maxlength") < $(field).val().length)
         || ($(field).data("minlength") && $(field).data("minlength") > $(field).val().length)
-        || $(this).hasAttribute("required") && $(this).val() == "") {
+        || field.hasAttribute("required") && $(field).val() == "") {
         field.setCustomValueError($(field).data("range-error"));
         $(field).trigger("invalid");
     } else {
@@ -233,6 +238,17 @@ module.exports = {
         $("form").on("change", function () {
             checkValid($(this));
         });
+
+        $("form").find(".shippingZipCode").on("change", function () {
+            var $shippingForm = $(".shipping-form");
+            var validateField = setInterval(function () {
+                if ($shippingForm.length && $shippingForm.find(".shippingAddressCity").val().length) {
+                    $shippingForm.find(".shippingAddressCity, .shippingState").trigger("invalid");
+                    $shippingForm.find(".shippingAddressCity, .shippingState").parent().removeClass("is-invalid");
+                    clearInterval(validateField);
+                }
+            }, 50);
+        });
     },
 
     input: function () {
@@ -248,10 +264,13 @@ module.exports = {
     },
 
     buttonClick: function () {
-        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
+        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function (e) {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
-            checkGenderInput();
+            validateForm.call($(this).closest("form")[0], e);
+            setTimeout(function () {
+                checkGenderInput();
+            }, 50);
         });
     },
 
@@ -270,7 +289,6 @@ module.exports = {
         $("form").on("invalid", function () {
             
             if ($(this).attr("id") === "dwfrm_shipping") {
-                $(".submit-shipping").attr("disabled", true);
                 $(".submitpaymentvalidate").removeAttr("disabled");
             } else if ($(this).attr("id") === "dwfrm_billing") {
                 $(".submit-payment").attr("disabled", true);
@@ -309,6 +327,21 @@ module.exports = {
             } else {
                 $privacyWrapper.removeClass("is-invalid");
             }
+        });
+
+        $(document).on("click", ".validate-shipping-address .submit-shipping", function (e) {
+            $(".shipping-form").find("input, select, textarea").each(function () {
+                if (!this.validity.valid && !$(this).val()) {
+                    $(this).trigger("invalid", this.validity);
+                }
+            });
+
+            setTimeout(function () {
+                if ($(".shipping-address-block :visible").length) {
+                    $(".js-address-validate").removeClass("d-none");
+                    $(".next-step-button").addClass("d-none");
+                }
+            }, 1000);
         });
 
         require("./formHandler").clearField();

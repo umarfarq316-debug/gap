@@ -53,9 +53,7 @@ module.exports = {
      * @fires module:components/clientSideValidation#valid
      */
     validate: function () {
-        $(document).on("click", ".js-address-validate button", function (e) {
-            e.preventDefault();
-
+        $(document).on("click", ".js-address-validate button", function () {
             $(".js-add-new-address").show();
             // Get the form id and the address validation URL
             var _url = $(this).data("href");
