@@ -1,0 +1,15 @@
+<!-- StartOF Findmine script PDP -->
+<div id="findmine-app-container" />
+<script type="text/javascript" src="https://js.findmine.com/${fmConfiguration.appID}.module.js"></script>
+<script>
+    window.FindMine.match({
+        application: "${fmConfiguration.appID}",
+        product_id: "${styleId}",
+        product_color_id: "${colorDetails.ID.length == 9 ? colorDetails.ID.substring(6,8): colorDetails.ID.substring(7,9)}",
+        product_price: ${product.price.sales.value},
+        product_in_stock:${isInStock},
+        product_on_sale: ${temporaryDiscount || markdownDiscount},
+        return_pdp_item: true
+    });
+</script>
+<!-- EndOF Findmine script PDP -->
