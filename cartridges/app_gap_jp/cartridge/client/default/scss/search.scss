@@ -229,4 +229,9 @@
     }
 }
 
-.plp-category.OOS { pointer-events :none }
+.plp-category.OOS { 
+    pointer-events :none;
+    .product-tile .tile-body .ratings {
+        display: none
+    }
+}

@@ -21,7 +21,7 @@ module.exports = function productTile(product, apiProduct, productType) {
     decorators.base(product, apiProduct, productType);
     if (productSearchHit) {
         decorators.searchPrice(product, productSearchHit, promotionCache.promotions, productHelper.getProductSearchHit);  
-    } else if ((isPrice)) {
+    } else {
         decorators.price(product, apiProduct, promotionCache.promotions);
     }
     decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "single" });
