@@ -722,3 +722,79 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 		display: none;
 	}
 }
+.search-results {
+    .filter-results {
+        font-weight: 400 !important;
+    }
+    .breadcrumbs .breadcrumbs-title {
+        padding-bottom: 12px !important;
+        margin: 0 !important;
+    }
+    #product-search-results .matching-result-count {
+        padding: 0;
+    }
+    .product-list-section .product-tile .marketing-flags .marketing-flag {
+        @include media-breakpoint-up(lg) {
+            line-height: 12px;
+        }
+    }
+    .product-list-section .product-tile .tile-body .pdp-link {
+        padding-bottom: 4px !important;
+    }
+    .product-list-section .product-tile .tile-body .price {
+        @include media-breakpoint-up(lg) {
+            line-height: 24px;
+        }
+        padding-bottom: 4px;
+    }
+    .product-list-section .product-tile .tile-body .pdp-link a {
+        @include media-breakpoint-up(lg) {
+            line-height: 20px;
+        }
+        line-height: 14px;
+    }
+    .grid-footer .show-more {
+        padding-bottom: 20px;
+        padding-top: 16px;
+    }
+    .grid-footer .show-more button {
+        font-weight: 400 !important;
+    }
+    .product-grid .marketing-heading {
+        padding-top: 0 !important;
+    }
+    .search-applied-container .applied-filters-chips {
+        gap: 8px;
+    }
+    .breadcrumbs .breadcrumbs-item {
+        padding: 8px 0;
+    }
+    .sort-by .sort-by-arrows {
+        right: 1.2rem;
+    }
+    .applied-filters-container .selected-refinement {
+        padding-right: 8px;
+    }
+    .applied-filters {
+        padding: 8px 0 4px 0 !important;
+    }
+    .clear-filters {
+        margin-right: 8px;
+    }
+    .product-list-section .product-tile .tile-body .pdp-link {
+        @include media-breakpoint-down(sm) {
+            line-height: 14px !important;
+        }
+    }
+    .marketing-flags .marketing-flag.flag-no-borders {
+        @include media-breakpoint-down(sm) {
+            line-height: 12px !important;
+        }
+    }
+    .quickview.hidden-sm-down {
+        @include media-breakpoint-up(lg) {
+            bottom: 20px !important;
+            right: 20px !important;
+        }
+    }
+}
