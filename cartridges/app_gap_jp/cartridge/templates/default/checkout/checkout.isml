@@ -124,11 +124,11 @@
                             <isprint value="${Resource.msg("order.review.label", "checkout", null)}" />
                         </h2>
                     </div>
-                    <div class="card-body email-card order-summary-step-4 p-2">
-                        <div class="summary-container">                        
+                    <div class="card-body email-card order-summary-step-4">
+                        <div class="summary-container d-lg-none">                        
                             <div class="collapsed summary-header" data-bs-toggle="collapse" href="#ProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
                                 <div class="row d-lg-none accordion-closed">
-                                    <div class="section-title pb-2">
+                                    <div class="section-title p-2 pl-0 pe-0">
                                         <isprint value="${Resource.msgf("heading.order.summary.mobile", "checkout", null, pdict.order.items.totalQuantity)}" />
                                     </div>
                                     <div>
@@ -142,7 +142,7 @@
                             </div>
                         </div>
 
-                        <div class="summary-container">
+                        <div class="summary-container d-lg-none">
                             <div class="collapsed summary-header" data-bs-toggle="collapse" href="#CouponsandMemberBenefits" role="button" aria-expanded="false" aria-controls="CouponsandMemberBenefits">
                                 <div class="p-2 ps-0 pe-0">
                                     <div class="row d-lg-none accordion-closed">
