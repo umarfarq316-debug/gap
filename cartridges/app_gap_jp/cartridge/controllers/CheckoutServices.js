@@ -148,7 +148,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
-    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
@@ -180,7 +179,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             error: true,
             cartError: true,
             redirectUrl: URLUtils.url("Error-ErrorCode", "err", "01").toString(),
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            errorMessage: Resource.msg("error.technical", "checkout", null)
         });
 
         return next();
@@ -245,7 +244,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (calculatedPaymentTransactionTotal.error) {
         res.json({
             error: true,
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            errorMessage: Resource.msg("error.technical", "checkout", null)
         });
         return next();
     }
@@ -255,7 +254,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (!order) {
         res.json({
             error: true,
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            errorMessage: Resource.msg("error.technical", "checkout", null)
         });
         return next();
     }
@@ -320,7 +319,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (placeOrderResult.error) {
         res.json({
             error: true,
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            errorMessage: Resource.msg("error.technical", "checkout", null)
         });
         return next();
     }
