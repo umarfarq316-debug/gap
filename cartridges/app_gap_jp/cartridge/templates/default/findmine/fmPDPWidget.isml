@@ -9,7 +9,9 @@
         product_price: ${product.price.sales.value},
         product_in_stock:${isInStock},
         product_on_sale: ${temporaryDiscount || markdownDiscount},
-        return_pdp_item: true
+        return_pdp_item: true,
+        language: 'ja',
+        region: 'JP'
     });
 </script>
 <!-- EndOF Findmine script PDP -->
