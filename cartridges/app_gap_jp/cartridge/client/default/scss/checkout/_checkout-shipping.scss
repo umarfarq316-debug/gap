@@ -69,6 +69,26 @@
                         width: rem-calc(16);
                     }
                 }
+
+                .product-image-section {
+                    display: none;
+                }    
+            }
+
+            .product-image-section {
+                display: flex;
+                flex-wrap: wrap;
+                column-gap: rem-calc(2.75);
+
+                .item-image {
+                    height: rem-calc(80);
+                    margin: 0;
+                    width: rem-calc(60);
+                }
+
+                .product-image {
+                    margin: 0;
+                }
             }
         }
 
