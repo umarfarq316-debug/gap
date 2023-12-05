@@ -292,7 +292,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         } else {
             res.json({
                 error: true,
-                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
             });
         }      
         return next();
@@ -309,7 +309,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             error: true,
             cartError: true,
             redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
         });
 
         return next();
