@@ -126,7 +126,7 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
     var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
     let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
     if (!empty(params.q)) {
-        showOOSProduct = true;
+        showOOSProduct = false;
     }
     var isEnableShowoos = preferences.getValue("enableShowoos");
     if (showOOSProduct && isEnableShowoos) {
@@ -188,7 +188,7 @@ function setupSortingRule(apiProductSearch, params, httpParameterMap) {
     var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
     let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
     if (!empty(params.q)) {
-        showOOSProduct = true;
+        showOOSProduct = false;
     }
     var isEnableShowoos = preferences.getValue("enableShowoos");
     if (showOOSProduct && isEnableShowoos) {
