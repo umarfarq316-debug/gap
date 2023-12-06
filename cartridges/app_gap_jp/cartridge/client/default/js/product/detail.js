@@ -362,8 +362,15 @@ module.exports = {
                 $(".pr-snippet-write-review-link").show();
             }
         });
-
-        $("body").on("click", ".pr-snippet-write-review-link", function () {
+    },
+    findMineScroll: function () {
+        $("body").on("click", ".fm-container button", function () {
+            $('html, body').animate({
+                scrollTop: $("#findmine-app-container").offset().top
+            });
+        });
+    },
+    $("body").on("click", ".pr-snippet-write-review-link", function () {
             $(".is-sticky").addClass("is-sticky-hidden");
 
             var observer = new MutationObserver(function (e) {
@@ -376,7 +383,6 @@ module.exports = {
                     }
                 }
             });
-              
             observer.observe(document.querySelector('.pr-snippet'), { childList: true });
         });
     }

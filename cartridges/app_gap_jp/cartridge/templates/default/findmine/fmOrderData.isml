@@ -1,0 +1,5 @@
+<div id="findmine-transaction-container" />
+<script type="text/javascript" src="https://js.findmine.com/${fmConfiguration.appID}.module.js"></script>
+<script>
+    window.FindMine.transaction("${pdict.fmOrderData}".replaceAll("&quot;",'"'));
+</script>

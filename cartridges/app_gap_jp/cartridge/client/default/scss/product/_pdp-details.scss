@@ -102,6 +102,8 @@
 
     .product-details-section {
         .product-image-container {
+            position: relative;
+
             @include media-breakpoint-down(lg) {
                 margin-left: 0;
             }
@@ -136,6 +138,62 @@
                         top: 0;
                         bottom: 0;
                         margin: auto;
+                    }
+                }
+            }
+
+            .fm-container button {
+                background: transparent;
+                border: 0;
+                border-bottom: solid rem-calc(1);
+                color: $white;
+                font-size: rem-calc(11);
+                font-weight: 400;
+                padding: rem-calc(6 2 0);
+                text-decoration: none;
+                text-transform: uppercase;
+            }
+            
+            .gap-carousel {
+                position: relative;
+
+                .fm-container {
+                    background: rgba(0, 37, 84, 0.8);
+                    border-radius: rem-calc(1);
+                    bottom: rem-calc(8);
+                    left: rem-calc(8);
+                    padding: rem-calc(0 8 6);
+                    position: absolute;
+                    z-index: 1;
+
+                    @include media-breakpoint-down(lg) {
+                        bottom: rem-calc(16);
+                    }
+                }
+
+                .slick-slider + .fm-container {
+                    margin-bottom: rem-calc(8);
+
+                    @include media-breakpoint-down(lg) {
+                        bottom: rem-calc(8);
+                    }
+                }
+            }
+            
+            .br-carousel {
+                .fm-container {
+                    background: rgba(246, 244, 235, 0.7);;
+                    border-radius: rem-calc(1);
+                    bottom: rem-calc(8);
+                    height: fit-content;
+                    left: rem-calc(8);
+                    max-width: fit-content;
+                    padding: rem-calc(0 8 6);
+                    position: absolute;
+
+                    button {
+                        background: transparent;
+                        color: $black;
                     }
                 }
             }
