@@ -14385,4 +14385,15 @@ will be back soon !!&lt;/h2&gt;&#13;
         <folder-links>
         </folder-links>
     </content>
+
+    <content content-id="security-code-tooltip-content">
+        <display-name xml:lang="x-default">Security Code Tooltip</display-name>
+        <description xml:lang="x-default">Security Code Tooltip</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;tooltip-title&quot;&gt;&#13;    &lt;span class=&quot;tooltip-title-content&quot;&gt;セキュリティコードを入力&lt;/span&gt;&#13;&lt;/span&gt;&#13;&lt;span class=&quot;tooltip-content&quot;&gt;&#13;    セキュリティコードはカード裏面に記載されています。&#13;&lt;/span&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
 </library>

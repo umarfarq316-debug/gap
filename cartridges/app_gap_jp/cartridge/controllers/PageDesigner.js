@@ -7,6 +7,7 @@
 var server = require("server");
 
 var cache = require("*/cartridge/scripts/middleware/cache");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 server.extend(module.superModule);
 /**
  * PageDesigner-CommerceAssets_ProductTile : Used to return data for rendering a Page Designer component of type 'commerce_assets.productTile'
@@ -35,6 +36,7 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
         }
 
         context.product = ProductFactory.get({ pview: context.pview, pid: context.productID });
+        context.EnableWasPriceMarkdown = preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
         context.urls = {
             product: URLUtils.url("Product-Show", "pid", context.product.id).relative().toString(),
             quickView: URLUtils.url("Product-ShowQuickView", "pid", context.product.id).relative().toString()
@@ -43,7 +45,7 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
         Logger.error(e.toString());
     }
 
-    res.render("experience/components/commerce_assets/product/productTile.isml", context);
+    res.render("product/productTile.isml", context);
 
     next();
 });

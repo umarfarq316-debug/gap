@@ -59,8 +59,6 @@
                 </select>
                 <label class="form-control-label" for="expirationMonth">${Resource.msg('field.credit.card.expiration.month','creditCard',null)}</label>
                 <div class="invalid-feedback d-none" id="expirationMonthInvalidMessage"></div>
-                
-                
             </div>
         </div>
         <div class="col-6 pe-0">
@@ -75,7 +73,7 @@
                     aria-describedby="expirationYearInvalidMessage"
                     data-missing-error="${Resource.msg('payment.card.year.missing','forms',null)}"
                 >
-                    <option value="${pdict.paymentForm.expirationYear.options[0].htmlValue}">
+                    <option value="${pdict.paymentForm.expirationYear.options[0].label}">
                         <isprint value="${pdict.paymentForm.expirationYear.options[0].label}" encoding="off" />
                     </option>
                     <isloop items=${pdict.expirationYears} var="year">
@@ -90,10 +88,10 @@
         </div>
     </div>
 
-    <div class="not-selected-year">${Resource.msg('error.card.info.notselect.year','address',null)} </div>
-    <div class="not-selected-month">${Resource.msg('error.card.info.notselect.month','address',null)} </div>
-    <div class="not-selected-both">${Resource.msg('error.card.info.notselect.both','address',null)} </div>
-    <div class="past-date-error">${Resource.msg('error.card.past.date','address',null)} </div>
+    <div class="not-selected-year expiry-date-error">${Resource.msg('error.card.info.notselect.year','address',null)} </div>
+    <div class="not-selected-month expiry-date-error">${Resource.msg('error.card.info.notselect.month','address',null)} </div>
+    <div class="not-selected-both expiry-date-error">${Resource.msg('error.card.info.notselect.both','address',null)} </div>
+    <div class="past-date-error expiry-date-error">${Resource.msg('error.card.past.date','address',null)} </div>
 
     <div class="row security-code-field g-0">
         <div class="col-11 col-md-6 ps-0 pe-2 mt-2">
@@ -107,6 +105,7 @@
                     <isprint value=${pdict.paymentForm.securityCode.attributes} encoding="off"/>
                     aria-describedby="securityCodeInvalidMessage"
                     data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
+                    data-invalid-number="${Resource.msg("error.security.code.not3or4", "creditCard", null)}"
                     >
 
                 <label class="form-control-label" for="securityCode">${Resource.msg('field.credit.card.security.code','creditCard',null)}</label>
@@ -120,14 +119,7 @@
                 </span>
                 <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                 <span class="tooltip d-none">
-                    <span class="tooltip-title">
-                        <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
-                        <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
-                        <isinlinesvg svg_src="icon-close" svg_width="12"/>
-                    </span>
-                    <span class="tooltip-content">
-                        <isprint value="${Resource.msg('tooltip.security.code','creditCard',null)}" encoding="off" />
-                    </span>
+                    <iscontentasset aid="security-code-tooltip-content" />
                 </span>
             </button>
         </div>
@@ -177,7 +169,7 @@
     <!-- Cancel and Save Buttons -->
     <div class="row row g-0 w-100">
         <div class=" col-12 mb-2 mt-3 payment-form-button-wrapper">
-            <button type="submit" name="save" class="btn btn-save btn-block btn-primary w-100" disabled="disabled" >
+            <button type="submit" name="save" class="btn btn-save btn-block btn-primary w-100">
                 <isprint value="${Resource.msg('button.save','account',null)}" encoding="off" />
             </button>
         </div>

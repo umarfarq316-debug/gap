@@ -85,7 +85,7 @@
                 aria-describedby="expirationYearInvalidMessage"
                 data-missing-error="${Resource.msg('payment.card.year.missing','forms',null)}"
             >
-                <option value="${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].htmlValue}">${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].label}</option>
+                <option value="${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].label}">${pdict.forms.billingForm.creditCardFields.expirationYear.options[0].label}</option>
                 <isloop items=${pdict.expirationYears} var="year">
                     <option id="${year.toFixed(0)}" value="${year.toFixed(0)}"
                         <isif condition="${pdict.order.billing.payment.selectedPaymentInstruments
@@ -104,10 +104,10 @@
             <div class="invalid-feedback d-none" id="expirationYearInvalidMessage"></div>
         </div>
     </div>
-    <div class="not-selected-year">${Resource.msg('error.card.info.notselect.year','address',null)} </div>
-    <div class="not-selected-month">${Resource.msg('error.card.info.notselect.month','address',null)} </div>
-    <div class="not-selected-both">${Resource.msg('error.card.info.notselect.both','address',null)} </div>
-    <div class="past-date-error">${Resource.msg('error.card.past.date','address',null)} </div>
+    <div class="not-selected-year expiry-date-error">${Resource.msg('error.card.info.notselect.year','address',null)} </div>
+    <div class="not-selected-month expiry-date-error">${Resource.msg('error.card.info.notselect.month','address',null)} </div>
+    <div class="not-selected-both expiry-date-error">${Resource.msg('error.card.info.notselect.both','address',null)} </div>
+    <div class="past-date-error expiry-date-error">${Resource.msg('error.card.past.date','address',null)} </div>
 </div>
 
 <div class="row security-code-field g-0">
@@ -122,7 +122,7 @@
                 <isprint value=${creditFields.securityCode.attributes} encoding="off"/>
                 aria-describedby="securityCodeInvalidMessage"
                 data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
-                data-invalid-code="${Resource.msg('error.invalid.security.code','creditCard',null)}"
+                data-invalid-number="${Resource.msg("error.security.code.not3or4", "creditCard", null)}"
                 >
 
             <label class="form-control-label" for="securityCode">${Resource.msg('field.credit.card.security.code','creditCard',null)}</label>
@@ -136,14 +136,7 @@
             </span>
             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
             <span class="tooltip d-none">
-                <span class="tooltip-title">
-                    <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
-                    <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
-                    <isinlinesvg svg_src="icon-close" svg_width="12"/>
-                </span>
-                <span class="tooltip-content">
-                    <isprint value="${Resource.msg('tooltip.security.code','creditCard',null)}" encoding="off" />
-                </span>
+                <iscontentasset aid="security-code-tooltip-content" />
             </span>
         </button>
     </div>

@@ -13,16 +13,16 @@
            max-length="50" missing-error="address.address1.missing" range-error="error.message.100orless"/>
     <field formid="apartmentname" label="label.input.apartment" type="string" mandatory="false" binding="address2"
            max-length="100" range-error="error.message.100orless"/>
-    <field formid="city" label="label.input.city" type="string" mandatory="true" binding="city" min-length="2"
-           max-length="30" missing-error="address.city.missing" range-error="error.message.between2and50"/>
+    <field formid="city" label="label.input.city" type="string" mandatory="true" binding="city"
+           max-length="50" missing-error="address.city.missing" range-error="error.message.between2and50"/>
 
     <!--  postal code -->
-    <field formid="postalCode" label="label.input.zipcode" type="string" mandatory="true" min-length="5" max-length="8"
-           regexp="(^([0-9]){3}[-]([0-9]){4}$)"
+    <field formid="postalCode" label="label.input.zipcode" type="string" mandatory="true" min-length="8" max-length="8"
+           regexp="(^([0-9]){3}-([0-9]){4}$)"
            binding="postalCode"
-           range-error="error.message.between5and10"
-           missing-error="address.zipcode.missing"
-           parse-error="error.message.parse.zip"/>
+           range-error="error.message.7digits"
+           missing-error="error.message.7digits"
+           parse-error="error.message.7digits"/>
 
     <!-- use set of supported countries -->
     <field formid="country" label="label.input.country" type="string" mandatory="true" binding="countryCode"
@@ -41,7 +41,7 @@
            missing-error="address.phone.missing"
            range-error="error.message.between10and14"
            parse-error="error.message.parse.phone"
-           regexp="^(0([1-9]{1}[-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[-,\s]?\d{4,8}|0[789]0-?\d{4}-?\d{4,7}|050-?\d{4}-?\d{4,7})$"/>
+           regexp="^(0([1-9]{1}[\-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[\-,\s]?\d{4,8}|0[789]0-?\d{4}-?\d{4,7}|050-?\d{4}-?\d{4,7})$"/>
 
     <!-- default address option -->
     <field formid="defaultAddress" label="label.input.address.default" type="boolean" checked="false" default-value="false" binding="defaultAddress" mandatory="false" />

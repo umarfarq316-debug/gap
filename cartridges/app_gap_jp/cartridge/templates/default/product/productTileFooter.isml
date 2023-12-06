@@ -15,8 +15,3 @@
     </div>
 </isif>
 
-<isif condition="${!empty(pdict.isInStock) && pdict.isInStock === false && "outOfStockStatus" in pdict.display && pdict.display.outOfStockStatus !== false}">
-    <div class="d-flex flex-wrap oos-flag">
-        ${Resource.msgf('label.soldout', 'common', null)}
-    </div>
-</isif>

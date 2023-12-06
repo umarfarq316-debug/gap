@@ -291,7 +291,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         } else {
             res.json({
                 error: true,
-                errorMessage: Resource.msg("error.technical", "checkout", null)
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
             });
         }      
         return next();
@@ -308,7 +308,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             error: true,
             cartError: true,
             redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-            errorMessage: Resource.msg("error.technical", "checkout", null)
+            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
         });
 
         return next();

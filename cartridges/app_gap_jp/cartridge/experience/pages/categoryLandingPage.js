@@ -48,6 +48,7 @@ module.exports.render = function (context, modelIn) {
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
     model.cgid = categoryId;
+    model.action = 'PageDesigner-CommerceAssets_ProductTile';
 
     if (PageRenderHelper.isInEditMode()) {
         var HookManager = require("dw/system/HookMgr");
