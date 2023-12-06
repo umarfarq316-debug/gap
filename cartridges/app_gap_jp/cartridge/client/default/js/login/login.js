@@ -113,13 +113,9 @@ module.exports = {
             var errorField = $(".is-invalid:visible .invalid-feedback").first();
             var confirmPasswordFieldError = $(".registration-form-password-confirm.is-invalid");
 
-            if (errorField && errorField.length && confirmPasswordFieldError.length) {
+            if (errorField && errorField.length) {
                 $("html, body").animate({
-                    scrollTop: errorField.offset().top - 260
-                });
-            } else if (errorField && errorField.length) {
-                $("html, body").animate({
-                    scrollTop: errorField.offset().top - 170
+                    scrollTop: errorField.offset().top - (confirmPasswordFieldError.length ? 260 : 170)
                 });
             }
         });
