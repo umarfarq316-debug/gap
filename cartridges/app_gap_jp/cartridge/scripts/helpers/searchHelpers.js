@@ -184,6 +184,16 @@ function setupSortingRule(apiProductSearch, params, httpParameterMap) {
     var setupSortingRuleOpt = require("*/cartridge/scripts/helpers/setupSortingRuleOpt");
     
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
+    var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
+    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
+    if (!empty(params.q)) {
+        showOOSProduct = true;
+    }
+    var isEnableShowoos = preferences.getValue("enableShowoos");
+    if (showOOSProduct && isEnableShowoos) {
+        apiProductSearch.setOrderableProductsOnly(false);
+    }
 
     var sortId = setupSortingRuleOpt.setSortingRuleOpt(params.q);
     var sortingRule; 
