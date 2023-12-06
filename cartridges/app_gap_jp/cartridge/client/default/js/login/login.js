@@ -111,8 +111,16 @@ module.exports = {
             $(this).find("[type='submit']").prop("disabled", true);
         }).on("validated", function () {
             var errorField = $(".is-invalid:visible .invalid-feedback").first();
-            if (errorField && errorField.length) {
-                scrollAnimate(errorField);
+            var confirmPasswordFieldError = $(".registration-form-password-confirm.is-invalid");
+
+            if (errorField && errorField.length && confirmPasswordFieldError.length) {
+                $("html, body").animate({
+                    scrollTop: errorField.offset().top - 260
+                });
+            } else if (errorField && errorField.length) {
+                $("html, body").animate({
+                    scrollTop: errorField.offset().top - 170
+                });
             }
         });
     },
