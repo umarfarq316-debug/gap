@@ -106,6 +106,10 @@
     .photo-tile-figure {
         position: relative;
         right: 10px;
+
+        img {
+            width: 100%;
+        }
     }
 
     .carousel-inner {
@@ -172,5 +176,11 @@
     
     .recommendations .slick-arrow {
         top: calc((50% - 16px));
+    }
+
+    .photo-tile-figure {
+        img {
+            width: 100%;
+        }
     }
 }
