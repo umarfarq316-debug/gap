@@ -351,7 +351,7 @@ function createCarousel(imgs, $productContainer) {
     gapCarousel.append($fmContainer);
     brCarousel.find(".product-image").first().append($fmContainerBr);
     
-    if ($("#findmine-app-container").length && $("#findmine-app-container section").children().length > 2) {
+    if ($("#findmine-app-container").length && $("#findmine-app-container section").children().length >= 2) {
         $(".fm-container").removeClass("d-none");
     }
 
