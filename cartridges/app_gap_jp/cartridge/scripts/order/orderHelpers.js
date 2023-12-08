@@ -4,6 +4,7 @@ var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
+var Site = require("dw/system/Site").getCurrent();
 
 var collections = require("*/cartridge/scripts/util/collections.js");
 
@@ -48,9 +49,8 @@ function prepareOrderModel(orderResponse) {
 
     try {
         order.orderNo = orderResponse.orderNumber;
-        order.orderDate = StringUtils.formatCalendar(
-            new Calendar(new Date(orderResponse.orderDate)), "MM/dd/YY"
-        );
+        var Order_Date = new Date(orderResponse.orderDate.toLocaleString('en-US', {timeZone: Site.timezone}));
+        order.orderDate = StringUtils.formatCalendar(new Calendar(Order_Date), "MM/dd/YY");
         order.purchaseMode = Resource.msg("order.history.purchase.mode", "order", "Online");
         order.totalItems = orderResponse.itemDetails.length;
         order.totalOrderValue = getFormattedPrice(orderResponse.totalOrderValue);
@@ -393,9 +393,8 @@ function getOrderDetails(req) {
         var orderDetails = result.data && result.data.orderDetails ? result.data.orderDetails : {};
 
         orderModel.orderNo = orderDetails.orderNumber || "";
-        orderModel.orderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
-            new Calendar(new Date(orderDetails.orderDate)), "MM/dd/YY"
-        ) : "";
+        var japanOrderDate = new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone}));
+        orderModel.orderDate = StringUtils.formatCalendar(new Calendar(japanOrderDate), "MM/dd/YY");
         orderModel.shipping = [];
         var shippingModel = {};
         shippingModel.UUID = "";
@@ -477,9 +476,8 @@ function getOrderDetails(req) {
         
         orderModel.returnDate = returnDate;
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
-        var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
-            new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
-        ) : "";
+        var japanPDFOrderDate = new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone}));
+        var pdfOrderDate = StringUtils.formatCalendar(new Calendar(japanPDFOrderDate), "YYYY/MM/dd");        
         orderModel.pdfOrderDate = pdfOrderDate;
         orderModel.returnCharges = orderDetails.returnCharges;
         orderModel.returnItemTotalSum = getFormattedPrice(returnItemTotalSum);
