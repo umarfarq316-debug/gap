@@ -491,7 +491,7 @@ function getFMOrderData(orderModel) {
                     color_id: product.custom.color.length == 9 ? product.custom.color.substring(6, 8): product.custom.color.substring(7, 9),
                     product_sku: lineItem.id,
                     product_quantity: lineItem.quantity,
-                    product_list_price: lineItem.priceTotal.unitPrice,
+                    product_price: lineItem.priceTotal.unitPrice,
                 };
                 lineItems.push(lineItemData);
                 grossDiscount = grossDiscount + lineItem.priceTotal.grossPromotionPrice ? parseFloat(lineItem.priceTotal.grossPromotionPrice.replace(/[^\d.-]/g, '')) : 0;
