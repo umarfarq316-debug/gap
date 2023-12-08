@@ -393,7 +393,7 @@ function getOrderDetails(req) {
         var orderDetails = result.data && result.data.orderDetails ? result.data.orderDetails : {};
 
         orderModel.orderNo = orderDetails.orderNumber || "";
-        var japanOrderDate = new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone}));
+        var japanOrderDate = orderDetails.orderDate ? new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone})) : "";
         orderModel.orderDate = StringUtils.formatCalendar(new Calendar(japanOrderDate), "MM/dd/YY");
         orderModel.shipping = [];
         var shippingModel = {};
@@ -476,7 +476,7 @@ function getOrderDetails(req) {
         
         orderModel.returnDate = returnDate;
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
-        var japanPDFOrderDate = new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone}));
+        var japanPDFOrderDate = orderDetails.orderDate ? new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone})) : "";
         var pdfOrderDate = StringUtils.formatCalendar(new Calendar(japanPDFOrderDate), "YYYY/MM/dd");        
         orderModel.pdfOrderDate = pdfOrderDate;
         orderModel.returnCharges = orderDetails.returnCharges;
