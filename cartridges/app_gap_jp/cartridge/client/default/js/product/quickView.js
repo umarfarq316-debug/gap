@@ -250,8 +250,6 @@ module.exports = {
             if (oneSize.find(".attribute button.selectable").length == 1) {
                 oneSize.find(".attribute button.selectable").trigger("click");
             }
-            var selectedColorBtn = $(".quick-view-dialog button.color-attribute .selected");
-            selectedColorBtn.trigger("click");
         });
 
     },
