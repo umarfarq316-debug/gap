@@ -487,7 +487,7 @@ function getFMOrderData(orderModel) {
             orderModel.items.items.forEach(function (lineItem) {
                 var product = ProductMgr.getProduct(lineItem.id);
                 var lineItemData = {
-                    productId: product.masterProduct.ID,
+                    product_id: product.masterProduct.ID,
                     color_id: product.custom.color.length == 9 ? product.custom.color.substring(6, 8): product.custom.color.substring(7, 9),
                     product_sku: lineItem.id,
                     product_quantity: lineItem.quantity,
