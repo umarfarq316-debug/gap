@@ -478,7 +478,7 @@ function getOrderDetails(req) {
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
         var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
             new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
-        ) : "";        
+        ) : "";  
         orderModel.pdfOrderDate = pdfOrderDate;
         orderModel.returnCharges = orderDetails.returnCharges;
         orderModel.returnItemTotalSum = getFormattedPrice(returnItemTotalSum);
