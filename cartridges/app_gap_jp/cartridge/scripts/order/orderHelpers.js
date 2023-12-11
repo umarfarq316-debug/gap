@@ -476,8 +476,9 @@ function getOrderDetails(req) {
         
         orderModel.returnDate = returnDate;
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
-        var japanPDFOrderDate = orderDetails.orderDate ? new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone})) : "";
-        var pdfOrderDate = pdfOrderDate ? StringUtils.formatCalendar(new Calendar(japanPDFOrderDate), "YYYY/MM/dd") : "";        
+        var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
+            new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
+        ) : "";        
         orderModel.pdfOrderDate = pdfOrderDate;
         orderModel.returnCharges = orderDetails.returnCharges;
         orderModel.returnItemTotalSum = getFormattedPrice(returnItemTotalSum);
