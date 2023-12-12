@@ -221,8 +221,8 @@ function updatePaymentInformation(order) {
  */
 function clearCreditCardForm() {
     $("input[name$='_cardNumber']").data("cleave").setRawValue("");
-    $("select[name$='_expirationMonth']").val("");
-    $("select[name$='_expirationYear']").val("");
+    $("select[name$='_expirationMonth'] option:first").attr("selected", "selected");
+    $("select[name$='_expirationYear'] option:first").attr("selected", "selected");
     $("input[name$='_securityCode']").val("");
 }
 
@@ -330,10 +330,10 @@ module.exports = {
     handleSecurityCodeNumber: function () {
         $("#securityCode").on("blur", function () {
             var securityCodeElem = $(this);
-            var errorMsg = securityCodeElem.data("invalid-code");
+            var errorMsg = securityCodeElem.data("invalid-number");
             var securityCodeLength = $(this).val().length;
 
-            if (securityCodeLength < 3) {
+            if (securityCodeLength < 3 || securityCodeLength > 4) {
                 securityCodeElem.addClass("is-invalid");
                 $("input[id=securityCode]")[0].setCustomValidity("");
                 $("#securityCodeInvalidMessage").text(errorMsg);

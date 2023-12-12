@@ -109,6 +109,15 @@ module.exports = {
             }
 
             $(this).find("[type='submit']").prop("disabled", true);
+        }).on("validated", function () {
+            var errorField = $(".is-invalid:visible .invalid-feedback").first();
+            var confirmPasswordFieldError = $(".registration-form-password-confirm.is-invalid");
+
+            if (errorField && errorField.length) {
+                $("html, body").animate({
+                    scrollTop: errorField.offset().top - (confirmPasswordFieldError.length ? 260 : 170)
+                });
+            }
         });
     },
 

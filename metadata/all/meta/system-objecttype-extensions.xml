@@ -6192,6 +6192,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enableShowoos">
+                <display-name xml:lang="x-default">enableShowoos</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="user_agent_name">
                 <display-name xml:lang="x-default">user_agent_name</display-name>
                 <type>string</type>
@@ -7086,6 +7092,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="fmConfiguration">
+                <display-name xml:lang="x-default">FindMine Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="threatMatrixOrgId">
                 <display-name xml:lang="x-default">Threat Matrix Org Id</display-name>
                 <type>string</type>
@@ -7685,6 +7697,7 @@
                 <attribute attribute-id="appDownloadDetails"/>
                 <attribute attribute-id="addSyntheticheader"/>
                 <attribute attribute-id="isExportSyntheticOrder"/>
+                <attribute attribute-id="enableShowoos"/>
                 <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="KeywordSortingEnable"/>
             </attribute-group>
@@ -7883,6 +7896,10 @@
             <attribute-group group-id="TrueFit">
                 <display-name xml:lang="x-default">Truefit Configuration</display-name>
                 <attribute attribute-id="tfConfiguration"/>
+            </attribute-group>
+            <attribute-group group-id="FindMine">
+                <display-name xml:lang="x-default">FindMine Configuration</display-name>
+                <attribute attribute-id="fmConfiguration"/>
             </attribute-group>
             <attribute-group group-id="BlogLink Configuration">
                 <display-name xml:lang="x-default">BlogLink Configuration</display-name>

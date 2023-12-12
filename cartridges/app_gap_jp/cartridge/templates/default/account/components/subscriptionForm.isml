@@ -9,6 +9,7 @@
         <iscontentasset aid="register-address-help-text" />
         <input type="text" class="d-none"
             name="${pdict.registrationForm.customer.dmsubscription.htmlName}" required
+            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
             <isif condition="${isProfileEditForm}"> value="${pdict.registrationForm.customer.dmsubscription.value}"</isif>
             >
         <input type="radio" name="dm-subscription" id="dm-subscribed" <isif condition="${pdict.registrationForm.customer.dmsubscription.checked}">checked</isif> value="true">
@@ -40,9 +41,9 @@
                     <isprint value="${pdict.registrationForm.customer.address.postalCode.attributes}" encoding="off"/>
                     autocomplete="shipping postal-code"
                     data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
-                    data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
-                    data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
-                    data-pattern-mismatch="${Resource.msg('error.message.zipcode.missing', 'forms', null)}">
+                    data-range-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                    data-parse-error="${Resource.msg('error.message.7digits', 'forms', null)}"
+                    data-pattern-mismatch="${Resource.msg('error.message.7digits', 'forms', null)}">
                 <label class="form-control-label" for="customerZipCode${'default'}">
                     <isprint value="${Resource.msg('field.shipping.address.zip.code','address',null)}" />
                 </label>
@@ -96,7 +97,7 @@
                     placeholder="${Resource.msg('field.shipping.address.city','address',null)} <isif condition="${!!pdict.registrationForm.customer.address.city.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
                     autocomplete="shipping address-level2"
                     data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                    data-range-error="${Resource.msg('error.message.city.range', 'forms', null)}">
+                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                 <label class="form-control-label" for="customerAddressCity${'default'}">
                     ${Resource.msg('field.shipping.address.city','address',null)}
                 </label>
@@ -118,7 +119,7 @@
                     placeholder="${Resource.msg("field.shipping.address.one", "address", "")} <isif condition="${!!pdict.registrationForm.customer.address.address1.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
                     autocomplete="shipping address-line1"
                     data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
-                    data-range-error="${Resource.msg('error.message.100orless', 'forms', null)}">
+                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
                 <label class="form-control-label form-label-address" for="shippingAddressOne${'default'}">
                     <isprint value="${Resource.msg('field.shipping.address.one','address',null)}" />
                 </label>

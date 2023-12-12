@@ -362,6 +362,29 @@ module.exports = {
                 $(".pr-snippet-write-review-link").show();
             }
         });
+        
+        $("body").on("click", ".pr-snippet-write-review-link", function () {
+            $(".is-sticky").addClass("is-sticky-hidden");
+            var observer = new MutationObserver(function (e) {
+                if (e[0].removedNodes.length > 0) {
+                    for (var i = 0; i < e[0].removedNodes.length; i++) {
+                        if (e[0].removedNodes[i].className == "pr-content-collection-form") {
+                            $(".is-sticky").removeClass("is-sticky-hidden");
+                            observer.disconnect();
+                        }
+                    }
+                }
+            });
+              
+            observer.observe(document.querySelector('.pr-snippet'), { childList: true });
+        });
+    },
+    findMineScroll: function () {
+        $("body").on("click", ".fm-container button", function () {
+            $('html, body').animate({
+                scrollTop: $("#findmine-app-container").offset().top
+            });
+        });
     }
 };
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");

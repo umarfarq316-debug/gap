@@ -16,8 +16,10 @@
                         <label class="form-control-label" for="saved-payment-security-code">
                             <isprint value="${Resource.msg('label.credit.card-security.code','checkout',null)}" encoding="off" />
                         </label>
-                        <input type="text" class="form-control saved-payment-security-code" id="saved-payment-security-code" maxlength="4"
+                        <input type="text" class="form-control saved-payment-security-code" id="saved-payment-security-code" minlength="3" maxlength="4"
                             aria-describedby="savedPaymentSecurityCodeInvalidMessage"
+                            data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
+                            data-invalid-number="${Resource.msg("error.security.code.not3or4", "creditCard", null)}"
                             placeholder="${Resource.msg('input.security.code.title','creditCard',null)}">
                         <div class="invalid-feedback" id="savedPaymentSecurityCodeInvalidMessage">
                             <isprint value="${Resource.msg('error.message.security.code.required', 'checkout', null)}" encoding="off" />
@@ -31,14 +33,10 @@
                             </span>
                             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                             <span class="tooltip d-none">
-                                <span class="tooltip-title">
-                                    <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
-                                    <isprint value="${Resource.msg('tooltip.security.code.title','creditCard',null)}" encoding="off" />
-                                    <isinlinesvg svg_src="icon-close" svg_width="12"/>
-                                </span>
-                                <span class="tooltip-content">
-                                    <isprint value="${Resource.msg('tooltip.security.code','creditCard',null)}" encoding="off" />
-                                </span>
+                                <isset name="tooltipContent" value="${require("dw/content/ContentMgr").getContent("security-code-tooltip-content")}" scope="page" />                                
+                                <isif condition="${tooltipContent != null && tooltipContent.online}">
+                                    <isprint value="${tooltipContent.custom.body}" encoding="off" />                                    
+                                </isif>
                             </span>
                         </button>
                     </div>

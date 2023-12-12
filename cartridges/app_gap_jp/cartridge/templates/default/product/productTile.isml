@@ -1,4 +1,4 @@
-<div class="product-tile">
+<div class="product-tile ${!empty(pdict.isInStock) && pdict.isInStock === false && "outOfStockStatus" in pdict.display && pdict.display.outOfStockStatus !== false ? 'PDOOS' : ''}">
     <!-- dwMarker="product" dwContentID="${product.uuid}" -->
     <isinclude template="product/components/productTileImage" />
     <div class="tile-body">

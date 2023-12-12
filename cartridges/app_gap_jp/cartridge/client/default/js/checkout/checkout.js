@@ -904,10 +904,3 @@ $("select").on("blur", function () {
 });
 
 module.exports = exports;
-
-
-$("body").on('DOMSubtreeModified', ".error-message-text", function () {
-    if ($(".checkout-container .alert .error-message-text").text().trim().length) {
-        $('html,body').animate({scrollTop: $(".contain.container-heading").offset().top}, 'slow');
-    }
-});

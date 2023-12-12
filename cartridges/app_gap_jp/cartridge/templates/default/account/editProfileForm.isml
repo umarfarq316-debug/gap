@@ -14,7 +14,7 @@
                     <input type="text" class="form-control" id="lastName"
                         <isprint value="${pdict.profileForm.customer.lastname.attributes}" encoding="off" />
                         data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.30orless.name', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}"
                         placeholder="${pdict.profileForm.customer.lastname.label}">
                     <label class="form-control-label" for="lastName">
                         <isprint value="${pdict.profileForm.customer.lastname.label}" encoding="htmlcontent" />
@@ -26,7 +26,7 @@
                     <input type="text" class="form-control" id="firstName"
                         <isprint value="${pdict.profileForm.customer.firstname.attributes}" encoding="off" />
                         data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.30orless.name', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}"
                         placeholder="${pdict.profileForm.customer.firstname.label}">
                     <label class="form-control-label" for="firstName">
                         <isprint value="${pdict.profileForm.customer.firstname.label}" encoding="htmlcontent" />
@@ -68,6 +68,7 @@
                     data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}"
                     data-range-error="${Resource.msg('error.message.between5and10', 'forms', null)}"
                     data-parse-error="${Resource.msg('error.message.parse.zip', 'forms', null)}"
+                    data-pattern-mismatch="${Resource.msg('error.message.7digits', 'forms', null)}"
                     placeholder="${pdict.profileForm.customer.postalCode.label}">
                 <label class="form-control-label" for="postalCode">
                     <isprint value="${pdict.profileForm.customer.postalCode.label}" encoding="htmlcontent" />

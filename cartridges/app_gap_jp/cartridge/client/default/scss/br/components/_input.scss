@@ -29,3 +29,11 @@ select {
     color: $warm-gray !important;
     background-color: $white !important;
 }
+
+.form-group {
+    &.is-invalid {
+        .invalid-feedback {
+            display: block;
+        }
+    }
+}

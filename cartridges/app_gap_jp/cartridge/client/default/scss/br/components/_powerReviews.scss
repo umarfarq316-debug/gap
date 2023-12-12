@@ -144,6 +144,13 @@
     .pr-review-display .pr-rd-sort{
         background-color: $light-gray !important;
     }
+    .pr-review-display a , .pr-rd-to-top a {
+        color: #404040 !important; 
+        font-size: 14px;
+        line-height: 24px !important;
+        font-weight: 700;
+        font-family: "Lynstone-regular";
+    }
 }
 
 .pr-review-snapshot.pr-review-enhanced {
@@ -175,4 +182,5 @@
     border-bottom: 1px solid #ccc;
     margin-bottom: 1.2rem;
 }
+
 /* stylelint-enable selector-class-pattern */

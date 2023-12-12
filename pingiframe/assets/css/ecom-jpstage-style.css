@@ -176,3 +176,21 @@
     bottom: 40px;
 }
 
+.ping-signin input ~ label {
+    color: #ccc !important;
+}
+.ping-signin input[type=email]:focus ~ label {
+    color: #555 !important;
+}
+.ping-signin input[type=password]:focus ~ label {
+    color: #555 !important;
+}
+.field-wrapper input.is-invalid ~ label {
+    color: #555 !important;
+}
+.field-wrapper input.is-valid ~ label {
+    color: #555 !important;
+}
+.field-wrapper input.is-invalid ~ label {
+    color: #555 !important;
+}

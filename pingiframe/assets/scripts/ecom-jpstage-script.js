@@ -1,4 +1,4 @@
-/* version: SFCC_JP_08_18_2023 */
+/* version: SFCC_JP_11_15_2023 */
 
 $.urlParam = function (name) {
     var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.search);
@@ -61,14 +61,6 @@ $(document).ready(function() {
         if ($(".ping-error").length) {
             $(".ping-error").hide();
         }
-    });
-
-    $("form").on("form-valid", function () {
-        $(this).find(".ping-button").removeAttr("disabled");
-    });
-
-    $("form").on("form-invalid", function () {
-        $(this).find(".ping-button").attr("disabled", true);
     });
 
     $("form input").on("valid", function () {

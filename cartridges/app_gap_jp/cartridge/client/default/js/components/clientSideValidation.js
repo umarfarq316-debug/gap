@@ -21,8 +21,13 @@ function validateForm(event) {
         $(this).find("input, select, textarea").each(function () {
             if (!this.validity.valid) {
                 $(this).trigger("invalid", this.validity);
+                valid = false;
             }
         });
+
+        if (!valid) {
+            $(this).trigger("validated");
+        }
     }
     return valid;
 }
@@ -91,6 +96,44 @@ function validateInvalidFields($form) {
     });
 }
 
+// validates whether the user has selected the gender
+function checkGenderInput() {
+    var $genderRadioButton = $(".form-group.customer-gender input[name='gender']");
+    var $genderHiddenInput = $(".form-group.customer-gender input[name$=\"_customer_gender\"]");
+
+    if (!$genderRadioButton.hasClass("efo_valid")) {
+        $genderHiddenInput.val("");
+    } else {
+        $genderHiddenInput.removeClass("is-invalid");
+        $genderHiddenInput.closest(".form-group").removeClass("is-invalid");
+    }
+}
+
+// validate the input length
+// @param {element} field
+// @returns {void}
+function validateInputLength(field) {
+    if (field.hasAttribute("maxlength")) {
+        $(field).attr("data-maxlength", field.maxLength);
+        $(field).removeAttr("maxlength");
+    }
+
+    if (field.hasAttribute("minlength")) {
+        $(field).attr("data-minlength", field.minLength);
+        $(field).removeAttr("minlength");
+    }
+
+    if (($(field).data("maxlength") && $(field).data("maxlength") < $(field).val().length)
+        || ($(field).data("minlength") && $(field).data("minlength") > $(field).val().length)
+        || field.hasAttribute("required") && $(field).val() == "") {
+        field.setCustomValueError($(field).data("range-error"));
+        $(field).trigger("invalid");
+    } else {
+        field.removeCustomValueError();
+        $(field).removeClass("is-invalid");
+    }
+}
+
 module.exports = {
     invalid: function () {
         $("form input, form select, form textarea").on("invalid", function (e) {
@@ -123,6 +166,9 @@ module.exports = {
                 if (this.validity.valueMissing && $(this).data("missing-error")) {
                     validationMessage = $(this).data("missing-error");
                 }
+                if (this.validity.valueError && $(this).data("invalid-number")) {
+                    validationMessage = $(this).data("invalid-number");
+                }
                 if ($(this).hasClass("is-custom-feedback")) {
                     var form = $(this).closest("form");
                     forms.displayMessage(form, false, validationMessage, form.find("button"));
@@ -152,6 +198,8 @@ module.exports = {
 
                 account.validatePasswordRules(this);
             }
+
+            validateInputLength(this);
         });
     },
 
@@ -168,24 +216,6 @@ module.exports = {
             } else {
                 element.trigger("valid", this.validity);
                 validateInvalidFields($form);
-            }
-
-            if (this.hasAttribute("required")) {
-                if (($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) || ($(this).val() == "")) {
-                    this.setCustomValueError($(this).data("range-error"));
-                    $(this).trigger("invalid");
-                } else {
-                    this.removeCustomValueError();
-                    $(this).removeClass("is-invalid");
-                }
-            } else {
-                if (($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length)) {
-                    this.setCustomValueError($(this).data("range-error"));
-                    $(this).trigger("invalid");
-                } else {
-                    this.removeCustomValueError();
-                    $(this).removeClass("is-invalid");
-                }
             }
 
             checkValid($form);
@@ -212,19 +242,7 @@ module.exports = {
 
     input: function () {
         $("form input, form textarea").on("input valid", function () {
-
-            if (this.hasAttribute("maxlength")) {
-                $(this).attr("data-maxlength", this.maxLength);
-                $(this).removeAttr("maxlength");
-            }
-
-            if ($(this).data("maxlength") && $(this).data("maxlength") < $(this).val().length) {
-                this.setCustomValueError($(this).data("range-error"));
-                $(this).trigger("invalid");
-            } else {
-                this.removeCustomValueError();
-                $(this).removeClass("is-invalid");
-            }
+            validateInputLength(this);
         });
     },
 
@@ -235,9 +253,13 @@ module.exports = {
     },
 
     buttonClick: function () {
-        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function () {
+        $("form button[type=\"submit\"], form input[type=\"submit\"]").on("click", function (e) {
             // clear all errors when trying to submit the form
             clearForm($(this).parents("form"));
+            validateForm.call($(this).closest("form")[0], e);
+            setTimeout(function () {
+                checkGenderInput();
+            }, 50);
         });
     },
 
@@ -254,7 +276,7 @@ module.exports = {
             $(".submitpaymentvalidate").removeAttr("disabled");
         });
         $("form").on("invalid", function () {
-            $(this).find("[type='submit']").attr("disabled", true);
+            
             if ($(this).attr("id") === "dwfrm_shipping") {
                 $(".submit-shipping").attr("disabled", true);
                 $(".submitpaymentvalidate").removeAttr("disabled");
@@ -275,6 +297,26 @@ module.exports = {
         //Efo customization
         $(".payment-form .card-number-wrapper .crm-profile-submit").on("click", function () {
             $(this).find("p.erme").remove();
+        });
+
+        $(".form-group.customer-gender input[name='gender']").on("click", function () {
+            $(this).closest(".form-group").find("[name$='_customer_gender']").val($(this).val());
+            setTimeout(function () {
+                checkGenderInput();
+            }, 50);
+        });
+
+        $(".form-group.privacy-policy-wrapper input[name='privacy-policy']").on("click", function () {
+            var $this = $(this);
+            var $privacyWrapper = $this.closest(".form-group");
+
+            if (!$this.prop("checked")) {
+                if (!$privacyWrapper.hasClass("is-invalid")) {
+                    $privacyWrapper.addClass("is-invalid");
+                }
+            } else {
+                $privacyWrapper.removeClass("is-invalid");
+            }
         });
 
         require("./formHandler").clearField();
