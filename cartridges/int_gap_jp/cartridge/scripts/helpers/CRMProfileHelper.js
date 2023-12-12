@@ -67,7 +67,7 @@ function createCRMProfileData(form, edit) {
             "lastName": formObject.customer.lastname,
             "firstNameKatakana": formObject.customer.firstnameKana,
             "lastNameKatakana": formObject.customer.lastnameKana,
-            "emailAddress": edit ? null : formObject.customer.email,
+            "emailAddress": formObject.customer.email,
             "phoneNumber": formObject.customer.address.phone,
             "gender": formObject.customer.gender,
             "birthdate": edit ? null : formObject.customer.birthday,
