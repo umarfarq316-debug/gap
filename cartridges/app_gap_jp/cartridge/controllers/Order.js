@@ -342,6 +342,7 @@ server.append("Confirm", function (req, res, next) {
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
     viewData.tfOrderData = JSON.stringify(COHelpers.getTFOrderData(viewData.order));
+    viewData.fmOrderData = JSON.stringify(COHelpers.getFMOrderData(viewData.order));
     res.setViewData(viewData);
 
     next();

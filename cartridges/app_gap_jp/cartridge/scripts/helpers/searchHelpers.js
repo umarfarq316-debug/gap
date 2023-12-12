@@ -126,7 +126,7 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
     var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
     let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
     if (!empty(params.q)) {
-        showOOSProduct = true;
+        showOOSProduct = false;
     }
     var isEnableShowoos = preferences.getValue("enableShowoos");
     if (showOOSProduct && isEnableShowoos) {
@@ -160,16 +160,6 @@ function setupSearch(apiProductSearch, params, httpParameterMap) {
     var sortingRule = params.srule ? CatalogMgr.getSortingRule(params.srule) : null;
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
-    var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
-    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
-    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false) ? parentCat.custom.showOOSProduct : selectedCate);
-    if (!empty(params.q)) {
-        showOOSProduct = true;
-    }
-    var isEnableShowoos = preferences.getValue("enableShowoos");
-    if (showOOSProduct && isEnableShowoos) {
-        apiProductSearch.setOrderableProductsOnly(false);
-    }
 
     searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
 
@@ -197,10 +187,10 @@ function setupSortingRule(apiProductSearch, params, httpParameterMap) {
     var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
     var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
     let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
-    var isEnableShowoos = preferences.getValue("enableShowoos");
     if (!empty(params.q)) {
-        showOOSProduct = true;
+        showOOSProduct = false;
     }
+    var isEnableShowoos = preferences.getValue("enableShowoos");
     if (showOOSProduct && isEnableShowoos) {
         apiProductSearch.setOrderableProductsOnly(false);
     }

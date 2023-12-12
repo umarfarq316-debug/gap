@@ -55,6 +55,11 @@
                                 </div>
                             </isloop>
                         </div>
+                        <div class="fm-container d-none">
+                            <button type="button" class="fm-button">
+                                <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
+                            </button>                            
+                        </div>
                     </div>
                 </div>
             
@@ -96,6 +101,11 @@
                             </isif>
                         </div>
                     </isloop>
+                    <div class="fm-container d-none">
+                        <button type="button" class="fm-button">
+                            <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
+                        </button>
+                    </div>
                 </div>
                 <div class="arrow-controls"></div>
                 <div class="zoom-viewer"></div>

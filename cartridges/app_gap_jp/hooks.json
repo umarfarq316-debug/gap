@@ -15,10 +15,6 @@
         {
             "name": "app.payment.form.processor.gaptech_credit_card_bluefin",
             "script": "./cartridge/scripts/hooks/payment/processor/gaptech_credit_form_processor"
-        },
-        {
-            "name": "dw.ocapi.shop.category.modifyGETResponse",
-            "script": "./cartridge/scripts/hooks/ocapi/categories"
         }
     ]
 }
