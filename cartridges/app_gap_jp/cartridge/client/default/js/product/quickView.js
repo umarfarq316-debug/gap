@@ -218,6 +218,7 @@ function wishlistItemsInQuickView(url, pid) {
 module.exports = {
     showQuickview: function () {
         $("body").on('click', '.quickview', function (e) {
+            e.stopImmediatePropagation();
             e.preventDefault();
             var selectedValueUrl = $(this).closest('div.quickview').attr('data-src');
             $(e.target).trigger('quickview:show');
@@ -250,7 +251,6 @@ module.exports = {
             if (oneSize.find(".attribute button.selectable").length == 1) {
                 oneSize.find(".attribute button.selectable").trigger("click");
             }
-
         });
 
     },
