@@ -161,6 +161,17 @@ function setupSearch(apiProductSearch, params, httpParameterMap) {
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
     selectedCategory = selectedCategory && selectedCategory.online ? selectedCategory : null;
 
+    var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
+    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
+    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
+    if (!empty(params.preferences) || !empty(params.q)) {
+        showOOSProduct = false;
+    }
+    var isEnableShowoos = preferences.getValue("enableShowoos");
+    if (showOOSProduct && isEnableShowoos) {
+        apiProductSearch.setOrderableProductsOnly(false);
+    }
+
     searchModelHelper.setProductProperties(apiProductSearch, params, selectedCategory, sortingRule, httpParameterMap);
 
     if (params.preferences) {
