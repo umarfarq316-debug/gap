@@ -7,11 +7,11 @@ var base = require("base/checkout/summary.js");
  * updates the order product shipping summary for an order model
  * @param {Object} order - the order model
  */
-function updateOrderProductSummaryInformation(order) {
+function updateOrderProductSummaryInformation(order, options, currentStage) { // eslint-disable-line
     var $productSummary = $("<div />");
     order.shipping.forEach(function (shipping) {
         shipping.productLineItems.items.forEach(function (lineItem) {
-            var pli = $("[data-product-line-item=" + lineItem.UUID + "]");
+            var pli = $("[data-product-line-item=" + lineItem.UUID + "]").first();
             var shipmentProduct = pli.parents(".shipment-block");
             $productSummary.append(shipmentProduct);
         });
@@ -106,6 +106,14 @@ function updateOrderProductSummaryInformation(order) {
         $shippingSummary.html(tmpl.html());
         $productSummary.append($shippingSummary);
     });
+
+    if (currentStage && currentStage == "payment") {
+        $(".order-summary-header").addClass("d-none");
+        $(".order-review-actions").removeClass("d-none");
+    } else {
+        $(".order-review-actions").addClass("d-none");
+        $(".order-summary-header").removeClass("d-none");
+    }
 
     $(".product-summary-block").html($productSummary.html());
 
