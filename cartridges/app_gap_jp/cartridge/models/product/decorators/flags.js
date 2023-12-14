@@ -28,7 +28,8 @@ function getMarketingFlags(product) {
     if (flagConfig !== null) {
         var flagObject = JSONHelper.parse(flagConfig);
         var keys = Object.keys(flagObject);
-        var today = new Date();
+        var Site = require('dw/system/Site');
+        var today = Site.getCalendar().getTime();
         for (var i= 0; i < keys.length; i++) {
             var key = keys[i];
 
