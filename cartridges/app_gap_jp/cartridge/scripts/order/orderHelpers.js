@@ -49,8 +49,9 @@ function prepareOrderModel(orderResponse) {
 
     try {
         order.orderNo = orderResponse.orderNumber;
-        var Order_Date = new Date(orderResponse.orderDate.toLocaleString('en-US', {timeZone: Site.timezone}));
-        order.orderDate = StringUtils.formatCalendar(new Calendar(Order_Date), "MM/dd/YY");
+        var responseDate = new Calendar(new Date(orderResponse.orderDate));
+        responseDate.setTimeZone(Site.timezone);
+        order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/YY");
         order.purchaseMode = Resource.msg("order.history.purchase.mode", "order", "Online");
         order.totalItems = orderResponse.itemDetails.length;
         order.totalOrderValue = getFormattedPrice(orderResponse.totalOrderValue);
@@ -393,8 +394,9 @@ function getOrderDetails(req) {
         var orderDetails = result.data && result.data.orderDetails ? result.data.orderDetails : {};
 
         orderModel.orderNo = orderDetails.orderNumber || "";
-        var japanOrderDate = orderDetails.orderDate ? new Date(orderDetails.orderDate.toLocaleString('en-US', {timeZone: Site.timezone})) : "";
-        orderModel.orderDate = japanOrderDate ? StringUtils.formatCalendar(new Calendar(japanOrderDate), "MM/dd/YY") : "";
+        var detailsDate = new Calendar(new Date(orderDetails.orderDate));
+        detailsDate.setTimeZone(Site.timezone);
+        orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
         orderModel.shipping = [];
         var shippingModel = {};
         shippingModel.UUID = "";
