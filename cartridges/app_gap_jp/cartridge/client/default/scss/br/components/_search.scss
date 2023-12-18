@@ -798,3 +798,25 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         }
     }
 }
+.sdk-btn-cls {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent;
+    font-size: 1.2rem !important;
+    line-height: 1.6rem !important;
+}
+.li-mob-cls-one {
+    @include media-breakpoint-down(sm) {
+        width: 100%;
+    }
+}
+.separator.li-mob-cls-two {
+    @include media-breakpoint-down(sm) {
+        display: none;
+    }
+}
+.br-li-cookie {
+    @include media-breakpoint-down(sm) {
+        padding-right: 1.4rem;
+    }
+}
