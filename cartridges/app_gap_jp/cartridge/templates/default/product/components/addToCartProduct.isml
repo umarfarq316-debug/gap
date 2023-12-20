@@ -125,6 +125,7 @@
                 ${Resource.msg('label.addtocart', 'forms', null)}
             </isif>
         </button>
+        <input type="hidden" class="categoryID" value="${pdict.cid}">
         <isinclude template="product/components/addToCartButtonExtension"/>
     </div>
 </div>
