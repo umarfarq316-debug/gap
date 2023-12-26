@@ -9,6 +9,7 @@ var cache = require("*/cartridge/scripts/middleware/cache");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
+var Logger = require("dw/system/Logger");
 
 server.extend(module.superModule);
 
@@ -120,6 +121,23 @@ server.append("Show", function (req, res, next) {
     }
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tzaAttributes = tzaAttributes;
+
+    // Logs the data if the product doesn't have pricebook OR any images to display.
+    if (viewData.product.raw.isMaster() === false) {
+        var chkProductPrice = viewData.product.raw.masterProduct.getVariants().iterator();
+        while (chkProductPrice.hasNext()) {
+            var variant = chkProductPrice.next();
+            if (variant.getPriceModel().getPriceInfo() === null) {
+                Logger.error("Pricebook is not available for : " + variant);
+            }
+        }
+        var chkProductImg = productHelper.getAllImages(viewData.product.raw, "hi-res").size();
+        var alternateImages = productHelper.getCustomAttribute(viewData.product.raw.getMasterProduct(), "gapIncAlternateImages");
+        if (chkProductImg === 0 && !alternateImages) {
+            Logger.error("Images (hi-res) are not available for : " + viewData.product.raw);
+        }
+    }
+
     res.setViewData(viewData);
     return next();
 });
