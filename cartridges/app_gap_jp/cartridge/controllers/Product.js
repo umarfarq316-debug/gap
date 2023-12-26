@@ -122,7 +122,7 @@ server.append("Show", function (req, res, next) {
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tzaAttributes = tzaAttributes;
 
-    // Logs the data if the product doesn't have pricebook OR any images to display
+    // Logs the data if the product doesn't have pricebook OR any images to display.
     if (viewData.product.raw.isMaster() === false) {
         var chkProductPrice = viewData.product.raw.masterProduct.getVariants().iterator();
         while (chkProductPrice.hasNext()) {
