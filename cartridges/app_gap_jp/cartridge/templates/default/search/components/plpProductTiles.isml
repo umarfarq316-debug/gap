@@ -22,7 +22,9 @@
                         </isif>
                     </h4>
                 </isif>
-                <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
+                <isif condition="${empty(productSearchCategory.isNotSubCategory)}">
+                    <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
+                </isif>
             </div>
         </isif>
         <iscomment> marketing banner first tile </iscomment>
