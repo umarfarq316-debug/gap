@@ -60,7 +60,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
                 breadcrumbs: showProductPageHelperResult.breadcrumbs,
                 canonicalUrl: showProductPageHelperResult.canonicalUrl,
                 schemaData: showProductPageHelperResult.schemaData,
-                isComingFromPLP: isComingFromPLP
+                isComingFromPLP: isComingFromPLP,
+                cid: cid
             });
         }
     }
@@ -169,6 +170,7 @@ server.append("ShowQuickView", function (req, res, next) {
     viewData.product =  showProductPageHelperResult.product;
     viewData.isBrProduct = isBrProduct;
     viewData.customer = customer;
+    viewData.cid = req.querystring.cgid || "";
     res.setViewData(viewData);
     var whishListUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
     var prodUrl = whishListUrl;

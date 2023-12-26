@@ -593,7 +593,9 @@ function getAddToCartUrl() {
     if (typeof URLSearchParams != "undefined") {
         var url = new URLSearchParams(window.location.search);
         var cid = url.get("cid");
-
+        if (cid === null) {
+            cid = (($(".categoryID").length > 0) && $(".categoryID").val()) ? $(".categoryID").val() : null;
+        }
         if (cid != "undefined") {
             _url = utils.appendParamToURL(_url, "cgid", cid);
         }

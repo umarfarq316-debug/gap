@@ -4371,75 +4371,21 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
     <content content-id="company-information-br">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
-    &lt;ul&gt;&#13;
-        &lt;li&gt;© 2022 Banana Republic, LLC &lt;/li&gt; &#13;
-&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'privacy-policy-br')$" target="_blank" &gt;プライバシーポリシー &lt;/a&gt;&lt;/li&gt; &#13;
-		&lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
-&lt;/ul&gt;&#13;
-&lt;ul&gt;&#13;
-        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&lt;/li&gt; &#13;
-&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法 &lt;/a&gt;&lt;/li&gt; &#13;
-&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'sustainability-br')$" target="_blank"&gt;サステナビリティ &lt;/a&gt;&lt;/li&gt; &#13;
-		&lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
-&lt;/ul&gt;&#13;
-&lt;ul&gt;&#13;
-        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'careers-br')$" target="_blank"&gt;採用情報 &lt;/a&gt;&lt;/li&gt; &#13;
-&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報 &lt;/a&gt;&lt;/li&gt;  &#13;
-    &lt;/ul&gt;&#13;
-&lt;/div&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;company-info&quot;&gt;&#13;    &lt;ul&gt;&#13;        &lt;li class=&quot;li-mob-cls-one&quot;&gt;© 2023 Banana Republic, LLC&lt;/li&gt;&#13;        &lt;li class=&quot;separator li-mob-cls-two&quot;&gt;|&lt;/li&gt;&#13;    &lt;/ul&gt;&#13;    &lt;ul&gt;&#13;	&lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/consumer-privacy-policy&quot; target=&quot;_blank&quot;&gt;プライバシーポリシー &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/policy/terms-of-use&quot; target=&quot;_blank&quot;&gt;利用規約 &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      	&lt;li class=&quot;br-li-cookie&quot;&gt;&lt;button class=&quot;ot-sdk-show-settings sdk-btn-cls&quot; id=&quot;ot-sdk-btn&quot;&gt;クッキー設定&lt;/button&gt;&lt;/li&gt;&#13;      	&lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;$url('Page-Show', 'cid', 'commercial-act-info')$&quot; target=&quot;_blank&quot;&gt;特定商取引法 &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/values/sustainability&quot; target=&quot;_blank&quot;&gt;サステナビリティ &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;    &lt;/ul&gt;&#13;    &lt;ul&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://bananarepublic-job.net/jobfind-pc/&quot; target=&quot;_blank&quot;&gt;採用情報 &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp&quot; target=&quot;_blank&quot;&gt;企業情報 &lt;/a&gt;&lt;/li&gt;&#13;    &lt;/ul&gt;&#13;&lt;/div&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
 
     <content content-id="company-information-gap">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
-	&lt;ul&gt;&#13;
-		&lt;li&gt;©2022 The Gap, Inc&lt;/li&gt;&#13;
-		&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'privacy-policy-gap')$" target="_blank"&gt;プライバシーポリシー &lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-		&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-		&lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
-&lt;/ul&gt;&#13;
-&lt;ul&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法 &lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-		&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'sustainability-gap')$" target="_blank"&gt;持続可能性 &lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-		&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'careers-gap')$" target="_blank"&gt;ギャップでのキャリア &lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-		&lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
-&lt;/ul&gt;&#13;
-&lt;ul&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報 &lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-		&lt;li class="separator"&gt;|&lt;/li&gt;&#13;
-		&lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'press-release-gap')$" target="_blank"&gt;プレスリリース&lt;/a&gt;&#13;
-&#13;
-		&lt;/li&gt;&#13;
-	&lt;/ul&gt;&#13;
-&lt;/div&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;company-info&quot;&gt;&#13;   &lt;ul&gt;&#13;      &lt;li class=&quot;li-mob-cls-one&quot;&gt;©2023 The Gap, Inc&lt;/li&gt;&#13;      &lt;li class=&quot;separator li-mob-cls-two&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/consumer-privacy-policy&quot; target=&quot;_blank&quot;&gt;プライバシーポリシー &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/policy/terms-of-use&quot; target=&quot;_blank&quot;&gt;利用規約 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;button class=&quot;ot-sdk-show-settings sdk-btn-cls&quot; id=&quot;ot-sdk-btn&quot;&gt;クッキー設定&lt;/button&gt;&lt;/li&gt;&#13;      &lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;   &lt;/ul&gt;&#13;   &lt;ul&gt;&#13;      &lt;li&gt;&lt;a href=&quot;$url('Page-Show', 'cid', 'commercial-act-info')$&quot; target=&quot;_blank&quot;&gt;特定商取引法 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/values/sustainability&quot; target=&quot;_blank&quot;&gt;サステナビリティ &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/&quot; target=&quot;_blank&quot;&gt;企業情報 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;   &lt;/ul&gt;&#13;   &lt;ul&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://hitomgr.jp/n5d8/recruit/&quot; target=&quot;_blank&quot;&gt;採用情報 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/news/company&quot; target=&quot;_blank&quot;&gt;プレスリリース&lt;/a&gt;&#13;      &lt;/li&gt;&#13;   &lt;/ul&gt;&#13;&lt;/div&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
 
     <content content-id="confirmation-message">
@@ -14394,6 +14340,30 @@ will be back soon !!&lt;/h2&gt;&#13;
         <custom-attributes>
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;tooltip-title&quot;&gt;&#13;    &lt;span class=&quot;tooltip-title-content&quot;&gt;セキュリティコードを入力&lt;/span&gt;&#13;&lt;/span&gt;&#13;&lt;span class=&quot;tooltip-content&quot;&gt;&#13;    セキュリティコードはカード裏面に記載されています。&#13;&lt;/span&gt;</custom-attribute>
         </custom-attributes>
+    </content>
+
+    <content content-id="brand-redirects-cta-gap">
+      <display-name xml:lang="x-default">brand-redirects-cta-gap</display-name>
+      <online-flag>true</online-flag>
+      <searchable-flag>false</searchable-flag>
+      <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href=&quot;#&quot; class=&quot;btn btn-primary w-100 d-none&quot; id=&quot;app-redirect&quot; aria-label=&quot;app link button&quot; data-android=&quot;https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn&amp;hl=ja&quot; data-ios=&quot;https://apps.apple.com/jp/app/gap-japan-gong-shiapuri/id937160971&quot;&gt;GAP Japan Official App&lt;/a&gt;&#13;&lt;a href=&quot;https://liff.line.me/1657437297-MDmnQv2y&quot; class=&quot;btn btn-primary w-100&quot; aria-label=&quot;app link button&quot;&gt;Gap LINE Official Account&lt;/a&gt;&#13;&lt;script&gt;&#13;document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; {&#13;    var mobileOS = getMobileOperatingSystem();&#13;    var appLinkBtn = document.getElementById(&quot;app-redirect&quot;);&#13;    if (mobileOS === &quot;Android&quot;) {&#13;        appLinkBtn.classList.remove(&quot;d-none&quot;);&#13;        appLinkBtn.setAttribute(&quot;href&quot;, appLinkBtn.getAttribute(&quot;data-android&quot;));&#13;    } else if (mobileOS === &quot;iOS&quot;) {&#13;        appLinkBtn.classList.remove(&quot;d-none&quot;);&#13;        appLinkBtn.setAttribute(&quot;href&quot;, appLinkBtn.getAttribute(&quot;data-ios&quot;));&#13;    }&#13;    /**&#13;     * Determine the mobile operating system.&#13;     * This function returns one of 'iOS', 'Android', 'Windows Phone', or 'unknown'.&#13;     *&#13;     * @returns {String}&#13;     */&#13;    function getMobileOperatingSystem() {&#13;        var userAgent = navigator.userAgent || navigator.vendor || window.opera;&#13;        // Windows Phone must come first because its UA also contains &quot;Android&quot;&#13;        if (/windows phone/i.test(userAgent)) {&#13;            return &quot;Windows Phone&quot;;&#13;        }&#13;        if (/android/i.test(userAgent)) {&#13;            return &quot;Android&quot;;&#13;        }&#13;        // iOS detection from: http://stackoverflow.com/a/9039885/177710&#13;        if (/iPad|iPhone|iPod/.test(userAgent) &amp;&amp; !window.MSStream) {&#13;            return &quot;iOS&quot;;&#13;        }&#13;        return &quot;unknown&quot;;&#13;    }&#13;});&#13;&lt;/script&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;a href=&quot;#&quot; class=&quot;btn btn-primary w-100 d-none&quot; id=&quot;app-redirect&quot; aria-label=&quot;app link button&quot; data-android=&quot;https://play.google.com/store/apps/details?id=jp.co.gap.camplus.cpn&amp;hl=ja&quot; data-ios=&quot;https://apps.apple.com/jp/app/gap-japan-gong-shiapuri/id937160971&quot;&gt;GAP Japan 公式アプリ&lt;/a&gt;&#13;&lt;a href=&quot;https://liff.line.me/1657437297-MDmnQv2y&quot; class=&quot;btn btn-primary w-100&quot; aria-label=&quot;app link button&quot;&gt;Gap LINE公式アカウント&lt;/a&gt;&#13;&lt;script&gt;&#13;document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; {&#13;    var mobileOS = getMobileOperatingSystem();&#13;    var appLinkBtn = document.getElementById(&quot;app-redirect&quot;);&#13;    if (mobileOS === &quot;Android&quot;) {&#13;        appLinkBtn.classList.remove(&quot;d-none&quot;);&#13;        appLinkBtn.setAttribute(&quot;href&quot;, appLinkBtn.getAttribute(&quot;data-android&quot;));&#13;    } else if (mobileOS === &quot;iOS&quot;) {&#13;        appLinkBtn.classList.remove(&quot;d-none&quot;);&#13;        appLinkBtn.setAttribute(&quot;href&quot;, appLinkBtn.getAttribute(&quot;data-ios&quot;));&#13;    }&#13;    /**&#13;     * Determine the mobile operating system.&#13;     * This function returns one of 'iOS', 'Android', 'Windows Phone', or 'unknown'.&#13;     *&#13;     * @returns {String}&#13;     */&#13;    function getMobileOperatingSystem() {&#13;        var userAgent = navigator.userAgent || navigator.vendor || window.opera;&#13;        // Windows Phone must come first because its UA also contains &quot;Android&quot;&#13;        if (/windows phone/i.test(userAgent)) {&#13;            return &quot;Windows Phone&quot;;&#13;        }&#13;        if (/android/i.test(userAgent)) {&#13;            return &quot;Android&quot;;&#13;        }&#13;        // iOS detection from: http://stackoverflow.com/a/9039885/177710&#13;        if (/iPad|iPhone|iPod/.test(userAgent) &amp;&amp; !window.MSStream) {&#13;            return &quot;iOS&quot;;&#13;        }&#13;        return &quot;unknown&quot;;&#13;    }&#13;});&#13;&lt;/script&gt;</custom-attribute>
+      </custom-attributes>
+      <folder-links>
+      </folder-links>
+    </content>
+
+    <content content-id="brand-redirects-cta-br">
+      <display-name xml:lang="x-default">brand-redirects-cta-br</display-name>
+      <online-flag>true</online-flag>
+      <searchable-flag>false</searchable-flag>
+      <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href=&quot;https://liff.line.me/1657437303-1xxA7zGL&quot; class=&quot;btn btn-primary w-100&quot; aria-label=&quot;app link button&quot;&gt;Banana Republic LINE Official Account&lt;/a&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;a href=&quot;https://liff.line.me/1657437303-1xxA7zGL&quot; class=&quot;btn btn-primary w-100&quot; aria-label=&quot;app link button&quot;&gt;バナナ・リパブリック LINE公式アカウント&lt;/a&gt;</custom-attribute>
+      </custom-attributes>
+      <folder-links>
+      </folder-links>
     </content>
 
 </library>

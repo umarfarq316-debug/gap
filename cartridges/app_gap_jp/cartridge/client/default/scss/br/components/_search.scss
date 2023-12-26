@@ -726,6 +726,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .filter-results {
         font-weight: 400 !important;
     }
+    .text-color-red.now-label {
+        color: white !important;
+    }
     .breadcrumbs .breadcrumbs-title {
         padding-bottom: 12px !important;
         margin: 0 !important;
@@ -745,7 +748,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         @include media-breakpoint-up(lg) {
             line-height: 24px;
         }
-        padding-bottom: 4px;
     }
     .product-list-section .product-tile .tile-body .pdp-link a {
         @include media-breakpoint-up(lg) {
@@ -761,7 +763,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-weight: 400 !important;
     }
     .product-grid .marketing-heading {
-        padding-top: 0 !important;
+        padding-top: 30px !important;
     }
     .search-applied-container .applied-filters-chips {
         gap: 8px;
@@ -796,5 +798,34 @@ input#newPasswordConfirm:not(:invalid) ~ label {
             bottom: 20px !important;
             right: 20px !important;
         }
+    }
+}
+.sdk-btn-cls {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent;
+    font-size: 1.2rem !important;
+    line-height: 1.6rem !important;
+}
+.li-mob-cls-one {
+    @include media-breakpoint-down(sm) {
+        width: 100%;
+    }
+}
+.separator.li-mob-cls-two {
+    @include media-breakpoint-down(sm) {
+        display: none;
+    }
+}
+.br-li-cookie {
+    @include media-breakpoint-down(sm) {
+        padding-right: 1.4rem;
+    }
+}
+.navbar-header .search .suggestions-wrapper {
+    @include media-breakpoint-up(md) {
+        border-top: 0.1rem solid #ccc;
+        min-width: 19.5rem !important;
+        margin-right: 0 !important;
     }
 }

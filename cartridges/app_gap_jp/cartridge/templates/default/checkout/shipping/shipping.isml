@@ -39,7 +39,7 @@
         </div>
         <div class="col-12 js-address-validate validate-shipping-address">
             <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping"
-                disabled data-href="${URLUtils.url("Address-Validate", "formType", "SHIPPING")}"
+                data-href="${URLUtils.url("Address-Validate", "formType", "SHIPPING")}"
                 data-form-id="${pdict.CurrentForms.shipping.htmlName}"
                 >
                 <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
