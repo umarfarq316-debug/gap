@@ -730,10 +730,6 @@ $(document).ready(function () {
 
     // to remove the second EBB banner if search page has the same content asset 
 
-    var mainContainer = $(".search-results");
-    if (mainContainer.find(".content-asset-slot").length === 2) {
-        mainContainer.find(".content-asset-slot:gt(0)").hide();
-    }
 
 
 });
