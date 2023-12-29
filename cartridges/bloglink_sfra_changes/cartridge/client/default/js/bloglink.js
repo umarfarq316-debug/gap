@@ -312,8 +312,9 @@ window.jQuery = window.$ = require("jquery");
             });
         });
         const target = document.querySelector('#bloglink-menu');
-        observer.observe(target, { attributes: true, attributeFilter: ['class'] });
-
+        if (target) {
+            observer.observe(target, { attributes: true, attributeFilter: ['class'] });
+        }
         WpiController.init();
     });
 }(window.jQuery));
