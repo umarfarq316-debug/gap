@@ -311,7 +311,7 @@ window.jQuery = window.$ = require("jquery");
                 }
             });
         });
-        const target = document.querySelector('#bloglink-menu');
+        const target = document.querySelector('#bloglink-menu'); 
         if (target) {
             observer.observe(target, { attributes: true, attributeFilter: ['class'] });
         }
