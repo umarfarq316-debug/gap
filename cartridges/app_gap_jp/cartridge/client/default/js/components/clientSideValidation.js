@@ -221,6 +221,51 @@ module.exports = {
             checkValid($form);
         });
 
+        
+        $("#saved-payment-security-code").on("blur", function () {
+            var element = $(this);
+            var $form = element.closest("form");
+
+            if (!this.validity.valid) {
+                element.trigger("invalid", this.validity);
+            } else {
+                element.trigger("valid", this.validity);
+                validateInvalidFields($form);
+            }
+
+            checkValid($form);
+        });
+
+        $("body").find(".submitpaymentvalidate").prop("disabled", false);
+
+        $(".submitpaymentvalidate").on("click", function () {
+            var form = $("#dwfrm_billing");
+            var validelement = true;
+            form.find("input, select, textarea ").each(function () {
+                if (!this.validity.valid) {
+                    validelement = false;
+                    $(this).trigger("invalid");
+                } else {
+                    $(this).trigger("valid");
+                }
+            }); 
+            checkValid(form);
+        });
+
+        $("body").on("blur", ".saved-payment-security-code", function () {
+            var form = $("#dwfrm_billing");
+            var validelement = true;
+            form.find("input, select, textarea ").each(function () {
+                if (!this.validity.valid) {
+                    validelement = false;
+                    $(this).trigger("invalid");
+                } else {
+                    $(this).trigger("valid");
+                }
+            }); 
+            checkValid(form);
+        });
+
         $("form").find("input, textarea").on("keyup", function () {
             var element = $(this);
             var $form = element.closest("form");
