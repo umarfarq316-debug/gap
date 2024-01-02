@@ -183,4 +183,11 @@ $(document).ready(function () {
     $("form.payment-form [type='submit']").on("click", function () {
         validateCardExpiryDate();
     });
+
+    $("select").on("blur", function () {
+        validateCardExpiryDate();
+    });
+    $(".submitpaymentvalidate").on("click", function () {
+        validateCardExpiryDate();
+    });
 });
