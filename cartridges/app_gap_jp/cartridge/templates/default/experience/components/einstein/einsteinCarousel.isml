@@ -10,14 +10,36 @@
 </isscript>
 
 <div class="container carousel-brand-${pdict.brand}" style="height:fit-content">
-    <isif condition="${pdict.textHeadline}">
-        <div class="row">
-            <div class="col-12">
-                <h3 class="text-center carousel-title">${pdict.textHeadline}</h3>
-            </div>
-        </div>
-    </isif>
 
+    <div class="photo-top-title">
+        <isif condition="${pdict.bgTextImage}">
+            <figure class="photo-tile-figure">
+                <picture>
+                    <source srcset="${pdict.bgTextImage.src.desktop}" media="(min-width: 1024px)"/>
+                    <source srcset="${pdict.bgTextImage.src.tablet}" media="(min-width: 768px)"/>
+                    <source srcset="${pdict.bgTextImageMobile.src.mobile}" media="(min-width: 300px)"/>
+                    <img style="width: 100%;"
+                        class="photo-tile-image image-fluid" src=""
+                        style="--focal-point-x:${pdict.bgTextImage.focalPointX}; --focal-point-y:${pdict.bgTextImage.focalPointY}"
+                        <isif condition="${pdict.bgTextImage.alt}">alt="${pdict.bgTextImage.alt}" title="${pdict.bgTextImage.alt}"</isif>
+                    />
+                </picture>
+            </figure>
+        </isif>
+        <isif condition="${pdict.textHeadline}">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="carousel-title" 
+                        style="
+                        color: ${pdict.textFontColor}; 
+                        font-size: ${pdict.textFontSize}; 
+                        background-color: ${pdict.textBackGroundColor};
+                        font-weight: ${pdict.textFontWeight};
+                        text-align: ${pdict.textAlign};">${pdict.textHeadline}</h3>
+                </div>
+            </div>
+        </isif>
+    </div>
     <div class="experience-einstein-carousel experience-einstein-carouselCategory experience-einstein-carouselProduct einstein-carousel-category
         <isif condition="${pdict.bgImage !== null}"> einstein-carousel-relative</isif>"
         <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor.value}"</isif>
