@@ -23,6 +23,11 @@ module.exports.render = function (context, modelIn) {
 
     model = carouselBuilder.init(model, context);
     model.textHeadline = content.textHeadline ? content.textHeadline : null;
+    model.textFontSize = content.textFontSize ? content.textFontSize : null;
+    model.textFontColor = content.textFontColor ? content.textFontColor : null;
+    model.textFontWeight = content.textFontWeight ? content.textFontWeight : null;
+    model.textAlign = content.textAlign ? content.textAlign : null;
+    model.textBackGroundColor = content.textBackGroundColor ? content.textBackGroundColor : null;
     model.displayRatings = context.content.displayRatings;
     model.swatches = true;
 
@@ -32,6 +37,8 @@ module.exports.render = function (context, modelIn) {
     var backgroundColor = context.content.backgroundColor;
     var backgroundImage = context.content.backgroundImage;
     var backgroundImageMobile = context.content.backgroundImageMobile;
+    var textBackgroundImage = context.content.textBackgroundImage;
+    var textBackgroundImageMobile = context.content.textBackgroundImageMobile;
 
     if (category) {
         model.categoryId = category.ID;
@@ -41,6 +48,9 @@ module.exports.render = function (context, modelIn) {
     model.bgImage = backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null;
     model.bgImageMobile = backgroundImageMobile ? ImageTransformation.getScaledImage(backgroundImageMobile) : 
                         (backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null);
+    model.bgTextImage = textBackgroundImage ? ImageTransformation.getScaledImage(textBackgroundImage) : null;
+    model.bgTextImageMobile = textBackgroundImageMobile ? ImageTransformation.getScaledImage(textBackgroundImageMobile) : 
+                        (textBackgroundImage ? ImageTransformation.getScaledImage(textBackgroundImage) : null);
 
     var recommender = content.recommender;
     model.limit = parseInt(content.count, 10) || 1;
