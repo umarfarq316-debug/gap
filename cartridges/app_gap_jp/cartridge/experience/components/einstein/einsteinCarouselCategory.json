@@ -12,48 +12,6 @@
                     "name": "carousel title",
                     "type": "string",
                     "required": false
-                },
-                {
-                    "id": "textFontSize",
-                    "name": "Text Font Size (Ex: 12px)",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "textFontColor",
-                    "name": "Text Font Color (Ex: #0000)",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "textFontWeight",
-                    "name": "Text Font Weight (Ex: 100, 400, 800 etc..)",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "textAlign",
-                    "name": "Text Align (Ex: center, left and right)",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "textBackGroundColor",
-                    "name": "Text Background Color (Ex: #0000)",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "textBackgroundImage",
-                    "name": "Background Image",
-                    "type": "image",
-                    "required": false
-                },
-                {
-                    "id": "textBackgroundImageMobile",
-                    "name": "Background Image (Mobile)",
-                    "type": "image",
-                    "required": false
                 }
             ]
         },
