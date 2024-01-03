@@ -27,7 +27,7 @@ module.exports.render = function (context) {
         } else {
             var calendar = new Calendar();
             calendar.set(dateArray[0], dateArray[1] - 1, dateArray[2]);
-            dateString = StringUtils.formatCalendar(calendar, Resource.msg("last.update.date.format", "common", "YYYY/MM/dd"));
+            dateString = StringUtils.formatCalendar(calendar, Resource.msg("last.update.date.format", "common", "yyyy/MM/dd"));
         }
     }
 
