@@ -120,12 +120,6 @@ module.exports = function () {
         }
     });
 
-    $("body").on("click", ".navbar-nav .nav-item.dropdown.main-nav-link a", function () {
-        if ($("header.br").length) {
-            $(".modal-background").hide();
-        }
-    });
-
     $("body").on("blur", ".saved-payment-security-code", function () {
         if ($(".selected-payment").find("#saved-payment-security-code").val() != "") {
             $(".saved-payment-security-code").removeClass("is-invalid");
