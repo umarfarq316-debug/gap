@@ -184,9 +184,6 @@ $(document).ready(function () {
         validateCardExpiryDate();
     });
 
-    $("select").on("blur", function () {
-        validateCardExpiryDate();
-    });
     $(".submitpaymentvalidate").on("click", function () {
         validateCardExpiryDate();
     });
