@@ -394,31 +394,37 @@ function getColorId(pid) {
  * @returns {Object} Order line item details
  */
 function getGaiaxOrderData(orderModel) {
-    var gaiaxConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration");
-    var gaiaxLogger = require("dw/system/Logger").getLogger("Gaiax", "Gaiax");
+    var gaiaxOrderData = {};
+    try {
+        var gaiaxConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration");
+        var gaiaxLogger = require("dw/system/Logger").getLogger("Gaiax", "Gaiax");
 
-    if (gaiaxConfiguration && gaiaxConfiguration.enable) {
-        var lineItems = [];
-        if (orderModel.items && orderModel.items.items.length > 0) {
-            orderModel.items.items.forEach(function (lineItem) {
-                var lineItemData = {
-                    id: getColorId(lineItem.id), // color id
-                    quantity: lineItem.quantity,
-                    price:lineItem.priceTotal.unitPrice
-                };
-                lineItems.push(lineItemData);
-            });
+        if (gaiaxConfiguration && gaiaxConfiguration.enable) {
+            var lineItems = [];
+            if (orderModel.items && orderModel.items.items.length > 0) {
+                orderModel.items.items.forEach(function (lineItem) {
+                    var lineItemData = {
+                        id: getColorId(lineItem.id), // color id
+                        quantity: lineItem.quantity,
+                        price:lineItem.priceTotal.unitPrice
+                    };
+                    lineItems.push(lineItemData);
+                });
+            }
+
+            gaiaxOrderData = {
+                order_id : orderModel.orderNumber,
+                item : lineItems
+            };
+
+            gaiaxLogger.info("Gaiax Order Data: {0}", JSON.stringify(gaiaxOrderData));
+
         }
-
-        var gaiaxOrderData = {
-            order_id : orderModel.orderNumber,
-            item : lineItems
-        };
-
-        gaiaxLogger.info("Gaiax Order Data: {0}", JSON.stringify(gaiaxOrderData));
-
-        return gaiaxOrderData;
+    } catch (error) {
+        Logger.error(error.message + ": " + error.stack);
     }
+
+    return gaiaxOrderData;
 }
 
 function getProdId(pid) {
@@ -440,36 +446,41 @@ function getProdId(pid) {
  * @returns {Object} Order line item details
  */
 function getTFOrderData(orderModel) {
-    var tfConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration");
-    var tfLogger = require("dw/system/Logger").getLogger("Truefit", "Truefit");
+    var trueFitOrderData ={};
+    try {
+        var tfConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration");
+        var tfLogger = require("dw/system/Logger").getLogger("Truefit", "Truefit");
 
-    if (tfConfiguration && tfConfiguration.enable) {
-        var lineItems = [];
-        if (orderModel.items && orderModel.items.items.length > 0) {
-            orderModel.items.items.forEach(function (lineItem) {
-                var lineItemData = {
-                    productId: getProdId(lineItem.id),
-                    colorId: getColorId(lineItem.id),
-                    quantity: lineItem.quantity,
-                    price: lineItem.priceTotal.unitPrice,
-                    currency: "JPY",
-                    size: lineItem.sizeWithLengthAttribute,
-                    sku: lineItem.id
-                };
-                lineItems.push(lineItemData);
-            });
+        if (tfConfiguration && tfConfiguration.enable) {
+            var lineItems = [];
+            if (orderModel.items && orderModel.items.items.length > 0) {
+                orderModel.items.items.forEach(function (lineItem) {
+                    var lineItemData = {
+                        productId: getProdId(lineItem.id),
+                        colorId: getColorId(lineItem.id),
+                        quantity: lineItem.quantity,
+                        price: lineItem.priceTotal.unitPrice,
+                        currency: "JPY",
+                        size: lineItem.sizeWithLengthAttribute,
+                        sku: lineItem.id
+                    };
+                    lineItems.push(lineItemData);
+                });
+            }
+
+            trueFitOrderData = {
+                orderId : orderModel.orderNumber,
+                locale: "ja_JP",
+                products : lineItems
+            };
+
+            tfLogger.info("Truefit Order Data: {0}", JSON.stringify(trueFitOrderData));
         }
-
-        var trueFitOrderData = {
-            orderId : orderModel.orderNumber,
-            locale: "ja_JP",
-            products : lineItems
-        };
-
-        tfLogger.info("Truefit Order Data: {0}", JSON.stringify(trueFitOrderData));
-
-        return trueFitOrderData;
+    } catch (error) {
+        Logger.error(error.message + ": " + error.stack);
     }
+    return trueFitOrderData;
+    
 }
 /**
  * Get Order line item details for FindMine
@@ -477,39 +488,47 @@ function getTFOrderData(orderModel) {
  * @returns {Object} Order line item details
  */
 function getFMOrderData(orderModel) {
-    var fmConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration");
-    var fmLogger = require("dw/system/Logger").getLogger("FindMine", "FindMine");
-    var ProductMgr = require('dw/catalog/ProductMgr');
-    if (fmConfiguration && fmConfiguration.enable) {
-        var lineItems = [];
-        var grossDiscount = 0;
-        if (orderModel.items && orderModel.items.items.length > 0) {
-            orderModel.items.items.forEach(function (lineItem) {
-                var product = ProductMgr.getProduct(lineItem.id);
-                var lineItemData = {
-                    product_id: product.masterProduct.ID,
-                    color_id: product.custom.color.length == 9 ? product.custom.color.substring(6, 8): product.custom.color.substring(7, 9),
-                    product_sku: lineItem.id,
-                    product_quantity: lineItem.quantity,
-                    product_price: lineItem.priceTotal.unitPrice,
-                };
-                lineItems.push(lineItemData);
-                grossDiscount = grossDiscount + lineItem.priceTotal.grossPromotionPrice ? parseFloat(lineItem.priceTotal.grossPromotionPrice.replace(/[^\d.-]/g, '')) : 0;
-            });
+    var findMineOrderData = {};
+    try {    
+        var fmConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration");
+        var fmLogger = require("dw/system/Logger").getLogger("FindMine", "FindMine");
+        var ProductMgr = require('dw/catalog/ProductMgr');
+        if (fmConfiguration && fmConfiguration.enable) {
+            var lineItems = [];
+            var grossDiscount = 0;
+            var lineItemDiscount;
+
+            if (orderModel.items && orderModel.items.items.length > 0) {
+                orderModel.items.items.forEach(function (lineItem) {
+                    var product = ProductMgr.getProduct(lineItem.id);
+                    var lineItemData = {
+                        product_id: product.masterProduct.ID,
+                        color_id: product.custom.color.length == 9 ? product.custom.color.substring(6, 8): product.custom.color.substring(7, 9),
+                        product_sku: lineItem.id,
+                        product_quantity: lineItem.quantity,
+                        product_price: lineItem.priceTotal.unitPrice,
+                    };
+                    lineItems.push(lineItemData);
+                    lineItemDiscount = lineItem.priceTotal.grossPromotionPrice != null && lineItem.priceTotal.grossPromotionPrice.indexOf("¥") != -1 ? parseFloat(lineItem.priceTotal.grossPromotionPrice.replace(/[^\d.-]/g, '')) : 0;
+                    grossDiscount = grossDiscount + lineItemDiscount;
+                });
+            }
+            findMineOrderData = {
+                application: fmConfiguration.appID,
+                transaction_id: orderModel.orderNumber,
+                total_price: parseFloat(orderModel.priceTotal.replace(/[^\d.-]/g, '')),
+                total_discount: grossDiscount,
+                customer_id: orderModel.orderEmail,
+                items: lineItems
+            };
+
+            fmLogger.info("FindMine Order Data: {0}", JSON.stringify(findMineOrderData));
         }
-        var findMineOrderData = {
-            application: fmConfiguration.appID,
-            transaction_id: orderModel.orderNumber,
-            total_price: parseFloat(orderModel.priceTotal.replace(/[^\d.-]/g, '')),
-            total_discount: grossDiscount,
-            customer_id: orderModel.orderEmail,
-            items: lineItems
-        };
-
-        fmLogger.info("FindMine Order Data: {0}", JSON.stringify(findMineOrderData));
-
-        return findMineOrderData;
+    
+    } catch (error) {
+        Logger.error(error.message + ": " + error.stack);
     }
+    return findMineOrderData;
 }
 
 /**
