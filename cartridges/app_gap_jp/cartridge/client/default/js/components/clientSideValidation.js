@@ -237,6 +237,7 @@ module.exports = {
         });
 
         $("body").find(".submitpaymentvalidate").prop("disabled", false);
+        $(".submit-shipping").removeAttr("disabled");
 
         $(".submitpaymentvalidate").on("click", function () {
             var form = $("#dwfrm_billing");
