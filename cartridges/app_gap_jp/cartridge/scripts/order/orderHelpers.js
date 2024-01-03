@@ -434,9 +434,9 @@ function getOrderDetails(req) {
                 if (unitStatuses[0].status == "RETURNED") {
                     timeStamp = unitStatuses[0].timeStamp;
                     var cal = new Calendar(new Date(timeStamp));
-                    var formatCal = StringUtils.formatCalendar(cal, "YYYY/MM/dd");
+                    var formatCal = StringUtils.formatCalendar(cal, "yyyy/MM/dd");
                     if (returnDate.indexOf(formatCal) === -1) {
-                        timeStamp ? StringUtils.formatCalendar(cal, "YYYY/MM/dd") : "";
+                        timeStamp ? StringUtils.formatCalendar(cal, "yyyy/MM/dd") : "";
                         returnDate.push(formatCal);
                     }
                 }
@@ -479,7 +479,7 @@ function getOrderDetails(req) {
         orderModel.returnDate = returnDate;
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
         var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
-            new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
+            new Calendar(new Date(orderDetails.orderDate)), "yyyy/MM/dd"
         ) : "";
         orderModel.pdfOrderDate = pdfOrderDate;
         orderModel.returnCharges = orderDetails.returnCharges;
