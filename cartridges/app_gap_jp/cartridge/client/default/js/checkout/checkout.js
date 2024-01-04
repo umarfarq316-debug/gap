@@ -87,17 +87,20 @@ var address = require("../components/address");
         }
 
         function updateThreatMatrix() {
-            var url = $("#ifrCurrPageIdbilling").data("src");
-            var currStage = window.location.search;
-            if (currStage.length && currStage.indexOf("stage") >= 0) {
-                currStage = window.location.search.split("=")[1];
-            }                            
-            url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-            var threatscriptElement = document.createElement("script");
-            threatscriptElement.type = "application/javascript";
-            threatscriptElement.src = url;
-            threatscriptElement.id = "threatscript";
-            document.head.appendChild(threatscriptElement);
+            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
+            if (isThreatMatrixEnabled == "true") {
+                var url = $("#ifrCurrPageIdbilling").data("src");
+                var currStage = window.location.search;
+                if (currStage.length && currStage.indexOf("stage") >= 0) {
+                    currStage = window.location.search.split("=")[1];
+                }                            
+                url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
+                var threatscriptElement = document.createElement("script");
+                threatscriptElement.type = "application/javascript";
+                threatscriptElement.src = url;
+                threatscriptElement.id = "threatscript";
+                document.head.appendChild(threatscriptElement);
+            }
         }
 
         function updateThreatMatrixIframe() {
