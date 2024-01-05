@@ -16,14 +16,17 @@
 </isif>
 
 <div class="iframe-update">
-    <isif condition="${pageID !== ""}">
-        <noscript>
-            <iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="${metrixUrlPref}tags?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="threatframe" data-src="${metrixUrlPref}tags?" data-orgid="${orgID}" data-sessionid="${sessionID}"></iframe>
-        </noscript>
-        <script>
-            function tmx_profiling_complete(session_id) {
-                console.log("tmx_profiling_complete called with session_id "+session_id);
-            }
-        </script>
+    <isset name="enable_Threat_Matrix" value="${dw.system.Site.current.preferences.custom.enableThreatMatrix}" scope="page" />
+    <isif condition="${enable_Threat_Matrix}">
+        <isif condition="${pageID !== ""}">
+            <noscript>
+                <iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src="${metrixUrlPref}tags?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="threatframe" data-src="${metrixUrlPref}tags?" data-orgid="${orgID}" data-sessionid="${sessionID}"></iframe>
+            </noscript>
+            <script>
+                function tmx_profiling_complete(session_id) {
+                    console.log("tmx_profiling_complete called with session_id "+session_id);
+                }
+            </script>
+        </isif>
     </isif>
 </div>
