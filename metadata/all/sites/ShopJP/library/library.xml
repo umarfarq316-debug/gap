@@ -4368,24 +4368,78 @@ Sintonizzatore esterno ATSC DTB-H260F Samsung&lt;/div&gt;&#13;
         </folder-links>
     </content>
 
-    <content content-id="company-information-br">
+   <content content-id="company-information-br">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
+        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;company-info&quot;&gt;&#13;    &lt;ul&gt;&#13;        &lt;li class=&quot;li-mob-cls-one&quot;&gt;© 2023 Banana Republic, LLC&lt;/li&gt;&#13;        &lt;li class=&quot;separator li-mob-cls-two&quot;&gt;|&lt;/li&gt;&#13;    &lt;/ul&gt;&#13;    &lt;ul&gt;&#13;	&lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/consumer-privacy-policy&quot; target=&quot;_blank&quot;&gt;プライバシーポリシー &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/policy/terms-of-use&quot; target=&quot;_blank&quot;&gt;利用規約 &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      	&lt;li class=&quot;br-li-cookie&quot;&gt;&lt;button class=&quot;ot-sdk-show-settings sdk-btn-cls&quot; id=&quot;ot-sdk-btn&quot;&gt;クッキー設定&lt;/button&gt;&lt;/li&gt;&#13;      	&lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;$url('Page-Show', 'cid', 'commercial-act-info')$&quot; target=&quot;_blank&quot;&gt;特定商取引法 &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/values/sustainability&quot; target=&quot;_blank&quot;&gt;サステナビリティ &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;    &lt;/ul&gt;&#13;    &lt;ul&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://bananarepublic-job.net/jobfind-pc/&quot; target=&quot;_blank&quot;&gt;採用情報 &lt;/a&gt;&lt;/li&gt;&#13;        &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;        &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp&quot; target=&quot;_blank&quot;&gt;企業情報 &lt;/a&gt;&lt;/li&gt;&#13;    &lt;/ul&gt;&#13;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;© 2022 Banana Republic, LLC &lt;/li&gt; &#13;
+    &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'privacy-policy-br')$" target="_blank" &gt;プライバシーポリシー &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&lt;/li&gt; &#13;
+    &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法 &lt;/a&gt;&lt;/li&gt; &#13;
+    &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'sustainability-br')$" target="_blank"&gt;サステナビリティ &lt;/a&gt;&lt;/li&gt; &#13;
+        &lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'careers-br')$" target="_blank"&gt;採用情報 &lt;/a&gt;&lt;/li&gt; &#13;
+    &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報 &lt;/a&gt;&lt;/li&gt;  &#13;
+    &lt;/ul&gt;&#13;
+    &lt;/div&gt;</custom-attribute>
         </custom-attributes>
-        <folder-links>
-        </folder-links>
     </content>
 
     <content content-id="company-information-gap">
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
+        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;company-info&quot;&gt;&#13;   &lt;ul&gt;&#13;      &lt;li class=&quot;li-mob-cls-one&quot;&gt;©2023 The Gap, Inc&lt;/li&gt;&#13;      &lt;li class=&quot;separator li-mob-cls-two&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/consumer-privacy-policy&quot; target=&quot;_blank&quot;&gt;プライバシーポリシー &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/policy/terms-of-use&quot; target=&quot;_blank&quot;&gt;利用規約 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;button class=&quot;ot-sdk-show-settings sdk-btn-cls&quot; id=&quot;ot-sdk-btn&quot;&gt;クッキー設定&lt;/button&gt;&lt;/li&gt;&#13;      &lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;   &lt;/ul&gt;&#13;   &lt;ul&gt;&#13;      &lt;li&gt;&lt;a href=&quot;$url('Page-Show', 'cid', 'commercial-act-info')$&quot; target=&quot;_blank&quot;&gt;特定商取引法 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/values/sustainability&quot; target=&quot;_blank&quot;&gt;サステナビリティ &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/&quot; target=&quot;_blank&quot;&gt;企業情報 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator d-none d-lg-inline-block&quot;&gt;|&lt;/li&gt;&#13;   &lt;/ul&gt;&#13;   &lt;ul&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://hitomgr.jp/n5d8/recruit/&quot; target=&quot;_blank&quot;&gt;採用情報 &lt;/a&gt;&#13;      &lt;/li&gt;&#13;      &lt;li class=&quot;separator&quot;&gt;|&lt;/li&gt;&#13;      &lt;li&gt;&lt;a href=&quot;https://www.gapinc.com/ja-jp/news/company&quot; target=&quot;_blank&quot;&gt;プレスリリース&lt;/a&gt;&#13;      &lt;/li&gt;&#13;   &lt;/ul&gt;&#13;&lt;/div&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="company-info"&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;©2022 The Gap, Inc&lt;/li&gt;&#13;
+        &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'privacy-policy-gap')$" target="_blank"&gt;プライバシーポリシー &lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+        &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'terms')$" target="_blank"&gt;利用規約 &lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+        &lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'commercial-act-info')$" target="_blank"&gt;特定商取引法 &lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+        &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'sustainability-gap')$" target="_blank"&gt;持続可能性 &lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+        &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'careers-gap')$" target="_blank"&gt;ギャップでのキャリア &lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+        &lt;li class="separator d-none d-lg-inline-block"&gt;|&lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
+    &lt;ul&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'about-us')$" target="_blank"&gt;企業情報 &lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+        &lt;li class="separator"&gt;|&lt;/li&gt;&#13;
+        &lt;li&gt;&lt;a href="$url('Page-Show', 'cid', 'press-release-gap')$" target="_blank"&gt;プレスリリース&lt;/a&gt;&#13;
+    &#13;
+        &lt;/li&gt;&#13;
+    &lt;/ul&gt;&#13;
+    &lt;/div&gt;</custom-attribute>
         </custom-attributes>
-        <folder-links>
-        </folder-links>
     </content>
 
     <content content-id="confirmation-message">
