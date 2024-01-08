@@ -545,7 +545,6 @@ var address = require("../components/address");
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
                         $(".summary").show();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0") : $(".summary").css("padding-top", "15rem");
                         checkoutContainerLeft.hide();
 
                         // focus the promotion/coupon form if the target element is promotion text
