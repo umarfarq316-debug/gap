@@ -125,13 +125,9 @@ var address = require("../components/address");
         function addRemoveStickyHeader(currentStage) {
             if (currentStage=="3") {
                 $(".order-summary-header").removeClass("sticky-order-summery-header");
-                $(".order-summary-header").addClass("d-none");
-                $(".order-review-actions").removeClass("d-none");
                 $(".simplified-header").removeClass("sticky-simplified-header");
             } else if (currentStage=="1" || currentStage=="2") {
                 $(".order-summary-header").addClass("sticky-order-summery-header");
-                $(".order-summary-header").removeClass("d-none");
-                $(".order-review-actions").addClass("d-none");
                 $(".simplified-header").addClass("sticky-simplified-header");
             }
         }
@@ -209,7 +205,7 @@ var address = require("../components/address");
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
                                 if (!data.error) {
                                     $("body").trigger("checkout:updateCheckoutView",
-                                        { order: data.order, customer: data.customer, currentStage: "shipping" });
+                                        { order: data.order, customer: data.customer });
                                     defer.resolve();
                                 } else if (data.message && $(".shipping-error .alert-danger").length < 1) {
                                     var errorMsg = data.message;
@@ -431,7 +427,7 @@ var address = require("../components/address");
                                     // Populate the Address Summary
                                     //
                                     $("body").trigger("checkout:updateCheckoutView",
-                                        { order: data.order, customer: data.customer, currentStage: "payment"});
+                                        { order: data.order, customer: data.customer });
 
                                     if (data.renderedPaymentInstruments) {
                                         $(".stored-payments").empty().html(
@@ -842,7 +838,7 @@ var exports = {
                 data.options
             );
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
-            summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options, data.currentStage);
+            summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options);
         });
     },
 
