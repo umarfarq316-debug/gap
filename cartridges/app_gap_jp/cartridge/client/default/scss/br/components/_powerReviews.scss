@@ -182,5 +182,15 @@
     border-bottom: 1px solid #ccc;
     margin-bottom: 1.2rem;
 }
-
+.p-w-r .pr-read-review .pr-rd-main-header-with-filters .pr-rd-search-container .pr-rd-search-reviews-input input,
+.p-w-r .pr-review-display .pr-rd-main-header-with-filters .pr-rd-search-container .pr-rd-search-reviews-input input , .p-w-r .pr-review-display .pr-rd-main-header-with-filters .pr-rd-search-container .pr-rd-search-reviews-input .pr-rd-search-reviews-icon-button {
+    border: 1px solid $black;
+}
+.p-w-r .pr-read-review .pr-rd-review-headline, .p-w-r .pr-review-display .pr-rd-review-headline , .p-w-r .pr-read-review .pr-rd-content-block, .p-w-r .pr-review-display .pr-rd-content-block , 
+.p-w-r .pr-read-review p, .p-w-r .pr-review-display p{
+    color: $black;
+}
+.p-w-r .pr-read-review .pr-rd-main-header-with-filters .pr-rd-search-container .pr-rd-search-reviews-input .pr-rd-search-reviews-icon-button, .p-w-r .pr-review-display .pr-rd-main-header-with-filters .pr-rd-search-container .pr-rd-search-reviews-input .pr-rd-search-reviews-icon-button {
+    background-color: $black;
+}
 /* stylelint-enable selector-class-pattern */
