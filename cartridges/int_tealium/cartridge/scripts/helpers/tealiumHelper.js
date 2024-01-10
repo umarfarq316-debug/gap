@@ -14,6 +14,8 @@ var MessageDigest = require("dw/crypto/MessageDigest");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger");
 var ArrayList = require("dw/util/ArrayList");
+var Mac = require("dw/crypto/Mac");
+var Encoding = require("dw/crypto/Encoding");
 
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
@@ -22,6 +24,26 @@ var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
 
 // Shouldn't be needed, but here for someone who requested
 var encodeHttpParameterMapFlag = false;
+
+function base64urlEncode(data) {
+    var encoded = StringUtils.encodeBase64(data);
+    return encoded.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+
+function generateJWT(header, payload) {
+    // Encode header and payload
+    var encodedHeader = base64urlEncode(JSON.stringify(header));
+    var encodedPayload = base64urlEncode(JSON.stringify(payload));
+    var secret = preferences.getValue("jwt_secretkey");
+
+	var hmac = new Mac(Mac.HMAC_SHA_256);	
+	// Create the signature    
+    var signatureData = encodedHeader + '.' + encodedPayload;
+    var responseHash = hmac.digest(signatureData, Encoding.fromBase64(secret).toString());
+    var jwtToken = Encoding.toHex(responseHash);
+
+    return jwtToken;
+}
 
 function enc(a) {
     //  This changes the default JSON.stringify output of /" to &quot;
@@ -557,6 +579,18 @@ function buildDataLayer(httpParameterMap) {
 
         dl.customer_uuid = "";
         if (customer.authenticated && !customer.getExternalProfiles().isEmpty()) {
+            var customer_uuid = customer.getExternalProfiles()[0].externalID;
+            var timestamp = Math.round(new Date().getTime()/1000);
+            // jwt data
+            var header = {"alg": "HS256", "typ": "JWT"};
+            var payload = {
+                "sub": customer_uuid,
+                "name": customer.profile.firstName, 
+                "iat": timestamp
+            };
+            // Generate JWT
+            var jwtToken = generateJWT(header, payload);
+            dl.jwtToken = jwtToken;
             dl.customer_uuid = customer.getExternalProfiles()[0].externalID;
         }
 
@@ -763,5 +797,6 @@ module.exports = {
     buildDataLayer: buildDataLayer,
     getProductData: getProductData,
     getMinicartLineItemsData: getMinicartLineItemsData,
-    setPartnerCookie: setPartnerCookie
+    setPartnerCookie: setPartnerCookie,
+    generateJWT: generateJWT
 };
