@@ -346,17 +346,6 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     viewData.totalQuantity = totalQuantity;
     res.setViewData(viewData);
 
-    if (isSaveLater == "true") {
-        var saveLaterList = saveLaterHelper.deleteProduct(req.form.pid, req);
-        var saveLaterHtml = saveLaterHelper.getsaveLaterHtml(saveLaterList);
-
-        res.json({
-            productLineItemHtml : saveLaterHelper.getCartLineItemHtml(),
-            saveLaterHtml : saveLaterHtml,
-            cartSummaryHtml : saveLaterHelper.getCartSummaryHtml(saveLaterList)
-        });
-    }
-
     var URLUtils = require("dw/web/URLUtils");
     var Transaction = require("dw/system/Transaction");
     var CartModel = require("*/cartridge/models/cart");
@@ -450,6 +439,16 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
 
     var reportingURL = cartHelper.getReportingUrlAddToCart(currentBasket, result.error);
 
+    var productLineItemHtml = {};
+    var saveLaterHtml = {};
+    var cartSummaryHtml = {};
+    if (isSaveLater == "true") {
+        var saveLaterList = saveLaterHelper.deleteProduct(req.form.pid, req);
+        saveLaterHtml = saveLaterHelper.getsaveLaterHtml(saveLaterList);
+        productLineItemHtml = saveLaterHelper.getCartLineItemHtml();
+        cartSummaryHtml = saveLaterHelper.getCartSummaryHtml(saveLaterList);
+    }
+
     res.json({
         reportingURL: reportingURL,
         quantityTotal: quantityTotal,
@@ -458,7 +457,10 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
         newBonusDiscountLineItem: newBonusDiscountLineItem || {},
         error: result.error,
         pliUUID: result.uuid,
-        minicartCountOfItems: Resource.msgf("minicart.count", "common", null, quantityTotal)
+        minicartCountOfItems: Resource.msgf("minicart.count", "common", null, quantityTotal),
+        productLineItemHtml: productLineItemHtml,
+        saveLaterHtml: saveLaterHtml,
+        cartSummaryHtml: cartSummaryHtml
     });
 
     next();
