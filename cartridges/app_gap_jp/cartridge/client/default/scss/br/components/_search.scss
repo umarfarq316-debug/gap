@@ -826,3 +826,18 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-size: 14px !important;
     }
 }
+.js-mobile-back-btn.back-button-placeholder {
+    @include media-breakpoint-down(sm) {
+        color: black !important;
+    }
+}
+.dropdown-item a {
+    @include media-breakpoint-down(sm) {
+        color: black !important;
+    }
+}
+.js-button-close.link.position-fixed.btn-close-placeholder {
+    @include media-breakpoint-down(sm) {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+}
