@@ -428,7 +428,6 @@ window.tfcapi('event', 'tfc-fitrec-product', 'autoSizeSelect', (e) => {
 function selectButtonByText(text) {
     // Remove "selected" class from all buttons
     $(".size-block .attribute-selector-button").removeClass("selected");
-    alert('asd')
     // Add "selected" class to buttons with the specified text content
     $(".size-block .attribute-selector-button:contains('" + text + "')").filter(function () {
         return $(this).text().trim() === text;
