@@ -128,6 +128,12 @@ module.exports = function () {
         }
     });
 
+    $("body").on("click", ".navbar-nav .nav-item.dropdown.main-nav-link a", function () {
+        if ($("header.br").length) {
+            $(".modal-background").hide();
+        }
+    });
+
     $(document).on("click", ".saved-payment-security-code", function () {
         $(".saved-payment-security-code").removeClass("is-invalid");
         $(".saved-payment-security-code").removeAttr('autofocus');
