@@ -35,6 +35,10 @@
             color: $black !important;
             line-height: rem-calc(16);
             font-size: rem-calc(12);
+            @include media-breakpoint-down(md) { 
+                padding-bottom: rem-calc(8);
+                padding-top: rem-calc(0);
+            }
         }
     }
 
@@ -191,8 +195,14 @@
         padding-left: rem-calc(16);
     }
     .breadcrumbs {
+        .breadcrumb-item a {
+            color: #666;
+        }
         @include media-breakpoint-down(lg) {
             padding-bottom: rem-calc(8);
+        }
+        @include media-breakpoint-down(lg) {
+            padding: 8px 16px;
         }
     }
 }
@@ -228,6 +238,7 @@
             background-color: $ivory;
             border-radius: 0;
         }
+        margin-top: 0;
     }
 
     .size-block,
@@ -497,7 +508,7 @@
     }
     .add-to-cart {
         @include media-breakpoint-up(lg) {
-            height: 50px;
+            padding: 12px 1.6rem;
         }
     }
     .quantity-select.custom-select.form-control.svg-bg-icon-arrow-down {
@@ -542,6 +553,9 @@
         border-radius: 0;
         min-width: 40px;
         height: 40px;
+        @include media-breakpoint-down(md) { 
+            margin-bottom: rem-calc(0);
+        }
     }
     .attribute-selector-button.unselectable, .attribute-selector-button.not-available {
         color: black !important;
@@ -578,6 +592,10 @@
         font-style: normal;
         font-weight: 400;
         line-height: 20px;
+        @include media-breakpoint-down(sm) {
+            margin-top: 20px !important;
+            margin-bottom: 4px !important;
+        }
     }
     .swatches-group {
         margin-bottom: 30px !important;
@@ -599,6 +617,7 @@
         border: 0 !important;
         min-width: 40px;
         height: 40px;
+
     }
     .swatch-circle.swatch-value, .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border-radius: 0 !important;
@@ -901,10 +920,10 @@
 .product-detail .product-name {
     @include media-breakpoint-down(sm) {
         font-size: 16px;
-        margin-top: 8px;
         margin-bottom: 0;
         line-height: 24px;
         color: $black;
+        padding-bottom: 4px;
     }
 }
 
@@ -917,6 +936,7 @@
     box-shadow: inset 0 -0.1rem 0 #CCC;
 }
 .pdp-attributes-section .tabs-br .tablinks {
+    color: $black;
     @include media-breakpoint-down(sm) {
         margin: 0;
     }
@@ -982,4 +1002,12 @@
 
 .brPDP .attribute-selector-button.selectable.selected {
     font-weight: bold !important;
+}
+.brPDP .ratings.pull-right span.sr-only {
+    display: none;
+}
+.brPDP .prices{
+    @include media-breakpoint-down(sm) {
+        padding-top: 5px;
+    }
 }
