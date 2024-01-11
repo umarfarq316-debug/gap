@@ -1,7 +1,7 @@
 <isset name="showOnPLPPage" value="${pdict.enableSwatch.showOnPLPPage !== false && pdict.action == "Search-Show"}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
-
+<isset name="currentSiteTime" value="${require("dw/system/Site").getCalendar().getTime()}" scope="page" />
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
@@ -22,11 +22,13 @@
                         </isif>
                     </h4>
                 </isif>
-                <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
+                <isif condition="${empty(productSearchCategory.isNotSubCategory)}">
+                    <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
+                </isif>
             </div>
         </isif>
         <iscomment> marketing banner first tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner && ((subCategoryCustom.firstGridBannerStartTime <= new Date() && subCategoryCustom.firstGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.firstGridBannerStartTime) && empty(subCategoryCustom.firstGridBannerEndTime))|| (subCategoryCustom.firstGridBannerStartTime <= new Date() && empty(subCategoryCustom.firstGridBannerEndTime)))}">
+        <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner && ((subCategoryCustom.firstGridBannerStartTime <= currentSiteTime && subCategoryCustom.firstGridBannerEndTime >= currentSiteTime) || (empty(subCategoryCustom.firstGridBannerStartTime) && empty(subCategoryCustom.firstGridBannerEndTime))|| (subCategoryCustom.firstGridBannerStartTime <= currentSiteTime && empty(subCategoryCustom.firstGridBannerEndTime)))}">
             <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'}">
                 <isinclude template="search/components/firstMarketingBanner" sf-toolkit="on" />
             </div>
@@ -57,7 +59,7 @@
             </isif>
         </isloop>
         <iscomment> marketing banner last tile </iscomment>
-        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= new Date() && subCategoryCustom.lastGridBannerEndTime >= new Date()) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= new Date() && empty(subCategoryCustom.lastGridBannerEndTime)))}">
+        <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && !productSearch.nextProducts && ((subCategoryCustom.lastGridBannerStartTime <= currentSiteTime && subCategoryCustom.lastGridBannerEndTime >= currentSiteTime) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= currentSiteTime && empty(subCategoryCustom.lastGridBannerEndTime)))}">
             <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'}">
                 <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
             </div>

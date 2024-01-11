@@ -903,3 +903,7 @@
 .transaction-details {
     border-bottom: 2px solid black;
 }
+
+.saved-payment-security-code.is-invalid {
+    border-color: #d00000 !important;
+}

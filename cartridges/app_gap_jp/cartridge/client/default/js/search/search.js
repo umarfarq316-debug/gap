@@ -171,7 +171,7 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             $("#maincontent")[containerAction]("no-result-container");
             $(document).trigger("refresh:wishlistIcon");
             removeEmptySizeFilters();
-
+            applyCustomSelectSort();
             $.spinner().stop();
 
             function scroll_view(IconFilterPLP) {
@@ -557,6 +557,7 @@ Object.assign(search, {
                     lazyInstance.update();
                     $(document).trigger("refresh:wishlistIcon");
                     removeEmptySizeFilters();
+                    applyCustomSelectSort();
                     $.spinner().stop();
                 },
                 error: function () {
@@ -617,6 +618,17 @@ function swatchesSlider() {
                 },
             ],
         });
+}
+
+function applyCustomSelectSort() {
+    if ($("header.br").length) {
+        $(".sort-by .form-custom-select").each(function () {
+            $(this).wrap("<span class='custom-select-wrapper'></span>");
+            $(this).after("<span class='selected'></span>");
+            var selectedOption = $(this).find(":selected").text();
+            $(this).next(".selected").text(selectedOption);
+        });
+    }
 }
 
 $(document).ready(function () {
@@ -715,6 +727,10 @@ $(document).ready(function () {
             lastScrollTopSearch = position;
         });
     }
-});
 
+    // to remove the second EBB banner if search page has the same content asset 
+
+
+
+});
 module.exports = search;

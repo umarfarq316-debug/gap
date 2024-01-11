@@ -148,7 +148,7 @@ function getOrderInfo(orderInfo, order) {
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
 
     orderInfo.orderNumber = order.getOrderNo();
-    orderInfo.orderDate = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
+    orderInfo.orderDate = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "yyyy-MM-dd HH:mm:ss");
     orderInfo.orderTotal = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
     orderInfo.shippingMethod = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
     orderInfo.countryCode = country;

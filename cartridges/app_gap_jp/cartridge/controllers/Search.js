@@ -323,33 +323,57 @@ function replaceBreadcrumbPlaceholders(text, category) {
     });
 }
 
+function refinementFacetIdValues(productSearch) {
+    var facetIdValues = [];
+    var refinements = productSearch.refinements;
+    refinements.forEach(refinement => {
+        if (refinement.isSizeValueRefinement) {
+            var sizeRefinements = refinement.values ;
+            sizeRefinements.forEach(sizeRefinement => {
+                var sizeRefinementCategories = sizeRefinement.refinementCategories;
+                sizeRefinementCategories.forEach(sizeRefinementCategory => {
+                    var sizeRefinementValues = sizeRefinementCategory.refinementValues ;
+                    sizeRefinementValues.forEach(sizeRefinementValue => {
+                        if (sizeRefinementValue.selectable) {
+                            facetIdValues.push(sizeRefinementValue.id);
+                        }
+                    });
+                });
+            });
+        }
+    });
+
+    return facetIdValues;
+}
+        
 function getFacetIdValues(query, sizeFilterForm, productSearch) {
     if (!query) {
         sizeFilterForm.clear();
-        var facetIdValues = [];
-        var refinements = productSearch.refinements;
-        refinements.forEach(refinement => {
-            if (refinement.isSizeValueRefinement) {
-                var sizeRefinements = refinement.values ;
-                sizeRefinements.forEach(sizeRefinement => {
-                    var sizeRefinementCategories = sizeRefinement.refinementCategories;
-                    sizeRefinementCategories.forEach(sizeRefinementCategory => {
-                        var sizeRefinementValues = sizeRefinementCategory.refinementValues ;
-                        sizeRefinementValues.forEach(sizeRefinementValue => {
-                            if (sizeRefinementValue.selectable) {
-                                facetIdValues.push(sizeRefinementValue.id);
-                            }
-                        });
-                    });
-                });
-            }
-        });
-
+        var facetIdValues = refinementFacetIdValues(productSearch);
         sizeFilterForm.persistenceSizeFilter.value = facetIdValues.toString();
         sizeFilterForm.base.persistenceSizeFilter.setValue(facetIdValues.toString());
     }
+    if (empty(sizeFilterForm.base.persistenceSizeFilter.value)) {
+        var CatalogMgr = require("dw/catalog/CatalogMgr");
+        var ProductSearchModel = require("dw/catalog/ProductSearchModel");
+        var ProductSearch = require("*/cartridge/models/search/productSearch");
+        var cgid = productSearch.category.id;
+        var apiProductSearch = new ProductSearchModel();
+        apiProductSearch.setCategoryID(cgid);
+        apiProductSearch.search();
+        productSearch = new ProductSearch(
+            apiProductSearch,
+            cgid,
+            null,
+            CatalogMgr.getSortingOptions(),
+            CatalogMgr.getSiteCatalog().getRoot()
+        );
+        var newFacetIdValues = refinementFacetIdValues(productSearch);
+        sizeFilterForm.persistenceSizeFilter.value = newFacetIdValues.toString();         
+        sizeFilterForm.base.persistenceSizeFilter.setValue(newFacetIdValues.toString());
+    }
+    
     return sizeFilterForm;
 }
-
 
 module.exports = server.exports();

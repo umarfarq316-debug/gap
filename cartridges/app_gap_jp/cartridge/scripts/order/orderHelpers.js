@@ -4,6 +4,7 @@ var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
+var Site = require("dw/system/Site").getCurrent();
 
 var collections = require("*/cartridge/scripts/util/collections.js");
 
@@ -48,9 +49,9 @@ function prepareOrderModel(orderResponse) {
 
     try {
         order.orderNo = orderResponse.orderNumber;
-        order.orderDate = StringUtils.formatCalendar(
-            new Calendar(new Date(orderResponse.orderDate)), "MM/dd/YY"
-        );
+        var responseDate = new Calendar(new Date(orderResponse.orderDate));
+        responseDate.setTimeZone(Site.timezone);
+        order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/YY");
         order.purchaseMode = Resource.msg("order.history.purchase.mode", "order", "Online");
         order.totalItems = orderResponse.itemDetails.length;
         order.totalOrderValue = getFormattedPrice(orderResponse.totalOrderValue);
@@ -393,9 +394,9 @@ function getOrderDetails(req) {
         var orderDetails = result.data && result.data.orderDetails ? result.data.orderDetails : {};
 
         orderModel.orderNo = orderDetails.orderNumber || "";
-        orderModel.orderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
-            new Calendar(new Date(orderDetails.orderDate)), "MM/dd/YY"
-        ) : "";
+        var detailsDate = new Calendar(new Date(orderDetails.orderDate));
+        detailsDate.setTimeZone(Site.timezone);
+        orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
         orderModel.shipping = [];
         var shippingModel = {};
         shippingModel.UUID = "";
@@ -433,9 +434,9 @@ function getOrderDetails(req) {
                 if (unitStatuses[0].status == "RETURNED") {
                     timeStamp = unitStatuses[0].timeStamp;
                     var cal = new Calendar(new Date(timeStamp));
-                    var formatCal = StringUtils.formatCalendar(cal, "YYYY/MM/dd");
+                    var formatCal = StringUtils.formatCalendar(cal, "yyyy/MM/dd");
                     if (returnDate.indexOf(formatCal) === -1) {
-                        timeStamp ? StringUtils.formatCalendar(cal, "YYYY/MM/dd") : "";
+                        timeStamp ? StringUtils.formatCalendar(cal, "yyyy/MM/dd") : "";
                         returnDate.push(formatCal);
                     }
                 }
@@ -478,7 +479,7 @@ function getOrderDetails(req) {
         orderModel.returnDate = returnDate;
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
         var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
-            new Calendar(new Date(orderDetails.orderDate)), "YYYY/MM/dd"
+            new Calendar(new Date(orderDetails.orderDate)), "yyyy/MM/dd"
         ) : "";
         orderModel.pdfOrderDate = pdfOrderDate;
         orderModel.returnCharges = orderDetails.returnCharges;

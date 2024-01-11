@@ -125,6 +125,50 @@
                         </h2>
                     </div>
                     <div class="card-body email-card pb-0">
+                        <div class="d-lg-none">
+                            <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
+                                <div class="col-lg-12 d-flex flex-row product-container pb-1">
+                                    <div class="item-image d-flex">
+                                        <img class="product-image"
+                                            src="${item.images['hi-res'][0].url}"
+                                            alt="${item.images['hi-res'][0].alt}" 
+                                            title="${item.images['hi-res'][0].title}"/>
+                                    </div>
+                                    <div class="item-attributes">
+                                        <div class="product-name pb-1">
+                                            <isprint value="${item.productName}" encoding="on" />
+                                        </div>
+
+                                        <isif condition="${item.size}">
+                                            <div class="product-size">
+                                                <span class="attribute-name">
+                                                    <isprint value="${Resource.msgf("order.product.size", "order", null)}" encoding="on" />
+                                                </span>
+                                                <span>
+                                                    <isprint value="${item.size}" encoding="on" />
+                                                </span>
+                                            </div>
+                                        </isif>
+                                        <div class="product-quantity">
+                                            <span class="attribute-name">
+                                                <isprint value="${Resource.msgf("order.product.qty", "order", null)}" encoding="on" />
+                                            </span>
+                                            <span class="attribute-value">
+                                                <isprint value="${item.quantity.toFixed()}" encoding="on" />
+                                            </span>
+                                        </div>
+                                        <div class="product-price-wrapper">
+                                            <span class="attribute-name">
+                                                <isprint value="${Resource.msgf("order.product.price", "order", null)}" encoding="on" />
+                                            </span>
+                                            <span class="product-price">
+                                                <isprint value="${item.priceTotal.price}" encoding="on" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </isloop>
+                        </div>
                         <isinclude template="checkout/billing/orderReview" sf-toolkit="on" />
                     </div>
                 </div>
@@ -142,7 +186,7 @@
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
                         </p>
                     </div>
-                    <button class="btn btn-primary submit-payment btn-block w-100" disabled type="submit" name="submit" value="submit-payment">
+                    <button class="btn btn-primary btn-block submitpaymentvalidate w-100" type="submit" name="submit">
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
 
@@ -153,8 +197,8 @@
                     </button>
                 </div>
                 <div class="js-address-validate next-step-second validate-billing-address d-none">
-                    <button class="btn btn-primary submit-payment btn-block w-100 d-block" type="submit" name="submit" value="submit-payment"
-                        disabled data-href="${URLUtils.url("Address-Validate", "formType", "BILLING")}"
+                    <button class="btn btn-primary btn-block w-100 d-block" type="submit" name="submit"
+                        data-href="${URLUtils.url("Address-Validate", "formType", "BILLING")}"
                         data-form-id="${pdict.CurrentForms.billing.htmlName}"
                         >
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
@@ -218,4 +262,5 @@
     <isset name="sessionID" value="${session.sessionID}" scope="page" />
     <isset name="metrixUrlPref" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.onlineMertixPrefix : ""}" scope="page" />
     <input type="hidden" id="ifrCurrPageIdbilling" value="" data-src="${metrixUrlPref}tags" data-orgid="${orgID}" data-sessionid="${sessionID}" />
+    <input type="hidden" id="threatMatrixValue" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.enableThreatMatrix : ""}">
 </isdecorate>

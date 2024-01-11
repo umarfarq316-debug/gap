@@ -283,13 +283,6 @@ server.prepend("RemoveProductLineItem", function (req, res, next) {
 });
 
 /**
- * @param {middleware} - csrfProtection.validateAjaxRequest
- */
-server.prepend("AddProduct", csrfProtection.validateAjaxRequest, function (req, res, next) {
-    next();
-});
-
-/**
  * Cart-AddProduct : The Cart-MiniCart endpoint is responsible for displaying the cart icon in the header with the number of items in the current basket
  * @name Base/Cart-AddProduct
  * @function
@@ -297,11 +290,12 @@ server.prepend("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
  * @param {httpparameter} - pid - product ID
  * @param {httpparameter} - quantity - quantity of product
  * @param {httpparameter} - options - list of product options
+ * @param {middleware} - csrfProtection.validateAjaxRequest
  * @param {category} - sensitive
  * @param {returns} - json
  * @param {serverfunction} - post
  */
-server.append("AddProduct", function (req, res, next) {
+server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, res, next) {
     var tealiumHelper = require("*/cartridge/scripts/helpers/tealiumHelper");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
@@ -352,18 +346,125 @@ server.append("AddProduct", function (req, res, next) {
     viewData.totalQuantity = totalQuantity;
     res.setViewData(viewData);
 
-    if (isSaveLater == "true") {
-        var saveLaterList = saveLaterHelper.deleteProduct(req.form.pid, req);
-        var saveLaterHtml = saveLaterHelper.getsaveLaterHtml(saveLaterList);
+    var URLUtils = require("dw/web/URLUtils");
+    var Transaction = require("dw/system/Transaction");
+    var CartModel = require("*/cartridge/models/cart");
+    var ProductLineItemsModel = require("*/cartridge/models/productLineItems");
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
 
-        res.json({
-            productLineItemHtml : saveLaterHelper.getCartLineItemHtml(),
-            saveLaterHtml : saveLaterHtml,
-            cartSummaryHtml : saveLaterHelper.getCartSummaryHtml(saveLaterList)
+    currentBasket = BasketMgr.getCurrentOrNewBasket();
+    var previousBonusDiscountLineItems = currentBasket.getBonusDiscountLineItems();
+    var productId = req.form.pid;
+    var childProducts = Object.hasOwnProperty.call(req.form, "childProducts")
+        ? JSON.parse(req.form.childProducts)
+        : [];
+    var options = req.form.options ? JSON.parse(req.form.options) : [];
+    var quantity;
+    var result;
+    var pidsObj;
+    var cid= req.querystring.cgid;
+
+    if (currentBasket) {
+        Transaction.wrap(function () {
+            if (!req.form.pidsObj) {
+                quantity = parseInt(req.form.quantity, 10);
+                result = cartHelper.addProductToCart(
+                    currentBasket,
+                    productId,
+                    quantity,
+                    childProducts,
+                    options,
+                    cid
+                );                
+            } else {
+                // product set
+                pidsObj = JSON.parse(req.form.pidsObj);
+                result = {
+                    error: false,
+                    message: Resource.msg("text.alert.addedtobasket", "product", null)
+                };
+
+                pidsObj.forEach(function (PIDObj) {
+                    quantity = parseInt(PIDObj.qty, 10);
+                    var pidOptions = PIDObj.options ? JSON.parse(PIDObj.options) : {};
+                    var PIDObjResult = cartHelper.addProductToCart(
+                        currentBasket,
+                        PIDObj.pid,
+                        quantity,
+                        childProducts,
+                        pidOptions
+                    );
+                    if (PIDObjResult.error) {
+                        result.error = PIDObjResult.error;
+                        result.message = PIDObjResult.message;
+                    }
+                });
+            }
+            if (!result.error) {
+                cartHelper.ensureAllShipmentsHaveMethods(currentBasket);
+                basketCalculationHelpers.calculateTotals(currentBasket);
+            }
         });
     }
 
-    return next();
+    var quantityTotal = ProductLineItemsModel.getTotalQuantity(currentBasket.productLineItems);
+    var cartModel = new CartModel(currentBasket);
+
+    var urlObject = {
+        url: URLUtils.url("Cart-ChooseBonusProducts").toString(),
+        configureProductstUrl: URLUtils.url("Product-ShowBonusProducts").toString(),
+        addToCartUrl: URLUtils.url("Cart-AddBonusProducts").toString()
+    };
+
+    var newBonusDiscountLineItem =
+        cartHelper.getNewBonusDiscountLineItem(
+            currentBasket,
+            previousBonusDiscountLineItems,
+            urlObject,
+            result.uuid
+        );
+    if (newBonusDiscountLineItem) {
+        var allLineItems = currentBasket.allProductLineItems;
+        var collections = require("*/cartridge/scripts/util/collections");
+        collections.forEach(allLineItems, function (pli) {
+            if (pli.UUID === result.uuid) {
+                Transaction.wrap(function () {
+                    pli.custom.bonusProductLineItemUUID = "bonus"; // eslint-disable-line no-param-reassign
+                    pli.custom.preOrderUUID = pli.UUID; // eslint-disable-line no-param-reassign
+                });
+            }
+        });
+    }
+
+    var reportingURL = cartHelper.getReportingUrlAddToCart(currentBasket, result.error);
+
+    var productLineItemHtml = {};
+    var saveLaterHtml = {};
+    var cartSummaryHtml = {};
+    if (isSaveLater == "true") {
+        var saveLaterList = saveLaterHelper.deleteProduct(req.form.pid, req);
+        saveLaterHtml = saveLaterHelper.getsaveLaterHtml(saveLaterList);
+        productLineItemHtml = saveLaterHelper.getCartLineItemHtml();
+        cartSummaryHtml = saveLaterHelper.getCartSummaryHtml(saveLaterList);
+    }
+
+    res.json({
+        reportingURL: reportingURL,
+        quantityTotal: quantityTotal,
+        message: result.message,
+        cart: cartModel,
+        newBonusDiscountLineItem: newBonusDiscountLineItem || {},
+        error: result.error,
+        pliUUID: result.uuid,
+        minicartCountOfItems: Resource.msgf("minicart.count", "common", null, quantityTotal),
+        productLineItemHtml: productLineItemHtml,
+        saveLaterHtml: saveLaterHtml,
+        cartSummaryHtml: cartSummaryHtml
+    });
+
+    next();
+
 });
 
 
