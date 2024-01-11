@@ -67,7 +67,6 @@ function createCRMProfileData(form, edit) {
             "lastName": formObject.customer.lastname,
             "firstNameKatakana": formObject.customer.firstnameKana,
             "lastNameKatakana": formObject.customer.lastnameKana,
-            "emailAddress": formObject.customer.email,
             "phoneNumber": formObject.customer.address.phone,
             "gender": formObject.customer.gender,
             "birthdate": edit ? null : formObject.customer.birthday,
@@ -83,6 +82,16 @@ function createCRMProfileData(form, edit) {
             "isSubscribeBrMailNews": emailSubscription.indexOf("brnews") != -1,
             "isSubscribeBrfsMailNews": emailSubscription.indexOf("brfnews") != -1
         };
+
+        if (empty(customer.profile) && edit == false) {
+            payload.emailAddress = formObject.customer.email
+        }
+
+        if (customer && !empty(customer.profile)) {
+            if (formObject.customer.email !== customer.profile.email) {
+                payload.emailAddress = formObject.customer.email;
+            }
+        }
 
         return payload;
     } catch (err) {

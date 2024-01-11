@@ -27,7 +27,7 @@
                 {
                     "id": "lastModifiedDate",
                     "name": "Last Modified Date",
-                    "description": "Date format: YYYY/MM/DD",
+                    "description": "Date format: yyyy/MM/DD",
                     "type": "text",
                     "required": false
                 },

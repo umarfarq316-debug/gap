@@ -472,6 +472,7 @@
     .password-success-return-wrap {
         .btn-primary {
             background-color: $ivory;
+            word-break: auto-phrase;
         }
     }
 }

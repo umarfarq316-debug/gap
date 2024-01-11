@@ -88,7 +88,7 @@ function getExternalCustomerCreationDate(customer) {
         creationDate = new Date();
     }
 
-    return  StringUtils.formatCalendar(new Calendar(creationDate), "YYYY-MM-dd HH:mm:ss");
+    return  StringUtils.formatCalendar(new Calendar(creationDate), "yyyy-MM-dd HH:mm:ss");
 }
 
 

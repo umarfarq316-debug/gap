@@ -87,47 +87,39 @@ var address = require("../components/address");
         }
 
         function updateThreatMatrix() {
-            var url = $("#ifrCurrPageIdbilling").data("src");
-            var currStage = window.location.search;
-            if (currStage.length && currStage.indexOf("stage") >= 0) {
-                currStage = window.location.search.split("=")[1];
-            }                            
-            url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-            var threatscriptElement = document.createElement("script");
-            threatscriptElement.type = "application/javascript";
-            threatscriptElement.src = url;
-            threatscriptElement.id = "threatscript";
-            document.head.appendChild(threatscriptElement);
+            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
+            if (isThreatMatrixEnabled == "true") {
+                var url = $("#ifrCurrPageIdbilling").data("src");
+                var currStage = window.location.search;
+                if (currStage.length && currStage.indexOf("stage") >= 0) {
+                    currStage = window.location.search.split("=")[1];
+                }                            
+                url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
+                var threatscriptElement = document.createElement("script");
+                threatscriptElement.type = "application/javascript";
+                threatscriptElement.src = url;
+                threatscriptElement.id = "threatscript";
+                document.head.appendChild(threatscriptElement);
+            }
         }
 
         function updateThreatMatrixIframe() {
-            var url = $("#ifrCurrPageIdbilling").data("src");
-            var currStage = window.location.search;
-            if (currStage.length && currStage.indexOf("stage") >= 0) {
-                currStage = window.location.search.split("=")[1];
-            }                            
-            url += "?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-            $(".iframe-update").append("<noscript><iframe style='width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;' src='"+ url +"' id='noframe'></iframe></noscript>");
-            $(".iframe-update").children().append("<script>function tmx_profiling_complete(session_id) {console.log('tmx_profiling_complete called with session_id '+session_id);}</script>");
+            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
+            if (isThreatMatrixEnabled == "true") {
+                var url = $("#ifrCurrPageIdbilling").data("src");
+                var currStage = window.location.search;
+                if (currStage.length && currStage.indexOf("stage") >= 0) {
+                    currStage = window.location.search.split("=")[1];
+                }                            
+                url += "?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
+                $(".iframe-update").append("<noscript><iframe style='width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;' src='"+ url +"' id='noframe'></iframe></noscript>");
+                $(".iframe-update").children().append("<script>function tmx_profiling_complete(session_id) {console.log('tmx_profiling_complete called with session_id '+session_id);}</script>");
+            }
         }
 
         function removeThreatMatrix() {
             $("#threatscript").remove();
             $(".iframe-update").children().remove();
-        }
-
-        function addRemoveStickyHeader(currentStage) {
-            if (currentStage=="3") {
-                $(".order-summary-header").removeClass("sticky-order-summery-header");
-                $(".order-summary-header").addClass("d-none");
-                $(".order-review-actions").removeClass("d-none");
-                $(".simplified-header").removeClass("sticky-simplified-header");
-            } else if (currentStage=="1" || currentStage=="2") {
-                $(".order-summary-header").addClass("sticky-order-summery-header");
-                $(".order-summary-header").removeClass("d-none");
-                $(".order-review-actions").addClass("d-none");
-                $(".simplified-header").addClass("sticky-simplified-header");
-            }
         }
 
         //
@@ -203,7 +195,7 @@ var address = require("../components/address");
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
                                 if (!data.error) {
                                     $("body").trigger("checkout:updateCheckoutView",
-                                        { order: data.order, customer: data.customer, currentStage: "shipping" });
+                                        { order: data.order, customer: data.customer });
                                     defer.resolve();
                                 } else if (data.message && $(".shipping-error .alert-danger").length < 1) {
                                     var errorMsg = data.message;
@@ -425,7 +417,7 @@ var address = require("../components/address");
                                     // Populate the Address Summary
                                     //
                                     $("body").trigger("checkout:updateCheckoutView",
-                                        { order: data.order, customer: data.customer, currentStage: "payment"});
+                                        { order: data.order, customer: data.customer });
 
                                     if (data.renderedPaymentInstruments) {
                                         $(".stored-payments").empty().html(
@@ -553,7 +545,6 @@ var address = require("../components/address");
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
                         $(".summary").show();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0") : $(".summary").css("padding-top", "15rem");
                         checkoutContainerLeft.hide();
 
                         // focus the promotion/coupon form if the target element is promotion text
@@ -745,8 +736,6 @@ var address = require("../components/address");
                     });
                 }
 
-                addRemoveStickyHeader(members.currentStage);
-
                 // Set the next stage on the DOM
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
                 $("body").trigger("checkout:newstage");
@@ -782,7 +771,6 @@ var address = require("../components/address");
                 members.currentStage = checkoutStages.indexOf(stageName);
                 updateUrl(members.currentStage);
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
-                addRemoveStickyHeader(members.currentStage);
 
                 // push tealium view data to data layer while editing a specific checkout step
                 $(document).trigger("utag:checkout", {
@@ -795,7 +783,6 @@ var address = require("../components/address");
         // Initialize the checkout
         //
         members.initialize();
-        addRemoveStickyHeader(members.currentStage);
 
         return this;
     };
@@ -836,7 +823,7 @@ var exports = {
                 data.options
             );
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
-            summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options, data.currentStage);
+            summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options);
         });
     },
 
