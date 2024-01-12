@@ -1,19 +1,19 @@
 <div class="marketing-tile">
-    <isif condition="${subCategoryCustom.productGridBannerImage}">
-        <img src="${subCategoryCustom.productGridBannerImage.absURL}" alt="" />
+    <isif condition="${subCategoryCustom.firstProductGridBannerImage}">
+        <img src="${subCategoryCustom.firstProductGridBannerImage.absURL}" alt="" />
     </isif>
     <div class="overlay">
-        <isif condition="${subCategoryCustom.productGridBannerImageUrl}">
-            <a href="${subCategoryCustom.productGridBannerImageUrl}" class="img-link"></a>
+        <isif condition="${subCategoryCustom.firstProductGridBannerImageUrl}">
+            <a href="${subCategoryCustom.firstProductGridBannerImageUrl}" class="img-link"></a>
         </isif>
-        <isif condition="${subCategoryCustom.productGridBannerOverlayText}">
+        <isif condition="${subCategoryCustom.firstProductGridBannerOverlayText}">
             <div class="product-banner-overlay-text">
-                <isprint value="${subCategoryCustom.productGridBannerOverlayText}" encoding="on" />
+                <isprint value="${subCategoryCustom.firstProductGridBannerOverlayText}" encoding="on" />
             </div>
         </isif>
-        <isif condition="${subCategoryCustom.productGridBannerCtaText && subCategoryCustom.productGridBannerCtaLink}">
-            <a class="btn btn-primary" href="${subCategoryCustom.productGridBannerCtaLink}">
-                <isprint value="${subCategoryCustom.productGridBannerCtaText}" encoding="on" />
+        <isif condition="${subCategoryCustom.firstProductGridBannerCtaText && subCategoryCustom.firstProductGridBannerCtaLink}">
+            <a class="btn btn-primary" href="${subCategoryCustom.firstProductGridBannerCtaLink}">
+                <isprint value="${subCategoryCustom.firstProductGridBannerCtaText}" encoding="on" />
             </a>
         </isif>
     </div>
