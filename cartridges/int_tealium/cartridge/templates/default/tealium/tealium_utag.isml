@@ -12,6 +12,7 @@
     </isscript>
 
     window.TealiumCookieConfig = <isprint value="${JSON.stringify(pdict.cookiePreferences)}" encoding="off" />
+    window.consentDataObj = <isprint value="${pdict.jwtToken}" encoding="off" />
 </script>
 
 <script type="text/javascript">
