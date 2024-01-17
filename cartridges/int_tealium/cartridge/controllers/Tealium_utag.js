@@ -47,13 +47,15 @@ server.get("RenderTealium", consentTracking.consent, function (req, res, next) {
     if (tealiumEnabledFlag && tealiumAccount && tealiumProfile) {
         var params = req.httpParameterMap;
         var tealiumDataLayer = tealiumHelper.buildDataLayer(params);
+        var token = tealiumDataLayer.jwtToken;
 
         res.render("tealium/tealium_utag", {
             tealiumDataLayer : JSONHelper.stringify(tealiumDataLayer),
             tealiumAccount: tealiumAccount,
             tealiumProfile: tealiumProfile,
             tealiumEnv: tealiumEnv,
-            cookiePreferences: tealiumCookiePreferences
+            cookiePreferences: tealiumCookiePreferences,
+            jwtToken: token
         });
     } else {
         res.setContentType("text/html");
