@@ -23,6 +23,11 @@ module.exports.render = function (context, modelIn) {
 
     model = carouselBuilder.init(model, context);
     model.textHeadline = content.textHeadline ? content.textHeadline : null;
+    model.textFontSize = content.textFontSize ? content.textFontSize : null;
+    model.textFontColor = content.textFontColor ? content.textFontColor : null;
+    model.textFontWeight = content.textFontWeight ? content.textFontWeight : null;
+    model.textAlign = content.textAlign ? content.textAlign : null;
+    model.textBackGroundColor = content.textBackGroundColor ? content.textBackGroundColor : null;
     model.displayRatings = context.content.displayRatings;
     model.swatches = true;
 
