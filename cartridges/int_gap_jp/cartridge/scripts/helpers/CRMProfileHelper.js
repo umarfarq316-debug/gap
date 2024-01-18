@@ -10,6 +10,11 @@ var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManage
 var ApiConstants = require("*/cartridge/scripts/APIConstants");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 
+var StringUtils = require("dw/util/StringUtils");
+var Mac = require("dw/crypto/Mac");
+var Encoding = require("dw/crypto/Encoding");
+var KeyRef = require('dw/crypto/KeyRef');
+
 var SEPARATOR = "/";
 var httpHeaders = {
     "Authorization": "Bearer " + preferences.getValue("gapCrmApiKey"),
@@ -38,6 +43,27 @@ function getCustomerProfile(memberID, sqrcImg) {
         return {
             error: err
         };
+    }
+}
+
+
+function base64urlEncode(data) {
+    var encoded = StringUtils.encodeBase64(data);
+    return encoded.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+
+function generateJWT(header, payload) {
+    // Encode header and payload
+    var unsignedToken = base64urlEncode(JSON.stringify(header)) + '.' + base64urlEncode(JSON.stringify(payload));
+    var secret = preferences.getValue("keyAlias");
+    var secretKey = KeyRef(secret);
+    var hmac = new Mac(Mac.HMAC_SHA_256);
+    // Create the signature
+    var signature = base64urlEncode(hmac.digest(unsignedToken, secretKey));
+    var jwtToken = unsignedToken + '.' + signature;
+
+    return {
+        jwtToken : jwtToken
     }
 }
 
@@ -394,5 +420,6 @@ module.exports = {
     isValidForm: isValidForm,
     updateProfileInfo: updateProfileInfo,
     getEmailSubscriptionValues: getEmailSubscriptionValues,
-    getExternalLinks: getExternalLinks
+    getExternalLinks: getExternalLinks,
+    generateJWT : generateJWT
 };

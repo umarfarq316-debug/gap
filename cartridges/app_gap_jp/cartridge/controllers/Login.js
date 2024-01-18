@@ -56,6 +56,22 @@ server.replace(
             userName = req.currentCustomer.credentials.username;
         }
 
+        var customer = session.getCustomer();
+        var ConsentDataObj = {};
+        if (customer.authenticated && !customer.getExternalProfiles().isEmpty()) {
+            var externalCustomerID = customer.getExternalProfiles()[0].externalID;
+            var timestamp = Math.round(new Date().getTime()/1000);
+            // jwt data
+            var header = {"alg": "HS256", "typ": "JWT"};
+            var payload = {
+                "sub": externalCustomerID,
+                "name": customer.profile.firstName, 
+                "iat": timestamp
+            };
+            // Generate JWT
+            ConsentDataObj = CRMProfileHelper.generateJWT(header, payload);
+        }
+
         var breadcrumbs = [
             {
                 htmlValue: Resource.msg("global.home", "common", null),
@@ -118,7 +134,8 @@ server.replace(
             crmProfileUpgrade: req.querystring.upgrade_profile == "true",
             membershipTermsGap: externalCRMLinks.membershipTermsGAP,
             membershipTermsBr: externalCRMLinks.membershipTermsBR,
-            integrationUrl: URLUtils.url("Login-CRMLogin")
+            integrationUrl: URLUtils.url("Login-CRMLogin"),
+            ConsentDataObj: ConsentDataObj
         });
 
         next();
