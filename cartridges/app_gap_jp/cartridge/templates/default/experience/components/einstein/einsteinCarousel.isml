@@ -10,32 +10,44 @@
 </isscript>
 
 <div class="container carousel-brand-${pdict.brand}" style="height:fit-content">
-    <isif condition="${pdict.textHeadline}">
-        <div class="row">
-            <div class="col-12">
-                <h3 class="text-center carousel-title">${pdict.textHeadline}</h3>
-            </div>
-        </div>
-    </isif>
-
     <div class="experience-einstein-carousel experience-einstein-carouselCategory experience-einstein-carouselProduct einstein-carousel-category
         <isif condition="${pdict.bgImage !== null}"> einstein-carousel-relative</isif>"
         <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor.value}"</isif>
         >
-        <isif condition="${pdict.bgImage}">
-            <figure class="photo-tile-figure">
-                <picture>
-                    <source srcset="${pdict.bgImage.src.desktop}" media="(min-width: 1024px)"/>
-                    <source srcset="${pdict.bgImage.src.tablet}" media="(min-width: 768px)"/>
-                    <source srcset="${pdict.bgImageMobile.src.mobile}" media="(min-width: 300px)"/>
-                    <img
-                        class="photo-tile-image image-fluid" src=""
-                        style="--focal-point-x:${pdict.bgImage.focalPointX}; --focal-point-y:${pdict.bgImage.focalPointY}"
-                        <isif condition="${pdict.bgImage.alt}">alt="${pdict.bgImage.alt}" title="${pdict.bgImage.alt}"</isif>
-                    />
-                </picture>
-            </figure>
-        </isif>
+        <div class="position-relative">
+            <isif condition="${pdict.textHeadline}">
+                <div class="row">
+                    <div class="col-12 ${pdict.bgImage ? 'position-absolute': ''}">
+                        <h3 class="carousel-title" style="
+                        background-color: ${pdict.textBackGroundColor};
+                        width: 100%;">
+                            <span style="
+                            color: ${pdict.textFontColor}; 
+                            font-size: ${pdict.textFontSize}; 
+                            font-weight: ${pdict.textFontWeight};
+                            text-align: ${pdict.textAlign};
+                            display: block;
+                            z-index: 9;
+                            position: relative;">${pdict.textHeadline}</span>
+                        </h3>
+                    </div>
+                </div>
+            </isif>
+            <isif condition="${pdict.bgImage}">
+                <figure class="photo-tile-figure">
+                    <picture>
+                        <source srcset="${pdict.bgImage.src.desktop}" media="(min-width: 1024px)"/>
+                        <source srcset="${pdict.bgImage.src.tablet}" media="(min-width: 768px)"/>
+                        <source srcset="${pdict.bgImageMobile.src.mobile}" media="(min-width: 300px)"/>
+                        <img
+                            class="photo-tile-image image-fluid" src=""
+                            style="--focal-point-x:${pdict.bgImage.focalPointX}; --focal-point-y:${pdict.bgImage.focalPointY}"
+                            <isif condition="${pdict.bgImage.alt}">alt="${pdict.bgImage.alt}" title="${pdict.bgImage.alt}"</isif>
+                        />
+                    </picture>
+                </figure>
+            </isif>
+        </div>
         <div id="${pdict.id}"
             class="carousel einstein-carousel hide-indicators slide carousel-xs-${pdict.slidesToDisplay.xs}
                 <isif condition="${pdict.bgImage !== null}"> einstein-carousel-absolute</isif>
