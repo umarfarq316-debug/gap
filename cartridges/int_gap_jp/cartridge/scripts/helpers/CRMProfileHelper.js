@@ -14,6 +14,7 @@ var StringUtils = require("dw/util/StringUtils");
 var Mac = require("dw/crypto/Mac");
 var Encoding = require("dw/crypto/Encoding");
 var KeyRef = require('dw/crypto/KeyRef');
+var Signature = require('dw/crypto/Signature');
 
 var SEPARATOR = "/";
 var httpHeaders = {
@@ -56,15 +57,12 @@ function generateJWT(header, payload) {
     // Encode header and payload
     var unsignedToken = base64urlEncode(JSON.stringify(header)) + '.' + base64urlEncode(JSON.stringify(payload));
     var secret = preferences.getValue("keyAlias");
-    var secretKey = KeyRef(secret);
-    var hmac = new Mac(Mac.HMAC_SHA_256);
+    var secretKey = new KeyRef(secret);
     // Create the signature
-    var signature = base64urlEncode(hmac.digest(unsignedToken, secretKey));
-    var jwtToken = unsignedToken + '.' + signature;
+    var signature = new Signature();
+    var jwtToken = signature.sign(unsignedToken, secretKey, "SHA256withRSA");
 
-    return {
-        jwtToken : jwtToken
-    }
+    return jwtToken;
 }
 
 // builds the payload for the CRM customer profile data

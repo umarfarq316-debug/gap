@@ -56,21 +56,6 @@ server.replace(
             userName = req.currentCustomer.credentials.username;
         }
 
-        var customer = session.getCustomer();
-        var ConsentDataObj = {};
-        if (customer.authenticated && !customer.getExternalProfiles().isEmpty()) {
-            var externalCustomerID = customer.getExternalProfiles()[0].externalID;
-            var timestamp = Math.round(new Date().getTime()/1000);
-            // jwt data
-            var header = {"alg": "HS256", "typ": "JWT"};
-            var payload = {
-                "sub": externalCustomerID,
-                "name": customer.profile.firstName, 
-                "iat": timestamp
-            };
-            // Generate JWT
-            ConsentDataObj = CRMProfileHelper.generateJWT(header, payload);
-        }
 
         var breadcrumbs = [
             {
@@ -134,8 +119,7 @@ server.replace(
             crmProfileUpgrade: req.querystring.upgrade_profile == "true",
             membershipTermsGap: externalCRMLinks.membershipTermsGAP,
             membershipTermsBr: externalCRMLinks.membershipTermsBR,
-            integrationUrl: URLUtils.url("Login-CRMLogin"),
-            ConsentDataObj: ConsentDataObj
+            integrationUrl: URLUtils.url("Login-CRMLogin")
         });
 
         next();
@@ -202,6 +186,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var Resource = require("dw/web/Resource");
     var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
     var oAuthRedirectEndpoints = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
+    var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
 
     // script modules
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
@@ -221,12 +206,34 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     try {
         // final OAuth call, this internally calls the token and profile API to get the access token and customer profile.
         var finalizeOAuthLoginResult = AuthHelper.finalizeOAuthLogin(oauthProvider);
-
+        var enableTealiumToken = preferenceHelper.getValue("enableTealiumToken");
+        var ConsentDataObj = {};
         if (finalizeOAuthLoginResult) {
             userInfo = finalizeOAuthLoginResult.userInfoResponse.userInfo;
             oauthProviderID = finalizeOAuthLoginResult.accessTokenResponse.oauthProviderId;
             externalProfile = userInfo ? JSONHelper.parse(userInfo) : {};
             userID = externalProfile.id || externalProfile.externalCustomerId;
+
+            if (enableTealiumToken) {
+                var timestamp = Math.round(new Date().getTime()/1000);
+                // jwt data
+                var header = {"alg": "RS256", "typ": "JWT"};
+                var payload = {
+                    "sub": userID,
+                    "name": externalProfile.firstName, 
+                    "iat": timestamp
+                };
+                // Generate JWT
+                var token  = CRMProfileHelper.generateJWT(header, payload);
+                var ConsentDataObj = { 
+                    dataSubjectParams: 
+                    { 
+                        id: userID,
+                        isAnonymous: false,
+                        token : token 
+                    }
+                };
+            }     
         }
 
         // checks if any of the following information not available/missing from the final auth call and renders the iframe
@@ -341,7 +348,8 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
             // renders success page after login successfully
             res.render("/login/success", {
                 message: Resource.msg("login.success", "login", null),
-                destination: destination
+                destination: destination,
+                ConsentDataObj: ConsentDataObj
             });
 
             return next();
