@@ -576,15 +576,44 @@
         overflow: hidden;
     }
     .selected-color-name {
-        margin-bottom: 16px !important;
+        margin-bottom: 7px !important;
         color: #000;
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
         line-height: 20px;
+
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 7px !important;
+        }
+    }
+    .size-block .attribute {
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+    .prices-add-to-cart-actions {
+        margin-top: 0;
+    }
+    .attributes {
+        margin-top: 0;
+    }
+    .product-number-rating .ratings {
+        margin-bottom: 32px;
+
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 20px;
+            margin-top: 16px;
+            padding: 0;
+        }
+    }
+    .color-block .attribute {
+        margin-top: 0;
+    }
+    .availability-message-container {
+        padding-bottom: 5px;
     }
     .variation-attribute-label.size {
-        margin-bottom: 20px !important;
+        margin-bottom: 4px !important;
         margin-top: 30px !important;
         color: #000;
         text-align: center;
@@ -592,13 +621,14 @@
         font-style: normal;
         font-weight: 400;
         line-height: 20px;
+
         @include media-breakpoint-down(sm) {
-            margin-top: 20px !important;
+            margin-top: 27px !important;
             margin-bottom: 4px !important;
         }
     }
     .swatches-group {
-        margin-bottom: 30px !important;
+        margin-bottom: 0 !important;
     }
     .attribute-selector-button.not-available::after {
         content: "";
@@ -1009,5 +1039,10 @@
 .brPDP .prices{
     @include media-breakpoint-down(sm) {
         padding-top: 5px;
+    }
+}
+.product-details-block.brPDP {
+    @include media-breakpoint-down(sm) {
+        padding-top: 0;
     }
 }
