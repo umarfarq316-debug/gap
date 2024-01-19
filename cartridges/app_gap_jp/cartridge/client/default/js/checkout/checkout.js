@@ -626,7 +626,7 @@ var address = require("../components/address");
                                         }
                                         option.val("ab_" + address.id); // Set the value attribute
                                         if (address.a2) {
-                                            option.text(`${address.fn} ${address.ln}, ${address.a1}, ${address.a2}, ${address.city}, ${address.state}, ${address.zip},${address.phone}`);
+                                            option.text(`${address.fn} ${address.ln}, ${address.zip},${address.state}, ${address.city}, ${address.a1}, ${address.a2}`);
                                         } else {
                                             option.text(`${address.fn} ${address.ln}, ${address.a1}, ${address.city}, ${address.state}, ${address.zip},${address.phone}`);
                                         }
