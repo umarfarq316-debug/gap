@@ -938,8 +938,9 @@
 .list-unstyled.availability-msg .low-stock-warning {
     display: inline-block !important;
     position: relative;
-    padding-left: 35px !important;
+    padding:10px 10px 10px 35px !important;
     background: #666 !important;
+
 }
 .list-unstyled.availability-msg li {
     background: transparent !important;
