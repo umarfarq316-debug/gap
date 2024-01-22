@@ -431,5 +431,5 @@ function selectButtonByText(text) {
     // Add "selected" class to buttons with the specified text content
     $(".size-block .attribute-selector-button:contains('" + text + "')").filter(function () {
         return $(this).text().trim() === text;
-    }).addClass("selected");
+    }).addClass("selected").trigger("click");
 }
