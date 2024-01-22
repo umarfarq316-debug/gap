@@ -26,24 +26,6 @@ var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
 // Shouldn't be needed, but here for someone who requested
 var encodeHttpParameterMapFlag = false;
 
-function base64urlEncode(data) {
-    var encoded = StringUtils.encodeBase64(data);
-    return encoded.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-}
-
-function generateJWT(header, payload) {
-    // Encode header and payload
-    var unsignedToken = base64urlEncode(JSON.stringify(header)) + '.' + base64urlEncode(JSON.stringify(payload));
-    var secret = preferences.getValue("keyAlias");
-    var secretKey = KeyRef(secret);
-    var hmac = new Mac(Mac.HMAC_SHA_256);
-    // Create the signature
-    var signature = base64urlEncode(mac.digest(unsignedToken, secretKey));
-    var jwtToken = unsignedToken + '.' + signature;
-
-    return jwtToken;
-}
-
 function enc(a) {
     //  This changes the default JSON.stringify output of /" to &quot;
     if (encodeHttpParameterMapFlag) {
@@ -578,20 +560,7 @@ function buildDataLayer(httpParameterMap) {
 
         dl.customer_uuid = "";
         if (customer.authenticated && !customer.getExternalProfiles().isEmpty()) {
-            var customer_uuid = customer.getExternalProfiles()[0].externalID;
-            dl.customer_uuid = customer_uuid;
-            var timestamp = Math.round(new Date().getTime()/1000);
-            // jwt data
-            var header = {"alg": "HS256", "typ": "JWT"};
-            var payload = {
-                "sub": customer_uuid,
-                "name": customer.profile.firstName, 
-                "iat": timestamp
-            };
-            // Generate JWT
-            var jwtToken = generateJWT(header, payload);
-            dl.jwtToken = jwtToken;
-            dl.customer_uuid = customer_uuid;
+            dl.customer_uuid = customer.getExternalProfiles()[0].externalID;
         }
 
         if (httpParameterMap.contentsearchresultscount.value != null && productId != null && pageCategoryId == null) {

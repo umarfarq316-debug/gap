@@ -7476,13 +7476,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="keyAlias">
-                <display-name xml:lang="x-default">keyAlias</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="licenseKey">
                 <display-name xml:lang="x-default">licenseKey - NewRelic</display-name>
                 <type>string</type>
@@ -7926,7 +7919,6 @@
                 <attribute attribute-id="tealium_cross_domain_urls"/>
                 <attribute attribute-id="tealium_referrers"/>
                 <attribute attribute-id="tealium_partner_cookie_maxAge"/>
-                <attribute attribute-id="keyAlias"/>
             </attribute-group>
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
