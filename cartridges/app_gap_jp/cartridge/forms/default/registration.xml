@@ -53,9 +53,9 @@
 			formid="password"
 			label="label.input.password.profile"
 			mandatory="true"
-			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
+			regexp="((?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*\W)\w.{6,22}\w)"
 			min-length="8"
-			max-length="25"
+			max-length="24"
 			range-error="error.message.8_24characters"
 			value-error="error.message.currentpasswordnomatch"
 			type="string" />
@@ -65,9 +65,9 @@
 			label="label.input.passwordconfirm.profile"
 			type="string"
 			mandatory="true"
-			regexp="(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[-“@#$%^&#38;*()_+]).{8,24}$)"
+			regexp="((?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*\W)\w.{6,22}\w)"
 			min-length="8"
-			max-length="25"
+			max-length="24"
 			range-error="error.message.8_24characters"
 			value-error="error.message.currentpasswordnomatch"/>
 

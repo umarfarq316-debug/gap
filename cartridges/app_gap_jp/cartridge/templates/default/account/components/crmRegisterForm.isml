@@ -43,9 +43,10 @@
             ${Resource.msg('form.placeholdertext.password','forms',null)}
         </label>
         <div class="invalid-feedback" id="form-password-error"></div>
-        <div class="password-guidelines">
+        <iscomment> <div class="password-guidelines">
             <iscontentasset aid="password-guidelines" />
-        </div>
+        </div> </iscomment>
+        <isinclude template="account/passwordRules"/>
     </div>
 
     <div class="form-group field-main <isif condition="${!!pdict.registrationForm.customer.passwordconfirm.mandatory === true}">required</isif>">
