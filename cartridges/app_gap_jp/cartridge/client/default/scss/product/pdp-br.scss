@@ -614,7 +614,7 @@
     }
     .variation-attribute-label.size {
         margin-bottom: 4px !important;
-        margin-top: 30px !important;
+        margin-top: 20px !important;
         color: #000;
         text-align: center;
         font-size: 14px;
@@ -1051,5 +1051,10 @@
     .product-widget-wrapper {
         padding-top: 0;
         padding-bottom: 18px;
+    }
+    .non-input-label{
+        @include media-breakpoint-up(md) {
+            padding-top: 12px;
+        }
     }
 }
