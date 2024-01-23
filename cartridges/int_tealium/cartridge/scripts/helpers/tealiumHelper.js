@@ -14,9 +14,6 @@ var MessageDigest = require("dw/crypto/MessageDigest");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger");
 var ArrayList = require("dw/util/ArrayList");
-var Mac = require("dw/crypto/Mac");
-var Encoding = require("dw/crypto/Encoding");
-var KeyRef = require('dw/crypto/KeyRef');
 
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");

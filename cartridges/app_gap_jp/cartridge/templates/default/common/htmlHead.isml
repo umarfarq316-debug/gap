@@ -45,7 +45,12 @@
 <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.openGraph)}">
     <isprint value="${pdict.tzaAttributes.openGraph}" encoding="off" />
 </isif>
-
+<iscomment> Jwttoken </iscomment>
+<isif condition="${!empty(pdict.ConsentDataObj)}">
+    <script>
+        window.top.localStorage.getItem("ConsentDataObj");
+    </script>
+</isif>
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
 <isif condition="${brandHelper.isGAPBrand()}">

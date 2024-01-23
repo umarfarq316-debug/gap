@@ -1,5 +1,8 @@
 <iscontent type="text/html" charset="UTF-8"  />
-<script> window.top.localStorage.setItem("customerEvent", "sign_in"); </script>
+<script> 
+    window.top.localStorage.setItem("customerEvent", "sign_in"); 
+    window.top.localStorage.setItem("ConsentDataObj", "${pdict.ConsentDataObj}");     
+</script>
 <isif condition="${pdict.destination}">
     <script>
         if (window.top.location.href.indexOf("checkout") != -1) {
