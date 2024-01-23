@@ -907,3 +907,25 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         color: black !important;
     }
 }
+header {
+    &:not(.sidebarHeader).fixed {
+        .navbar-header {
+            .site-search {
+                .header-search-input {
+                    &::placeholder {
+                        color: white !important;
+                    }
+                }
+            }
+            &:hover {
+                .site-search {
+                    .header-search-input {
+                        &::placeholder {
+                            color: black !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
