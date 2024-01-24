@@ -4,6 +4,13 @@
 
 <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
     <isdecorate template="common/layout/page">
+        <isscript>
+            var pageContext = { // eslint-disable-line no-unused-vars
+                title: "gaiaxShowStaff",
+                type: "gaiaxShowStaff",
+                ns: "gaiaxShowStaff"
+            };
+        </isscript>
         <div class="gaiax-container container px-lg-6">
             <iscontentasset aid="${gaiaxContentAsset}"/>
             <isinclude template="gaiax/gaiaxScript"/>
