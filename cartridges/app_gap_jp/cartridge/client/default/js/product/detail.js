@@ -418,4 +418,18 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
     }
 });
 
+// script to autoselect the recommended size which is selected from the truefit widget in PDP page  
+window.tfcapi('event', 'tfc-fitrec-product', 'autoSizeSelect', (e) => {
+    const {styleId, size} = e;
+    // select the size
+    selectButtonByText(size);
+});
 
+function selectButtonByText(text) {
+    // Remove "selected" class from all buttons
+    $(".size-block .attribute-selector-button").removeClass("selected");
+    // Add "selected" class to buttons with the specified text content
+    $(".size-block .attribute-selector-button:contains('" + text + "')").filter(function () {
+        return $(this).text().trim() === text;
+    }).addClass("selected").trigger("click");
+}
