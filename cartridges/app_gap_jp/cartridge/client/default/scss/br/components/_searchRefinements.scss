@@ -277,6 +277,7 @@
             align-items: center;
             justify-content: center;
             border-radius: 0;
+            color: $black !important;
         }
 
         input:checked ~ .size-label,
@@ -551,6 +552,7 @@
 
     .color-name {
         padding: 0;
+        color: $black !important;
     }
 }
 
@@ -565,7 +567,7 @@
 }
 
 .size-category .size-refinement-category-name {
-    color: #000000;
+    color: $black !important;
     display: block;
     padding: 4px 12px;
     background: #E9E8E3;
@@ -573,7 +575,7 @@
 }
 
 .refinements .collapsible-sm label {
-    color: #000000;
+    color: $black !important;
 }
 
 .range-slider {
