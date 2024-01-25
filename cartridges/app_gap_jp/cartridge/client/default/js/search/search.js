@@ -683,6 +683,10 @@ $(document).ready(function () {
     // BR stick filter
     if ($("header.br").length) {
         var lastScrollTopSearchBr = 0;
+        var breakpointSize = breakpointUtil.breakpoints.lg;
+        var windowWidth = $(window).width();
+        // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
+        var IsMobile = windowWidth < breakpointSize;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
             var searchAppliedContainer = $(".search-applied-container");
@@ -692,7 +696,11 @@ $(document).ready(function () {
                 if (position < lastScrollTopSearchBr) {
                     searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
                 } else {
-                    searchAppliedContainer.css("top", "8px");
+                    if (IsMobile) {
+                        searchAppliedContainer.css("top", "0");
+                    } else {
+                        searchAppliedContainer.css("top", "8px");
+                    }
                 }
             } else {
                 searchAppliedContainer.removeClass("sticky").css("top", "8px");
