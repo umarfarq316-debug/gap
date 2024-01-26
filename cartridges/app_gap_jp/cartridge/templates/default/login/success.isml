@@ -1,7 +1,9 @@
 <iscontent type="text/html" charset="UTF-8"  />
 <script> 
     window.top.localStorage.setItem("customerEvent", "sign_in"); 
-    window.top.localStorage.setItem("ConsentDataObj", "${pdict.ConsentDataObj}");     
+    var jsonString = '<isprint value="${JSON.stringify(pdict.ConsentDataObj)}">';
+    var ConsentDataObj = jsonString.replace(/&quot;/g, '"');
+    window.top.localStorage.setItem("ConsentDataObj", ConsentDataObj);
 </script>
 <isif condition="${pdict.destination}">
     <script>
