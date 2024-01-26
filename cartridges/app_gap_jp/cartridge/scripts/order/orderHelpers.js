@@ -395,6 +395,15 @@ function getOrderDetails(req) {
 
         orderModel.orderNo = orderDetails.orderNumber || "";
         var detailsDate = new Calendar(new Date(orderDetails.orderDate));
+        
+        var currentDate = new Date();
+        var orderCreatedDate = new Date(orderDetails.orderDate);
+        var returnDateLimit = new Date(orderCreatedDate.getTime() + 30*24*60*60*1000);
+        var showReturnCTA = false;
+        if(currentDate < returnDateLimit) {
+            showReturnCTA = true;
+        }
+
         detailsDate.setTimeZone(Site.timezone);
         orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
         orderModel.shipping = [];
@@ -487,6 +496,7 @@ function getOrderDetails(req) {
         orderModel.itemDetails = orderDetails.itemDetails;
         orderModel.itemPrice = returingAmount;
         orderModel.returnedOrderNum = returnedOrderNum;
+        orderModel.showReturnCTA = showReturnCTA;
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
     }
