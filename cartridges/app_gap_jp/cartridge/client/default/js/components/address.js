@@ -78,6 +78,8 @@ module.exports = {
                         $(".save-address-error").html(res.invalidAddressMessage);
                     } else if (!res.valid && res.serviceErrorMessage) {
                         $(".save-address-error").html(res.serviceErrorMessage);
+                    } else if(!res.valid && res.invalidAddressMessage) {
+                        //handle form validation error scenario
                     } else {
                         if (res.redirectUrl) {
                             $(".save-address-error").empty();

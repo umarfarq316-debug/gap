@@ -33,6 +33,10 @@ module.exports = {
         // address object to send to AVS service call
         var addressObj = this.getAddressObj(addressForm);
 
+        if (!addressObj.stateCode) {
+            return { valid : false, invalidAddressMessage : "statecode missing" };
+        }
+
         // response object from AVS service call
         var validationResult = this.getValidationResult(addressObj);
 
@@ -167,7 +171,8 @@ module.exports = {
             cityName : addressForm.city.value || "",
             postalCode : addressForm.postalCode.value || "",
             countryCode : addressForm.country.value.toUpperCase()
-                || Site.getCustomPreferenceValue("countryCode").value
+                || Site.getCustomPreferenceValue("countryCode").value,
+            stateCode : addressForm.states.stateCode.value || ""
         } : {};
     }
 };
