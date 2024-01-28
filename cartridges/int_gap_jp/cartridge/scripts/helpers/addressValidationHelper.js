@@ -34,7 +34,7 @@ module.exports = {
         var addressObj = this.getAddressObj(addressForm);
 
         if (!addressObj.stateCode) {
-            return { valid : false, invalidAddressMessage : "statecode missing" };
+            return { valid : false, invalidAddressMessage : Resource.msg("address.service.invalid.address.error", "address", null) };
         }
 
         // response object from AVS service call
