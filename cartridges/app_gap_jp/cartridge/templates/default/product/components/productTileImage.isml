@@ -4,24 +4,11 @@
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
     <isif condition="${IsGAPBrand}">
         <a href="${pdict.urls.product}">
-        <ispicture
-            p_img_class="${'tile-image'}"
-            p_src="${product.images ? product.images['hi-res'][0].url : ''}"
-            p_img_type="${'productTile'}"
-            p_alt="${product.productName}"
-            p_title="${product.images ? product.images['hi-res'][0].title : ''}"
-        />
+        <img class="${'tile-image'}" src="${product.images ? product.images['hi-res'][0].url : ''}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
     </a>
     <iselse>
         <a class="br-img" href="${pdict.urls.product}">
-        <ispicture
-            p_img_class="${'tile-image'}"
-            p_src="${product.images ? product.images['hi-res'][0].url : ''}"
-            p_img_type="${'productTile'}"
-            p_alt="${product.productName}"
-            p_title="${product.images ? product.images['hi-res'][0].title : ''}"
-            p_alt_img="${product.images ? product.images['hi-res'][1].url : ''}"
-        />
+        <img class="${'tile-image'}" src="${product.images ? product.images['hi-res'][0].url : ''}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
     </a>
     </isif>
     
