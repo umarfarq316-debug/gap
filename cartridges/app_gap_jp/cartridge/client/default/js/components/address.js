@@ -78,9 +78,11 @@ module.exports = {
                         $(".save-address-error").html(res.invalidAddressMessage);
                     } else if (!res.valid && res.serviceErrorMessage) {
                         $(".save-address-error").html(res.serviceErrorMessage);
-                    } else if(!res.valid && res.invalidAddressMessage) {
+                    } else if (!res.valid && res.invalidAddressMessage) {
                         //handle form validation error scenario
+                        $(".invalid-address-err-message").show();
                     } else {
+                        $(".invalid-address-err-message").hide();
                         if (res.redirectUrl) {
                             $(".save-address-error").empty();
                             window.location.href = res.redirectUrl;
