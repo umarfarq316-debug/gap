@@ -89,7 +89,7 @@ DateOfBirthSelector.prototype.setDateOfBirth = function () {
     var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");
 
     if (this.selectedYear === '年' && this.selectedMonth === '月' && this.selectedDay === '日') {
-
+        this.selectedDateOfBirth.removeClass("is-invalid");
     } else {
         $errorContainer.empty();
         this.selectedDateOfBirth.removeClass("is-invalid");
