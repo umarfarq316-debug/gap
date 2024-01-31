@@ -26,7 +26,7 @@
     .filter-label,
     .radio-disabled {
         font-family: $font-primary;
-        color: $onyx !important;
+        color: $black !important;
     }
 
     input[type=radio]:checked + .filter-label::before {

@@ -763,7 +763,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-weight: 400 !important;
     }
     .product-grid .marketing-heading {
-        padding-top: 30px !important;
+        padding-top: 32px !important;
     }
     .search-applied-container .applied-filters-chips {
         gap: 8px;
@@ -861,5 +861,71 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .js-button-close.link.position-fixed.btn-close-placeholder {
     @include media-breakpoint-down(sm) {
         background-color: rgba(0, 0, 0, 0.6);
+    }
+}
+.sticky-add-to-cart {
+    text-align: center;
+}
+.brPDP .marketing-flag.flag-no-borders {
+    margin-bottom: 8px !important;
+}
+.breadcrumbs .breadcrumb .breadcrumb-item:last-of-type a {
+    color: #666;
+}
+.brSite {
+    .pr-rd-search-reviews-icon-button {
+        background: black !important;
+    }
+    .pr-rd-search-container .pr-rd-search-reviews-input input::placeholder {
+        color: black !important;
+    }
+    .pr-rd-search-container .pr-rd-search-reviews-input input {
+        color: black !important;
+    }
+    .p-w-r .pr-review-display .pr-rd-review-headline {
+        color: black !important;
+    }
+    .p-w-r .pr-review-display .pr-rd-inner-side-content-block span, .p-w-r .pr-review-display .pr-rd-side-content-block span {
+        color: black !important;
+    }
+    .p-w-r .pr-review-display p {
+        color: black !important;
+    }
+    .pr-rd-review-position span {
+        color: black !important;
+    }
+    .pr-rd-to-top.pr-underline {
+        color: black !important;
+    }
+    .pr-snippet-review-count {
+        color: black !important;
+    }
+    .pr-snippet-write-review-link.pr-underline {
+        color: black !important;
+    }
+    .pr-histogram-count {
+        color: black !important;
+    }
+}
+header {
+    &:not(.sidebarHeader).fixed {
+        .navbar-header {
+            .site-search {
+                .header-search-input {
+                    &::placeholder {
+                        color: white !important;
+                    }
+                }
+            }
+            &:hover {
+                .site-search {
+                    .header-search-input {
+                        &::placeholder {
+                            color: black !important;
+                        }
+                    }
+                }
+            }
+        }
     }
 }
