@@ -56,11 +56,12 @@ function base64urlEncode(data) {
 function generateJWT(header, payload) {
     // Encode header and payload
     var unsignedToken = base64urlEncode(JSON.stringify(header)) + '.' + base64urlEncode(JSON.stringify(payload));
-    var secret = preferences.getValue("keyAlias");
+    var secret = preferences.getValue("dnssConsentKeyAlias");
     var secretKey = new KeyRef(secret);
     // Create the signature
     var signature = new Signature();
-    var jwtToken = signature.sign(unsignedToken, secretKey, "SHA256withRSA");
+    var signatureData = signature.sign(unsignedToken, secretKey, "SHA256withRSA");
+    var jwtToken = unsignedToken + '.' + signatureData;
 
     return jwtToken;
 }
