@@ -6635,8 +6635,8 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="enableTealiumToken">
-                <display-name xml:lang="x-default">enableTealiumToken</display-name>
+            <attribute-definition attribute-id="enableDNSSConentObject">
+                <display-name xml:lang="x-default">enableDNSSConentObject</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -7480,6 +7480,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="dnssConsentKeyAlias">
+                <display-name xml:lang="x-default">dnssConsentKeyAlias</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="licenseKey">
                 <display-name xml:lang="x-default">licenseKey - NewRelic</display-name>
                 <type>string</type>
@@ -7826,7 +7833,7 @@
                 <attribute attribute-id="enableShowoos"/>
                 <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="KeywordSortingEnable"/>
-                <attribute attribute-id="enableTealiumToken"/>
+                <attribute attribute-id="enableDNSSConentObject"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -7924,6 +7931,7 @@
                 <attribute attribute-id="tealium_cross_domain_urls"/>
                 <attribute attribute-id="tealium_referrers"/>
                 <attribute attribute-id="tealium_partner_cookie_maxAge"/>
+                <attribute attribute-id="dnssConsentKeyAlias"/>
             </attribute-group>
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
