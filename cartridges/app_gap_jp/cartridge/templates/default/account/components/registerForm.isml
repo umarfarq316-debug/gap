@@ -103,10 +103,10 @@
                         <div class="invalid-feedback" id="form-password-error"></div>
                     </div>
 
-                    <div class="password-guidelines">
+                    <iscomment> <div class="password-guidelines">
                         <iscontentasset aid="password-guidelines" />
-                    </div>
-
+                    </div> </iscomment>
+                    <isinclude template="account/passwordRules"/>
                     <div class="form-group <isif condition="${!!pdict.profileForm.login.passwordconfirm.mandatory === true}">required</isif>">
                         <input
                             type="password"

@@ -5,6 +5,11 @@
         var assets = require("*/cartridge/scripts/assets.js");
         assets.addJs("/js/contactUs.js");
         assets.addCss("/css/contactUs.css");
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "contactUS",
+            type: "contactUS",
+            ns: "contactUS"
+        };
     </isscript>
 
     <isif condition="${request.httpParameterMap.submitted && request.httpParameterMap.submitted.stringValue === "success"}">

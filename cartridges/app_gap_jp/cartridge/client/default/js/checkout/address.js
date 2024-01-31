@@ -187,13 +187,15 @@ module.exports = {
                 $(".js-add-new-address").hide();
             } else {
                 // Handle shipping address case
-                var $newEl = $el.parents("form").find(".addressSelector option[value=new]");
-                $newEl.prop("selected", "selected");
-                $newEl.parent().trigger("change");
+                //commented for https://gapinc.atlassian.net/browse/PTJE-1694
+                // var $newEl = $el.parents("form").find(".addressSelector option[value=new]");
+                // $newEl.prop("selected", "selected");
+                // $newEl.parent().trigger("change");
                 $(".addressSelector, .select-address-label, .title-address").hide();
 
                 if ($(".shipping-address-block").is(":hidden")) {
                     $(".shipping-address-block").show();
+                    $(".shipping-address-block").removeClass("d-none");
                     $(".js-add-new-address").hide();
                 }
 

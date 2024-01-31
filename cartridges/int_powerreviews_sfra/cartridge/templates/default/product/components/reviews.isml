@@ -1,15 +1,15 @@
 
 <isset name="PowerReviews" value="${require('*/cartridge/scripts/lib/libPowerReviews')}" scope="page"/>
 <isset name="libraryPowerReviews" value="${PowerReviews(request.locale)}" scope="page"/>
-
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isif condition="${libraryPowerReviews.getOnlineStatus()}">
-    <div class="row reviews collapsable-xs">
+    <div class="row reviews collapsable-xs ${IsGAPBrand ? '' : 'brSite'}">
         <div class="col-sm-12 col-md-12 col-lg-12 value content">
             <div class="pr-display">
                 <div id="pr-reviewdisplay"></div>
             </div>
         </div>
-    </div>
+    </div> 
 
     <isset name="productId" value="${product.id}" scope="page" />
 
