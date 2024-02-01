@@ -191,28 +191,29 @@
                                             <span class="checkmark"></span>
                                         </label>
                                     </div>
+                                                                    <!--- contact us topic --->
+                                    <div class="row contact-us-field contact-us-topic">
+                                        <div class="col">
+                                            <div class="form-group">
+                                                <select type="text" required class="form-control contactus-topic custom-select required svg-bg-icon-arrow-down" id="contact-topic" name="contactTopic" disabled>
+                                                    <option value="">
+                                                        <isprint value="${Resource.msg('label.input.contact-us-select-topic', 'contactUs', null)}" encoding="off" />
+                                                    </option>
+                                                    <isloop items="${contactUsConfig.topics}" var="topic">
+                                                        <option value="${topic}">
+                                                            <isprint value="${topic}" encoding="off" />
+                                                        </option>
+                                                    </isloop>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="invalid-feedback" id="State">
                                         <isprint value="${Resource.msg('error.message.required', 'forms', null)}" />
                                     </div>
                                 </div>
 
-                                <!--- contact us topic --->
-                                <div class="row contact-us-field contact-us-topic">
-                                    <div class="col">
-                                        <div class="form-group">
-                                            <select type="text" required class="form-control contactus-topic custom-select required svg-bg-icon-arrow-down" id="contact-topic" name="contactTopic" disabled>
-                                                <option value="">
-                                                    <isprint value="${Resource.msg('label.input.contact-us-select-topic', 'contactUs', null)}" encoding="off" />
-                                                </option>
-                                                <isloop items="${contactUsConfig.topics}" var="topic">
-                                                    <option value="${topic}">
-                                                        <isprint value="${topic}" encoding="off" />
-                                                    </option>
-                                                </isloop>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
+
 
                                 <!--- contact us comment --->
                                 <div class="row contact-us-field contact-us-comment">
