@@ -398,7 +398,7 @@ function getOrderDetails(req) {
         
         var currentDate = new Date();
         var orderCreatedDate = new Date(orderDetails.orderDate);
-        var returnDateLimit = new Date(orderCreatedDate.getTime() + 30*24*60*60*1000);
+        var returnDateLimit = new Date(orderCreatedDate.getTime() + 29*24*60*60*1000);
         var showReturnCTA = false;
         if(currentDate < returnDateLimit) {
             showReturnCTA = true;
