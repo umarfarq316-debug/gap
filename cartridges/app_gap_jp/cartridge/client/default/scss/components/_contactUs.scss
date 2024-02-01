@@ -419,3 +419,12 @@
         }
     }
 }
+
+.form-group.required.custom-control.custom-radio.guide-radio-1.is-invalid ~ .contact-us-field .contactus-topic {
+    border-color: #d00000;
+}
+
+.form-group.required.custom-control.custom-radio.guide-radio-1 {
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
