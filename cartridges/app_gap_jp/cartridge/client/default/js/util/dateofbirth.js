@@ -88,7 +88,7 @@ DateOfBirthSelector.prototype.renderDays = function () {
 DateOfBirthSelector.prototype.setDateOfBirth = function () {
     var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");
 
-    if (!isNaN(this.selectedYear) && !isNaN(this.selectedMonth) && !isNaN(this.selectedDay)) {
+    if (isNaN(this.selectedYear) && isNaN(this.selectedMonth) && isNaN(this.selectedDay)) {
         this.selectedDateOfBirth.removeClass("is-invalid");
     } else {
         $errorContainer.empty();
