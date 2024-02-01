@@ -173,21 +173,26 @@
                                     <label class="custom-control-label form-field-heading" for="guide-radio-1">
                                         <isprint value="${Resource.msg('label.contact-us-select-brand', 'contactUs', null)}" encoding="off" />
                                     </label>
-                                    <div class="custom-control custom-radio guide-radio-1 d-flex align-items-center col-lg-6 col-md-12">
+                                    <div class="form-group required custom-control custom-radio guide-radio-1 d-flex align-items-center col-lg-6 col-md-12">
                                         <label class="container col-3">
                                             <span class="brand-text">
                                                 <isprint value="${Resource.msg('label.global.storename.gap', 'contactUs', null)}" encoding="off" />
                                             </span>
-                                            <input type="radio" class="custom-control-input" id="brand-gap" value="GAP" name="brand-radio">
+                                            <input type="radio" class="custom-control-input" id="brand-gap" value="GAP" name="brand-radio" required
+                                                data-missing-error="${Resource.msg('error.message.required', 'forms', null)}" >
                                             <span class="checkmark"></span>
                                         </label>
                                         <label class="container">
                                             <span class="brand-text">
                                                 <isprint value="${Resource.msg('global.storename.br', 'common', null).toUpperCase()}" encoding="off" />
                                             </span>
-                                            <input type="radio" class="custom-control-input" id="brand-br" value="BANANA REPUBLIC" name="brand-radio">
+                                            <input type="radio" class="custom-control-input" id="brand-br" value="BANANA REPUBLIC" name="brand-radio" required
+                                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}">
                                             <span class="checkmark"></span>
                                         </label>
+                                    </div>
+                                    <div class="invalid-feedback" id="State">
+                                        <isprint value="${Resource.msg('error.message.required', 'forms', null)}" />
                                     </div>
                                 </div>
 
