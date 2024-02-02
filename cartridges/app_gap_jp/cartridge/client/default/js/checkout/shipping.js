@@ -515,6 +515,9 @@ function shippingFormResponse(defer, data) {
 
     // highlight fields with errors
     if (data.error) {
+        if (data.invalidAddressMessage) {
+            $(".invalid-address-err-message").show();
+        }
         if (data.fieldErrors.length) {
             data.fieldErrors.forEach(function (error) {
                 if (Object.keys(error).length) {
