@@ -43,7 +43,7 @@ server.append("SubmitShipping", function (req, res, next) {
     var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var addressFields = shippingForm.shippingAddress.addressFields;
    
-    if (empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode)) {
+    if (empty(addressFields.states) || empty(addressFields.states.stateCode)) {
         res.json({
             error: true,
             invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
