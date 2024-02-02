@@ -8,6 +8,8 @@ var server = require("server");
 
 server.extend(module.superModule);
 
+var Resource = require('dw/web/Resource');
+
 /**
  * CheckoutShippingServices-SubmitShipping : The CheckoutShippingServices-SubmitShipping endpoint submits the shopper's shipping addresse(s) and shipping method(s) and saves them to the basket
  * @name Base/CheckoutShippingServices-SubmitShipping
@@ -40,6 +42,17 @@ server.append("SubmitShipping", function (req, res, next) {
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var addressFields = shippingForm.shippingAddress.addressFields;
+   
+    if (empty(addressFields.states) || empty(addressFields.states.stateCode)) {
+        res.json({
+            error: true,
+            invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
+            cartError: false,
+            fieldErrors: [],
+            serverErrors: []
+        });
+        return next();
+    }
 
     if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
         var addressVerifiedStatus = addressFields.verified
