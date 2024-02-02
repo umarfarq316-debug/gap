@@ -29,11 +29,15 @@ server.post("Validate", function (req, res, next) {
     var formType = req.querystring.formType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
 
     var avsResponse = addressHelper.validate(formType);
-    avsResponse["invalidAddressMessage"] = (avsResponse.addressVerifiedStatus && avsResponse.addressVerifiedStatus ===  Enums.AVS_STATUS.NotVerified)
+    if (!avsResponse.valid) {
+        avsResponse["invalidAddressMessage"] = !empty(avsResponse.invalidAddressMessage) ? avsResponse.invalidAddressMessage : "";
+    } else {
+        avsResponse["invalidAddressMessage"] = (avsResponse.addressVerifiedStatus && avsResponse.addressVerifiedStatus ===  Enums.AVS_STATUS.NotVerified)
         ? "<div class=\"alert alert-danger alert-dismissible " +
         "fade show\" role=\"alert\">" +
         "</button>" + Resource.msg("address.service.invalid.address.error", "address", null) + "</div>"
         : "";
+    }
     res.json(avsResponse);
 
     next();
