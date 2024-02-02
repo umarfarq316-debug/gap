@@ -66,10 +66,10 @@ function getStateCode(prefectureName) {
         return option.label == prefectureName;
     });
     //fallback if faulty data received from legacy or saved Addresses
-    if (!empty(stateOption) && "id" in stateOption) {
+    if (!empty(stateOption) && "id" in stateOption && !empty(stateOption.id)) {
         stateOption.id = stateOption.id.length == 1 ? "0" + stateOption.id : stateOption.id;
     }
-    return stateOption ? stateOption.id : "";
+    return (!empty(stateOption) && !empty(stateOption.id)) ? stateOption.id : "";
 }
 
 /**
