@@ -63,12 +63,11 @@ function getSubmittedForm(formType) {
 function getStateCode(prefectureName) {
     var billing = server.forms.getForm("billing");
     var stateOption = billing.addressFields.states.stateCode.options.find(function (option) {
-        return option.label == prefectureName;
+        return option.value == prefectureName;
     });
     //fallback if faulty data received from legacy or saved Addresses
-    stateOption.id = stateOption.id.length == 1 ? "0" + stateOption.id : stateOption.id;
-
-    return stateOption && stateOption.id ? stateOption.id : "";
+    stateOption.id = (!empty(stateOption) && stateOption.id.length == 1) ? "0" + stateOption.id : "";
+    return stateOption.id;
 }
 
 /**
