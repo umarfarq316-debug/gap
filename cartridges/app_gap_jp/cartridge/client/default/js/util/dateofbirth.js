@@ -86,21 +86,20 @@ DateOfBirthSelector.prototype.renderDays = function () {
 };
 
 DateOfBirthSelector.prototype.setDateOfBirth = function () {
-    var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");
+    var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");  
+    $errorContainer.empty();
 
-    if (isNaN(this.selectedYear) && isNaN(this.selectedMonth) && isNaN(this.selectedDay)) {
-        this.selectedDateOfBirth.removeClass("is-invalid");
-    } else {
-        $errorContainer.empty();
-        this.selectedDateOfBirth.removeClass("is-invalid");
-
+    this.selectedDateOfBirth.removeClass("is-invalid");
+ 
+    this.selectedDateOfBirth.on("change blur", function () {
         if (isNaN(this.selectedYear) || isNaN(this.selectedMonth) || isNaN(this.selectedDay)) {
             this.selectedDateOfBirth.addClass("is-invalid");
             $errorContainer.text(this.selectedDateOfBirth.data("missing-error"));
             return;
         }
-        this.selectedDateOfBirth.val(this.selectedYear + "-" + this.selectedMonth + "-" + this.selectedDay);
-    }
+    });
+
+    this.selectedDateOfBirth.val(this.selectedYear + "-" + this.selectedMonth + "-" + this.selectedDay);
 };
 
 DateOfBirthSelector.prototype.bindEvents = function () {
