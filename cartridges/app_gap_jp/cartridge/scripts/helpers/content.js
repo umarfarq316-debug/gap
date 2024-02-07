@@ -62,7 +62,7 @@ function getReplacedBodyForContactUsMail(inquiryObject) {
         replacedHtml = ContentMgr.getContent("contact-us-mail-body").custom.body.markup;
         replacedHtml = replacedHtml.replace("[Name]", inquiryObject.contactFirstName || "");
         replacedHtml = replacedHtml.replace("[Brand_Name]", inquiryObject["brand-radio"]);
-        replacedHtml = replacedHtml.replace("[Inquiry_Date_Time]", StringUtils.formatCalendar(currentTime, "yyyy/MM/dd HH:MM:ss"));
+        replacedHtml = replacedHtml.replace("[Inquiry_Date_Time]", StringUtils.formatCalendar(currentTime, "yyyy/MM/dd HH:mm:ss"));
         replacedHtml = replacedHtml.replace("[KANA_Name]", inquiryObject.contactFirstNameKANA || "");
         replacedHtml = replacedHtml.replace("[Customer_Email_Address]", inquiryObject.contactEmail || "");
         replacedHtml = replacedHtml.replace("[Inquiry_Topic]", inquiryObject.contactTopic || "");
