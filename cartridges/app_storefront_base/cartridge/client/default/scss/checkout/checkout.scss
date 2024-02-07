@@ -342,4 +342,8 @@ span.ship-to-city-st-zip {
     display: none;
     color: #d00000;
     padding-bottom: 10px;
+    &.msg2 {
+        padding-left: 45px;
+        margin-top: 10px;
+    }
 }

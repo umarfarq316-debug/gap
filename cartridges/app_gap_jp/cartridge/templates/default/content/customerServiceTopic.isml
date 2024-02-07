@@ -1,4 +1,11 @@
 <isdecorate template="common/layout/contentPage">
+    <isscript>
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "CustomerServiceTopic",
+            type: "CustomerServiceTopic",
+            ns: "CustomerServiceTopic"
+        };
+    </isscript>
     <isset name="contentMgr" value="${require("dw/content/ContentMgr")}" scope="page" />
     <div class="content-breadcrumb">
         <div class="container">

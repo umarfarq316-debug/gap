@@ -56,6 +56,7 @@
 
     .image-container {
         .quickview {
+            z-index: 1 !important;
             @include media-breakpoint-down(md) {
                 bottom: initial;
                 top: 1rem;
