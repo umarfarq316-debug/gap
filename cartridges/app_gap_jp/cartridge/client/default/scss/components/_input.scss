@@ -284,3 +284,75 @@ input[type=radio]:checked + label::before {
     box-shadow: inset 0  rem-calc(-1 3) $prussian-blue, inset 0 0  rem-calc(1) $prussian-blue, inset 0 0 0  rem-calc(4) $prussian-blue;
     border: rem-calc(1) solid $prussian-blue;
 }
+
+#contact-topic {
+    color: #ccc !important;
+}
+#shippingStatedefault ~ label {
+    color: #ccc;
+}
+#checkout-main .row .form-group .custom-select ~ .form-control-label::after {
+    color: #ccc !important;
+}
+#billingState ~ label {
+    color: #ccc;
+}
+#expirationMonth ~ label {
+    color: #ccc;
+}
+#expirationYear ~ label {
+    color: #ccc;
+}
+.card-body.email-card.cc-card .form-group .custom-select ~ .form-control-label::after {
+    color: #ccc !important;
+}
+#state ~ label {
+    color: #ccc;
+}
+.form-group {
+    .birthday-selector {
+        color: #ccc !important;
+    }
+    .birthday-selector.efo_valid {
+        color: black !important;
+    }
+    .month-selector {
+        color: #ccc !important;
+    }
+    .month-selector.efo_valid {
+        color: black !important;
+    }
+    .date-selector {
+        color: #ccc !important;
+    }
+    .date-selector.efo_valid {
+        color: black !important;
+    }
+    .expirationMonth {
+        color: #ccc !important;
+    }
+    .expirationMonth.efo_valid {
+        color: black !important;
+    }
+    .expirationYear {
+        color: #ccc !important;
+    }
+    .expirationYear.efo_valid {
+        color: black !important;
+    }
+    .year-selector {
+        color: #ccc !important;
+    }
+    .year-selector.efo_valid {
+        color: black !important;
+    }
+    .month-selector {
+        color: #ccc !important;
+    }
+    .month-selector.efo_valid {
+        color: black !important;
+    }
+    #customerdefault ~ label {
+        color: #ccc;
+    }
+}
