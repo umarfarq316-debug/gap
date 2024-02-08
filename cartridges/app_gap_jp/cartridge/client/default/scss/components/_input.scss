@@ -355,4 +355,10 @@ input[type=radio]:checked + label::before {
     #customerdefault ~ label {
         color: #ccc;
     }
+    .form-control.custom-select.svg-bg-icon-arrow-down {
+        color: #ccc !important;
+    }
+    .form-control.custom-select.svg-bg-icon-arrow-down.efo_valid {
+        color: black !important;
+    }
 }
