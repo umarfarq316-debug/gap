@@ -658,15 +658,22 @@ server.replace(
                 var formInfo = res.getViewData();
                 var status = profileServices.updateUserPassword(result);
 
-                if (status.error || status.responseCode != 200) {
+                if (status.responseCode == 401) {
                     formInfo.profileForm.login.currentpassword.valid = false;
                     formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
-
+                    
                     delete formInfo.currentPassword;
                     delete formInfo.newPassword;
                     delete formInfo.newPasswordConfirm;
                     delete formInfo.profileForm;
 
+                    res.json({
+                        success: false,
+                        fields: formErrors.getFormErrors(profileForm)
+                    });
+                } else if (status.responseCode == 400) {
+                    formInfo.profileForm.login.newpasswords.newpasswordconfirm.valid = false;
+                    formInfo.profileForm.login.newpasswords.newpasswordconfirm.error = Resource.msg("error.message.pastpasswordused", "forms", null);
                     res.json({
                         success: false,
                         fields: formErrors.getFormErrors(profileForm)
