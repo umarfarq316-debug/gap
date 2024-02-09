@@ -239,6 +239,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
             rescode = ccAuthResponse.responseCode;
             if (rescode !== 400) {
                 checkFraudResult = true;
+                error = false;
             }
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
