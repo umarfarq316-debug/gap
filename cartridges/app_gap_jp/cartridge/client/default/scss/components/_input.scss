@@ -355,10 +355,18 @@ input[type=radio]:checked + label::before {
     #customerdefault ~ label {
         color: #ccc;
     }
-    .form-control.custom-select.svg-bg-icon-arrow-down {
-        color: #ccc !important;
-    }
-    .form-control.custom-select.svg-bg-icon-arrow-down.efo_valid {
+}
+.billing-address .form-control.custom-select.svg-bg-icon-arrow-down {
+    color: #ccc !important;
+}
+.billing-address .form-control.custom-select.svg-bg-icon-arrow-down.efo_valid {
+    color: black !important;
+}
+.email-card {
+    .billingState.custom-select.svg-bg-icon-arrow-down.addressSelector {
         color: black !important;
+    }
+    .billing-address .form-control.custom-select.svg-bg-icon-arrow-down ~ label {
+        color: #ccc !important;
     }
 }
