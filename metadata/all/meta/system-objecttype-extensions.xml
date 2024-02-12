@@ -7316,6 +7316,16 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="productTileImageSize">
+                <display-name xml:lang="x-default">Product Tile Image Size</display-name>
+                <description xml:lang="x-default">Used to define product image default size</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    289
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enablePDPStickyCTA">
                 <display-name xml:lang="x-default">Enable PDP Sticky CTA</display-name>
                 <type>text</type>
@@ -7707,6 +7717,7 @@
                 <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="KeywordSortingEnable"/>
                 <attribute attribute-id="enableTealiumToken"/>
+                <attribute attribute-id="productTileImageSize"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">

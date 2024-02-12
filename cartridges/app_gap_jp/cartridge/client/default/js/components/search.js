@@ -378,42 +378,4 @@ module.exports = function () {
             debounceSuggestions($("input.modal-search"), e);
         }
     });
-
-    function getDeviceResolution() {
-        return window.innerWidth;
-    }
-
-    function updateImageAttributes(imageElement) {
-        var deviceResolution = getDeviceResolution();
-
-        var originalImageUrl = imageElement.attr('src');
-
-        // Remove existing query parameters
-        var imageUrlWithoutQuery = originalImageUrl.split('?')[0];
-
-        // Append the updated query parameters to the image URL
-        var newImageUrl = imageUrlWithoutQuery + '?q=h&w=' + deviceResolution;
-
-        // Set the updated URL as the source of the image
-        imageElement.attr('src', newImageUrl);
-
-
-        var naturalWidth = imageElement[0].clientWidth;
-        var naturalHeight = imageElement[0].clientHeight;
-        imageElement.attr('width',  naturalWidth);
-        imageElement.attr('height',  naturalHeight);
-    }
-
-    // Call the updateImageAttributes function for all images with the class "dynamic-image" when the page loads and on window resize
-    $(document).ready(function () {
-        $('.search-results .product-tile .tile-image').each(function () {
-            updateImageAttributes($(this));
-        });
-    });
-
-    $(window).resize(function () {
-        $('.search-results .product-tile .tile-image').each(function () {
-            updateImageAttributes($(this));
-        });
-    });
 };
