@@ -840,7 +840,8 @@ module.exports = {
             if ($(".attributes .attribute").find("button.selected").length == 1) {
                 $(".attr-error-message").hide();
             }
-             
+            
+            $(".qty_error_msg").addClass("d-none");
         });
         
         window.addEventListener("load", function () {
@@ -962,7 +963,8 @@ module.exports = {
                             if (data.error) {
                                 //show quantity error message
                                 $.spinner().stop();    
-                                $(".qty_error_msg").html(data.message);                
+                                $(".qty_error_msg").html(data.message);
+                                $(".qty_error_msg").removeClass("d-none");            
                             } else {
                                 data.favorite = isFavoriteItem;
                                 handlePostCartAdd(data);
