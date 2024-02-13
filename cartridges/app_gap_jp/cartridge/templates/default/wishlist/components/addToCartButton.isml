@@ -1,4 +1,4 @@
-<span class="wishlist_qty_error_msg d-none"></span>
+<span class="wishlist_qty_error_msg_${item.pid} wishlist_qty_error_msg d-none"></span>
 <div class="add-to-cart-wishlist">
     <input type="hidden" class="add-to-cart-url" value="${URLUtils.url('Cart-AddProduct')}">
     <button class="wl-add-to-cart btn btn-primary"

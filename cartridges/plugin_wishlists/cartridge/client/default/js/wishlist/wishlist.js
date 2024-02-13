@@ -429,8 +429,10 @@ module.exports = {
                         if (data.error) {
                             //show quantity error message
                             $.spinner().stop();
-                            $(".wishlist_qty_error_msg").removeClass("d-none");
-                            $(".wishlist_qty_error_msg").html(data.message);   
+                            if(data.tealiumProduct.id === pid.toString()) {
+                                $(".wishlist_qty_error_msg_" + pid).removeClass("d-none");
+                            }
+                            $(".wishlist_qty_error_msg_" + pid).html(data.message);   
                         } else {
                             handlePostCartAdd(data);
                             $('body').trigger('product:afterAddToCart', data);
