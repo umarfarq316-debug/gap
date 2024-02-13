@@ -672,8 +672,8 @@ server.replace(
                         fields: formErrors.getFormErrors(profileForm)
                     });
                 } else if (status.responseCode == 400) {
-                    formInfo.profileForm.login.newpasswords.newpasswordconfirm.valid = false;
-                    formInfo.profileForm.login.newpasswords.newpasswordconfirm.error = Resource.msg("error.message.pastpasswordused", "forms", null);
+                    formInfo.profileForm.login.newpasswords.newpassword.valid = false;
+                    formInfo.profileForm.login.newpasswords.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
                     res.json({
                         success: false,
                         fields: formErrors.getFormErrors(profileForm)
@@ -867,18 +867,26 @@ server.replace("SaveNewPassword", server.middleware.https, function (req, res, n
             if (status.error) {
                 var contentHelper = require("*/cartridge/scripts/helpers/content");
                 serviceErrorMessage =  status.serviceUnavailable ? contentHelper.getUnavailableServiceErrorMessage() : serviceErrorMessage;
-                redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
+                // redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
+                passwordForm.newpassword.valid = false;
+                passwordForm.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
+                res.json({
+                    success: false,
+                    fields: formErrors.getFormErrors(passwordForm)
+                });
+            } else {
+                res.json({
+                    success: true,
+                    redirectUrl: redirectLink,
+                    serviceErrorMessage: serviceErrorMessage
+                });
             }
 
             // clear reset link hash from privacy cache and clears session form
             _req.session.privacyCache.set("prl", null);
             passwordForm.clear();
 
-            res.json({
-                success: true,
-                redirectUrl: redirectLink,
-                serviceErrorMessage: serviceErrorMessage
-            });
+            
         });
     } else {
         res.json({
