@@ -120,6 +120,7 @@
                                             <isinclude template="product/components/quantity" />
                                         </div>
                                     </div>
+                                    <div class="qtymsg"></div>
 
                                     <!-- Product Availability -->
                                     <div class="availability-message-container">
@@ -226,7 +227,6 @@
                 <div class="row product-details-section">
                     <!-- Product Images Carousel -->
                     <isinclude template="product/components/imageCarousel" />
-
                     <div class="col-12 col-lg-6 product-details-block brPDP">
                         <div class="is-sticky">
                             <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">

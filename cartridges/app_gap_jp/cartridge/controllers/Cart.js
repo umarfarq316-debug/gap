@@ -365,7 +365,10 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     var pidsObj;
     var cid= req.querystring.cgid;
 
-    if (currentBasket) {
+    // Limit max product
+    result = cartHelper.validateProductLimit(req.form.pidsObj, productId, currentBasket, req);
+
+    if (currentBasket && !result.error) {
         Transaction.wrap(function () {
             if (!req.form.pidsObj) {
                 quantity = parseInt(req.form.quantity, 10);
@@ -452,6 +455,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     res.json({
         reportingURL: reportingURL,
         quantityTotal: quantityTotal,
+        pliLimit: result.pliLimit,
         message: result.message,
         cart: cartModel,
         newBonusDiscountLineItem: newBonusDiscountLineItem || {},

@@ -178,6 +178,7 @@ function createProductListItemObject(productListItemObject) {
             name: productListItemObject.product.name,
             minOrderQuantity: productListItemObject.product.minOrderQuantity.value || 1,
             maxOrderQuantity: getMaxOrderQty(productListItemObject),
+            wishListMaxQuantity: !empty(productListItemObject.product.custom.maxLimit) ? productListItemObject.product.custom.maxLimit : preferences.maxOrderQty,
             qty: productListItemObject.quantityValue,
             lastModified: productListItemObject.getLastModified().getTime(),
             creationDate: productListItemObject.getCreationDate().getTime(),

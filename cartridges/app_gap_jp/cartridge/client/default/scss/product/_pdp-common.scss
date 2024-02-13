@@ -522,3 +522,25 @@
         margin-bottom: 4px;
     }
 }
+.availability-qty {
+    flex-direction: initial;
+
+    .qtymsg {
+        position: relative;
+        top: 45px;
+        left: 10px;
+    }
+}
+
+.qty_error_msg {
+    text-align: left;
+    color: #d00000;
+    font-size: 1.4rem;
+    line-height: 2.4rem;
+}
+
+.br-pdp .qty_error_msg {
+    height: 0;
+    position: relative;
+    top: -25px;
+}
