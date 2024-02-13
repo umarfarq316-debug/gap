@@ -87,7 +87,7 @@ function createProductLineItemsObject(allLineItems, view) {
         };
         var newLineItem = ProductFactory.get(params);
         newLineItem.bonusProducts = bonusProducts;
-        newLineItem.minicart_MaxLimit = !empty(item.product.custom.maxLimit) ? item.product.custom.maxLimit : preferences.maxOrderQty;
+        newLineItem.minicart_MaxLimit = !empty(item.product.custom.maxOrderQuantity) ? item.product.custom.maxOrderQuantity : preferences.maxOrderQty;
         if (newLineItem.bonusProductLineItemUUID === 'bonus' || !newLineItem.bonusProductLineItemUUID) {
             lineItems.push(newLineItem);
         }

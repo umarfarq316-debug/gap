@@ -122,7 +122,7 @@ server.append("Show", function (req, res, next) {
     }
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tzaAttributes = tzaAttributes;
-    viewData.max_OrderQuantity = !empty(viewData.product.attributes.maxLimit) ? viewData.product.attributes.maxLimit : storefrontpreferences.maxOrderQty;
+    viewData.max_OrderQuantity = !empty(viewData.product.attributes.maxOrderQuantity) ? viewData.product.attributes.maxOrderQuantity : storefrontpreferences.maxOrderQty;
 
     // Logs the data if the product doesn't have pricebook OR any images to display.
     if (viewData.product.raw.isMaster() === false) {
@@ -212,7 +212,7 @@ server.append("Variation", function (req, res, next) {
         });
     }
 
-    var maxOrder_Quantity = !empty(viewData.product.attributes.maxLimit) ? viewData.product.attributes.maxLimit : storefrontpreferences.maxOrderQty;
+    var maxOrder_Quantity = !empty(viewData.product.attributes.maxOrderQuantity) ? viewData.product.attributes.maxOrderQuantity : storefrontpreferences.maxOrderQty;
     viewData.max_OrderQuantity = maxOrder_Quantity;
     viewData.quantitymsg = Resource.msgf("label.quantity.message", "common", null, maxOrder_Quantity);
 

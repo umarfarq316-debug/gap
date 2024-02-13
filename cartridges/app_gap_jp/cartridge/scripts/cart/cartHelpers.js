@@ -236,7 +236,7 @@ base.validateProductLimit = function (pidsObj, productId, currentBasket, req, ma
                 }
             });
 
-            var pliLimit = productObj.custom.hasOwnProperty('maxLimit') ? productObj.custom.maxLimit : maxQtyAllowedToPurchaseSiteLevel; // eslint-disable-line no-prototype-builtins
+            var pliLimit = productObj.custom.hasOwnProperty('maxOrderQuantity') ? productObj.custom.maxOrderQuantity : maxQtyAllowedToPurchaseSiteLevel; // eslint-disable-line no-prototype-builtins
             var newQuantity;
             if (req.form.quantity) {
                 newQuantity = prodQtyInBasket + parseInt(req.form.quantity, 10);
@@ -261,7 +261,7 @@ base.validateProductLimit = function (pidsObj, productId, currentBasket, req, ma
                         setProdQtyInBasket = lineItem.quantity.value;
                     }
                 });
-                var setPliLimit = setProductObj.custom.hasOwnProperty('maxLimit') ? setProductObj.custom.maxLimit : maxQtyAllowedToPurchaseSiteLevel; // eslint-disable-line no-prototype-builtins
+                var setPliLimit = setProductObj.custom.hasOwnProperty('maxOrderQuantity') ? setProductObj.custom.maxOrderQuantity : maxQtyAllowedToPurchaseSiteLevel; // eslint-disable-line no-prototype-builtins
                 if (setPliLimit && (setProdQtyInBasket + setProdQty) > setPliLimit) {
                     result = {
                         error: true,

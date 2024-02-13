@@ -30,7 +30,7 @@ function getAttributes(product) {
     var waterResistant = productHelpers.getCustomAttribute(product, "gapIncisWaterResistant") ? Resource.msg("product.water.resistant", "product", null) : null;
     var overviewCopy = productHelpers.getCustomAttribute(product, "gapIncOverviewCopy") || null;
     var overviewBullets = productHelpers.getCustomAttribute(product, "gapIncOverviewBullets") || null;
-    var maxLimit = productHelpers.getCustomAttribute(product, "maxLimit") || null;
+    var maxOrderQuantity = productHelpers.getCustomAttribute(product, "maxOrderQuantity") || null;
 
     size.push(FitAndSizeCopy, FitAndSizeBullets);
     itemDetails.push(overviewCopy, overviewBullets, ItemNumber);
@@ -39,7 +39,7 @@ function getAttributes(product) {
     attributes.size = size;
     attributes.itemDetails = itemDetails;
     attributes.materialsAndCare = materialsAndCare;
-    attributes.maxLimit = maxLimit;
+    attributes.maxOrderQuantity = maxOrderQuantity;
 
     return attributes;
 }
