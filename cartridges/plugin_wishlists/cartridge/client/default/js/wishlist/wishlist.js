@@ -426,10 +426,18 @@ module.exports = {
                     method: 'POST',
                     data: form,
                     success: function (data) {
-                        handlePostCartAdd(data);
-                        $('body').trigger('product:afterAddToCart', data);
-                        $.spinner().stop();
-                        base.miniCartReportingUrl(data.reportingURL, data.error);
+                        if (data.error) {
+                            //show quantity error message
+                            $.spinner().stop();
+                            $(".wishlist_qty_error_msg").removeClass("d-none");
+                            $(".wishlist_qty_error_msg").html(data.message);   
+                        } else {
+                            handlePostCartAdd(data);
+                            $('body').trigger('product:afterAddToCart', data);
+                            $(".wishlist_qty_error_msg").addClass("d-none");
+                            $.spinner().stop();
+                            base.miniCartReportingUrl(data.reportingURL, data.error);
+                        }
                     },
                     error: function () {
                         $.spinner().stop();
