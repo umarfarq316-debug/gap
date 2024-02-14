@@ -269,7 +269,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         }
 
     } catch (e) {
-        error = true;
+        error = false;
         var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
 
         if (hasFraudCheckResult) { //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status
