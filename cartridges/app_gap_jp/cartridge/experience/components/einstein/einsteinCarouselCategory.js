@@ -26,6 +26,10 @@ module.exports.render = function (context, modelIn) {
     model.textFontSize = content.textFontSize ? content.textFontSize : null;
     model.textFontColor = content.textFontColor ? content.textFontColor : null;
     model.textFontWeight = content.textFontWeight ? content.textFontWeight : null;
+    model.hideProductName = content.hideProductName ? content.hideProductName : null;
+    model.hidePrice = content.hidePrice ? content.hidePrice : null;
+    model.hideMarketingFlag = content.hideMarketingFlag ? content.hideMarketingFlag : null;
+    model.hideRatings = content.hideRatings ? content.hideRatings : null;
     model.textAlign = content.textAlign ? content.textAlign : null;
     model.textBackGroundColor = content.textBackGroundColor ? content.textBackGroundColor : null;
     model.displayRatings = context.content.displayRatings;
@@ -48,7 +52,7 @@ module.exports.render = function (context, modelIn) {
                         (backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null);
 
     var recommender = content.recommender;
-    model.limit = parseInt(content.count, 10) || 1;
+    model.limit = parseInt(content.count, 30) || 1;
 
     if (recommender) {
         model.recommender = recommender.value;

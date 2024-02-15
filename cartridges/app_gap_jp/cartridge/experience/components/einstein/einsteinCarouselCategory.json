@@ -42,6 +42,30 @@
                     "name": "Text Background Color (Ex: #0000)",
                     "type": "string",
                     "required": false
+                },
+                {
+                    "id": "hideProductName",
+                    "name": "Hide the Product Name (Ex: yes or no)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "hidePrice",
+                    "name": "Hide the Price Text (Ex: yes or no)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "hideMarketingFlag",
+                    "name": "Hide the Marketing Flag (Ex: yes or no)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "hideRatings",
+                    "name": "Hide the Ratings (Ex: yes or no)",
+                    "type": "string",
+                    "required": false
                 }
             ]
         },
@@ -104,7 +128,21 @@
                         "3",
                         "4",
                         "5",
-                        "6"
+                        "6",
+                        "7",
+                        "8",
+                        "9",
+                        "10",
+                        "11",
+                        "12",
+                        "13",
+                        "14",
+                        "15",
+                        "16",
+                        "17",
+                        "18",
+                        "19",
+                        "20"
                     ],
                     "default_value": "1",
                     "required": true

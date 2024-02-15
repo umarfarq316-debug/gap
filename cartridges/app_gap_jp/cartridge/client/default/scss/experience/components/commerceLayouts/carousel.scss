@@ -112,9 +112,8 @@
     }
 
     .carousel-inner {
-        display: flex;
+        display: block;
         width: 100%;
-        flex-wrap: wrap;
 
         @include media-breakpoint-down(lg) {
             width: 90%;
@@ -151,7 +150,7 @@
 
     .slick-arrow.slick-prev,
     .slick-arrow.slick-next {
-        top: calc(50% - 16px);
+        top: 10%;
     }
 }
 
