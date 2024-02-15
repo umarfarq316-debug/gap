@@ -151,6 +151,10 @@
     .slick-arrow.slick-prev,
     .slick-arrow.slick-next {
         top: 10%;
+
+        @include media-breakpoint-down(sm) {
+            top: 25%;
+        }
     }
 }
 
