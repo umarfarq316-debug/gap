@@ -10,7 +10,12 @@
 </isscript>
 
 <div class="container carousel-brand-${pdict.brand}" style="height:fit-content">
-    <div class="experience-einstein-carousel experience-einstein-carouselCategory experience-einstein-carouselProduct einstein-carousel-category
+    <div class="experience-einstein-carousel 
+        displayProduct-${pdict.hidePrice} 
+        displayPrice-${pdict.hidePrice}
+        displayMarketing-${pdict.hideMarketingFlag}
+        displayRatings-${pdict.hideRatings}
+        experience-einstein-carouselCategory experience-einstein-carouselProduct einstein-carousel-category
         <isif condition="${pdict.bgImage !== null}"> einstein-carousel-relative</isif>"
         <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor.value}"</isif>
         >
