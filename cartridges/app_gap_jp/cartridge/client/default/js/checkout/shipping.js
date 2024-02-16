@@ -541,7 +541,7 @@ function shippingFormResponse(defer, data) {
         }
     } else {
         // Populate the Address Summary
-
+        $(".invalid-address-err-message").hide();
         $("body").trigger("checkout:updateCheckoutView", {
             order: data.order,
             customer: data.customer
