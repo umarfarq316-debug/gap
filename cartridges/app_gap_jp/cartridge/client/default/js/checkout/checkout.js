@@ -464,11 +464,14 @@ var address = require("../components/address");
                                     defer.reject();
                                 } else {
                                     $(document).trigger("utag:checkoutError", { errorMessage: data.errorMessage });
-
+                                    if (data.invalidAddressMessage) {
+                                        $(".invalid-address-err-message").show();
+                                    }
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
                                 }
                             } else {
+                                $(".invalid-address-err-message").hide();
                                 var redirect = $("<form>")
                                     .appendTo(document.body)
                                     .attr({
@@ -604,6 +607,7 @@ var address = require("../components/address");
                             method: "GET",
                             success: function (data) {
                                 if (!data.error) {
+                                    $(".invalid-address-err-message").hide();
                                     var selectelement = $(".dynamicaddresslist");
                                     selectelement.empty();
                                     selectelement.append("<option value='new'>お届け先住所を選択</option>");

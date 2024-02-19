@@ -250,6 +250,19 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         return next();
     }
 
+    if (empty(currentBasket.defaultShipment.shippingAddress) || (("stateCode" in currentBasket.defaultShipment.shippingAddress) && empty(currentBasket.defaultShipment.shippingAddress.stateCode))) {
+        res.json({
+            error: true,
+            errorStage: {
+                stage: "shipping",
+                step: "address"
+            },
+            errorMessage: Resource.msg("address.service.invalid.address.error", "address", null),
+            invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null)
+        });
+        return next();
+    }
+
     // Creates a new order.
     var order = COHelpers.createOrder(currentBasket);
     if (!order) {
