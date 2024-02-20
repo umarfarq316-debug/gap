@@ -186,3 +186,9 @@
         }
     }
 }
+
+.einstein-carousel .pd-carousel-indicators {
+    @include media-breakpoint-down(sm) {
+        display: none !important;
+    }
+}
