@@ -112,7 +112,7 @@
     }
 
     .carousel-inner {
-        display: block;
+        display: flex;
         width: 100%;
 
         @include media-breakpoint-down(lg) {
@@ -150,11 +150,7 @@
 
     .slick-arrow.slick-prev,
     .slick-arrow.slick-next {
-        top: 10%;
-
-        @include media-breakpoint-down(sm) {
-            top: 25%;
-        }
+        top: calc(50% - 16px);
     }
 }
 
@@ -184,5 +180,11 @@
         img {
             width: 100%;
         }
+    }
+}
+
+.einstein-carousel .pd-carousel-indicators {
+    @include media-breakpoint-down(sm) {
+        display: none !important;
     }
 }
