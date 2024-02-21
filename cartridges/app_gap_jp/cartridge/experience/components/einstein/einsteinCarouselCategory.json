@@ -162,12 +162,6 @@
             "description": "Configuration for how the carousel will display on phones.",
             "attribute_definitions": [
                 {
-                    "id": "xsCarouselIndicators",
-                    "name": "Display carousel indicators on phones",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
                     "id": "xsCarouselControls",
                     "name": "Display carousel controls on phones",
                     "type": "boolean",
