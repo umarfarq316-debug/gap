@@ -47,7 +47,7 @@ server.replace(
 
         var userName = "";
         var actionUrl = URLUtils.url("Account-Login", "rurl", target);
-        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target).relative().toString();
+        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target, "mlink", "JP_REGISTER_NEW").relative().toString();
         var continueLoginUrl = !empty(reentryRedirectUrls[target]) ? reentryRedirectUrls[target] : "Login-Show";
         var navTabValue = req.querystring.action;
         var profileDeactivated =  req.querystring.profileDeactivated;
