@@ -658,7 +658,7 @@ server.replace(
                 var formInfo = res.getViewData();
                 var status = profileServices.updateUserPassword(result);
 
-                if (status.responseCode == 401) {
+                if (status.error || status.responseCode != 200) {
                     formInfo.profileForm.login.currentpassword.valid = false;
                     formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
                     
@@ -667,13 +667,6 @@ server.replace(
                     delete formInfo.newPasswordConfirm;
                     delete formInfo.profileForm;
 
-                    res.json({
-                        success: false,
-                        fields: formErrors.getFormErrors(profileForm)
-                    });
-                } else if (status.responseCode == 400) {
-                    formInfo.profileForm.login.newpasswords.newpassword.valid = false;
-                    formInfo.profileForm.login.newpasswords.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
                     res.json({
                         success: false,
                         fields: formErrors.getFormErrors(profileForm)
@@ -867,26 +860,18 @@ server.replace("SaveNewPassword", server.middleware.https, function (req, res, n
             if (status.error) {
                 var contentHelper = require("*/cartridge/scripts/helpers/content");
                 serviceErrorMessage =  status.serviceUnavailable ? contentHelper.getUnavailableServiceErrorMessage() : serviceErrorMessage;
-                // redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
-                passwordForm.newpassword.valid = false;
-                passwordForm.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
-                res.json({
-                    success: false,
-                    fields: formErrors.getFormErrors(passwordForm)
-                });
-            } else {
-                res.json({
-                    success: true,
-                    redirectUrl: redirectLink,
-                    serviceErrorMessage: serviceErrorMessage
-                });
+                redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
             }
 
             // clear reset link hash from privacy cache and clears session form
             _req.session.privacyCache.set("prl", null);
             passwordForm.clear();
 
-            
+            res.json({
+                success: true,
+                redirectUrl: redirectLink,
+                serviceErrorMessage: serviceErrorMessage
+            });
         });
     } else {
         res.json({
