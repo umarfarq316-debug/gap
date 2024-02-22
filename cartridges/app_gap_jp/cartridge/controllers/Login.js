@@ -47,7 +47,7 @@ server.replace(
 
         var userName = "";
         var actionUrl = URLUtils.url("Account-Login", "rurl", target);
-        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target).relative().toString();
+        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target, "mlink", "JP_REGISTER_NEW").relative().toString();
         var continueLoginUrl = !empty(reentryRedirectUrls[target]) ? reentryRedirectUrls[target] : "Login-Show";
         var navTabValue = req.querystring.action;
         var profileDeactivated =  req.querystring.profileDeactivated;
@@ -206,7 +206,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     try {
         // final OAuth call, this internally calls the token and profile API to get the access token and customer profile.
         var finalizeOAuthLoginResult = AuthHelper.finalizeOAuthLogin(oauthProvider);
-        var enableTealiumToken = preferenceHelper.getValue("enableTealiumToken");
+        var enableDNSSConentObject = preferenceHelper.getValue("enableDNSSConentObject");
         var ConsentDataObj = {};
         if (finalizeOAuthLoginResult) {
             userInfo = finalizeOAuthLoginResult.userInfoResponse.userInfo;
@@ -214,7 +214,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
             externalProfile = userInfo ? JSONHelper.parse(userInfo) : {};
             userID = externalProfile.id || externalProfile.externalCustomerId;
 
-            if (enableTealiumToken) {
+            if (enableDNSSConentObject) {
                 var timestamp = Math.round(new Date().getTime()/1000);
                 // jwt data
                 var header = {"alg": "RS256", "typ": "JWT"};

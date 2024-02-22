@@ -515,6 +515,9 @@ function shippingFormResponse(defer, data) {
 
     // highlight fields with errors
     if (data.error) {
+        if (data.invalidAddressMessage) {
+            $(".invalid-address-err-message").show();
+        }
         if (data.fieldErrors.length) {
             data.fieldErrors.forEach(function (error) {
                 if (Object.keys(error).length) {
@@ -538,7 +541,7 @@ function shippingFormResponse(defer, data) {
         }
     } else {
         // Populate the Address Summary
-
+        $(".invalid-address-err-message").hide();
         $("body").trigger("checkout:updateCheckoutView", {
             order: data.order,
             customer: data.customer

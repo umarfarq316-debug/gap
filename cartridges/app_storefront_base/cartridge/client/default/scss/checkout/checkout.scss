@@ -337,3 +337,13 @@ span.ship-to-city-st-zip {
 .multi-ship-address-actions .btn-save-multi-ship {
     margin-left: 10px;
 }
+
+.invalid-address-err-message {
+    display: none;
+    color: #d00000;
+    padding-bottom: 10px;
+    &.msg2 {
+        padding-left: 45px;
+        margin-top: 10px;
+    }
+}

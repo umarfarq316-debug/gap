@@ -41,7 +41,7 @@ DateOfBirthSelector.prototype.renderYears = function () {
     var year = this.maxYear;
     var yearOptions = ["<option value='" + this.yearSelect.data("label") + "'>" + this.yearSelect.data("label") + "</option>"];
     while (year >= this.minYear) {
-        yearOptions.push("<option value='" + year + "' " + (year === this.selectedYear ? "selected" : "") + ">" + year + "</option>");
+        yearOptions.push("<option value='" + year + "' >" + year + "</option>");
         year--;
     }
 
@@ -58,7 +58,7 @@ DateOfBirthSelector.prototype.renderMonths = function () {
 
     for (var i = 1; i <= this.maxMonth; i++) {
         var mm = i < 10 ? "0" + i : i;
-        monthOptions.push("<option value='" + mm + "'" + (i === Number(this.selectedMonth) ? "selected" : "") + ">" + mm + "</option>");
+        monthOptions.push("<option value='" + mm + "'>" + mm + "</option>");
     }
 
     this.monthSelect.append(monthOptions.join(""));
@@ -77,7 +77,7 @@ DateOfBirthSelector.prototype.renderDays = function () {
     if (!isNaN(monthSelected)) {
         for (var i = 1; i <= this.maxDays; i++) {
             var dd = i < 10 ? "0" + i : i;
-            dayOptions.push("<option value='" + dd + "'" + (i === Number(this.selectedDay) ? "selected" : "") + ">" + dd + "</option>");
+            dayOptions.push("<option value='" + dd + "'>" + dd + "</option>");
         }
     }
 
@@ -86,16 +86,19 @@ DateOfBirthSelector.prototype.renderDays = function () {
 };
 
 DateOfBirthSelector.prototype.setDateOfBirth = function () {
-    var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");
-
+    var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");  
     $errorContainer.empty();
-    this.selectedDateOfBirth.removeClass("is-invalid");
 
-    if (isNaN(this.selectedYear) || isNaN(this.selectedMonth) || isNaN(this.selectedDay)) {
-        this.selectedDateOfBirth.addClass("is-invalid");
-        $errorContainer.text(this.selectedDateOfBirth.data("missing-error"));
-        return;
-    }
+    this.selectedDateOfBirth.removeClass("is-invalid");
+ 
+    this.selectedDateOfBirth.on("change blur", function () {
+        if (isNaN(this.selectedYear) || isNaN(this.selectedMonth) || isNaN(this.selectedDay)) {
+            this.selectedDateOfBirth.addClass("is-invalid");
+            $errorContainer.text(this.selectedDateOfBirth.data("missing-error"));
+            return;
+        }
+    });
+
     this.selectedDateOfBirth.val(this.selectedYear + "-" + this.selectedMonth + "-" + this.selectedDay);
 };
 

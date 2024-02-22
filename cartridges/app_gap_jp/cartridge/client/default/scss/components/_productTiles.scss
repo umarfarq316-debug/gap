@@ -243,3 +243,31 @@
         display: flex;
     }
 }
+.experience-einstein-carousel {
+    .slick-track {
+        margin: 0px 10px;
+    }
+}
+.experience-einstein-carousel.displayProduct-yes {
+    .tile-body .pdp-link {
+        display: none !important;
+    }
+}
+
+.experience-einstein-carousel.displayPrice-yes {
+    .tile-body .price {
+        display: none !important;
+    }
+}
+
+.experience-einstein-carousel.displayMarketing-yes {
+    .tile-body .marketing-flags {
+        display: none !important;
+    }
+}
+
+.experience-einstein-carousel.displayRatings-yes {
+    .tile-body .tile-body-footer .ratings {
+        display: none !important;
+    }
+}

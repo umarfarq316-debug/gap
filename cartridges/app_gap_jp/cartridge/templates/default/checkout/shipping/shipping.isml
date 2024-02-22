@@ -31,12 +31,15 @@
 
             <isinclude template="checkout/shipping/shipmentCard" />
         </div>
-
+        <div class="invalid-address-err-message msg2">
+            ${Resource.msg("address.service.invalid.address.error","address",null)}
+        </div>
         <div class="col-12 next-step-button-shipping next-step-button d-none">
             <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" ${(pdict.order.usingMultiShipping || shipmentLoopState) || (pdict.customer.addresses && pdict.customer.addresses.length > 0)|| pdict.addressList.length != 0 ? '' : 'disabled'}>
                 <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
             </button>
         </div>
+        
         <div class="col-12 js-address-validate validate-shipping-address">
             <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping"
                 data-href="${URLUtils.url("Address-Validate", "formType", "SHIPPING")}"
