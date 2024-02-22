@@ -130,7 +130,7 @@
                 placeholder="${shippingAddress && shippingAddress.city ? shippingAddress.city : Resource.msg('field.shipping.address.city','address',null)}" <isprint value="${addressFields.city.attributes}" encoding="off"/>
                 autocomplete="shipping address-level2"
                 data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
             <label class="form-control-label" for="shippingAddressCity${lineItem ? lineItem.UUID : 'default'}">
                 ${Resource.msg('field.shipping.address.city','address',null)}
             </label>
