@@ -116,13 +116,18 @@
                     </div>
                 </div>
                 <div class="card payment-summary order-review-step card-summary">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <h2 class="card-header-custom email-title">
-                            <span class="checkout-step-mark">
-                                ${Resource.msg('checkout.review.mark', 'checkout', null)}
-                            </span>
-                            <isprint value="${Resource.msg("order.review.label", "checkout", null)}" />
-                        </h2>
+                    <div class="card-header">
+                        <div class=" d-flex align-items-center justify-content-between">
+                            <h2 class="card-header-custom email-title">
+                                <span class="checkout-step-mark">
+                                    ${Resource.msg('checkout.review.mark', 'checkout', null)}
+                                </span>
+                                <isprint value="${Resource.msg("order.review.label", "checkout", null)}" />
+                            </h2>
+                        </div>
+                        <div class="alert alert-danger error-message mb-0 pb-0 pt-2" role="alert">
+                            <p class="error-message-text  mb-0"></p>
+                        </div>
                     </div>
                     <div class="card-body email-card pb-0">
                         <div class="d-lg-none">
@@ -177,9 +182,6 @@
                 <!-- Checkout Workflow Buttons -->
                 <!----------------------------------------------------------------------------------->
                 <div class="next-step-button next-step-button-payment next-step-second">
-                    <div class="alert alert-danger error-message" role="alert">
-                        <p class="error-message-text"></p>
-                    </div>
 
                     <div class="alert alert-danger service-error-message d-none" role="alert">
                         <p>
