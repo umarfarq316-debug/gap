@@ -661,7 +661,7 @@ server.replace(
                 if (status.error || status.responseCode != 200) {
                     formInfo.profileForm.login.currentpassword.valid = false;
                     formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
-
+                    
                     delete formInfo.currentPassword;
                     delete formInfo.newPassword;
                     delete formInfo.newPasswordConfirm;

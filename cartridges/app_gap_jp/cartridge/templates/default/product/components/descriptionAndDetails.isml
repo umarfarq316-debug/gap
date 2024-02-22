@@ -130,15 +130,15 @@
                 </div>
             </div>
 
-            <div id="pane-size" class="tab-pane fade show" role="tabpanel" aria-labelledby="size-tab">
+            <div id="pane-size" class="tab-pane fade show active" role="tabpanel" aria-labelledby="size-tab">
                 <div class="card-header" role="tab" id="heading-size">
                     <h5 class="mb-0">
-                        <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="false" aria-controls="collapse-size" class="tablinks mobile-collapsible">
+                        <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="true" aria-controls="collapse-size" class="tablinks mobile-collapsible">
                             <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
                         </a>
                     </h5>
                 </div>
-                <div id="collapse-size" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
+                <div id="collapse-size" class="collapse collapse-content show" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
                     <ul>
                         <isloop items="${attributes.size}" var="size" status="loopstatus">
                             <isif condition="${size != null && typeof(size) == "object"}">
@@ -230,15 +230,15 @@
         </div>
     </div>
 
-    <div id="pane-size" class="tab-pane fade show" role="tabpanel" aria-labelledby="size-tab">
+    <div id="pane-size" class="tab-pane fade show active" role="tabpanel" aria-labelledby="size-tab">
         <div class="card-header" role="tab" id="heading-size">
             <h5 class="mb-0">
-                <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="false" aria-controls="collapse-size" class="tablinks mobile-collapsible">
+                <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="true" aria-controls="collapse-size" class="tablinks mobile-collapsible">
                     <isprint value="${Resource.msg('label.item.fit', 'product', null)}" />
                 </a>
             </h5>
         </div>
-        <div id="collapse-size" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
+        <div id="collapse-size" class="collapse show collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-size">
             <ul>
                 <isloop items="${attributes.size}" var="size" status="loopstatus">
                     <isif condition="${size != null && typeof(size) == "object"}">

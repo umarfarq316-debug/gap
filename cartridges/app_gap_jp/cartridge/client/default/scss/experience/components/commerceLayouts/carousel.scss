@@ -114,7 +114,6 @@
     .carousel-inner {
         display: flex;
         width: 100%;
-        flex-wrap: wrap;
 
         @include media-breakpoint-down(lg) {
             width: 90%;
@@ -181,5 +180,11 @@
         img {
             width: 100%;
         }
+    }
+}
+
+.einstein-carousel .pd-carousel-indicators {
+    @include media-breakpoint-down(sm) {
+        display: none !important;
     }
 }
