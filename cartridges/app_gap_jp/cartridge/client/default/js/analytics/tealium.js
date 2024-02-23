@@ -209,22 +209,6 @@ module.exports = {
                         utagData.product_category = newProductCategory;
                         utagData.product_category_id = newCategoryIDs;
                     }
-                } else if(utagData.page_type == "Home"){
-                    window.utag.link({
-                        business_unit_id: utagData.business_unit_id,
-                        channel: utagData.channel,
-                        country_code: utagData.country_code,
-                        currency_code: utagData.currency_code,
-                        entry_brand: utagData.entry_brand,
-                        event_name: utagData.tealium_event,
-                        locale: utagData.locale,
-                        page_name: utagData.page_name,
-                        page_type: utagData.page_type,
-                        session_id: utagData.session_id,
-                        unknown_shopper_id: utagData.unknown_shopper_id,
-                        user_id: utagData.user_id,
-                        sfcc: utagData.sfcc
-                    });
                 }
 
                 window.utag.view(utagData);
