@@ -18,5 +18,9 @@
     {
         "id": "fr_FR",
         "currencyCode": "EUR"
+    },
+    {
+        "id": "ja_JP",
+        "currencyCode": "JPY"
     }
 ]
