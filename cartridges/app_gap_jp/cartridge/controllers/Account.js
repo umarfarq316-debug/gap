@@ -660,7 +660,7 @@ server.replace(
 
                 if (status.responseCode == 401) {
                     var errObj = JSON.parse(status.error.message);
-                    if (errObj.userMessage == "Old Password is not correct.") {
+                    if (errObj.errorCode == "9") {
                         formInfo.profileForm.login.currentpassword.valid = false;
                         formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
                         res.json({
@@ -668,8 +668,8 @@ server.replace(
                             fields: formErrors.getFormErrors(profileForm)
                         });
                     } else {
-                        formInfo.profileForm.login.newpasswords.newPasswordConfirm.valid = false;
-                        formInfo.profileForm.login.newpasswords.newPasswordConfirm.error = Resource.msg("error.message.servererror", "forms", null);
+                        formInfo.profileForm.login.newpasswords.newpasswordconfirm.valid = false;
+                        formInfo.profileForm.login.newpasswords.newpasswordconfirm.error = Resource.msg("error.message.servererror", "forms", null);
                         res.json({
                             success: false,
                             fields: formErrors.getFormErrors(profileForm)
@@ -682,22 +682,13 @@ server.replace(
                     delete formInfo.newPasswordConfirm;
                     delete formInfo.profileForm;
                 } else if (status.responseCode == 400) {
-                    var errObj1 = JSON.parse(status.error.message);
-                    if (errObj1.userMessage == "REQUEST_FAILED, The provided new password cannot be the same as the current password or any password in the user's password history") {
-                        formInfo.profileForm.login.newpasswords.newpassword.valid = false;
-                        formInfo.profileForm.login.newpasswords.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
-                        res.json({
-                            success: false,
-                            fields: formErrors.getFormErrors(profileForm)
-                        });
-                    } else {
-                        formInfo.profileForm.login.newpasswords.newPasswordConfirm.valid = false;
-                        formInfo.profileForm.login.newpasswords.newPasswordConfirm.error = Resource.msg("error.message.servererror", "forms", null);
-                        res.json({
-                            success: false,
-                            fields: formErrors.getFormErrors(profileForm)
-                        });
-                    }
+                    formInfo.profileForm.login.newpasswords.newpassword.valid = false;
+                    formInfo.profileForm.login.newpasswords.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
+                    res.json({
+                        success: false,
+                        fields: formErrors.getFormErrors(profileForm)
+                    });
+                    
                     
                 } else {
                     delete formInfo.currentPassword;
