@@ -130,7 +130,7 @@
                         placeholder="${pdict.addressForm.city.label}"
                         autocomplete="locality"
                         data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
                     <label class="form-control-label" for="city">
                         <isprint value="${pdict.addressForm.city.label}" encoding="off" />
                     </label>
