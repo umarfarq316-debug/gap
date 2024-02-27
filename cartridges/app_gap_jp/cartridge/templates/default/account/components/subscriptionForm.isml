@@ -97,7 +97,7 @@
                     placeholder="${Resource.msg('field.shipping.address.city','address',null)} <isif condition="${!!pdict.registrationForm.customer.address.city.mandatory === true}">${Resource.msg('placeholdertext.form.register.required','forms',null)}</isif>"
                     autocomplete="shipping address-level2"
                     data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                    data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
                 <label class="form-control-label" for="customerAddressCity${'default'}">
                     ${Resource.msg('field.shipping.address.city','address',null)}
                 </label>
