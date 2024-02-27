@@ -298,7 +298,6 @@ function submitOrder(order) {
     } catch (error) {
         Logger.error(error.message + " : " + error.stack);
     }
-    return OMSPlaceOrderResult;
 }
 
 /**
@@ -347,7 +346,7 @@ function placeOrder(order, fraudDetectionStatus) {
         }
 
         // submit order to Order Management System
-        var result = submitOrder(order);
+        submitOrder(order);
     }
 
     return result;

@@ -41,10 +41,7 @@ function exportOrders(params) {
         while (orderIterator.hasNext() && count < orderProcessLimit) {
             order = orderIterator.next();
             if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
-                var exportResult = processOrdersForExport(order);
-                if (exportResult.error) {
-                    return new Status(Status.ERROR);
-                }
+                processOrdersForExport(order);
                 count++;
                 if (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED) {
                     successExportCount = successExportCount + 1;
@@ -69,11 +66,10 @@ function processOrdersForExport(order) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 
     try {
-        var result = COHelpers.submitOrder(order);
+        COHelpers.submitOrder(order);
     } catch (error) {
         Logger.error("exportOrdersToOms.js - Error while exporting order - {0}, Error {1} ", order.getOrderNo(), error.toString());
     }
-    return result;
 }
 
 module.exports = {exportOrders: exportOrders};
