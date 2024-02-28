@@ -202,5 +202,21 @@ body {
 
     &.alert-danger {
         color: $dark-red;
+        a {
+            color: $dark-red;
+        }
     }
+}
+
+.checkout-container {
+    .alert {
+        &.alert-danger {
+            a {
+                color: $dark-red !important;
+            }
+        }
+    } 
+}
+.payment-error-message-text a{
+    color: $dark-red !important;
 }
