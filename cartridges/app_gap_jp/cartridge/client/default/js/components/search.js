@@ -244,6 +244,10 @@ module.exports = function () {
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
+    $('#contact-topic, #expirationMonth, #expirationYear').focus(function() {
+        $(this).find('option:first').hide();
+    });
+
     $("body").on("click", function (e) {
         // hide default suggestions on click outside the search div
         if ($(e.target).is("form[name=\"simpleSearch\"]")
