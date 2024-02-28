@@ -43,7 +43,7 @@ function exportOrders(params) {
             if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
                 var exportResult = processOrdersForExport(order);
                 if (exportResult.error) {
-                    return new Status(Status.ERROR);
+                    Logger.error("exportOrdersToOms.js - Error while exporting order - {0}, Error {1} ", order.getOrderNo(), exportResult.error ? exportResult.error.message : "");
                 }
                 count++;
                 if (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED) {
