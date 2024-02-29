@@ -307,36 +307,6 @@ input[type=radio]:checked + label::before {
     color: #ccc;
 }
 .form-group {
-    .birthday-selector {
-        color: #ccc !important;
-    }
-    .birthday-selector.efo_valid {
-        color: black !important;
-    }
-    .month-selector {
-        color: #ccc !important;
-    }
-    .month-selector.efo_valid {
-        color: black !important;
-    }
-    .date-selector {
-        color: #ccc !important;
-    }
-    .date-selector.efo_valid {
-        color: black !important;
-    }
-    .year-selector {
-        color: #ccc !important;
-    }
-    .year-selector.efo_valid {
-        color: black !important;
-    }
-    .month-selector {
-        color: #ccc !important;
-    }
-    .month-selector.efo_valid {
-        color: black !important;
-    }
     #customerdefault ~ label {
         color: #ccc;
     }
