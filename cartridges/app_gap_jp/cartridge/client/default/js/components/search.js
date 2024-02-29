@@ -244,7 +244,7 @@ module.exports = function () {
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
-    $('#contact-topic, #expirationMonth, #expirationYear').focus(function() {
+    $('#contact-topic, #expirationMonth, #expirationYear, #customerdefault, #birthyear, #birthmonth, #birthdate').focus(function() {
         $(this).find('option:first').hide();
     });
 
