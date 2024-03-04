@@ -134,7 +134,7 @@
                 placeholder="${Resource.msg('field.billing.address.city','address',null)}"
                 autocomplete="billing address-level2"
                 data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}"
-                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}">
+                data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}">
             <label class="form-control-label" for="billingAddressCity">${Resource.msg('field.billing.address.city','address',null)}</label>
             <div class="invalid-feedback"></div>
         </div>
