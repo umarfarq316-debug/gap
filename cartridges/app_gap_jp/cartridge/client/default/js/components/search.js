@@ -244,7 +244,7 @@ module.exports = function () {
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
-    $('#contact-topic, #shippingStatedefault, #billingState, #expirationMonth, #expirationYear, #customerdefault, #birthyear, #birthmonth, #birthdate').focus(function() {
+    $('#contact-topic, #state, #shippingStatedefault, #billingState, #expirationMonth, #expirationYear, #customerdefault, #birthyear, #birthmonth, #birthdate').focus(function() {
         $(this).find('option:first').hide();
     });
 
