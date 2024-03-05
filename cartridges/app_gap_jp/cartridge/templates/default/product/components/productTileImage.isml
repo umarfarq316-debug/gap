@@ -10,7 +10,14 @@
     </a>
     <iselse>
         <a class="br-img" href="${pdict.urls.product}">
-        <img class="${'tile-image'}" src="${ImageWithParams}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
+        <ispicture
+            p_img_class="${'tile-image'}"
+            p_src="${product.images ? product.images['hi-res'][0].url : ''}"
+            p_img_type="${'productTile'}"
+            p_alt="${product.productName}"
+            p_title="${product.images ? product.images['hi-res'][0].title : ''}"
+            p_alt_img="${product.images ? product.images['hi-res'][1].url : ''}"
+        />
     </a>
     </isif>
     
