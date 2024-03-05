@@ -188,6 +188,9 @@
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
                         </p>
                     </div>
+                    <div class="alert alert-danger error-message technical-error" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
                     <button class="btn btn-primary btn-block submitpaymentvalidate w-100" type="submit" name="submit">
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
