@@ -718,6 +718,7 @@ var address = require("../components/address");
                                 $('#expirationMonth').val($('#expirationMonth option:first').val());
                                 $('#expirationYear').val($('#expirationYear option:first').val());
                             }
+                            $(document).trigger("utag:checkoutError", { errorMessage: data.errorMessage});
                         }
                     }
                 });
