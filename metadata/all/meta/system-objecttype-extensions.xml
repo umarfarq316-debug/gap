@@ -3869,18 +3869,6 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="maxOrderQuantity">
-                <display-name xml:lang="x-default">maxOrderQuantity</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <site-specific-flag>false</site-specific-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="productPageMaxQuantity">
                 <display-name xml:lang="x-default">productPageMaxQuantity</display-name>
                 <type>string</type>
