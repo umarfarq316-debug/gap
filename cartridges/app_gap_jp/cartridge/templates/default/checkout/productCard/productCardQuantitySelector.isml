@@ -1,6 +1,6 @@
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form">
-    <isset name="maxQuantity" value="${lineItem.minicart_MaxLimit}"  scope="page"/>
+    <isset name="maxQuantity" value="${lineItem.minicart_MaximumLimit}"  scope="page"/>
     <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
     <select class="form-control quantity custom-select"
         data-uuid="${lineItem.UUID}"

@@ -212,9 +212,10 @@ server.append("Variation", function (req, res, next) {
         });
     }
 
-    var maxOrder_Quantity = !empty(viewData.product.attributes.maxOrderQuantity) ? viewData.product.attributes.maxOrderQuantity : storefrontpreferences.maxOrderQty;
+    var maxOrder_Quantity = !empty(viewData.product.attributes.productPageMaxQuantity) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
+    var maximumOrder_Quantity = !empty(viewData.product.attributes.maxOrderQuantity) ? viewData.product.attributes.maxOrderQuantity : "";
     viewData.max_OrderQuantity = maxOrder_Quantity;
-    viewData.quantitymsg = Resource.msgf("label.quantity.message", "common", null, maxOrder_Quantity);
+    viewData.quantitymsg = maximumOrder_Quantity ? Resource.msgf("label.quantity.message", "common", null, maximumOrder_Quantity) : "";
 
     var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
     var marketingFlagsTemplate = "product/components/marketingFlags";

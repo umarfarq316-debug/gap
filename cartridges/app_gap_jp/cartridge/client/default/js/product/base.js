@@ -443,7 +443,9 @@ function handleVariantResponse(response, $productContainer) {
 
     // Update marketing flags
     $(".pdp-flag").empty().html(response.product.marketingFlagsHtml);
-    $(".qtymsg").html(response.quantitymsg);
+    if (response.quantitymsg) {
+        $(".qtymsg").html(response.quantitymsg);
+    }
 }
 
 /**

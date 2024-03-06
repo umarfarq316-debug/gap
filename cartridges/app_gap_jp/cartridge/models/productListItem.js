@@ -178,7 +178,7 @@ function createProductListItemObject(productListItemObject) {
             name: productListItemObject.product.name,
             minOrderQuantity: productListItemObject.product.minOrderQuantity.value || 1,
             maxOrderQuantity: getMaxOrderQty(productListItemObject),
-            wishListMaxQuantity: !empty(productListItemObject.product.custom.maxOrderQuantity) ? productListItemObject.product.custom.maxOrderQuantity : preferences.maxOrderQty,
+            wishListMaxQuantity: !empty(productListItemObject.product.custom.productPageMaxQuantity) ? productListItemObject.product.custom.productPageMaxQuantity : preferences.maxOrderQty,
             qty: productListItemObject.quantityValue,
             lastModified: productListItemObject.getLastModified().getTime(),
             creationDate: productListItemObject.getCreationDate().getTime(),
