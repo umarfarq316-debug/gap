@@ -10,6 +10,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var Logger = require("dw/system/Logger");
+var storefrontpreferences = require("*/cartridge/config/preferences.js");
 
 server.extend(module.superModule);
 
@@ -121,6 +122,7 @@ server.append("Show", function (req, res, next) {
     }
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tzaAttributes = tzaAttributes;
+    viewData.max_OrderQuantity = !empty(viewData.product.attributes.maxOrderQuantity) ? viewData.product.attributes.maxOrderQuantity : storefrontpreferences.maxOrderQty;
 
     // Logs the data if the product doesn't have pricebook OR any images to display.
     if (viewData.product.raw.isMaster() === false) {
@@ -191,6 +193,7 @@ server.append("Variation", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var carouselObjects = productHelper.getCarouselObject(req);
+    var Resource = require("dw/web/Resource");
 
     var viewData = res.getViewData();
     var wishListProdUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
@@ -208,6 +211,11 @@ server.append("Variation", function (req, res, next) {
             }
         });
     }
+
+    var maxOrder_Quantity = !empty(viewData.product.attributes.productPageMaxQuantity) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
+    var maximumOrder_Quantity = !empty(viewData.product.attributes.maxOrderQuantity) ? viewData.product.attributes.maxOrderQuantity : "";
+    viewData.max_OrderQuantity = maxOrder_Quantity;
+    viewData.quantitymsg = maximumOrder_Quantity ? Resource.msgf("label.quantity.message", "common", null, maximumOrder_Quantity) : "";
 
     var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
     var marketingFlagsTemplate = "product/components/marketingFlags";

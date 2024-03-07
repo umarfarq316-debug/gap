@@ -443,6 +443,9 @@ function handleVariantResponse(response, $productContainer) {
 
     // Update marketing flags
     $(".pdp-flag").empty().html(response.product.marketingFlagsHtml);
+    if (response.quantitymsg) {
+        $(".qtymsg").html(response.quantitymsg);
+    }
 }
 
 /**
@@ -459,12 +462,14 @@ function handleVariantResponse(response, $productContainer) {
  * @param {UpdatedQuantity[]} quantities -
  * @param {jQuery} $productContainer - DOM container for a given product
  */
-function updateQuantities(quantities, $productContainer) {
+function updateQuantities(maxLimit, quantities, $productContainer) {
     if ($productContainer.parent(".bonus-product-item").length <= 0) {
         var optionsHtml = quantities.map(function (quantity) {
-            var selected = quantity.selected ? " selected " : "";
-            return "<option value=\"" + quantity.value + "\"  data-url=\"" + quantity.url + "\"" +
-                selected + ">" + quantity.value + "</option>";
+            if(quantity.value <= maxLimit) {
+                var selected = quantity.selected ? " selected " : "";
+                return "<option value=\"" + quantity.value + "\"  data-url=\"" + quantity.url + "\"" +
+                    selected + ">" + quantity.value + "</option>";
+            }
         }).join("");
         getQuantitySelector($productContainer).empty().html(optionsHtml);
     }
@@ -526,7 +531,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             success: function (data) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
-                updateQuantities(data.product.quantities, $productContainer);
+                updateQuantities(data.max_OrderQuantity, data.product.quantities, $productContainer);
                 var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
                 updateColorSwatches(colorDetails, $productContainer);
                 var quickViewColorDetails = data.product.selectedColor.displayValue;
@@ -837,7 +842,8 @@ module.exports = {
             if ($(".attributes .attribute").find("button.selected").length == 1) {
                 $(".attr-error-message").hide();
             }
-             
+            
+            $(".qty_error_msg").addClass("d-none");
         });
         
         window.addEventListener("load", function () {
@@ -956,53 +962,60 @@ module.exports = {
                         method: "POST",
                         data: form,
                         success: function (data) {
-                            data.favorite = isFavoriteItem;
-                            handlePostCartAdd(data);
-                            $("body").trigger("product:afterAddToCart", data);
-                            $.spinner().stop();
-                            miniCartReportingUrl(data.reportingURL);
-
-                            if (isSaveLater) {
-                                $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
-                                $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
-                                $(".js-cart-summary").empty().append(data.cartSummaryHtml);
-                                $(".empty-cart-wrapper").addClass("d-none");
-                                $(".totals").removeClass("d-none");
-
-                                if ($(".card-product-info-wrapper")) {
-                                    $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
-                                    $(".empty-cart-wrapper").addClass("d-none");
-                                }
-
+                            if (data.error) {
+                                //show quantity error message
+                                $.spinner().stop();    
+                                $(".qty_error_msg").html(data.message);
+                                $(".qty_error_msg").removeClass("d-none");            
+                            } else {
+                                data.favorite = isFavoriteItem;
+                                handlePostCartAdd(data);
                                 $("body").trigger("product:afterAddToCart", data);
-                            }
-                            if (data) {
-                                data.prodName ? $(".prod-name").text(data.prodName) : "";
-                                data.prodColor ? $(".prod-color").text(data.prodColor) : "";
-                                data.prodSize ? $(".prod-size").text(data.prodSize) : "";
-                                data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
-                                if ($(".hasRange").val() && $(".swatches-group .swatches-pricing").length) {
-                                    $(".prod-price").html($(".color-block .swatches-group-items .swatch-circle.selected").closest(".swatches-group").find(".swatches-pricing").html());
-                                }                            
-                                else {
-                                    data.prodPrice ? $(".prod-price").html($(".pricing-rating-container .prices").html()) : "";
+                                $.spinner().stop();
+                                miniCartReportingUrl(data.reportingURL);
+    
+                                if (isSaveLater) {
+                                    $(".save-for-later-wrapper").empty().append(data.saveLaterHtml);
+                                    $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                                    $(".js-cart-summary").empty().append(data.cartSummaryHtml);
+                                    $(".empty-cart-wrapper").addClass("d-none");
+                                    $(".totals").removeClass("d-none");
+    
+                                    if ($(".card-product-info-wrapper")) {
+                                        $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
+                                        $(".empty-cart-wrapper").addClass("d-none");
+                                    }
+    
+                                    $("body").trigger("product:afterAddToCart", data);
                                 }
-                                if ($(".hasRange").val() && $(".swatches-group .swatches-pricing").length && $(".color-block").length == 0) {
-                                    $(".prod-price").html($(".swatches-group-items .swatch-circle.selected").closest(".swatches-group").find(".swatches-pricing").html());
-                                } else if ($(".pricing-rating-container").length == 0) {
-                                    data.prodPrice ? $(".prod-price").html($(".prices .price").html()) : "";
-                                }	
-                                data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
-                                data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";
-                                data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
-                                data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";                        
-                                if (data.prodListPrice) {
-                                    $(".prod-details .price").addClass("sale-price");
+                                if (data) {
+                                    data.prodName ? $(".prod-name").text(data.prodName) : "";
+                                    data.prodColor ? $(".prod-color").text(data.prodColor) : "";
+                                    data.prodSize ? $(".prod-size").text(data.prodSize) : "";
+                                    data.prodQty ? $(".prod-quantity").text(data.prodQty) : "";
+                                    if ($(".hasRange").val() && $(".swatches-group .swatches-pricing").length) {
+                                        $(".prod-price").html($(".color-block .swatches-group-items .swatch-circle.selected").closest(".swatches-group").find(".swatches-pricing").html());
+                                    }                            
+                                    else {
+                                        data.prodPrice ? $(".prod-price").html($(".pricing-rating-container .prices").html()) : "";
+                                    }
+                                    if ($(".hasRange").val() && $(".swatches-group .swatches-pricing").length && $(".color-block").length == 0) {
+                                        $(".prod-price").html($(".swatches-group-items .swatch-circle.selected").closest(".swatches-group").find(".swatches-pricing").html());
+                                    } else if ($(".pricing-rating-container").length == 0) {
+                                        data.prodPrice ? $(".prod-price").html($(".prices .price").html()) : "";
+                                    }	
+                                    data.prodListPrice ? $(".prod-listPrice").text(data.prodListPrice) : "";
+                                    data.cart.totals ? $(".prod-prodGrandTotal").text(data.cart.totals.grandTotal) : "";
+                                    data.imageUrl ? $(".prod-url").attr("src", data.imageUrl) : "";
+                                    data.quantityTotal ? $(".prod-quantityTotal").text(data.quantityTotal) : "";                        
+                                    if (data.prodListPrice) {
+                                        $(".prod-details .price").addClass("sale-price");
+                                    }
                                 }
+                                
+                                $(".add-to-cart-modal").trigger("click");
+                                $(".add-to-cart-modal-container").appendTo("body");
                             }
-                            
-                            $(".add-to-cart-modal").trigger("click");
-                            $(".add-to-cart-modal-container").appendTo("body");
                         },
                         error: function (data) {
                             $.spinner().stop();
