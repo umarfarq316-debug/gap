@@ -284,3 +284,44 @@ input[type=radio]:checked + label::before {
     box-shadow: inset 0  rem-calc(-1 3) $prussian-blue, inset 0 0  rem-calc(1) $prussian-blue, inset 0 0 0  rem-calc(4) $prussian-blue;
     border: rem-calc(1) solid $prussian-blue;
 }
+
+#shippingStatedefault ~ label {
+    color: #ccc;
+}
+#checkout-main .row .form-group .custom-select ~ .form-control-label::after {
+    color: #ccc !important;
+}
+#billingState ~ label {
+    color: #ccc;
+}
+#expirationMonth ~ label {
+    color: #ccc;
+}
+#expirationYear ~ label {
+    color: #ccc;
+}
+.card-body.email-card.cc-card .form-group .custom-select ~ .form-control-label::after {
+    color: #ccc !important;
+}
+#state ~ label {
+    color: #ccc;
+}
+.form-group {
+    #customerdefault ~ label {
+        color: #ccc;
+    }
+}
+.billing-address .form-control.custom-select.svg-bg-icon-arrow-down {
+    color: #ccc !important;
+}
+.billing-address .form-control.custom-select.svg-bg-icon-arrow-down.efo_valid {
+    color: black !important;
+}
+.email-card {
+    .billingState.custom-select.svg-bg-icon-arrow-down.addressSelector {
+        color: black !important;
+    }
+    .billing-address .form-control.custom-select.svg-bg-icon-arrow-down ~ label {
+        color: #ccc !important;
+    }
+}

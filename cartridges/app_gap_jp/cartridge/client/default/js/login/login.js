@@ -122,6 +122,15 @@ module.exports = {
     },
 
     resetPassword: function () {
+        $('#birthyear').focus(function() {
+            $(this).find('option:first').hide();
+        }); 
+        $('#birthmonth').focus(function() {
+            $(this).find('option:first').hide();
+        });
+        $('#birthdate').focus(function() {
+            $(this).find('option:first').hide();
+        });
         $(".reset-password-form").submit(function (e) {
             var form = $(this);
             e.preventDefault();

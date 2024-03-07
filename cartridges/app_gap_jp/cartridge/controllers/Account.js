@@ -658,19 +658,38 @@ server.replace(
                 var formInfo = res.getViewData();
                 var status = profileServices.updateUserPassword(result);
 
-                if (status.error || status.responseCode != 200) {
-                    formInfo.profileForm.login.currentpassword.valid = false;
-                    formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
+                if (status.responseCode == 401) {
+                    var errObj = JSON.parse(status.error.message);
+                    if (errObj.errorCode == "9") {
+                        formInfo.profileForm.login.currentpassword.valid = false;
+                        formInfo.profileForm.login.currentpassword.error = Resource.msg("error.message.currentpasswordnomatch", "forms", null);
+                        res.json({
+                            success: false,
+                            fields: formErrors.getFormErrors(profileForm)
+                        });
+                    } else {
+                        formInfo.profileForm.login.newpasswords.newpasswordconfirm.valid = false;
+                        formInfo.profileForm.login.newpasswords.newpasswordconfirm.error = Resource.msg("error.message.servererror", "forms", null);
+                        res.json({
+                            success: false,
+                            fields: formErrors.getFormErrors(profileForm)
+                        });
+                    }
+                    
                     
                     delete formInfo.currentPassword;
                     delete formInfo.newPassword;
                     delete formInfo.newPasswordConfirm;
                     delete formInfo.profileForm;
-
+                } else if (status.responseCode == 400) {
+                    formInfo.profileForm.login.newpasswords.newpassword.valid = false;
+                    formInfo.profileForm.login.newpasswords.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
                     res.json({
                         success: false,
                         fields: formErrors.getFormErrors(profileForm)
                     });
+                    
+                    
                 } else {
                     delete formInfo.currentPassword;
                     delete formInfo.newPassword;
@@ -860,18 +879,24 @@ server.replace("SaveNewPassword", server.middleware.https, function (req, res, n
             if (status.error) {
                 var contentHelper = require("*/cartridge/scripts/helpers/content");
                 serviceErrorMessage =  status.serviceUnavailable ? contentHelper.getUnavailableServiceErrorMessage() : serviceErrorMessage;
-                redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
+                // redirectLink =  URLUtils.url("Account-DoSetNewPassword", "prl", resetLink).toString();
+                passwordForm.newpassword.valid = false;
+                passwordForm.newpassword.error = Resource.msg("error.message.pastpasswordused", "forms", null);
+                res.json({
+                    success: false,
+                    fields: formErrors.getFormErrors(passwordForm)
+                });
+            } else {
+                res.json({
+                    success: true,
+                    redirectUrl: redirectLink,
+                    serviceErrorMessage: serviceErrorMessage
+                });
             }
 
             // clear reset link hash from privacy cache and clears session form
             _req.session.privacyCache.set("prl", null);
             passwordForm.clear();
-
-            res.json({
-                success: true,
-                redirectUrl: redirectLink,
-                serviceErrorMessage: serviceErrorMessage
-            });
         });
     } else {
         res.json({
