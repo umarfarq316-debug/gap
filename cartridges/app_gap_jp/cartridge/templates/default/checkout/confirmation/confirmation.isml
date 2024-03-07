@@ -52,6 +52,22 @@
                     </div>
                 </div>
 
+                <iscomment> ptje 1805 new content slot created for LINE message </iscomment>
+
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <isif condition="${isLoggedInUser}">
+                        <isslot id="line-message-app-gap-login" context="global" description="LINE message app banner for GAP order confirmation page in Login case" />
+                    <iselse>
+                        <isslot id="line-message-app-gap-guest" context="global" description="LINE message app banner for GAP Order Confirmation Page in guest case" />
+                    </isif>
+                <iselse>
+                    <isif condition="${isLoggedInUser}">
+                        <isslot id="line-message-app-br-login" context="global" description="LINE message app banner for BR order confirmation page in Login case" />
+                    <iselse>
+                        <isslot id="line-message-app-br-guest" context="global" description="LINE message app banner for BR Order Confirmation Page in guest case" />
+                    </isif>
+                </isif>
+
                 <div class="order-summary-blocks">
                     <div class="col left">
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
