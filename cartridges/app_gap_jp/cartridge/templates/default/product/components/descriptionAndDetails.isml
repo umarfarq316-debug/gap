@@ -230,7 +230,7 @@
         </div>
     </div>
 
-    <div id="pane-size" class="tab-pane fade show active" role="tabpanel" aria-labelledby="size-tab">
+    <div id="pane-size" class="tab-pane fade" role="tabpanel" aria-labelledby="size-tab">
         <div class="card-header" role="tab" id="heading-size">
             <h5 class="mb-0">
                 <a data-bs-toggle="collapse" href="#collapse-size" aria-expanded="true" aria-controls="collapse-size" class="tablinks mobile-collapsible">
