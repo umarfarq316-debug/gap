@@ -268,6 +268,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (!order) {
         res.json({
             error: true,
+            errorType: "technical",
             errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
         });
         return next();
