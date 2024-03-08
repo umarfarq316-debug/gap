@@ -11867,16 +11867,4 @@
       </folder-links>
     </content>
 
-    <content content-id="tileSaveCustomerInfo">
-      <display-name xml:lang="x-default">tileSaveCustomerInfo</display-name>
-      <online-flag>true</online-flag>
-      <searchable-flag>false</searchable-flag>
-      <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">Save my information for next time</custom-attribute>
-        <custom-attribute attribute-id="body" xml:lang="ja-JP">2回目以降のご購入手続きがスムーズになる他、購入履歴やお気に入りに登録した商品の確認が簡単にできます。</custom-attribute>
-      </custom-attributes>
-      <folder-links>
-      </folder-links>
-    </content>
-
 </library>

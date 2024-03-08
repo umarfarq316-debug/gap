@@ -52,15 +52,6 @@
                     </div>
                 </div>
 
-                <iscomment> ptje 1805 new content slot created for LINE message for loggined user </iscomment>
-                <isif condition="${pdict.returningCustomer}">
-                    <isif condition="${brandHelper.isGAPBrand()}">
-                        <isslot id="line-message-app-gap-login" context="global" description="LINE message app banner for GAP order confirmation page in Login case" />
-                    <iselse>
-                        <isslot id="line-message-app-br-login" context="global" description="LINE message app banner for BR order confirmation page in Login case" />
-                    </isif>
-                </isif>
-
                 <div class="order-summary-blocks">
                     <div class="col left">
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
@@ -68,16 +59,6 @@
                                 <isinclude template="checkout/confirmation/confirmationCreateAccount" />
                             </div>
                         </isif>
-  
-                        <iscomment> ptje 1805 new content slot created for LINE message for guest user </iscomment>
-                        <isif condition="${!pdict.returningCustomer}">
-                             <isif condition="${brandHelper.isGAPBrand()}">
-                                <isslot id="line-message-app-gap-guest" context="global" description="LINE message app banner for GAP Order Confirmation Page in guest case" />
-                             <iselse>
-                                <isslot id="line-message-app-br-guest" context="global" description="LINE message app banner for BR Order Confirmation Page in guest case" />
-                             </isif>
-                        </isif>
-                     
                         <isinclude template="checkout/confirmation/confirmationDetails" />
                         <div class="col-12 d-lg-none">
                             <div class="card">
