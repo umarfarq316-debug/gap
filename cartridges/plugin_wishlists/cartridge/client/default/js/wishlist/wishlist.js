@@ -426,20 +426,10 @@ module.exports = {
                     method: 'POST',
                     data: form,
                     success: function (data) {
-                        if (data.error) {
-                            //show quantity error message
-                            $.spinner().stop();
-                            if(data.tealiumProduct.id === pid.toString()) {
-                                $(".wishlist_qty_error_msg_" + pid).removeClass("d-none");
-                            }
-                            $(".wishlist_qty_error_msg_" + pid).html(data.message);   
-                        } else {
-                            handlePostCartAdd(data);
-                            $('body').trigger('product:afterAddToCart', data);
-                            $(".wishlist_qty_error_msg").addClass("d-none");
-                            $.spinner().stop();
-                            base.miniCartReportingUrl(data.reportingURL, data.error);
-                        }
+                        handlePostCartAdd(data);
+                        $('body').trigger('product:afterAddToCart', data);
+                        $.spinner().stop();
+                        base.miniCartReportingUrl(data.reportingURL, data.error);
                     },
                     error: function () {
                         $.spinner().stop();
