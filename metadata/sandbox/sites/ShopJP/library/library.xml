@@ -11867,8 +11867,8 @@
       </folder-links>
     </content>
 
-    <content content-id="tileSaveCustomerInfo">
-      <display-name xml:lang="x-default">tileSaveCustomerInfo</display-name>
+    <content content-id="title-save-customer-info">
+      <display-name xml:lang="x-default">title save customer info</display-name>
       <online-flag>true</online-flag>
       <searchable-flag>false</searchable-flag>
       <custom-attributes>
