@@ -1,6 +1,5 @@
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form">
-    <isset name="maxQuantity" value="${lineItem.minicart_MaximumLimit}"  scope="page"/>
     <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
     <select class="form-control quantity custom-select"
         data-uuid="${lineItem.UUID}"
@@ -12,7 +11,7 @@
         aria-label="quantity: ${StringUtils.formatInteger(lineItem.quantity)}"
     >
         <isloop begin="${lineItem.quantityOptions.minOrderQuantity}"
-            end="${maxQuantity}"
+            end="${lineItem.quantityOptions.maxOrderQuantity}"
             status="status"
         >
             <isif condition="${lineItem.quantity === status.index}">
@@ -23,23 +22,24 @@
         </isloop>
     </select>
     <isset name="minQuantity" value="${lineItem.quantityOptions.minOrderQuantity}"  scope="page"/>
+    <isset name="maxQuantity" value="${lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
     <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>
     <div class="new-quantity ${maxQuantity > stock ? 'max-qua' : ''}">
         <div class="quantity-btns newquantity-${lineItem.UUID}">
             <button class="q-btn minus-btn ${minQuantity == lineItem.quantity ? 'disabled' : ''}" data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
                 <i class="fa fa-minus">-</i> 
             </button>
             <input  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}">
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}">
             <button  class="q-btn plus-btn ${lineItem.quantity == maxQuantity ? 'disabled' : ''}"  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${lineItem.quantityOptions.maxOrderQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
                 <i class="fa fa-plus">+</i> 
             </button>
         </div>

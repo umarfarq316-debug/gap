@@ -7,7 +7,6 @@
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
-        <div class="qty_error_msg"></div>
 
         <div class="add-to-cart-modal-container">
             <!-- Button trigger modal -->
