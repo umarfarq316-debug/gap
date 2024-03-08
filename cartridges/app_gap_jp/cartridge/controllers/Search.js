@@ -81,7 +81,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
 
  * @param {serverfunction} - append - to send extra required data in template for getting breadcrumbs and for creating different versions of PLP
  */
-server.append("Show", cache.applyShortPromotionSensitiveCache, consentTracking.consent, function (req, res, next) {
+server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consent, function (req, res, next) {
     var BreadcrumbHelper = require("*/cartridge/scripts/helpers/breadcrumb");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var searchHelper = require("*/cartridge/scripts/helpers/searchHelpers");
