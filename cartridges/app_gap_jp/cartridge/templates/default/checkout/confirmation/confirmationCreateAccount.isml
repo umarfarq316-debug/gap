@@ -2,7 +2,7 @@
     <div class="order-confirm-create-account">
         <div class="card-header p-0">
             <h3 class="card-header-custom bxsh-bottom">
-                <isprint value="${Resource.msg('title.save.customer.information', 'confirmation', null)}" encoding="off" />
+                <iscontentasset aid="tileSaveCustomerInfo" />
             </h3>
         </div>
         <div class="card-body p-0">
