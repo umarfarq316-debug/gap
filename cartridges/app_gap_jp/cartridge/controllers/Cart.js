@@ -361,11 +361,18 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
         : [];
     var options = req.form.options ? JSON.parse(req.form.options) : [];
     var quantity;
-    var result;
+    var result = {};
     var pidsObj;
     var cid= req.querystring.cgid;
 
-    if (currentBasket) {
+    // Limit max product
+    var storefrontpreferences = require("*/cartridge/config/preferences.js");
+    var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
+    if (isPLEnabled === true) {
+        result = cartHelper.validateProductLimit(req.form.pidsObj, productId, currentBasket, req);
+    }
+
+    if (currentBasket && !result.error) {
         Transaction.wrap(function () {
             if (!req.form.pidsObj) {
                 quantity = parseInt(req.form.quantity, 10);

@@ -483,6 +483,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enablePurchaseLimit">
+                <display-name xml:lang="x-default">enablePurchaseLimit</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncCategoryName">
                 <display-name xml:lang="x-default">Default Category Name</display-name>
                 <description xml:lang="x-default">Default Category Name</description>
@@ -3869,6 +3875,28 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="productPageMaxQuantity">
+                <display-name xml:lang="x-default">productPageMaxQuantity</display-name>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="maxOrderQuantity">
+                <display-name xml:lang="x-default">MaxorderQuantity</display-name>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncFlammabilityWarning">
                 <display-name xml:lang="x-default">FlammabilityWarning</display-name>
                 <description xml:lang="x-default">Displayed at PDP Materials &amp; Care Tab Details Tab</description>
@@ -4915,6 +4943,8 @@
                 <attribute attribute-id="gapIncclassName"/>
                 <attribute attribute-id="gapIncwebProductType"/>
                 <attribute attribute-id="gapIncdivisionName"/>
+                <attribute attribute-id="maxOrderQuantity"/>
+                <attribute attribute-id="productPageMaxQuantity"/>
             </attribute-group>
             <attribute-group group-id="GAPCustomAttributes">
                 <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
@@ -7859,6 +7889,7 @@
                 <attribute attribute-id="enableTealiumToken"/>
                 <attribute attribute-id="productTileImageSize"/>
                 <attribute attribute-id="enableDNSSConentObject"/>
+                <attribute attribute-id="enablePurchaseLimit"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">

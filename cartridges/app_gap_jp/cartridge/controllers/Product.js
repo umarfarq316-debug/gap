@@ -10,6 +10,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var Logger = require("dw/system/Logger");
+var storefrontpreferences = require("*/cartridge/config/preferences.js");
 
 server.extend(module.superModule);
 
@@ -212,6 +213,11 @@ server.append("Variation", function (req, res, next) {
     var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
     var marketingFlagsTemplate = "product/components/marketingFlags";
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+
+    //Purchase Limit
+    var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
+    viewData.isPLEnabled = isPLEnabled;
+    viewData.pdpQuantity = (isPLEnabled && !empty(viewData.product.attributes.productPageMaxQuantity)) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
 
     viewData.product.marketingFlagsHtml = renderTemplateHelper.getRenderedHtml(
         marketingFlagsContext,
