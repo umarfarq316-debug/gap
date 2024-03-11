@@ -546,6 +546,8 @@ server.append("MiniCartShow", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.append("UpdateQuantity", function (req, res, next) {
+    var Resource = require("dw/web/Resource");
+    var storefrontpreferences = require("*/cartridge/config/preferences.js");
     var BasketMgr = require("dw/order/BasketMgr");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var Transaction = require("dw/system/Transaction");
@@ -562,6 +564,23 @@ server.append("UpdateQuantity", function (req, res, next) {
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
+
+    var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
+    var result = {};
+    if (isPLEnabled === true) {
+        for (let index = 0; index < viewData.items.length; index++) {
+            const element = viewData.items[index];
+            result = cartHelper.validateProductLimit(false, element.id, currentBasket, req);
+        }
+    }
+
+    if (result.error) {
+        res.setStatusCode(500);
+        return res.json({
+            errorMessage: Resource.msg('error.cannot.update.product.quantity', 'cart', null)
+        });
+    }
+
     return next();
 });
 

@@ -191,6 +191,8 @@ server.append("Variation", function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var ProductFactory = require("*/cartridge/scripts/factories/product");
     var carouselObjects = productHelper.getCarouselObject(req);
 
     var viewData = res.getViewData();
@@ -217,7 +219,13 @@ server.append("Variation", function (req, res, next) {
     //Purchase Limit
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     viewData.isPLEnabled = isPLEnabled;
-    viewData.pdpQuantity = (isPLEnabled && !empty(viewData.product.attributes.productPageMaxQuantity)) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
+    if (viewData.product.productType === "master") {
+        viewData.pdpQuantity = (isPLEnabled && !empty(viewData.product.attributes.productPageMaxQuantity)) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
+    } else if (viewData.product.productType === "variant" || viewData.product.productType === "variationGroup") {
+        var prd = ProductMgr.getProduct(viewData.product.id);
+        var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
+        viewData.pdpQuantity = (isPLEnabled && !empty(masterProduct.attributes.productPageMaxQuantity)) ? masterProduct.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
+    }
 
     viewData.product.marketingFlagsHtml = renderTemplateHelper.getRenderedHtml(
         marketingFlagsContext,
