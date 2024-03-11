@@ -13004,6 +13004,17 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         </custom-attributes>
         <folder-links></folder-links>
     </content>
+    <content content-id="collab_product_msg">
+        <display-name xml:lang="x-default">Collab Product Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="collab-product-msg"  style="color: #2B2B2B; font-size:14px; margin-top: 10px; margin-right: 10px;"&gt;&#13;
+この商品は店頭での返品を承れません。配送での返品をご利用ください。&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
     <content content-id="free-shipping-slider-icon-info">
         <display-name xml:lang="x-default">Free shipping slider icon details</display-name>
         <online-flag>true</online-flag>
