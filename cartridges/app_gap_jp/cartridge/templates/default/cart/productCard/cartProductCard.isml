@@ -85,7 +85,7 @@
                                     </isloop>
                                 </div>
                             </div>
-                            <isif condition="${(isCollabCat === true) && (!empty(pdict.isStaticMsgEnabled) && (pdict.isStaticMsgEnabled.enable)))}">
+                            <isif condition="${(isCollabCat === true) && (!empty(pdict.isStaticMsgEnabled) && (pdict.isStaticMsgEnabled.enable))}">
                                 <iscontentasset aid="collab_product_msg" />
                             </isif>
                         </div>
