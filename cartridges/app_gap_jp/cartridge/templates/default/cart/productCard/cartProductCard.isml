@@ -6,6 +6,8 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
 <isset name="isSummaryProductCard" value="true" scope="page" />
+<isset name="collabCategory" value="${require('*/cartridge/scripts/helpers/collabCategories')}" scope="page" />
+<isset name="isCollabCat" value="${collabCategory.isCollabCategory(lineItem)}" scope="page" />
 
 <div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
@@ -83,6 +85,9 @@
                                     </isloop>
                                 </div>
                             </div>
+                            <isif condition="${(isCollabCat === true) && (!empty(pdict.isStaticMsgEnabled) && (pdict.isStaticMsgEnabled.enable)))}">
+                                <iscontentasset aid="collab_product_msg" />
+                            </isif>
                         </div>
                         <isloop items="${lineItem.options}" var="option">
                             <isif condition="${!!option}" />

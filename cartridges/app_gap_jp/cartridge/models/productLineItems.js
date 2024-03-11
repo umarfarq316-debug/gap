@@ -93,6 +93,7 @@ function createProductLineItemsObject(allLineItems, view) {
         if (newLineItem.bonusProductLineItemUUID === 'bonus' || !newLineItem.bonusProductLineItemUUID) {
             lineItems.push(newLineItem);
         }
+        newLineItem.catID = item.categoryID;
     });
     return lineItems;
 }
