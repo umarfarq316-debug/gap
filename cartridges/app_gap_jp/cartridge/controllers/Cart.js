@@ -576,7 +576,7 @@ server.append("UpdateQuantity", function (req, res, next) {
 
     if (result.error) {
         res.setStatusCode(500);
-        return res.json({
+        res.json({
             errorMessage: Resource.msg('error.cannot.update.product.quantity', 'cart', null)
         });
     }
