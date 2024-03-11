@@ -196,7 +196,7 @@ function createProductListItemObject(productListItemObject) {
             variantAttributes: getVariantAttributes(productListItemObject.product),
             pdpUrl : URLUtils.url("Product-Show", "pid", productListItemObject.productID).toString(),
             hasSizeVariant: hasSizeVariant(productListItemObject.product),
-            wishListMaxQuantity: (isPLEnabled && "productPageMaxQuantity" in master_product.custom &&!empty(master_product.custom.productPageMaxQuantity)) ? master_product.custom.productPageMaxQuantity : preferences.maxOrderQty,
+            wishListMaxQuantity: (isPLEnabled && "productPageMaxQuantity" in master_product.custom &&!empty(master_product.custom.productPageMaxQuantity) && master_product.custom.productPageMaxQuantity > 0) ? master_product.custom.productPageMaxQuantity : preferences.maxOrderQty,
         };
         readyToOrder(result, productListItemObject.product.variationModel);
         availability(result, productListItemObject.quantityValue, productListItemObject.product.minOrderQuantity.value, productListItemObject.product.availabilityModel);
