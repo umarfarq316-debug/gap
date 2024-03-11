@@ -2,6 +2,7 @@
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
 <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page"/>
 <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page"/>
+<isinclude template="/components/modules" sf-toolkit="off" />
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
