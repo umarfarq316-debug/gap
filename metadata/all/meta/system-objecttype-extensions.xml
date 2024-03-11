@@ -483,12 +483,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="enablePurchaseLimit">
-                <display-name xml:lang="x-default">enablePurchaseLimit</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="gapIncCategoryName">
                 <display-name xml:lang="x-default">Default Category Name</display-name>
                 <description xml:lang="x-default">Default Category Name</description>
@@ -6113,6 +6107,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="enablePurchaseLimit">
+                <display-name xml:lang="x-default">enablePurchaseLimit</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="PRApiKey">
                 <display-name xml:lang="x-default">API Key</display-name>
