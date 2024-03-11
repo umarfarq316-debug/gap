@@ -1,6 +1,7 @@
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form-wishlist form-group">
     <select class="form-control quantity custom-select svg-bg-icon-arrow-down" data-uuid="${item.UUID}" data-pid="${item.pid}" data-pre-select-qty="${item.qty}" id="quantity-${item.UUID}" name="quantity">
-        <isloop begin="${item.minOrderQuantity}" end="${!empty(item.wishListMaxQuantity) ? item.wishListMaxQuantity : item.maxOrderQuantity}" status="status">
+        <isloop begin="${item.minOrderQuantity}" end="${(!empty(item.wishListMaxQuantity) && preferences.getValue("enablePurchaseLimit")) ? item.wishListMaxQuantity : item.maxOrderQuantity}" status="status">
             <isif condition="${item.qty === status.index}">
                 <option selected>
                     <isprint value="${status.index}" encoding="on" />

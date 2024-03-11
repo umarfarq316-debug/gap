@@ -1,7 +1,7 @@
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form">
     <isset name="preferencemaxOrderQty" value="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}" scope="page" />
-    <isset name="maxQuantity" value="${!empty(lineItem.minicart_MaximumLimit) ? lineItem.minicart_MaximumLimit : preferencemaxOrderQty}"  scope="page"/>
+    <isset name="maxQuantity" value="${(!empty(lineItem.minicart_MaximumLimit) && preferences.getValue("enablePurchaseLimit")) ? lineItem.minicart_MaximumLimit : lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
     <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
     <select class="form-control quantity custom-select"
         data-uuid="${lineItem.UUID}"
