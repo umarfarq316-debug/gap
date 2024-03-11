@@ -2,7 +2,7 @@
     <div class="order-confirm-create-account">
         <div class="card-header p-0">
             <h3 class="card-header-custom bxsh-bottom">
-                <iscontentasset aid="tileSaveCustomerInfo" />
+                <iscontentasset aid="title-save-customer-info" />
             </h3>
         </div>
         <div class="card-body p-0">
