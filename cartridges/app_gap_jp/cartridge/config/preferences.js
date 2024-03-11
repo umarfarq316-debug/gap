@@ -22,5 +22,6 @@ module.exports = {
     maxProductSuggestionsForMobile: 4,
     // size refinements attribute Ids
     gapTechSizeIDsAttrID: preferenceHelper.getValue("gapTechSizeRefinementIDsAttributeID"),
-    gapTechSizeValuesAttrID: preferenceHelper.getValue("gapTechSizeRefinementValuesAttributeID")
+    gapTechSizeValuesAttrID: preferenceHelper.getValue("gapTechSizeRefinementValuesAttributeID"),
+    enablePurchaseLimit: preferenceHelper.getValue("enablePurchaseLimit")
 };
