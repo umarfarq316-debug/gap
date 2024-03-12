@@ -174,6 +174,14 @@ function createProductListItemObject(productListItemObject) {
         promotions = PromotionMgr.activeCustomerPromotions.getProductPromotions(productListItemObject.product);
         var options = getOptions(productListItemObject);
         var master_product = !productListItemObject.product.isMaster() ? ProductMgr.getProduct(productListItemObject.product.masterProduct.ID) : null;
+        var wishListMaxQuantity;
+        if (isPLEnabled) {
+            if (productListItemObject.quantityValue > productListItemObject.product.custom.productPageMaxQuantity) {
+                wishListMaxQuantity = (!empty(productListItemObject.quantityValue)) ? productListItemObject.quantityValue : preferences.maxOrderQty;
+            } else {
+                wishListMaxQuantity = ("productPageMaxQuantity" in master_product.custom &&!empty(master_product.custom.productPageMaxQuantity) && master_product.custom.productPageMaxQuantity > 0) ? master_product.custom.productPageMaxQuantity : preferences.maxOrderQty;
+            }
+        }
         result = {
             pid: productListItemObject.productID,
             UUID: productListItemObject.UUID,
@@ -196,7 +204,7 @@ function createProductListItemObject(productListItemObject) {
             variantAttributes: getVariantAttributes(productListItemObject.product),
             pdpUrl : URLUtils.url("Product-Show", "pid", productListItemObject.productID).toString(),
             hasSizeVariant: hasSizeVariant(productListItemObject.product),
-            wishListMaxQuantity: (isPLEnabled && "productPageMaxQuantity" in master_product.custom &&!empty(master_product.custom.productPageMaxQuantity) && master_product.custom.productPageMaxQuantity > 0) ? master_product.custom.productPageMaxQuantity : preferences.maxOrderQty,
+            wishListMaxQuantity: wishListMaxQuantity,
         };
         readyToOrder(result, productListItemObject.product.variationModel);
         availability(result, productListItemObject.quantityValue, productListItemObject.product.minOrderQuantity.value, productListItemObject.product.availabilityModel);
