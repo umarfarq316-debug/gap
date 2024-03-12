@@ -6,11 +6,11 @@
 function isCollabCategory(lineItem) {
     var collabCategory = false;
     var preferences = require("*/cartridge/scripts/helpers/preference");
-    var collabCatIds = preferences.getBrandValueFromJson("collabCatIds");
+    var collabCatIds = preferences.getValue("collabCategoryIds");
+    var collabCatArrID = collabCatIds.split(",");
     
     if (!empty(collabCatIds)) {
-        var collabCatArr = Object.values(collabCatIds);     
-        if (collabCatArr.indexOf(lineItem.catID) > -1) {
+        if (collabCatArrID.indexOf(lineItem.catID) > -1) {
             collabCategory = true;
         }
     } 
