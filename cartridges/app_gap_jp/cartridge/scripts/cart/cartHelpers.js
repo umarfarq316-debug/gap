@@ -237,11 +237,24 @@ base.validateProductLimit = function (pidsObj, productId, currentBasket, req, ma
             });
             var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
             var master_product = !productObj.isMaster() ? ProductMgr.getProduct(productObj.masterProduct.ID) : null;
+            
+            var clicks = session.getClickStream().getClicks();
+            var route;
+            for (var i = clicks.length -1; i >= 0; i--) {
+                var pipelineName = clicks[i].pipelineName;
+                if (pipelineName == "Cart-UpdateQuantity") {
+                    var route = pipelineName;
+                    break;
+                }
+            }
+
             if (isPLEnabled && "maxOrderQuantity" in master_product.custom && !empty(master_product.custom.maxOrderQuantity)) {
                 var pliLimit = master_product.custom.maxOrderQuantity ? master_product.custom.maxOrderQuantity : maxQtyAllowedToPurchaseSiteLevel; // eslint-disable-line no-prototype-builtins
                 var newQuantity;
                 if (req.form.quantity) {
                     newQuantity = prodQtyInBasket + parseInt(req.form.quantity, 10);
+                } else if (route = "Cart-UpdateQuantity") {
+                    newQuantity = prodQtyInBasket;
                 } else {
                     newQuantity = prodQtyInBasket + 1; // by default 1 quantity of a product is added in one request from cart page
                 }

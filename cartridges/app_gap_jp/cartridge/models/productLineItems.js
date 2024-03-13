@@ -88,11 +88,11 @@ function createProductLineItemsObject(allLineItems, view) {
         };
         var newLineItem = ProductFactory.get(params);
         newLineItem.bonusProducts = bonusProducts;
-        if (isPLEnabled) {
+        if (isPLEnabled && "productPageMaxQuantity" in item.product.custom && !empty(item.product.custom.productPageMaxQuantity) && item.product.custom.productPageMaxQuantity > 0) {
             if (item.quantity.value > item.product.custom.productPageMaxQuantity) {
                 newLineItem.minicart_MaximumLimit = (!empty(item.quantity.value)) ? item.quantity.value : preferences.maxOrderQty;
             } else {
-                newLineItem.minicart_MaximumLimit = (!empty(item.product.custom.productPageMaxQuantity) && item.product.custom.productPageMaxQuantity > 0) ? item.product.custom.productPageMaxQuantity : preferences.maxOrderQty;
+                newLineItem.minicart_MaximumLimit = (item.product.custom.productPageMaxQuantity > 0) ? item.product.custom.productPageMaxQuantity : preferences.maxOrderQty;
             }
         }
         if (newLineItem.bonusProductLineItemUUID === 'bonus' || !newLineItem.bonusProductLineItemUUID) {
