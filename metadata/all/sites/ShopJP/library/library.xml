@@ -13015,6 +13015,16 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
 &lt;/div&gt;</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="purchase_limit_msg">
+        <display-name xml:lang="x-default">Purchase Limit Msg</display-name>
+        <display-name xml:lang="ja-JP">Purchase Limit Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">購入可能点数を超えています。</custom-attribute>
+        </custom-attributes>
+    </content>
     <content content-id="free-shipping-slider-icon-info">
         <display-name xml:lang="x-default">Free shipping slider icon details</display-name>
         <online-flag>true</online-flag>
