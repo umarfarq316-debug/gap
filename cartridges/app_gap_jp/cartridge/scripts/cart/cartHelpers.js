@@ -9,6 +9,7 @@ var arrayHelper = require("*/cartridge/scripts/util/array");
 var Transaction = require("dw/system/Transaction");
 var storefrontpreferences = require("*/cartridge/config/preferences.js");
 var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
+var ContentMgr = require("dw/content/ContentMgr");
 
 function checkStock(product) {
     var perpetual, canBeAdded = false;
@@ -223,6 +224,8 @@ function checkBundledProductCanBeAdded(childProducts, productLineItems, quantity
  */
 base.validateProductLimit = function (pidsObj, productId, currentBasket, req, maxQtyAllowedToPurchaseSiteLevel) {
     var maxQtyAllowedToPurchaseSiteLevel = storefrontpreferences.maxOrderQty ? storefrontpreferences.maxOrderQty : null;
+    var apiContent = ContentMgr.getContent("purchase_limit_msg");
+    var purchaseLimitMsg = ((!empty(apiContent) && apiContent.custom.body) ? apiContent.custom.body.source :"");
     var result = {
         error: false
     };
@@ -262,7 +265,7 @@ base.validateProductLimit = function (pidsObj, productId, currentBasket, req, ma
                     result = {
                         error: true,
                         pliLimit: pliLimit,
-                        message: Resource.msgf('msg.addtocart.limit', 'cart', null, pliLimit)
+                        message: purchaseLimitMsg
                     };
                 }
             } else {
