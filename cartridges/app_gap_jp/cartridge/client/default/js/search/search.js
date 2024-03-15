@@ -30,7 +30,14 @@ function urlParams(url) {
 function updateDom($results, selector) {
     $results = $results.length > 1 ? $("<div></div>").append($results) : $results;
     var $updates = $results.find(selector);
-    $(selector).empty().html($updates.html());
+    if (selector == ".show-more") {
+        $(selector).each(function (i) {
+            // Set HTML content for each .show-more div based on its index
+            $(this).empty().html($updates[i].innerHTML);
+        });
+    } else {
+        $(selector).empty().html($updates.html());
+    }
 }
 
 /**

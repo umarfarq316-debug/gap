@@ -43,7 +43,7 @@
             <isset name="catCustomAttr" value="${ pdict.tzaAttributes.showOOSProduct}" scope="page" />
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
             <isif condition="${Orderable}">
-                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'}">
+                <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category">
                     <isobject object="${product.productSearchHit}" view="searchhit">
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr)}" />
                     </isobject>
