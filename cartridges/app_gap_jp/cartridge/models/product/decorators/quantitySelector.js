@@ -2,6 +2,7 @@
 
 var URLUtils = require('dw/web/URLUtils');
 var urlHelper = require('*/cartridge/scripts/helpers/urlHelpers');
+var preferences = require("*/cartridge/config/preferences.js");
 
 /**
  * Compile quantity meta for pull-down menu selection
@@ -16,7 +17,8 @@ var urlHelper = require('*/cartridge/scripts/helpers/urlHelpers');
  * @return {Array} - Quantity options for PDP pull-down menu
  */
 function getQuantities(minOrderQty, maxOrderQty, stepQuantity, selectedQty, pid, attributes, options, pdpQuantity) {
-    var listSize = pdpQuantity ? pdpQuantity : maxOrderQty;
+    var isPLEnabled = preferences.enablePurchaseLimit;
+    var listSize = (isPLEnabled && pdpQuantity) ? pdpQuantity : maxOrderQty;
     var quantities = [];
     var compareQty = parseInt(selectedQty, 10) || minOrderQty;
     var endpoint = 'Product-Variation';
