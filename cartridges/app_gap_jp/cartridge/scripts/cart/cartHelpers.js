@@ -251,8 +251,8 @@ base.validateProductLimit = function (pidsObj, productId, currentBasket, req, ma
                 }
             }
 
-            if (isPLEnabled && "maxOrderQuantity" in master_product.custom && !empty(master_product.custom.maxOrderQuantity)) {
-                var pliLimit = master_product.custom.maxOrderQuantity ? master_product.custom.maxOrderQuantity : maxQtyAllowedToPurchaseSiteLevel; // eslint-disable-line no-prototype-builtins
+            if (isPLEnabled && "maxOrderQuantity" in master_product.custom && !empty(master_product.custom.maxOrderQuantity && master_product.custom.maxOrderQuantity > 0)) {
+                var pliLimit = master_product.custom.maxOrderQuantity ? master_product.custom.maxOrderQuantity : null; // eslint-disable-line no-prototype-builtins
                 var newQuantity;
                 if (req.form.quantity) {
                     newQuantity = prodQtyInBasket + parseInt(req.form.quantity, 10);
