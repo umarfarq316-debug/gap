@@ -105,15 +105,15 @@
 <div class="modal-footer row align-items-end">
     <isset name="loopState" value="${{count: 1}}" scope="page" />
 
-    <div class="hidden-xs-down col availability align-self-end global-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+    <div class="hidden-xs-down col availability align-self-end global-availability mt-0 mb-0" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
         <div class="row">
             <isinclude template="product/components/availability" />
         </div>
     </div>
 
-    <div class="col-12">
+    <div class="col-12 mt-0">
         <div class="row align-items-end">
-            <div class="qty_error_msg text-center"></div>
+            <div class="qty_error_msg "></div>
             <!-- Quantity -->
             <div class="hidden-xs-down col-4 d-none">
                 <isif condition="${pdict.addToCartUrl || pdict.updateCartUrl}">
