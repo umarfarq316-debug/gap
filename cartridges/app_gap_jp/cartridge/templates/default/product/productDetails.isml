@@ -282,7 +282,7 @@
                                 </div>
 
                                 <div class="br-pdp ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
-                                    <div class="quantity-cart-btn"> 
+                                    <div class="quantity-cart-btn">
                                         <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
                                             <isinclude template="product/components/productAvailability" />
                                         </div>
