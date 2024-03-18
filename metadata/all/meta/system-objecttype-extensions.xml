@@ -7848,10 +7848,10 @@
                 <default-value>
                     {
                         "gap": {
-                            "enabled": true
+                            "enable": true
                         },
                         "br": {
-                            "enabled": true
+                            "enable": true
                         }
                     }
                 </default-value>
