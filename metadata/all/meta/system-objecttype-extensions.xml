@@ -7845,6 +7845,16 @@
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enabled": true
+                        },
+                        "br": {
+                            "enabled": true
+                        }
+                    }
+                </default-value>
             </attribute-definition>
             <attribute-definition attribute-id="collabCategoryIds">
                 <display-name xml:lang="x-default">Collab Category Ids</display-name>
