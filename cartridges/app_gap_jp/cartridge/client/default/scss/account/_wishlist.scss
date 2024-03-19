@@ -211,3 +211,28 @@
         }
     }
 }
+
+.brwishlistcls {
+    .wishlist_qty_error_msg {
+        position: absolute;
+        color: #d00000;
+    }
+    .wishlist_qty_error_msg.d-none ~ .add-to-cart-wishlist {
+        margin-top: 0;
+    }
+    .wishlist_qty_error_msg ~ .add-to-cart-wishlist {
+        margin-top: 30px;
+    }
+}
+.gapwishlistcls {
+    .wishlist_qty_error_msg {
+        position: absolute;
+        color: #d00000;
+    }
+    .wishlist_qty_error_msg.d-none ~ .add-to-cart-wishlist {
+        margin-top: 0;
+    }
+    .wishlist_qty_error_msg ~ .add-to-cart-wishlist {
+        margin-top: 30px;
+    }
+}

@@ -13004,6 +13004,27 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
         </custom-attributes>
         <folder-links></folder-links>
     </content>
+    <content content-id="collab_product_msg">
+        <display-name xml:lang="x-default">Collab Product Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="collab-product-msg"  style="color: #2B2B2B; font-size:14px; margin-top: 10px; margin-right: 10px;"&gt;&#13;
+この商品は店頭での返品を承れません。配送での返品をご利用ください。&#13;
+&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+    <content content-id="purchase_limit_msg">
+        <display-name xml:lang="x-default">Purchase Limit Msg</display-name>
+        <display-name xml:lang="ja-JP">Purchase Limit Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">購入可能点数を超えています。</custom-attribute>
+        </custom-attributes>
+    </content>
     <content content-id="free-shipping-slider-icon-info">
         <display-name xml:lang="x-default">Free shipping slider icon details</display-name>
         <online-flag>true</online-flag>
@@ -14361,6 +14382,18 @@ will be back soon !!&lt;/h2&gt;&#13;
       <custom-attributes>
         <custom-attribute attribute-id="body" xml:lang="x-default">&lt;a href=&quot;https://liff.line.me/1657437303-1xxA7zGL&quot; class=&quot;btn btn-primary w-100&quot; aria-label=&quot;app link button&quot;&gt;Banana Republic LINE Official Account&lt;/a&gt;</custom-attribute>
         <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;a href=&quot;https://liff.line.me/1657437303-1xxA7zGL&quot; class=&quot;btn btn-primary w-100&quot; aria-label=&quot;app link button&quot;&gt;バナナ・リパブリック LINE公式アカウント&lt;/a&gt;</custom-attribute>
+      </custom-attributes>
+      <folder-links>
+      </folder-links>
+    </content>
+
+    <content content-id="title-save-customer-info">
+      <display-name xml:lang="x-default">title save customer info</display-name>
+      <online-flag>true</online-flag>
+      <searchable-flag>false</searchable-flag>
+      <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">Save my information for next time</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="ja-JP">2回目以降のご購入手続きがスムーズになる他、購入履歴やお気に入りに登録した商品の確認が簡単にできます。</custom-attribute>
       </custom-attributes>
       <folder-links>
       </folder-links>

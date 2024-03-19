@@ -94,6 +94,7 @@
                 </isif>
             </div>
         </div>
+        <div class="minicart-error purchaselimit cart-error"></div>
         <div class="row g-0">
             <div>
                 <a href="${URLUtils.https('Cart-Show')}" class="btn btn-primary w-100">

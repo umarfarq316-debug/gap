@@ -126,6 +126,7 @@
                                         <isinclude template="product/components/productAvailability" />
                                     </div>
                                 </div>
+                                <div class="qty_error_msg"></div>
                                 <div class="prices-add-to-cart-actions">
                                     <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
                                     <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
@@ -281,10 +282,11 @@
                                 </div>
 
                                 <div class="br-pdp ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
-                                    <div class="quantity-cart-btn"> 
+                                    <div class="quantity-cart-btn">
                                         <div class="availability-message-container ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
                                             <isinclude template="product/components/productAvailability" />
                                         </div>
+                                        <div class="qty_error_msg"></div>
                                         <div class="prices-add-to-cart-actions">
                                             <div class="simple-quantity form-group mt-0">
                                                 <isinclude template="product/components/quantity" />
@@ -309,7 +311,7 @@
                                             <isinclude template="product/components/productAvailability" />
                                         </div>
                                     </div>
-
+                                    <div class="qty_error_msg"></div>
                                     <div class="prices-add-to-cart-actions">
                                         <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
                                         <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
