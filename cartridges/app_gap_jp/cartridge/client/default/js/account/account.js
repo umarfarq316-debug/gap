@@ -146,7 +146,7 @@ module.exports = {
             //An uppercase letter
             pwd.match("[A-Z]") ? $pwdRuleContainer.find(".pwd-rule-upper").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-upper").addClass("show-warning");
             //A special character
-            pwd.match("[-“@#$%^&*()_+]") ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
+            pwd.match('[-“"@#$%^&*()_+]') ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
         }
     }
 };
