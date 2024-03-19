@@ -7,6 +7,9 @@ var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var collections = require("*/cartridge/scripts/util/collections");
 var arrayHelper = require("*/cartridge/scripts/util/array");
 var Transaction = require("dw/system/Transaction");
+var storefrontpreferences = require("*/cartridge/config/preferences.js");
+var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
+var ContentMgr = require("dw/content/ContentMgr");
 
 function checkStock(product) {
     var perpetual, canBeAdded = false;
@@ -210,6 +213,73 @@ function checkBundledProductCanBeAdded(childProducts, productLineItems, quantity
 
     return canBeAdded;
 }
+
+/**
+ * Checks maximum single product can be added to cart.
+ * @param {Object} pidsObj - contains product set Object
+ * @param {Object} productId - contains product ID
+ * @param {dw.order.Basket} currentBasket - the target Basket object
+ * @param {Object} req - Request Object
+ * @returns {Object} object data representing what needs to be added to basket
+ */
+base.validateProductLimit = function (pidsObj, productId, currentBasket, req, maxQtyAllowedToPurchaseSiteLevel) {
+    var maxQtyAllowedToPurchaseSiteLevel = storefrontpreferences.maxOrderQty ? storefrontpreferences.maxOrderQty : null;
+    var apiContent = ContentMgr.getContent("purchase_limit_msg");
+    var purchaseLimitMsg = ((!empty(apiContent) && apiContent.custom.body) ? apiContent.custom.body.source :"");
+    var result = {
+        error: false
+    };
+    try {
+        if (!pidsObj) {
+            var prodQtyInBasket = 0;
+            var productObj = ProductMgr.getProduct(productId);
+            collections.forEach(currentBasket.productLineItems, function (lineItem) {
+                if (lineItem.productID === productId) {
+                    prodQtyInBasket = lineItem.quantity.value;
+                }
+            });
+            var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
+            var master_product = !productObj.isMaster() ? ProductMgr.getProduct(productObj.masterProduct.ID) : null;
+            
+            var clicks = session.getClickStream().getClicks();
+            var route;
+            for (var i = clicks.length -1; i >= 0; i--) {
+                var pipelineName = clicks[i].pipelineName;
+                if (pipelineName == "Cart-UpdateQuantity") {
+                    var route = pipelineName;
+                    break;
+                }
+            }
+
+            if (isPLEnabled && "maxOrderQuantity" in master_product.custom && !empty(master_product.custom.maxOrderQuantity && master_product.custom.maxOrderQuantity > 0)) {
+                var pliLimit = master_product.custom.maxOrderQuantity ? master_product.custom.maxOrderQuantity : null; // eslint-disable-line no-prototype-builtins
+                var newQuantity;
+                if (req.form.quantity) {
+                    newQuantity = prodQtyInBasket + parseInt(req.form.quantity, 10);
+                } else if (route = "Cart-UpdateQuantity") {
+                    newQuantity = prodQtyInBasket;
+                } else {
+                    newQuantity = prodQtyInBasket + 1; // by default 1 quantity of a product is added in one request from cart page
+                }
+                if (pliLimit && (newQuantity) > pliLimit) {
+                    result = {
+                        error: true,
+                        pliLimit: pliLimit,
+                        message: purchaseLimitMsg
+                    };
+                }
+            } else {
+                return result;
+            }
+        }
+    } catch (e) {
+        result = {
+            error: false
+        };
+    }
+    return result;
+};
+
 /**
  * Find all line items that contain the product specified.  A product can appear in different line
  * items that have different option selections or in product bundles.

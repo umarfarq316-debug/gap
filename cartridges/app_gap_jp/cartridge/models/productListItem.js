@@ -13,6 +13,7 @@ var preferences = require("*/cartridge/config/preferences");
 var collections = require("*/cartridge/scripts/util/collections");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var preferencesHelper = require("*/cartridge/scripts/helpers/preference");
+var ProductMgr = require("dw/catalog/ProductMgr");
 
 /**
  * returns an array of listItemobjects bundled into an array
@@ -167,10 +168,20 @@ function getMaxOrderQty(productListItemObject) {
 function createProductListItemObject(productListItemObject) {
     var result = {};
     var promotions;
+    var isPLEnabled = preferences.enablePurchaseLimit;
 
     if (productListItemObject && productListItemObject.product) {
         promotions = PromotionMgr.activeCustomerPromotions.getProductPromotions(productListItemObject.product);
         var options = getOptions(productListItemObject);
+        var master_product = !productListItemObject.product.isMaster() ? ProductMgr.getProduct(productListItemObject.product.masterProduct.ID) : null;
+        var wishListMaxQuantity;
+        if (isPLEnabled && "productPageMaxQuantity" in item.product.custom && !empty(item.product.custom.productPageMaxQuantity) && item.product.custom.productPageMaxQuantity > 0) {
+            if (productListItemObject.quantityValue > productListItemObject.product.custom.productPageMaxQuantity) {
+                wishListMaxQuantity = (!empty(productListItemObject.quantityValue)) ? productListItemObject.quantityValue : preferences.maxOrderQty;
+            } else {
+                wishListMaxQuantity = (master_product.custom.productPageMaxQuantity > 0) ? master_product.custom.productPageMaxQuantity : preferences.maxOrderQty;
+            }
+        }
         result = {
             pid: productListItemObject.productID,
             UUID: productListItemObject.UUID,
@@ -192,7 +203,8 @@ function createProductListItemObject(productListItemObject) {
             selectedOptions: getSelectedOptions(options),
             variantAttributes: getVariantAttributes(productListItemObject.product),
             pdpUrl : URLUtils.url("Product-Show", "pid", productListItemObject.productID).toString(),
-            hasSizeVariant: hasSizeVariant(productListItemObject.product)
+            hasSizeVariant: hasSizeVariant(productListItemObject.product),
+            wishListMaxQuantity: wishListMaxQuantity,
         };
         readyToOrder(result, productListItemObject.product.variationModel);
         availability(result, productListItemObject.quantityValue, productListItemObject.product.minOrderQuantity.value, productListItemObject.product.availabilityModel);

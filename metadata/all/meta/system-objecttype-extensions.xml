@@ -3869,6 +3869,28 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="productPageMaxQuantity">
+                <display-name xml:lang="x-default">productPageMaxQuantity</display-name>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="maxOrderQuantity">
+                <display-name xml:lang="x-default">MaxorderQuantity</display-name>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncFlammabilityWarning">
                 <display-name xml:lang="x-default">FlammabilityWarning</display-name>
                 <description xml:lang="x-default">Displayed at PDP Materials &amp; Care Tab Details Tab</description>
@@ -4915,6 +4937,8 @@
                 <attribute attribute-id="gapIncclassName"/>
                 <attribute attribute-id="gapIncwebProductType"/>
                 <attribute attribute-id="gapIncdivisionName"/>
+                <attribute attribute-id="maxOrderQuantity"/>
+                <attribute attribute-id="productPageMaxQuantity"/>
             </attribute-group>
             <attribute-group group-id="GAPCustomAttributes">
                 <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
@@ -6083,6 +6107,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="enablePurchaseLimit">
+                <display-name xml:lang="x-default">enablePurchaseLimit</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="PRApiKey">
                 <display-name xml:lang="x-default">API Key</display-name>
@@ -7810,6 +7840,29 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="enableStaticCollabMsg">
+                <display-name xml:lang="x-default">Enable Static Collab Msg</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enable": true
+                        },
+                        "br": {
+                            "enable": true
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="collabCategoryIds">
+                <display-name xml:lang="x-default">Collab Category Ids</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -7859,6 +7912,9 @@
                 <attribute attribute-id="enableTealiumToken"/>
                 <attribute attribute-id="productTileImageSize"/>
                 <attribute attribute-id="enableDNSSConentObject"/>
+                <attribute attribute-id="enablePurchaseLimit"/>
+                <attribute attribute-id="enableStaticCollabMsg"/>
+                <attribute attribute-id="collabCategoryIds"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
