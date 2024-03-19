@@ -400,8 +400,8 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     var pdplink = $(this).attr("href");
     var quickViewUrl = $(this).data("quickviewurl");
     $(this).parents(".swatches").find("a").removeClass("selected-color");
-    $(this).closest(".product-tile").find(".image-container source").attr("srcset", newImage);
-    $(this).closest(".product-tile").find(".image-container source").attr("data-srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container img").attr("src", newImage);
+    // $(this).closest(".product-tile").find(".image-container img").attr("data-srcset", newImage);
     $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
     $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
