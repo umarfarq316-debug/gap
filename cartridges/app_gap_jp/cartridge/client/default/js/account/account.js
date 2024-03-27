@@ -149,7 +149,18 @@ module.exports = {
             pwd.match('[-“"@#$%^&*()_+]') ? $pwdRuleContainer.find(".pwd-rule-specialchar").removeClass("show-warning") : $pwdRuleContainer.find(".pwd-rule-specialchar").addClass("show-warning");
         }
 
-        document.getElementById('registration-form-password').addEventListener('input', function(event) {
+        $('#registration-form-password').on('input', function(event) {
+            // Get the current value of the input field
+            let currentValue = event.target.value;
+            // Replace special character “ with "
+            let newValue = currentValue.replace(/”/g, '"');
+            // Only update the value of the input field if it has changed
+            if (newValue !== currentValue) {
+                event.target.value = newValue;
+            }
+        });
+
+        $('#registration-form-password-confirm').on('input', function(event) {
             // Get the current value of the input field
             let currentValue = event.target.value;
             // Replace special character “ with "
