@@ -55,7 +55,7 @@ function getDefaultPopularSearchTerms() {
     if (System.getInstanceType() != System.PRODUCTION_SYSTEM) {
         var URLUtils = require("dw/web/URLUtils");
         var ACTION_ENDPOINT = "Search-Show";
-        var defaultPhrases = preferenceHelper.getValue("defaultPopularSearchTerms") || "";
+        var defaultPhrases = preferenceHelper.getBrandValueFromJson("defaultPopularSearchTerms") || "";
         for (var i = 0; i < defaultPhrases.length; i++) {
             var phrase = defaultPhrases[i];
             phrases.push({
