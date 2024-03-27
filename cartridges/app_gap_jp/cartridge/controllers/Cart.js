@@ -127,6 +127,8 @@ server.append("Show", function (req, res, next) {
     var removeSaveLaterUrl = URLUtils.url("Cart-RemoveSaveLater");
     var freeShippingAmount;
     var saveLaterObjects = saveLaterHelper.getSaveLaterObject(req);
+    var isStaticMsgEnabled = preferences.getBrandValueFromJson("enableStaticCollabMsg");
+    viewData.isStaticMsgEnabled = isStaticMsgEnabled;
     viewData.saveLaterObjects = saveLaterObjects ;
     viewData.addToCartUrl = addToCartUrl;
     viewData.removeSaveLaterUrl = removeSaveLaterUrl;
@@ -361,11 +363,18 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
         : [];
     var options = req.form.options ? JSON.parse(req.form.options) : [];
     var quantity;
-    var result;
+    var result = {};
     var pidsObj;
     var cid= req.querystring.cgid;
 
-    if (currentBasket) {
+    // Limit max product
+    var storefrontpreferences = require("*/cartridge/config/preferences.js");
+    var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
+    if (isPLEnabled === true) {
+        result = cartHelper.validateProductLimit(req.form.pidsObj, productId, currentBasket, req);
+    }
+
+    if (currentBasket && !result.error) {
         Transaction.wrap(function () {
             if (!req.form.pidsObj) {
                 quantity = parseInt(req.form.quantity, 10);
@@ -539,6 +548,8 @@ server.append("MiniCartShow", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.append("UpdateQuantity", function (req, res, next) {
+    var Resource = require("dw/web/Resource");
+    var storefrontpreferences = require("*/cartridge/config/preferences.js");
     var BasketMgr = require("dw/order/BasketMgr");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var Transaction = require("dw/system/Transaction");
@@ -555,6 +566,23 @@ server.append("UpdateQuantity", function (req, res, next) {
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
+
+    var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
+    var result = {};
+    if (isPLEnabled === true) {
+        for (let index = 0; index < viewData.items.length; index++) {
+            const element = viewData.items[index];
+            result = cartHelper.validateProductLimit(false, element.id, currentBasket, req);
+        }
+    }
+
+    if (result.error) {
+        res.setStatusCode(500);
+        res.json({
+            errorMessage: Resource.msg('error.cannot.update.product.quantity', 'cart', null)
+        });
+    }
+
     return next();
 });
 

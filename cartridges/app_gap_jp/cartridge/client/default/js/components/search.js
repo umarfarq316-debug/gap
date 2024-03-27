@@ -271,7 +271,7 @@ module.exports = function () {
         $(this).find('option:first').hide();
     });
 
-    $('#shippingAddressOnedefault, #address1, #billingAddressOne').on('input', function() {
+    $('.form-control').on('input', function() {
         var value = $(this).val();
   
         if (containsForbiddenCombination(value) || containsEmojis(value)) {
@@ -279,7 +279,7 @@ module.exports = function () {
         }
     });
   
-    $('#shippingAddressOnedefault, #address1, #billingAddressOne').on('paste', function(event) {
+    $('.form-control').on('paste', function(event) {
         var pastedText = (event.originalEvent || event).clipboardData.getData('text/plain');
   
         if (containsForbiddenCombination(pastedText) || containsEmojis(pastedText)) {

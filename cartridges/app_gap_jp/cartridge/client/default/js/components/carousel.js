@@ -297,34 +297,36 @@ module.exports = function () {
     }
 
     glideSlider();
-    $('body').on('carousel:setup', function () {
-        var $carouselInner = $(".experience-einstein-carousel .carousel-inner");
-        $carouselInner.find("script").remove();
+    $(window).on('load', function() {
+        $('body').on('carousel:setup', function () {
+            var $carouselInner = $(".experience-einstein-carousel .carousel-inner");
+            $carouselInner.find("script").remove();
 
-        var slideContainer = $carouselInner.closest(".einstein-carousel");
-        $carouselInner.not(".slick-initialized").slick({
-            infinite: false,
-            mobileFirst: true,
-            dots: slideContainer.data("dots") != undefined,
-            arrows: true,
-            slidesToShow: slideContainer.data("xs") ? slideContainer.data("xs") : 2.5,
-            responsive: [
-                {
-                    breakpoint: breakpointUtil.breakpoints.lg,
-                    settings: {
-                        slidesToShow: slideContainer.data("md") ? slideContainer.data("md") : 5.1,
+            var slideContainer = $carouselInner.closest(".einstein-carousel");
+            $carouselInner.not(".slick-initialized").slick({
+                infinite: false,
+                mobileFirst: true,
+                dots: slideContainer.data("dots") != undefined,
+                arrows: true,
+                slidesToShow: slideContainer.data("xs") ? slideContainer.data("xs") : 2.5,
+                responsive: [
+                    {
+                        breakpoint: breakpointUtil.breakpoints.lg,
+                        settings: {
+                            slidesToShow: slideContainer.data("md") ? slideContainer.data("md") : 5.1,
+                        }
+                    },
+                    {
+                        breakpoint: breakpointUtil.breakpoints.sm,
+                        settings: {
+                            slidesToShow: slideContainer.data("sm") ? slideContainer.data("sm") : 3.1,
+                        }
                     }
-                },
-                {
-                    breakpoint: breakpointUtil.breakpoints.sm,
-                    settings: {
-                        slidesToShow: slideContainer.data("sm") ? slideContainer.data("sm") : 3.1,
-                    }
-                }
-            ]
+                ]
+            });
+
+            slideContainer.removeClass("d-none");
+            $("[class^=carousel-control-]").remove();
         });
-
-        slideContainer.removeClass("d-none");
-        $("[class^=carousel-control-]").remove();
     });
 };
