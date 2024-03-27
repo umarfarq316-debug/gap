@@ -74,5 +74,38 @@ module.exports = {
             var selectedOption = $(this).find(":selected").text();
             $(this).next(".selected").text(selectedOption);
         }).trigger("change");
+
+        $('#currentPassword').on('input', function(event) {
+            // Get the current value of the input field
+            let currentValue = event.target.value;
+            // Replace special character “ with "
+            let newValue = currentValue.replace(/”/g, '"');
+            // Only update the value of the input field if it has changed
+            if (newValue !== currentValue) {
+                event.target.value = newValue;
+            }
+        });
+
+        $('#newPassword').on('input', function(event) {
+            // Get the current value of the input field
+            let currentValue = event.target.value;
+            // Replace special character “ with "
+            let newValue = currentValue.replace(/”/g, '"');
+            // Only update the value of the input field if it has changed
+            if (newValue !== currentValue) {
+                event.target.value = newValue;
+            }
+        });
+
+        $('#newPasswordConfirm').on('input', function(event) {
+            // Get the current value of the input field
+            let currentValue = event.target.value;
+            // Replace special character “ with "
+            let newValue = currentValue.replace(/”/g, '"');
+            // Only update the value of the input field if it has changed
+            if (newValue !== currentValue) {
+                event.target.value = newValue;
+            }
+        });
     }
 };
