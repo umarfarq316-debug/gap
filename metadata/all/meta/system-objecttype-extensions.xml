@@ -6505,7 +6505,7 @@
             </attribute-definition>
             <attribute-definition attribute-id="defaultPopularSearchTerms">
                 <display-name xml:lang="x-default">Default Popular Search Terms</display-name>
-                <type>set-of-string</type>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
