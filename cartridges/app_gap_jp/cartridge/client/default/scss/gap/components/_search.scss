@@ -278,3 +278,10 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         display: none;
     }
 }
+
+.container .refinement-bar {
+    @include media-breakpoint-up(lg) {
+        height: 565px !important;
+    }
+}
+
