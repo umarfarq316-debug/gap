@@ -175,7 +175,7 @@ function createProductListItemObject(productListItemObject) {
         var options = getOptions(productListItemObject);
         var master_product = !productListItemObject.product.isMaster() ? ProductMgr.getProduct(productListItemObject.product.masterProduct.ID) : null;
         var wishListMaxQuantity;
-        if (isPLEnabled && "productPageMaxQuantity" in item.product.custom && !empty(item.product.custom.productPageMaxQuantity) && item.product.custom.productPageMaxQuantity > 0) {
+        if (isPLEnabled && "productPageMaxQuantity" in productListItemObject.product.custom && !empty(productListItemObject.product.custom.productPageMaxQuantity) && productListItemObject.product.custom.productPageMaxQuantity > 0) {
             if (productListItemObject.quantityValue > productListItemObject.product.custom.productPageMaxQuantity) {
                 wishListMaxQuantity = (!empty(productListItemObject.quantityValue)) ? productListItemObject.quantityValue : preferences.maxOrderQty;
             } else {
