@@ -49,20 +49,16 @@ function getEinsteinPopularSearchTerms() {
 * Retrieves popular storefront search terms define in site preference defaultPopularSearchTerms
 */
 function getDefaultPopularSearchTerms() {
-    var System = require("dw/system/System");
     var phrases = [];
-
-    if (System.getInstanceType() != System.PRODUCTION_SYSTEM) {
-        var URLUtils = require("dw/web/URLUtils");
-        var ACTION_ENDPOINT = "Search-Show";
-        var defaultPhrases = preferenceHelper.getBrandValueFromJson("defaultPopularSearchTerms") || "";
-        for (var i = 0; i < defaultPhrases.length; i++) {
-            var phrase = defaultPhrases[i];
-            phrases.push({
-                value: phrase,
-                url: URLUtils.url(ACTION_ENDPOINT, "q", phrase).toString()
-            });
-        }
+    var URLUtils = require("dw/web/URLUtils");
+    var ACTION_ENDPOINT = "Search-Show";
+    var defaultPhrases = preferenceHelper.getBrandValueFromJson("defaultPopularSearchTerms") || "";
+    for (var i = 0; i < defaultPhrases.length; i++) {
+        var phrase = defaultPhrases[i];
+        phrases.push({
+            value: phrase,
+            url: URLUtils.url(ACTION_ENDPOINT, "q", phrase).toString()
+        });
     }
     return {
         available: phrases.length != 0,
