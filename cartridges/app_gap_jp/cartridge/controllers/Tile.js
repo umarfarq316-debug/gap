@@ -95,4 +95,20 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     next();
 });
 
+server.get('ISMInclude', function (req, res, next) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var categoryData = CatalogMgr.getCategory(req.querystring.subCategoryID);
+    var subCategoryCustom = categoryData ? categoryData.custom : null;
+    if (req.querystring.first) {
+        res.render('/search/firstISMTile', {
+            subCategoryCustom: subCategoryCustom
+        });
+    } else {
+        res.render('/search/lastISMTile', {
+            subCategoryCustom: subCategoryCustom
+        });
+    }
+    next();
+});
+
 module.exports = server.exports();
