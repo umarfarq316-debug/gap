@@ -200,6 +200,8 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
                 $("button.reset").removeClass("resetClicked");
                 sessionStorage.removeItem(IconFilterPLP);
             }
+            swatchesSlider();
+            checkArrowsVisibility();
         },
         error: function () {
             $.spinner().stop();
@@ -338,6 +340,7 @@ function loadMore($target, async, event, trackSessionClick) {
                 $.spinner().stop();
             }
             swatchesSlider();
+            checkArrowsVisibility();
         },
         error: function () {
             if (trackSessionClick) {
@@ -638,25 +641,25 @@ function applyCustomSelectSort() {
     }
 }
 
+function checkArrowsVisibility() {
+    $(".swatches-slider").each(function () {
+        var slider = $(this);
+        var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
+        if (arrowsVisible) {
+            slider.addClass("arrows-visible");
+        } else {
+            slider.removeClass("arrows-visible");
+        }
+    });
+}
+
 $(document).ready(function () {
     swatchesSlider();
-    function checkArrowsVisibility() {
-        $(".swatches-slider").each(function () {
-            var slider = $(this);
-            var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
-            if (arrowsVisible) {
-                slider.addClass("arrows-visible");
-            } else {
-                slider.removeClass("arrows-visible");
-            }
-        });
-    }
-
     checkArrowsVisibility();
     $(window).on("resize", checkArrowsVisibility);
 
     // to fix spinner loading issue on product tile white space
-    $(".product").on("click", (e) => {
+    $(document).on("click", ".product", function () {
         setTimeout(function () {
             $(".veil").hide();
         }, 0);
