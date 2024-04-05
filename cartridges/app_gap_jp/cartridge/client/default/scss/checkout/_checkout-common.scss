@@ -50,6 +50,16 @@ header {
     }
 }
 
+
+.sticky-simplified-header {
+    @include media-breakpoint-down(sm) {
+        position: fixed !important;
+        top: 0;
+        width: 100%;
+        z-index: 3;
+    }
+}
+
 .simplified-footer {
     color: $white;
     background-color: $nero;
