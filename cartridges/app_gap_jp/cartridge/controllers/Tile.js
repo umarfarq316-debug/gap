@@ -109,17 +109,10 @@ server.get('ISMInclude', function (req, res, next) {
     var categoryData = CatalogMgr.getCategory(req.querystring.subCategoryID);
     var subCategoryCustom = categoryData ? categoryData.custom : null;
     
-    if (("enablefirstProductGridBanner" in subCategoryCustom && subCategoryCustom.enablefirstProductGridBanner) || ("enableLastProductGridBanner" in subCategoryCustom && subCategoryCustom.enableLastProductGridBanner)) {
-        if (req.querystring.first) {
-            res.render('/search/firstISMTile', {
-                subCategoryCustom: subCategoryCustom
-            });
-        } else {
-            res.render('/search/lastISMTile', {
-                subCategoryCustom: subCategoryCustom
-            });
-        }
-    }
+    res.render('product/firstISMTile', {
+        subCategoryCustom: subCategoryCustom,
+        position : req.querystring.first ? req.querystring.first : ""
+    });
     next();
 });
 
