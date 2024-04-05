@@ -532,6 +532,10 @@ Object.assign(search, {
                     return updateProductGrids($(this), e, false, true);
                 }
             })
+            .on("click", ".filtersGap", function (e) {
+                e.preventDefault();
+                $('html, body').animate({scrollTop: 0}, 800);
+            })
             // on close of filters
             .on("click", ".refinement-bar .overlay-close-button", function () {
                 $("body").removeClass("no-scroll");
