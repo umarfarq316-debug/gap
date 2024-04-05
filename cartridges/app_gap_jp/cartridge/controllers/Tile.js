@@ -108,7 +108,8 @@ server.get('ISMInclude', function (req, res, next) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var categoryData = CatalogMgr.getCategory(req.querystring.subCategoryID);
     var subCategoryCustom = categoryData ? categoryData.custom : null;
-    if (subCategoryCustom.enablefirstProductGridBanner || subCategoryCustom.enableLastProductGridBanner) {
+    
+    if (("enablefirstProductGridBanner" in subCategoryCustom && subCategoryCustom.enablefirstProductGridBanner) || ("enableLastProductGridBanner" in subCategoryCustom && subCategoryCustom.enableLastProductGridBanner)) {
         if (req.querystring.first) {
             res.render('/search/firstISMTile', {
                 subCategoryCustom: subCategoryCustom
