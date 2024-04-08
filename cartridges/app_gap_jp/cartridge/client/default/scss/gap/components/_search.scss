@@ -281,24 +281,26 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
 .container .refinement-bar {
     @include media-breakpoint-up(lg) {
-        height: 595px !important;
+        height: 495px !important;
         overflow-y: hidden;
-        padding-bottom: 8rem;
     }
 }
 
 .container .refinement-bar:hover {
     @include media-breakpoint-up(lg) {
-        overflow-y: auto;
+        overflow-y: scroll;
     }
 
     @include media-breakpoint-up(lg) {
-        .refinements {
-            padding-right: 1.963rem;
-        }
         .down-arrow {
-            right: 4px;
+            margin-right: -5px;
         }
+    }
+}
+
+.refinements .title .down-arrow {
+    @include media-breakpoint-up(lg) {
+        right: 0;
     }
 }
 
