@@ -582,6 +582,8 @@ Object.assign(search, {
                     removeEmptySizeFilters();
                     applyCustomSelectSort();
                     $.spinner().stop();
+                    swatchesSlider();
+                    checkArrowsVisibility();
                 },
                 error: function () {
                     $.spinner().stop();
