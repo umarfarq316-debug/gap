@@ -19,7 +19,7 @@
             <isinclude template="search/components/resetLink" />
         </isif>
     </div>
-    <div class="refinements">
+    <div class="refinements ${require('*/cartridge/scripts/helpers/brand').isGAPBrand() ? 'gap' : 'brFiter'}">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
             <isif condition="${refinement.values.length == 0}">
                 <iscomment> skip the refinement, if there is no refinement values </iscomment>
