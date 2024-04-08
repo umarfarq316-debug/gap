@@ -539,6 +539,9 @@ Object.assign(search, {
             .on("click", ".refinements input", function () {
                 $('html, body').animate({scrollTop: 0}, 800);
             })
+            .on("click", ".refinements button", function () {
+                $('html, body').animate({scrollTop: 0}, 800);
+            })
             .on("click", ".brFiter input", function () {
                 $('html, body').animate({scrollTop: 0}, 800);
             })
