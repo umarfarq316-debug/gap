@@ -281,7 +281,38 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
 .container .refinement-bar {
     @include media-breakpoint-up(lg) {
-        height: 565px !important;
+        height: 595px !important;
+        overflow-y: hidden;
+        padding-bottom: 8rem;
     }
 }
 
+.container .refinement-bar:hover {
+    @include media-breakpoint-up(lg) {
+        overflow-y: auto;
+    }
+
+    @include media-breakpoint-up(lg) {
+        .refinements {
+            padding-right: 1.963rem;
+        }
+        .down-arrow {
+            right: 4px;
+        }
+    }
+}
+
+.container .refinement-bar::-webkit-scrollbar {
+    @include media-breakpoint-up(lg) {
+        width:5px;
+        height: 10px;
+    }
+}
+
+.refinement-bar::-webkit-scrollbar-thumb {
+    background: lightgray; /* Color of the thumb */
+    border-radius: 4px; /* Radius of the thumb */
+    height: 5px; /* Set the height of the thumb */
+    max-height: 5px;
+    min-height: 5px;
+}
