@@ -51,8 +51,28 @@ function getProfileServiceHeaders(serviceName) {
 
     return headers;
 }
+/**
+ * Gets the headers object for profile services
+ *
+ * @param {String} serviceName - service name
+ * @returns {Object}
+ */
+function getProfileDeleteServiceHeaders(serviceName) {
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+
+    var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
+    var headers = getServiceHeaders(serviceName);
+
+    if (profileServiceHeaders && profileServiceHeaders.appName) {
+        headers["X-App-Name"] = profileServiceHeaders.appName;
+    }
+
+    return headers;
+}
 
 module.exports = {
     getServiceHeaders: getServiceHeaders,
-    getProfileServiceHeaders: getProfileServiceHeaders
+    getProfileServiceHeaders: getProfileServiceHeaders,
+    getProfileDeleteServiceHeaders: getProfileDeleteServiceHeaders
 };
