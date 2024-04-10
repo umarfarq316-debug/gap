@@ -534,19 +534,19 @@ Object.assign(search, {
             })
             .on("click", ".filtersGap", function (e) {
                 e.preventDefault();
-                $('html, body').animate({scrollTop: 0}, 800);
+                $('html, body').animate({scrollTop: 25}, 800);
             })
             .on("click", ".refinements input", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
+                $('html, body').animate({scrollTop: 25}, 800);
             })
             .on("click", ".refinements button", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
+                $('html, body').animate({scrollTop: 25}, 800);
             })
             .on("click", ".brFiter input", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
+                $('html, body').animate({scrollTop: 25}, 800);
             })
             .on("click", ".brFiter button", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
+                $('html, body').animate({scrollTop: 25}, 800);
             })
             // on close of filters
             .on("click", ".refinement-bar .overlay-close-button", function () {
