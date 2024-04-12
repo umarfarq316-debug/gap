@@ -1076,9 +1076,6 @@ server.post(
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
         var CustomerMgr = require("dw/customer/CustomerMgr");
-        var profileDelLogger = require("dw/system/Logger").getLogger("profileDel", "ProfileDel");
-        var UUIDUtils = require("dw/util/UUIDUtils");
-        var preferences = require("*/cartridge/scripts/helpers/preference");
 
         var withdrawalForm = server.forms.getForm("withdrawal");
         var orderHistoryWithdrawal = withdrawalForm.orderhistorywithdrawal.htmlValue ;
@@ -1105,7 +1102,7 @@ server.post(
 
             // If CRM withdraw is successful
             if (profileData && CRMWithdrawResponse.error == null && CRMWithdrawResponse.responseCode
-                && CRMWithdrawResponse.responseCode == 200 && !profileHelper.getCRMProfileData().active) {
+                    && CRMWithdrawResponse.responseCode == 200 && !profileHelper.getCRMProfileData().active) {
                 var currentCustomer = req.currentCustomer.raw;
                 var profile = currentCustomer.profile;
 
@@ -1114,31 +1111,6 @@ server.post(
                     Transaction.wrap(function () {
                         profile.custom.isCRMCustomer = false;
                     });
-                }
-                //CCPA profile Delete implementation
-                try {
-                    
-                    var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
-                    var uuid = UUIDUtils.createUUID();
-                    var serviceParams = {
-                        appName: profileServiceHeaders.appName,
-                        correlationId: profile ? profile.customerNo : "",
-                        emailAddress: profile ? profile.email : "",
-                        requestId: uuid
-                    };
-                    var serviceResult = gapProfileHelper.deleteCustomerAccount(serviceParams);
-                    if (serviceResult && serviceResult.responseCode == "200") {
-                        profileDelLogger.info("Profile Delete Response Code: {0} : {1} for profile id : {2}", JSON.stringify(serviceResult.responseCode), JSON.stringify(serviceResult.response), profile.email);
-                    } else {
-                        Transaction.wrap(function () {
-                            var  ProfileDeleteInfoObj = require('dw/object/CustomObjectMgr').createCustomObject("ProfileDeleteInfoObj", serviceParams.correlationId.toString());
-                            ProfileDeleteInfoObj.custom.profileDeletePayload = serviceResult.svc.requestData;
-                        });
-
-                        profileDelLogger.error(serviceResult.response + ": " + serviceResult.responseCode);
-                    }
-                } catch (error) {
-                    profileDelLogger.error(error.message + ": " + error.stack);
                 }
 
                 var gapProfile = JSONHelper.parse(gapProfileHelper.getUserProfile().userInfo);

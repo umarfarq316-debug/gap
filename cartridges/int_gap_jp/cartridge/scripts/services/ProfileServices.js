@@ -80,55 +80,6 @@ function updateUserProfile(profileObj) {
 }
 
 /**
- * Create customer account in GapTech system
- *
- * @returns {Object} The api response
- */
-function deleteCustomerAccount(registrationFormObj) {
-    var deleteData = deleteAccountRequestObject(registrationFormObj);
-
-    return deleteProfile(deleteData);
-}
-
-/**
- * Delete customer account in GapTech system
- *
- * @param {Object} deleteData - The data required for profile deletion
- * @returns {Object} The API response
- */
-function deleteProfile(deleteData) {
-    try {
-        var headers = serviceHelper.getProfileDeleteServiceHeaders(APIConstants.OAUTH_USER_DEL_SERVICE);
-        var response = GapServicesManager.post(APIConstants.OAUTH_USER_DEL_SERVICE)
-            .setHeaders(headers)
-            .send({ body: deleteData });
-
-        return response;
-
-    } catch (err) {
-        Logger.error(err);
-        return {
-            error: true,
-            message: err.toString()
-        };
-    }
-}
-
-/**
- * Create Request data for account creation api call
- * @param {object} registrationFormObj
- * @returns {object}
- */
-function deleteAccountRequestObject(ObjData) {
-    return {
-        "emailAddress": ObjData.emailAddress,
-        "correlationId": ObjData.correlationId,
-        "requestId": ObjData.requestId,
-        "requestType": ["EPSILON", "LOYALTY_DB", "CCPS", "LOYALTY_PROFILE", "ECOM_PROFILE"]
-    };
-}
-
-/**
  * This method builds the HTTP call to update email service
  *
  * @param {Object} emailAddress - New email address
@@ -331,6 +282,5 @@ module.exports = {
     updateUserPassword: updateUserPassword,
     sendPasswordResetEmail: sendPasswordResetEmail,
     validatePasswordResetLink: validatePasswordResetLink,
-    setNewPassword: setNewPassword,
-    deleteCustomerAccount: deleteCustomerAccount
+    setNewPassword: setNewPassword
 };
