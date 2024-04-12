@@ -518,6 +518,7 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
+                $('html, body').animate({scrollTop: 0}, 800);
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
@@ -534,19 +535,20 @@ Object.assign(search, {
             })
             .on("click", ".filtersGap", function (e) {
                 e.preventDefault();
-                $('html, body').animate({scrollTop: 25}, 800);
+                $('html, body').animate({scrollTop: 0}, 800);
             })
             .on("click", ".refinements input", function () {
-                $('html, body').animate({scrollTop: 25}, 800);
+                $('html, body').animate({scrollTop: 0}, 800);
             })
-            .on("click", ".refinements button", function () {
-                $('html, body').animate({scrollTop: 25}, 800);
+            .on("click", ".refinements button", function (e) {
+                $('html, body').animate({scrollTop: 0}, 800);
             })
             .on("click", ".brFiter input", function () {
-                $('html, body').animate({scrollTop: 25}, 800);
+                $('html, body').animate({scrollTop: 0}, 800);
+                $(".search-results-top").animate({scrollTop: 0}, 800);
             })
             .on("click", ".brFiter button", function () {
-                $('html, body').animate({scrollTop: 25}, 800);
+                $('html, body').animate({scrollTop: 0}, 800);
             })
             // on close of filters
             .on("click", ".refinement-bar .overlay-close-button", function () {
