@@ -4,7 +4,6 @@ module.exports = {
     // service names
     OAUTH_TOKEN_SERVICE: "gaptech.credentials.https.post",
     OAUTH_USER_INFO_SERVICE: "gaptech.profile.customers.all",
-    OAUTH_USER_DEL_SERVICE: "gaptech.profile.delete.post",
     ORDER_NUMBER_SERVICE: "gaptech.orders.https.all",
     CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
     AVS_SERVICE: "gaptech.avs.https.post",
