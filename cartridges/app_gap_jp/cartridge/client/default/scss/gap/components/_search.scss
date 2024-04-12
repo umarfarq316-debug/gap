@@ -281,7 +281,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
 .container .refinement-bar {
     @include media-breakpoint-up(lg) {
-        height: 495px !important;
+        height: 80vh !important;
         overflow-y: hidden;
     }
 }
@@ -295,10 +295,13 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         .down-arrow {
             margin-right: -5px;
         }
+        .up-arrow {
+            margin-right: -5px;
+        }
     }
 }
 
-.refinements .title .down-arrow {
+.refinements .title .down-arrow, .refinements .title .up-arrow {
     @include media-breakpoint-up(lg) {
         right: 0;
     }
