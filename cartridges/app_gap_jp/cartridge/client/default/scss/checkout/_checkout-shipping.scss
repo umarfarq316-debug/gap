@@ -34,6 +34,82 @@
     }
 }
 
+.order-summary-step-4 {
+    @include media-breakpoint-down(lg) {
+        padding: rem-calc(16);
+    }
+    .section-title {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 400;
+        color: $nero;
+
+        &::after {
+            background: url($icon-arrow-up-black) no-repeat;
+            content: "";
+            height: rem-calc(12);
+            margin: rem-calc(8 0 0 8);
+            position: absolute;
+            width: rem-calc(16);
+        }
+    }
+
+    .summary-container {
+        border-bottom: solid rem-calc(1) $athens-gray;
+    }
+
+    .summary-header {
+        &.collapsed {
+            .section-title {
+                &::after {
+                    background: url($icon-arrow-down) no-repeat;
+                    content: "";
+                    height: rem-calc(12);
+                    margin: rem-calc(8 0 0 8);
+                    position: absolute;
+                    width: rem-calc(16);
+                }
+            }
+
+            .product-image-section {
+                display: none;
+            }    
+        }
+
+        .product-image-section {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: rem-calc(2.75);
+
+            .item-image {
+                height: rem-calc(80);
+                margin: 0;
+                width: rem-calc(60);
+            }
+
+            .product-image {
+                margin: 0;
+            }
+        }
+    }
+
+    .summary-details {
+        .order-product-summary {
+            margin: 0;
+
+            .card-body {
+                padding: 0;
+            }
+        }
+    }
+
+    .summary-details {
+        .rewards-section {
+            margin-top: 0;
+        }
+    }
+}
+
 .checkout-page,
 .address-form-container {
     .card-header-custom,
@@ -447,5 +523,23 @@
             position: static;
             margin-left: rem-calc(8);
         }
+    }
+}
+
+.order-review-actions {
+    background: $white;
+    border-top: solid rem-calc(1) $athens-gray;
+    bottom: rem-calc(-1);
+    padding: rem-calc(16);
+    position: sticky;
+    z-index: 1;
+
+    .user-acknowledgement-text {
+        padding-top: rem-calc(10);
+    }
+
+    .place-order {
+        background-color: $prussian-blue;
+        height: rem-calc(48);
     }
 }
