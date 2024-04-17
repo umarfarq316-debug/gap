@@ -180,8 +180,6 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
             applyCustomSelectSort();
             $.spinner().stop();
-            $('html, body').animate({scrollTop: 80}, 800);
-            $('body').removeClass('no-scroll');
             function scroll_view(IconFilterPLP) {
                 if (IconFilterPLP && $(".resetClicked").length > 0) {
                     var element = document.getElementById(IconFilterPLP);
@@ -521,16 +519,21 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
+                $('html, body').animate({scrollTop: 80}, 800);
+                $('body').removeClass('no-scroll');
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
             .on("change", '.refinements [type="range"]', function (e) {
+                $('html, body').animate({scrollTop: 80}, 800);
+                $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
             // Handle apply filter refinement selection for mobile
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
                 $("body").removeClass("no-scroll");
+                $('html, body').animate({scrollTop: 80}, 800);
                 if ($(this).data("href")) {
                     return updateProductGrids($(this), e, false, true);
                 }
