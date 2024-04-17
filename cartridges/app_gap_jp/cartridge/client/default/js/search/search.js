@@ -180,7 +180,8 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
             applyCustomSelectSort();
             $.spinner().stop();
-
+            $('html, body').animate({scrollTop: 80}, 800);
+            $('body').removeClass('no-scroll');
             function scroll_view(IconFilterPLP) {
                 if (IconFilterPLP && $(".resetClicked").length > 0) {
                     var element = document.getElementById(IconFilterPLP);
@@ -495,7 +496,9 @@ Object.assign(search, {
             $(".refinement-bar").closest(".tab-pane.active").siblings().attr("aria-hidden", true);
             $(".refinement-bar").closest(".container.search-results").siblings().attr("aria-hidden", true);
             $(".refinement-bar .close").focus();
-            $("body").addClass("no-scroll");
+            if($(window).width() >= 991) {
+                $("body").addClass("no-scroll");
+            }
         });
     },
     applyFilter: function () {
@@ -518,7 +521,6 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
-                $('html, body').animate({scrollTop: 0}, 800);
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
@@ -532,23 +534,6 @@ Object.assign(search, {
                 if ($(this).data("href")) {
                     return updateProductGrids($(this), e, false, true);
                 }
-            })
-            .on("click", ".filtersGap", function (e) {
-                e.preventDefault();
-                $('html, body').animate({scrollTop: 0}, 800);
-            })
-            .on("click", ".refinements input", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
-            })
-            .on("click", ".refinements button", function (e) {
-                $('html, body').animate({scrollTop: 0}, 800);
-            })
-            .on("click", ".brFiter input", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
-                $(".search-results-top").animate({scrollTop: 0}, 800);
-            })
-            .on("click", ".brFiter button", function () {
-                $('html, body').animate({scrollTop: 0}, 800);
             })
             // on close of filters
             .on("click", ".refinement-bar .overlay-close-button", function () {
