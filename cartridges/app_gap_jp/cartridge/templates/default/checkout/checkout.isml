@@ -16,7 +16,7 @@
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
         <isinclude template="reporting/reportingUrls" />
     </isif>
-    <div class="row d-lg-none contain order-summary-header  <isif condition="${pdict.currentStage === "placeOrder"}">d-none</isif>">
+    <div class="row d-lg-none contain order-summary-header">
         <div class="col-12 order-summary-main">
             <div class="col-6 card-header order-summary-title">
                 <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
@@ -290,4 +290,4 @@
             <iscontentasset aid="order-review-user-acknowledgement-br" />
         </isif>
     </div>
-<
+</div>

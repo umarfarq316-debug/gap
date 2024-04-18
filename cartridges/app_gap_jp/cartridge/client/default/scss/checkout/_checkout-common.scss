@@ -721,3 +721,7 @@ header {
         background-image: url($icon-arrow-down);
     }
 }
+
+.summary.expanded .card.order-product-summary {
+    padding-top: 140px;
+}
