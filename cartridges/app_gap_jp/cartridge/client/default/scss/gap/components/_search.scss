@@ -278,3 +278,46 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         display: none;
     }
 }
+
+.container .refinement-bar {
+    @include media-breakpoint-up(lg) {
+        height: 80vh !important;
+        overflow-y: hidden;
+    }
+}
+
+.container .refinement-bar:hover {
+    @include media-breakpoint-up(lg) {
+        overflow-y: scroll;
+    }
+
+    @include media-breakpoint-up(lg) {
+        .down-arrow {
+            margin-right: -5px;
+        }
+        .up-arrow {
+            margin-right: -5px;
+        }
+    }
+}
+
+.refinements .title .down-arrow, .refinements .title .up-arrow {
+    @include media-breakpoint-up(lg) {
+        right: 0;
+    }
+}
+
+.container .refinement-bar::-webkit-scrollbar {
+    @include media-breakpoint-up(lg) {
+        width:5px;
+        height: 10px;
+    }
+}
+
+.refinement-bar::-webkit-scrollbar-thumb {
+    background: lightgray; /* Color of the thumb */
+    border-radius: 4px; /* Radius of the thumb */
+    height: 5px; /* Set the height of the thumb */
+    max-height: 5px;
+    min-height: 5px;
+}

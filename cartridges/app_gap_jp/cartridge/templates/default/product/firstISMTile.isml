@@ -1,0 +1,24 @@
+<isset name="subCategoryCustom" value="${pdict.subCategoryCustom}" scope="page" />
+<isset name="isGapBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<isset name="currentSiteTime" value="${require("dw/system/Site").getCalendar().getTime()}" scope="page" />
+<isif condition="${!empty(pdict.position)}">
+    <isif condition="${subCategoryCustom.productGridBannerImage && subCategoryCustom.enablefirstProductGridBanner && ((subCategoryCustom.firstGridBannerStartTime <= currentSiteTime && subCategoryCustom.firstGridBannerEndTime >= currentSiteTime) || (empty(subCategoryCustom.firstGridBannerStartTime) && empty(subCategoryCustom.firstGridBannerEndTime))|| (subCategoryCustom.firstGridBannerStartTime <= currentSiteTime && empty(subCategoryCustom.firstGridBannerEndTime)))}">
+        <div class="col-6 ${isGapBrand ? 'col-sm-3' : 'col-sm-4'}">
+            <isinclude template="search/components/firstMarketingBanner" sf-toolkit="on" />
+        </div>
+    <iselseif condition="${subCategoryCustom.firstProductGridBannerImage2 && subCategoryCustom.enablefirstProductGridBanner && ((subCategoryCustom.firstGridBannerStartTime2 <= currentSiteTime && subCategoryCustom.firstGridBannerEndTime2 >= currentSiteTime) || (empty(subCategoryCustom.firstGridBannerStartTime2) && empty(subCategoryCustom.firstGridBannerEndTime2))|| (subCategoryCustom.firstGridBannerStartTime2 <= currentSiteTime && empty(subCategoryCustom.firstGridBannerEndTime2)))}">
+        <div class="col-6 ${isGapBrand ? 'col-sm-3' : 'col-sm-4'}">
+            <isinclude template="search/components/firstMarketingBanner2" sf-toolkit="on" />
+        </div>
+    </isif>
+<iselse/>
+    <isif condition="${subCategoryCustom.productGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && ((subCategoryCustom.lastGridBannerStartTime <= currentSiteTime && subCategoryCustom.lastGridBannerEndTime >= currentSiteTime) || (empty(subCategoryCustom.lastGridBannerStartTime) && empty(subCategoryCustom.lastGridBannerEndTime)) || (subCategoryCustom.lastGridBannerStartTime <= currentSiteTime && empty(subCategoryCustom.lastGridBannerEndTime)))}">
+        <div class="col-6 ${isGapBrand ? 'col-sm-3' : 'col-sm-4'}">
+            <isinclude template="search/components/lastMarketingBanner" sf-toolkit="on" />
+        </div>
+    <iselseif condition="${subCategoryCustom.lastProductGridBannerImage2 && subCategoryCustom.enableLastProductGridBanner && ((subCategoryCustom.lastGridBannerStartTime2 <= currentSiteTime && subCategoryCustom.lastGridBannerEndTime2 >= currentSiteTime) || (empty(subCategoryCustom.lastGridBannerStartTime2) && empty(subCategoryCustom.lastGridBannerEndTime2)) || (subCategoryCustom.lastGridBannerStartTime2 <= currentSiteTime && empty(subCategoryCustom.lastGridBannerEndTime2)))}">
+        <div class="col-6 ${isGapBrand ? 'col-sm-3' : 'col-sm-4'}">
+            <isinclude template="search/components/lastMarketingBanner2" sf-toolkit="on" />
+        </div>
+    </isif> 
+</isif>

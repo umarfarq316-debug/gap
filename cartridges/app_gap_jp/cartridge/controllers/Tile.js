@@ -95,4 +95,25 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     next();
 });
 
+/**
+ * Tile-ISMInclude : This endpoint is called when the category clicked and renders ISM tiles
+ * @name Tile-ISMInclude
+ * @function
+ * @memberof Tile
+ * @param {querystringparameter} - SubCategoryID - SubCategory ID
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get('ISMInclude', function (req, res, next) {
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
+    var categoryData = CatalogMgr.getCategory(req.querystring.subCategoryID);
+    var subCategoryCustom = categoryData ? categoryData.custom : null;
+    
+    res.render('product/firstISMTile', {
+        subCategoryCustom: subCategoryCustom,
+        position : req.querystring.first ? req.querystring.first : ""
+    });
+    next();
+});
+
 module.exports = server.exports();

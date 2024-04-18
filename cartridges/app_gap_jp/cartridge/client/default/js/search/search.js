@@ -180,7 +180,6 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
             removeEmptySizeFilters();
             applyCustomSelectSort();
             $.spinner().stop();
-
             function scroll_view(IconFilterPLP) {
                 if (IconFilterPLP && $(".resetClicked").length > 0) {
                     var element = document.getElementById(IconFilterPLP);
@@ -200,6 +199,8 @@ function updateProductGrids($this, event, updateRefinementBarOnly, plpResetLink)
                 $("button.reset").removeClass("resetClicked");
                 sessionStorage.removeItem(IconFilterPLP);
             }
+            swatchesSlider();
+            checkArrowsVisibility();
         },
         error: function () {
             $.spinner().stop();
@@ -338,6 +339,7 @@ function loadMore($target, async, event, trackSessionClick) {
                 $.spinner().stop();
             }
             swatchesSlider();
+            checkArrowsVisibility();
         },
         error: function () {
             if (trackSessionClick) {
@@ -492,7 +494,9 @@ Object.assign(search, {
             $(".refinement-bar").closest(".tab-pane.active").siblings().attr("aria-hidden", true);
             $(".refinement-bar").closest(".container.search-results").siblings().attr("aria-hidden", true);
             $(".refinement-bar .close").focus();
-            $("body").addClass("no-scroll");
+            if($(window).width() >= 991) {
+                $("body").addClass("no-scroll");
+            }
         });
     },
     applyFilter: function () {
@@ -515,16 +519,21 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
+                $('html, body').animate({scrollTop: 80}, 800);
+                $('body').removeClass('no-scroll');
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
             .on("change", '.refinements [type="range"]', function (e) {
+                $('html, body').animate({scrollTop: 80}, 800);
+                $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
             // Handle apply filter refinement selection for mobile
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
                 $("body").removeClass("no-scroll");
+                $('html, body').animate({scrollTop: 80}, 800);
                 if ($(this).data("href")) {
                     return updateProductGrids($(this), e, false, true);
                 }
@@ -566,6 +575,8 @@ Object.assign(search, {
                     removeEmptySizeFilters();
                     applyCustomSelectSort();
                     $.spinner().stop();
+                    swatchesSlider();
+                    checkArrowsVisibility();
                 },
                 error: function () {
                     $.spinner().stop();
@@ -638,25 +649,25 @@ function applyCustomSelectSort() {
     }
 }
 
+function checkArrowsVisibility() {
+    $(".swatches-slider").each(function () {
+        var slider = $(this);
+        var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
+        if (arrowsVisible) {
+            slider.addClass("arrows-visible");
+        } else {
+            slider.removeClass("arrows-visible");
+        }
+    });
+}
+
 $(document).ready(function () {
     swatchesSlider();
-    function checkArrowsVisibility() {
-        $(".swatches-slider").each(function () {
-            var slider = $(this);
-            var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
-            if (arrowsVisible) {
-                slider.addClass("arrows-visible");
-            } else {
-                slider.removeClass("arrows-visible");
-            }
-        });
-    }
-
     checkArrowsVisibility();
     $(window).on("resize", checkArrowsVisibility);
 
     // to fix spinner loading issue on product tile white space
-    $(".product").on("click", (e) => {
+    $(document).on("click", ".product", function () {
         setTimeout(function () {
             $(".veil").hide();
         }, 0);

@@ -19,7 +19,7 @@
             <isinclude template="search/components/resetLink" />
         </isif>
     </div>
-    <div class="refinements">
+    <div class="refinements ${require('*/cartridge/scripts/helpers/brand').isGAPBrand() ? 'gap' : 'brFiter'}">
         <isloop items="${pdict.productSearch.refinements}" var="refinement">
             <isif condition="${refinement.values.length == 0}">
                 <iscomment> skip the refinement, if there is no refinement values </iscomment>
@@ -105,7 +105,7 @@
         </isloop>
         <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
             <div class="d-lg-none apply-filter">
-                <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
+                <button class="apply-filter-button close filtersGap" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif> disabled>
                     <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
                 </button>
             </div>
