@@ -2,6 +2,7 @@
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <isif condition="${preferences.getValue("fullStoryScriptEnabled")}">
     <isset name="settings" value="${preferences.getBrandValueFromJson("fullStoryScriptSettings")}" scope="page" />
+    <input type="hidden" class="settings-data" value="${JSON.stringify(settings)}">
     <script defer src="${URLUtils.staticURL('/js/fullStory.js')}" type="text/javascript"></script>
 <iselse >
     <!-- FullStory script not enabled -->

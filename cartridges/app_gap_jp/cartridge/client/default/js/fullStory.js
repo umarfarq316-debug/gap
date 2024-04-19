@@ -2,7 +2,9 @@
 
 window["_fs_host"] = "fullstory.com";
 window["_fs_script"] = "edge.fullstory.com/s/fs.js";
-window["_fs_org"] = "${settings.org_id}";
+var obj = document.querySelector(".settings-data").value;
+var org_Id_Obj = JSON.parse(obj);
+window["_fs_org"] = org_Id_Obj.org_id;
 window["_fs_namespace"] = "FS";
 
 /*Samples a current user. If the user is randomly sampled, a cookie will be set on the user's browser.
