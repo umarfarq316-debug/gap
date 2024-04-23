@@ -222,6 +222,9 @@ CRMProfile.prototype.getProfileFromAPI = function () {
             Transaction.wrap(function () {
                 var customerProfile = session.customer.profile;
                 customerProfile.custom.CRMResponse = !apiResponse.error && apiResponse.response ? apiResponse.response : null;
+                if ((!apiResponse.error && apiResponse.response) && (customerProfile.email !==  profile.message.emailAddress)) {
+                    customerProfile.email = profile.message.emailAddress;
+                }
 
                 // If the response code is 404, then the customer is not a CRM/Integrated customer
                 // and the isCRMCustomer flag is set to false.
