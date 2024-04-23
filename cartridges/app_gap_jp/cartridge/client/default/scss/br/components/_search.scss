@@ -929,3 +929,21 @@ header {
         }
     }
 }
+
+@media only screen 
+  and (min-device-width: 220px) 
+  and (max-device-width: 767px) 
+  and (-webkit-min-device-pixel-ratio: 2) { 
+    /* Your CSS rules here */
+    .refinements .collapsible-sm .values li.checkbox input[type=checkbox] {
+        background: white;
+        -webkit-appearance: none;
+        border-radius: 0;
+    }
+
+    .refinements .collapsible-sm .values li.checkbox input[type=checkbox]:checked {
+        background: black;
+        -webkit-appearance: none;
+        border-radius: 0;
+    }
+}
