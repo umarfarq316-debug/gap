@@ -2,22 +2,16 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="image-container">
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
-    <isset name="productTileImageSize" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("productTileImageSize")}" scope="page" />
-    <isset name="ImageWithParams" value="${product.images['hi-res'][0].url + "?q=h&w=" + productTileImageSize}" scope="page" />
+    <isset name="imageConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("imageConfig")}" scope="page" />
+    <isset name="ImageWithParams" value="${product.images['hi-res'][0].url + "?q=h&w=" + imageConfig.productTile.desktop.width}" scope="page" />
+    
     <isif condition="${IsGAPBrand}">
         <a href="${pdict.urls.product}">
         <img class="${'tile-image'}" src="${ImageWithParams}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
     </a>
     <iselse>
         <a class="br-img" href="${pdict.urls.product}">
-        <ispicture
-            p_img_class="${'tile-image'}"
-            p_src="${product.images ? product.images['hi-res'][0].url : ''}"
-            p_img_type="${'productTile'}"
-            p_alt="${product.productName}"
-            p_title="${product.images ? product.images['hi-res'][0].title : ''}"
-            p_alt_img="${product.images ? product.images['hi-res'][1].url : ''}"
-        />
+        <img class="${'tile-image'}" src="${ImageWithParams}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
     </a>
     </isif>
     
