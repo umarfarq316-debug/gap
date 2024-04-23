@@ -1,4 +1,5 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
 <div class="site-search d-none d-lg-block">
     <form role="search"
@@ -49,6 +50,36 @@
                             aria-activedescendant="" aria-controls="search-results"
                             aria-label="${Resource.msg('simplesearch.searchtext', 'common', null)}"
                             autocomplete="off" />
+                        <isif condition="${popularSearchItems.available}">
+                            <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
+                            <div data-testid="ska-mobilePopup" class="sitewide-42lrvu d-lg-none">
+                                <div class="sitewide-12kqd2e-StyledPlaceholder emmul1h2"><span class="sitewide-znfcw-StyledKeywordAnimationWrapper e119jhng0">Search:</span></div>
+                                <div data-testid="mobile-search-keyword-component" id="mobile-search-keyword-component" tabindex="-1" class="sitewide-cvtzy">
+                                    <div id="text-suggestions" class="sitewide-546l7a">Suggested search keywords</div>
+                                    <ul aria-hidden="true" data-testid="mobilePopup-keywords" id="suggestions" class="sitewide-d3v9zr">
+                                        <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
+                                            <li class="sitewide-1ruccov-getStyledKeywordElementLi emmul1h0"><span class="sitewide-znfcw-StyledKeywordAnimationWrapper e119jhng0">${phrase.value}</span></li>
+                                        </isloop>
+                                    </ul>
+                                </div>
+                                <button aria-checked="false" aria-label="pause keyword animation" aria-pressed="false" data-testid="pause-button" tabindex="0" type="button" class="sitewide-15wfolb-KeywordAnimationButton emmul1h1 pausebutton">
+                                    <span aria-hidden="true" class="sitewide-1hx3r91">
+                                        <svg height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M32 16c0 8.837-7.163 16-16 16S0 24.837 0 16 7.163 0 16 0s16 7.163 16 16z" fill="#F2F2F2"></path>
+                                            <path d="M10 10a2 2 0 114 0v12a2 2 0 11-4 0V10zM18 10a2 2 0 114 0v12a2 2 0 11-4 0V10z"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                                <button aria-checked="true" aria-label="play keyword animation" aria-pressed="true" data-testid="play-button" tabindex="0" type="button" class="sitewide-15wfolb-KeywordAnimationButton emmul1h1 playbutton d-none">
+                                    <span aria-hidden="true" class="sitewide-1hx3r91">
+                                        <svg height="48" viewBox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M48 24c0 13.255-10.745 24-24 24S0 37.255 0 24 10.745 0 24 0s24 10.745 24 24z" fill="#F2F2F2"></path>
+                                            <path d="M16 14.87a1.714 1.714 0 012.527-1.51l16.956 9.13c1.202.648 1.202 2.372 0 3.02l-16.956 9.13A1.714 1.714 0 0116 33.13V14.87z"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </isif>
                         <div class="backspace-icon position-absolute d-none">
                             <div class="svg-icon svg-bg-icon-backspace backspace"></div>
                         </div>

@@ -267,6 +267,20 @@ module.exports = function () {
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
+    $(document).on("click", ".pausebutton", function () {
+        $('.playbutton').removeClass('d-none');
+        $('.pausebutton').addClass('d-none');
+        $('.sitewide-cvtzy').addClass('paused');
+    });
+
+    $(document).on("click", ".playbutton", function () {
+        $('.playbutton').addClass('d-none');
+        $('.pausebutton').removeClass('d-none');
+        $('.sitewide-cvtzy').removeClass('paused');
+    });
+
+
+
     $('#contact-topic, #state, #shippingStatedefault, #billingState, #expirationMonth, #expirationYear, #customerdefault, #birthyear, #birthmonth, #birthdate').focus(function() {
         $(this).find('option:first').hide();
     });
@@ -279,7 +293,7 @@ module.exports = function () {
         }
     });
   
-    $('.form-control').on('paste', function(event) {
+    $('.form-control').on('paste', function (event) {
         var pastedText = (event.originalEvent || event).clipboardData.getData('text/plain');
   
         if (containsForbiddenCombination(pastedText) || containsEmojis(pastedText)) {
@@ -300,10 +314,12 @@ module.exports = function () {
 
     var searchInput = $(".modal-search.header-search-input");
     // Adding backspace-icon for mobile search on key press
-    searchInput.on("keyup", function () {
+    searchInput.on("keyup ,  focus ", function () {
         if (searchInput.val().length > 0) {
+            $('.sitewide-42lrvu').hide();
             $(".backspace-icon").removeClass("d-none");
         } else {
+            $('.sitewide-42lrvu').show();
             $(".backspace-icon").addClass("d-none");
         }
     });
@@ -415,6 +431,7 @@ module.exports = function () {
 
             if (newValue.length == 0) {
                 $(this).addClass("d-none");
+                $('.sitewide-42lrvu').show();
             }
 
             var debounceSuggestions = debounce(getSuggestions, 300);
