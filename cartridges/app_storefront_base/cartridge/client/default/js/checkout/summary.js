@@ -128,14 +128,6 @@ function updateOrderProductSummaryInformation(order, options, currentStage) { //
         $shippingSummary.html(tmpl.html());
         $productSummary.append($shippingSummary);
     });
-
-    if (currentStage && currentStage == "payment") {
-        $(".order-summary-header").addClass("d-none");
-        $(".order-review-actions").removeClass("d-none");
-    } else {
-        $(".order-review-actions").addClass("d-none");
-        $(".order-summary-header").removeClass("d-none");
-    }
     
     $('.product-summary-block').html($productSummary.html());
 
