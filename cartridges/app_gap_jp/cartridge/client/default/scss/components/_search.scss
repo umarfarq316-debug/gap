@@ -988,6 +988,9 @@
     .modal-search::placeholder {
         color: transparent;
     }
+    .br .navbar-header .search-link .modal .modal-dialog .backspace-icon {
+        top: 25% !important;
+    }
 }
 
 @keyframes animation-1t58fct {
