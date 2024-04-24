@@ -9,6 +9,7 @@ module.exports = {
     CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
     AVS_SERVICE: "gaptech.avs.https.post",
     CC_AUTH_SERVICE: "gaptech.cc.auth.post",
+    CC_AUTH_FRAUD_SERVICE: "gaptech.cc.auth.fraud.post",
     ADDRESS_GET_SERVICE: "gaptech.address.https.get",
     ADDRESSES_GET_SERVICE: "gaptech.addresses.https.get",
     ADDRESS_POST_SERVICE: "gaptech.address.https.post",
