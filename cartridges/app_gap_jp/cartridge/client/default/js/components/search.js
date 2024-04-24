@@ -314,7 +314,7 @@ module.exports = function () {
 
     var searchInput = $(".modal-search.header-search-input");
     // Adding backspace-icon for mobile search on key press
-    searchInput.on("keyup ,  focus ", function () {
+    searchInput.on("keyup , focus ", function () {
         if (searchInput.val().length > 0) {
             $('.sitewide-42lrvu').hide();
             $(".backspace-icon").removeClass("d-none");
@@ -342,6 +342,7 @@ module.exports = function () {
         var $modalInput = $(this).find("input[type='search']");
 
         $("body").addClass("search-modal-open");
+        $("#productSearch.modal.show").addClass("mobile-search-modal");
 
         if ($modalInput.length) {
             setTimeout(function () {
@@ -351,6 +352,7 @@ module.exports = function () {
         }
     }).on("hidden.bs.modal", function () {
         $("body").removeClass("search-modal-open");
+        $("#productSearch.modal.show").removeClass("mobile-search-modal");
     });
 
     $(".navbar-header input.search-field").each(function () {
