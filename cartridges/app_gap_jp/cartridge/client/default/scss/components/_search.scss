@@ -934,8 +934,8 @@
     .sitewide-cvtzy {
         display: inline-block;
         position: absolute;
-        top: -488px;
-        animation: 20s linear 0s infinite normal none running animation-1t58fct;
+        top: -305px;
+        animation: 18s linear 0s infinite normal none running animation-1t58fct;
         padding-left: 3px;
         font-size: inherit;
     }
@@ -982,7 +982,7 @@
         padding: 0.8rem !important;
     }
     .navbar-header .search-link .modal .modal-dialog .backspace-icon {
-        top: 24px !important;
+        top: 14px !important;
         right: 11% !important;
     }
     .modal-search::placeholder {
@@ -996,70 +996,53 @@
         top: 11px;
         right: 10px;
     }
+
+    .mobile-search-modal .sitewide-42lrvu {
+        padding-left: 25px;
+    }
 }
 
 @keyframes animation-1t58fct {
+   
+
     0% {
-        top: -488px;
-    }
-
-    6% {
-        top: -427px;
-    }
-
-    12% {
-        top: -427px;
-    }
-
-    19% {
-        top: -366px;
-    }
-
-    25% {
-        top: -366px;
-    }
-
-    31% {
         top: -305px;
     }
 
-    37% {
-        top: -305px;
-    }
 
-    43% {
+    10% {
         top: -244px;
     }
 
-    49% {
+    20% {
         top: -244px;
     }
 
-    55% {
+    30% {
         top: -183px;
     }
 
-    61% {
+    40% {
         top: -183px;
     }
 
-    68% {
+    50% {
         top: -122px;
     }
 
-    74% {
+    60% {
         top: -122px;
+    }
+
+    70% {
+        top: -61px;
     }
 
     80% {
         top: -61px;
     }
 
-    86% {
-        top: -61px;
-    }
-
-    92% {
+    90% {
         top: 0px;
     }
 
