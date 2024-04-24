@@ -338,6 +338,11 @@ module.exports = function () {
         $(this).closest("form[name='simpleSearch']").find("button[type='submit']").click();
     });
 
+    $(".mobilemenunew").on("click", function () {
+        $(this).hide();
+        $('.mobile-search-modal').addClass('show').show();
+    });
+
     $("#productSearch").on("shown.bs.modal", function () {
         var $modalInput = $(this).find("input[type='search']");
 
