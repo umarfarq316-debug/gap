@@ -26,7 +26,9 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var SuggestModel = require("dw/suggest/SuggestModel");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
+    var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
     var productSuggestions;
+    var categorySuggestions;
     var searchTerms = req.querystring.q;
     var suggestions;
 
@@ -41,12 +43,14 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setCategoryID(activeBrand);
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
+        categorySuggestions = new CategorySuggestions(suggestions, maxSuggestions);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
-        if (productSuggestions.available) {
+        if (productSuggestions.available || categorySuggestions.available) {
             res.render("search/suggestions", {
                 suggestions: {
                     product: productSuggestions,
+                    category: categorySuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
