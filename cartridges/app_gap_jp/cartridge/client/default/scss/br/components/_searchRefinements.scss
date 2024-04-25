@@ -283,6 +283,7 @@
         input:checked ~ .size-label,
         .size-list .size-label.selected {
             background-color: #000000;
+            color: white !important;
         }
 
         ul {

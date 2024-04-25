@@ -30,11 +30,11 @@ function updateTotals(totals) {
  * updates the order product shipping summary for an order model
  * @param {Object} order - the order model
  */
-function updateOrderProductSummaryInformation(order) {
+function updateOrderProductSummaryInformation(order, options, currentStage) { // eslint-disable-line
     var $productSummary = $('<div />');
     order.shipping.forEach(function (shipping) {
         shipping.productLineItems.items.forEach(function (lineItem) {
-            var pli = $('[data-product-line-item=' + lineItem.UUID + ']');
+            var pli = $("[data-product-line-item=" + lineItem.UUID + "]").first();
             $productSummary.append(pli);
         });
 
@@ -128,7 +128,7 @@ function updateOrderProductSummaryInformation(order) {
         $shippingSummary.html(tmpl.html());
         $productSummary.append($shippingSummary);
     });
-
+    
     $('.product-summary-block').html($productSummary.html());
 
     // Also update the line item prices, as they might have been altered

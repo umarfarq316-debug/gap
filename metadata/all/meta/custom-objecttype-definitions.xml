@@ -249,6 +249,33 @@
             </attribute-group>
         </group-definitions>
     </custom-type>
+    <custom-type type-id="ProfileDeleteInfoObj">
+        <display-name xml:lang="x-default">Profile Delete Object Info</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <key-definition attribute-id="correlationId">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="profileDeletePayload">
+                <display-name xml:lang="x-default">Profile Delete Payload</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="ProfileDeleteAttributes">
+                <display-name xml:lang="x-default">Profile Delete Info Attributes</display-name>
+                <attribute attribute-id="correlationId"/>
+                <attribute attribute-id="profileDeletePayload"/>
+                <attribute attribute-id="creationDate" system="true"/>
+                <attribute attribute-id="lastModified" system="true"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
 
     <custom-type type-id="XTMTranslation">
         <display-name xml:lang="x-default">XTMTranslation</display-name>
