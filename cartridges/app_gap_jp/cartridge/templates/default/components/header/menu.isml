@@ -7,7 +7,7 @@
         <isif condition="${popularSearchItems.available}">
             <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
             <div data-testid="ska-mobilePopup" class="sitewide-42lrvu mobilemenunew d-lg-none" data-bs-toggle="modal" data-bs-target="#productSearch">
-                <div class="sitewide-12kqd2e-StyledPlaceholder emmul1h2" style="color: white"><span class="sitewide-znfcw-StyledKeywordAnimationWrapper e119jhng0">Search:</span></div>
+                <div class="sitewide-12kqd2e-StyledPlaceholder emmul1h2 d-none" style="color: white"><span class="sitewide-znfcw-StyledKeywordAnimationWrapper e119jhng0">Search:</span></div>
                 <div data-testid="mobile-search-keyword-component" id="mobile-search-keyword-component" tabindex="-1" class="sitewide-cvtzy">
                     <div id="text-suggestions" class="sitewide-546l7a">Suggested search keywords</div>
                     <ul aria-hidden="true" data-testid="mobilePopup-keywords" id="suggestions" class="sitewide-d3v9zr">

@@ -316,10 +316,10 @@ module.exports = function () {
     // Adding backspace-icon for mobile search on key press
     searchInput.on("keyup , focus ", function () {
         if (searchInput.val().length > 0) {
-            $('.sitewide-42lrvu').hide();
+             
             $(".backspace-icon").removeClass("d-none");
         } else {
-            $('.sitewide-42lrvu').show();
+            
             $(".backspace-icon").addClass("d-none");
         }
     });
@@ -433,7 +433,6 @@ module.exports = function () {
 
             if (newValue.length == 0) {
                 $(this).addClass("d-none");
-                $('.sitewide-42lrvu').show();
             }
 
             var debounceSuggestions = debounce(getSuggestions, 300);
