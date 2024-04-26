@@ -92,7 +92,7 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
 
     viewData.query = req.querystring.q || isRefinedCategorySearch || null;
     var categoryId = req.querystring.cgid;
-    if (categoryId) {
+    if (!empty(categoryId)) {
         var categoryObj = CatalogMgr.getCategory(categoryId);
         var isOnline = categoryObj.getOnlineFlag();
         if (isOnline === false) {
