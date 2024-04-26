@@ -217,8 +217,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     var OrderMgr = require("dw/order/OrderMgr");
     var order = OrderMgr.getOrder(orderNumber);
     var ccAuthFraudResBody;
-    var hasFraudCheckResult = false;
-    var checkFraudResult = false;
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
     //Payment Authorization
@@ -230,9 +228,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
 
-        var PRequestlogger = require("dw/system/Logger").getLogger("PaymentRequestLogger", "PaymentRequestLogger");
-        PRequestlogger.info("Payment Request Data: {0}", JSON.stringify(ccAuthFraudRequestBody));
-        PRequestlogger.info("Payment response Data: {0}", JSON.stringify(JSON.parse(ccAuthFraudResponse.response)));
         setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
 
         if (ccAuthFraudResBody.error) {
@@ -240,45 +235,17 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
             error = true;
             rescode = ccAuthFraudResBody.responseCode;
             if (rescode !== 400) {
-                checkFraudResult = true;
                 error = false;
             }
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
             //let the order get placed. Do not throw error
-        } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
-            error = true;
-            checkFraudResult = true;
-            Logger.info("Credit Card is not authorized for order - {0}. Authorization status - {1}. Header Status - {2}", orderNumber, ccAuthFraudResBody.authorizations && ccAuthFraudResBody.authorizations.length > 0 ? ccAuthFraudResBody.authorizations[0].status : "",  ccAuthFraudResBody.header.result);
-        } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Success) {
-            //Do fraud validation when Authorization is SUCCESS.
-            //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status.
-            checkFraudResult = true;
-        } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.SoftDecline) {
-            //Do not fraud validation when Authorization is Soft Decline.
-            checkFraudResult = false;
-        } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.length > 0 && ccAuthFraudResBody.auth_response.authorizations[0].status === Enums.AUTH_RESPONSE_DETAILS.XSYNTHETIC_STATUS) {
-            //Do not fraud validation when Authorization is Soft Decline.
-            checkFraudResult = false;
-        } else {
-            error = true;
-            Logger.error("No authorizations object found in authorization response for order - {0}", orderNumber);
         }
-
-        if (checkFraudResult) {
-            hasFraudCheckResult = true;
-            fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
-        }
+        fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
 
     } catch (e) {
         error = false;
         var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
-
-        if (hasFraudCheckResult) { //For any fraud status, order should always be created in SFCC. Even if the API call isn't responding, fraud status is payment instrument should be set as NOT_VALIDATED status
-            error = false;
-            messageID = "Error during CC fraud validation. Order Number - {0}, Error- {1}, Stack - {2}";
-        }
-
         Logger.error(messageID, orderNumber, e.message, e.stack);
     }
 
