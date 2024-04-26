@@ -88,9 +88,19 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
     var viewData = res.getViewData();
     var isRefinedCategorySearch = viewData.productSearch ? viewData.productSearch.isRefinedCategorySearch : false;
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var CatalogMgr = require("dw/catalog/CatalogMgr");
 
     viewData.query = req.querystring.q || isRefinedCategorySearch || null;
-
+    var categoryId = req.querystring.cgid;
+    if (!empty(categoryId)) {
+        var categoryObj = CatalogMgr.getCategory(categoryId);
+        var isOnline = categoryObj.getOnlineFlag();
+        if (isOnline === false) {
+            res.render("error/categoryNotFound", {
+                pageType: "Search"
+            });
+        }
+    }
     // plpSubCategoryModel while showing plpProductTiles
     if (!viewData.query && viewData.apiProductSearch) {
         var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch, req, res);
