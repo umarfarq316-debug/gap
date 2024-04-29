@@ -94,7 +94,7 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
     var categoryId = req.querystring.cgid;
     if (!empty(categoryId)) {
         var categoryObj = CatalogMgr.getCategory(categoryId);
-        var isOnline = categoryObj.getOnlineFlag();
+        var isOnline = categoryObj.isOnline();
         if (isOnline === false) {
             res.render("error/categoryNotFound", {
                 pageType: "Search"
