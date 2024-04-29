@@ -65,4 +65,19 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     next();
 });
 
+server.get('GetRecentSearchPhrases', function (req, res, next) {
+    var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
+    try {
+        var recentSuggestions = searchHelper.getRecentSearchSuggestions(preferences.maxSuggestions);
+        res.json({
+            recent: recentSuggestions
+        });
+    } catch (e) {
+        res.json({
+            error: true
+        });
+    }
+    next();
+});
+
 module.exports = server.exports();
