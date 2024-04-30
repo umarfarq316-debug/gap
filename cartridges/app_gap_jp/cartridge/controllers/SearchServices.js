@@ -65,6 +65,16 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     next();
 });
 
+
+/**
+ * SearchServices-GetRecentSearchPhrases : The SearchServices-GetRecentSearchPhrases endpoint is Retrieves recent search suggestions from the cookie using SearchHelpers module.
+ * @name SearchServices-GetRecentSearchPhrases
+ * @function
+ * @memberof SearchServices
+ * @param {querystringparameter} - q - the query string a shopper is searching for
+ * @param {returns} - Sends a JSON object containing recent search suggestions or an error flag.
+ * @param {serverfunction} - get
+ */
 server.get('GetRecentSearchPhrases', function (req, res, next) {
     var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     try {
@@ -78,6 +88,30 @@ server.get('GetRecentSearchPhrases', function (req, res, next) {
         });
     }
     next();
+});
+
+/**
+ * SearchServices-DeleteRecentSearchPhrase : The SearchServices-GetRecentSearchPhrases endpoint is responsible for delete recent search suggestion cookie with search query string from request
+ * @name SearchServices-DeleteRecentSearchPhrase
+ * @function
+ * @memberof SearchServices
+ * @param {querystringparameter} - q - the query string a shopper is searching for
+ * @param {returns} - Sends a JSON object containing recent search suggestions or an error flag.
+ * @param {serverfunction} - get
+ */
+server.get('DeleteRecentSearchPhrase', function (req, res, next) {
+    var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
+    try {
+        var result = searchHelper.deleteRecentSearchSuggestion(req);
+        res.json({
+            error: false
+        });
+    } catch (e) {
+        res.json({
+            error: true
+        });
+    next();
+    }
 });
 
 module.exports = server.exports();

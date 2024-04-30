@@ -201,6 +201,32 @@ base.getRecentSearchSuggestions = function (maxLength) {
     };
 };
 
+/**
+ * delete recent search suggestion cookie with search query string from request
+ * @param {Object} req - Provided HTTP query parameters
+ */
+base.deleteRecentSearchSuggestion = function (req) {
+    var queryStr = req.querystring.q;
+    if (queryStr) {
+        var recentSearchPhrasesCookie = cookieUtils.getCookie('recentSearchPhrases');
+        var recentSearchPhrasesCookieValue = !empty(recentSearchPhrasesCookie) ? decodeURI(recentSearchPhrasesCookie.value) : null;
+        var recentSearchPhrases = [];
+        if (recentSearchPhrasesCookie && recentSearchPhrasesCookieValue) {
+            try {
+                recentSearchPhrases = JSON.parse(recentSearchPhrasesCookieValue) || [];
+            } catch (e) {
+                recentSearchPhrases = [];
+            }
+        }
+        if (recentSearchPhrases.length && recentSearchPhrases.indexOf(queryStr) !== -1) {
+            recentSearchPhrases = recentSearchPhrases.filter(function(phrase) {
+                return phrase !== queryStr;
+            });
+        }
+        return cookieUtils.storeHistoryCookie("recentSearchPhrases", JSON.stringify(recentSearchPhrases), RECENT_SEARCH_COOKIE_MAX_AGE);
+    }
+};
+
 
 /**
  * Set search configuration values
