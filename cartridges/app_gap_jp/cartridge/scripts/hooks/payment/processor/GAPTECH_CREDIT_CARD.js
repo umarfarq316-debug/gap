@@ -240,6 +240,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
             //let the order get placed. Do not throw error
+        } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            error = true;
         }
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
 
