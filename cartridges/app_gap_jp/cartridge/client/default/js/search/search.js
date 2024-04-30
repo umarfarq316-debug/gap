@@ -519,13 +519,13 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
-                $('html, body').animate({scrollTop: 80}, 800);
+                $('html, body').scrollTop($(".top-category-content")[0].scrollHeight);
                 $('body').removeClass('no-scroll');
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
             .on("change", '.refinements [type="range"]', function (e) {
-                $('html, body').animate({scrollTop: 80}, 800);
+                $('html, body').scrollTop($(".top-category-content")[0].scrollHeight);
                 $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
@@ -533,7 +533,7 @@ Object.assign(search, {
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
                 $("body").removeClass("no-scroll");
-                $('html, body').animate({scrollTop: 80}, 800);
+                $('html, body').scrollTop($(".top-category-content")[0].scrollHeight);
                 if ($(this).data("href")) {
                     return updateProductGrids($(this), e, false, true);
                 }
