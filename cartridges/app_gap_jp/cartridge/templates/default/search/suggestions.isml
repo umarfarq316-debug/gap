@@ -45,6 +45,32 @@
             </isloop>
         </ul>
     </isif>
+    <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
+        <li class="row justify-content-end header">
+            <div class="col-xs-12 col-sm-10">
+                ${Resource.msg('label.suggest.categories', 'search', null)}
+            </div>
+        </li>
+        <li class="row items">
+            <ul class="col-12 list">
+                <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex">
+                    <li class="col-12 item" id="category-${listindex.index}" role="option">
+                        <a href="${category.url}" class="link">
+                            <div class="col-xs-12 ellipsis">
+                                <isif condition="${category.imageUrl != ''}">
+                                    <img class="swatch-circle hidden-xs-down" alt="${category.name}" src="${category.imageUrl}" />
+                                    <span class="name">${category.name}</span>
+                                    <isif condition="${category.parentID !== 'gap' || category.parentID !== 'br'}">
+                                        <span class="category-parent"> ${Resource.msg('label.suggest.in', 'search', null)} ${category.parentName}</span>
+                                    </isif>
+                                </isif>
+                            </div>
+                        </a>
+                    </li>
+                </isloop>
+            </ul>
+        </li>
+    </isif>
 </div>
 
 <iscomment> Show view all CTA if products are more than 6 and 4 for mobile </iscomment>
