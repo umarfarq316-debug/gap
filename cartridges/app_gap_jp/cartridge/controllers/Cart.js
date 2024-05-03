@@ -333,7 +333,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     if (salePrice < listPrice) {
         prodListPrce = formatListPrice;
     } 
-
+    var prodQty = parseInt(req.form.quantity, 10);
     var viewData = res.getViewData();
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tealiumProduct = tealiumProduct;
@@ -346,6 +346,17 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     viewData.prodListPrice = prodListPrce ? prodListPrce : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;
+
+    if (currentBasket) {
+        if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
+            var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod() ? currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount : "";
+            viewData.freeShippingAmount = freeShippingAmount;
+            viewData.balance_amount = freeShippingAmount - ((merchandizeTotalPrice === 0) ? (salePrice.value * prodQty) : (merchandizeTotalPrice + (salePrice.value * prodQty)));
+            viewData.merchandizeTotalPrice = ((merchandizeTotalPrice === 0) ? (salePrice.value * prodQty) : (merchandizeTotalPrice + (salePrice.value * prodQty)));
+            viewData.totalShippingCost = parseInt(currentBasket.adjustedShippingTotalGrossPrice.value, 10);
+        }
+    }
     res.setViewData(viewData);
 
     var URLUtils = require("dw/web/URLUtils");

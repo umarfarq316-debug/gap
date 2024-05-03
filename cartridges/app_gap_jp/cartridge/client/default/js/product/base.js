@@ -778,6 +778,27 @@ function miniCartReportingUrl(url) {
     }
 }
 
+//  code for freeshipping thershold slider bar -PTJE-1057
+var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   
+    // Calculate the remaining amount and percentage for free shipping
+    const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
+    const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
+    // Display the remaining percentage
+    var sliderBarWidth = parseInt(100 - remainingPercentage);
+    if (sliderBarWidth > 100) {
+        $(".slider-bar").css("width", "100%");
+        $(".qualified-text").hide();
+        $(".after-qualified-text").removeClass("d-none");
+    } else {
+        $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+        $(".qualified-text").show();
+    }
+    $(".remaining_value").text(remainingAmount);
+    if (totalPrice < freeShippingThreshold) {
+        $(".remaining_amount").show();
+    }
+};
+
 module.exports = {
     attributeSelect: attributeSelect,
     methods: {
@@ -1008,6 +1029,14 @@ module.exports = {
                                     if (data.prodListPrice) {
                                         $(".prod-details .price").addClass("sale-price");
                                     }
+                                    $(".merchandizeTotalPrice").text(data.merchandizeTotalPrice);
+                                    $(".freeShippingAmount").text(data.freeShippingAmount);
+                                    $(".balance_amount").text(data.balance_amount);
+                                    var shippingCost = data.totalShippingCost;
+                                    var freeShippingThreshold = data.freeShippingAmount;
+                                    var totalPrice = data.merchandizeTotalPrice; 
+                                    $(".free_shipping_value_popup").empty().append($(".free_shipping_value").text());
+                                    changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
                                 }
                                 
                                 $(".add-to-cart-modal").trigger("click");
