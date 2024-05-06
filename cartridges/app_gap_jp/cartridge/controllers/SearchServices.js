@@ -27,10 +27,12 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
     var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
+    var SearchPhraseSuggestions = require('*/cartridge/models/search/suggestions/searchPhrase');
     var productSuggestions;
     var categorySuggestions;
     var searchTerms = req.querystring.q;
     var suggestions;
+    var popularSuggestions;
 
     var activeBrand = BrandHelper.getActiveBrandId();
     var minChars = preferences.minTermLength;
@@ -44,6 +46,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
         categorySuggestions = new CategorySuggestions(suggestions, maxSuggestions);
+        popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
         if (productSuggestions.available || categorySuggestions.available) {
@@ -51,6 +54,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                 suggestions: {
                     product: productSuggestions,
                     category: categorySuggestions,
+                    popula: popularSuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
