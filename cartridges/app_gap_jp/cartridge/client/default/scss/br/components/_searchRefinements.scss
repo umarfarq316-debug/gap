@@ -404,7 +404,9 @@
     @include media-breakpoint-down(lg) {
         gap: 0;
     }
-
+    @include media-breakpoint-up(md) {
+        top: 0 !important;
+    }
     .applied-filter-chips {
         @include media-breakpoint-down(lg) {
             margin: 0;
