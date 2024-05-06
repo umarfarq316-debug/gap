@@ -11879,4 +11879,21 @@
       </folder-links>
     </content>
 
+    <content content-id="category-page-not-found">
+        <display-name xml:lang="x-default">Category Page Not Found</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="ja-JP">&lt;p&gt;エラーが発生しました。以下の原因が考えられます。&lt;/p&gt;&#13;
+                &#13;
+                &lt;ul&gt;&#13;
+                    &lt;li&gt;gap.co.jp 内でエラーが発生した&lt;/li&gt;&#13;
+                    &lt;li&gt;入力したURLが無効&lt;/li&gt;&#13;
+                    &lt;li&gt;アクセスしようとしているページが存在しない&lt;/li&gt;&#13;
+                &lt;/ul&gt;&#13;
+                &#13;
+                &lt;p&gt;トップページに戻り、引き続きお買い物をお楽しみください。&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
 </library>

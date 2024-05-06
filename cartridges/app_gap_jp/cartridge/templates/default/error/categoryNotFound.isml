@@ -1,0 +1,40 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="/components/modules" sf-toolkit="off" />
+
+    <isscript>
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: pdict.pageType || "Error_Page",
+            type: "Error_Page",
+            ns: "Error_Page"
+        };
+    </isscript>
+
+    <div class="page-not-found-container">
+        <div class="page-not-found-header">
+            <div class="slant-down error-hero">
+                <h1 class="error-header">
+                    <isprint value="${Resource.msg('page.not.found.error', 'error', null)}" encoding="on" />
+                </h1>
+            </div>
+        </div>
+
+        <div class="container">
+            <iscontentasset aid="category-page-not-found" />
+            <p>
+                <button type="">
+                    <a href="${URLUtils.url("Home-Show")}">
+                        <isprint value="${Resource.msg('back.to.home', 'account', null)}" encoding="on" /></a>
+                </button>
+            </p>
+        </div>
+    </div>
+    <isif condition="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}">
+        <div class="noresult-container-carousel category-noresult">
+            <isslot id="noresult-recommendations-gap1" description="Slot above the site header" context="global" />
+        </div>
+    <iselse>
+        <div class="noresult-container-carousel category-noresult">
+            <isslot id="noresult-recommendations-br1" description="Slot above the site header" context="global" />
+        </div>
+    </isif>
+</isdecorate>

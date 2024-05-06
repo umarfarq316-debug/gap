@@ -267,6 +267,20 @@ module.exports = function () {
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
+    $(document).on("click", ".pausebutton", function () {
+        $('.playbutton').removeClass('d-none');
+        $('.pausebutton').addClass('d-none');
+        $('.sitewide-cvtzy').addClass('paused');
+    });
+
+    $(document).on("click", ".playbutton", function () {
+        $('.playbutton').addClass('d-none');
+        $('.pausebutton').removeClass('d-none');
+        $('.sitewide-cvtzy').removeClass('paused');
+    });
+
+
+
     $('#contact-topic, #state, #shippingStatedefault, #billingState, #expirationMonth, #expirationYear, #customerdefault, #birthyear, #birthmonth, #birthdate').focus(function() {
         $(this).find('option:first').hide();
     });
@@ -279,7 +293,7 @@ module.exports = function () {
         }
     });
   
-    $('.form-control').on('paste', function(event) {
+    $('.form-control').on('paste', function (event) {
         var pastedText = (event.originalEvent || event).clipboardData.getData('text/plain');
   
         if (containsForbiddenCombination(pastedText) || containsEmojis(pastedText)) {
@@ -300,10 +314,12 @@ module.exports = function () {
 
     var searchInput = $(".modal-search.header-search-input");
     // Adding backspace-icon for mobile search on key press
-    searchInput.on("keyup", function () {
+    searchInput.on("keyup , focus ", function () {
         if (searchInput.val().length > 0) {
+             
             $(".backspace-icon").removeClass("d-none");
         } else {
+            
             $(".backspace-icon").addClass("d-none");
         }
     });
@@ -326,6 +342,7 @@ module.exports = function () {
         var $modalInput = $(this).find("input[type='search']");
 
         $("body").addClass("search-modal-open");
+        $("#productSearch.modal.show").addClass("mobile-search-modal");
 
         if ($modalInput.length) {
             setTimeout(function () {
@@ -335,6 +352,7 @@ module.exports = function () {
         }
     }).on("hidden.bs.modal", function () {
         $("body").removeClass("search-modal-open");
+        $("#productSearch.modal.show").removeClass("mobile-search-modal");
     });
 
     $(".navbar-header input.search-field").each(function () {
