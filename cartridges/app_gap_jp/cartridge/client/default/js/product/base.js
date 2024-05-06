@@ -1029,13 +1029,11 @@ module.exports = {
                                     if (data.prodListPrice) {
                                         $(".prod-details .price").addClass("sale-price");
                                     }
-                                    $(".merchandizeTotalPrice").text(data.merchandizeTotalPrice);
                                     $(".freeShippingAmount").text(data.freeShippingAmount);
                                     $(".balance_amount").text(data.balance_amount);
                                     var shippingCost = data.totalShippingCost;
                                     var freeShippingThreshold = data.freeShippingAmount;
                                     var totalPrice = data.merchandizeTotalPrice; 
-                                    $(".free_shipping_value_popup").empty().append($(".free_shipping_value").text());
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
                                 }
                                 
