@@ -136,12 +136,16 @@
 
 .default-suggestions {
     width: rem-calc(315);
-    padding: 0;
     position: relative;
     background-color: $white;
     right: 0;
     top: rem-calc(16);
     z-index: 3;
+    padding: 0;
+    
+    @include media-breakpoint-up(lg) {
+        padding: 16px 32px;
+    }
 
     @include media-breakpoint-down(lg) {
         right: 0;
@@ -197,6 +201,39 @@
 
     .item {
         padding: 0;
+    }
+
+    // 1891 - new search improvements 
+
+    .sec-header {
+        padding: 16px 16px 8px 16px;
+        .header-text {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px; 
+        }
+    }
+    .sec-content {
+        padding: 0 16px;
+    }
+
+    .trending-words ul {
+        font-size: 0;
+         li {
+            display: inline-block;
+            a {
+                padding: 8px;
+                border: 1px solid $nero;
+                margin: 0 8px 8px 0;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 24px;
+                text-decoration: none;    
+                display: block;                  
+            }
+        }
     }
 }
 
