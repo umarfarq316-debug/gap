@@ -44,6 +44,28 @@ function setCookie(data) {
     }
 }
 
+/**
+ * Sets the the cookie to the response with provided cookie values
+ * @param {string} cookieName - The cookie name
+ * @param {string} cookieValue - The value of the cookie
+ * @param {number} cookieMaxAge - The maxAge of the cookie in seconds
+ */
+function storeHistoryCookie(cookieName, cookieValue, cookieMaxAge) {
+    var Cookie = require("dw/web/Cookie");
+    if (!cookieName) {
+        return;
+    }
+    var siteCookie = new Cookie(cookieName, encodeURI(cookieValue));
+    if (cookieMaxAge) {
+        siteCookie.setMaxAge(cookieMaxAge);
+    }
+
+    // set path value
+    siteCookie.setPath('/');
+
+    response.addHttpCookie(siteCookie);
+}
+
 // get the cookie for the given key
 // returns null if no cookie found
 function getCookie(name) {
@@ -76,5 +98,6 @@ module.exports = {
     setSaveLaterList : setSaveLaterList,
     getCookieSaveLaterList : getCookieSaveLaterList,
     getCookie: getCookie,
-    setCookie: setCookie
+    setCookie: setCookie,
+    storeHistoryCookie : storeHistoryCookie
 };
