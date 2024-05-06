@@ -1,4 +1,7 @@
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
+<input type="hidden" class="recentSuggestion" value="${URLUtils.url('SearchServices-GetRecentSearchPhrases')}">
+<input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
 <isif condition="${popularSearchItems.available}">
     <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
@@ -7,8 +10,8 @@
          <div class="trending-words">
             <div class="sec-header">
                 <div class="header-text">
-                    <span class="header-icon"> </span>
-                    <span> 人気ワード </span>
+                    <span class="header-icon trend"></span>
+                    <span>${Resource.msg('label.popularwords', 'search', null)}</span>
                 </div>
             </div>
             <div class="sec-content">
@@ -26,27 +29,40 @@
         <div class="history-section">
             <div class="sec-header">
                 <div class="header-text">
-                    <span class="header-icon"> </span>
-                    <span> 検索履歴 </span>
+                    <span class="header-icon history"></span>
+                    <span><span>${Resource.msg('label.history', 'search', null)}</span> </span>
                 </div>
             </div>
             <div class="sec-content">
-                <ul class="sec-list">
-                    <li> 人気ワード </li>
-                    <li> 人気ワード </li>
-                    <li> 人気ワード 検索履歴 </li>
-                    <li> 人気ワード </li>
-                    <li> 人気ワード </li>
+                <ul class="sec-list history-list">
                 </ul>
             </div>
         </div>
         <!-- features section -->
         <div class="feature-section">
-            
+            <div class="text-center">
+                <div class="feature-header"><span><span>${Resource.msg('label.featured', 'search', null)}</span></span> </div>
+            </div>
+            <div class="featured-slot">
+                 <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="features-slot-gap" context="global" description="content solt for Featured content for GAP" />
+                <iselse>
+                    <isslot id="features-slot-br" context="global" description="content solt for Featured content for BR"  />
+                </isif>
+            </div>
         </div>
         <!-- store section -->
         <div class="store-section">
-            
+            <div class="text-center">
+                <div class="feature-header"> <span> <span>${Resource.msg('label.store', 'search', null)}</span> </span> </div>
+            </div>
+            <div class="store-slot">
+                 <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="store-info-slot-gap" context="global" description="content solt for store  info for GAP" />
+                <iselse>
+                    <isslot id="store-info-slot-br" context="global" description="content solt for store  info  for BR"  />
+                </isif>
+            </div>
         </div>
     </div>
 </isif>
