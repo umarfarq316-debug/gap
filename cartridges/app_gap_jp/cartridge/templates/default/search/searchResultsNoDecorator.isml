@@ -24,7 +24,7 @@
                     <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
                     <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
                 </isif>
-
+                <div class="heghtWidth" style="height: 15px;"></div>
                 <div class="tab-content">
                     <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                         <isinclude template="search/pageHeading" />
@@ -188,7 +188,7 @@
                         </isif>
                     </h1>
                 </isif>
-
+                <div class="heghtWidth" style="height: 15px;"></div>
                 <div class="tab-content">
                     <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                         <isinclude template="search/pageHeading" />
