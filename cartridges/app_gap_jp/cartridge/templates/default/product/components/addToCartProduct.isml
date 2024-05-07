@@ -4,6 +4,8 @@
 <isset name="miniCart" value="${true}" scope="page" />
 <isset name="EnableWasPriceMarkdown" value="${pdict.EnableWasPriceMarkdown}" scope="page" />
 <isset name="enablePDPStickyCTA" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enablePDPStickyCTA")}" scope="page"/>
+<isset name="showFreeShippingInfo" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("displayFreeShippingInfo")}" scope="page" />
+
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
@@ -48,6 +50,56 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!---Free shipping countdown--->
+                                <isif condition="${empty(showFreeShippingInfo) || (showFreeShippingInfo && showFreeShippingInfo.enabled)}">
+                                    <div class="shipping-indicator">
+                                        <div class="qualified-text">
+                                            <p class="remaining_amount remaining_amount_color">
+                                                <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
+                                                    <isinlinesvg svg_src="icon-box" svg_width="24" />
+                                                </span>
+                                                <isprint value="${Resource.msgf("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
+                                                <isif condition="${brandHelper.isGAPBrand()}">
+                                                    <span class="balance_amount balance_amount_color"></span>
+                                                <iselse/>
+                                                    <span class="balance_amount"></span>
+                                                </isif>
+                                                <isprint value="${Resource.msgf("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
+                                            </p>
+                                        </div>
+                                        <div class="after-qualified-text after-qualified-text-color d-none">
+                                            <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
+                                                <isinlinesvg svg_src="icon-box" svg_width="24" />
+                                            </span>
+                                            <isprint value="${Resource.msgf("free.shipping.after.reached.amount.cart.popup.text", "cart", null, )}"/>
+                                        </div>
+                                        <div class="free-shippping">
+                                            <div class="slider-info">
+                                                <div class="slider-img">
+                                                    <div class="shipping-info">
+                                                        <isif condition="${showFreeShippingInfo && showFreeShippingInfo.showSliderImage}">
+                                                            <div class="slider">
+                                                                <div class="slider-bar"></div>
+                                                            </div>
+                                                        </isif>
+                                                    </div>
+                                                </div>
+                                                <div class="shipping-main">
+                                                    <div class="shipping-text shipping-text-color">
+                                                        <span class="freeShippingAmount"></span><isprint value="${Resource.msgf("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
+                                                        <span class="svg-icon icon svg-wrapper svg-icon-info-1 svgtext-pdp" aria-hidden="true">
+                                                            <isinlinesvg svg_src="icon-info-1" svg_width="16" />
+                                                        </span>
+                                                        <div class="icon-hover-info d-none">
+                                                            <iscontentasset aid="free-shipping-slider-icon-info" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr class="line-header-divider">
+                                </isif>
                                 <div class="add-to-cart-modal-carousel">
                                     <div class="recommend" id="modal-recomm">
                                         <isif condition="${brandHelper.isGAPBrand()}">
