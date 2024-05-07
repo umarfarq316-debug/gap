@@ -8,7 +8,7 @@ var lazyInstance = new LazyLoad({
     use_native: true
 });
 var endpoint = $(".suggestions-wrapper").data("url");
-var minChars = 2;
+var minChars = 1;
 var UP_KEY = 38;
 var DOWN_KEY = 40;
 var DIRECTION_DOWN = 1;
@@ -262,7 +262,9 @@ module.exports = function () {
             e.preventDefault();
             suggestionsList.filter(".selected").find("a")[0].click();
         }
-    }).on("focus", ".header-search-input", function () {
+    });
+
+    $(document).on("click", ".search-link", function () {
         // show default suggestions on focus of search field
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
