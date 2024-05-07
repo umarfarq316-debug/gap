@@ -298,6 +298,17 @@ module.exports = function () {
         $(".suggestions-wrapper-static").addClass("d-none");
     });
 
+    $(".svgtext-pdp").hover(
+        function() {
+            // Mouse enter event
+            $(".icon-hover-info").removeClass('d-none');
+        },
+        function() {
+            // Mouse leave event
+            $(".icon-hover-info").addClass('d-none');
+        }
+    );
+
     var searchInput = $(".modal-search.header-search-input");
     // Adding backspace-icon for mobile search on key press
     searchInput.on("keyup", function () {

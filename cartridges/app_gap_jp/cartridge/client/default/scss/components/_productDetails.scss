@@ -70,16 +70,34 @@
     text-align: center;
     font-family: "Source Sans Pro";
     margin-top: 4px;
+    position: relative;
+
+    .icon-hover-info {
+        position: absolute;
+        left: 0;
+        padding: 1rem;
+        border-radius: 0.3rem;
+        background: #373636;
+        color: #fff;
+        width: 100%;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+
+.free-shippping .icon-hover-info {
+    display: block;
 }
 
 .remaining_amount_color {
     color: #404040;
     text-align: center;
     font-family: "Source Sans Pro";
-    font-size: 12px;
+    font-size: 14px;
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    margin-bottom: -6px;
 }
 
 .after-qualified-text-color {
@@ -90,4 +108,10 @@
     font-style: normal;
     font-weight: 700;
     line-height: normal; 
+    margin-bottom: -6px;
+}
+
+.svg-icon-text {
+    position: relative;
+    top: 7px;
 }
