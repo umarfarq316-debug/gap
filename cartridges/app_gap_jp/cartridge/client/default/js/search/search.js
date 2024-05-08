@@ -714,14 +714,10 @@ $(document).ready(function () {
                 if (position < lastScrollTopSearchBr) {
                     searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
                 } else {
-                    if (IsMobile) {
-                        searchAppliedContainer.css("top", "0");
-                    } else {
-                        searchAppliedContainer.css("top", "8px");
-                    }
+                    searchAppliedContainer.css("top", "0");
                 }
             } else {
-                searchAppliedContainer.removeClass("sticky").css("top", "8px");
+                searchAppliedContainer.removeClass("sticky").css("top", "0");
             }
 
             lastScrollTopSearchBr = position;
