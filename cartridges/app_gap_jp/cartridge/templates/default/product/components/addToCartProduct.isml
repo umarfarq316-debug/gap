@@ -5,6 +5,7 @@
 <isset name="EnableWasPriceMarkdown" value="${pdict.EnableWasPriceMarkdown}" scope="page" />
 <isset name="enablePDPStickyCTA" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enablePDPStickyCTA")}" scope="page"/>
 <isset name="showFreeShippingInfo" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("displayFreeShippingInfo")}" scope="page" />
+<isset name="freeShippingSliderIconInfo" value="${require("dw/content/ContentMgr").getContent('free-shipping-slider-icon-info')}" scope="page" />
 
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
@@ -91,7 +92,9 @@
                                                             <isinlinesvg svg_src="icon-info-1" svg_width="16" />
                                                         </span>
                                                         <div class="icon-hover-info d-none 111">
-                                                            <iscontentasset aid="free-shipping-slider-icon-info" />
+                                                            <isif condition="${freeShippingSliderIconInfo.custom.body}">
+                                                                <isprint value="${freeShippingSliderIconInfo.custom.body}" encoding="off" />
+                                                            </isif>
                                                         </div>
                                                     </div>
                                                 </div>
