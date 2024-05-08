@@ -519,13 +519,21 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
-                $('html, body').scrollTop($(".heghtWidth").offset().top - 30);
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
                 $('body').removeClass('no-scroll');
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
             .on("change", '.refinements [type="range"]', function (e) {
-                $('html, body').scrollTop($(".heghtWidth").offset().top - 30);
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
                 $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
@@ -533,7 +541,15 @@ Object.assign(search, {
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
                 $("body").removeClass("no-scroll");
-                $('html, body').scrollTop($(".heghtWidth").offset().top - 30);
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
+                if ($(window).width() > 767 && $('.apply-filter-button').hasClass('br-closebtn')) {
+                    var targetPosition = $(".heghtWidth").offset().top;
+                    $('html, body').scrollTop(targetPosition += 2);
+                }
                 if ($(this).data("href")) {
                     return updateProductGrids($(this), e, false, true);
                 }
