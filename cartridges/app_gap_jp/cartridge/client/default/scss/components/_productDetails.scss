@@ -115,3 +115,14 @@
     position: relative;
     top: 7px;
 }
+
+.shippinghammers .free-shippping .slider {
+    @include media-breakpoint-up(lg) {
+        width: 70%;
+        margin: 0 auto;
+        margin-top: 10px !important;
+    }
+}
+.svgtext-pdp:hover + .icon-hover-info {
+    display: block !important;
+}

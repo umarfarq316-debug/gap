@@ -52,7 +52,7 @@
                                 </div>
                                 <!---Free shipping countdown--->
                                 <isif condition="${empty(showFreeShippingInfo) || (showFreeShippingInfo && showFreeShippingInfo.enabled)}">
-                                    <div class="shipping-indicator">
+                                    <div class="shipping-indicator shippinghammers">
                                         <div class="qualified-text">
                                             <p class="remaining_amount remaining_amount_color">
                                                 <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
@@ -90,7 +90,7 @@
                                                         <span class="svg-icon icon svg-wrapper svg-icon-info-1 svgtext-pdp" aria-hidden="true">
                                                             <isinlinesvg svg_src="icon-info-1" svg_width="16" />
                                                         </span>
-                                                        <div class="icon-hover-info d-none">
+                                                        <div class="icon-hover-info d-none 111">
                                                             <iscontentasset aid="free-shipping-slider-icon-info" />
                                                         </div>
                                                     </div>
