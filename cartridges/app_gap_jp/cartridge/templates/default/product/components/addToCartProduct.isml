@@ -52,7 +52,7 @@
                                     </div>
                                 </div>
                                 <!---Free shipping countdown--->
-                                <isif condition="${!empty(showFreeShippingInfo) || (showFreeShippingInfo && showFreeShippingInfo.enabled)}">
+                                <isif condition="${empty(showFreeShippingInfo) || (showFreeShippingInfo && showFreeShippingInfo.enabled)}">
                                     <div class="shipping-indicator shippinghammers">
                                         <div class="qualified-text">
                                             <p class="remaining_amount remaining_amount_color">
