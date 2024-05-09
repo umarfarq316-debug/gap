@@ -225,3 +225,44 @@
         top: 0;
     }
 }
+
+.after-qualified-text.after-qualified-text-color {
+    text-align: center;
+    margin-bottom: -7px;
+}
+span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
+    top: 7px;
+    position: relative;
+}
+.shipping-text.shipping-text-color {
+    text-align: center;
+}
+.shippinghammers {
+    .icon-hover-info {
+        position: absolute;
+        left: 0;
+        padding: 1rem;
+        background: #373636;
+        color: #fff;
+        width: 100%;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+.shippinghammers .free-shippping .slider {
+    @include media-breakpoint-up(lg) {
+        width: 70%;
+        margin: 0 auto;
+        margin-top: 10px !important;
+    }
+}
+.free-shippping .icon-hover-info {
+    display: block;
+}
+.remaining_amount.remaining_amount_color {
+    text-align: center;
+    margin-bottom: -7px !important;
+}
+.svgtext-pdp:hover + .icon-hover-info {
+    display: block !important;
+}
