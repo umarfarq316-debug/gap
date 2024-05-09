@@ -122,20 +122,6 @@ var address = require("../components/address");
             $(".iframe-update").children().remove();
         }
 
-        function addRemoveStickyHeader(currentStage) {
-            if (currentStage=="3") {
-                $(".order-summary-header").removeClass("sticky-order-summery-header");
-                $(".order-summary-header").addClass("d-none");
-                $(".order-review-actions").removeClass("d-none");
-                $(".simplified-header").removeClass("sticky-simplified-header");
-            } else if (currentStage=="1" || currentStage=="2") {
-                $(".order-summary-header").addClass("sticky-order-summery-header");
-                $(".order-summary-header").addClass("d-none");
-                $(".order-review-actions").removeClass("d-none");
-                $(".simplified-header").addClass("sticky-simplified-header");
-            }
-        }
-
         //
         // Local member methods of the Checkout plugin
         //
@@ -561,7 +547,6 @@ var address = require("../components/address");
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
                         $(".summary").show();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0") : $(".summary").css("padding-top", "15rem");
                         checkoutContainerLeft.hide();
 
                         // focus the promotion/coupon form if the target element is promotion text
@@ -761,8 +746,6 @@ var address = require("../components/address");
                     });
                 }
 
-                addRemoveStickyHeader(members.currentStage);
-
                 // Set the next stage on the DOM
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
                 $("body").trigger("checkout:newstage");
@@ -798,7 +781,6 @@ var address = require("../components/address");
                 members.currentStage = checkoutStages.indexOf(stageName);
                 updateUrl(members.currentStage);
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
-                addRemoveStickyHeader(members.currentStage);
 
                 // push tealium view data to data layer while editing a specific checkout step
                 $(document).trigger("utag:checkout", {
@@ -811,7 +793,6 @@ var address = require("../components/address");
         // Initialize the checkout
         //
         members.initialize();
-        addRemoveStickyHeader(members.currentStage);
 
         return this;
     };
