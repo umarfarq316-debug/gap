@@ -122,55 +122,6 @@ var address = require("../components/address");
             $(".iframe-update").children().remove();
         }
 
-        function addRemoveStickyHeader(currentStage) {
-            if (currentStage=="3") {
-                $(".order-summary-header").removeClass("sticky-order-summery-header");
-                $(".simplified-header").removeClass("sticky-simplified-header");
-            } else if (currentStage=="1" || currentStage=="2") {
-                $(".order-summary-header").addClass("sticky-order-summery-header");
-                $(".simplified-header").addClass("sticky-simplified-header");
-            }
-        }
-
-        var header = $(".order-summary-header");
-        var orderReviewStep = $(".ghost-state.order-review-step");
-        // var headerHeight = header.outerHeight();
-        var orderReviewStep0nConfirm =   $(".payment-summary.order-review-step");
-        $(window).scroll(function () {
-
-            var scrollPos = $(window).scrollTop();
-            var orderReviewStepTop = orderReviewStep.offset().top;
-            var orderReviewStep0nConfirmTop = orderReviewStep0nConfirm.offset().top;
-            var orderReviewStepBottom = orderReviewStepTop + orderReviewStep.outerHeight();
-            var orderReviewStep0nConfirmBottom = orderReviewStep0nConfirmTop + orderReviewStep0nConfirm.outerHeight();
-            var windowHeight = $(window).height();
-        
-
-            if (orderReviewStep.is(":visible")) {
-                if (orderReviewStepBottom > scrollPos && orderReviewStepTop < scrollPos + windowHeight) {
-                    header.removeClass("sticky-order-summery-header"); 
-                    $(".simplified-header").removeClass("sticky-simplified-header");
-                } else {
-                   
-
-                    header.addClass("sticky-order-summery-header"); 
-                    $(".simplified-header").addClass("sticky-simplified-header");
-                }
-            }
-
-            if (orderReviewStep0nConfirm.is(":visible")) {
-                if (orderReviewStep0nConfirmBottom > scrollPos && orderReviewStep0nConfirmTop < scrollPos + windowHeight) {
-                    header.removeClass("sticky-order-summery-header"); 
-                    $(".simplified-header").removeClass("sticky-simplified-header");
-                } else {
-                    
-
-                    header.addClass("sticky-order-summery-header"); 
-                    $(".simplified-header").addClass("sticky-simplified-header");
-                }
-            }
-        });
-
         //
         // Local member methods of the Checkout plugin
         //
@@ -591,12 +542,11 @@ var address = require("../components/address");
                     if ($(this).hasClass("expanded") && !isPromoTextEvent) {
                         $arrows.addClass("down-arrow").removeClass("up-arrow expanded");
                         $(".summary").hide();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "15rem").removeClass("expanded");
+                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0") : $(".summary").css("padding-top", "15rem");
                         checkoutContainerLeft.show();
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
                         $(".summary").show();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "15rem").removeClass("expanded");
                         checkoutContainerLeft.hide();
 
                         // focus the promotion/coupon form if the target element is promotion text
@@ -796,8 +746,6 @@ var address = require("../components/address");
                     });
                 }
 
-                addRemoveStickyHeader(members.currentStage);
-
                 // Set the next stage on the DOM
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
                 $("body").trigger("checkout:newstage");
@@ -833,7 +781,6 @@ var address = require("../components/address");
                 members.currentStage = checkoutStages.indexOf(stageName);
                 updateUrl(members.currentStage);
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
-                addRemoveStickyHeader(members.currentStage);
 
                 // push tealium view data to data layer while editing a specific checkout step
                 $(document).trigger("utag:checkout", {
@@ -846,7 +793,6 @@ var address = require("../components/address");
         // Initialize the checkout
         //
         members.initialize();
-        addRemoveStickyHeader(members.currentStage);
 
         return this;
     };
