@@ -4,7 +4,7 @@
 <isset name="miniCart" value="${true}" scope="page" />
 <isset name="EnableWasPriceMarkdown" value="${pdict.EnableWasPriceMarkdown}" scope="page" />
 <isset name="enablePDPStickyCTA" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enablePDPStickyCTA")}" scope="page"/>
-<isset name="showFreeShippingInfo" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("displayFreeShippingInfo")}" scope="page" />
+<isset name="showFreeShippingInfoPopup" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("displayFreeShippingInfoForPopup")}" scope="page" />
 <isset name="freeShippingSliderIconInfo" value="${require("dw/content/ContentMgr").getContent('free-shipping-slider-icon-info')}" scope="page" />
 
 <div class="row cart-and-ipay">
@@ -52,7 +52,7 @@
                                     </div>
                                 </div>
                                 <!---Free shipping countdown--->
-                                <isif condition="${empty(showFreeShippingInfo) || (showFreeShippingInfo && showFreeShippingInfo.enabled)}">
+                                <isif condition="${empty(showFreeShippingInfoPopup) || (showFreeShippingInfoPopup && showFreeShippingInfoPopup.enabled)}">
                                     <div class="shipping-indicator shippinghammers">
                                         <div class="qualified-text">
                                             <p class="remaining_amount remaining_amount_color">
@@ -78,7 +78,7 @@
                                             <div class="slider-info">
                                                 <div class="slider-img">
                                                     <div class="shipping-info">
-                                                        <isif condition="${showFreeShippingInfo && showFreeShippingInfo.showSliderImage}">
+                                                        <isif condition="${showFreeShippingInfoPopup && showFreeShippingInfoPopup.showSliderImage}">
                                                             <div class="slider">
                                                                 <div class="slider-bar"></div>
                                                             </div>
