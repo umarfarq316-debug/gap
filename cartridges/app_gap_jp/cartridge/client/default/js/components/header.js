@@ -145,15 +145,8 @@ module.exports = function () {
         $(".header-search-input").select();
     });
 
-    $(".search-field").on("keyup", function(event) {
-        // Check if the "Enter" key is pressed (key code 13)
-        if (event.keyCode === 13 || event.which === 13) {
-            // Prevent the default form submission behavior
-            event.preventDefault();
-            
-            // Trigger the click event on the search button
-            $(this).closest("form").submit();
-        }
+    $("body").on("click", ".searchbarpdp", function () {
+        $(this).focus();
     });
 
     $("body").on("click", ".borderMsgHeader", function (event) {
