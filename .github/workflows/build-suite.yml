@@ -1,0 +1,87 @@
+name: Build Suite
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'Build Number'
+        required: true
+        default: '3.19.0'
+      site_import:
+        description: 'Site Import'
+        type: boolean
+        required: true
+        default: false
+      environment:
+        type: environment
+
+jobs:
+  deployment:
+    name: Deploy to ${{github.event.inputs.environment}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{github.event.inputs.environment}}
+    env:
+      BUILD_NUMBER: b${GITHUB_RUN_NUMBER}_v${{github.event.inputs.build_number}}_$(date +'%Y%m%d')_${{github.event.inputs.environment}}
+      SFCC_ALLOW_SELF_SIGNED: 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: "Setup NodeJS"
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Cache node_modules
+        uses: "actions/cache@v4"
+        id: "cache"
+        with:
+          path: "node_modules"
+          key: ${{runner.os}}-cache-${{github.event.inputs.environment}}-${{hashFiles('package-lock.json')}}
+
+      - name: Install dependancies
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Install and compile
+        if: github.event.inputs.environment != 'staging'
+        run: npm run build --sourcemaps
+
+      - name: Install, compile and uglify
+        if: github.event.inputs.environment == 'staging'
+        run: npm run build
+
+      - name: Install sfcc-ci
+        run: |
+          wget https://github.com/SalesforceCommerceCloud/sfcc-ci/releases/latest/download/sfcc-ci-linux
+          chmod +x ./sfcc-ci-linux
+          sudo mv ./sfcc-ci-linux /usr/local/bin/sfcc-ci
+
+      - name: Authenticate and set default instance
+        run: |
+          sfcc-ci client:auth ${{vars.CLIENT_ID}} "${{secrets.CLIENT_SECRET}}"
+          sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d
+
+      - name: Rename and ZIP cartridges folder
+        run: |
+          ln -s cartridges ${{env.BUILD_NUMBER}}
+          zip -qq -r ${{env.BUILD_NUMBER}}.zip ${{env.BUILD_NUMBER}}
+
+      - name: Upload and activate code version
+        if: github.event.inputs.environment != 'staging'
+        run: sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -a
+
+      - name: Upload to Staging and activate code version
+        if: github.event.inputs.environment == 'staging'
+        run: |
+          echo "${{secrets.CERTIFICATE_2FA}}" | base64 --decode > certificate.p12
+          sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -i ${{vars.CERT_INSTANCE_URL}} -c certificate.p12 -p "${{secrets.CERTIFICATE_PASSWORD}}" -a
+          rm -f certificate.p12
+
+      - name: ZIP and import metadata
+        if: github.event.inputs.site_import == 'true' && github.event.inputs.environment != 'staging'
+        run: |
+          zip -qq -r metadata.zip metadata
+          sfcc-ci instance:upload metadata.zip
+          sfcc-ci instance:import metadata.zip -s -f
