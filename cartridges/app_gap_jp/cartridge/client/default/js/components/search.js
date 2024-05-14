@@ -274,7 +274,7 @@ module.exports = function () {
         $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
-    $(".header-search-input").on("keyup", function() {
+    $(".header-search-input").on("keyup", function(event) {
         // Get the value of the input field
         var inputValue = $(this).val();
         
@@ -471,8 +471,8 @@ module.exports = function () {
                 $(this).addClass("d-none");
             }
 
-            //var debounceSuggestions = debounce(getSuggestions, 300);
-            //debounceSuggestions($("input.modal-search"), e);
+            var debounceSuggestions = debounce(getSuggestions, 300);
+            debounceSuggestions($("input.modal-search"), e);
         }
     });
 };
