@@ -61,11 +61,19 @@
                                                 </span>
                                                 <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
                                                 <isif condition="${brandHelper.isGAPBrand()}">
-                                                    <span class="balance_amount balance_amount_color"></span>
+                                                    <div class="balance_amount_color textbalance">
+                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
+                                                        <span class="balance_amount"></span>
+                                                    </div>
                                                 <iselse/>
-                                                    <span class="balance_amount"></span>
+                                                    <div class="textbalance">
+                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
+                                                        <span class="balance_amount"></span>
+                                                    </div>
                                                 </isif>
-                                                <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
+                                                <div class="textbalance">
+                                                    <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
+                                                </div>
                                             </p>
                                         </div>
                                         <div class="after-qualified-text after-qualified-text-color d-none">
@@ -87,7 +95,7 @@
                                                 </div>
                                                 <div class="shipping-main">
                                                     <div class="shipping-text shipping-text-color">
-                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="freeShippingAmount"></span> <isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
+                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="freeShippingAmount"></span><isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
                                                         <span class="svg-icon icon svg-wrapper svg-icon-info-1 svgtext-pdp" aria-hidden="true">
                                                             <isinlinesvg svg_src="icon-info-1" svg_width="16" />
                                                         </span>

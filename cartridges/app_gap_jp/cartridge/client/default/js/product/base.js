@@ -789,6 +789,7 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
         $(".slider-bar").css("width", "100%");
         $(".qualified-text").hide();
         $(".after-qualified-text").removeClass("d-none");
+        $(".shipping-text").hide();
     } else {
         $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
         $(".qualified-text").show();
