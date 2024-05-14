@@ -228,7 +228,6 @@
 
 .after-qualified-text.after-qualified-text-color {
     text-align: center;
-    margin-bottom: -7px;
 }
 span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     top: 7px;
@@ -250,10 +249,10 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     }
 }
 .shippinghammers .free-shippping .slider {
+    margin-bottom: 6px;
     @include media-breakpoint-up(lg) {
         width: 70%;
-        margin: 0 auto;
-        margin-top: 10px !important;
+        margin: 10px auto 12px auto;
     }
 }
 .product-detail .free-shippping .icon-hover-info {

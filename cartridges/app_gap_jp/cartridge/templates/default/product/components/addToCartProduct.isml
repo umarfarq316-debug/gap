@@ -54,20 +54,20 @@
                                 <!---Free shipping countdown--->
                                 <isif condition="${empty(showFreeShippingInfoPopup) || (showFreeShippingInfoPopup && showFreeShippingInfoPopup.enabled)}">
                                     <div class="shipping-indicator shippinghammers">
-                                        <div class="qualified-text">
-                                            <p class="remaining_amount remaining_amount_color">
+                                        <div class="qualified-text text-center">
+                                            <span class="remaining_amount remaining_amount_color">
                                                 <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
                                                     <isinlinesvg svg_src="icon-box" svg_width="24" />
                                                 </span>
                                                 <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
-                                                <div class="balance_amount_color textbalance">
+                                                <span class="balance_amount_color textbalance">
                                                     <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
                                                     <span class="balance_amount"></span>
-                                                </div>
-                                                <div class="textbalance">
+                                                </span>
+                                                <span class="textbalance">
                                                     <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
-                                                </div>
-                                            </p>
+                                                </span>
+                                            </span>
                                         </div>
                                         <div class="after-qualified-text after-qualified-text-color d-none">
                                             <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
