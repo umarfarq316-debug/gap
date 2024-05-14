@@ -60,17 +60,10 @@
                                                     <isinlinesvg svg_src="icon-box" svg_width="24" />
                                                 </span>
                                                 <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
-                                                <isif condition="${brandHelper.isGAPBrand()}">
-                                                    <div class="balance_amount_color textbalance">
-                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
-                                                        <span class="balance_amount"></span>
-                                                    </div>
-                                                <iselse/>
-                                                    <div class="textbalance">
-                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
-                                                        <span class="balance_amount"></span>
-                                                    </div>
-                                                </isif>
+                                                <div class="balance_amount_color textbalance">
+                                                    <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
+                                                    <span class="balance_amount"></span>
+                                                </div>
                                                 <div class="textbalance">
                                                     <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
                                                 </div>
