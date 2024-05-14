@@ -91,12 +91,12 @@
                                                         <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="freeShippingAmount"></span><isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
                                                         <span class="svg-icon icon svg-wrapper svg-icon-info-1 svgtext-pdp" aria-hidden="true">
                                                             <isinlinesvg svg_src="icon-info-1" svg_width="16" />
-                                                        </span>
-                                                        <div class="icon-hover-info d-none 111">
+                                                            <div class="icon-hover-info">
                                                             <isif condition="${freeShippingSliderIconInfo.custom.body}">
                                                                 <isprint value="${freeShippingSliderIconInfo.custom.body}" encoding="off" />
                                                             </isif>
                                                         </div>
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
