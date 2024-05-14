@@ -16,7 +16,7 @@
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
         <isinclude template="reporting/reportingUrls" />
     </isif>
-    <div class="row d-lg-none contain order-summary-header d-none">
+    <div class="row d-lg-none contain order-summary-header">
         <div class="col-12 order-summary-main">
             <div class="col-6 card-header order-summary-title">
                 <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
@@ -131,7 +131,7 @@
                         </h2>
                     </div>
                     <div class="card-body email-card pb-0">
-                        <div class="d-lg-none">
+                        <div class="d-none">
                             <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
                                 <div class="col-lg-12 d-flex flex-row product-container pb-1">
                                     <div class="item-image d-flex">

@@ -542,7 +542,6 @@ var address = require("../components/address");
                     if ($(this).hasClass("expanded") && !isPromoTextEvent) {
                         $arrows.addClass("down-arrow").removeClass("up-arrow expanded");
                         $(".summary").hide();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0") : $(".summary").css("padding-top", "15rem");
                         checkoutContainerLeft.show();
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
