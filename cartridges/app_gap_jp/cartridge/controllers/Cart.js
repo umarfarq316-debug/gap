@@ -416,6 +416,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     }
 
     if (currentBasket) {
+        cartHelper.setShippingMethod();
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
             var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
             var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;

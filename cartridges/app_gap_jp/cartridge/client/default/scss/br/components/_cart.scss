@@ -256,7 +256,7 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
         margin-top: 10px !important;
     }
 }
-.free-shippping .icon-hover-info {
+.product-detail .free-shippping .icon-hover-info {
     display: block;
 }
 .remaining_amount.remaining_amount_color {
@@ -265,4 +265,21 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
 }
 .svgtext-pdp:hover + .icon-hover-info {
     display: block !important;
+}
+
+.textbalance {
+    margin-top: 21px;
+    margin-bottom: -8px;
+}
+
+.qualified-text {
+    word-spacing: -4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.remaining_amount_color {
+    margin-bottom: -20px;
+    padding-top: 13px;
 }

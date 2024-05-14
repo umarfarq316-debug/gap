@@ -85,7 +85,7 @@
     }
 }
 
-.free-shippping .icon-hover-info {
+.product-detail .free-shippping .icon-hover-info {
     display: block;
 }
 
@@ -97,7 +97,8 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-    margin-bottom: -6px;
+    margin-bottom: -20px;
+    padding-top: 13px;
 }
 
 .after-qualified-text-color {
@@ -125,4 +126,16 @@
 }
 .svgtext-pdp:hover + .icon-hover-info {
     display: block !important;
+}
+
+.textbalance {
+    margin-top: 21px;
+    margin-bottom: -8px;
+}
+
+.qualified-text {
+    word-spacing: -4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
