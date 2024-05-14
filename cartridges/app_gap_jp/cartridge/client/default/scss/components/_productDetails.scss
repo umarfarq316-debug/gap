@@ -124,7 +124,7 @@
         margin-top: 10px !important;
     }
 }
-.svgtext-pdp:hover + .icon-hover-info {
+.product-detail .svgtext-pdp:hover + .icon-hover-info {
     display: block !important;
 }
 
@@ -138,4 +138,7 @@
     width: 100%;
     display: flex;
     justify-content: center;
+}
+.cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
+    display: none;
 }

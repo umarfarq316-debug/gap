@@ -263,8 +263,14 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     text-align: center;
     margin-bottom: -7px !important;
 }
-.svgtext-pdp:hover + .icon-hover-info {
+.product-detail .svgtext-pdp:hover + .icon-hover-info {
     display: block !important;
+    width: 90%;
+    margin-left: 30px;
+
+    @include media-breakpoint-down(sm) {
+        margin-left: 15px;
+    }
 }
 
 .textbalance {
@@ -282,4 +288,7 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
 .remaining_amount_color {
     margin-bottom: -20px;
     padding-top: 13px;
+}
+.cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
+    display: none;
 }
