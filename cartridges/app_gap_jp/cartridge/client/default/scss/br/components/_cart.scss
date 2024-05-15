@@ -228,6 +228,7 @@
 
 .after-qualified-text.after-qualified-text-color {
     text-align: center;
+    font-weight: bold;
 }
 span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     top: 7px;
@@ -235,6 +236,11 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
 }
 .shipping-text.shipping-text-color {
     text-align: center;
+    font-size: 12px;
+}
+
+.shipping-main {
+    position: relative;
 }
 .shippinghammers {
     .icon-hover-info {
