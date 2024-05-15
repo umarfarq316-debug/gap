@@ -267,6 +267,10 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     width: 100%;
     display: flex;
     justify-content: center;
+
+    span {
+        font-weight: bold !important;
+    }
 }
 
  
