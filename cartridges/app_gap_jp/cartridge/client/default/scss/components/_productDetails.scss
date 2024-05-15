@@ -133,6 +133,10 @@
     width: 100%;
     display: flex;
     justify-content: center;
+    
+    span {
+        font-weight: bold !important;
+    }
 }
 .cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
     display: none;
