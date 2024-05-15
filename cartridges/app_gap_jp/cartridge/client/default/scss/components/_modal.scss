@@ -324,6 +324,15 @@
             }
         }
     }
+    .svgtext-pdp:hover .icon-hover-info {
+        display: block;
+        width: 90%;
+        margin-left: 30px;
+    
+        @include media-breakpoint-down(sm) {
+            margin-left: 15px;
+        }
+    }
 }
 
 .request-password-modal {

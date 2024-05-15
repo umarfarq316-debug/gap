@@ -364,6 +364,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     var result = {};
     var pidsObj;
     var cid= req.querystring.cgid;
+    var StringUtils = require("dw/util/StringUtils"); 
 
     // Limit max product
     var storefrontpreferences = require("*/cartridge/config/preferences.js");
@@ -420,8 +421,9 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
             var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
             var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
-            viewData.freeShippingAmount = freeShippingAmount;
-            viewData.balance_amount = freeShippingAmount - merchandizeTotalPrice;
+            viewData.freeShippingThreshold = freeShippingAmount;
+            viewData.freeShippingAmount = StringUtils.formatInteger(freeShippingAmount);
+            viewData.balance_amount = StringUtils.formatInteger(freeShippingAmount - merchandizeTotalPrice);
             viewData.merchandizeTotalPrice = merchandizeTotalPrice;
             viewData.totalShippingCost = parseInt(currentBasket.adjustedShippingTotalGrossPrice.value, 10);
         }

@@ -54,27 +54,20 @@
                                 <!---Free shipping countdown--->
                                 <isif condition="${empty(showFreeShippingInfoPopup) || (showFreeShippingInfoPopup && showFreeShippingInfoPopup.enabled)}">
                                     <div class="shipping-indicator shippinghammers">
-                                        <div class="qualified-text">
-                                            <p class="remaining_amount remaining_amount_color">
+                                        <div class="qualified-text text-center">
+                                            <span class="remaining_amount remaining_amount_color">
                                                 <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
                                                     <isinlinesvg svg_src="icon-box" svg_width="24" />
                                                 </span>
                                                 <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
-                                                <isif condition="${brandHelper.isGAPBrand()}">
-                                                    <div class="balance_amount_color textbalance">
-                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
-                                                        <span class="balance_amount"></span>
-                                                    </div>
-                                                <iselse/>
-                                                    <div class="textbalance">
-                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
-                                                        <span class="balance_amount"></span>
-                                                    </div>
-                                                </isif>
-                                                <div class="textbalance">
+                                                <span class="balance_amount_color textbalance">
+                                                    <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
+                                                    <span class="balance_amount"></span>
+                                                </span>
+                                                <span class="textbalance">
                                                     <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
-                                                </div>
-                                            </p>
+                                                </span>
+                                            </span>
                                         </div>
                                         <div class="after-qualified-text after-qualified-text-color d-none">
                                             <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
@@ -98,12 +91,12 @@
                                                         <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="freeShippingAmount"></span><isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
                                                         <span class="svg-icon icon svg-wrapper svg-icon-info-1 svgtext-pdp" aria-hidden="true">
                                                             <isinlinesvg svg_src="icon-info-1" svg_width="16" />
-                                                        </span>
-                                                        <div class="icon-hover-info d-none 111">
+                                                            <div class="icon-hover-info">
                                                             <isif condition="${freeShippingSliderIconInfo.custom.body}">
                                                                 <isprint value="${freeShippingSliderIconInfo.custom.body}" encoding="off" />
                                                             </isif>
                                                         </div>
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
