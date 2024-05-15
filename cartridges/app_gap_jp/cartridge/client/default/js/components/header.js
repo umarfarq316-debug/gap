@@ -140,7 +140,7 @@ module.exports = function () {
         $("saved-payment-security-code").prop('autocomplete', 'off');
     });
 
-    $("body").on("click", ".search-field", function () {
+    $("body").on("click", ".search-link", function () {
         $(".header-search-input").focus();
         $(".header-search-input").select();
     });

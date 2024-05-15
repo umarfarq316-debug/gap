@@ -264,9 +264,32 @@ module.exports = function () {
         }
     });
 
+    var metaTag = $('meta[data-n-head="1"]');
+    // Add or update the content attribute
+    metaTag.attr('content', 'width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1');
+
+
     $(document).on("click", ".search-link", function () {
         // show default suggestions on focus of search field
         $(".suggestions-wrapper-static").removeClass("d-none");
+    });
+
+    $(".header-search-input").on("keyup", function(event) {
+        // Get the value of the input field
+        var inputValue = $(this).val();
+        
+        // Check if the input length is greater than 1
+        if (inputValue.length > 0) {
+            // If input length is greater than 1, hide the class
+            $(".default-suggestions").hide();
+        } else {
+            // If input length is not greater than 1, show the class
+            $(".default-suggestions").show();
+        }
+    });
+
+    $(".search-link").on("touchstart", function(event) {
+        $(".header-search-input").blur();
     });
 
     $(document).on("click", ".pausebutton", function () {
