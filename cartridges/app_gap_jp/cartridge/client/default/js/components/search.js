@@ -271,7 +271,7 @@ module.exports = function () {
 
     $(document).on("click", ".search-link", function () {
         // show default suggestions on focus of search field
-        $(".suggestions-wrapper-static").removeClass("d-none");
+        $(".modal-body-search .header-search-input").trigger("input");
     });
 
     $(".header-search-input").on("keyup", function(event) {
