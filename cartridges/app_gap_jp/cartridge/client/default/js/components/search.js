@@ -350,10 +350,15 @@ module.exports = function () {
     });
 
     //Display default suggestions on cancel icon click
-    $(".header-search-input").on("click input", function () {
+    $(".modal-search.header-search-input").on("click input", function () {
+        var japaneseRegex = /[\u3040-\u309F\u30A0-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+
+        if (japaneseRegex.test($(this).val())) {
+            $(".suggestions-wrapper-static").addClass("d-none");
+        }
+        
         if (!$(this).val()) {
             $(".suggestions-wrapper-static").removeClass("d-none");
-            $(".suggestions-wrapper").empty();
         }
     });
 
