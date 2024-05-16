@@ -140,9 +140,9 @@ var address = require("../components/address");
 
             var scrollPos = $(window).scrollTop();
             var orderReviewStepTop = orderReviewStep.offset().top;
-            var orderReviewStep0nConfirmTop = orderReviewStep0nConfirm.offset().top;
+            // var orderReviewStep0nConfirmTop = orderReviewStep0nConfirm.offset().top;
             var orderReviewStepBottom = orderReviewStepTop + orderReviewStep.outerHeight();
-            var orderReviewStep0nConfirmBottom = orderReviewStep0nConfirmTop + orderReviewStep0nConfirm.outerHeight();
+            // var orderReviewStep0nConfirmBottom = orderReviewStep0nConfirmTop + orderReviewStep0nConfirm.outerHeight();
             var windowHeight = $(window).height();
 
 
@@ -151,24 +151,27 @@ var address = require("../components/address");
                     // header.removeClass("sticky-order-summery-header"); 
                     // $(".simplified-header").removeClass("sticky-simplified-header");
                 } else {
-
-
                     header.addClass("sticky-order-summery-header"); 
                     $(".simplified-header").addClass("sticky-simplified-header");
                 }
             }
 
             if (orderReviewStep0nConfirm.is(":visible")) {
-                if (orderReviewStep0nConfirmBottom > scrollPos && orderReviewStep0nConfirmTop < scrollPos + windowHeight) {
-                    header.removeClass("sticky-order-summery-header"); 
-                    $(".simplified-header").removeClass("sticky-simplified-header");
-                } else {
-
-
-                    header.addClass("sticky-order-summery-header"); 
-                    $(".simplified-header").addClass("sticky-simplified-header");
-                }
+                 
+                header.hide();
+                $(".simplified-header").removeClass("sticky-simplified-header");
+            } else {
+                header.show();
+                header.addClass("sticky-order-summery-header"); 
+                $(".simplified-header").addClass("sticky-simplified-header");
             }
+            
+        });
+
+        $(".checkout-container .edit-button").on ("click", function () {
+            header.show();
+            header.addClass("sticky-order-summery-header"); 
+            $(".simplified-header").addClass("sticky-simplified-header");
         });
 
         $(".sticky-place-order-btn").on ("click", function () {
