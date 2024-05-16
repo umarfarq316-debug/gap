@@ -425,7 +425,6 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
             viewData.freeShippingAmount = StringUtils.formatInteger(freeShippingAmount);
             viewData.balance_amount = StringUtils.formatInteger(freeShippingAmount - merchandizeTotalPrice);
             viewData.merchandizeTotalPrice = merchandizeTotalPrice;
-            viewData.totalShippingCost = parseInt(currentBasket.adjustedShippingTotalGrossPrice.value, 10);
         }
     }
     res.setViewData(viewData);
