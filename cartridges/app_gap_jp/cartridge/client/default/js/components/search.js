@@ -350,7 +350,7 @@ module.exports = function () {
     });
 
     //Display default suggestions on cancel icon click
-    $(".modal-search.header-search-input").on("click input", function () {
+    $(".header-search-input").on("click input", function () {
         var japaneseRegex = /[\u3040-\u309F\u30A0-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
 
         if (japaneseRegex.test($(this).val())) {
