@@ -1,8 +1,6 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
-<input type="hidden" class="recentSuggestion" value="${URLUtils.url('SearchServices-GetRecentSearchPhrases')}">
-<input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
 <div class="site-search d-none d-lg-block">
     <form role="search"
         action="${URLUtils.url('Search-Show')}"
