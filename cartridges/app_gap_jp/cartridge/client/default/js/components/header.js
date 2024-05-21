@@ -154,11 +154,61 @@ module.exports = function () {
     $("body").on("click", ".search-link", function () {
         $(".header-search-input").focus();
         $(".header-search-input").select();
+        var recentSuggestionsUrl = $(".recentSuggestion").val();
+
+        $.ajax({
+            url: recentSuggestionsUrl,
+            method: 'GET',
+            dataType: 'json',  
+            success: function (response) {
+                renderList(response.recent.phrases);  
+            },
+            error: function (xhr, status, error) {
+                console.error(status, error);  
+            }
+        });
     });
 
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
+
+    //  ------ search new improvements ------ //
+    
+    // Function to render list items
+    function renderList(data) {
+        var ul = $('.history-list'); // Get the UL element by ID
+        ul.empty(); // Clear any existing items
+
+        // Loop through the data and create list items
+        $.each(data, function (index, item) {
+            var li = $('<li>').text(item.value); // Create a new list item with the text from the response
+            var iconRemove = $('<span aria-hidden="true">').addClass('icon').html(' &times; ');
+            iconRemove.on('click', function () {
+                sendValue(item.value); // Call sendValue function with the text of the selected list item
+            });
+            li.append(iconRemove); // Append the icon span to the list item
+            ul.append(li); // Append the list item to the UL
+        });
+    }
+
+    var deleterecentSuggestionUrl = $(".deleterecentSuggestion").val();
+    function sendValue(value) {
+        $.ajax({
+            url: deleterecentSuggestionUrl,
+            method: 'GET', // Assuming you're sending the value via POST method
+            
+            dataType: 'json',
+            success: function (response) {
+                console.log('Value sent successfully:', response);
+                // Handle success response from server
+            },
+            error: function (xhr, status, error) {
+                console.error('Error sending value:', status, error);
+                // Handle error response from server
+            }
+        });
+    }
 
     $("body").on("click", ".borderMsgHeader", function (event) {
         event.preventDefault();

@@ -6,24 +6,63 @@
 <isif condition="${popularSearchItems.available}">
     <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
     <div class="container default-suggestions d-flex flex-column">
-        <li class="row justify-content-end header">
-            <div class="col-xs-12 col-sm-10 p-0">
-                ${Resource.msg('label.suggest.popular', 'search', null)}
-            </div>
-        </li>
-        <li class="row flex-column items">
-            <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
-                <div class="item" id="phrase-3-${listindex.index}" role="option">
-                    <div class="row">
-                        <div class="col-xs-12 offset-sm-2 col-sm-10 name">
-                            <span class="svg-icon icon svg-wrapper svg-icon-search search-svg-icon">
-                                <isinlinesvg svg_src="icon-search" svg_width="16" />
-                            </span>
-                            <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
-                            </div>
-                    </div>
+        <!-- popular section -->
+         <div class="trending-words">
+            <div class="sec-header">
+                <div class="header-text">
+                    <span class="header-icon trend"></span>
+                    <span>${Resource.msg('label.popularwords', 'search', null)}</span>
                 </div>
-            </isloop>
-        </li>
+            </div>
+            <div class="sec-content">
+                <ul class="sec-list">
+                    <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
+                        <li id="phrase-3-${listindex.index}" role="option">
+                            <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
+                        </li>
+                    </isloop>
+                </ul>
+            </div>
+        </div>
+
+        <!-- search history section -->
+        <div class="history-section">
+            <div class="sec-header">
+                <div class="header-text">
+                    <span class="header-icon history"></span>
+                    <span><span>${Resource.msg('label.history', 'search', null)}</span> </span>
+                </div>
+            </div>
+            <div class="sec-content">
+                <ul class="sec-list history-list">
+                </ul>
+            </div>
+        </div>
+        <!-- features section -->
+        <div class="feature-section">
+            <div class="text-center">
+                <div class="feature-header"><span><span>${Resource.msg('label.featured', 'search', null)}</span></span> </div>
+            </div>
+            <div class="featured-slot">
+                 <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="features-slot-gap" context="global" description="content solt for Featured content for GAP" />
+                <iselse>
+                    <isslot id="features-slot-br" context="global" description="content solt for Featured content for BR"  />
+                </isif>
+            </div>
+        </div>
+        <!-- store section -->
+        <div class="store-section">
+            <div class="text-center">
+                <div class="feature-header"> <span> <span>${Resource.msg('label.store', 'search', null)}</span> </span> </div>
+            </div>
+            <div class="store-slot">
+                 <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="store-info-slot-gap" context="global" description="content solt for store  info for GAP" />
+                <iselse>
+                    <isslot id="store-info-slot-br" context="global" description="content solt for store  info  for BR"  />
+                </isif>
+            </div>
+        </div>
     </div>
 </isif>
