@@ -228,7 +228,7 @@
 
 .after-qualified-text.after-qualified-text-color {
     text-align: center;
-    margin-bottom: -7px;
+    font-weight: bold;
 }
 span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     top: 7px;
@@ -236,6 +236,11 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
 }
 .shipping-text.shipping-text-color {
     text-align: center;
+    font-size: 12px;
+}
+
+.shipping-main {
+    position: relative;
 }
 .shippinghammers {
     .icon-hover-info {
@@ -250,19 +255,29 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
     }
 }
 .shippinghammers .free-shippping .slider {
+    margin-bottom: 6px;
     @include media-breakpoint-up(lg) {
         width: 70%;
-        margin: 0 auto;
-        margin-top: 10px !important;
+        margin: 10px auto 12px auto;
     }
 }
-.free-shippping .icon-hover-info {
-    display: block;
+
+.qualified-text {
+    word-spacing: -4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    span {
+        font-weight: bold !important;
+    }
 }
-.remaining_amount.remaining_amount_color {
-    text-align: center;
-    margin-bottom: -7px !important;
+
+ 
+.cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
+    display: none;
 }
-.svgtext-pdp:hover + .icon-hover-info {
-    display: block !important;
+
+.balance_amount_color {
+    color: #d00000 !important;
 }

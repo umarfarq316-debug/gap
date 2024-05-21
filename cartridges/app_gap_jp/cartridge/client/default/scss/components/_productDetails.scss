@@ -63,12 +63,11 @@
 
 .shipping-text-color {
     color: #000000;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 17.6px;
-    font-weight: 700;
+    font-weight: 400;
     margin-bottom: 0;
     text-align: center;
-    font-family: "Source Sans Pro";
     margin-top: 4px;
     position: relative;
 
@@ -85,30 +84,27 @@
     }
 }
 
-.free-shippping .icon-hover-info {
+.product-detail .free-shippping .icon-hover-info {
     display: block;
 }
 
 .remaining_amount_color {
-    color: #404040;
-    text-align: center;
-    font-family: "Source Sans Pro";
+    color: #2b2b2b;
+    text-align: center; 
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-    margin-bottom: -6px;
+    padding-top: 6px;
 }
 
 .after-qualified-text-color {
     color: #404040;
-    text-align: center;
-    font-family: "Source Sans Pro";
+    text-align: center; 
     font-size: 14px;
     font-style: normal;
     font-weight: 700;
     line-height: normal; 
-    margin-bottom: -6px;
 }
 
 .svg-icon-text {
@@ -117,12 +113,31 @@
 }
 
 .shippinghammers .free-shippping .slider {
+    margin-bottom: 6px;
     @include media-breakpoint-up(lg) {
         width: 70%;
-        margin: 0 auto;
-        margin-top: 10px !important;
+        margin: 10px auto 12px auto;
     }
 }
-.svgtext-pdp:hover + .icon-hover-info {
+.product-detail .svgtext-pdp:hover + .icon-hover-info {
     display: block !important;
+}
+
+.textbalance {
+    margin-top: 21px;
+    margin-bottom: -8px;
+}
+
+.qualified-text {
+    word-spacing: -4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+    span {
+        font-weight: bold !important;
+    }
+}
+.cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
+    display: none;
 }

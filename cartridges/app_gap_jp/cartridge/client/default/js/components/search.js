@@ -264,9 +264,32 @@ module.exports = function () {
         }
     });
 
+    var metaTag = $('meta[data-n-head="1"]');
+    // Add or update the content attribute
+    metaTag.attr('content', 'width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1');
+
+
     $(document).on("click", ".search-link", function () {
         // show default suggestions on focus of search field
-        $(".suggestions-wrapper-static").removeClass("d-none");
+        $(".modal-body-search .header-search-input").trigger("input");
+    });
+
+    $(".header-search-input").on("keyup", function(event) {
+        // Get the value of the input field
+        var inputValue = $(this).val();
+        
+        // Check if the input length is greater than 1
+        if (inputValue.length > 0) {
+            // If input length is greater than 1, hide the class
+            $(".default-suggestions").hide();
+        } else {
+            // If input length is not greater than 1, show the class
+            $(".default-suggestions").show();
+        }
+    });
+
+    $(".search-link").on("touchstart", function(event) {
+        $(".header-search-input").blur();
     });
 
     $(document).on("click", ".pausebutton", function () {
@@ -314,17 +337,6 @@ module.exports = function () {
         $(".suggestions-wrapper-static").addClass("d-none");
     });
 
-    $(".svgtext-pdp").hover(
-        function() {
-            // Mouse enter event
-            $(".icon-hover-info").removeClass('d-none');
-        },
-        function() {
-            // Mouse leave event
-            $(".icon-hover-info").addClass('d-none');
-        }
-    );
-
     var searchInput = $(".modal-search.header-search-input");
     // Adding backspace-icon for mobile search on key press
     searchInput.on("keyup , focus ", function () {
@@ -339,9 +351,14 @@ module.exports = function () {
 
     //Display default suggestions on cancel icon click
     $(".header-search-input").on("click input", function () {
+        var japaneseRegex = /[\u3040-\u309F\u30A0-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+
+        if (japaneseRegex.test($(this).val())) {
+            $(".suggestions-wrapper-static").addClass("d-none");
+        }
+        
         if (!$(this).val()) {
             $(".suggestions-wrapper-static").removeClass("d-none");
-            $(".suggestions-wrapper").empty();
         }
     });
 
