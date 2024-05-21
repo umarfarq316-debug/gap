@@ -50,6 +50,16 @@ header {
     }
 }
 
+
+.sticky-simplified-header {
+    @include media-breakpoint-down(sm) {
+        position: fixed !important;
+        top: 0;
+        width: 100%;
+        z-index: 3;
+    }
+}
+
 .simplified-footer {
     color: $white;
     background-color: $nero;
@@ -585,14 +595,21 @@ header {
         }
     }
 
-    .row.order-summary-header {
-        background-color: $white;
-        margin: 0;
-        max-width: 100%;
-        box-shadow: inset rem-calc(0 -2 0) $bright-gray;
+    .row.order-summary-header{
+        background: $white;
+    }
 
-        @include media-breakpoint-down(lg) {
-            box-shadow: none;
+    .row.sticky-order-summery-header {
+        @include media-breakpoint-down(sm) {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2;
+            padding-top: rem-calc(65);
+
+            + .container-heading {
+                padding-top: rem-calc(150);
+            }
         }
     }
 
