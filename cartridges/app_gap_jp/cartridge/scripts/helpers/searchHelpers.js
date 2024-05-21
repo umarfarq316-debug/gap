@@ -2,8 +2,6 @@
 
 var base = module.superModule;
 var preferences = require("*/cartridge/scripts/helpers/preference");
-var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
-var RECENT_SEARCH_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
 
 /**
@@ -147,87 +145,6 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
     return apiProductSearch;
 };
 
-// Save cookies
-base.updateRecentSearchSuggestions = function (req) {
-    var queryStr = req.querystring.q;
-    if (queryStr) {
-        var recentSearchPhrasesCookie = cookieUtils.getCookie("recentSearchPhrases");
-        var recentSearchPhrasesCookieValue = !empty(recentSearchPhrasesCookie) ? decodeURI(recentSearchPhrasesCookie.value) : null;
-        var recentSearchPhrases = [];
-        if (recentSearchPhrasesCookie && recentSearchPhrasesCookieValue) {
-            try {
-                recentSearchPhrases = JSON.parse(recentSearchPhrasesCookieValue) || [];
-            } catch (e) {
-                recentSearchPhrases = [];
-            }
-        }
-        if (recentSearchPhrases.length && recentSearchPhrases.indexOf(queryStr) > -1) {
-            recentSearchPhrases.splice(recentSearchPhrases.indexOf(queryStr), 1);
-        }
-        recentSearchPhrases.splice(0, 0, queryStr);
-        cookieUtils.storeHistoryCookie("recentSearchPhrases", JSON.stringify(recentSearchPhrases), RECENT_SEARCH_COOKIE_MAX_AGE);
-    }
-}
-
-/**
- * returns recent search suggestions
- * @param {number} maxLength - maximum number of suggestions to return
- * @returns {Object} object with phrases property
- */
-base.getRecentSearchSuggestions = function (maxLength) {
-    var URLUtils = require('dw/web/URLUtils');
-    var recentSearchPhrasesCookie = cookieUtils.getCookie('recentSearchPhrases');
-    var recentSearchPhrasesCookieValue = !empty(recentSearchPhrasesCookie) ? decodeURI(recentSearchPhrasesCookie.value) : null;
-    var recentSearchPhrases = [];
-    if (recentSearchPhrasesCookie && recentSearchPhrasesCookieValue) {
-        try {
-            recentSearchPhrases = JSON.parse(recentSearchPhrasesCookieValue) || [];
-        } catch (e) {
-            recentSearchPhrases = [];
-        }
-    }
-    if (recentSearchPhrases.length > maxLength) {
-        recentSearchPhrases = recentSearchPhrases.slice(0, maxLength);
-    }
-    recentSearchPhrases = recentSearchPhrases.map(function(phrase) {
-        return {
-            url: URLUtils.url("Search-Show", 'q', phrase).toString(),
-            value: phrase
-        };
-    });
-    return {
-        available: !!recentSearchPhrases.length,
-        phrases: recentSearchPhrases
-    };
-};
-
-/**
- * delete recent search suggestion cookie with search query string from request
- * @param {Object} req - Provided HTTP query parameters
- */
-base.deleteRecentSearchSuggestion = function (req) {
-    var queryStr = req.querystring.q;
-    if (queryStr) {
-        var recentSearchPhrasesCookie = cookieUtils.getCookie('recentSearchPhrases');
-        var recentSearchPhrasesCookieValue = !empty(recentSearchPhrasesCookie) ? decodeURI(recentSearchPhrasesCookie.value) : null;
-        var recentSearchPhrases = [];
-        if (recentSearchPhrasesCookie && recentSearchPhrasesCookieValue) {
-            try {
-                recentSearchPhrases = JSON.parse(recentSearchPhrasesCookieValue) || [];
-            } catch (e) {
-                recentSearchPhrases = [];
-            }
-        }
-        if (recentSearchPhrases.length && recentSearchPhrases.indexOf(queryStr) !== -1) {
-            recentSearchPhrases = recentSearchPhrases.filter(function(phrase) {
-                return phrase !== queryStr;
-            });
-        }
-        return cookieUtils.storeHistoryCookie("recentSearchPhrases", JSON.stringify(recentSearchPhrases), RECENT_SEARCH_COOKIE_MAX_AGE);
-    }
-};
-
-
 /**
  * Set search configuration values
  *
@@ -358,7 +275,6 @@ base.search = function (req, res) {
     if (searchRedirect) {
         return { searchRedirect: searchRedirect.getLocation() };
     }
-    this.updateRecentSearchSuggestions(req);
 
     if (actionUrl == "Search-Show") {
         apiProductSearch = setupSortingRule(apiProductSearch, req.querystring, req.httpParameterMap);

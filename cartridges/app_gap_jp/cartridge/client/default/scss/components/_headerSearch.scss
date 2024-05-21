@@ -135,17 +135,13 @@
 }
 
 .default-suggestions {
-    width: rem-calc(470);
+    width: rem-calc(315);
+    padding: 0;
     position: relative;
     background-color: $white;
     right: 0;
     top: rem-calc(16);
     z-index: 3;
-    padding: 0;
-    
-    @include media-breakpoint-up(lg) {
-        padding: 16px 32px;
-    }
 
     @include media-breakpoint-down(lg) {
         right: 0;
@@ -200,89 +196,6 @@
 
     .item {
         padding: 0;
-    }
-
-    // 1891 - new search improvements 
-
-    .sec-header {
-        padding: 16px 16px 8px 16px;
-        .header-text {
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 20px; 
-        }
-    }
-    .sec-content {
-        padding: 0 16px;
-    }
-
-    .header-icon {
-        width: 14px;
-        height: 14px;
-        display: inline-block;
-        background-repeat: no-repeat;
-        vertical-align: top;
-        margin-right: 4px;
-        margin-top: 3px;
-        line-height: 14px;
-        &.trend {
-            background-image: url("../images/Trending.svg");
-        }
-        &.history {
-            background-image: url("../images/Clock-new.svg");
-        }
-    }
-    
-    .trending-words ul {
-        font-size: 0;
-         li {
-            display: inline-block;
-            a {
-                padding: 8px;
-                border: 1px solid $nero;
-                margin: 0 8px 8px 0;
-                font-size: 14px;
-                font-style: normal;
-                font-weight: 400;
-                line-height: 24px;
-                text-decoration: none;    
-                display: block;                  
-            }
-        }
-    }
-    
-    .history-list {
-        li {
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 22px;
-            padding: 5px 0;
-            position: relative;
-
-            .icon {
-                position: absolute;
-                right: 0;
-                font-size: 28px;
-                font-weight: normal;
-                color: #666666;
-                top: 2px;
-            }
-        }
-    }
-
-    .feature-header {
-        padding: 32px 8px 16px 8px;
-        font-family: "Helvetica Neue";
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 24px;
-        color: $black;
-        span {
-            border-bottom: 1px solid $black;
-        }
     }
 }
 

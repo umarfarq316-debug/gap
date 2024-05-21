@@ -862,50 +862,6 @@ La pagina non è più disponibile: (Pagina o file non trovati: errore 404). Prov
         </custom-attributes>
     </content>
 
-    <content content-id="feature-info-gap">
-        <display-name xml:lang="x-default">feature-info-gap</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
-    <content content-id="feature-info-br">
-        <display-name xml:lang="x-default">feature-info-br</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;&#13;    .mainfeature {&#13;        overflow: hidden;&#13;    }&#13;    .colhead {&#13;        background: linear-gradient(1deg, rgba(0, 0, 0, 0.59) 1.89%, rgba(0, 0, 0, 0.56) 1.9%, rgba(0, 0, 0, 0.38) 65.18%, rgba(0, 0, 0, 0.12) 86.29%, rgba(0, 0, 0, 0.00) 98.56%);&#13;        top: -37px;&#13;    }&#13;    .mainfeature:hover a {&#13;        color: white !important;&#13;    }&#13;    &lt;/style&gt;&#13;    &#13;    &#13;    &lt;div class=&quot;mainfeature&quot;&gt;&#13;        &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;            &lt;img alt=&quot;&quot; src=&quot;br/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;row&quot;&gt;&#13;            &lt;div class=&quot;d-flex position-relative colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
-    <content content-id="feature-asset-br">
-        <display-name xml:lang="x-default">feature-asset-br</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;&#13;.mainfeature {&#13;    overflow: hidden;&#13;}&#13;.colhead {&#13;    background: linear-gradient(1deg, rgba(0, 0, 0, 0.59) 1.89%, rgba(0, 0, 0, 0.56) 1.9%, rgba(0, 0, 0, 0.38) 65.18%, rgba(0, 0, 0, 0.12) 86.29%, rgba(0, 0, 0, 0.00) 98.56%);&#13;    top: -37px;&#13;}&#13;.mainfeature:hover a {&#13;    color: white !important;&#13;}&#13;.mainfeature a {&#13;    color: white !important;&#13;}&#13;&lt;/style&gt;&#13;&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;br/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;d-flex position-relative colhead&quot;&gt;&#13;            &lt;div class=&quot;col&quot;&gt;&#13;                &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                    &lt;div class=&quot;col text-right&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                    &lt;/div&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;br/feature-2.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;d-flex position-relative colhead&quot;&gt;&#13;            &lt;div class=&quot;col&quot;&gt;&#13;                &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Re-Issue by Sean Wotherspoon&lt;/u&gt;&#13;                    &lt;div class=&quot;col text-right&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                    &lt;/div&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;br/feature-3.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;d-flex position-relative colhead&quot;&gt;&#13;            &lt;div class=&quot;col&quot;&gt;&#13;                &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;スナップから探す&lt;/u&gt;&#13;                    &lt;div class=&quot;col text-right&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                    &lt;/div&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
-    <content content-id="feature-asset-gap">
-        <display-name xml:lang="x-default">feature-asset-gap</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-2.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Re-Issue by Sean Wotherspoon&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-3.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;スナップから探す&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
     <content content-id="about-us">
         <display-name xml:lang="x-default">About Us</display-name>
         <description xml:lang="x-default">It all started with a series of observations: eCommerce merchandising and marketing innovation is what generates revenue, yet most operations are spending 80% of their budgets simply maintaining current infrastructure. The pace of ecommerce accelerates daily, but most operations are scrambling only to stand still. Merchandisers and marketers are supremely frustrated, spending more time chasing outsourced providers and internal IT organizations than actually merchandising and marketing their own businesses. There had to be a better way...</description>
