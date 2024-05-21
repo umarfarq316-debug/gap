@@ -72,12 +72,12 @@
             }
 
             .product-image-section {
-                display: none;
+                display: flex;
             }    
         }
 
         .product-image-section {
-            display: flex;
+            display: none;
             flex-wrap: wrap;
             column-gap: rem-calc(2.75);
 
@@ -85,6 +85,21 @@
                 height: rem-calc(80);
                 margin: 0;
                 width: rem-calc(60);
+                position: relative;
+                .brand-code {
+                    position: absolute;
+                    bottom: 0;
+                    z-index: 1;
+                    width: 20px;
+                    height: 20px;
+                    
+                    &.br {
+                        background: url("../../images/logo/icons-brand.svg") -75px -25px no-repeat;
+                    }
+                    &.gap {
+                        background: url("../../images/logo/icons-brand.svg") -125px -25px no-repeat;
+                    }
+                }
             }
 
             .product-image {
