@@ -912,6 +912,14 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         margin-top: rem-calc(20);
         color: $black;
     }
+    .header-icon { 
+        &.trend {
+            background-image: url("../images/Trending-br.svg");
+        }
+        &.history {
+            background-image: url("../images/Clock-new-br.svg");
+        }
+    }
 }
 
 .search-area {
