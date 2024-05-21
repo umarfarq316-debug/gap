@@ -46,11 +46,11 @@ jobs:
 
       - name: Install and compile
         if: github.event.inputs.environment != 'staging'
-        run: npm run build --sourcemaps
+        run: npm run ci --sourcemaps
 
       - name: Install, compile and uglify
         if: github.event.inputs.environment == 'staging'
-        run: npm run build
+        run: npm run prod
 
       - name: Install sfcc-ci
         run: |
