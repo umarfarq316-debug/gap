@@ -54,6 +54,11 @@ module.exports = function (object, hit) {
                             hit.productID,
                             "dwvar_" + hit.productID + "_color",
                             color.value
+                        ).toString(),
+                        tileShowUrl: URLUtils.url(
+                            "Tile-Show", "pid", color.value, "swatches", 
+                            true, "ratings", true, "showQuickView", false,
+                            "swatchShowOnRecommendation", false, "colorTile", true
                         ).toString()
                     };
                 }
@@ -116,6 +121,11 @@ module.exports = function (object, hit) {
                     hit.productID,
                     "dwvar_" + hit.productID + "_color",
                     tileColor.value
+                ).toString(),
+                tileShowUrl: URLUtils.url(
+                    "Tile-Show", "pid", tileColor.value, "swatches",
+                    true, "ratings", true, "showQuickView", false, 
+                    "swatchShowOnRecommendation", false, "colorTile", true
                 ).toString()
             });
             return [{

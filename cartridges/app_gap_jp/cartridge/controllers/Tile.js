@@ -12,6 +12,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var Resource = require("dw/web/Resource");
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     // The req parameter has a property called querystring. In this use case the querystring could
     // have the following:
@@ -75,7 +76,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         showOnPLPPage : (swatchShowPage && swatchShowPage.showOnPLPPage) ? swatchShowPage.showOnPLPPage.value : "",
         showOnSearchPage : (swatchShowPage && swatchShowPage.showOnSearchResultPage) ? swatchShowPage.showOnSearchResultPage.value : "",
         showOnRecommendation : (swatchShowPage && swatchShowPage.swatchShowOnRecommendation) ? swatchShowPage.swatchShowOnRecommendation.value : "",
-        showShade: (swatchShowPage && swatchShowPage.showShade) ? swatchShowPage.showShade.value : false
+        showShade: (swatchShowPage && swatchShowPage.showShade) ? swatchShowPage.showShade.value : false,
+        isGAPBrand:isGAPBrand
     };
 
     Object.keys(req.querystring).forEach(function (key) {
@@ -89,8 +91,10 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     if (empty(context.display.marketingFlags)) {
         context.display.marketingFlags = true;
     }
-
     res.render("product/gridTile.isml", context);
+    if (req.querystring.colorTile ? true : false) {
+        res.json({context:context});
+    }
 
     next();
 });
