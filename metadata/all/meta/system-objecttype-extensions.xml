@@ -7268,12 +7268,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="tfConfiguration">
-                <display-name xml:lang="x-default">Truefit Configuration</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="fmConfiguration">
                 <display-name xml:lang="x-default">FindMine Configuration</display-name>
                 <type>text</type>
@@ -8141,10 +8135,6 @@
                 <attribute attribute-id="agentID"/>
                 <attribute attribute-id="licenseKey"/>
                 <attribute attribute-id="applicationID"/>
-            </attribute-group>
-            <attribute-group group-id="TrueFit">
-                <display-name xml:lang="x-default">Truefit Configuration</display-name>
-                <attribute attribute-id="tfConfiguration"/>
             </attribute-group>
             <attribute-group group-id="FindMine">
                 <display-name xml:lang="x-default">FindMine Configuration</display-name>
