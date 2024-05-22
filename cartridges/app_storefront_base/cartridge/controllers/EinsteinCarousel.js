@@ -22,7 +22,6 @@ var HashMap = require('dw/util/HashMap');
 server.get('Load', function (req) {
     var newFactory = require('*/cartridge/scripts/factories/product');
     var URLUtils = require('dw/web/URLUtils');
-    var preferences = require("*/cartridge/scripts/helpers/preference");
     var components = (JSON.parse(req.querystring.components));
     var recommender = req.querystring.recommender;
 
@@ -35,9 +34,6 @@ server.get('Load', function (req) {
         var model = new HashMap();
         model.index = successfulrenderings;
         model.recommender = recommender;
-        model.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
-        model.showOnPLPPage = true;
-        model.showShade = 'false';
 
         if (component.model.type === 'product') {
             var product = ProductMgr.getProduct(component.model.id);
@@ -54,11 +50,7 @@ server.get('Load', function (req) {
                 ratings: component.displayratings,
                 xs: component.classxs,
                 sm: component.classsm,
-                md: component.classmd,
-                productName: component.productname,
-                price : component.price,
-                marketingFlags : component.marketingflag,
-                showQuickView : false
+                md: component.classmd
             };
 
             if (successfulrenderings === 0) {
