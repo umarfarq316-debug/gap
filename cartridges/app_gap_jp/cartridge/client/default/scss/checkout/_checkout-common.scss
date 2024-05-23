@@ -50,15 +50,6 @@ header {
     }
 }
 
-.sticky-simplified-header {
-    @include media-breakpoint-down(sm) {
-        position: fixed !important;
-        top: 0;
-        width: 100%;
-        z-index: 3;
-    }
-}
-
 .simplified-footer {
     color: $white;
     background-color: $nero;
@@ -605,20 +596,6 @@ header {
         }
     }
 
-    .row.sticky-order-summery-header {
-        @include media-breakpoint-down(sm) {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 2;
-            padding-top: rem-calc(65);
-
-            + .container-heading {
-                padding-top: rem-calc(150);
-            }
-        }
-    }
-
     .order-summary-main {
         @include media-breakpoint-down(lg) {
             display: flex;
@@ -720,8 +697,4 @@ header {
     .custom-select {
         background-image: url($icon-arrow-down);
     }
-}
-
-.summary.expanded .card.order-product-summary {
-    padding-top: 140px;
 }

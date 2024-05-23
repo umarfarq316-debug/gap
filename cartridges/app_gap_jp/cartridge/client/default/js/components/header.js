@@ -140,9 +140,24 @@ module.exports = function () {
         $("saved-payment-security-code").prop('autocomplete', 'off');
     });
 
+    $(".search-field").on("keyup", function (event) {
+        // Check if the "Enter" key is pressed (key code 13)
+        if (event.keyCode === 13 || event.which === 13) {
+            // Prevent the default form submission behavior
+            event.preventDefault();
+
+            // Trigger the click event on the search button
+            $(this).closest("form").submit();
+        }
+    });
+
     $("body").on("click", ".search-link", function () {
         $(".header-search-input").focus();
         $(".header-search-input").select();
+    });
+
+    $("body").on("click", ".searchbarpdp", function () {
+        $(this).focus();
     });
 
     $("body").on("click", ".borderMsgHeader", function (event) {

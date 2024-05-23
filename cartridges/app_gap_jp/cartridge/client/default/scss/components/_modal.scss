@@ -324,6 +324,20 @@
             }
         }
     }
+    .svgtext-pdp:hover .icon-hover-info {
+        display: block;
+        width: fit-content;
+        left: 50%;
+        top: 50px;
+        transform: translate(-50%, -50%);
+        z-index: 99;
+        width: 400px;
+        text-align: left;
+    
+        @include media-breakpoint-down(sm) {
+            width: 250px;
+        }
+    }
 }
 
 .request-password-modal {

@@ -400,12 +400,11 @@
     z-index: 5;
     top: 0;
     padding: 0;
-    top: 0 !important;
     
     @include media-breakpoint-down(lg) {
         gap: 0;
     }
-
+    
     .applied-filter-chips {
         @include media-breakpoint-down(lg) {
             margin: 0;

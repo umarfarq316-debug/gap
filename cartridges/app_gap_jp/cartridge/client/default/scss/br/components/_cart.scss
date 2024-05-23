@@ -225,3 +225,59 @@
         top: 0;
     }
 }
+
+.after-qualified-text.after-qualified-text-color {
+    text-align: center;
+    font-weight: bold;
+}
+span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
+    top: 7px;
+    position: relative;
+}
+.shipping-text.shipping-text-color {
+    text-align: center;
+    font-size: 12px;
+}
+
+.shipping-main {
+    position: relative;
+}
+.shippinghammers {
+    .icon-hover-info {
+        position: absolute;
+        left: 0;
+        padding: 1rem;
+        background: #373636;
+        color: #fff;
+        width: 100%;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+.shippinghammers .free-shippping .slider {
+    margin-bottom: 6px;
+    @include media-breakpoint-up(lg) {
+        width: 70%;
+        margin: 10px auto 12px auto;
+    }
+}
+
+.qualified-text {
+    word-spacing: -4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    span {
+        font-weight: bold !important;
+    }
+}
+
+ 
+.cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
+    display: none;
+}
+
+.balance_amount_color {
+    color: #d00000 !important;
+}

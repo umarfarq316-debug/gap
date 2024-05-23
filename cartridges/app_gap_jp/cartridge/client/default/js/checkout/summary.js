@@ -11,7 +11,7 @@ function updateOrderProductSummaryInformation(order) {
     var $productSummary = $("<div />");
     order.shipping.forEach(function (shipping) {
         shipping.productLineItems.items.forEach(function (lineItem) {
-            var pli = $("[data-product-line-item=" + lineItem.UUID + "]").first();
+            var pli = $("[data-product-line-item=" + lineItem.UUID + "]");
             var shipmentProduct = pli.parents(".shipment-block");
             $productSummary.append(shipmentProduct);
         });
@@ -142,40 +142,6 @@ function updateTotals(totals) {
         $(".shipping-discount").addClass("hide-shipping-discount");
     }
 }
-
-$(document).ready (function () {
-    $(window).on('scroll', function () {
-        showConfirmation();
-    });
-
-    function showConfirmation() {
-        var orderReviewStep0nConfirm =   $(".payment-summary.order-review-step");
-        var button = $('.next-step-button-payment');
-        var hiddenDiv = $('.order-review-actions');
-        
-        // Check if the button is in the viewable area of the screen
-        if (orderReviewStep0nConfirm.is(":visible")) {
-            if (isElementVisible(button)) {
-                hiddenDiv.addClass("d-none");
-            } else {
-                hiddenDiv.removeClass("d-none");
-            }
-        } else {
-            hiddenDiv.addClass("d-none");
-        }
-    }
-
-    showConfirmation();
-
-    // Function to check if an element is in the viewable area of the screen
-    function isElementVisible(element) {
-        var viewportTop = $(window).scrollTop();
-        var viewportBottom = viewportTop + $(window).height();
-        var elementTop = element.offset().top;
-        var elementBottom = elementTop + element.height();
-        return elementBottom > viewportTop && elementTop < viewportBottom;
-    }
-});
 
 module.exports = Object.assign(base, {
     updateOrderProductSummaryInformation: updateOrderProductSummaryInformation,

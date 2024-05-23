@@ -56,3 +56,88 @@
         }
     }
 }
+
+.balance_amount_color {
+    color: #d00000 !important;
+}
+
+.shipping-text-color {
+    color: #000000;
+    font-size: 12px;
+    line-height: 17.6px;
+    font-weight: 400;
+    margin-bottom: 0;
+    text-align: center;
+    margin-top: 4px;
+    position: relative;
+
+    .icon-hover-info {
+        position: absolute;
+        left: 0;
+        padding: 1rem;
+        border-radius: 0.3rem;
+        background: #373636;
+        color: #fff;
+        width: 100%;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+
+.product-detail .free-shippping .icon-hover-info {
+    display: block;
+}
+
+.remaining_amount_color {
+    color: #2b2b2b;
+    text-align: center; 
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    padding-top: 6px;
+}
+
+.after-qualified-text-color {
+    color: #404040;
+    text-align: center; 
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal; 
+}
+
+.svg-icon-text {
+    position: relative;
+    top: 7px;
+}
+
+.shippinghammers .free-shippping .slider {
+    margin-bottom: 6px;
+    @include media-breakpoint-up(lg) {
+        width: 70%;
+        margin: 10px auto 12px auto;
+    }
+}
+.product-detail .svgtext-pdp:hover + .icon-hover-info {
+    display: block !important;
+}
+
+.textbalance {
+    margin-top: 21px;
+    margin-bottom: -8px;
+}
+
+.qualified-text {
+    word-spacing: -4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+    span {
+        font-weight: bold !important;
+    }
+}
+.cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
+    display: none;
+}
