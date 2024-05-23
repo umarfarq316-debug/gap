@@ -452,7 +452,7 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
     $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
     $(this).addClass("selected-color");
-    if ($(this).data("enabletilesync")) {
+    if ($(this).data("enabledynamicmarketingflag")) {
         var self = this;
         $.ajax({
             url: tileShowUrl,

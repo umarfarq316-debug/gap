@@ -6664,7 +6664,7 @@
                     }
                 </default-value>
             </attribute-definition>
-            <attribute-definition attribute-id="enableTileSync">
+            <attribute-definition attribute-id="enableDynamicMarketingFlag">
                 <display-name xml:lang="x-default">Enable Tile Sync</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
@@ -6672,10 +6672,10 @@
                 <default-value>
                     {
                         "gap": {
-                            "enableTileSync": true
+                            "enableDynamicMarketingFlag": true
                         },
                         "br": {
-                            "enableTileSync": true
+                            "enableDynamicMarketingFlag": true
                         }
                     }
                 </default-value>
@@ -7964,7 +7964,7 @@
                 <attribute attribute-id="enableStaticCollabMsg"/>
                 <attribute attribute-id="collabCategoryIds"/>
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
-                <attribute attribute-id="enableTileSync"/>
+                <attribute attribute-id="enableDynamicMarketingFlag"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
