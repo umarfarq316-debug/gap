@@ -10,6 +10,17 @@
 </isscript>
 
 <div class="container carousel-brand-${pdict.brand}" style="height:fit-content">
+    <isif condition="${!empty(pdict.imageBackgroundDesktop)}">
+        <picture class="d-block w-100">
+            <source srcset="${pdict.imageBackgroundDesktop.src.desktop}" media="(min-width: 992px)" />
+            <img
+                class="image-fluid bnr-image w-100"
+                src="${pdict.imageBackgroundMobile.src.mobile}"
+                alt="<isprint value="${pdict.alt}" encoding="off" />"
+            />
+        </picture>
+    </isif>
+
     <div class="experience-einstein-carousel 
         displayProduct-${pdict.hidePrice} 
         displayPrice-${pdict.hidePrice}
@@ -74,6 +85,9 @@
             data-swatches=${pdict.swatches}
             data-displayratings=${pdict.displayRatings}
             data-product-load-url="${pdict.productLoadUrl}"
+            data-productname=${pdict.productname}
+            data-price=${pdict.price}
+            data-marketingflag =${pdict.marketingflag}
             data-primary-product-id="${pdict.primaryProductId}"
             data-secondary-product-id="${pdict.secondaryProductId}"
             data-alternative-group-type="${pdict.alternativeGroupType}"
@@ -102,4 +116,28 @@
 
         </div>
     </div>
+
+    <a href="${pdict.mlink}">mlink</a>
+
+    <isif condition="${pdict.title || (pdict.ctaText && pdict.ctaLink)}">
+        <div class="container-full-nolimit">
+            <div class="carousel-title d-flex justify-content-between align-items-center">
+                <div class="col-12 col-md-12 col-lg-12 position-relative">
+                    <isif condition="${pdict.title}">
+                        <h4 class="explore-heading">
+                            <isprint value="${pdict.title}" encoding="on" />
+                        </h4>
+                    </isif>
+                    <isif condition="${pdict.ctaText && pdict.ctaLink}">
+                        <div class="explore-btn ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
+                            <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                                <isprint value="${pdict.ctaText}" encoding="on" />
+                            </a>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </isif>
+
 </div>
