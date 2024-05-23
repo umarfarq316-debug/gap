@@ -404,7 +404,7 @@ function updateTileData(response, self) {
         if (!listPrice) {
             $listValue.addClass("d-none");
             if (salesPrice) {
-                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted);
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red");
             }
         } else {
             if (salesPrice) {
@@ -452,17 +452,19 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
     $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
     $(this).addClass("selected-color");
-    var self = this;
-    $.ajax({
-        url: tileShowUrl,
-        dataType: "json",
-        method: "GET",
-        success: function (response) {
-            updateTileData(response, self);
-        },
-        error: function () {
-        }
-    });
+    if ($(this).data("enabledynamicmarketingflag")) {
+        var self = this;
+        $.ajax({
+            url: tileShowUrl,
+            dataType: "json",
+            method: "GET",
+            success: function (response) {
+                updateTileData(response, self);
+            },
+            error: function () {
+            }
+        });
+    }
 });
 Object.assign(search, {
     initPage: function () {
