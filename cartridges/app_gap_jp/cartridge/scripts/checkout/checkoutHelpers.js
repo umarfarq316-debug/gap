@@ -442,48 +442,6 @@ function getProdId(pid) {
 }
 
 /**
- * Get Order line item details for TrueFit
- * @param {Object} orderModel - Order Model
- * @returns {Object} Order line item details
- */
-function getTFOrderData(orderModel) {
-    var trueFitOrderData ={};
-    try {
-        var tfConfiguration = require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration");
-        var tfLogger = require("dw/system/Logger").getLogger("Truefit", "Truefit");
-
-        if (tfConfiguration && tfConfiguration.enable) {
-            var lineItems = [];
-            if (orderModel.items && orderModel.items.items.length > 0) {
-                orderModel.items.items.forEach(function (lineItem) {
-                    var lineItemData = {
-                        productId: getProdId(lineItem.id),
-                        colorId: getColorId(lineItem.id),
-                        quantity: lineItem.quantity,
-                        price: lineItem.priceTotal.unitPrice,
-                        currency: "JPY",
-                        size: lineItem.sizeWithLengthAttribute,
-                        sku: lineItem.id
-                    };
-                    lineItems.push(lineItemData);
-                });
-            }
-
-            trueFitOrderData = {
-                orderId : orderModel.orderNumber,
-                locale: "ja_JP",
-                products : lineItems
-            };
-
-            tfLogger.info("Truefit Order Data: {0}", JSON.stringify(trueFitOrderData));
-        }
-    } catch (error) {
-        Logger.error(error.message + ": " + error.stack);
-    }
-    return trueFitOrderData;
-    
-}
-/**
  * Get Order line item details for FindMine
  * @param {Object} orderModel - Order Model
  * @returns {Object} Order line item details
@@ -594,6 +552,5 @@ module.exports = Object.assign(module.superModule, {
     sendConfirmationEmail: sendConfirmationEmail,
     redeemAppliedCoupons: redeemAppliedCoupons,
     handlePayments: handlePayments,
-    getTFOrderData: getTFOrderData,
     getFMOrderData: getFMOrderData
 });
