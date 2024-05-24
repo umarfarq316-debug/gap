@@ -124,7 +124,7 @@ server.append("Show", function (req, res, next) {
     viewData.tzaAttributes = tzaAttributes;
 
     // Logs the data if the product doesn't have pricebook OR any images to display.
-    if (viewData.product.raw.isMaster() === false) {
+    if (viewData.product.raw && viewData.product.raw.isMaster() === false) {
         var chkProductPrice = viewData.product.raw.masterProduct.getVariants().iterator();
         while (chkProductPrice.hasNext()) {
             var variant = chkProductPrice.next();
