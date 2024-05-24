@@ -238,7 +238,10 @@ header {
                 max-height: 425px;
                 overflow-x: hidden;
                 overflow-y: scroll;
-
+                display: none;
+                &:first-of-type {
+                    display: block !important;
+                }
                 &::-webkit-scrollbar {
                     width: rem-calc(4);
                 }
@@ -607,6 +610,8 @@ header {
             width: 100%;
             z-index: 2;
             padding-top: rem-calc(65);
+            max-width: 100%;
+            margin: 0;
 
             + .container-heading {
                 padding-top: rem-calc(150);

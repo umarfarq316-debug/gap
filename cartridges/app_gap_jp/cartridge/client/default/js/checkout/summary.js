@@ -13,7 +13,6 @@ function updateOrderProductSummaryInformation(order) {
         shipping.productLineItems.items.forEach(function (lineItem) {
             var pli = $("[data-product-line-item=" + lineItem.UUID + "]").first();
             var shipmentProduct = pli.parents(".shipment-block");
-            $productSummary.empty();
             $productSummary.append(shipmentProduct);
         });
 
