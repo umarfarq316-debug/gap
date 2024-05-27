@@ -30,96 +30,23 @@
                     "name": "Text Align (Ex: center, left and right)",
                     "type": "string",
                     "required": false
-                },
-                {
-                    "id": "width",
-                    "name": "width",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "productname",
-                    "name": "Product Name",
-                    "type": "boolean",
-                    "required": false
-                },
-                 {
-                    "id": "price",
-                    "name": "Price",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
-                    "id": "swatches",
-                    "name": "Color Swatch",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
-                    "id": "marketingflag",
-                    "name": "Marketing Flag",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
-                    "id": "mlink",
-                    "name": "mlink",
-                    "type": "url",
-                    "required": false
-                }
-
-            ]
-        },
-        {
-            "id": "cta",
-            "name": "Call To Action",
-            "attribute_definitions": [
-                {
-                    "id": "ctaText",
-                    "name": "Text",
-                    "type": "string",
-                    "required": false
-                },
-                {
-                    "id": "ctaLink",
-                    "name": "Link",
-                    "type": "url",
-                    "required": false
-                },
-                {
-                    "id": "ctaAppearance",
-                    "name": "Appearance",
-                    "type": "enum",
-                    "values": [
-                        "Button",
-                        "Link"
-                    ],
-                    "default_value": "Button",
-                    "required": false
                 }
             ]
         },
         {
-            "id": "desktopImage",
-            "name": "Desktop Image",
+            "id": "background",
+            "name": "Background",
+            "description": "Configuration for background color or image",
             "attribute_definitions": [
                 {
-                    "id": "imageBackgroundDesktop",
-                    "name": "Desktop Background Image",
-                    "description": "Select a background image for desktop",
+                    "id": "backgroundImage",
+                    "name": "Background Image",
                     "type": "image",
                     "required": false
-                }
-            ]
-        },
-        {
-            "id": "mobileImage",
-            "name": "Mobile Image",
-            "attribute_definitions": [
+                },
                 {
-                    "id": "imageBackgroundMobile",
-                    "name": "Mobile Background Image",
-                    "description": "Select a background image for mobile",
+                    "id": "backgroundImageMobile",
+                    "name": "Background Image (Mobile)",
                     "type": "image",
                     "required": false
                 }
@@ -167,6 +94,75 @@
                     "description": "Specify whether or not to display ratings in product tile.",
                     "type": "boolean",
                     "required": true
+                },
+                {
+                    "id": "swatches",
+                    "name": "Display swatches",
+                    "description": "Specify whether or not to display swatches in product tile.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "productname",
+                    "name": "Display productname",
+                    "description": "Specify whether or not to display productname in product tile.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "price",
+                    "name": "Display productprice",
+                    "description": "Specify whether or not to display productprice in product tile.",
+                    "type": "boolean",
+                    "required": true
+                },
+                {
+                    "id": "marketingflag",
+                    "name": "Display marketingflag",
+                    "description": "Specify whether or not to display marketingflag in product tile.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "mlink",
+                    "name": "mlink",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "maxWidth",
+                    "name": "MaxWidth for the Container (Ex: yes or no)",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "cta",
+            "name": "Call To Action",
+            "attribute_definitions": [
+                {
+                    "id": "ctaText",
+                    "name": "ctaText",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaLink",
+                    "name": "Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "ctaAppearance",
+                    "name": "Appearance",
+                    "type": "enum",
+                    "values": [
+                        "Button",
+                        "Link"
+                    ],
+                    "default_value": "Button",
+                    "required": false
                 }
             ]
         },

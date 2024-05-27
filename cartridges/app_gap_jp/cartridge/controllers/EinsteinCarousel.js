@@ -5,6 +5,7 @@
  */
 
 var server = require('server');
+server.extend(module.superModule);
 var Template = require('dw/util/Template');
 var ProductMgr = require('dw/catalog/ProductMgr');
 var HashMap = require('dw/util/HashMap');
@@ -19,7 +20,7 @@ var HashMap = require('dw/util/HashMap');
  * @param {category} - non-sensitive
  * @param {serverfunction} - get
  */
-server.get('Load', function (req) {
+server.replace('Load', function (req) {
     var newFactory = require('*/cartridge/scripts/factories/product');
     var URLUtils = require('dw/web/URLUtils');
     var preferences = require("*/cartridge/scripts/helpers/preference");
@@ -47,7 +48,7 @@ server.get('Load', function (req) {
             model.apiProduct = product;
             model.product = newFactory.get({ pid: component.model.id, pview: 'tile' });
             model.urls = {
-                product: URLUtils.url('Product-Show', 'pid', component.model.id).relative().toString()
+                product: URLUtils.url('Product-Show', 'pid', component.model.id, "mlink", component.mlink).relative().toString()
             };
             model.display = {
                 swatches: component.swatches,
@@ -55,9 +56,9 @@ server.get('Load', function (req) {
                 xs: component.classxs,
                 sm: component.classsm,
                 md: component.classmd,
-                productName: component.productname,
-                price : component.price,
-                marketingFlags : component.marketingflag,
+                productName: component.productname ? component.productname : false,
+                price : component.price ? component.price : false,
+                marketingFlags : component.marketingflag ? component.marketingflag : false,
                 showQuickView : false
             };
 
