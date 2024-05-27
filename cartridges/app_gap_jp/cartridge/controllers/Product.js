@@ -31,6 +31,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isComingFromPLP = false;
     var cid = req.querystring.cid;
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+
 
     if (cid !== undefined) {
         isComingFromPLP = true;
@@ -62,6 +64,7 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
                 canonicalUrl: showProductPageHelperResult.canonicalUrl,
                 schemaData: showProductPageHelperResult.schemaData,
                 isComingFromPLP: isComingFromPLP,
+                isGAPBrand:isGAPBrand,
                 cid: cid
             });
         }
@@ -149,6 +152,7 @@ server.append("ShowQuickView", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isBrProduct = false;
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var customer = req.currentCustomer.raw; 
     var viewData = res.getViewData();
     if (viewData.product.brand == Resource.msg("global.brand.bananarepublic", "common", null)) {
@@ -172,6 +176,7 @@ server.append("ShowQuickView", function (req, res, next) {
     viewData.isBrProduct = isBrProduct;
     viewData.customer = customer;
     viewData.cid = req.querystring.cgid || "";
+    viewData.isGAPBrand = isGAPBrand;
     res.setViewData(viewData);
     var whishListUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
     var prodUrl = whishListUrl;
@@ -194,6 +199,7 @@ server.append("Variation", function (req, res, next) {
     var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var carouselObjects = productHelper.getCarouselObject(req);
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     var viewData = res.getViewData();
     var wishListProdUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
@@ -212,7 +218,7 @@ server.append("Variation", function (req, res, next) {
         });
     }
 
-    var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
+    var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags}, isGAPBrand: isGAPBrand};
     var marketingFlagsTemplate = "product/components/marketingFlags";
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
