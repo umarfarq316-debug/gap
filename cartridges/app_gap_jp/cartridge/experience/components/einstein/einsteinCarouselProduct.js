@@ -63,6 +63,7 @@ module.exports.render = function (context, modelIn) {
     model.price = context.content.price;
     model.marketingflag = context.content.marketingflag;
     model.mlink = context.content.mlink;
+    model.maxWidth = context.content.maxWidth;
 
     model.swatches = context.content.swatches;
 

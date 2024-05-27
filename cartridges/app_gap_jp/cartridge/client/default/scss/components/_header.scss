@@ -248,3 +248,27 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .container.carousel-brand-br {
     padding: 0 !important;
 }
+
+.carouselHeader span {
+    padding: 0 15px 0 20px;
+    @include media-breakpoint-down(sm) {
+        padding: 0 35px 0 35px;
+    }
+}
+
+.experience-component.experience-einstein-einsteinCarouselProduct .container.yes {
+    max-width: 100%;
+}
+.experience-component.experience-einstein-einsteinCarouselProduct .container.Yes {
+    max-width: 100%;
+}
+.experience-component.experience-einstein-einsteinCarouselProduct .container.YES {
+    max-width: 100%;
+}
+.explore-btn {
+    padding-right: 20px;
+}
+.headerAlign {
+    z-index: 999;
+    position: relative;
+}
