@@ -136,12 +136,6 @@
             "name": "Call To Action",
             "attribute_definitions": [
                 {
-                    "id": "ctaText",
-                    "name": "Text",
-                    "type": "string",
-                    "required": false
-                },
-                {
                     "id": "ctaLink",
                     "name": "Link",
                     "type": "url",
