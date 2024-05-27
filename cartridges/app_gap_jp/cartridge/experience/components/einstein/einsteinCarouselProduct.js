@@ -24,8 +24,6 @@ module.exports.render = function (context, modelIn) {
     model.ctaText = content.get("ctaText");
     model.ctaLink = content.get("ctaLink");
     model.ctaAppearance = content.get("ctaAppearance");
-    model.imageBackgroundDesktop = content.imageBackgroundDesktop ? ImageTransformation.getScaledImage(content.imageBackgroundDesktop) : null;
-    model.imageBackgroundMobile = content.imageBackgroundMobile ? ImageTransformation.getScaledImage(content.imageBackgroundMobile) : null;
     var product = context.content.product;
     if (product) {
         model.secondaryProductId = '';
@@ -60,14 +58,19 @@ module.exports.render = function (context, modelIn) {
     model.textFontSize = content.textFontSize ? content.textFontSize : null;
     model.textFontColor = content.textFontColor ? content.textFontColor : null;
     model.textAlign = content.textAlign ? content.textAlign : null; 
-    model.width = content.width;
     model.displayRatings = context.content.displayRatings;
     model.productname = context.content.productname;
     model.price = context.content.price;
     model.marketingflag = context.content.marketingflag;
-    model.mlink  =context.content.mlink;
+    model.mlink = context.content.mlink;
 
     model.swatches = context.content.swatches;
+
+    var backgroundImage = context.content.backgroundImage;
+    var backgroundImageMobile = context.content.backgroundImageMobile;
+    model.bgImage = backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null;
+    model.bgImageMobile = backgroundImageMobile ? ImageTransformation.getScaledImage(backgroundImageMobile) : 
+                        (backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null);
 
     model.regions = PageRenderHelper.getRegionModelRegistry(context.component);
 
