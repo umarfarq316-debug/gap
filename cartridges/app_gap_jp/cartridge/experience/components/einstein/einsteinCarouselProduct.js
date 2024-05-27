@@ -22,6 +22,7 @@ module.exports.render = function (context, modelIn) {
     var content = context.content;
 
     model.ctaText = content.get("ctaText");
+    model.ctaControl = content.get("ctaControl");
     model.ctaLink = content.get("ctaLink");
     model.ctaAppearance = content.get("ctaAppearance");
     var product = context.content.product;
