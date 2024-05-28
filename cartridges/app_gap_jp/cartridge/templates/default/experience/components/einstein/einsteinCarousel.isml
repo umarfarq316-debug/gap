@@ -61,12 +61,14 @@
                 </figure>
             </isif>
         </div>
-        <isif condition="${pdict.ctaText && pdict.ctaLink && !pdict.bgImage}">
-            <div class="explore-btn text-right ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
-                <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
-                    <isprint value="${pdict.ctaText}" encoding="on" />
-                </a>
-            </div>
+        <isif condition="${pdict.ctaControl}">
+            <isif condition="${pdict.ctaText && pdict.ctaLink && !pdict.bgImage}">
+                <div class="explore-btn text-right ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
+                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                        <isprint value="${pdict.ctaText}" encoding="on" />
+                    </a>
+                </div>
+            </isif>
         </isif>
         <div id="${pdict.id}"
             class="carousel einstein-carousel hide-indicators slide carousel-xs-${pdict.slidesToDisplay.xs}

@@ -272,3 +272,48 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     z-index: 999;
     position: relative;
 }
+.experience-einstein-carousel .carousel-control-next {
+    background-image: url($icon-chevron-right);
+    right: 10px !important;
+    width: 4.8rem !important;
+    background-color: rgba(255, 255, 255, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    border: 0;
+    border-radius: 50%;
+    height: 3.2rem;
+    width: 3.2rem;
+    position: absolute;
+    top: calc(50% - 1.6rem);
+    padding: 0.4rem;
+    text-indent: 200%;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 999;
+    background-color: white !important;
+}
+
+.experience-einstein-carousel .carousel-control-prev {
+    background-image: url($icon-chevron-left);
+    left: 10px !important;
+    width: 4.8rem !important;
+    background-color: rgba(255, 255, 255, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    border: 0;
+    border-radius: 50%;
+    height: 3.2rem;
+    width: 3.2rem;
+    position: absolute;
+    top: calc(50% - 1.6rem);
+    padding: 0.4rem;
+    text-indent: 200%;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 999;
+    background-color: white !important;
+}
