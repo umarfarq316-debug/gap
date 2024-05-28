@@ -414,6 +414,10 @@ function updateTileData(response, self) {
                 $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
             } else {
                 var newSpan = $("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted);
+                var listPriceDiv = $("<div>", {
+                    class: "list-price strike-through"
+                });
+                $productTile.find(".price-block").append(listPriceDiv);
                 $productTile.find(".list-price").append(newSpan);
             }
         }
