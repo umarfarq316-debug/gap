@@ -23,7 +23,7 @@
         <div class="position-relative">
             <isif condition="${pdict.textHeadline}">
                 <div class="row">
-                    <div class="col-12">
+                    <div class="col-12 ${pdict.bgImage ? 'position-absolute': ''}">
                         <h3 class="carousel-title carouselHeader" style="
                         background-color: ${pdict.textBackGroundColor};
                         width: 100%;">
