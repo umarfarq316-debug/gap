@@ -399,13 +399,28 @@ function updateTileData(response, self) {
         var salesPrice = response.product.price.sales;
         var listPrice = response.product.price.list;
         var $productTile = $(self).closest(".product-tile");
-        var $priceValue = $productTile.find("span.price-value");
-        var $listValue = $productTile.find("span.value");
+        var $priceBlock = $productTile.find(".price-block");
+        var $priceValue = $priceBlock.find("span.price-value");
+        var $listValue = $priceBlock.find("span.value");
+        var $nowLabel = $priceBlock.find(".now-label");
+        var $saleText = $priceBlock.find(".sale-text");
+
+        if (response.product.price.promotionPriceAvailable) {
+            if ($nowLabel.length) {
+                $nowLabel.text("Now");
+            } else {
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">Now</span>");
+            }
+        } else {
+            $nowLabel.text("");
+        }
+
         if (!listPrice) {
             $listValue.addClass("d-none");
             if (salesPrice) {
-                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red");
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red").parent().removeClass("text-color-red");
             }
+            $saleText.text("");
         } else {
             if (salesPrice) {
                 $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).addClass("text-color-red");
@@ -414,12 +429,18 @@ function updateTileData(response, self) {
                 if ($listValue.length) {
                     $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
                 } else {
-                    var newSpan = $("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted);
-                    var listPriceDiv = $("<span>", {
-                        class: "list-price strike-through"
-                    });
-                    $productTile.find(".price-block").append(listPriceDiv);
-                    $productTile.find(".list-price").append(newSpan);
+                    var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
+                    $priceBlock.append($listPriceDiv);
+                }
+
+                if (response.product.price.markdownPriceAvailable) {
+                    if ($saleText.length) {
+                        $saleText.text("Sale");
+                    } else {
+                        $priceBlock.append("<span class=\"sale-text\">Sale</span>");
+                    }
+                } else {
+                    $saleText.text("");
                 }
             }
         }
