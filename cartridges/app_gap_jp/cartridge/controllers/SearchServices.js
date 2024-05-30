@@ -54,7 +54,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                 suggestions: {
                     product: productSuggestions,
                     category: categorySuggestions,
-                    popula: popularSuggestions,
+                    popular: popularSuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
