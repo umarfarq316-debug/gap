@@ -54,7 +54,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                 suggestions: {
                     product: productSuggestions,
                     category: categorySuggestions,
-                    popula: popularSuggestions,
+                    popular: popularSuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
@@ -105,12 +105,12 @@ server.get('GetRecentSearchPhrases', function (req, res, next) {
  * @param {returns} - Sends a JSON object containing recent search suggestions or an error flag.
  * @param {serverfunction} - get
  */
-server.get('DeleteRecentSearchPhrase', function (req, res, next) {
+server.post('DeleteRecentSearchPhrase', function (req, res, next) {
     var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     try {
         var result = searchHelper.deleteRecentSearchSuggestion(req);
         res.json({
-            error: false
+            result: result
         });
     } catch (e) {
         res.json({

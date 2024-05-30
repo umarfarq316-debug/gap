@@ -206,7 +206,7 @@ base.getRecentSearchSuggestions = function (maxLength) {
  * @param {Object} req - Provided HTTP query parameters
  */
 base.deleteRecentSearchSuggestion = function (req) {
-    var queryStr = req.querystring.q;
+    var queryStr = req.querystring.deleteKeyword;
     if (queryStr) {
         var recentSearchPhrasesCookie = cookieUtils.getCookie('recentSearchPhrases');
         var recentSearchPhrasesCookieValue = !empty(recentSearchPhrasesCookie) ? decodeURI(recentSearchPhrasesCookie.value) : null;
