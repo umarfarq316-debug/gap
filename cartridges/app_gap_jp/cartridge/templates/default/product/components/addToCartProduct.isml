@@ -149,20 +149,22 @@
                                 </div>
                                 <div class="col-6 bottom-buttons">
                                     <div class="text-right">
-                                        <p class="text-right grand-total ">  <span class="prod-prodGrandTotal"></span></p>
+                                        <p class="text-right grand-total mb-0 grandtotaltext"> <isprint value="${Resource.msg('label.total.payment.tax.includedpricetext','cart',null)}" encoding="off" /> <span class="prod-quantityTotal"></span>点<span class="prod-prodGrandTotal"></span>
+                                            <p class="mb-0 pricetextdata"><isprint value="${Resource.msg('label.total.payment.tax.includedtext','cart',null)}" encoding="off" /></p>
+                                        </p>
                                     </div>
                                 </div>
 
                             </div>
                             <div class="row button-row">
-                                <div class="col-md-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons">
                                     <a class="continue-shopping " href="" data-bs-dismiss="modal">
                                         <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
-                                <div class="col-md-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons">
                                     <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
+                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
                             </div>

@@ -686,16 +686,6 @@
                     "accountId": "1527"
                 }
             }</preference>
-            <preference preference-id="tfConfiguration">{
-                "gap": {
-                    "enable": true,
-                    "instanceGroup": "prod"
-                },
-                "br": {
-                    "enable": true,
-                    "instanceGroup": "prod"
-                }
-            }</preference>
             <preference preference-id="fmConfiguration">{
                 "gap": {
                     "enable": true,

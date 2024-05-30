@@ -399,22 +399,49 @@ function updateTileData(response, self) {
         var salesPrice = response.product.price.sales;
         var listPrice = response.product.price.list;
         var $productTile = $(self).closest(".product-tile");
-        var $priceValue = $productTile.find("span.price-value");
-        var $listValue = $productTile.find("span.value");
+        var $priceBlock = $productTile.find(".price-block");
+        var $priceValue = $priceBlock.find("span.price-value");
+        var $listValue = $priceBlock.find("span.value");
+        var $nowLabel = $priceBlock.find(".now-label");
+        var $saleText = $priceBlock.find(".sale-text");
+
+        if (response.product.price.promotionPriceAvailable) {
+            if ($nowLabel.length) {
+                $nowLabel.text("Now");
+            } else {
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">Now</span>");
+            }
+        } else {
+            $nowLabel.text("");
+        }
+
         if (!listPrice) {
             $listValue.addClass("d-none");
             if (salesPrice) {
-                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted);
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red").parent().removeClass("text-color-red");
             }
+            $saleText.text("");
         } else {
             if (salesPrice) {
                 $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).addClass("text-color-red");
             }
-            if ($listValue.length) {
-                $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
-            } else {
-                var newSpan = $("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted);
-                $productTile.find(".list-price").append(newSpan);
+            if (response.EnableWasPriceMarkdown) {
+                if ($listValue.length) {
+                    $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
+                } else {
+                    var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
+                    $priceBlock.append($listPriceDiv);
+                }
+
+                if (response.product.price.markdownPriceAvailable) {
+                    if ($saleText.length) {
+                        $saleText.text("Sale");
+                    } else {
+                        $priceBlock.append("<span class=\"sale-text\">Sale</span>");
+                    }
+                } else {
+                    $saleText.text("");
+                }
             }
         }
     }
@@ -452,17 +479,19 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
     $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
     $(this).addClass("selected-color");
-    var self = this;
-    $.ajax({
-        url: tileShowUrl,
-        dataType: "json",
-        method: "GET",
-        success: function (response) {
-            updateTileData(response, self);
-        },
-        error: function () {
-        }
-    });
+    if ($(this).data("enabledynamicmarketingflag")) {
+        var self = this;
+        $.ajax({
+            url: tileShowUrl,
+            dataType: "json",
+            method: "GET",
+            success: function (response) {
+                updateTileData(response, self);
+            },
+            error: function () {
+            }
+        });
+    }
 });
 Object.assign(search, {
     initPage: function () {

@@ -7,7 +7,6 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets");
         var brandID = brandHelper.getActiveBrandId();
-        assets.addJs("/js/truefit.js");
         assets.addJs("/js/productDetail.js");
         assets.addCss("/css/product/pdp-" + brandID + ".css");
 
@@ -20,9 +19,7 @@
         var styleId = colorDetails.masterProduct.ID;
     </isscript>
 
-    <isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page" />
     <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page" />
-    <input class="instanceGroup" value="${tfConfiguration && tfConfiguration.instanceGroup ? tfConfiguration.instanceGroup : "staging"}" type="hidden">
     <input class="activeBrandID" type="hidden" value="${brandID}"/>
     <isset name="product" value="${pdict.product}" scope="page" />
     <isset name="isQuickView" value="${false}" scope="page" />
@@ -101,10 +98,6 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
-                                <isif condition="${tfConfiguration && tfConfiguration.enable}">
-                                    <div class="tfc-fitrec-product" data-styleid="${styleId}" data-locale="ja_JP">
-                                    </div>
-                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
@@ -264,10 +257,6 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
-                                <isif condition="${tfConfiguration && tfConfiguration.enable}">
-                                    <div class="tfc-fitrec-product" data-styleid="${styleId}" data-locale="ja_JP">
-                                    </div>
-                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">

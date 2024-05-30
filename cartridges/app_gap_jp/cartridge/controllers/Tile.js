@@ -71,6 +71,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         showOldPrice: showOldPrice,
         EnableWasPriceMarkdown: preferenceHelper.getValueFromBrandSpecificJson("EnableWasPriceMarkdown"),
         enableSwatch : enableSwatch,
+        enableDynamicMarketingFlag: preferences.getBrandValueFromJson("enableDynamicMarketingFlag").enableDynamicMarketingFlag,
         cgid: cgid,
         prodUrl : prodUrl,
         showOnPLPPage : (swatchShowPage && swatchShowPage.showOnPLPPage) ? swatchShowPage.showOnPLPPage.value : "",
