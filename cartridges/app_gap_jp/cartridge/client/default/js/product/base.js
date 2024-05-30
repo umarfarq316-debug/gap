@@ -1035,7 +1035,7 @@ module.exports = {
                                     var shippingCost = 0;
                                     var freeShippingThreshold = data.freeShippingThreshold;
                                     var totalPrice = data.merchandizeTotalPrice;
-                                    $(".free_shipping_value_popup").empty().append($(".freeShippingAmount").text()); 
+                                    $(".free_shipping_value_popup").text(data.freeShippingAmount); 
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
                                 }
                                 
