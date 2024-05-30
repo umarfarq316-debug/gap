@@ -507,12 +507,15 @@ var address = require("../components/address");
                 } else if (stage === "placeOrder") {
                     // disable the placeOrder button here
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
+                    
+                    $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
                         success: function (data) {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");
+                            $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
                             if (data.error) {
                                 if (data.cartError) {
                                     window.location.href = data.redirectUrl;
@@ -555,9 +558,11 @@ var address = require("../components/address");
                         error: function () {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", $(".next-step-button button"));
+                            $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
                         },
                         complete: function (data) {
-                            $("body").trigger("checkout:enableButton", ".next-step-button button");                                                      
+                            $("body").trigger("checkout:enableButton", ".next-step-button button");     
+                            $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");                                                 
                         }
                     });
                     return defer;
