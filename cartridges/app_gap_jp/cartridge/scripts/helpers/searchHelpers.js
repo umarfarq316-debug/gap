@@ -374,7 +374,8 @@ base.search = function (req, res) {
     }
     
     var actionUrl = res.viewData.action; 
-
+    this.updateRecentSearchSuggestions(req);
+    
     if (actionUrl == "Search-Show") {
         apiProductSearch = setupSortingRule(apiProductSearch, req.querystring, req.httpParameterMap);
     } else {
