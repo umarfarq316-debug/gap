@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isif condition="${price && price.type === 'tiered'}">
     <div class="price">
         <isinclude template="/product/components/pricing/tiered" />

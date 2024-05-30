@@ -198,6 +198,7 @@
     </div>
 </isif>
 
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isif condition="${brandHelper.isGAPBrand()}">
 
 <div id="content" class="${brandHelper.isGAPBrand() ? 'tab-content' : 'tabs-br'}" role="tablist">
