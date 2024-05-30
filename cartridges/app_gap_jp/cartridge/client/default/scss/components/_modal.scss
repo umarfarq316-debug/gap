@@ -261,12 +261,6 @@
                 padding: 0 rem-calc(8);
             }
 
-            .button-row {
-                @include media-breakpoint-down(md) { 
-                    flex-direction: column-reverse;
-                }
-            }
-
             .proceed-checkout { 
                 color: $white;
                 font-size: rem-calc(14);
@@ -310,7 +304,8 @@
             }
             .totals {
                 font-weight: 700;
-                font-size: rem-calc(19);
+                font-size: rem-calc(16);
+                line-height: 22px;
                 text-transform: uppercase;
                 span {
                     font-size: rem-calc(12);
@@ -320,7 +315,8 @@
 
             .prod-prodGrandTotal {
                 font-weight: 700;
-                font-size: rem-calc(19);
+                font-size: rem-calc(16);
+                padding-left: 10px;
             }
         }
     }
@@ -378,4 +374,21 @@
             color: $dark-red;
         }
 	}
+}
+
+.pricetextdata {
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 400;
+    margin-bottom: -10px !important;
+}
+
+.prod-quantityTotal {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.grandtotaltext {
+    font-size: 16px;
 }
