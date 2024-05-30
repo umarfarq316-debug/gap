@@ -269,12 +269,29 @@ base.search = function (req, res) {
     var maxSlots = 4;
     var productSearch;
     var reportingURLs;
+    var searchTerm = req.querystring.q;
+    if (searchTerm) {
+        var JSONHelper = require("*/cartridge/scripts/helpers/json");
+        var brandHelper = require("*/cartridge/scripts/helpers/brand");
+        var searchRedirectKey = JSONHelper.parse(preferences.getValue("search_redirect_key"));
 
-    var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;
-    var actionUrl = res.viewData.action;
-    if (searchRedirect) {
-        return { searchRedirect: searchRedirect.getLocation() };
+        if (searchRedirectKey.hasOwnProperty(searchTerm)) { //eslint-disable-line
+            var redirectSettings = searchRedirectKey[searchTerm];
+            if (brandHelper.isGAPBrand() && redirectSettings.hasOwnProperty("gap")) { //eslint-disable-line
+                var isGapChecked = redirectSettings.gap;
+            }
+            if (redirectSettings.hasOwnProperty("br")) { //eslint-disable-line
+                var isBrChecked = redirectSettings.br;
+            }
+        }
+        var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;
+
+        if (searchRedirect && (brandHelper.isGAPBrand() ? isGapChecked  : isBrChecked)) {
+            return { searchRedirect: searchRedirect.getLocation() };
+        }
     }
+    
+    var actionUrl = res.viewData.action; 
 
     if (actionUrl == "Search-Show") {
         apiProductSearch = setupSortingRule(apiProductSearch, req.querystring, req.httpParameterMap);
