@@ -1,4 +1,5 @@
 "use strict";
+var utils = require("../utils");
 var breakpointUtil = require("../util/breakpoints");
 var breakpointSize = breakpointUtil.breakpoints.lg;
 var windowWidth = $(window).width();
@@ -194,10 +195,13 @@ module.exports = function () {
 
     var deleterecentSuggestionUrl = $(".deleterecentSuggestion").val();
     function sendValue(value) {
+        var deleteurl = utils.appendParamsToUrl(deleterecentSuggestionUrl, {
+            deleteKeyword: value
+        });
         $.ajax({
-            url: deleterecentSuggestionUrl,
-            method: 'GET', // Assuming you're sending the value via POST method
-
+            url: deleteurl,
+            method: 'POST', // Assuming you're sending the value via POST method
+            data: { data : value },
             dataType: 'json',
             success: function (response) {
                 console.log('Value sent successfully:', response);
