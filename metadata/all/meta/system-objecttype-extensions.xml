@@ -6664,6 +6664,22 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableDynamicMarketingFlag">
+                <display-name xml:lang="x-default">Enable Tile Sync</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enableDynamicMarketingFlag": true
+                        },
+                        "br": {
+                            "enableDynamicMarketingFlag": true
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="appDownloadDetails">
                 <display-name xml:lang="x-default">App Download Details</display-name>
                 <description xml:lang="x-default">Brand specific config, controls the visibility of App Download Message</description>
@@ -7264,12 +7280,6 @@
             </attribute-definition>
             <attribute-definition attribute-id="tealium_referrers">
                 <display-name xml:lang="x-default">Tealium Referrers</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="tfConfiguration">
-                <display-name xml:lang="x-default">Truefit Configuration</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -7948,6 +7958,7 @@
                 <attribute attribute-id="enableStaticCollabMsg"/>
                 <attribute attribute-id="collabCategoryIds"/>
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
+                <attribute attribute-id="enableDynamicMarketingFlag"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -8141,10 +8152,6 @@
                 <attribute attribute-id="agentID"/>
                 <attribute attribute-id="licenseKey"/>
                 <attribute attribute-id="applicationID"/>
-            </attribute-group>
-            <attribute-group group-id="TrueFit">
-                <display-name xml:lang="x-default">Truefit Configuration</display-name>
-                <attribute attribute-id="tfConfiguration"/>
             </attribute-group>
             <attribute-group group-id="FindMine">
                 <display-name xml:lang="x-default">FindMine Configuration</display-name>

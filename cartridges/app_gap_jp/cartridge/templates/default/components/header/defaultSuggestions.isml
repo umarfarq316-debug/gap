@@ -1,4 +1,7 @@
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
+<input type="hidden" class="recentSuggestion" value="${URLUtils.url('SearchServices-GetRecentSearchPhrases')}">
+<input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
 <isif condition="${popularSearchItems.available}">
     <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
@@ -17,7 +20,7 @@
                                 <isinlinesvg svg_src="icon-search" svg_width="16" />
                             </span>
                             <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
-                        </div>
+                            </div>
                     </div>
                 </div>
             </isloop>

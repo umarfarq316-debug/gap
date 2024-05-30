@@ -8,7 +8,7 @@
                                 && swatch.images.swatch[0] != null
                                 && swatch.images.swatch[0].url != null}"
                                 >
-                            <a href="${swatch.url}" data-prodimgsrc="${swatch.images.hires[0] && swatch.images.hires[0].url ? swatch.images.hires[0].url : ''}" data-quickviewurl="${swatch.quickViewUrl ? swatch.quickViewUrl : ""}" class="${loopState.first ? 'selected-color' : ''}" aria-label="${product.productName}, ${swatch.displayValue}">
+                            <a href="${swatch.url}" data-enabledynamicmarketingflag="${pdict.enableDynamicMarketingFlag}" data-tileshowurl="${swatch.tileShowUrl}" data-prodimgsrc="${swatch.images.hires[0] && swatch.images.hires[0].url ? swatch.images.hires[0].url : ''}" data-quickviewurl="${swatch.quickViewUrl ? swatch.quickViewUrl : ""}" class="${loopState.first ? 'selected-color' : ''}" aria-label="${product.productName}, ${swatch.displayValue}">
                                 <span>
                                     <img class="swatch swatch-circle"
                                         data-index="${loopState.count-1}"

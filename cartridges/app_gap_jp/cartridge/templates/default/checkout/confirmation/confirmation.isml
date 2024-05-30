@@ -1,6 +1,5 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
-<isset name="tfConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("tfConfiguration")}" scope="page"/>
 <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page"/>
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isdecorate template="common/layout/page">
@@ -22,9 +21,6 @@
 
     <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
         <isinclude template="gaiax/conversionTag" />
-    </isif>
-    <isif condition="${tfConfiguration && tfConfiguration.enable}">
-        <isinclude template="truefit/tfOrderData" />
     </isif>
     <isif condition="${fmConfiguration && fmConfiguration.enable}">
         <isinclude template="findmine/fmOrderData" />

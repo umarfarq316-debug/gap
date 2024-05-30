@@ -154,7 +154,6 @@
         font-size: rem-calc(12);
         line-height: rem-calc(16);
         margin-bottom: rem-calc(8);
-        margin-top: rem-calc(32);
         margin-left: rem-calc(-45);
 
         @include media-breakpoint-down(sm) {
@@ -407,4 +406,8 @@
         top: 0.4em;
         width: 0.8em;
     }
+}
+
+.gap .suggestions-wrapper-static{
+    top: rem-calc(40);
 }

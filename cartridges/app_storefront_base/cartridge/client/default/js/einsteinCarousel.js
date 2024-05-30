@@ -44,7 +44,11 @@ function fillDomElement(einsteinResponse, $parentElement) {
     if (recommendedProducts && recommendedProducts.length > 0) {
         var template = $parentElement.data('template');
         var swatches = $parentElement.data('swatches');
+        var productname = $parentElement.data('productname');
+        var price = $parentElement.data('price');
+        var marketingflag = $parentElement.data('marketingflag');
         var displayRatings = $parentElement.data('displayratings');
+        var mlink = $parentElement.data('mlink');
         var components = [];
         components = recommendedProducts.map(function (recommendedProduct) {
             var tiledefinition = {};
@@ -52,8 +56,12 @@ function fillDomElement(einsteinResponse, $parentElement) {
             tiledefinition.classsm = $parentElement.data('bssm');
             tiledefinition.classmd = $parentElement.data('bsmd');
             tiledefinition.template = template;
+            tiledefinition.productname = productname;
+            tiledefinition.price = price;
+            tiledefinition.marketingflag = marketingflag;
             tiledefinition.swatches = swatches;
             tiledefinition.displayratings = displayRatings;
+            tiledefinition.mlink = mlink;
             tiledefinition.model = {
                 type: 'product',
                 id: recommendedProduct.id
