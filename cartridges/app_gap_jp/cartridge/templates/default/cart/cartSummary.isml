@@ -15,13 +15,22 @@
                 <isset name="merchandizeTotalPrice" value="${pdict.merchandizeTotalPrice}" scope="page" />
                 <isset name="freeShippingAmount" value="${pdict.freeShippingAmount}" scope="page" />
 
-                <div class="shipping-main">
-                    <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
+                <div class="shipping-main after-qualified-text-color-shipping">
+                    <span class="svg-icon icon svg-wrapper svg-bg-icon-box mr-0">
                         <isinlinesvg svg_src="icon-box" svg_width="24" />
                     </span>
-                    <p class="shipping-text">
-                        <span class="free_shipping_value">${StringUtils.formatInteger(freeShippingAmount)}</span> <isprint value="${Resource.msgf("free.shipping.title", "cart", null)}" encoding="on" />
-                    </p>
+                    <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
+                    <span class="balance_amount_color"><isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /></span>
+                    <span class="balance_amount_color">${StringUtils.formatInteger(freeShippingAmount-merchandizeTotalPrice)}</span>
+                    <span class="textbalances" style="font-weight: 700;">
+                        <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
+                    </span>
+                </div>
+                <div class="after-qualified-text after-qualified-text-color after-qualified-text-color-text d-none">
+                    <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text" style="top: 7px;">
+                        <isinlinesvg svg_src="icon-box" svg_width="24" />
+                    </span>
+                    <isprint value="${Resource.msg("free.shipping.after.reached.amount.cart.popup.text", "cart", null, )}"/>
                 </div>
                 <div class="free-shippping">
                     <div class="slider-info">
@@ -38,8 +47,10 @@
                             </div>
                         </div>
                         <div class="qualified-text">
-                            <div class="remaining_amount">
-                                <isprint value="${Resource.msgf("free.shipping.remaining.amount", "cart", null )}"/><span class="remaining_value">${freeShippingAmount-merchandizeTotalPrice}</span><isprint value="${Resource.msgf("free.shipping.remaining.text", "cart", null, )}"/>
+                            <div class="remaining_amount d-flex">
+                                <p class="shipping-text">
+                                    <span class="free_shipping_value" style="font-weight: 400 !important;">${StringUtils.formatInteger(freeShippingAmount)}</span> <isprint value="${Resource.msgf("free.shipping.title", "cart", null)}" encoding="on" />
+                                </p>
                                 <span class="svg-icon icon svg-wrapper svg-icon-info-1" aria-hidden="true">
                                     <isinlinesvg svg_src="icon-info-1" svg_width="16" />
                                 </span>

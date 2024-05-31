@@ -556,14 +556,13 @@
                 .svg-bg-icon-box {
                     position: relative;
                     top: rem-calc(-1);
-                    margin-right: rem-calc(8);
                 }
 
                 .shipping-text {
                     color: $tundora;
-                    font-size: rem-calc(14);
+                    font-size: rem-calc(12);
                     line-height: rem-calc(20);
-                    font-weight: 700;
+                    font-weight: 400;
                     margin-bottom: 0;
                 }
 
@@ -602,6 +601,7 @@
                         background: #373636;
                         color: #fff;
                         width: 100%;
+                        top: 20px;
                         font-size: rem-calc(9);
                         text-align: left;
                         &::after {
@@ -1373,4 +1373,9 @@
             margin-bottom: 30px;
         }
     }
+}
+
+.cart-page .shipping-main {
+    font-weight: bold;
+    margin-bottom: -10px;
 }
