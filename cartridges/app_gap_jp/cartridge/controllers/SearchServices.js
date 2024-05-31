@@ -49,7 +49,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
-        if (productSuggestions.available || categorySuggestions.available) {
+        if (productSuggestions.available || categorySuggestions.available || popularSuggestions.available) {
             res.render("search/suggestions", {
                 suggestions: {
                     product: productSuggestions,
