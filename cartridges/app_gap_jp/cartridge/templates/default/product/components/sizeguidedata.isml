@@ -1,5 +1,6 @@
 <iscontent type="text/html" charset="UTF-8" compact="true"/>
 <isset name="sizeGuideJson" value="${pdict.sizeChartJSON}" scope="page" />
+<isset name="uiStyle" value="${uiStyle ? uiStyle : ""}" scope="page" />
 
 <isscript>
     var assets = require("*/cartridge/scripts/assets.js");
