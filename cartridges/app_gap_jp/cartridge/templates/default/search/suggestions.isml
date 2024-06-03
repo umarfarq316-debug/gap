@@ -46,6 +46,17 @@
         </ul>
     </isif>
 
+    <iscomment> As typing the keywords show 2 top popular suggestion </iscomment>
+    <isif condition="${pdict.suggestions.popular && pdict.suggestions.popular.available}">
+        <isloop items="${pdict.suggestions.popular.phrases}" var="popular" status="listindex" begin="0" end="2">
+            <ul>
+                <li id="phrase-3-${listindex.index}" role="option">
+                    <a href="${popular.url}" title="${popular.value}">${popular.value}</a>
+                </li>
+            </ul>
+        </isloop>
+    </isif>
+
     <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
         <li class="row justify-content-end header">
             <div class="col-xs-12 col-sm-10">
