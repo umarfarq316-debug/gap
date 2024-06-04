@@ -149,7 +149,7 @@
                                 </div>
                                 <div class="col-6 bottom-buttons">
                                     <div class="text-right">
-                                        <p class="text-right grand-total mb-0 grandtotaltext"> <isprint value="${Resource.msg('label.total.payment.tax.includedpricetext','cart',null)}" encoding="off" /> <span class="prod-quantityTotal"></span>点<span class="prod-prodGrandTotal"></span>
+                                        <p class="text-right grand-total mb-0 grandtotaltext"> <isprint value="${Resource.msg('label.total.payment.tax.includedpricetext','cart',null)}" encoding="off" /> <span class="prod-quantityTotal"></span>点<span class="prod-prodGrandTotal" style="word-spacing: -3px;"></span>
                                             <p class="mb-0 pricetextdata"><isprint value="${Resource.msg('label.total.payment.tax.includedtext','cart',null)}" encoding="off" /></p>
                                         </p>
                                     </div>
