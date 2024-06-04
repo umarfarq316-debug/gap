@@ -32,7 +32,7 @@
         <iscomment>  looping subcategories products  </iscomment>
         <isloop items="${productSearch.productIds}" var="product">
             <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
-            <isset name="catCustomAttr" value="${ pdict.tzaAttributes.showOOSProduct}" scope="page" />
+            <isset name="catCustomAttr" value="${pdict.tzaAttributes ? pdict.tzaAttributes.showOOSProduct : false}" scope="page" />
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
             <isif condition="${Orderable}">
                 <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category">

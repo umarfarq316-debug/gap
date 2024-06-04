@@ -7,6 +7,7 @@
                 <isinclude template="checkout/productCard/productCardQuantitySelector" />
             </div>
             <!--- line item total price --->
+            <isset name="isSummaryProductCard" value="true" scope="page" />
             <div class="col-4 line-item-total-price ">
                 <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
                     <div class="line-item-price-info attribute-name label-saving-cart-${lineItem.UUID}">
