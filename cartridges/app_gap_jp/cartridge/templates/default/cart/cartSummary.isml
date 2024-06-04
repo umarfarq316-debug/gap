@@ -14,13 +14,14 @@
             <div class="shipping-indicator">
                 <isset name="merchandizeTotalPrice" value="${pdict.merchandizeTotalPrice}" scope="page" />
                 <isset name="freeShippingAmount" value="${pdict.freeShippingAmount}" scope="page" />
+                <isset name="balanceamt" value="${StringUtils.formatInteger(freeShippingAmount-merchandizeTotalPrice)}" scope="page" />
 
                 <div class="qualified-text textforqualify">
                     <span class="svg-icon icon svg-wrapper svg-bg-icon-box">
                         <isinlinesvg svg_src="icon-box" svg_width="24" />
                     </span>
                     <div class="remaining_amount">
-                        <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/><span class="balance_amount_color"><isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /></span><span class="remaining_value balance_amount_color">${freeShippingAmount-merchandizeTotalPrice}</span><isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
+                        <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/><span class="balance_amount_color"><isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /></span><span class="remaining_value balance_amount_color">${balanceamt}</span><isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
                     </div>
                 </div>
                 <div class="after-qualified-text after-qualified-text-color after-qualified-text-color-text d-none">
