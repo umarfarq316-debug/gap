@@ -448,7 +448,6 @@
                 letter-spacing: rem-calc(1.1);
                 background: $ivory;
                 border: rem-calc(1) solid $ivory;
-                border-radius: rem-calc(4);
                 font-weight: 600;
                 @include media-breakpoint-down(md) { 
                     margin-bottom: rem-calc(8);
