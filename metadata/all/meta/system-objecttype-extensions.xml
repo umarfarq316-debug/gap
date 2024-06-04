@@ -6725,7 +6725,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>gap.co.jp</default-value>
-                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="enableVertexTax">
                 <display-name xml:lang="x-default">Enable Vertex Tax</display-name>
