@@ -1379,3 +1379,33 @@
     font-weight: bold;
     margin-bottom: -10px;
 }
+
+.qualifiestextclass .icon-hover-info {
+    left: -200px !important;
+    width: 300px !important;
+
+    @include media-breakpoint-down(sm) {
+        left: -210px !important;
+        width: 300px !important;
+    }
+}
+
+.textforqualify {
+    margin-bottom: -10px !important;
+    color: #2b2b2b !important;
+    text-align: center;
+    font-size: 14px !important;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    padding-top: 6px;
+
+    .remaining_amount {
+        font-size: 14px !important;
+        font-weight: 700;
+    }
+}
+
+.textforqualify .svg-bg-icon-box {
+    top: -4px !important;
+}
