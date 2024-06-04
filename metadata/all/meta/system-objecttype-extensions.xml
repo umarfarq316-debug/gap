@@ -6719,6 +6719,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="rootDomain">
+                <display-name xml:lang="x-default">Root Domain</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>gap.co.jp</default-value>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="enableVertexTax">
                 <display-name xml:lang="x-default">Enable Vertex Tax</display-name>
                 <description xml:lang="x-default">Enable tax calculation using Gap Vertex Service</description>
@@ -8158,6 +8166,7 @@
                 <attribute attribute-id="enableThreatMatrix"/>
                 <attribute attribute-id="threatMatrixOrgId"/>
                 <attribute attribute-id="onlineMertixPrefix"/>
+                <attribute attribute-id="rootDomain"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
