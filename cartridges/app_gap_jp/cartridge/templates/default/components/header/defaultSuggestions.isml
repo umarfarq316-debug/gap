@@ -3,7 +3,7 @@
 <input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 
-<isif condition="${popularSearchItems.available}">
+
     <isset name="maxSuggestions" value="${require("*/cartridge/config/preferences").maxSuggestions}" scope="page" />
     <div class="container default-suggestions d-flex flex-column">
         <!-- popular section -->
@@ -15,13 +15,15 @@
                 </div>
             </div>
             <div class="sec-content">
-                <ul class="sec-list">
-                    <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
-                        <li id="phrase-3-${listindex.index}" role="option">
-                            <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
-                        </li>
-                    </isloop>
-                </ul>
+                <isif condition="${popularSearchItems.available}">
+                    <ul class="sec-list">
+                        <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
+                            <li id="phrase-3-${listindex.index}" role="option">
+                                <a href="${phrase.url}" title="${phrase.value}">${phrase.value}</a>
+                            </li>
+                        </isloop>
+                    </ul>
+                </isif>
             </div>
         </div>
 
@@ -65,4 +67,3 @@
             </div>
         </div>
     </div>
-</isif>

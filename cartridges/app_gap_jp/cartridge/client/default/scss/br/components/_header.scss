@@ -690,6 +690,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     letter-spacing: rem-calc(1);
                     padding: rem-calc(13 30);
                     font-weight: 600;
+                    &:hover {
+                        background-color: $black;
+                        color: $white;
+                    }
                 }
             }
         }
@@ -704,21 +708,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
     .suggestions {
         .search-results {
-            margin-left: 10%;
-
-            .header {
-                margin-left: rem-calc(-52);
-                color: $black;
-
-                @include media-breakpoint-down(lg) {
-                    margin-left: rem-calc(-30);
-                    padding-top: rem-calc(4);
-                }
-
-                @include media-breakpoint-between(sm, lg) {
-                    margin-left: rem-calc(-95);
-                }
-            }
+            margin-left: 40px;
         }
 
         .suggest-product-grid {

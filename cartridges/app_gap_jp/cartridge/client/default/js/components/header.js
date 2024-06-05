@@ -119,6 +119,21 @@ module.exports = function () {
                 localStorage.removeItem("divClosedTimeTwo"); // Remove the closed time
             }
         }
+
+        var recentSuggestionsUrl = $(".recentSuggestion").val();
+
+        $.ajax({
+            url: recentSuggestionsUrl,
+            method: 'GET',
+            dataType: 'json',  
+            success: function (response) {
+                renderList(response.recent.phrases);  
+            },
+            error: function (xhr, status, error) {
+                console.error(status, error);  
+            }
+        });
+
     });
 
     $("body").on("blur", ".saved-payment-security-code", function () {
@@ -155,19 +170,6 @@ module.exports = function () {
     $("body").on("click", ".search-link", function () {
         $(".header-search-input").focus();
         $(".header-search-input").select();
-        var recentSuggestionsUrl = $(".recentSuggestion").val();
-
-        $.ajax({
-            url: recentSuggestionsUrl,
-            method: 'GET',
-            dataType: 'json',  
-            success: function (response) {
-                renderList(response.recent.phrases);  
-            },
-            error: function (xhr, status, error) {
-                console.error(status, error);  
-            }
-        });
     });
 
     $("body").on("click", ".searchbarpdp", function () {
@@ -184,7 +186,7 @@ module.exports = function () {
         // Loop through the data and create list items
         $.each(data, function (index, item) {
             var li = $('<li>').text(item.value); // Create a new list item with the text from the response
-            var iconRemove = $('<span aria-hidden="true">').addClass('icon').html(' &times; ');
+            var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
             iconRemove.on('click', function () {
                 sendValue(item.value); // Call sendValue function with the text of the selected list item
             });
