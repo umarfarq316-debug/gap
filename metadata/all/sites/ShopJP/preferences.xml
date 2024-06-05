@@ -918,6 +918,14 @@
                     "maxOrderQty":"5"
                 }
             }</preference>
+            <preference preference-id="SKULimitToPurchase">{
+                "gap": {
+                    "SKULimitToPurchase":"25"
+                },
+                "br": {
+                    "SKULimitToPurchase":"25"
+                }
+            }</preference>
             <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
             <preference preference-id="isCRMEnabled">{
                 "gap": true,

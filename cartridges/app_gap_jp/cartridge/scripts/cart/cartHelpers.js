@@ -459,6 +459,8 @@ base.addProductToCart = function (currentBasket, productId, quantity, childProdu
     var productLineItems = currentBasket.productLineItems;
     var productQuantityInCart;
     var quantityToSet;
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var SKULimitToPurchaseSiteLevel = preferences.getBrandValueFromJson("SKULimitToPurchase").SKULimitToPurchase ? preferences.getBrandValueFromJson("SKULimitToPurchase").SKULimitToPurchase : 25;
     var optionModel = productHelper.getCurrentOptionModel(product.optionModel, options);
     var result = {
         error: false,
@@ -467,6 +469,7 @@ base.addProductToCart = function (currentBasket, productId, quantity, childProdu
 
     var totalQtyRequested = 0;
     var canBeAdded = false;
+    var SKULimitExceeded = false;
 
     if (product.bundle) {
         canBeAdded = checkBundledProductCanBeAdded(childProducts, productLineItems, quantity);
@@ -478,6 +481,19 @@ base.addProductToCart = function (currentBasket, productId, quantity, childProdu
             || totalQtyRequested <= product.availabilityModel.inventoryRecord.ATS.value);
     }
 
+    if (totalQtyRequested >= SKULimitToPurchaseSiteLevel) {
+        SKULimitExceeded = true;
+    }
+
+    if (SKULimitExceeded) {
+        result.error = true;
+        result.message = Resource.msgf(
+            "error.alert.selected.quantity.threshold.exceeded",
+            "product",
+            null
+        );
+        return result;
+    }
     if (!canBeAdded) {
         result.error = true;
         result.message = Resource.msgf(

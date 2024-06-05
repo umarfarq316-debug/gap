@@ -7502,6 +7502,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="SKULimitToPurchase">
+                <display-name xml:lang="x-default">SKULimitToPurchase</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableQuickBuy">
                 <display-name xml:lang="x-default">Enable Quick Buy</display-name>
                 <description xml:lang="x-default">Used to define Add to quick buy on PLP and search results tiles</description>
@@ -7967,6 +7973,7 @@
                 <attribute attribute-id="defaultSortingRuleID"/>
                 <attribute attribute-id="recommendationConfig"/>
                 <attribute attribute-id="maxOrderQty"/>
+                <attribute attribute-id="SKULimitToPurchase"/>
                 <attribute attribute-id="enablePDPStickyCTA"/>
                 <attribute attribute-id="enableQuickBuy"/>
                 <attribute attribute-id="enableSwatch"/>
