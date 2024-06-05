@@ -304,7 +304,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
 
                 .search-results {
-                    margin-left: 10%;
+                    margin-left: 40px;
 
                     @include media-breakpoint-down(lg) {
                         margin-left: 0;

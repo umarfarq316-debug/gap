@@ -334,7 +334,7 @@ module.exports = function () {
             || $(e.target).is(".backspace")) {
             return;
         }
-        $(".suggestions-wrapper-static").addClass("d-none");
+        // $(".suggestions-wrapper-static").addClass("d-none");
     });
 
     var searchInput = $(".modal-search.header-search-input");
