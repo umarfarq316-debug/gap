@@ -6719,8 +6719,8 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="rootDomain">
-                <display-name xml:lang="x-default">Root Domain</display-name>
+            <attribute-definition attribute-id="tmsCookieDomain">
+                <display-name xml:lang="x-default">TMS Cookie Domain</display-name>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -8166,7 +8166,7 @@
                 <attribute attribute-id="enableThreatMatrix"/>
                 <attribute attribute-id="threatMatrixOrgId"/>
                 <attribute attribute-id="onlineMertixPrefix"/>
-                <attribute attribute-id="rootDomain"/>
+                <attribute attribute-id="tmsCookieDomain"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
