@@ -333,3 +333,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .add-to-cart-modal-container .modal-dialog .modal-body .add-to-cart-modal-carousel .product-carousel .carousel-title .title, .add-to-cart-modal-container .modal-dialog .modal-bottom .totals, .qualified-text, .grandtotaltext {
     color: #2b2b2b !important;
 }
+
+.add-to-cart-modal-container .modal-dialog .modal-bottom .continue-shopping {
+    @include media-breakpoint-down(sm) {
+        padding: 12px 0px !important;
+    }
+}

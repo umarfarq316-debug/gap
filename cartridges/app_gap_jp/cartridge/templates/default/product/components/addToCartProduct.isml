@@ -19,7 +19,7 @@
             <div class="modal fade" id="addToCartSuccess" tabindex="-1" aria-labelledby="addToCartSuccessModal" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
-                        <div class="modal-header m-0 p-3">
+                        <div class="modal-header m-0 p-2">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
                                 <isprint value="${Resource.msg('addtocart.popup.tile', 'product', null)}" encoding="off" />
