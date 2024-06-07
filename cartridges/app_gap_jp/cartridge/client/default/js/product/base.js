@@ -794,7 +794,7 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
         $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
         $(".qualified-text").show();
     }
-    $(".remaining_value").text(remainingAmount);
+    $(".remaining_value").text(remainingAmount.toLocaleString());
     if (totalPrice < freeShippingThreshold) {
         $(".remaining_amount").show();
     }

@@ -36,7 +36,7 @@
                             <div class="shipping-info">
                                 <span class="total_price d-none ">${merchandizeTotalPrice }</span>
                                 <span class="free_shipping_thershold d-none">${freeShippingAmount }</span>
-                                <span class="remaining_amount d-none">${freeShippingAmount-merchandizeTotalPrice}</span>
+                                <span class="remaining_amount d-none">${StringUtils.formatInteger(freeShippingAmount-merchandizeTotalPrice)}</span>
                                 <isif condition="${pdict.showFreeShippingInfo && pdict.showFreeShippingInfo.showSliderImage}">
                                     <div class="slider">
                                         <div class="slider-bar"></div>
