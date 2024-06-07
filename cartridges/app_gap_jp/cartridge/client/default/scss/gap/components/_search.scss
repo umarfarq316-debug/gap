@@ -339,3 +339,11 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         padding: 12px 0px !important;
     }
 }
+
+.prod-details div {
+    color: #404040 !important;
+}
+
+.added-prod-details .prod-price .sale-text {
+    color: #404040;
+}
