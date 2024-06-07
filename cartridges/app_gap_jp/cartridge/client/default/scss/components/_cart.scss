@@ -1409,3 +1409,11 @@
 .textforqualify .svg-bg-icon-box {
     top: -4px !important;
 }
+
+.remaining_amount:hover .icon-hover-info {
+    display: block !important;
+}
+
+.cart-page .totals .card .shipping-indicator .qualified-text .icon-hover-info::after {
+    content: "" !important;
+}
