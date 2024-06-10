@@ -1066,3 +1066,10 @@
 .prod-details div, .after-qualified-text.after-qualified-text-color, .textbalance, .remaining_amount.remaining_amount_color, .pricetextdata {
     color: $black;
 }
+
+.add-to-cart-modal-container .prod-price .sale-text {
+    color: black;
+}
+#addToCartSuccess .free-shippping .slider .slider-bar {
+    background-color: black;
+}

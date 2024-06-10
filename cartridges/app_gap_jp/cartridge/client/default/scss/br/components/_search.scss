@@ -959,3 +959,35 @@ header {
 .add-to-cart-modal-container .modal-dialog .modal-bottom .continue-shopping {
     padding: 12px 0 !important;
 }
+
+.add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .prod-name, .shipping-text.shipping-text-color, .totals, .grandtotaltext, .continue-shopping {
+    color: $black !important;
+}
+
+.prod-details div, .after-qualified-text.after-qualified-text-color, .textbalance, .remaining_amount.remaining_amount_color, .pricetextdata {
+    color: $black;
+}
+
+.add-to-cart-modal-container .prod-price .sale-text {
+    color: black;
+}
+
+#addToCartSuccess .free-shippping .slider .slider-bar {
+    background-color: black;
+}
+
+#addToCartSuccessModal {
+    color: black !important;
+}
+
+.title span {
+    color: black;
+}
+
+.add-to-cart-modal-container .modal-dialog .modal-body .add-to-cart-modal-carousel .recommendations .slick-slide .price .sales .price-value {
+    color: black;
+}
+
+.add-to-cart-modal-container .modal-dialog .modal-body .add-to-cart-modal-carousel .recommendations .slick-slide .tile-body .pdp-link a {
+    color: black;
+}
