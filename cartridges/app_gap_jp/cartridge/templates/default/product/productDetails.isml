@@ -126,6 +126,11 @@
                                     <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
                                     <isinclude template="product/components/addToCartProduct" />
                                 </div>
+                                <div class="outofstockinside my-2 py-2 px-0">
+                                    <div class="outofstockinsidetotal text-center">
+                                        <isprint value="${Resource.msg('addtocart.popup.tile.outofstock', 'product', null)}" encoding="off" />
+                                    </div>
+                                </div>
                                 <isif condition="${!brandHelper.isGAPBrand()}">
                                     <div class="row">
                                         <div class="col-12 pdp-attributes-section">
@@ -306,6 +311,11 @@
                                         <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
                                         <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
                                         <isinclude template="product/components/addToCartProduct" />
+                                    </div>
+                                </div>
+                                <div class="outofstockinside my-2 py-2 px-0">
+                                    <div class="outofstockinsidetotal text-center">
+                                        <isprint value="${Resource.msg('addtocart.popup.tile.outofstock', 'product', null)}" encoding="off" />
                                     </div>
                                 </div>
                                 <isif condition="${!brandHelper.isGAPBrand()}">
