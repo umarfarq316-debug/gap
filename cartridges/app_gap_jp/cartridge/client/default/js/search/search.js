@@ -813,8 +813,10 @@ $(document).ready(function () {
                 searchAppliedContainer.addClass("sticky");
                 if (position < lastScrollTopSearchBr) {
                     searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
+                    searchAppliedContainer.css("position", "sticky");
                 } else {
                     searchAppliedContainer.css("top", "0");
+                    searchAppliedContainer.css("position", "static");
                 }
             } else {
                 searchAppliedContainer.removeClass("sticky").css("top", "0");
@@ -838,8 +840,10 @@ $(document).ready(function () {
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
                     refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
-                } else {
-                    searchAppliedContainer.css("top", 0);
+                    searchAppliedContainer.css("position", "sticky");
+                } else { 
+                    // searchAppliedContainer.css("top", 0);
+                    searchAppliedContainer.css("position", "static");
                     refinementBar.css("top", stickySearchOuterHeight);
                 }
             } else {
