@@ -1475,7 +1475,7 @@ module.exports = function () {
             $(".after-qualified-text-color-text").addClass('d-none');
             $(".after-qualified-text-color-shipping").removeClass('d-none');
         }
-        $(".remaining_value").text(remainingAmount);
+        $(".remaining_value").text(remainingAmount.toLocaleString());
         if (totalPrice < freeShippingThreshold) {
             $(".remaining_amount").show();
         }

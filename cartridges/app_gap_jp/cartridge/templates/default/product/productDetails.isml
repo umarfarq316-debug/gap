@@ -6,7 +6,8 @@
 
     <isscript>
         var assets = require("*/cartridge/scripts/assets");
-        var brandID = brandHelper.getActiveBrandId();
+        var brand_Helper = require("*/cartridge/scripts/helpers/brand");
+        var brandID = brand_Helper.getActiveBrandId();
         assets.addJs("/js/productDetail.js");
         assets.addCss("/css/product/pdp-" + brandID + ".css");
 

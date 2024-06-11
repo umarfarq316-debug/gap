@@ -6719,6 +6719,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="tmsCookieDomain">
+                <display-name xml:lang="x-default">TMS Cookie Domain</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>gap.co.jp</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableVertexTax">
                 <display-name xml:lang="x-default">Enable Vertex Tax</display-name>
                 <description xml:lang="x-default">Enable tax calculation using Gap Vertex Service</description>
@@ -7905,24 +7912,6 @@
                     }
                 </default-value>
             </attribute-definition>
-             <attribute-definition attribute-id="search_redirect_key">
-                <display-name xml:lang="x-default">Search Redirect Key</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>
-                    {
-                        "採用": {
-                            "gap": true,
-                            "br": false
-                        },
-                        "お問い合わせ": {
-                            "gap": false,
-                            "br": true
-                        }
-                    }
-                </default-value>
-            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -7977,7 +7966,6 @@
                 <attribute attribute-id="collabCategoryIds"/>
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
-                <attribute attribute-id="search_redirect_key"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -8158,6 +8146,7 @@
                 <attribute attribute-id="enableThreatMatrix"/>
                 <attribute attribute-id="threatMatrixOrgId"/>
                 <attribute attribute-id="onlineMertixPrefix"/>
+                <attribute attribute-id="tmsCookieDomain"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
