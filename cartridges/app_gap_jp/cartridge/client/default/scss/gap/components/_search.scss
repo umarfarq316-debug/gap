@@ -341,9 +341,12 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 
 .prod-details div {
-    color: #404040 !important;
+    color: #404040;
 }
 
 .added-prod-details .prod-price .sale-text {
+    color: #404040;
+}
+.modal-open .add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .label, .prod-color, .prod-size, .prod-quantity, .sale-text {
     color: #404040;
 }
