@@ -794,7 +794,7 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
         $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
         $(".qualified-text").show();
     }
-    $(".remaining_value").text(remainingAmount);
+    $(".remaining_value").text(remainingAmount.toLocaleString());
     if (totalPrice < freeShippingThreshold) {
         $(".remaining_amount").show();
     }
@@ -1035,7 +1035,7 @@ module.exports = {
                                     var shippingCost = 0;
                                     var freeShippingThreshold = data.freeShippingThreshold;
                                     var totalPrice = data.merchandizeTotalPrice;
-                                    $(".free_shipping_value_popup").empty().append($(".freeShippingAmount").text()); 
+                                    $(".free_shipping_value_popup").text(data.freeShippingAmount); 
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
                                 }
                                 

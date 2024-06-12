@@ -321,3 +321,32 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     max-height: 5px;
     min-height: 5px;
 }
+
+.add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .prod-name, .remaining_amount_color {
+    color: #2b2b2b;
+}
+
+.shipping-text-color {
+    color: #404040 !important;
+}
+
+.add-to-cart-modal-container .modal-dialog .modal-body .add-to-cart-modal-carousel .product-carousel .carousel-title .title, .add-to-cart-modal-container .modal-dialog .modal-bottom .totals, .qualified-text, .grandtotaltext {
+    color: #2b2b2b !important;
+}
+
+.add-to-cart-modal-container .modal-dialog .modal-bottom .continue-shopping {
+    @include media-breakpoint-down(sm) {
+        padding: 12px 0px !important;
+    }
+}
+
+.prod-details div {
+    color: #404040;
+}
+
+.added-prod-details .prod-price .sale-text {
+    color: #404040;
+}
+.modal-open .add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .label, .prod-color, .prod-size, .prod-quantity, .sale-text {
+    color: #404040;
+}

@@ -269,12 +269,12 @@ base.search = function (req, res) {
     var maxSlots = 4;
     var productSearch;
     var reportingURLs;
-
-    var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;
-    var actionUrl = res.viewData.action;
+    var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;    
     if (searchRedirect) {
         return { searchRedirect: searchRedirect.getLocation() };
     }
+    
+    var actionUrl = res.viewData.action; 
 
     if (actionUrl == "Search-Show") {
         apiProductSearch = setupSortingRule(apiProductSearch, req.querystring, req.httpParameterMap);

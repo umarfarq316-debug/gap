@@ -19,7 +19,7 @@
             <div class="modal fade" id="addToCartSuccess" tabindex="-1" aria-labelledby="addToCartSuccessModal" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
-                        <div class="modal-header m-0 p-3">
+                        <div class="modal-header m-0 p-2">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
                                 <isprint value="${Resource.msg('addtocart.popup.tile', 'product', null)}" encoding="off" />
@@ -149,20 +149,22 @@
                                 </div>
                                 <div class="col-6 bottom-buttons">
                                     <div class="text-right">
-                                        <p class="text-right grand-total ">  <span class="prod-prodGrandTotal"></span></p>
+                                        <p class="text-right grand-total mb-0 grandtotaltext"> <isprint value="${Resource.msg('label.total.payment.tax.includedpricetext','cart',null)}" encoding="off" /> <span class="prod-quantityTotal"></span>点<span class="prod-prodGrandTotal" style="word-spacing: -3px;"></span>
+                                            <p class="mb-0 pricetextdata"><isprint value="${Resource.msg('label.total.payment.tax.includedtext','cart',null)}" encoding="off" /></p>
+                                        </p>
                                     </div>
                                 </div>
 
                             </div>
                             <div class="row button-row">
-                                <div class="col-md-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons">
                                     <a class="continue-shopping " href="" data-bs-dismiss="modal">
                                         <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
-                                <div class="col-md-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons">
                                     <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
+                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
                             </div>
