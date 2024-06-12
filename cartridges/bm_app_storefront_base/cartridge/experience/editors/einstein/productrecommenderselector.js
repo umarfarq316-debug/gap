@@ -12,5 +12,5 @@ var Site = require('dw/system/Site');
 module.exports.init = function (editor) {
     editor.configuration.put('clientid', request.httpHeaders.get('x-dw-client-id')); // eslint-disable-line no-undef
     editor.configuration.put('siteid', Site.getCurrent().ID);
-    editor.configuration.put('typefilter', ['product-to-product']);
+    editor.configuration.put('typefilter', ['product-to-product','recently-viewed','products-in-all-categories','products-in-a-category']);
 };
