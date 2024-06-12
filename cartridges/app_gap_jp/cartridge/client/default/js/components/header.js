@@ -56,6 +56,7 @@ module.exports = function () {
     require("./promoCountDown").initialize();
 
     var lastScrollTop = 0;
+    var IsMobile = windowWidth < breakpointSize;
 
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
@@ -63,13 +64,23 @@ module.exports = function () {
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
         if ($("header.br").length) {
             stickyPosition = $("header").height();
-        }
-        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-            $("header").addClass("fixed");
+        } 
+        if (IsMobile && $('.page[data-action="Search-Show"]').length > 0) {
+            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         } else {
-            $("header").removeClass("fixed");
-            $("header").css("height", "auto");
+            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         }
+        
         
         lastScrollTop = position;
     });
