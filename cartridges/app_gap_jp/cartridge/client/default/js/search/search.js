@@ -407,9 +407,9 @@ function updateTileData(response, self) {
 
         if (response.product.price.promotionPriceAvailable) {
             if ($nowLabel.length) {
-                $nowLabel.text("Now");
+                $nowLabel.text("今なら");
             } else {
-                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">Now</span>");
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">今なら</span>");
             }
         } else {
             $nowLabel.text("");
@@ -432,17 +432,17 @@ function updateTileData(response, self) {
                     var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
                     $priceBlock.append($listPriceDiv);
                 }
-
-                if (response.product.price.markdownPriceAvailable) {
-                    if ($saleText.length) {
-                        $saleText.text("Sale");
-                    } else {
-                        $priceBlock.append("<span class=\"sale-text\">Sale</span>");
-                    }
+            }    
+            if (response.product.price.markdownPriceAvailable) {
+                if ($saleText.length) {
+                    $saleText.text("セール");
                 } else {
-                    $saleText.text("");
+                    $priceBlock.append("<span class=\"sale-text\">セール</span>");
                 }
+            } else {
+                $saleText.text("");
             }
+        
         }
     }
     var marketingFlags = "";
