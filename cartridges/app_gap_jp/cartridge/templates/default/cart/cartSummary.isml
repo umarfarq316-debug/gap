@@ -46,7 +46,7 @@
                         </div>
                         <div class="shipping-main after-qualified-text-color-shipping">
                             <p class="shipping-text">
-                                <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="free_shipping_value">${StringUtils.formatInteger(freeShippingAmount)}</span><isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
+                                <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="free_shipping_value">${freeShippingAmount ? StringUtils.formatInteger(freeShippingAmount) : ''}</span><isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
                             </p>
                             <div class="qualified-text qualifiestextclass" style="width: auto;">
                                 <div class="remaining_amount">
