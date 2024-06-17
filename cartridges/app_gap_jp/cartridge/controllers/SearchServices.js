@@ -50,6 +50,16 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
         if (productSuggestions.available || categorySuggestions.available || popularSuggestions.available) {
+
+            const regex = new RegExp(`(${searchTerms.toLowerCase()})`, 'gi');
+            categorySuggestions.categories.forEach(category => {
+                category.name = category.name.replace(regex, '<b>$1</b>');
+            });
+    
+            popularSuggestions.phrases.forEach(popular => {
+                popular.value = popular.value.replace(regex, '<b>$1</b>');
+            });
+            
             res.render("search/suggestions", {
                 suggestions: {
                     product: productSuggestions,

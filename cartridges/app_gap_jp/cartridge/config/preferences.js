@@ -19,7 +19,7 @@ module.exports = {
     maxSuggestions: 5,
     maxProductSuggestions: 7,
     maxProductSuggestionsForDesktop: 6,
-    maxProductSuggestionsForMobile: 4,
+    maxProductSuggestionsForMobile: 6,
     // size refinements attribute Ids
     gapTechSizeIDsAttrID: preferenceHelper.getValue("gapTechSizeRefinementIDsAttributeID"),
     gapTechSizeValuesAttrID: preferenceHelper.getValue("gapTechSizeRefinementValuesAttributeID"),
