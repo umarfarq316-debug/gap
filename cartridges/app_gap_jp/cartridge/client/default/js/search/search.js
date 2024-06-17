@@ -828,11 +828,11 @@ $(document).ready(function () {
         var lastScrollTopSearch = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
-            var searchResultsTopContainer = $(".search-results-top");
+            var searchResultsTopContainer = $(".search-refinements-with-results");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-    
-            if (position > searchResultsTopContainer.offset().top) {
+            var topValue = searchResultsTopContainer.offset().top + 350;
+            if (position > topValue) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
                 searchAppliedContainer.addClass("py-lg-1");
@@ -841,8 +841,7 @@ $(document).ready(function () {
                     searchAppliedContainer.css("top", navBarOuterHeight);
                     refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.css("position", "sticky");
-                } else { 
-                    // searchAppliedContainer.css("top", 0);
+                } else {
                     searchAppliedContainer.css("position", "static");
                     refinementBar.css("top", stickySearchOuterHeight);
                 }
