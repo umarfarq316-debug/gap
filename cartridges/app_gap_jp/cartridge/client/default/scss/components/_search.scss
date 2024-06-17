@@ -1068,3 +1068,56 @@
 .category-noresult {
     padding: 24px;
 }
+ 
+.plp-sticky-search {
+    display: none !important;
+}
+.page[data-action="Search-Show"] {
+    @include media-breakpoint-down(md) {
+        header {
+            &.fixed {
+                .navbar-header {
+                    .wishlist-link , .header-logo {
+                        display: none;
+                    }
+                    .header-links-left, .header-links-right {
+                        width: 6rem;
+                    }
+                    .plp-sticky-search {
+                        display: block !important;
+                        -webkit-box-ordinal-group: 3;
+                        -ms-flex-order: 2;
+                        order: 2;
+                        width: 31rem;
+                        position: relative;
+                        background: #f6f7f8;
+                        margin: 7px 0; 
+                        .sitewide-1ruccov-getStyledKeywordElementLi {
+                            color: $black !important;
+                            padding-top: 8px;
+                        }
+                    }  
+                    .header-links-right {
+                        .search {
+                            .search-link {
+                                .icon {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                    .mobile-menu-search .icon {
+                        margin-top: 8px;
+                    }
+                    .pausandplay {
+                        top: 7px
+                    }
+                }
+            }
+        }
+    }
+}
+
+.modal.show span.svg-icon.icon.svg-wrapper.svg-icon-search {
+    display: block !important;
+}
