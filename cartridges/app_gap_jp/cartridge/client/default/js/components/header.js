@@ -218,7 +218,15 @@ module.exports = function () {
             dataType: 'json',
             success: function (response) {
                 console.log('Value sent successfully:', response);
-                // Handle success response from server
+                // $('.item[data-value="' + responseValue + '"]').remove();
+                var queryString = response.queryString;
+                var params = new URLSearchParams(queryString);
+                var deleteKeyword = params.get('deleteKeyword');
+
+                // Find and remove the .item <li> element that contains the text matching deleteKeyword
+                $('.history-list li').filter(function () {
+                    return $(this).text().trim().includes(deleteKeyword);
+                }).remove();
             },
             error: function (xhr, status, error) {
                 console.error('Error sending value:', status, error);
