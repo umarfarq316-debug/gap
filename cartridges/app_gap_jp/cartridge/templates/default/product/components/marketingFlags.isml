@@ -8,7 +8,7 @@
                 <isprint value="${flag.value}" encoding="on" />
             </span>
         <iselse>
-            <span class="marketing-flag flag-no-borders" style="color: ${flag.color};">
+            <span class="marketing-flag" style="color: ${flag.color};">
                 <isprint value="${flag.value}" encoding="on" />
             </span>
         </isif>
