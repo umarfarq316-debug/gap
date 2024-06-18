@@ -19,6 +19,18 @@
                     </ul>
                 </div>
         </isif>
+        <iscomment> Show view all CTA if products are more than 6 and 4 for mobile </iscomment>
+        <div class="view-all-search-results ${pdict.suggestions.product.showCTA}">
+            <isif condition="${brandHelper.isGAPBrand()}">
+                <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.more', 'search', null)}">
+                    <isprint value="${Resource.msg('label.view.more', 'search', null)}" />
+                </a>
+            <iselse>
+                <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.more', 'search', null)}">
+                    <isprint value="${Resource.msg('label.view.more', 'search', null)}" />
+                </a>
+            </isif>
+        </div>
     </div>
 
     <div class="search-results" role="listbox" id="search-results">
@@ -73,15 +85,4 @@
      </div>
 </div>
 
-<iscomment> Show view all CTA if products are more than 6 and 4 for mobile </iscomment>
-<div class="view-all-search-results ${pdict.suggestions.product.showCTA}">
-    <isif condition="${brandHelper.isGAPBrand()}">
-        <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.more', 'search', null)}">
-            <isprint value="${Resource.msg('label.view.more', 'search', null)}" />
-        </a>
-    <iselse>
-        <a href="${pdict.suggestions.searchTermsUrl}" title="${Resource.msg('label.view.more', 'search', null)}">
-            <isprint value="${Resource.msg('label.view.more', 'search', null)}" />
-        </a>
-    </isif>
-</div>
+
