@@ -109,18 +109,9 @@
     }
 
     .view-all-search-results {
-        margin-bottom: rem-calc(50);
+        margin-bottom: rem-calc(15);
         margin-top: rem-calc(15);
-        margin-left: 20%;
-
-        @include media-breakpoint-down(lg) {
-            margin-left: 12%;
-        }
-
-        @include media-breakpoint-between(sm, lg) {
-            margin-left: 0;
-            text-align: center;
-        }
+        text-align: center;
 
         a {
             color: $nero;
@@ -130,6 +121,7 @@
             letter-spacing: rem-calc(1);
             text-transform: uppercase;
             text-decoration: none;
+            display: inline-block;
             &:hover {
                 background-color: $nero;
                 color: $white;
@@ -147,7 +139,7 @@
     top: rem-calc(16);
     z-index: 3;
     @include media-breakpoint-up(lg) {
-        padding: 16px 32px;
+        padding: 16px 32px 32px;
     }
 
     @include media-breakpoint-down(lg) {
@@ -213,6 +205,7 @@
             font-style: normal;
             font-weight: 400;
             line-height: 20px; 
+            color: $tundora;
         }
     }
     .sec-content {
@@ -249,13 +242,15 @@
                 font-weight: 400;
                 line-height: 24px;
                 text-decoration: none;    
-                display: block;                  
+                display: block;    
+                color: $nero;              
             }
         }
     }
 
     .history-list {
         li {
+            color: $nero;
             font-size: 16px;
             font-style: normal;
             font-weight: 400;
@@ -268,21 +263,23 @@
                 right: 0;
                 font-size: 28px;
                 font-weight: normal;
-                color: #666666;
+                color: $tundora;
                 top: 2px;
                 cursor: pointer;
             }
         }
     }
+    .feature-section , .store-section {
+        border-bottom: 1px solid $bright-gray;
+    }
 
     .feature-header {
         padding: 32px 8px 16px 8px;
-        font-family: "Helvetica Neue";
         font-size: 16px;
         font-style: normal;
         font-weight: 400;
         line-height: 24px;
-        color: $black;
+        color: $nero;
         span {
             border-bottom: 1px solid $black;
         }
