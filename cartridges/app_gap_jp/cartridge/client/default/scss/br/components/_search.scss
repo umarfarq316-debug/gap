@@ -991,3 +991,26 @@ header {
 .add-to-cart-modal-container .modal-dialog .modal-body .add-to-cart-modal-carousel .recommendations .slick-slide .tile-body .pdp-link a {
     color: black;
 }
+
+.page[data-action="Search-Show"] {
+    @include media-breakpoint-down(md) {
+        header {
+            &.fixed {
+                .plp-sticky-search {
+                    width: 29rem !important;
+                    background: transparent !important;
+                    border-bottom: 1px solid white !important;
+                }
+                .navbar-header .plp-sticky-search .sitewide-1ruccov-getStyledKeywordElementLi {
+                    color: $white !important;
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 399px) {
+    .page[data-action=Search-Show] header.fixed .navbar-header .plp-sticky-search {
+        width: 24rem !important;
+    }
+}
