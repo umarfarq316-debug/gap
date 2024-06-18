@@ -936,8 +936,8 @@
         position: absolute;
         top: -305px;
         animation: 18s linear 0s infinite normal none running animation-1t58fct;
-        padding-left: 3px;
         font-size: inherit;
+        left: 24px
     }
     .sitewide-546l7a {
         visibility: hidden;
@@ -949,7 +949,7 @@
     .sitewide-1ruccov-getStyledKeywordElementLi {
         box-sizing: border-box;
         height: 61px;
-        color: rgb(0, 0, 0);
+        color: #2b2b2b;
         padding-top: 15px;
         overflow: hidden;
         white-space: nowrap;
@@ -1088,15 +1088,20 @@
                         -webkit-box-ordinal-group: 3;
                         -ms-flex-order: 2;
                         order: 2;
-                        width: 31rem;
+                        width: 30rem;
                         position: relative;
                         background: #f6f7f8;
-                        margin: 7px 0; 
+                        padding: 8px 0; 
                         .sitewide-1ruccov-getStyledKeywordElementLi {
                             color: $black !important;
-                            padding-top: 8px;
+                            padding-top: 10px;
+                            font-family: $font-lynstone;
+                            font-size: 12px;
+                            font-style: normal;
+                            font-weight: 400;
                         }
-                    }  
+                    }
+                    
                     .header-links-right {
                         .search {
                             .search-link {
@@ -1110,7 +1115,7 @@
                         margin-top: 8px;
                     }
                     .pausandplay {
-                        top: 7px
+                        top: 16px
                     }
                 }
             }
@@ -1120,4 +1125,10 @@
 
 .modal.show span.svg-icon.icon.svg-wrapper.svg-icon-search {
     display: block !important;
+}
+
+@media only screen and (max-width: 399px) {
+    .page[data-action=Search-Show] header.fixed .navbar-header .plp-sticky-search {
+        width: 26rem;
+    }
 }
