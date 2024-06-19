@@ -41,6 +41,21 @@
     }
 }
 
+.navbar-header {
+    .search-link {
+        @include media-breakpoint-down(lg) {
+            .close-btn-wrap {
+                text-align: center;
+                padding-left: 8px;
+                padding-right: 5px;
+                .close-text {
+                    font-size: 9px;
+                }
+            }
+        }
+    }
+}
+
 .suggestions-wrapper,
 .suggestions-wrapper-static {
     position: absolute;
@@ -295,7 +310,7 @@
     .search-link {
         .modal-dialog {
             .modal-body-search {
-                padding: rem-calc(16);
+                padding: rem-calc(10);
             }
             
             .backspace-icon {

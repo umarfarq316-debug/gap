@@ -768,7 +768,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
             }
             .modal-body-search {
+                
                 @include media-breakpoint-down(lg) { 
+                    background-color: $light-gray;
                     padding: rem-calc(6);
                 }
             }
@@ -792,6 +794,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     border: 0;
                     background-image: none;
                     outline: 0;
+                    margin-left: 10px;
                 }
             }
 
@@ -819,7 +822,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 @include media-breakpoint-down(lg) {
                     position: absolute;
                     top: rem-calc(16);
-                    left: rem-calc(12);
+                    left: rem-calc(25);
                 }
             }
 
