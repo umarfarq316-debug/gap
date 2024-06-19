@@ -14,3 +14,4 @@ module.exports.init = function (editor) {
     editor.configuration.put('siteid', Site.getCurrent().ID);
     editor.configuration.put('typefilter', ['product-to-product', 'recently-viewed','products-in-all-categories','products-in-a-category']);
 };
+
