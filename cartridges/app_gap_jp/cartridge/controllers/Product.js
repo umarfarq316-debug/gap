@@ -31,6 +31,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isComingFromPLP = false;
     var cid = req.querystring.cid;
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+
 
     if (cid !== undefined) {
         isComingFromPLP = true;
@@ -62,6 +64,7 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
                 canonicalUrl: showProductPageHelperResult.canonicalUrl,
                 schemaData: showProductPageHelperResult.schemaData,
                 isComingFromPLP: isComingFromPLP,
+                isGAPBrand:isGAPBrand,
                 cid: cid
             });
         }
@@ -124,14 +127,7 @@ server.append("Show", function (req, res, next) {
     viewData.tzaAttributes = tzaAttributes;
 
     // Logs the data if the product doesn't have pricebook OR any images to display.
-    if (viewData.product.raw.isMaster() === false) {
-        var chkProductPrice = viewData.product.raw.masterProduct.getVariants().iterator();
-        while (chkProductPrice.hasNext()) {
-            var variant = chkProductPrice.next();
-            if (variant.getPriceModel().getPriceInfo() === null) {
-                Logger.error("Pricebook is not available for : " + variant);
-            }
-        }
+    if (viewData.product && viewData.product.raw && viewData.product.raw.isMaster() === false) {
         var chkProductImg = productHelper.getAllImages(viewData.product.raw, "hi-res").size();
         var alternateImages = productHelper.getCustomAttribute(viewData.product.raw.getMasterProduct(), "gapIncAlternateImages");
         if (chkProductImg === 0 && !alternateImages) {
@@ -149,6 +145,7 @@ server.append("ShowQuickView", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isBrProduct = false;
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var customer = req.currentCustomer.raw; 
     var viewData = res.getViewData();
     if (viewData.product.brand == Resource.msg("global.brand.bananarepublic", "common", null)) {
@@ -172,6 +169,7 @@ server.append("ShowQuickView", function (req, res, next) {
     viewData.isBrProduct = isBrProduct;
     viewData.customer = customer;
     viewData.cid = req.querystring.cgid || "";
+    viewData.isGAPBrand = isGAPBrand;
     res.setViewData(viewData);
     var whishListUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
     var prodUrl = whishListUrl;
@@ -194,6 +192,7 @@ server.append("Variation", function (req, res, next) {
     var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var carouselObjects = productHelper.getCarouselObject(req);
+    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     var viewData = res.getViewData();
     var wishListProdUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
@@ -212,17 +211,18 @@ server.append("Variation", function (req, res, next) {
         });
     }
 
-    var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags } };
+    var marketingFlagsContext = { product: { marketingFlags: viewData.product.marketingFlags}, isGAPBrand: isGAPBrand};
     var marketingFlagsTemplate = "product/components/marketingFlags";
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
     //Purchase Limit
+    var apiProduct = ProductMgr.getProduct(viewData.product.id);
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     viewData.isPLEnabled = isPLEnabled;
     if (viewData.product.productType === "master") {
         viewData.pdpQuantity = (isPLEnabled && !empty(viewData.product.attributes.productPageMaxQuantity)) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
     } else if (viewData.product.productType === "variant" || viewData.product.productType === "variationGroup") {
-        var prd = ProductMgr.getProduct(viewData.product.id);
+        var prd = apiProduct;
         var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
         viewData.pdpQuantity = (isPLEnabled && !empty(masterProduct.attributes.productPageMaxQuantity)) ? masterProduct.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
     }
@@ -231,7 +231,10 @@ server.append("Variation", function (req, res, next) {
         marketingFlagsContext,
         marketingFlagsTemplate
     );
-
+    if (apiProduct.variant && apiProduct.getPriceModel() && !apiProduct.getPriceModel().getPriceInfo()) {
+        Logger.error("Pricebook is not available for : " + apiProduct);
+    }
+    
     res.setViewData(viewData);
 
     return next();

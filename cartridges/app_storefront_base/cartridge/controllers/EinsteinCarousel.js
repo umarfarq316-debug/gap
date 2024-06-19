@@ -41,7 +41,6 @@ server.get('Load', function (req) {
                 return;
             }
             model.apiProduct = product;
-
             model.product = newFactory.get({ pid: component.model.id, pview: 'tile' });
             model.urls = {
                 product: URLUtils.url('Product-Show', 'pid', component.model.id).relative().toString()

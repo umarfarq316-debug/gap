@@ -1,5 +1,7 @@
-<isloop items="${pdict.totals.orderPromotions}" var="discount" status="loopstatus">
-    <p class="mb-0">
-        <isprint value="${discount.callOutMsg}" />
-    </p>
-</isloop>
+<isif condition="${!empty(pdict.totals) && pdict.totals.orderPromotions}">
+    <isloop items="${pdict.totals.orderPromotions}" var="discount" status="loopstatus">
+        <p class="mb-0">
+            <isprint value="${discount.callOutMsg}" />
+        </p>
+    </isloop>
+</isif>

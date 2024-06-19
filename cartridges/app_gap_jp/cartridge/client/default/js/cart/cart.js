@@ -1467,11 +1467,15 @@ module.exports = function () {
         if (sliderBarWidth > 100) {
             $(".slider-bar").css("width", "100%");
             $(".qualified-text").hide();
+            $(".after-qualified-text-color-text").removeClass('d-none');
+            $(".after-qualified-text-color-shipping").addClass('d-none');
         } else {
             $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
             $(".qualified-text").show();
+            $(".after-qualified-text-color-text").addClass('d-none');
+            $(".after-qualified-text-color-shipping").removeClass('d-none');
         }
-        $(".remaining_value").text(remainingAmount);
+        $(".remaining_value").text(remainingAmount.toLocaleString());
         if (totalPrice < freeShippingThreshold) {
             $(".remaining_amount").show();
         }

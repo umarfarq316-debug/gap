@@ -393,6 +393,76 @@ function removeEmptySizeFilters() {
     });
 }
 
+// update tile pricing and marketing flag according to changes in color variation 
+function updateTileData(response, self) {
+    if (response.product && response.product.price) {
+        var salesPrice = response.product.price.sales;
+        var listPrice = response.product.price.list;
+        var $productTile = $(self).closest(".product-tile");
+        var $priceBlock = $productTile.find(".price-block");
+        var $priceValue = $priceBlock.find("span.price-value");
+        var $listValue = $priceBlock.find("span.value");
+        var $nowLabel = $priceBlock.find(".now-label");
+        var $saleText = $priceBlock.find(".sale-text");
+
+        if (response.product.price.promotionPriceAvailable) {
+            if ($nowLabel.length) {
+                $nowLabel.text("今なら");
+            } else {
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">今なら</span>");
+            }
+        } else {
+            $nowLabel.text("");
+        }
+
+        if (!listPrice) {
+            $listValue.addClass("d-none");
+            if (salesPrice) {
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red").parent().removeClass("text-color-red");
+            }
+            $saleText.text("");
+        } else {
+            if (salesPrice) {
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).addClass("text-color-red");
+            }
+            if (response.EnableWasPriceMarkdown) {
+                if ($listValue.length) {
+                    $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
+                } else {
+                    var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
+                    $priceBlock.append($listPriceDiv);
+                }
+            }    
+            if (response.product.price.markdownPriceAvailable) {
+                if ($saleText.length) {
+                    $saleText.text("セール");
+                } else {
+                    $priceBlock.append("<span class=\"sale-text\">セール</span>");
+                }
+            } else {
+                $saleText.text("");
+            }
+        
+        }
+    }
+    var marketingFlags = "";
+    if (Array.isArray(response.product.marketingFlags)) {
+        $.each(response.product.marketingFlags.slice(0, 3), function (index, flag) {
+            var flagHTML = "<span class='marketing-flag";
+            if (!response.isGAPBrand) {
+                flagHTML += " flag-no-borders";
+            }
+            flagHTML += "' style='color: " + flag.color + ";";
+            if (response.isGAPBrand && flag.borderColor != "transparent" && flag.borderColor != "none") {
+                flagHTML += " border: 1px solid " + flag.borderColor + ";";
+            }
+            flagHTML += "'>" + flag.value + "</span><br>";
+            marketingFlags=marketingFlags+flagHTML;
+        });
+    }
+    $(self).closest(".product-tile").find(".marketing-flags").html(marketingFlags);
+}
+
 $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     e.stopPropagation();
     e.stopImmediatePropagation();
@@ -401,6 +471,7 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     var newpdpurl = $(this).attr("href");
     var pdplink = $(this).attr("href");
     var quickViewUrl = $(this).data("quickviewurl");
+    var tileShowUrl = $(this).data("tileshowurl");
     $(this).parents(".swatches").find("a").removeClass("selected-color");
     $(this).closest(".product-tile").find(".image-container a .tile-image").attr("src", newImage);
     // $(this).closest(".product-tile").find(".image-container img").attr("data-srcset", newImage);
@@ -408,6 +479,19 @@ $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
     $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
     $(this).addClass("selected-color");
+    if ($(this).data("enabledynamicmarketingflag")) {
+        var self = this;
+        $.ajax({
+            url: tileShowUrl,
+            dataType: "json",
+            method: "GET",
+            success: function (response) {
+                updateTileData(response, self);
+            },
+            error: function () {
+            }
+        });
+    }
 });
 Object.assign(search, {
     initPage: function () {
@@ -494,7 +578,7 @@ Object.assign(search, {
             $(".refinement-bar").closest(".tab-pane.active").siblings().attr("aria-hidden", true);
             $(".refinement-bar").closest(".container.search-results").siblings().attr("aria-hidden", true);
             $(".refinement-bar .close").focus();
-            if($(window).width() >= 991) {
+            if ($(window).width() >= 991) {
                 $("body").addClass("no-scroll");
             }
         });
@@ -519,13 +603,21 @@ Object.assign(search, {
             })
             // Handle checkbox and radio refinement selection
             .on("change", '.refinements [type="checkbox"], .refinements [type="radio"]', function (e) {
-                $('html, body').animate({scrollTop: 80}, 800);
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
                 $('body').removeClass('no-scroll');
                 return updateProductGrids($(this), e, IsMobile, false);
             })
             // Handle price refinement selection
             .on("change", '.refinements [type="range"]', function (e) {
-                $('html, body').animate({scrollTop: 80}, 800);
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
                 $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
@@ -533,7 +625,15 @@ Object.assign(search, {
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
                 $("body").removeClass("no-scroll");
-                $('html, body').animate({scrollTop: 80}, 800);
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
+                if ($(window).width() > 767 && $('.apply-filter-button').hasClass('br-closebtn')) {
+                    var targetPosition = $(".heghtWidth").offset().top;
+                    $('html, body').scrollTop(targetPosition += 2);
+                }
                 if ($(this).data("href")) {
                     return updateProductGrids($(this), e, false, true);
                 }
@@ -713,15 +813,13 @@ $(document).ready(function () {
                 searchAppliedContainer.addClass("sticky");
                 if (position < lastScrollTopSearchBr) {
                     searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
+                    searchAppliedContainer.css("position", "sticky");
                 } else {
-                    if (IsMobile) {
-                        searchAppliedContainer.css("top", "0");
-                    } else {
-                        searchAppliedContainer.css("top", "8px");
-                    }
+                    searchAppliedContainer.css("top", "0");
+                    searchAppliedContainer.css("position", "static");
                 }
             } else {
-                searchAppliedContainer.removeClass("sticky").css("top", "8px");
+                searchAppliedContainer.removeClass("sticky").css("top", "0");
             }
 
             lastScrollTopSearchBr = position;
@@ -730,11 +828,11 @@ $(document).ready(function () {
         var lastScrollTopSearch = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
-            var searchResultsTopContainer = $(".search-results-top");
+            var searchResultsTopContainer = $(".search-refinements-with-results");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-    
-            if (position > searchResultsTopContainer.offset().top) {
+            var topValue = searchResultsTopContainer.offset().top + 350;
+            if (position > topValue) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
                 searchAppliedContainer.addClass("py-lg-1");
@@ -742,8 +840,9 @@ $(document).ready(function () {
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
                     refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    searchAppliedContainer.css("position", "sticky");
                 } else {
-                    searchAppliedContainer.css("top", 0);
+                    searchAppliedContainer.css("position", "static");
                     refinementBar.css("top", stickySearchOuterHeight);
                 }
             } else {

@@ -128,6 +128,14 @@ function updateOrderProductSummaryInformation(order, options, currentStage) { //
         $shippingSummary.html(tmpl.html());
         $productSummary.append($shippingSummary);
     });
+
+    if (currentStage && currentStage == "payment") {
+        $(".order-summary-header").addClass("d-none");
+        $(".order-review-actions").removeClass("d-none");
+    } else {
+        $(".order-review-actions").addClass("d-none");
+        $(".order-summary-header").removeClass("d-none");
+    }
     
     $('.product-summary-block').html($productSummary.html());
 
@@ -139,6 +147,40 @@ function updateOrderProductSummaryInformation(order, options, currentStage) { //
         }
     });
 }
+
+$(document).ready (function () {
+    $(window).on('scroll', function () {
+        showConfirmation();
+    });
+
+    function showConfirmation() {
+        var orderReviewStep0nConfirm =   $(".payment-summary.order-review-step");
+        var button = $('.next-step-button-payment');
+        var hiddenDiv = $('.order-review-actions');
+
+        // Check if the button is in the viewable area of the screen
+        if (orderReviewStep0nConfirm.is(":visible")) {
+            if (isElementVisible(button)) {
+                hiddenDiv.addClass("d-none");
+            } else {
+                hiddenDiv.removeClass("d-none");
+            }
+        } else {
+            hiddenDiv.addClass("d-none");
+        }
+    }
+
+    showConfirmation();
+
+    // Function to check if an element is in the viewable area of the screen
+    function isElementVisible(element) {
+        var viewportTop = $(window).scrollTop();
+        var viewportBottom = viewportTop + $(window).height();
+        var elementTop = element.offset().top;
+        var elementBottom = elementTop + element.height();
+        return elementBottom > viewportTop && elementTop < viewportBottom;
+    }
+});
 
 module.exports = {
     updateTotals: updateTotals,

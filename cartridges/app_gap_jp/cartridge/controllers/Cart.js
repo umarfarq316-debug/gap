@@ -333,7 +333,6 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     if (salePrice < listPrice) {
         prodListPrce = formatListPrice;
     } 
-
     var viewData = res.getViewData();
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     viewData.tealiumProduct = tealiumProduct;
@@ -346,7 +345,6 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     viewData.prodListPrice = prodListPrce ? prodListPrce : "";
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;
-    res.setViewData(viewData);
 
     var URLUtils = require("dw/web/URLUtils");
     var Transaction = require("dw/system/Transaction");
@@ -366,6 +364,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     var result = {};
     var pidsObj;
     var cid= req.querystring.cgid;
+    var StringUtils = require("dw/util/StringUtils"); 
 
     // Limit max product
     var storefrontpreferences = require("*/cartridge/config/preferences.js");
@@ -416,6 +415,19 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
             }
         });
     }
+
+    if (currentBasket) {
+        cartHelper.setShippingMethod();
+        if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
+            var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+            viewData.freeShippingThreshold = freeShippingAmount;
+            viewData.freeShippingAmount = StringUtils.formatInteger(freeShippingAmount);
+            viewData.balance_amount = StringUtils.formatInteger(freeShippingAmount - merchandizeTotalPrice);
+            viewData.merchandizeTotalPrice = merchandizeTotalPrice;
+        }
+    }
+    res.setViewData(viewData);
 
     var quantityTotal = ProductLineItemsModel.getTotalQuantity(currentBasket.productLineItems);
     var cartModel = new CartModel(currentBasket);

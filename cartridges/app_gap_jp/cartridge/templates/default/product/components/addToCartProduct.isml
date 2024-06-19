@@ -4,6 +4,9 @@
 <isset name="miniCart" value="${true}" scope="page" />
 <isset name="EnableWasPriceMarkdown" value="${pdict.EnableWasPriceMarkdown}" scope="page" />
 <isset name="enablePDPStickyCTA" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enablePDPStickyCTA")}" scope="page"/>
+<isset name="showFreeShippingInfoPopup" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("displayFreeShippingInfoForPopup")}" scope="page" />
+<isset name="freeShippingSliderIconInfo" value="${require("dw/content/ContentMgr").getContent('free-shipping-slider-icon-info')}" scope="page" />
+
 <div class="row cart-and-ipay">
     <div class="col-sm-12">
         <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
@@ -16,7 +19,7 @@
             <div class="modal fade" id="addToCartSuccess" tabindex="-1" aria-labelledby="addToCartSuccessModal" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
-                        <div class="modal-header m-0 p-3">
+                        <div class="modal-header m-0 p-2">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="24" />
                             <h5 class="modal-title" id="addToCartSuccessModal">
                                 <isprint value="${Resource.msg('addtocart.popup.tile', 'product', null)}" encoding="off" />
@@ -48,6 +51,59 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!---Free shipping countdown--->
+                                <isif condition="${empty(showFreeShippingInfoPopup) || (showFreeShippingInfoPopup && showFreeShippingInfoPopup.enabled)}">
+                                    <div class="shipping-indicator shippinghammers">
+                                        <div class="qualified-text text-center">
+                                            <span class="remaining_amount remaining_amount_color">
+                                                <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
+                                                    <isinlinesvg svg_src="icon-box" svg_width="24" />
+                                                </span>
+                                                <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup.text", "cart", null, )}"/>
+                                                <span class="balance_amount_color textbalance">
+                                                    <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" />
+                                                    <span class="balance_amount"></span>
+                                                </span>
+                                                <span class="textbalance">
+                                                    <isprint value="${Resource.msg("free.shipping.remaining.amount.cart.popup", "cart", null )}"/>
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div class="after-qualified-text after-qualified-text-color d-none">
+                                            <span class="svg-icon icon svg-wrapper svg-bg-icon-box svg-icon-text">
+                                                <isinlinesvg svg_src="icon-box" svg_width="24" />
+                                            </span>
+                                            <isprint value="${Resource.msg("free.shipping.after.reached.amount.cart.popup.text", "cart", null, )}"/>
+                                        </div>
+                                        <div class="free-shippping">
+                                            <div class="slider-info">
+                                                <div class="slider-img">
+                                                    <div class="shipping-info">
+                                                        <isif condition="${showFreeShippingInfoPopup && showFreeShippingInfoPopup.showSliderImage}">
+                                                            <div class="slider">
+                                                                <div class="slider-bar"></div>
+                                                            </div>
+                                                        </isif>
+                                                    </div>
+                                                </div>
+                                                <div class="shipping-main">
+                                                    <div class="shipping-text shipping-text-color">
+                                                        <isprint value="${Resource.msg("free.shipping.currency.cart.popup", "cart", null)}" /><span class="freeShippingAmount"></span><isprint value="${Resource.msg("free.shipping.title.cart.popup", "cart", null)}" encoding="on" />
+                                                        <span class="svg-icon icon svg-wrapper svg-icon-info-1 svgtext-pdp" aria-hidden="true">
+                                                            <isinlinesvg svg_src="icon-info-1" svg_width="16" />
+                                                            <div class="icon-hover-info">
+                                                            <isif condition="${freeShippingSliderIconInfo.custom.body}">
+                                                                <isprint value="${freeShippingSliderIconInfo.custom.body}" encoding="off" />
+                                                            </isif>
+                                                        </div>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr class="line-header-divider">
+                                </isif>
                                 <div class="add-to-cart-modal-carousel">
                                     <div class="recommend" id="modal-recomm">
                                         <isif condition="${brandHelper.isGAPBrand()}">
@@ -93,20 +149,22 @@
                                 </div>
                                 <div class="col-6 bottom-buttons">
                                     <div class="text-right">
-                                        <p class="text-right grand-total ">  <span class="prod-prodGrandTotal"></span></p>
+                                        <p class="text-right grand-total mb-0 grandtotaltext"> <isprint value="${Resource.msg('label.total.payment.tax.includedpricetext','cart',null)}" encoding="off" /> <span class="prod-quantityTotal"></span>点<span class="prod-prodGrandTotal" style="word-spacing: -3px;"></span>
+                                            <p class="mb-0 pricetextdata"><isprint value="${Resource.msg('label.total.payment.tax.includedtext','cart',null)}" encoding="off" /></p>
+                                        </p>
                                     </div>
                                 </div>
 
                             </div>
                             <div class="row button-row">
-                                <div class="col-md-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons">
                                     <a class="continue-shopping " href="" data-bs-dismiss="modal">
                                         <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
-                                <div class="col-md-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons">
                                     <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
-                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />(<span class="prod-quantityTotal"></span>)
+                                        <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
                             </div>

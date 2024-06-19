@@ -140,36 +140,44 @@ var address = require("../components/address");
 
             var scrollPos = $(window).scrollTop();
             var orderReviewStepTop = orderReviewStep.offset().top;
-            var orderReviewStep0nConfirmTop = orderReviewStep0nConfirm.offset().top;
+            // var orderReviewStep0nConfirmTop = orderReviewStep0nConfirm.offset().top;
             var orderReviewStepBottom = orderReviewStepTop + orderReviewStep.outerHeight();
-            var orderReviewStep0nConfirmBottom = orderReviewStep0nConfirmTop + orderReviewStep0nConfirm.outerHeight();
+            // var orderReviewStep0nConfirmBottom = orderReviewStep0nConfirmTop + orderReviewStep0nConfirm.outerHeight();
             var windowHeight = $(window).height();
-        
+
 
             if (orderReviewStep.is(":visible")) {
                 if (orderReviewStepBottom > scrollPos && orderReviewStepTop < scrollPos + windowHeight) {
-                    header.removeClass("sticky-order-summery-header"); 
-                    $(".simplified-header").removeClass("sticky-simplified-header");
+                    // header.removeClass("sticky-order-summery-header"); 
+                    // $(".simplified-header").removeClass("sticky-simplified-header");
                 } else {
-                   
-
                     header.addClass("sticky-order-summery-header"); 
                     $(".simplified-header").addClass("sticky-simplified-header");
                 }
             }
 
             if (orderReviewStep0nConfirm.is(":visible")) {
-                if (orderReviewStep0nConfirmBottom > scrollPos && orderReviewStep0nConfirmTop < scrollPos + windowHeight) {
-                    header.removeClass("sticky-order-summery-header"); 
-                    $(".simplified-header").removeClass("sticky-simplified-header");
-                } else {
-                    
-
-                    header.addClass("sticky-order-summery-header"); 
-                    $(".simplified-header").addClass("sticky-simplified-header");
-                }
+                 
+                header.hide();
+                $(".simplified-header").removeClass("sticky-simplified-header");
+            } else {
+                header.show();
+                header.addClass("sticky-order-summery-header"); 
+                $(".simplified-header").addClass("sticky-simplified-header");
             }
+            
         });
+
+        $(".checkout-container .edit-button").on ("click", function () {
+            header.show();
+            header.addClass("sticky-order-summery-header"); 
+            $(".simplified-header").addClass("sticky-simplified-header");
+        });
+
+        $(".sticky-place-order-btn").on ("click", function () {
+            $(".next-step-button-payment .btn.place-order").trigger("click");
+        });
+
 
         //
         // Local member methods of the Checkout plugin
@@ -499,12 +507,15 @@ var address = require("../components/address");
                 } else if (stage === "placeOrder") {
                     // disable the placeOrder button here
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
+                    
+                    $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
                         success: function (data) {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");
+                            $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
                             if (data.error) {
                                 if (data.cartError) {
                                     window.location.href = data.redirectUrl;
@@ -547,9 +558,11 @@ var address = require("../components/address");
                         error: function () {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", $(".next-step-button button"));
+                            $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
                         },
                         complete: function (data) {
-                            $("body").trigger("checkout:enableButton", ".next-step-button button");                                                      
+                            $("body").trigger("checkout:enableButton", ".next-step-button button");     
+                            $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");                                                 
                         }
                     });
                     return defer;

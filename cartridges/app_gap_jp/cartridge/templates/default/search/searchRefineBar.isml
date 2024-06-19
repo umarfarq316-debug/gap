@@ -117,7 +117,7 @@
                         <isinclude template="search/appliedFilterChips" />
                     </div>
                 </isif>
-                <button class="apply-filter-button close" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif>>
+                <button class="apply-filter-button close br-closebtn" <isif condition="${pdict.applyFilterUrl != null}">data-href="${pdict.applyFilterUrl}"</isif>>
                     <span>${Resource.msgf('button.apply.filter', 'search', null, pdict.productSearch.count)}</span>
                 </button>
             </div>

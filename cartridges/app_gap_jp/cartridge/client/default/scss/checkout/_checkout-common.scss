@@ -50,6 +50,7 @@ header {
     }
 }
 
+
 .sticky-simplified-header {
     @include media-breakpoint-down(sm) {
         position: fixed !important;
@@ -237,7 +238,10 @@ header {
                 max-height: 425px;
                 overflow-x: hidden;
                 overflow-y: scroll;
-
+                display: none;
+                &:first-of-type {
+                    display: block !important;
+                }
                 &::-webkit-scrollbar {
                     width: rem-calc(4);
                 }
@@ -301,6 +305,7 @@ header {
 
             .item-image {
                 margin-right: rem-calc(8);
+                width: 9.6rem;
             }
 
             .item-attributes {
@@ -594,15 +599,8 @@ header {
         }
     }
 
-    .row.order-summary-header {
-        background-color: $white;
-        margin: 0;
-        max-width: 100%;
-        box-shadow: inset rem-calc(0 -2 0) $bright-gray;
-
-        @include media-breakpoint-down(lg) {
-            box-shadow: none;
-        }
+    .row.order-summary-header{
+        background: $white;
     }
 
     .row.sticky-order-summery-header {
@@ -612,6 +610,8 @@ header {
             width: 100%;
             z-index: 2;
             padding-top: rem-calc(65);
+            max-width: 100%;
+            margin: 0;
 
             + .container-heading {
                 padding-top: rem-calc(150);
@@ -720,8 +720,4 @@ header {
     .custom-select {
         background-image: url($icon-arrow-down);
     }
-}
-
-.summary.expanded .card.order-product-summary {
-    padding-top: 140px;
 }

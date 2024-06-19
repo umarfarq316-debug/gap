@@ -421,7 +421,7 @@
     .modal-dialog {
         .modal-header {
             .modal-title {
-                color: $onyx;
+                color: $black;
                 font-weight: 600;
                 font-family: $font-lynstone;
             }
@@ -446,9 +446,8 @@
             .proceed-checkout {
                 font-family: $font-lynstone;
                 letter-spacing: rem-calc(1.1);
-                background: $ivory;
-                border: rem-calc(1) solid $ivory;
-                border-radius: rem-calc(4);
+                background: $black;
+                border: rem-calc(1) solid $black;
                 font-weight: 600;
                 @include media-breakpoint-down(md) { 
                     margin-bottom: rem-calc(8);
@@ -1058,4 +1057,19 @@
             padding-top: 12px;
         }
     }
+}
+
+.add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .prod-name, .shipping-text.shipping-text-color, .totals, .grandtotaltext, .continue-shopping {
+    color: $black !important;
+}
+
+.prod-details div, .after-qualified-text.after-qualified-text-color, .textbalance, .remaining_amount.remaining_amount_color, .pricetextdata {
+    color: $black;
+}
+
+.add-to-cart-modal-container .prod-price .sale-text {
+    color: black;
+}
+#addToCartSuccess .free-shippping .slider .slider-bar {
+    background-color: black;
 }

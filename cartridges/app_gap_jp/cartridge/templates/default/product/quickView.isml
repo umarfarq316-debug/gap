@@ -34,7 +34,7 @@
                     <isinclude template="product/components/ratings" />
                 </div>
             </div>
-            <div class="d-flex flex-wrap marketing-flags">
+            <div class="d-flex flex-wrap marketing-flags pdp-flag">
                 <isinclude template="product/components/marketingFlags" />
             </div>
             <div class="detail-panel">

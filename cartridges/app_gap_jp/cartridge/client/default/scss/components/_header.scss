@@ -248,3 +248,72 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .container.carousel-brand-br {
     padding: 0 !important;
 }
+
+.carouselHeader span {
+    padding: 0 15px 0 20px;
+    @include media-breakpoint-down(sm) {
+        padding: 0 35px 0 35px;
+    }
+}
+
+.experience-component.experience-einstein-einsteinCarouselProduct .container.yes {
+    max-width: 100%;
+}
+.experience-component.experience-einstein-einsteinCarouselProduct .container.Yes {
+    max-width: 100%;
+}
+.experience-component.experience-einstein-einsteinCarouselProduct .container.YES {
+    max-width: 100%;
+}
+.explore-btn {
+    padding-right: 20px;
+}
+.headerAlign {
+    z-index: 999;
+    position: relative;
+}
+.experience-einstein-carousel .carousel-control-next {
+    background-image: url($icon-chevron-right);
+    right: 10px !important;
+    width: 4.8rem !important;
+    background-color: rgba(255, 255, 255, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    border: 0;
+    border-radius: 50%;
+    height: 3.2rem;
+    width: 3.2rem;
+    position: absolute;
+    top: calc(50% - 1.6rem);
+    padding: 0.4rem;
+    text-indent: 200%;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 999;
+    background-color: white !important;
+}
+
+.experience-einstein-carousel .carousel-control-prev {
+    background-image: url($icon-chevron-left);
+    left: 10px !important;
+    width: 4.8rem !important;
+    background-color: rgba(255, 255, 255, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.101025);
+    border: 0;
+    border-radius: 50%;
+    height: 3.2rem;
+    width: 3.2rem;
+    position: absolute;
+    top: calc(50% - 1.6rem);
+    padding: 0.4rem;
+    text-indent: 200%;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 999;
+    background-color: white !important;
+}

@@ -1,6 +1,8 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
+<input type="hidden" class="recentSuggestion" value="${URLUtils.url('SearchServices-GetRecentSearchPhrases')}">
+<input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
 <div class="site-search d-none d-lg-block">
     <form role="search"
         action="${URLUtils.url('Search-Show')}"
@@ -25,7 +27,8 @@
             autocomplete="off" />
         <button type="reset" name="reset-button" class="fa fa-times reset-button d-none" aria-label="${Resource.msg('label.header.search.clear', 'common', null)}"></button>
         <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
-        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
+        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}">
+        </div>
         <div class="suggestions-wrapper-static d-none">
             <isinclude template="/components/header/defaultSuggestions" />
         </div>
@@ -43,7 +46,7 @@
                 <div class="modal-body-search">
                     <form class="d-flex search-mobile" role="search" action="${URLUtils.url('Search-Show')}" method="get" name="simpleSearch">
                         <isinlinesvg svg_src="icon-search" svg_width="24" />
-                        <input class="modal-search search-field header-search-input" type="search" name="q" value=""
+                        <input class="modal-search search-field header-search-input" type="text" name="q" value=""
                             placeholder="${brandHelper.getResourceMsg('label.header.searchwatermark','search')}"
                             role="combobox" aria-describedby="search-assistive-text" aria-haspopup="listbox"
                             aria-owns="search-results" aria-expanded="false" aria-autocomplete="list"
