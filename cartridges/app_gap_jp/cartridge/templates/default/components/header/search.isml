@@ -99,7 +99,10 @@
                             <isinclude template="/components/header/defaultSuggestions" />
                         </div>
                         <input type="hidden" value="${pdict.locale}" name="lang">
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <div class="close-btn-wrap" data-bs-dismiss="modal" ><button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            <span class="close-text"> ${Resource.msg('button.close', 'search', null)} </span>
+                        </div>
+                        
                     </form>
                 </div>
             </div>
