@@ -65,7 +65,8 @@ jobs:
       - name: Authenticate and set default instance
         run: |
           sfcc-ci client:auth ${{vars.CLIENT_ID}} '${{secrets.CLIENT_SECRET}}'
-          sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d
+          sfcc-ci -D --selfsigned instance:add ${{vars.INSTANCE_URL}}
+          #sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d
 
       - name: Rename and ZIP cartridges folder
         run: |
