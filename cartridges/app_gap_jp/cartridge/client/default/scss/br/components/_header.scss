@@ -713,6 +713,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 margin-left: 0;
             }
             color: $black;
+            a{ font-family: "Lynstone-regular";
+                b {
+                    font-family: "Lynstone";
+                }
+            }
         }
 
         .suggest-product-grid {
