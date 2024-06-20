@@ -799,17 +799,24 @@ $(document).ready(function () {
     }
 
     // BR stick filter
+    var breakpointSize = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
+    var IsMobile = windowWidth < breakpointSize;
     if ($("header.br").length) {
         var lastScrollTopSearchBr = 0;
-        var breakpointSize = breakpointUtil.breakpoints.lg;
-        var windowWidth = $(window).width();
-        // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
-        var IsMobile = windowWidth < breakpointSize;
+        
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
             var searchAppliedContainer = $(".search-applied-container");
-
-            if (position > $(".tab-content").offset().top) {
+            
+            var topValue = 0;
+            if (IsMobile) {
+                topValue = $(".tab-content").offset().top + 2000;
+            } else {
+                topValue = $(".tab-content").offset().top;
+            }
+            if (position > topValue) {
                 searchAppliedContainer.addClass("sticky");
                 if (position < lastScrollTopSearchBr) {
                     searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
@@ -831,7 +838,12 @@ $(document).ready(function () {
             var searchResultsTopContainer = $(".search-refinements-with-results");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-            var topValue = searchResultsTopContainer.offset().top + 350;
+            var topValue = 0;
+            
+            topValue = searchResultsTopContainer.offset().top;
+            if (IsMobile) {
+                topValue = searchResultsTopContainer.offset().top + 2000;
+            }
             if (position > topValue) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
@@ -842,6 +854,7 @@ $(document).ready(function () {
                     refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.css("position", "sticky");
                 } else {
+                    // searchAppliedContainer.css("top", "0");
                     searchAppliedContainer.css("position", "static");
                     refinementBar.css("top", stickySearchOuterHeight);
                 }
