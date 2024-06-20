@@ -369,7 +369,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 @include media-breakpoint-down(lg) {
                     font-size: rem-calc(16);
                     width: 100%;
-                    height: 4rem;
+                    height: 32px;
                     background-color: $smoke-white;
                     border: 0;
                     background-image: none;

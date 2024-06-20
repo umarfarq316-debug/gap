@@ -920,7 +920,7 @@
         bottom: initial;
         padding-left: 45px;
         width: 100%;
-        box-sizing: border-box;
+        box-sizing: border-box; 
         line-height: 19.2px;
         font-family: Lynstone, Helvetica, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -979,15 +979,14 @@
         display: flex;
         z-index: 2;
         margin-left: 5px !important;
-        padding: 0.8rem !important;
+        padding: 0.8rem 0.8rem 0 0.8rem !important;
+        opacity: 1;
     }
     .navbar-header .search-link .modal .modal-dialog .backspace-icon {
         top: 14px !important;
         right: 11% !important;
     }
-    .modal-search::placeholder {
-        color: transparent;
-    }
+
     .br .navbar-header .search-link .modal .modal-dialog .backspace-icon {
         top: 25% !important;
     }
