@@ -39,7 +39,7 @@
                     
                 <ul class="items">
                     <iscomment> Show only 5 matching search items </iscomment>
-                    <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex" begin="0" end="5">
+                    <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex" begin="0" end="0">
                         <li class="item"  id="phrase-1-${listindex.index}" role="option">
                             <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
                                 <isprint value="${phrase.value}" />
