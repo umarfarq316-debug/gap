@@ -50,6 +50,7 @@
                 padding-right: 5px;
                 .close-text {
                     font-size: 9px;
+                    color: $black;
                 }
             }
         }
@@ -63,10 +64,12 @@
     right: 0;
     top: rem-calc(56);
     z-index: 10;
+    border-top: 1px solid $black;
 
     @include media-breakpoint-down(lg) {
         top: rem-calc(57);
         width: 100%;
+        border-top: 0;
     }
 
     .suggestions {
@@ -318,7 +321,7 @@
                 top: rem-calc(25);
 
                 @include media-breakpoint-between(sm, lg) {
-                    right: 10%;
+                    right: 15%;
                 }
             }
 
@@ -453,10 +456,12 @@
                 a {
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
+                    color: $nero;
                 }
             }
 
             .price {
+                color: $nero;
                 .range {
                     line-height: rem-calc(20);
                 }
@@ -480,6 +485,7 @@
             line-height: 22px; 
             a {
                 text-decoration: none;
+                color: &nero;
             }
         }
         .category-header {
@@ -550,6 +556,4 @@
         min-height: auto;
     }
 }
-.gap .suggestions-wrapper-static {
-    top: rem-calc(40);
-}
+
