@@ -326,16 +326,12 @@ module.exports = function () {
         }
     });
 
-    $("body").on("click", function (e) {
-        // hide default suggestions on click outside the search div
-        if ($(e.target).is("form[name=\"simpleSearch\"]")
-            || $(e.target).is(".suggestions-wrapper-static")
-            || $(e.target).is(".header-search-input")
-            || $(e.target).is(".backspace")) {
-            return;
-        }
-        $(".suggestions-wrapper-static").addClass("d-none");
-    });
+
+    $(document).click(function(event) { var $flyout = $('.suggestions-wrapper-static');
+                if (!$flyout.is(event.target) && $flyout.has(event.target).length === 0 && !$(event.target).is(".header-search-input")) {
+                    $flyout.addClass('d-none');
+                }
+            });
 
     var searchInput = $(".modal-search.header-search-input");
     // Adding backspace-icon for mobile search on key press
