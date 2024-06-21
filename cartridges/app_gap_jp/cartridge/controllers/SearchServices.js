@@ -45,7 +45,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setCategoryID(activeBrand);
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
-        categorySuggestions = new CategorySuggestions(suggestions, maxSuggestions);
+        categorySuggestions = new CategorySuggestions(suggestions, 3);
         popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
@@ -53,11 +53,29 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
 
             const regex = new RegExp(`(${searchTerms.toLowerCase()})`, 'gi');
             categorySuggestions.categories.forEach(category => {
-                category.name = category.name.replace(regex, '<b>$1</b>');
+                // Wrap the unmatched parts with <b> tags
+                let parts = category.name.split(regex);
+                category.name = parts.map(part => {
+                    // If the part matches the search terms, leave it unbolded
+                    if (part.match(regex)) {
+                        return part;
+                    }
+                    // Otherwise, wrap it in <b> tags
+                    return `<b>${part}</b>`;
+                }).join('');
             });
     
             popularSuggestions.phrases.forEach(popular => {
-                popular.value = popular.value.replace(regex, '<b>$1</b>');
+                // Wrap the unmatched parts with <b> tags
+                let parts = popular.value.split(regex);
+                popular.value = parts.map(part => {
+                    // If the part matches the search terms, leave it unbolded
+                    if (part.match(regex)) {
+                        return part;
+                    }
+                    // Otherwise, wrap it in <b> tags
+                    return `<b>${part}</b>`;
+                }).join('');
             });
             
             res.render("search/suggestions", {
