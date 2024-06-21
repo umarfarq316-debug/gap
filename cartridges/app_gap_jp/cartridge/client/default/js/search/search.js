@@ -808,28 +808,38 @@ $(document).ready(function () {
         
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
+            var searchResultsTopContainer = $(".search-refinements-with-results");
             var searchAppliedContainer = $(".search-applied-container");
-            
             var topValue = 0;
+            
+            topValue = searchResultsTopContainer.offset().top;
             if (IsMobile) {
-                topValue = $(".tab-content").offset().top + 2000;
-            } else {
-                topValue = $(".tab-content").offset().top;
-            }
-            if (position > topValue) {
-                searchAppliedContainer.addClass("sticky");
-                if (position < lastScrollTopSearchBr) {
-                    searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
-                    searchAppliedContainer.css("position", "sticky");
-                } else {
-                    searchAppliedContainer.css("top", "0");
-                    searchAppliedContainer.css("position", "static");
-                }
-            } else {
-                searchAppliedContainer.removeClass("sticky").css("top", "0");
+                topValue = searchResultsTopContainer.offset().top + 2000;
             }
 
+            if (position > topValue) {
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                //searchAppliedContainer.addClass("py-lg-1");
+                
+                if (position < lastScrollTopSearchBr) {
+                    searchAppliedContainer.css("top", navBarOuterHeight);
+                    searchAppliedContainer.css("position", "sticky");
+                    searchAppliedContainer.removeClass("moveUp");
+                    
+                } else {
+                    searchAppliedContainer.css("top", "0");
+                    searchAppliedContainer.addClass("moveUp");
+                }
+            }
+
+            if (position > $(".tab-content").offset().top) {
+                searchAppliedContainer.addClass("sticky");
+            } else {
+                searchAppliedContainer.removeClass("sticky");
+            } 
+
             lastScrollTopSearchBr = position;
+
         });
     } else {
         var lastScrollTopSearch = 0;

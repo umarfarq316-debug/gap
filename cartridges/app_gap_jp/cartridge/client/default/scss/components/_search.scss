@@ -937,7 +937,7 @@
         top: -305px;
         animation: 18s linear 0s infinite normal none running animation-1t58fct;
         font-size: inherit;
-        left: 24px
+        left: 40px;
     }
     .sitewide-546l7a {
         visibility: hidden;
@@ -1088,7 +1088,6 @@
                         order: 2;
                         width: 30rem;
                         position: relative;
-                        background: #f6f7f8;
                         padding: 8px 0; 
                         .sitewide-1ruccov-getStyledKeywordElementLi {
                             color: $black !important;
@@ -1097,6 +1096,9 @@
                             font-size: 12px;
                             font-style: normal;
                             font-weight: 400;
+                        }
+                        .inline-search-field.is-invalid {
+                            background-image: none;
                         }
                     }
                     
