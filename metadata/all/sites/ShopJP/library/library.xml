@@ -11098,6 +11098,46 @@ Consideriamo molto seriamente i diritti relativi alla privacy degli utenti di qu
         </page-attributes>
     </content>
 
+    <content content-id="store_inventory_msg">
+        <display-name xml:lang="x-default">Store Inventory Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">※在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。</custom-attribute>
+        </custom-attributes>
+    </content>
+
+        <content content-id="store_inventory_msg">
+        <display-name xml:lang="x-default">Store Inventory Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">※在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="store_inventory_msg-br">
+        <display-name xml:lang="x-default">Store Inventory Msg br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">※電話でのお受け取り不可。免責文言。電話でのお受け取り不可。免責文言。</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="store_time_info">
+        <display-name xml:lang="x-default">Store Time Info</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;&lt;span class="current-time"&gt;2024/03/30 00 &lt;/span&gt; 時時点の情報となります。&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="super-save-shipping">
         <display-name xml:lang="x-default">Super Saver Shipping</display-name>
         <display-name xml:lang="fr-FR">Livraison ultra-économique</display-name>

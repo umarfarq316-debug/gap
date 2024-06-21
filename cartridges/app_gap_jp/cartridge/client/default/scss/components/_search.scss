@@ -1267,3 +1267,35 @@
         }
     }
 }
+
+.outofstockinsidetotal {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.28px;
+    font-family: $font-helvetica-neue;
+    display: flex;
+    justify-content: center;
+}
+
+.inventorynamestore {
+    color: var(--Text-Black-100, #2B2B2B);
+    font-family: $font-helvetica-neue;
+    font-size: 23px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 40px;
+    margin-bottom: 16px;
+
+    @include media-breakpoint-up(md) {
+        margin-left: -20px;
+        font-size: 32px;
+    }
+}
+
+.inventorybreadcrumbs {
+    @include media-breakpoint-up(md) {
+        margin-left: -20px;
+    }
+}

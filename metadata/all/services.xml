@@ -182,6 +182,12 @@
         <password masked="true">********</password>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.store.inventory.credential">
+        <url>https://stage.api.gap.com</url>
+        <user-id/>
+        <password />
+    </service-credential>
+
     <service-profile service-profile-id="BlogLink.http.prof">
         <timeout-millis>6000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -553,6 +559,16 @@
         <custom-attributes>
             <custom-attribute attribute-id="maxRetryCalls">3</custom-attribute>
         </custom-attributes>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.store.inventory.https.get.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>10</cb-calls>
+        <cb-millis>20000</cb-millis>
     </service-profile>
 
     <service service-id="gaptech.profile.delete.post">
@@ -981,6 +997,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.crm.profile</profile-id>
         <credential-id>gaptech.crm.credentials</credential-id>
+    </service>
+
+    <service service-id="gaptech.store.inventory.https.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-store-inventory</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.store.inventory.https.get.profile</profile-id>
+        <credential-id>gaptech.store.inventory.credential</credential-id>
     </service>
 
 </services>

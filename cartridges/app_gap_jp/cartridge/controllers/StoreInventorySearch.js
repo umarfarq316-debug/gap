@@ -1,0 +1,167 @@
+"use strict";
+
+var server = require("server");
+var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var brandHelper = require("*/cartridge/scripts/helpers/brand");
+var Resource = require("dw/web/Resource");
+
+server.get("Show", consentTracking.consent, function (req, res, next) {
+    var ProductFactory = require("*/cartridge/scripts/store/storeProduct");
+    var variationUtils = require("*/cartridge/scripts/product/variationUtils");
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var storeForm = server.forms.getForm("storeSearch");
+    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+    var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
+    var brandCondition = brandHelper.isGAPBrand() ? "custom.brand='Gap'" : "custom.brand='br'";
+    var storeList = SystemObjectMgr.querySystemObjects("Store", brandCondition, null, null);
+    var uniqueRegions = new Set();
+    var regionNamesSet = new Set();
+    var storeInventoryCarouselObj = productHelper.getCarouselObject(req);
+
+    while (storeList.hasNext()) {
+        var store = storeList.next();
+        if (store.custom.region) {
+            if (!regionNamesSet.has(store.custom.region)) {
+                var regObj = {
+                    regionName: store.custom.region,
+                    check: (store.custom.prefectureEnable === false) ? false : true,
+                };
+                uniqueRegions.add(regObj);
+                regionNamesSet.add(store.custom.region);
+            }
+        }
+    }
+    var uniqueRegionsArray = Array.from(uniqueRegions);
+    var param = req.querystring;
+    var product = ProductFactory.get(param); 
+    if (product && product.variationAttributes) {
+        var variationAttributes = product.variationAttributes;
+        var colorSwatches = {
+            groups: variationUtils.getColorAttrGroupsByPrice(product),
+            selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+                if (attr.attributeId === "color") {
+                    return attr.values ? attr.values.find(function (value) {
+                        return value.selected;
+                    }) : false;
+                }
+            }) : ""
+        };
+    }
+
+    res.render("store/storeInventorySearch", {
+        product: product,
+        colorSwatches: colorSwatches,
+        param: param,
+        storeForm: storeForm,
+        breadcrumbs: showProductPageHelperResult.breadcrumbs,
+        uniqueRegionsArray: uniqueRegionsArray,
+        carouselObjects: storeInventoryCarouselObj
+
+    });
+    next();
+});
+
+/**
+ * StoreInventorySearch-Variation : This endpoint is called when all the product variants are selected
+ * @name StoreInventorySearch-Variation
+ * @function
+ * @memberof Product
+ * @param {querystringparameter} - pid - Product ID
+ * @param {querystringparameter} - quantity - Quantity
+ * @param {querystringparameter} - dwvar_<pid>_color - Color Attribute ID
+ * @param {querystringparameter} - dwvar_<pid>_size - Size Attribute ID
+ * @param {category} - non-sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.get("Variation", function (req, res, next) {
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var ProductFactory = require("*/cartridge/scripts/store/storeProduct");
+    var params = req.querystring;
+    var product = ProductFactory.get(params);
+    var carouselObjects = productHelper.getCarouselObject(req);
+
+    if (product && product.variationAttributes) {
+        product.selectedColor = product.variationAttributes.find(function (attr) {
+            if (attr.attributeId === "color") {
+                return attr.values.find(function (value) {
+                    return value.selected;
+                });
+            }
+        });
+    }
+
+    res.json({
+        product: product,
+        carouselObjects: carouselObjects,
+        resources: productHelper.getResources()
+    });
+
+    next();
+});
+
+server.get("UpdatePrefecture", function (req, res, next) {
+    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+    var params = req.querystring.region;
+    var query = "custom.region={0}";
+    var storeList = SystemObjectMgr.querySystemObjects("Store", query, null, params);
+    var prefectureRegions = [];
+    while (storeList.hasNext()) {
+        var store = storeList.next();
+        if (store.custom.prefecture) {
+            prefectureRegions.push({prefecture: store.custom.prefecture});
+        }
+    }    
+    res.json({
+        prefectureRegions: prefectureRegions,
+    });
+    next();
+});
+
+server.get("GetStores", function (req, res, next) {
+    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+    var storeAPI = require("*/cartridge/scripts/api/storeInventoryAPI");
+    var storeInventory = require("*/cartridge/scripts/helpers/storeInventory");
+    var Logger = require("dw/system/Logger").getLogger("StoreInventory");
+    var params = req.querystring;
+    var productId = req.querystring.productId;
+    var brand  =  brandHelper.isGAPBrand() ? "GAP" : "BR"; 
+    var query = params.region && params.district ? "custom.region={0} AND custom.prefecture={1}" : "custom.region={0}";
+    var storeList = SystemObjectMgr.querySystemObjects("Store", query, null, params.region, params.district);
+    var storesId = [];
+    var responseBody;
+    while (storeList.hasNext()) {
+        var store = storeList.next();
+        if (store.custom.prefecture) {
+            storesId.push(store.ID);
+        }
+    }
+
+    var data = {
+        storesIds: storesId,
+        productId: productId,
+        brand: brand
+    };
+    try {
+        if (storesId.length > 0 && productId) {
+            var apiResponse = storeAPI.storeInventoryAPI(data);
+            responseBody = apiResponse.response ? require("*/cartridge/scripts/helpers/json").parse(apiResponse.response) : null;
+            if (apiResponse.responseCode === 200) {
+                var storeInventoryList = storeInventory.getStoreLists(responseBody);
+                if (storeInventoryList.length > 0) {
+                    res.json(storeInventoryList);
+                } else {
+                    res.json({
+                        noStoreMsg: Resource.msg("no.stores", "storeInventory", null)
+                    });
+                }                
+            }
+        }
+    } catch (e) {
+        Logger.error("Error Occured during storeInventoryAPICall: error is : {0}", e.toString());
+    }
+
+    next();
+});
+
+module.exports = server.exports();
