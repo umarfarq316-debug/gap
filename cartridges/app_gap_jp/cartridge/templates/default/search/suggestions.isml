@@ -74,6 +74,9 @@
                         <li class="item" id="category-${listindex.index}" role="option">
                             <a href="${category.url}" class="suggestion-link d-flex">
                                 <span class="name">
+                                    <isif condition="${category.parentID !== 'root'}">
+                                        <isprint value="${category.parentName + ' > '}" encoding="off" />
+                                    </isif>
                                     <isprint value="${category.name}" encoding="off" />
                                 </span>
                             </a>
