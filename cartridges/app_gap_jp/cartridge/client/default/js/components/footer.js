@@ -2,6 +2,9 @@
 
 var forms = require("./forms");
 var scrollAnimate = require("base/components/scrollAnimate");
+var breakpointUtil = require("../util/breakpoints");
+var breakpointSize = breakpointUtil.breakpoints.lg;
+var windowWidth = $(window).width();
 
 module.exports = function () {
     $(".back-to-top").click(function () {
@@ -9,39 +12,13 @@ module.exports = function () {
     });
 
     $(window).on("scroll", function () {
-        function isMobileDevice() {
-            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        }
+        
+        var scrollPosition = $(window).scrollTop();
+        var windowHeight = $(window).height();
+        var documentHeight = $(document).height();
+        var triggerPosition = documentHeight * 0.9;
 
-        if (isMobileDevice() && $('.page').data('action') === 'Search-Show') {
-            var $productListSection = $('.product-list-section');
-    
-            // Function to check if the div is at the start or end of the viewport
-            function checkScrollPosition() {
-                var windowTop = $(window).scrollTop();
-                var windowBottom = windowTop + $(window).height();
-                var divTop = $productListSection.offset().top;
-                var divBottom = divTop + $productListSection.outerHeight();
-    
-                // Show the button when scrolled outside the div
-                if (windowBottom < divTop || windowTop > (divBottom - 90)) {
-                    $('.back-to-top').show();
-                } else {
-                    // Hide the button when scrolled within the div
-                    $('.back-to-top').hide();
-                }
-            }
-    
-            // Attach the scroll event to the window
-            $(window).on('scroll', function() {
-                checkScrollPosition();
-            });
-    
-            // Initial check in case the div is in view on page load
-            checkScrollPosition();
-        }
-
-        if ($(window).scrollTop() > 0) {
+        if (scrollPosition + windowHeight >= triggerPosition) {
             $(".back-to-top").addClass("show");
             $(".helpButton").addClass("bottom-space");
             $(".back-to-top").removeClass("d-none");
@@ -78,5 +55,16 @@ module.exports = function () {
 
     $(".svg-icon-toggle").on("click", function () {
         $(this).closest("li").toggleClass("show");
+    });
+
+    $(".plp-sticky-search").on("click", function () {
+        if ((windowWidth < breakpointSize) && $('.page').data('action') === 'Search-Show') {
+            $('.modal-backdrop.show').hide();
+        }
+    });
+
+    $(".site-search").on("click", function () {
+        $('.header-search-input').focus();
+        $('.header-search-input').select();
     });
 };

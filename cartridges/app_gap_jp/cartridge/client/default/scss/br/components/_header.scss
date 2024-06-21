@@ -981,3 +981,22 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .suggestions .product-tile .tile-body .price .sales {
     color: #000000;
 }
+
+.plp-sticky-search {
+    .search-box .search-field:focus {
+        background: transparent !important;
+    }
+    .search-svg-icon {
+        color: white !important;
+    }
+    .custom-feedback {
+        display: none;
+        margin: 0 !important;
+    }
+}
+
+.search-applied-container {
+    @include media-breakpoint-down(sm) {
+        flex-direction: column !important;
+    }
+}
