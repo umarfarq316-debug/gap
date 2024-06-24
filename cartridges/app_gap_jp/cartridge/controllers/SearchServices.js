@@ -63,15 +63,6 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                     // Otherwise, wrap it in <b> tags
                     return `<b>${part}</b>`;
                 }).join('');
-
-                // Handle category.parentName
-                parts = category.parentName.split(regex);
-                category.parentName = parts.map(part => {
-                    if (part.match(regex)) {
-                        return part;
-                    }
-                    return `<b>${part}</b>`;
-                }).join('');
             });
     
             popularSuggestions.phrases.forEach(popular => {
