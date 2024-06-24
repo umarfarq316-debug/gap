@@ -310,6 +310,7 @@ module.exports = function () {
     // script for selected header link 
     $(".mobile-menu-search,.plp-sticky-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
+        $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
 };
