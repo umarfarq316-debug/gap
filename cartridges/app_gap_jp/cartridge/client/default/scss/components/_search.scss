@@ -936,8 +936,8 @@
         position: absolute;
         top: -305px;
         animation: 18s linear 0s infinite normal none running animation-1t58fct;
-        padding-left: 3px;
         font-size: inherit;
+        left: 24px
     }
     .sitewide-546l7a {
         visibility: hidden;
@@ -949,7 +949,7 @@
     .sitewide-1ruccov-getStyledKeywordElementLi {
         box-sizing: border-box;
         height: 61px;
-        color: rgb(0, 0, 0);
+        color: #2b2b2b;
         padding-top: 15px;
         overflow: hidden;
         white-space: nowrap;
@@ -984,9 +984,6 @@
     .navbar-header .search-link .modal .modal-dialog .backspace-icon {
         top: 14px !important;
         right: 11% !important;
-    }
-    .modal-search::placeholder {
-        color: transparent;
     }
     .br .navbar-header .search-link .modal .modal-dialog .backspace-icon {
         top: 25% !important;
@@ -1067,4 +1064,68 @@
 
 .category-noresult {
     padding: 24px;
+}
+ 
+.plp-sticky-search {
+    display: none !important;
+}
+.page[data-action="Search-Show"] {
+    @include media-breakpoint-down(md) {
+        header {
+            &.fixed {
+                .navbar-header {
+                    .wishlist-link , .header-logo {
+                        display: none;
+                    }
+                    .header-links-left, .header-links-right {
+                        width: 6rem;
+                    }
+                    .plp-sticky-search {
+                        display: block !important;
+                        -webkit-box-ordinal-group: 3;
+                        -ms-flex-order: 2;
+                        order: 2;
+                        width: 30rem;
+                        position: relative;
+                        background: #f6f7f8;
+                        padding: 8px 0; 
+                        .sitewide-1ruccov-getStyledKeywordElementLi {
+                            color: $black !important;
+                            padding-top: 10px;
+                            font-family: $font-lynstone;
+                            font-size: 12px;
+                            font-style: normal;
+                            font-weight: 400;
+                        }
+                    }
+                    
+                    .header-links-right {
+                        .search {
+                            .search-link {
+                                .icon {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                    .mobile-menu-search .icon {
+                        margin-top: 8px;
+                    }
+                    .pausandplay {
+                        top: 16px
+                    }
+                }
+            }
+        }
+    }
+}
+
+.modal.show span.svg-icon.icon.svg-wrapper.svg-icon-search {
+    display: block !important;
+}
+
+@media only screen and (max-width: 399px) {
+    .page[data-action=Search-Show] header.fixed .navbar-header .plp-sticky-search {
+        width: 26rem;
+    }
 }

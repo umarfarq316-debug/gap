@@ -2,6 +2,9 @@
 
 var forms = require("./forms");
 var scrollAnimate = require("base/components/scrollAnimate");
+var breakpointUtil = require("../util/breakpoints");
+var breakpointSize = breakpointUtil.breakpoints.lg;
+var windowWidth = $(window).width();
 
 module.exports = function () {
     $(".back-to-top").click(function () {
@@ -9,7 +12,13 @@ module.exports = function () {
     });
 
     $(window).on("scroll", function () {
-        if ($(window).scrollTop() > 0) {
+        
+        var scrollPosition = $(window).scrollTop();
+        var windowHeight = $(window).height();
+        var documentHeight = $(document).height();
+        var triggerPosition = documentHeight * 0.9;
+
+        if (scrollPosition + windowHeight >= triggerPosition) {
             $(".back-to-top").addClass("show");
             $(".helpButton").addClass("bottom-space");
             $(".back-to-top").removeClass("d-none");
@@ -46,5 +55,16 @@ module.exports = function () {
 
     $(".svg-icon-toggle").on("click", function () {
         $(this).closest("li").toggleClass("show");
+    });
+
+    $(".plp-sticky-search").on("click", function () {
+        if ((windowWidth < breakpointSize) && $('.page').data('action') === 'Search-Show') {
+            $('.modal-backdrop.show').hide();
+        }
+    });
+
+    $(".site-search").on("click", function () {
+        $('.header-search-input').focus();
+        $('.header-search-input').select();
     });
 };
