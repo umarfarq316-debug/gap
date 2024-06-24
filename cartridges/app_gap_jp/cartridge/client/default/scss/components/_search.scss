@@ -1090,8 +1090,7 @@
                         order: 2;
                         width: 30rem;
                         position: relative;
-                        background: #f6f7f8;
-                        padding: 8px 0; 
+                        padding: 6px 0; 
                         .sitewide-1ruccov-getStyledKeywordElementLi {
                             color: $black !important;
                             padding-top: 10px;
@@ -1099,6 +1098,12 @@
                             font-size: 12px;
                             font-style: normal;
                             font-weight: 400;
+                        }
+                        .inline-search-field.is-invalid {
+                            background-image: none;
+                        }
+                        .custom-feedback {
+                            display: none;
                         }
                     }
                     
