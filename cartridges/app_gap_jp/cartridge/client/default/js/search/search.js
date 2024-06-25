@@ -863,10 +863,12 @@ $(document).ready(function () {
                     searchAppliedContainer.css("top", navBarOuterHeight);
                     refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.css("position", "sticky");
+                    searchAppliedContainer.removeClass("desktop-sticky");
                 } else {
                     // searchAppliedContainer.css("top", "0");
                     searchAppliedContainer.css("position", "static");
                     refinementBar.css("top", stickySearchOuterHeight);
+                    searchAppliedContainer.addClass("desktop-sticky");
                 }
             } else {
                 searchAppliedContainer.removeClass("py-lg-1");
