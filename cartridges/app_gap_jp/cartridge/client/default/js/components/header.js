@@ -222,7 +222,7 @@ module.exports = function () {
 
     $(document).on("click", ".js-button-close", function () {
         $(".close-button button").trigger("click");
-        $('html, body').animate({ scrollTop: $(window).scrollTop() + 10 }, 100);
+        $('html, body').animate({ scrollTop: $(window).scrollTop() - 10 }, 100);
     });
 
     $(document).on("click", ".js-mobile-back-btn", function () {
