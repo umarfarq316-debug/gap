@@ -462,7 +462,9 @@
         padding-right: 0;
     }
     &.moveUp {
-        top: -100px !important;
+         @include media-breakpoint-down(md) {
+            top: -100px !important;
+         }
     }
 }
 

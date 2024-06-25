@@ -34,6 +34,16 @@
         gap: 0;
         top: 62px;
     }
+    @include media-breakpoint-up(md) {
+        gap: 0;
+        top: 0 ;
+        position: sticky !important;
+    }
+    &.desktop-sticky {
+        @include media-breakpoint-up(md) {
+            top: 0 !important ;
+        }
+    }
 }
 
 .search-filter-section {

@@ -2,6 +2,7 @@
 
 var debounce = require("lodash/debounce");
 var SkeletonLoader = require("../util/skeletonLoader");
+var breakpointUtil = require("../util/breakpoints");
 var suggestionsLoader = new SkeletonLoader(SkeletonLoader.SEARCH_SUGGESTION);
 var LazyLoad = require("vanilla-lazyload");
 var lazyInstance = new LazyLoad({
@@ -13,6 +14,10 @@ var UP_KEY = 38;
 var DOWN_KEY = 40;
 var DIRECTION_DOWN = 1;
 var DIRECTION_UP = -1;
+var breakpointSize = breakpointUtil.breakpoints.lg;
+var windowWidth = $(window).width();
+// IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
+var IsMobile = windowWidth < breakpointSize;
 
 /**
  * Retrieves Suggestions element relative to scope
@@ -326,15 +331,13 @@ module.exports = function () {
         }
     });
 
-    $("body").on("click", function (e) {
-        // hide default suggestions on click outside the search div
-        if ($(e.target).is("form[name=\"simpleSearch\"]")
-            || $(e.target).is(".suggestions-wrapper-static")
-            || $(e.target).is(".header-search-input")
-            || $(e.target).is(".backspace")) {
-            return;
+    $(document).click(function (event) { 
+        var $flyout = $('.suggestions-wrapper-static');
+        if (!IsMobile) {
+            if (!$flyout.is(event.target) && $flyout.has(event.target).length === 0 && !$(event.target).is(".header-search-input")) {
+                $flyout.addClass('d-none');
+            }
         }
-        $(".suggestions-wrapper-static").addClass("d-none");
     });
 
     var searchInput = $(".modal-search.header-search-input");
