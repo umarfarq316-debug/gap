@@ -442,7 +442,9 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    $(".pdp-flag").empty().html(response.product.marketingFlagsHtml);
+    if(response.product.marketingFlagsHtml.trim() !== ''){
+        $(".pdp-flag").html(response.product.marketingFlagsHtml);
+    }
 }
 
 /**
@@ -844,7 +846,7 @@ module.exports = {
             if (!$productContainer.length) {
                 $productContainer = $(this).closest(".product-detail");
             }
-
+            $(".pdp-flag").empty();
             attributeSelect($(this).attr("data-url"), $productContainer);
         });
     },
