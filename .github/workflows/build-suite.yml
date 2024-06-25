@@ -81,7 +81,7 @@ jobs:
       - name: Upload to Staging and activate code version
         if: github.event.inputs.environment == 'staging'
         run: |
-          echo "${{secrets.CERTIFICATE_2FA}}" | base64 --decode > certificate.p12
+          echo "${{secrets.CERTIFICATE_2FA}}" | base64 --decode > certificate.p12 -D
           sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -i ${{vars.CERT_INSTANCE_URL}} -c certificate.p12 -p "${{secrets.CERTIFICATE_PASSWORD}}" -a
           rm -f certificate.p12
 
