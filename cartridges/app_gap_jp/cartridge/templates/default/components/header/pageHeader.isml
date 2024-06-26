@@ -5,6 +5,7 @@
 <isset name="newsLink" value="${require('*/cartridge/scripts/helpers/preference').getValueFromBrandSpecificJson("newsLink")}" scope="page" />
 <isset name="appDownloadDetails" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("appDownloadDetails")}" scope="page"/>
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
+<isset name="showOnSearchPage" value="${pdict.action == "Search-Show"}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 
 <header class="${brandHelper.getActiveBrandId()}">
@@ -77,7 +78,9 @@
                 </div>
                 <div class="plp-sticky-search col-auto px-1" data-bs-toggle="modal" data-bs-target="#productSearch">
                     <div class="font-primary-regular search-mobile-only d-lg-none" >
-                        <isinclude template="search/components/inlineSearchBox" />
+                    <isif condition="${pdict.action == "Search-Show"}">
+                            <isinclude template="search/components/inlineSearchBox" />
+                    </isif>
                     </div>
                 </div>
                 <isset name="brandSwitch" value="${require('*/cartridge/scripts/helpers/brandSwitch').generateBrandSwitcherURLs()}" scope="page" />
