@@ -5,7 +5,6 @@
 <isset name="newsLink" value="${require('*/cartridge/scripts/helpers/preference').getValueFromBrandSpecificJson("newsLink")}" scope="page" />
 <isset name="appDownloadDetails" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("appDownloadDetails")}" scope="page"/>
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
-<isset name="showOnSearchPage" value="${pdict.action == "Search-Show"}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 
 <header class="${brandHelper.getActiveBrandId()}">
