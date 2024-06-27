@@ -4,6 +4,7 @@ var utils = require("../utils");
 require("slick-carousel/slick/slick");
 var Promise = require("promise");
 var pageLanguage = $('html').attr('lang');
+var variantPid;
 
 /**
  * Retrieves the relevant pid value
@@ -442,7 +443,7 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    if(response.product.marketingFlagsHtml.trim() !== ''){
+    if (response.product.marketingFlagsHtml.trim() !== "" && response.product.id === variantPid) {
         $(".pdp-flag").html(response.product.marketingFlagsHtml);
     }
 }
@@ -847,6 +848,7 @@ module.exports = {
                 $productContainer = $(this).closest(".product-detail");
             }
             $(".pdp-flag").empty();
+            variantPid = $(this).attr("data-variantPid");
             attributeSelect($(this).attr("data-url"), $productContainer);
         });
     },
