@@ -4,6 +4,8 @@ var utils = require("../utils");
 require("slick-carousel/slick/slick");
 var Promise = require("promise");
 var pageLanguage = $('html').attr('lang');
+var variantPid;
+var variantResponsePid;
 
 /**
  * Retrieves the relevant pid value
@@ -125,6 +127,7 @@ function processSwatchValues(attr, $productContainer, msgs) {
         var $slashLine = $attrValue.find(".slash-line");
 
         if (attrValue.selected) {
+            variantResponsePid = attrValue.id;
             $attrValue.addClass("selected");
             $attrValue.siblings(".selected-assistive-text").text(msgs.assistiveSelectedText);
         } else {
@@ -442,7 +445,7 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    if(response.product.marketingFlagsHtml.trim() !== ''){
+    if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
         $(".pdp-flag").html(response.product.marketingFlagsHtml);
     }
 }
@@ -847,6 +850,7 @@ module.exports = {
                 $productContainer = $(this).closest(".product-detail");
             }
             $(".pdp-flag").empty();
+            variantPid = $(this).attr("data-variantpid");
             attributeSelect($(this).attr("data-url"), $productContainer);
         });
     },
