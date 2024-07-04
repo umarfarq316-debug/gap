@@ -398,7 +398,7 @@
 .search-applied-container {
     position: sticky;
     z-index: 5;
-    top: 0;
+    top: 57px;
     padding: 0;
     
     @include media-breakpoint-down(lg) {
@@ -460,6 +460,11 @@
     .sort-by {
         width: fit-content;
         padding-right: 0;
+    }
+    &.moveUp {
+         @include media-breakpoint-down(md) {
+            top: -100px !important;
+         }
     }
 }
 

@@ -249,7 +249,7 @@
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <iscomment>  Refinement bar  </iscomment>
-                        <div class="row g-0">
+                        <div class="row g-0 search-refinements-with-results">
                             <div class="refinement-bar col-lg-3">
                                 <isinclude url="${pdict.refineurl}"/>
                             </div>

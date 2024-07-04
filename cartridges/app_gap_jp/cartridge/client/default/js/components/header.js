@@ -55,6 +55,7 @@ module.exports = function () {
     require("./promoCountDown").initialize();
 
     var lastScrollTop = 0;
+    var IsMobile = windowWidth < breakpointSize;
 
     $(window).on("scroll", function () {
         var position = $(window).scrollTop();
@@ -62,13 +63,23 @@ module.exports = function () {
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
         if ($("header.br").length) {
             stickyPosition = $("header").height();
-        }
-        if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-            $("header").addClass("fixed");
+        } 
+        if (IsMobile && $('.page[data-action="Search-Show"]').length > 0) {
+            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         } else {
-            $("header").removeClass("fixed");
-            $("header").css("height", "auto");
+            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                $("header").addClass("fixed");
+            } else {
+                $("header").removeClass("fixed");
+                $("header").css("height", "auto");
+            }
         }
+        
         
         lastScrollTop = position;
     });
@@ -211,6 +222,7 @@ module.exports = function () {
 
     $(document).on("click", ".js-button-close", function () {
         $(".close-button button").trigger("click");
+        $('html, body').animate({ scrollTop: $(window).scrollTop() - 10 }, 100);
     });
 
     $(document).on("click", ".js-mobile-back-btn", function () {
@@ -297,8 +309,9 @@ module.exports = function () {
         sessionStorage.setItem("selectedSubLinkId", $(this).attr("id"));
     });
     // script for selected header link 
-    $(".mobile-menu-search").click(function () {
+    $(".mobile-menu-search,.plp-sticky-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
+        $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
 };

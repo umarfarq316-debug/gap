@@ -407,9 +407,9 @@ function updateTileData(response, self) {
 
         if (response.product.price.promotionPriceAvailable) {
             if ($nowLabel.length) {
-                $nowLabel.text("Now");
+                $nowLabel.text("今なら");
             } else {
-                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">Now</span>");
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">今なら</span>");
             }
         } else {
             $nowLabel.text("");
@@ -432,17 +432,17 @@ function updateTileData(response, self) {
                     var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
                     $priceBlock.append($listPriceDiv);
                 }
-
-                if (response.product.price.markdownPriceAvailable) {
-                    if ($saleText.length) {
-                        $saleText.text("Sale");
-                    } else {
-                        $priceBlock.append("<span class=\"sale-text\">Sale</span>");
-                    }
+            }    
+            if (response.product.price.markdownPriceAvailable) {
+                if ($saleText.length) {
+                    $saleText.text("セール");
                 } else {
-                    $saleText.text("");
+                    $priceBlock.append("<span class=\"sale-text\">セール</span>");
                 }
+            } else {
+                $saleText.text("");
             }
+        
         }
     }
     var marketingFlags = "";
@@ -799,38 +799,62 @@ $(document).ready(function () {
     }
 
     // BR stick filter
+    var breakpointSize = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
+    var IsMobile = windowWidth < breakpointSize;
     if ($("header.br").length) {
         var lastScrollTopSearchBr = 0;
-        var breakpointSize = breakpointUtil.breakpoints.lg;
-        var windowWidth = $(window).width();
-        // IsMobile is used to handle the apply filter button where only refinement bar DOM is updated and product grid is not updated
-        var IsMobile = windowWidth < breakpointSize;
+        
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
+            var searchResultsTopContainer = $(".search-refinements-with-results");
             var searchAppliedContainer = $(".search-applied-container");
+            var topValue = 0;
+            
+            topValue = searchResultsTopContainer.offset().top;
+            if (IsMobile) {
+                topValue = searchResultsTopContainer.offset().top + 2000;
+            }
+
+            if (position > topValue) {
+                var navBarOuterHeight = $(".navbar-header").outerHeight();
+                //searchAppliedContainer.addClass("py-lg-1");
+                
+                if (position < lastScrollTopSearchBr) {
+                    searchAppliedContainer.css("top", navBarOuterHeight);
+                    searchAppliedContainer.css("position", "sticky");
+                    searchAppliedContainer.removeClass("moveUp");
+                    
+                } else {
+                    searchAppliedContainer.css("top", "0");
+                    searchAppliedContainer.addClass("moveUp");
+                }
+            }
 
             if (position > $(".tab-content").offset().top) {
                 searchAppliedContainer.addClass("sticky");
-                if (position < lastScrollTopSearchBr) {
-                    searchAppliedContainer.css("top", $(".navbar-header").outerHeight());
-                } else {
-                    searchAppliedContainer.css("top", "0");
-                }
             } else {
-                searchAppliedContainer.removeClass("sticky").css("top", "0");
-            }
+                searchAppliedContainer.removeClass("sticky");
+            } 
 
             lastScrollTopSearchBr = position;
+
         });
     } else {
         var lastScrollTopSearch = 0;
         $(window).on("scroll", function () {
             var position = $(window).scrollTop();
-            var searchResultsTopContainer = $(".search-results-top");
+            var searchResultsTopContainer = $(".search-refinements-with-results");
             var searchAppliedContainer = $(".search-applied-container");
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
-    
-            if (position > searchResultsTopContainer.offset().top) {
+            var topValue = 0;
+            
+            topValue = searchResultsTopContainer.offset().top;
+            if (IsMobile) {
+                topValue = searchResultsTopContainer.offset().top + 2000;
+            }
+            if (position > topValue) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
                 var navBarOuterHeight = $(".navbar-header").outerHeight();
                 searchAppliedContainer.addClass("py-lg-1");
@@ -838,9 +862,13 @@ $(document).ready(function () {
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
                     refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    searchAppliedContainer.css("position", "sticky");
+                    searchAppliedContainer.removeClass("desktop-sticky");
                 } else {
-                    searchAppliedContainer.css("top", 0);
+                    // searchAppliedContainer.css("top", "0");
+                    searchAppliedContainer.css("position", "static");
                     refinementBar.css("top", stickySearchOuterHeight);
+                    searchAppliedContainer.addClass("desktop-sticky");
                 }
             } else {
                 searchAppliedContainer.removeClass("py-lg-1");

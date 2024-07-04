@@ -652,7 +652,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             margin-right: rem-calc(-100);
 
             @include media-breakpoint-down(lg) {
-                top: rem-calc(52);
+                top: rem-calc(50);
                 margin-right: 0;
                 border-top: 1px solid $black;
             }
@@ -793,7 +793,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 @include media-breakpoint-down(lg) {
                     font-size: rem-calc(16);
                     width: 100%;
-                    height: 4rem;
+                    height: 38px;
                     background-color: $white;
                     border: 0;
                     background-image: none;
@@ -930,4 +930,23 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
 .suggestions .product-tile .tile-body .price .sales {
     color: #000000;
+}
+
+.plp-sticky-search {
+    .search-box .search-field:focus {
+        background: transparent !important;
+    }
+    .search-svg-icon {
+        color: white !important;
+    }
+    .custom-feedback {
+        display: none;
+        margin: 0 !important;
+    }
+}
+
+.search-applied-container {
+    @include media-breakpoint-down(sm) {
+        flex-direction: column !important;
+    }
 }
