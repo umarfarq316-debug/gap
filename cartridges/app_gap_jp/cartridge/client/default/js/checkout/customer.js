@@ -150,6 +150,10 @@ module.exports = {
 
             $("[name$=\"_customer_brandpreference\"]").val(brandpreference);
         });
+        
+        if ($(".email-subscription input[type='checkbox']").is(":checked")) {
+            updateSubscriptionHtml();
+        }
 
         $(".email-subscription input[type=\"checkbox\"]").on("change", function () {
             updateSubscriptionHtml();
