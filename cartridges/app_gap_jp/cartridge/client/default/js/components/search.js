@@ -331,7 +331,6 @@ module.exports = function () {
         }
     });
 
-
     $(document).click(function (event) { 
         var $flyout = $('.suggestions-wrapper-static');
         if (!IsMobile) {

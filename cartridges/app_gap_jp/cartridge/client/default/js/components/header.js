@@ -286,6 +286,7 @@ module.exports = function () {
 
     $(document).on("click", ".js-button-close", function () {
         $(".close-button button").trigger("click");
+        $('html, body').animate({ scrollTop: $(window).scrollTop() - 10 }, 100);
     });
 
     $(document).on("click", ".js-mobile-back-btn", function () {
@@ -374,6 +375,7 @@ module.exports = function () {
     // script for selected header link 
     $(".mobile-menu-search,.plp-sticky-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
+        $(".suggestions-wrapper-static").removeClass("d-none");
     });
 
 };

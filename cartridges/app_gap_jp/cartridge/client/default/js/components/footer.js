@@ -6,6 +6,7 @@ var breakpointUtil = require("../util/breakpoints");
 var breakpointSize = breakpointUtil.breakpoints.lg;
 var windowWidth = $(window).width();
 
+
 module.exports = function () {
     $(".back-to-top").click(function () {
         scrollAnimate();
@@ -16,15 +17,26 @@ module.exports = function () {
         var scrollPosition = $(window).scrollTop();
         var windowHeight = $(window).height();
         var documentHeight = $(document).height();
-        var triggerPosition = documentHeight * 0.9;
-
-        if (scrollPosition + windowHeight >= triggerPosition) {
-            $(".back-to-top").addClass("show");
-            $(".helpButton").addClass("bottom-space");
-            $(".back-to-top").removeClass("d-none");
+        var triggerPosition = $("#footercontent").offset().top - 50;
+        var  IsMobile = windowWidth < breakpointSize;
+        if (IsMobile) {
+            if (scrollPosition + windowHeight >= triggerPosition ) {
+                $(".back-to-top").addClass("show");
+                $(".helpButton").addClass("bottom-space");
+                $(".back-to-top").removeClass("d-none");
+            } else {
+                $(".back-to-top").removeClass("show");
+                $(".helpButton").removeClass("bottom-space");
+            }
         } else {
-            $(".back-to-top").removeClass("show");
-            $(".helpButton").removeClass("bottom-space");
+            if ($(window).scrollTop() > 0) {
+                $(".back-to-top").addClass("show");
+                $(".helpButton").addClass("bottom-space");
+                $(".back-to-top").removeClass("d-none");
+            } else {
+                $(".back-to-top").removeClass("show");
+                $(".helpButton").removeClass("bottom-space");
+            }
         }
     });
 
