@@ -146,7 +146,7 @@ function updateStoresResults(data) {
         return text.replace(/(\d{2})(\d{4})(\d{4})/, "$1-$2-$3");
     });
 
-    currentHours ();
+    currentHours();
 }
 
 /**
@@ -213,6 +213,10 @@ function currentHours() {
         $(this).find(".today-business-hours-time").text($thisHours.replace(matcher, ""));
     });
 }
+
+window.onload = function () {
+    currentHours();
+};
 
 // Updates the reset button
 function updateResetButton() {
