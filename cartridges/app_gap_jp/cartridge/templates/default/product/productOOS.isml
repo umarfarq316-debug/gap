@@ -1,6 +1,13 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isdecorate template="common/layout/page">
+    <isscript>
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Product",
+            type: "Product",
+            ns: "product"
+        };
+    </isscript>
     <div class="container product-detail product-wrapper">
         <iscontentasset aid="pdp-oos-product-details" />
         <div class="recommendations mt-2">
