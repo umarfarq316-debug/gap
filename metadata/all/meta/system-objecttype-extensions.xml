@@ -888,6 +888,30 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="showComingSoonProduct">
+                <display-name xml:lang="x-default">Show Coming Soon Product</display-name>
+                <description xml:lang="x-default">Show Coming Soon Product</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="comingSoonDetail">
+                <display-name xml:lang="x-default">Coming Soon Detail</display-name>
+                <description xml:lang="x-default">Coming Soon Details.</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="ComingSoonStartTime">
+                <display-name xml:lang="x-default">Coming Soon Schedule Start Time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -937,6 +961,9 @@
                 <attribute attribute-id="hideSubCategoryLabel"/>
                 <attribute attribute-id="categoryGridSize"/>
                 <attribute attribute-id="showOOSProduct"/>
+                <attribute attribute-id="showComingSoonProduct"/>
+                <attribute attribute-id="comingSoonDetail"/>
+                <attribute attribute-id="ComingSoonStartTime"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
@@ -4503,6 +4530,35 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="showComingSoonFlag">
+                <display-name xml:lang="x-default">Show Coming Soon Product</display-name>
+                <description xml:lang="x-default">Show Coming Soon Product</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="futureProductActualOnlineDate">
+                <display-name xml:lang="x-default">Future Product Actual Onine Date</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="flipComingSoonFlag">
+                <display-name xml:lang="x-default">Flip ComingSoon Flag</display-name>
+                <description xml:lang="x-default">When "On" changes the ComingSoon Status</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="refinementColor">
                 <display-name xml:lang="x-default">Refinement Color</display-name>
                 <type>enum-of-string</type>
@@ -4988,6 +5044,9 @@
                 <attribute attribute-id="gapIncSEOPageTitle"/>
                 <attribute attribute-id="gapIncSEOProductname"/>
                 <attribute attribute-id="onlineExclusive"/>
+                <attribute attribute-id="showComingSoonFlag"/>
+                <attribute attribute-id="futureProductActualOnlineDate"/>
+                <attribute attribute-id="flipComingSoonFlag"/>
                 <attribute attribute-id="gapincProductName"/>
                 <attribute attribute-id="lastUpdatedDate"/>
                 <attribute attribute-id="universalSkuNumber"/>

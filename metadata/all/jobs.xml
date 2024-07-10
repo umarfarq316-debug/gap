@@ -1046,6 +1046,31 @@
             </run-once>
         </triggers>
     </job>
+    <job job-id="Export_Future_Product" priority="0">
+        <description>GAP JP - Export Future Product attributes Catalog</description>
+        <parameters>
+            <parameter name="SiteScope"/>
+        </parameters>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="custom.AssignFutureProductsToCategories" type="custom.AssignFutureProductsToCategories" enforce-restart="false">
+                <description></description>
+                <parameters>
+                    <parameter name="CategoryID"> </parameter>
+                    <parameter name="OutputFolder">/src/export/staging/future-dated-products</parameter>
+                    <parameter name="OutputFileName">future_Dated_Products_File</parameter>
+                    <parameter name="DisableStep">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-08-16Z</date>
+                <time>01:32:01.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
 
     <job job-id="XTM-DownloadAndImportFiles" priority="0">
         <description/>

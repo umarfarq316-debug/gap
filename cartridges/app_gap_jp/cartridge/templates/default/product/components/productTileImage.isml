@@ -2,6 +2,7 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <div class="image-container">
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
+    <div class="comingSoon-plp">${!empty(pdict.comingSoonDetailMsg)  ? pdict.comingSoonDetailMsg : Resource.msgf('label.comingSoon', 'common', null)}</div>
     <isset name="imageConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("imageConfig")}" scope="page" />
     <isset name="ImageWithParams" value="${product.images['hi-res'][0].url + "?q=h&w=" + imageConfig.productTile.imagesHW.width}" scope="page" />
     <isif condition="${IsGAPBrand}">

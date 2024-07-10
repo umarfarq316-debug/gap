@@ -225,9 +225,13 @@ server.replace("UpdateGrid", function (req, res, next) {
     }
     
     var catCustomAttr = (!empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct)) === true ? true : false;
+    var catAllCustomAttr = !empty(result.productSearch.category) &&result.productSearch.category.custom ? result.productSearch.category.custom : '';
+    var comingSoonDetail = !empty(result.productSearch.category) && result.productSearch.category.custom && !empty(result.productSearch.category.custom.comingSoonDetail) ? result.productSearch.category.custom.comingSoonDetail : '';
 
     res.render("search/searchResultsNoDecorator", {
         apiProductSearch: result.apiProductSearch,
+        comingSoonDetail: JSON.stringify(comingSoonDetail),
+        catAllCustomAttr: catAllCustomAttr,
         productSearch: result.productSearch,
         maxSlots: result.maxSlots,
         reportingURLs: result.reportingURLs,

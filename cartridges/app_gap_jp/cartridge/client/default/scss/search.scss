@@ -222,12 +222,39 @@
     background: rgba(43, 43, 43, 0.533);
 }
 
+.comingSoon-plp  {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0px;
+    top: 0px;
+    display: none;
+    -webkit-box-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    font-weight: 700;
+    background: rgba(43, 43, 43, 0.533);
+}
+
 .OOS {
     .soldout-plp{
         display: flex;
     }
 }
 
+.PCS {
+    .comingSoon-plp {
+        display: flex;
+    }
+}
+.plp-category.PCS { 
+    pointer-events :none;
+    .product-tile .tile-body .ratings {
+        display: none
+    }
+}
 .plp-category.OOS { 
     pointer-events :none;
     .product-tile .tile-body .ratings {
