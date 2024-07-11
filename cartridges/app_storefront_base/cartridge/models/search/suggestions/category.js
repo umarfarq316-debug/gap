@@ -2,7 +2,6 @@
 
 var URLUtils = require('dw/web/URLUtils');
 var endpoint = 'Search-Show';
- var catalogMgr = require("dw/catalog/CatalogMgr");
 
 /**
  * @constructor
@@ -29,13 +28,11 @@ function CategorySuggestions(suggestions, maxItems) {
 
         if (iter.hasNext()) {
             category = iter.next().category;
-            var parentCategory = catalogMgr.getCategory(category.parent.ID);
             this.categories.push({
                 name: category.displayName,
                 imageUrl: category.image ? category.image.url : '',
                 url: URLUtils.url(endpoint, 'cgid', category.ID),
                 parentID: category.parent.ID,
-                parentCategoryName : parentCategory ? parentCategory.parent.displayName : null,
                 parentName: category.parent.displayName
             });
         }
