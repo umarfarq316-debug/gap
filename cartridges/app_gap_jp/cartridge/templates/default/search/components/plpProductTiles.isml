@@ -55,7 +55,7 @@
                             </isobject>
                         </div>
                     <iselseif condition="${!isInStock && !isComingSoon}">
-                        <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock? 'OOS' : ''} condition1OOS">
+                        <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock && FlipComingSOonStatus? 'OOS' : ''} condition1OOS">
                             <isobject object="${product.productSearchHit}" view="searchhit">
                                 <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr, 'comingSoonDetailMsg', subCategoryCustom.comingSoonDetail)}" />
                             </isobject>

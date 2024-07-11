@@ -42,7 +42,6 @@ function checkStock(product) {
     } else {
         Logger.error(Resource.msgf("product.offline.or.not.master.variant", "cart", null, product.ID));
     }
-
     return canBeAdded;
 }
 base.isProductInStock = function (productID) {
@@ -52,10 +51,6 @@ base.isProductInStock = function (productID) {
         return false;
     }
     return checkStock(ProductMgr.getProduct(productID));
-};
-
-base.getComingSoonDetail = function (product) {
-    return product.comingSoonDetailMsg;
 };
 base.isFlipComingSoon = function (productID) {
     var ProductMgr = require("dw/catalog/ProductMgr");
@@ -98,7 +93,7 @@ function checkComingSoon(product) {
     }
     if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date() && (product.custom.flipComingSoonFlag == true)) {
         return true;
-    } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && empty(product.custom.futureProductActualOnlineDate) && !isInstock) {
+    } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && !isInstock) {
         return true;
     }
     return false;
