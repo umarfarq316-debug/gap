@@ -96,10 +96,6 @@ function checkComingSoon(product) {
         Logger.error(Resource.msg("product.not.found"));
         return false;
     }
-    if (product.ID == "718112006") {
-        var test = "a";
-    }
-
     if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date() && (product.custom.flipComingSoonFlag == true)) {
         return true;
     } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && empty(product.custom.futureProductActualOnlineDate) && !isInstock) {

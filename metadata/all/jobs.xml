@@ -1046,20 +1046,34 @@
             </run-once>
         </triggers>
     </job>
-    <job job-id="Export_Future_Product" priority="0">
-        <description>GAP JP - Export Future Product attributes Catalog</description>
+    <job job-id="Export_Future_Product">
+        <description>GAP JP - Export Future Product attributes from categories</description>
         <parameters>
             <parameter name="SiteScope"/>
         </parameters>
         <flow>
             <context site-id="ShopJP"/>
-            <step step-id="custom.AssignFutureProductsToCategories" type="custom.AssignFutureProductsToCategories" enforce-restart="false">
-                <description></description>
+            <step step-id="AssignFutureProductsToCategories" type="custom.AssignFutureProductsToCategories" enforce-restart="false">
+                <description/>
                 <parameters>
-                    <parameter name="CategoryID"> </parameter>
+                    <parameter name="CategoryID">gap</parameter>
                     <parameter name="OutputFolder">/src/export/staging/future-dated-products</parameter>
                     <parameter name="OutputFileName">future_Dated_Products_File</parameter>
-                    <parameter name="DisableStep">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="FutureProductsImport" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">export/staging/future-dated-products</parameter>
+                    <parameter name="FileNamePattern">future_Dated_Products_File*.*</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/staging/future-dated-products</parameter>
                 </parameters>
             </step>
         </flow>
@@ -1067,11 +1081,10 @@
         <triggers>
             <run-once enabled="false">
                 <date>2022-08-16Z</date>
-                <time>01:32:01.000Z</time>
+                <time>01:32:00.000Z</time>
             </run-once>
         </triggers>
     </job>
-
     <job job-id="XTM-DownloadAndImportFiles" priority="0">
         <description/>
         <parameters/>
