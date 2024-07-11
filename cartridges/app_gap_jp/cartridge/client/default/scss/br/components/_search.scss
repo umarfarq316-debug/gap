@@ -1016,3 +1016,40 @@ header {
         width: 24rem !important;
     }
 }
+
+// Sticky Search BR Icon Starts
+
+.search-applied-container.sticky {
+    justify-content: right;
+    overflow: hidden;
+
+    .search-icon-filters {
+        display: block;
+        cursor: pointer;
+
+        @include media-breakpoint-down(sm) {
+            order: 3;
+        }
+    }
+}
+
+.search-icon-filters {
+    .svg-icon-search {
+        padding-top: 4px;
+        margin-left: 5px;
+    }
+
+    display: none;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        height: calc(100% - 2.4rem);
+        top: 1.2rem;
+        border: 1px solid $black;
+        border-color: $white;
+    }
+}
+
+// Sticky Search BR Icon Ends
