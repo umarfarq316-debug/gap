@@ -78,6 +78,7 @@
                                 </span>
                             </a>
                         </li>
+                        <isprint value="${category.parentCategoryName}" encoding="off" />
                     </isloop>
                 </ul>
             </isif>
