@@ -12,32 +12,37 @@ module.exports = function () {
         scrollAnimate();
     });
 
+    var lastScrollTop = 0;
+
     $(window).on("scroll", function () {
-        
-        var scrollPosition = $(window).scrollTop();
-        var windowHeight = $(window).height();
+        var currentScrollTop = $(this).scrollTop();
+        var scrollPosition = $(window).scrollTop() + $(window).height();
         var documentHeight = $(document).height();
-        var triggerPosition = $("#footercontent").offset().top - 50;
-        var  IsMobile = windowWidth < breakpointSize;
-        if (IsMobile) {
-            if (scrollPosition + windowHeight >= triggerPosition ) {
+        var windowWidth = $(window).width();
+        var isDesktop = windowWidth > 768; // Adjust this value based on your responsive design breakpoint
+
+        if (currentScrollTop > 300) {
+            if ((isDesktop && documentHeight - scrollPosition <= 684) || (!isDesktop && documentHeight - scrollPosition <= 1186)) {
+                // Within 684px of the bottom on desktop or within 1186px of the bottom on mobile
                 $(".back-to-top").addClass("show");
                 $(".helpButton").addClass("bottom-space");
                 $(".back-to-top").removeClass("d-none");
-            } else {
+            } else if (currentScrollTop > lastScrollTop) {
+                // Scrolling down
                 $(".back-to-top").removeClass("show");
                 $(".helpButton").removeClass("bottom-space");
+            } else {
+                // Scrolling up
+                $(".back-to-top").addClass("show");
+                $(".helpButton").addClass("bottom-space");
+                $(".back-to-top").removeClass("d-none");
             }
         } else {
-            if ($(window).scrollTop() > 0) {
-                $(".back-to-top").addClass("show");
-                $(".helpButton").addClass("bottom-space");
-                $(".back-to-top").removeClass("d-none");
-            } else {
-                $(".back-to-top").removeClass("show");
-                $(".helpButton").removeClass("bottom-space");
-            }
+            $(".back-to-top").removeClass("show");
+            $(".helpButton").removeClass("bottom-space");
         }
+
+        lastScrollTop = currentScrollTop;
     });
 
     $("form.newsletter-form").submit(function (e) {
