@@ -4811,6 +4811,30 @@
                 <externally-defined-flag>false</externally-defined-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+			<attribute-definition attribute-id="gapIncdepartmentNumber">
+                <display-name xml:lang="x-default">Gap Inc Department Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="gapIncdivisionNumber">
+                <display-name xml:lang="x-default">Gap Inc Division Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="washTags">
                 <display-name xml:lang="x-default">washTags</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory washTags for men, women and kids products.</description>
@@ -4991,6 +5015,8 @@
                 <attribute attribute-id="gapincProductName"/>
                 <attribute attribute-id="lastUpdatedDate"/>
                 <attribute attribute-id="universalSkuNumber"/>
+				<attribute attribute-id="gapIncdepartmentNumber"/>
+                <attribute attribute-id="gapIncdivisionNumber"/>
             </attribute-group>
             <attribute-group group-id="searchRefinements">
                 <display-name xml:lang="x-default">Search Refinements</display-name>
