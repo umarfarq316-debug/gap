@@ -1000,3 +1000,19 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         flex-direction: column !important;
     }
 }
+
+.category-results .item {
+    color: black;
+    font-family: $font-lynstone;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 700;
+}
+ 
+.parentCatStyle {
+    color: #6666;
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+}
