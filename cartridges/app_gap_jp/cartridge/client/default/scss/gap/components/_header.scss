@@ -484,4 +484,18 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
     }
 }
-
+.category-results .item {
+    color: $tundora;
+    font-family: $font-lynstone;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 700;
+}
+ 
+.parentCatStyle {
+    color: $gray42;
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+}

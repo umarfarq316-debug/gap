@@ -71,14 +71,14 @@
                 </div>
                 <ul class="items list">
                     <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex" begin="0" end="2">
-                        <li class="item" id="category-${listindex.index}" role="option">
+                        <li class="item" id="category-${listindex.index}" role="option" style="font">
                             <a href="${category.url}" class="suggestion-link d-flex">
                                 <span class="name">
                                     <isprint value="${category.name}" encoding="off" />
                                 </span>
                             </a>
                         </li>
-                        <isprint value="${category.parentCategoryName}" encoding="off" />
+                        <span class="parentCatStyle"><isprint value="${category.parentCategoryName}" encoding="off" /></span>
                     </isloop>
                 </ul>
             </isif>
