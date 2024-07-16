@@ -41,6 +41,22 @@
     }
 }
 
+.navbar-header {
+    .search-link {
+        @include media-breakpoint-down(lg) {
+            .close-btn-wrap {
+                text-align: center;
+                padding-left: 8px;
+                padding-right: 5px;
+                .close-text {
+                    font-size: 9px;
+                    color: $black;
+                }
+            }
+        }
+    }
+}
+
 .suggestions-wrapper,
 .suggestions-wrapper-static {
     position: absolute;
@@ -48,10 +64,12 @@
     right: 0;
     top: rem-calc(56);
     z-index: 10;
+    border-top: 1px solid $black;
 
     @include media-breakpoint-down(lg) {
         top: rem-calc(57);
         width: 100%;
+        border-top: 0;
     }
 
     .suggestions {
@@ -109,18 +127,9 @@
     }
 
     .view-all-search-results {
-        margin-bottom: rem-calc(40);
-        margin-top: rem-calc(13);
-        margin-left: 20%;
-
-        @include media-breakpoint-down(lg) {
-            margin-left: 12%;
-        }
-
-        @include media-breakpoint-between(sm, lg) {
-            margin-left: 0;
-            text-align: center;
-        }
+        margin-bottom: rem-calc(15);
+        margin-top: rem-calc(15);
+        text-align: center;
 
         a {
             color: $nero;
@@ -130,18 +139,26 @@
             letter-spacing: rem-calc(1);
             text-transform: uppercase;
             text-decoration: none;
+            display: inline-block;
+            &:hover {
+                background-color: $nero;
+                color: $white;
+            }
         }
     }
 }
 
 .default-suggestions {
-    width: rem-calc(315);
+    width: rem-calc(470);
     padding: 0;
     position: relative;
     background-color: $white;
     right: 0;
     top: rem-calc(16);
     z-index: 3;
+    @include media-breakpoint-up(lg) {
+        padding: 16px 32px 32px;
+    }
 
     @include media-breakpoint-down(lg) {
         right: 0;
@@ -197,6 +214,94 @@
     .item {
         padding: 0;
     }
+    // 1891 - new search improvements 
+
+    .sec-header {
+        padding: 16px 16px 8px 16px;
+        .header-text {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px; 
+            color: $tundora;
+        }
+    }
+    .sec-content {
+        padding: 0 16px;
+    }
+
+    .header-icon {
+        width: 14px;
+        height: 14px;
+        display: inline-block;
+        background-repeat: no-repeat;
+        vertical-align: top;
+        margin-right: 4px;
+        margin-top: 3px;
+        line-height: 14px;
+        &.trend {
+            background-image: url("../images/Trending.svg");
+        }
+        &.history {
+            background-image: url("../images/Clock-new.svg");
+        }
+    }
+
+    .trending-words ul {
+        font-size: 0;
+         li {
+            display: inline-block;
+            a {
+                padding: 8px;
+                border: 1px solid $nero;
+                margin: 0 8px 8px 0;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 24px;
+                text-decoration: none;    
+                display: block;    
+                color: $nero;              
+            }
+        }
+    }
+
+    .history-list {
+        li {
+            color: $nero;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 22px;
+            padding: 5px 0;
+            position: relative;
+
+            .icon-del {
+                position: absolute;
+                right: 0;
+                font-size: 28px;
+                font-weight: normal;
+                color: $tundora;
+                top: 2px;
+                cursor: pointer;
+            }
+        }
+    }
+    .feature-section , .store-section {
+        border-bottom: 1px solid $bright-gray;
+    }
+
+    .feature-header {
+        padding: 32px 8px 16px 8px;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+        color: $nero;
+        span {
+            border-bottom: 1px solid $black;
+        }
+    }
 }
 
 .navbar-header {
@@ -208,7 +313,7 @@
     .search-link {
         .modal-dialog {
             .modal-body-search {
-                padding: rem-calc(16);
+                padding: rem-calc(10);
             }
             
             .backspace-icon {
@@ -216,7 +321,7 @@
                 top: rem-calc(25);
 
                 @include media-breakpoint-between(sm, lg) {
-                    right: 10%;
+                    right: 15%;
                 }
             }
 
@@ -227,14 +332,7 @@
             }
         }
     }
-
-    .suggestions {
-        .item {
-            display: block;
-            padding: rem-calc(0 0 12);
-        }
-    }
-
+    
     .header-links-right {
         .header-links {
             height: rem-calc(52);
@@ -278,16 +376,13 @@
     }
 
     .items {
-        padding: 0.313em 0;
-
         .list {
             padding: 0;
             list-style-type: none;
             align-items: flex-start;
 
             li {
-                min-height: rem-calc(308);
-                padding: rem-calc(8 4 16 4);
+                padding: rem-calc(8 4 0 4);
             }
         }
 
@@ -361,10 +456,12 @@
                 a {
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
+                    color: $nero;
                 }
             }
 
             .price {
+                color: $nero;
                 .range {
                     line-height: rem-calc(20);
                 }
@@ -378,7 +475,26 @@
                 padding: 0;
             }
         }
-    }    
+    }   
+
+    .search-results {
+        .item {
+            display: block;
+            padding: rem-calc(4 0);
+            font-size: 16px;
+            line-height: 22px; 
+            a {
+                text-decoration: none;
+                color: &nero;
+            }
+        }
+        .category-header {
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            line-height: 20px;
+        }
+    }
 }
 
 .more-below {
@@ -408,6 +524,36 @@
     }
 }
 
-.gap .suggestions-wrapper-static{
-    top: rem-calc(40);
+.suggestions-wrapper {
+    .suggestions {
+        .suggest-product-grid {
+            .header {
+                font-size: 14px;
+            }
+        }
+    }
 }
+
+.page {
+    .navbar-header {
+        .search {
+            .suggestions-wrapper {
+                .suggestions {
+                    padding-bottom: 24px;
+                }
+                .view-all-search-results {
+                    a {
+                        padding: 12px 22px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.suggest-product-grid .product-tile {
+    @include media-breakpoint-down(md) {
+        min-height: auto;
+    }
+}
+
