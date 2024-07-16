@@ -248,18 +248,11 @@
     .comingSoon-plp {
         display: block;
 
-        .coming-soon-label {
-            text-transform: uppercase !important;
-        }
-
         span {
             width: 100%;
             display: block;
             position: relative;
-            top: 49%;
-            -ms-transform: translateY(-49%);
-            transform: translateY(-49%);
-            text-transform: initial !important;
+            top: 50%;
         }
     }
 }
