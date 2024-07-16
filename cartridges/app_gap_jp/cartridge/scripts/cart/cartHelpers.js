@@ -29,16 +29,6 @@ function checkStock(product) {
             return checkStock(variationProduct);
         });
         canBeAdded = inStockVariants.length > 0;
-    } else if (!product.online && product.custom.showComingSoonFlag) {
-        if (product.product && product.variant) {
-            perpetual = inventoryRecord && inventoryRecord.perpetual;
-            canBeAdded = (perpetual || (inventoryRecord ? inventoryRecord.ATS.value : 0) > 0);
-        } else if (product.master || product.variationGroup) {
-            inStockVariants = product.variants.toArray().filter(function (variationProduct) {
-                return checkStock(variationProduct);
-            });
-            canBeAdded = inStockVariants.length > 0;
-        }
     } else {
         Logger.error(Resource.msgf("product.offline.or.not.master.variant", "cart", null, product.ID));
     }
