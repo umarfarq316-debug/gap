@@ -716,7 +716,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             a{ font-family: "Lynstone-regular";
                 color: $black;
                 b {
-                    font-family: "Lynstone";
+                    color: black;
+                    font-family: $font-lynstone;
+                    font-size: 16px !important;
+                    font-style: normal;
+                    font-weight: 700;
                 }
             }
         }
@@ -999,14 +1003,6 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     @include media-breakpoint-down(sm) {
         flex-direction: column !important;
     }
-}
-
-.category-results .item {
-    color: black;
-    font-family: $font-lynstone;
-    font-size: 16px !important;
-    font-style: normal;
-    font-weight: 700;
 }
  
 .parentCatStyle {
