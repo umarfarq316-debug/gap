@@ -91,7 +91,7 @@ jobs:
           CERT_B64: ${{ secrets.CERTIFICATE_2FA }}
         run: |
           echo "$CERT_B64" | base64 --decode > certificate.p12
-          sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -i ${{vars.CERT_INSTANCE_URL}} -c certificate.p12 -p "${{secrets.CERTIFICATE_PASSWORD}}" -a -D
+          sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -i ${{vars.CERT_INSTANCE_URL}} -c certificate.p12 -p "${{secrets.CERTIFICATE_PASSWORD}}" -a --self-signed -D
           rm -f certificate.p12
 
       - name: ZIP and import metadata
