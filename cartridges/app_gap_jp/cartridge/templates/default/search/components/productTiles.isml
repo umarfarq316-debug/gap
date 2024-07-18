@@ -5,7 +5,7 @@
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
     <isset name="catAllCustomAttr" value="${pdict.catAllCustomAttr}" scope="page" />
-    <isset name="comingSoonDetail" value="${catAllCustomAttr.comingSoonDetail ? catAllCustomAttr.comingSoonDetail : false}" scope="page" />
+    <isset name="comingSoonDetail" value="${catAllCustomAttr.comingSoonDetail ? catAllCustomAttr.comingSoonDetail : ""}" scope="page" />
     <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
     <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.productID)}" scope="page" />    
     <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
