@@ -905,13 +905,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="ComingSoonStartTime">
-                <display-name xml:lang="x-default">Coming Soon Schedule Start Time</display-name>
-                <type>datetime</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="ExternalSearch">
@@ -963,7 +956,6 @@
                 <attribute attribute-id="showOOSProduct"/>
                 <attribute attribute-id="showComingSoonProduct"/>
                 <attribute attribute-id="comingSoonDetail"/>
-                <attribute attribute-id="ComingSoonStartTime"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>

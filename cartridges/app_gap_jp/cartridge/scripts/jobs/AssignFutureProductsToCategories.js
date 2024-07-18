@@ -173,15 +173,24 @@ function execute(parameters) {
             var BrandHelper = require("*/cartridge/scripts/helpers/brand");
             var brand = BrandHelper.getActiveBrandId();
             var catalogID;
-            if (brand == "gap") {
-                catalogID = "gap-master-catalog";
-            } else {
-                catalogID = "br-master-catalog";
-            }
             var categoryIDsString = parameters.CategoryID;
-            var outputFileName = parameters.OutputFileName;//parameters.OutputFileName;
-            var outputFolder = File.IMPEX + parameters.OutputFolder;//parameters.OutputFolder;
-
+            var outputFileName = parameters.OutputFileName;
+            var outputFolder = File.IMPEX + parameters.OutputFolder;
+            var categoryIDs = categoryIDsString.split(',');
+            var cidParam = CatalogMgr.getCategory(categoryIDs[0]);
+            if (cidParam.topLevel) {
+                if (cidParam.ID == "gap") {
+                    catalogID = "gap-master-catalog";
+                } else {
+                    catalogID = "br-master-catalog";
+                }
+            } else {
+                if (brand == "gap") {
+                    catalogID = "gap-master-catalog";
+                } else {
+                    catalogID = "br-master-catalog";
+                }
+            }
             // Create output folder if not exists
             createDirectoryIfNotExists(outputFolder);
 
@@ -195,8 +204,6 @@ function execute(parameters) {
             XMLWriter.writeStartElement('catalog'); // begin xml node catalog
             XMLWriter.writeAttribute('xmlns', 'http://www.demandware.com/xml/impex/catalog/2006-10-31');
             XMLWriter.writeAttribute('catalog-id', catalogID);
-
-            var categoryIDs = categoryIDsString.split(',');
 
             var productsArray = [];
             var assignmentsArray = [];
