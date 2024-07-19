@@ -20,6 +20,11 @@ function createDirectoryIfNotExists(path) {
     }
 }
 
+/**
+ * @description Formats date to 'YYYY-MM-DDThh:mm:ss.sss+0000'
+ * @param {Date} date The date to format
+ * @returns {String} The formatted date string
+ */
 function formatDate(date) {
     var pad = function (num) { return ('00' + num).slice(-2); };
     return date.getFullYear() + '-' +
@@ -119,46 +124,41 @@ function writeCategoryAssignmentXML(product, XMLWriter, brand, assignmentsSet) {
 }
 
 /**
- * @description iterate each category id, fetch products and write to XML file
+ * @description Recursively gathers products and their assignments from a category and its subcategories
  *
- * @param {String} categoryID {Category ID}
- * @param {XMLStreamWriter} XMLWriter {XMLWriter object}
+ * @param {dw.catalog.Category} category {Category object}
  * @param {Array} productsArray {Array to hold product objects}
  * @param {Array} assignmentsArray {Array to hold category assignment objects}
+ * @param {Set} productSet {Set to track unique products}
+ * @param {boolean} parentFlagOn {Flag to indicate if parent category has the coming soon flag enabled}
  */
-function gatherProductsAndAssignmentsFromCategory(categoryID, productsArray, assignmentsArray, productSet) {
-    try {
-        var category = CatalogMgr.getCategory(categoryID.trim());
-        if (!category) {
-            throw new Error('Category not found for ID: ' + categoryID);
-        }
+function gatherProductsAndAssignmentsFromCategory(category, productsArray, assignmentsArray, productSet, parentFlagOn) {
+    var catComingSoon = category.custom && category.custom.showComingSoonProduct ? category.custom.showComingSoonProduct : false;
+    if (parentFlagOn || catComingSoon) {
+        var products = category.products;
 
-        var catComingSoon = category.custom && category.custom.showComingSoonProduct ? category.custom.showComingSoonProduct : false;
-        if (catComingSoon) {
-            var products = category.products;
-
-            products.toArray().forEach(function(product) {
-                if (product.custom.showComingSoonFlag && !productSet.has(product.ID)) {
-                    productsArray.push(product);
-                    assignmentsArray.push({
-                        product: product,
-                        categoryID: category.ID
-                    });
-                    productSet.add(product.ID);
-                }
-            });
-        }
-        var subCategories = category.getOnlineSubCategories().toArray();
-        subCategories.forEach(function(subCategory) {
-            gatherProductsAndAssignmentsFromCategory(subCategory.ID, productsArray, assignmentsArray, productSet);
+        products.toArray().forEach(function(product) {
+            if (product.custom.showComingSoonFlag && !productSet.has(product.ID)) {
+                productsArray.push(product);
+                assignmentsArray.push({
+                    product: product,
+                    categoryID: category.ID
+                });
+                productSet.add(product.ID);
+            }
         });
 
-    } catch (e) {
-        Logger.error('Error in function gatherProductsAndAssignmentsFromCategory for category ' + categoryID + ': ' + e.toString());
-        throw e;
+        var subCategories = category.getOnlineSubCategories().toArray();
+        subCategories.forEach(function (subCategory) {
+            gatherProductsAndAssignmentsFromCategory(subCategory, productsArray, assignmentsArray, productSet, true);
+        });
+    } else {
+        var subCategories = category.getOnlineSubCategories().toArray();
+        subCategories.forEach(function (subCategory) {
+            gatherProductsAndAssignmentsFromCategory(subCategory, productsArray, assignmentsArray, productSet, false);
+        });
     }
 }
-
 
 /**
  * @description Entry function for the job
@@ -211,7 +211,10 @@ function execute(parameters) {
             var productSet = new Set();
             // Loop through each category ID to gather products and assignments
             categoryIDs.forEach(function (categoryID) {
-                gatherProductsAndAssignmentsFromCategory(categoryID, productsArray, assignmentsArray, productSet);
+                var category = CatalogMgr.getCategory(categoryID.trim());
+                if (category) {
+                    gatherProductsAndAssignmentsFromCategory(category, productsArray, assignmentsArray, productSet, false);
+                }
             });
 
             // Write all product entries to XML

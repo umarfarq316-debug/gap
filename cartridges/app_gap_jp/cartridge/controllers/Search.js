@@ -106,6 +106,7 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
         var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
+        viewData.showComingSoonFlag  = plpProductSearch.showComingSoonFlag;
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
@@ -225,13 +226,16 @@ server.replace("UpdateGrid", function (req, res, next) {
     }
     
     var catCustomAttr = (!empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct)) === true ? true : false;
-    var catAllCustomAttr = !empty(result.productSearch.category) &&result.productSearch.category.custom ? result.productSearch.category.custom : '';
+    var showComingSoonFlag = !empty(result.productSearch.category) && result.productSearch.category.custom && result.productSearch.category.custom.showComingSoonProduct ? result.productSearch.category.custom.showComingSoonProduct : false;
+    if (!empty(result.productSearch.category) && result.productSearch.category.parent && !showComingSoonFlag) {
+        showComingSoonFlag = result.productSearch.category.parent && result.productSearch.category.parent.custom && result.productSearch.category.parent.custom.showComingSoonProduct ? result.productSearch.category.parent.custom.showComingSoonProduct : false;
+    }
     var comingSoonDetail = !empty(result.productSearch.category) && result.productSearch.category.custom && !empty(result.productSearch.category.custom.comingSoonDetail) ? result.productSearch.category.custom.comingSoonDetail : '';
 
     res.render("search/searchResultsNoDecorator", {
         apiProductSearch: result.apiProductSearch,
         comingSoonDetail: JSON.stringify(comingSoonDetail),
-        catAllCustomAttr: catAllCustomAttr,
+        showComingSoonFlag: showComingSoonFlag,
         productSearch: result.productSearch,
         maxSlots: result.maxSlots,
         reportingURLs: result.reportingURLs,
