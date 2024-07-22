@@ -2,16 +2,18 @@
 <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="showComingSoonFlag" value="${pdict.showComingSoonFlag}" scope="page" />
+<isset name="comingSoonDetail" value="${pdict.comingSoonDetail ? pdict.comingSoonDetail : ""}" scope="page" />
 
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
     <isset name="catAllCustomAttr" value="${pdict.catAllCustomAttr}" scope="page" />
-    <isset name="comingSoonDetail" value="${catAllCustomAttr.comingSoonDetail ? catAllCustomAttr.comingSoonDetail : ""}" scope="page" />
     <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
-    <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.productID)}" scope="page" />    
+    <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.productID)}" scope="page" />
+    <isset name="FlipComingSOonStatus" value="${cartHelper.isFlipComingSoon(product.productID)}" scope="page" />
     <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
     <isset name="showShade" value="${ !isInStock && catCustomAttr === true ? true : false}" scope="page" />
     <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
+    <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
     <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
     <iselse>
         <isif condition="${catCustomAttr}">
@@ -39,7 +41,7 @@
                         <isobject object="${product.productSearchHit}" view="searchhit">
                             <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade, 'comingSoonDetailMsg', comingSoonDetail)}" />
                         </isobject>
-                    </div>    
+                    </div>
                 <iselse/>
                     <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${!isInStock ? 'OOS' : ''}">
                         <isobject object="${product.productSearchHit}" view="searchhit">

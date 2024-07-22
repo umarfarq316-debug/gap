@@ -63,6 +63,7 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var mainCategory = apiProductSearch.category;
     var showOOSProduct = mainCategory.custom.showOOSProduct;
     var showComingSoonProduct = mainCategory.custom.showComingSoonProduct ? mainCategory.custom.showComingSoonProduct : false;
+    var comingSoonDetail = mainCategory.custom.comingSoonDetail ? mainCategory.custom.comingSoonDetail : "";
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
@@ -108,6 +109,7 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
         };
     }
     result.showComingSoonFlag = showComingSoonProduct;
+    result.comingSoonDetail = comingSoonDetail;
     return result;
 };
 
