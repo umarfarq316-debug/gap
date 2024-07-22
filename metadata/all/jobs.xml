@@ -1046,7 +1046,82 @@
             </run-once>
         </triggers>
     </job>
-
+    <job job-id="Export_Future_Product_GAP">
+        <description>GAP JP - Export Future Product attributes Catalog</description>
+        <parameters>
+            <parameter name="SiteScope"/>
+        </parameters>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="AssignFutureProductsToCategories" type="custom.AssignFutureProductsToCategories" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="CategoryID">gap</parameter>
+                    <parameter name="OutputFolder">/src/export/staging/gap/future-dated-products</parameter>
+                    <parameter name="OutputFileName">future_Dated_Products_gap_File</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportCatalog" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">export/staging/gap/future-dated-products</parameter>
+                    <parameter name="FileNamePattern">future_Dated_Products_gap_File*.*</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/staging/gap/future-dated-products</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2022-08-16Z</date>
+                <time>01:32:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+        <job job-id="Export_Future_Products_BR">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="AssignFutureProductsToCategories" type="custom.AssignFutureProductsToCategories" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="CategoryID">br</parameter>
+                    <parameter name="OutputFolder">/src/export/staging/br/future-dated-products</parameter>
+                    <parameter name="OutputFileName">future_Dated_Products_br_File</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportCatalog" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">export/staging/br/future-dated-products</parameter>
+                    <parameter name="FileNamePattern">future_Dated_Products_br_File*.*</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/staging/br/future-dated-products</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2024-07-20Z</date>
+                <time>20:59:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
     <job job-id="XTM-DownloadAndImportFiles" priority="0">
         <description/>
         <parameters/>

@@ -32,19 +32,62 @@ function checkStock(product) {
     } else {
         Logger.error(Resource.msgf("product.offline.or.not.master.variant", "cart", null, product.ID));
     }
-
     return canBeAdded;
 }
 base.isProductInStock = function (productID) {
     var ProductMgr = require("dw/catalog/ProductMgr");
-
     if (!productID) {
         Logger.error(Resource.msg("stock.check.missing.productid", "cart", null));
         return false;
     }
     return checkStock(ProductMgr.getProduct(productID));
 };
+base.isFlipComingSoon = function (productID) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
 
+    if (!productID) {
+        Logger.error(Resource.msg("ComingSoon.check.missing.productid", "cart", null));
+        return false;
+    }
+    return checkFlipComingSoon(ProductMgr.getProduct(productID));
+};
+function checkFlipComingSoon(product) {
+    var showComingSoonFlag = product.custom.showComingSoonFlag ? product.custom.showComingSoonFlag: false;
+    if (!product) {
+        Logger.error(Resource.msg("product.not.found"));
+        return false;
+    }
+    //check online from and change for case/instock/oOS 
+
+    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date() && (product.custom.flipComingSoonFlag)) {
+        return true;
+    }
+    return false;
+}
+base.isProductComingSoon = function (productID) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
+
+    if (!productID) {
+        Logger.error(Resource.msg("ComingSoon.check.missing.productid", "cart", null));
+        return false;
+    }
+    return checkComingSoon(ProductMgr.getProduct(productID));
+};
+
+function checkComingSoon(product) {
+    var showComingSoonFlag = product.custom.showComingSoonFlag ? product.custom.showComingSoonFlag: false;
+    var isInstock = base.isProductInStock(product.ID);
+    if (!product) {
+        Logger.error(Resource.msg("product.not.found"));
+        return false;
+    }
+    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date() && (product.custom.flipComingSoonFlag == true)) {
+        return true;
+    } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && !isInstock) {
+        return true;
+    }
+    return false;
+}
 base.refineProductsBasedOnStock = function (products) {
     products = products.toArray();
     var refinedProducts = products.filter(function (product) { // filters out the product of the Array that either doesn't have the ATS greater than 0 or invetory is perpetual.

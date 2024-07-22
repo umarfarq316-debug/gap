@@ -61,7 +61,8 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var subCategories = apiProductSearch.category.getOnlineSubCategories().toArray();
     var mainCategory = apiProductSearch.category;
-    var showOOSProduct = mainCategory.custom.showOOSProduct; 
+    var showOOSProduct = mainCategory.custom.showOOSProduct;
+    var showComingSoonProduct = mainCategory.custom.showComingSoonProduct ? mainCategory.custom.showComingSoonProduct : false;
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
@@ -106,6 +107,7 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
             plpCount : plpCount
         };
     }
+    result.showComingSoonFlag = showComingSoonProduct;
     return result;
 };
 
