@@ -287,6 +287,7 @@ function submitOrder(order) {
                 order.setExportStatus(Order.EXPORT_STATUS_FAILED);
                 note = OMSPlaceOrderResult.error.toString() || "";
                 order.custom.retryGapTechCustomerNotification = true;
+                OMSPlaceOrderResult = {};
             } else {
                 order.setExportStatus(Order.EXPORT_STATUS_EXPORTED);
                 note = OMSPlaceOrderResult.response.toString() || "";
