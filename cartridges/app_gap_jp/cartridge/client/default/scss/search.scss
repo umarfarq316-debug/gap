@@ -247,6 +247,7 @@
 .PCS {
     .comingSoon-plp {
         display: block;
+        z-index: 99;
 
         .coming-soon-label {
             text-transform: uppercase !important;
@@ -261,6 +262,14 @@
             transform: translateY(-49%);
             text-transform: initial !important;
         }
+    }
+
+    .color-swatches.plp-swatches-slider {
+        display: none;
+    }
+
+    .quickview {
+        display: none;
     }
 }
 
