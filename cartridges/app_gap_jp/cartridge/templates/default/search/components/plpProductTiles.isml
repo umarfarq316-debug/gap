@@ -3,12 +3,12 @@
 <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 <isset name="currentSiteTime" value="${require("dw/system/Site").getCalendar().getTime()}" scope="page" />
 <isset name="topCatShowComingSoonFlag" value="${pdict.showComingSoonFlag}" scope="page" />
+<isset name="topCatComingSoonDetail" value="${pdict.comingSoonDetail}" scope="page" />
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
     <isset name="productSearch" value="${productSearchCategory.productSearch}" scope="page" />
     <isset name="subCategoryCustom" value="${subCategory.custom}" scope="page" />
-    <isset name="comingSoonDetail" value="${subCategoryCustom.comingSoonDetail ? subCategoryCustom.comingSoonDetail: ""}" scope="page" />
     <isif condition="${productSearch.productIds != 0}">
         <iscomment> marketing banner heading and description </iscomment>
         <isif condition="${Site.getCurrent().getCustomPreferenceValue("enablePLPCategoryMarketingBanner")}">
@@ -37,6 +37,11 @@
         <iselse/>
             <isset name="showComingSoonFlag" value="${subCategoryCustom.showComingSoonProduct ? subCategoryCustom.showComingSoonProduct: false }" scope="page" />
         </isif>
+        <isif condition="${!empty(topCatComingSoonDetail)}">
+            <isset name="comingSoonDetail" value="${topCatComingSoonDetail}" scope="page" />
+        <iselse/>
+            <isset name="comingSoonDetail" value="${subCategoryCustom.comingSoonDetail ? subCategoryCustom.comingSoonDetail: "" }" scope="page" />
+        </isif>
         <isloop items="${productSearch.productIds}" var="product">
             <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
             <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.productID)}" scope="page" />
@@ -46,6 +51,7 @@
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
             <iscomment> For Future Products other categories we will skip the product display </iscomment>
             <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
+            <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
             <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
             <iselse>
                 <isif condition="${Orderable}">

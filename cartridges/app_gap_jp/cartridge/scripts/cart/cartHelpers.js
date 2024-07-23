@@ -52,17 +52,13 @@ base.isFlipComingSoon = function (productID) {
     return checkFlipComingSoon(ProductMgr.getProduct(productID));
 };
 function checkFlipComingSoon(product) {
-    var showComingSoonFlag = product.custom.showComingSoonFlag ? product.custom.showComingSoonFlag: false;
+    var showComingSoonFlag = product.custom.flipComingSoonFlag ? product.custom.flipComingSoonFlag: false;
     if (!product) {
         Logger.error(Resource.msg("product.not.found"));
         return false;
     }
     //check online from and change for case/instock/oOS 
-
-    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date() && (product.custom.flipComingSoonFlag)) {
-        return true;
-    }
-    return false;
+    return showComingSoonFlag;
 }
 base.isProductComingSoon = function (productID) {
     var ProductMgr = require("dw/catalog/ProductMgr");
