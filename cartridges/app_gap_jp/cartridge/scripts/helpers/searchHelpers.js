@@ -62,8 +62,20 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var subCategories = apiProductSearch.category.getOnlineSubCategories().toArray();
     var mainCategory = apiProductSearch.category;
     var showOOSProduct = mainCategory.custom.showOOSProduct;
-    var showComingSoonProduct = mainCategory.custom.showComingSoonProduct ? mainCategory.custom.showComingSoonProduct : false;
-    var comingSoonDetail = mainCategory.custom.comingSoonDetail ? mainCategory.custom.comingSoonDetail : "";
+    var showComingSoonProduct = false;
+    var comingSoonDetail = "";
+    if (!empty(mainCategory) && mainCategory.parent) {
+        showComingSoonProduct = mainCategory.parent && mainCategory.parent.custom && mainCategory.parent.custom.showComingSoonProduct ? mainCategory.parent.custom.showComingSoonProduct : false;
+    } 
+    if (!showComingSoonProduct) {
+        showComingSoonProduct = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.showComingSoonProduct ? mainCategory.custom.showComingSoonProduct : false;
+    }
+    if (!empty(mainCategory) && mainCategory.parent) {
+        comingSoonDetail = mainCategory.parent.custom && mainCategory.parent.custom.comingSoonDetail ? mainCategory.parent.custom.comingSoonDetail : "";
+    }
+    if (empty(comingSoonDetail)) {
+        comingSoonDetail = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonDetail ? mainCategory.custom.comingSoonDetail : "";
+    }
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
