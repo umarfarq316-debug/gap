@@ -44,7 +44,9 @@ function formatDate(date) {
 function writeProductXML(product, XMLWriter) {
     var currentDate = new Date();
     var onlineFromDate = product.getOnlineFrom();
+    var firstVariantOnlineFromDate = product.variants[0].getOnlineFrom();
     var actualOnlineFrom = product.custom.futureProductActualOnlineDate;
+    var firstVariantActualOnlineFromDate = product.variants[0].custom.futureProductActualOnlineDate;
     var overrideComingSoonFlag = product.custom.flipComingSoonFlag;
     var showComingSoonFlag = product.custom.showComingSoonFlag;
 
@@ -77,7 +79,28 @@ function writeProductXML(product, XMLWriter) {
 
             XMLWriter.writeEndElement(); // end of custom-attributes
             XMLWriter.writeEndElement(); // end of product
-
+            if (firstVariantOnlineFromDate && firstVariantOnlineFromDate > currentDate) {
+                firstVariantActualOnlineFromDate = firstVariantOnlineFromDate;
+                firstVariantOnlineFromDate = currentDate;
+    
+                // Write product variants details to XML
+                XMLWriter.writeStartElement('product');
+                XMLWriter.writeAttribute('product-id', product.variants[0].ID);
+    
+                XMLWriter.writeStartElement('online-from');
+                XMLWriter.writeCharacters(firstVariantOnlineFromDate.toISOString());
+                XMLWriter.writeEndElement();
+    
+                XMLWriter.writeStartElement('custom-attributes');
+    
+                XMLWriter.writeStartElement('custom-attribute');
+                XMLWriter.writeAttribute('attribute-id', 'futureProductActualOnlineDate');
+                XMLWriter.writeCharacters(formatDate(firstVariantActualOnlineFromDate));
+                XMLWriter.writeEndElement();
+    
+                XMLWriter.writeEndElement(); // end of custom-attributes
+                XMLWriter.writeEndElement(); // end of product
+            }
         } else if (actualOnlineFrom && actualOnlineFrom <= currentDate && overrideComingSoonFlag) {
             // Write product details to XML with updated flags
             XMLWriter.writeStartElement('product');
@@ -101,6 +124,26 @@ function writeProductXML(product, XMLWriter) {
 
             XMLWriter.writeEndElement(); // end of custom-attributes
             XMLWriter.writeEndElement(); // end of product
+            if (firstVariantActualOnlineFromDate && firstVariantActualOnlineFromDate <= currentDate && overrideComingSoonFlag) {
+                // Write product details to XML for products variants Future dated
+                XMLWriter.writeStartElement('product');
+                XMLWriter.writeAttribute('product-id', product.variants[0].ID);
+                
+                XMLWriter.writeStartElement('online-from');
+                XMLWriter.writeCharacters(firstVariantActualOnlineFromDate.toISOString());
+                XMLWriter.writeEndElement();
+                
+                XMLWriter.writeStartElement('custom-attributes');
+                
+                XMLWriter.writeStartElement('custom-attribute');
+                XMLWriter.writeAttribute('attribute-id', 'futureProductActualOnlineDate');
+                XMLWriter.writeCharacters(formatDate(firstVariantOnlineFromDate));
+                XMLWriter.writeEndElement();
+                
+                XMLWriter.writeEndElement(); // end of custom-attributes
+                XMLWriter.writeEndElement(); // end of product
+        
+            }
         }
     }
 }
