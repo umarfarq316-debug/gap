@@ -232,45 +232,11 @@ function updateShippingMethodList($shippingForm) {
                         });
 
                     $shippingMethodList.spinner().stop();
-                }
-                updateThreatMatrix();
-                updateThreatMatrixIframe();
+                }                
             }
         });
     }, 300);
 }
-
-function updateThreatMatrix() {
-    var isThreatMatrix_Enabled = $("#threatMatrixValue").val();
-    if (isThreatMatrix_Enabled == "true") {
-        var url = $("#ifrCurrPageIdbilling").data("src");
-        var currStage = window.location.search;
-        if (currStage.length && currStage.indexOf("stage") >= 0) {
-            currStage = window.location.search.split("=")[1];
-        }                            
-        url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-        var threatscriptElement = document.createElement("script");
-        threatscriptElement.type = "application/javascript";
-        threatscriptElement.src = url;
-        threatscriptElement.id = "threatscript";
-        document.head.appendChild(threatscriptElement);
-    }
-}
-
-function updateThreatMatrixIframe() {
-    var isThreatMatrixEnabled = $("#threatMatrixValue").val();
-    if (isThreatMatrixEnabled == "true") {
-        var url = $("#ifrCurrPageIdbilling").data("src");
-        var currStage = window.location.search;
-        if (currStage.length && currStage.indexOf("stage") >= 0) {
-            currStage = window.location.search.split("=")[1];
-        }                            
-        url += "?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-        $(".iframe-update").append("<noscript><iframe style='width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;' src='"+ url +"' id='noframe'></iframe></noscript>");
-        $(".iframe-update").children().append("<script>function tmx_profiling_complete(session_id) {console.log('tmx_profiling_complete called with session_id '+session_id);}</script>");
-    }
-}
-
 /**
  * updates the order shipping summary for an order shipment model
  * @param {Object} shipping - the shipping (shipment model) model

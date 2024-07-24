@@ -50,13 +50,4 @@ server.replace("CommerceAssets_ProductTile", cache.applyPromotionSensitiveCache,
     next();
 });
 
-server.get("ThreatMatrix", function (req, res, next) {
-    var context = {};
-    context.action = "Home-Show";
-
-    res.render("threatMatrix", context);
-    next();
-});
-
-
 module.exports = server.exports();
