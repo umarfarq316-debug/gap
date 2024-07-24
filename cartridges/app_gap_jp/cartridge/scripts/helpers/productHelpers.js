@@ -60,6 +60,24 @@ base.getCarouselObject = function (req) {
             }
         }
     } else {
+        // Fetch the custom attribute value for image sorting
+        if (!empty(apiProduct.custom.imageSortOrder)) {
+            var imageSortOrder = apiProduct.custom.imageSortOrder; // Assuming the custom attribute ID is 'imageSortOrder'
+            var sortingArray = imageSortOrder ? imageSortOrder.split(',').map(Number) : [];
+    
+            // Create a mapping of image indices to their positions in the sortingArray
+            var imageIndexToPositionMap = {};
+            images.forEach(function (image, index) {
+                imageIndexToPositionMap[index] = sortingArray.indexOf(index);
+            });
+    
+            // Sort the images array based on the mapping
+            images.sort(function (a, b) {
+                var indexA = images.indexOf(a);
+                var indexB = images.indexOf(b);
+                return imageIndexToPositionMap[indexA] - imageIndexToPositionMap[indexB];
+            });
+        }
         carouselObjectList = images ;
     }
 
