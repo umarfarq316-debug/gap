@@ -28,6 +28,7 @@ module.exports = {
     CUSTOMER_NOTIFICATION_SERVICE: "gaptech.customer.notification.all",
     BLUEFIN_PAYMENT_TOKEN_SERVICE: "gaptech.bluefin.token.post",
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",
+    LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -46,6 +47,7 @@ module.exports = {
     CREDIT_CARD_VAULT_IDS_ENDPOINT: "/vault-ids",
     CREDIT_CARD_BLUEFIN_VAULT_IDS_ENDPOINT: "/token-entries/search",
     BLUEFIN_TOKEN_READ_ENDPOINT: "/api/tokenization/read",
+    LLSI_SESSION_ENDPOINT: "/revocations/sessions",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",

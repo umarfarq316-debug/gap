@@ -103,6 +103,7 @@ module.exports = {
                 }
 
                 session.privacy.profileInfo = sessionHelper.createSessionCustomCacheObj(userInfo);
+                session.privacy.token = response.access_token; 
             }
 
             return {
@@ -383,6 +384,7 @@ module.exports = {
 
         // sets the auth object to the session so that it can be used by other scripts.
         session.privacy.auth = JSONHelper.stringify(authObj);
+        session.privacy.poSriValue = tokenObj.pisri;
 
         return authObj;
     },
@@ -400,6 +402,7 @@ module.exports = {
             var jsonChunks = tokenID.split("}");
             var customerID = "";
             var customerEmail = "";
+            var pisri = "";
 
             // The decoded string is split into chunks, each chunk is a JSON object.
             for (var chunk of jsonChunks) {
@@ -415,13 +418,15 @@ module.exports = {
                     }
 
                     customerID = obj.sub;
+                    pisri = obj["pi.sri"];
                     break;
                 }
             }
 
             return {
                 customerEmail: customerEmail,
-                customerID: customerID
+                customerID: customerID,
+                pisri: pisri
             };
         } catch (error) {
             Logger.error(error);
@@ -576,5 +581,24 @@ module.exports = {
             .send({
                 body: { "token": accessToken }
             });
+    },
+
+    revokeLLSIAccessToken: function (piSriValue) {
+        var accessToken = this.getOAuthAccessToken();        
+        try {
+            return GapServicesManager.post(ApiConstants.LLSI_SESSION_SERVICE)
+                .setPath(ApiConstants.LLSI_SESSION_ENDPOINT)
+                .setHeaders({
+                    "Authorization": "Bearer " + accessToken,
+                    "Content-Type": ApiConstants.CONTENT_TYPE_JSON
+                })
+                .send({
+                    body: {"sri": piSriValue}
+                });
+        } catch (error) {
+            Logger.error(error);
+
+            return null;
+        } 
     }
 };

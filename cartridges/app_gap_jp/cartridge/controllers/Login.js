@@ -480,6 +480,8 @@ server.replace("Logout", function (req, res, next) {
 
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
+    var piSriValue = session.privacy.poSriValue; 
+    auth.revokeLLSIAccessToken(piSriValue);
     CustomerMgr.logoutCustomer(false);
 
     res.redirect(brandHelper.getBrandSpecificURL("Home-Show"));
