@@ -191,7 +191,7 @@
     <service-credential service-credential-id="geptech.llsi.session.credential">
         <url>https://stage.api.gap.com/llsi_sessions/v1</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">87xO3pTLxWEiaJAwpc6PTDoGBVJYhipAdTrx9I/4mKI=</password>
+        <password/>
     </service-credential>
 
     <service-profile service-profile-id="BlogLink.http.prof">
