@@ -76,7 +76,7 @@ jobs:
 
       - name: Upload and activate code version
         if: github.event.inputs.environment == 'staging'
-        run: sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -a 
+        run: sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
 
 #       - name: Upload to Staging and activate code version
 #         if: github.event.inputs.environment == 'staging'
