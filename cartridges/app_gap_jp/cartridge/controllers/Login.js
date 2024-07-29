@@ -477,11 +477,21 @@ server.replace("Logout", function (req, res, next) {
     var CustomerMgr = require("dw/customer/CustomerMgr");
     var auth = require("*/cartridge/scripts/login/auth");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
-
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var Logger = require("dw/system/Logger").getLogger("LLSISession", "OAuth");
+    var pi_Sri = JSONHelper.parse(session.privacy.auth); 
+    if (pi_Sri.piSriValue) {
+        var piSriValue = pi_Sri.piSriValue;
+        var revokeResponse = auth.revokeLLSISession(piSriValue);
+        if (revokeResponse.error) {
+            // Log the error
+            Logger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+        }
+    } else {
+        Logger.error("pi_Sri missing");
+    }
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
-    var piSriValue = session.privacy.poSriValue; 
-    auth.revokeLLSIAccessToken(piSriValue);
     CustomerMgr.logoutCustomer(false);
 
     res.redirect(brandHelper.getBrandSpecificURL("Home-Show"));

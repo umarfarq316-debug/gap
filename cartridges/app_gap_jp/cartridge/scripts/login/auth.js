@@ -103,7 +103,6 @@ module.exports = {
                 }
 
                 session.privacy.profileInfo = sessionHelper.createSessionCustomCacheObj(userInfo);
-                session.privacy.token = response.access_token; 
             }
 
             return {
@@ -380,11 +379,13 @@ module.exports = {
             if (!empty(tokenObj.customerEmail)) {
                 authObj.customerEmail = tokenObj.customerEmail;
             }
+            if (tokenObj.pisri) {
+                authObj.piSriValue = tokenObj.pisri;
+            }
         }
 
         // sets the auth object to the session so that it can be used by other scripts.
         session.privacy.auth = JSONHelper.stringify(authObj);
-        session.privacy.poSriValue = tokenObj.pisri;
 
         return authObj;
     },
@@ -418,7 +419,11 @@ module.exports = {
                     }
 
                     customerID = obj.sub;
-                    pisri = obj["pi.sri"];
+
+                    if (obj["pi.sri"]) {
+                        pisri = obj["pi.sri"];
+                    }
+                        
                     break;
                 }
             }
@@ -583,7 +588,7 @@ module.exports = {
             });
     },
 
-    revokeLLSIAccessToken: function (piSriValue) {
+    revokeLLSISession: function (piSriValue) {
         var accessToken = this.getOAuthAccessToken();        
         try {
             return GapServicesManager.post(ApiConstants.LLSI_SESSION_SERVICE)
@@ -596,9 +601,10 @@ module.exports = {
                     body: {"sri": piSriValue}
                 });
         } catch (error) {
-            Logger.error(error);
-
-            return null;
+            return { 
+                success: false, 
+                error: error.message
+            };
         } 
     }
 };
