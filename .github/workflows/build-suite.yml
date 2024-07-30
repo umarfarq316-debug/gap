@@ -61,10 +61,7 @@ jobs:
       - name: Install sfcc-ci
         run: |
           npm install -g sfcc-ci
-          where sfcc-ci
-          systeminfo
-          sfcc-ci --version
-          node --version
+          
 
       - name: Authenticate and set default instance
         run: |
@@ -72,7 +69,10 @@ jobs:
           sfcc-ci -V
           sfcc-ci -D instance:add ${{vars.INSTANCE_URL}}
 #         sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d
-
+          where sfcc-ci
+          systeminfo
+          sfcc-ci --version
+          node --version
       - name: Rename and ZIP cartridges folder
         run: |
           ln -s cartridges ${{env.BUILD_NUMBER}}
