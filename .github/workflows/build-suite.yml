@@ -61,6 +61,10 @@ jobs:
       - name: Install sfcc-ci
         run: |
           npm install -g sfcc-ci
+          where sfcc-ci
+          systeminfo
+          sfcc-ci --version
+          node --version
 
       - name: Authenticate and set default instance
         run: |
