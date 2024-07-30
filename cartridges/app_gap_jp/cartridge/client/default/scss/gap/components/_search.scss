@@ -361,3 +361,19 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .modal-open .add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .label, .prod-color, .prod-size, .prod-quantity, .sale-text {
     color: #404040;
 }
+
+header.gap.fixed {
+    + {
+        .top-banner-section {
+            + {
+                #maincontent {
+                    .refinement-bar {
+                        @include media-breakpoint-up (lg) {
+                            top: 100px !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
