@@ -64,7 +64,8 @@ module.exports = function () {
         if ($("header.br").length) {
             stickyPosition = $("header").height();
         } 
-        if ($("header").hasClass("gap")) {
+      
+      if ($("header").hasClass("gap")) {
             if ($('.page[data-action="Search-Show"]').length > 0) {
                 if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
                     $("header").addClass("fixed");
