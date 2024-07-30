@@ -32,6 +32,41 @@
     .search-result-section {
         margin: 0;
     }
+    .search-icon-filters  {
+        .search-show-long {
+            display: none;
+            position: relative;
+            .site-search  {
+                margin-left: 18px;
+            }
+            .search-box .search-field:focus, .site-search {
+                background-color: transparent !important;
+            }
+            .site-search {
+                .svg-icon-search {
+                    color: $white;
+                    top: 0;
+                    left: -4px;
+                    margin: 0 6px;
+                }
+                input {
+                    color: $white;
+                    border-bottom: 1px solid $white;
+                    padding-bottom: 3px;
+                    &.is-invalid {
+                        background-image: none;
+                        border-color: $white;
+                    }
+                    &:not(:invalid):focus {
+                        border-color: $white;
+                    }
+                }
+            }
+            .custom-feedback {
+                display: none;
+            }
+        }
+    }
 }
 
 @include media-breakpoint-only(md) {
@@ -398,8 +433,6 @@
 .search-applied-container {
     position: sticky;
     z-index: 5;
-    top: 57px;
-    padding: 0;
     
     @include media-breakpoint-down(lg) {
         gap: 0;
@@ -462,9 +495,9 @@
         padding-right: 0;
     }
     &.moveUp {
-         @include media-breakpoint-down(md) {
-            top: -100px !important;
-         }
+        @include media-breakpoint-up(md) {
+            top: 140px !important;
+        }
     }
 }
 

@@ -472,4 +472,8 @@ module.exports = function () {
             debounceSuggestions($("input.modal-search"), e);
         }
     });
+    // PTJE-2033 ticket
+    $(".svg-icon-search").on("click", function () {
+        $(this).hide(); $(".search-show-long").show();
+    });
 };

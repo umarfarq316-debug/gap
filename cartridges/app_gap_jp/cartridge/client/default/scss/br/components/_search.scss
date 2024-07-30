@@ -1018,29 +1018,28 @@ header {
 }
 
 // Sticky Search BR Icon Starts
-
 .search-applied-container.sticky {
     justify-content: right;
     overflow: hidden;
+    @include media-breakpoint-up(md) { 
+        overflow: unset;
+    }
 
     .search-icon-filters {
-        display: block;
         cursor: pointer;
-
-        @include media-breakpoint-down(sm) {
+        @include media-breakpoint-up(md) {
             order: 3;
+            display: block;
         }
     }
 }
-
 .search-icon-filters {
     .svg-icon-search {
         padding-top: 4px;
-        margin-left: 5px;
+        margin-left: 8px;
+        margin-right: 18px;
     }
-
     display: none;
-
     &::before {
         content: "";
         position: absolute;
@@ -1051,5 +1050,4 @@ header {
         border-color: $white;
     }
 }
-
 // Sticky Search BR Icon Ends
