@@ -263,13 +263,20 @@ base.search = function (req, res) {
     var ProductSearch = require("*/cartridge/models/search/productSearch");
     var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
     var schemaHelper = require("*/cartridge/scripts/helpers/structuredDataHelper");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
 
     var apiProductSearch = new ProductSearchModel();
     var categoryTemplate = "";
     var maxSlots = 4;
     var productSearch;
     var reportingURLs;
-    var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;    
+    var searchTerm = req.querystring.q;
+    let suffix = brandHelper.isGAPBrand() ? "-gap" : "-br";
+    let keyWord = searchTerm + suffix;
+    let searchRedirect = keyWord ? apiProductSearch.getSearchRedirect(keyWord) : null;
+    if (empty(searchRedirect)) {
+        searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;
+    }
     if (searchRedirect) {
         return { searchRedirect: searchRedirect.getLocation() };
     }
