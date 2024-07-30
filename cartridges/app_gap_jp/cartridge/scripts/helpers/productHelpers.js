@@ -60,20 +60,63 @@ base.getCarouselObject = function (req) {
             }
         }
     } else {
-        if (apiProduct && (apiProduct.variationGroup === true)) {
-            var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
-    
-            if (!empty(altered_Images)) {
-                images = images.map(function (alternateImage, index) {
-                    return {
-                        absURL: urlPrefix + altered_Images[index],
-                        alt: alternateImage.alt,
-                        index: alternateImage.index,
-                        title: alternateImage.title,
-                        url: urlPrefix + altered_Images[index]
-                    };
-                });
+        carouselObjectList = images ;
+    }
+
+    return carouselObjectList;
+};
+
+base.getCarouselPopUpObject = function (req) {
+    var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var ProductMgr = require("dw/catalog/ProductMgr");
+
+    var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+    var params = req.querystring;
+    var product = ProductFactory.get(params);
+    var apiProduct = ProductMgr.getProduct(product.id);
+    var images = product.images ? product.images["hi-res"] : [];
+
+    var carouselObjectList= [];
+    if (apiProduct && apiProduct.custom.gapIncVideoURL) {
+        var videoUrl =  urlPrefix + apiProduct.custom.gapIncVideoURL;
+        var carouselObject ={};
+
+        for (let i = 0; i < images.length+1; i++) {
+            if (i == 0) {
+                carouselObject = images[i];
+                carouselObject.isVideo = false ;
+                carouselObjectList.push(images[i]);
+            } else if (i == 1) {
+                carouselObject = {
+                    absUrl: videoUrl,
+                    alt: apiProduct.name,
+                    index: i.toString(),
+                    title: apiProduct.name,
+                    url: videoUrl,
+                    isVideo: true
+                };
+                carouselObjectList.push(carouselObject);
+            } else {
+                carouselObject = images[i-1];
+                var index = parseInt(carouselObject.index, 10) + 1;
+                carouselObject.index = index.toString();
+                carouselObject.isVideo = false;
+                carouselObjectList.push(carouselObject);
             }
+        }
+    } else {
+        var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
+
+        if (!empty(altered_Images)) {
+            images = images.map(function (alternateImage, index) {
+                return {
+                    absURL: urlPrefix + altered_Images[index],
+                    alt: alternateImage.alt,
+                    index: alternateImage.index,
+                    title: alternateImage.title,
+                    url: urlPrefix + altered_Images[index]
+                };
+            });
         }
         carouselObjectList = images ;
     }

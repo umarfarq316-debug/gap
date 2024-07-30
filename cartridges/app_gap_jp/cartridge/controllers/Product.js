@@ -294,98 +294,97 @@ server.get("GetUpdatedChart", function (req, res, next) {
  */
 server.get("ShowStylesPopUp", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
+    var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
     var isComingFromPLP = false;
-    var cid = req.querystring.cid;
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
-    if (cid !== undefined) {
-        isComingFromPLP = true;
-    }
-    var productType = showProductPageHelperResult.product.productType;
+    // Collect all product IDs from query parameters
+    var productIDs = Object.keys(req.querystring)
+    .filter(key => key.startsWith('pid'))
+    .map(key => req.querystring[key]);
 
-    var viewData = res.getViewData();
-    viewData.product = showProductPageHelperResult.product;
-    viewData.addToCartUrl = showProductPageHelperResult.addToCartUrl;
-    viewData.resources = showProductPageHelperResult.resources;
-    viewData.breadcrumbs = showProductPageHelperResult.breadcrumbs;
-    viewData.canonicalUrl = showProductPageHelperResult.canonicalUrl;
-    viewData.schemaData = showProductPageHelperResult.schemaData;
-    viewData.isComingFromPLP = isComingFromPLP;
-    viewData.isGAPBrand = isGAPBrand;
-    viewData.cid = cid;
+    var productsDetails = [];
 
-    var renderedTemplate = renderTemplateHelper.getRenderedHtml(viewData, showProductPageHelperResult.template);
+    //Loop through each product ID and fetch product details
+    productIDs.forEach(function (pid) {
+        var showProductPageHelperResult = productHelper.showProductPage({ pid: pid }, req.pageMetaData);
+        var productType = showProductPageHelperResult.product.productType;
 
-    res.json({
-        renderedTemplate: renderedTemplate,
-    });
-    next();
-}, pageMetaData.computedPageMetaData);
+        
+        var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
+        var carouselObjects = productHelper.getCarouselPopUpObject(req, true);
+        var socialIcons = socialPreferences;
 
-/**
- * Product-Show : In this endpoint configuration of social icons are retrieved and set in viewData
- * @name Base/Product-Show
- * @function
- * @memberof Product
- */
-server.append("ShowStylesPopUp", function (req, res, next) {
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var viewData = res.getViewData();
-    var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
-    viewData.carouselObjects = productHelper.getCarouselObject(req);
-    viewData.socialIcons = socialPreferences;
+        if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
+            var variationAttributes = showProductPageHelperResult.product.variationAttributes;
 
-    if (viewData.product && viewData.product.variationAttributes) {
-        var variationAttributes = viewData.product.variationAttributes;
-
-        viewData.colorSwatches = {
-            groups: stylesPopUpvariationUtils.getColorAttrGroupsByPrice(viewData.product),
-            selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
-                if (attr.attributeId === "color") {
-                    return attr.values ? attr.values.find(function (value) {
-                        return value.selected;
-                    }) : false;
-                }
-            }) : ""
-        };
-    }
-
-    var tzaAttributes = {};
-    try {
-        var product = viewData.product.raw;
-        var custom = product.custom;
-
-        tzaAttributes.canonicalUrl = makeCanonical(custom.tza_canonical);
-        tzaAttributes.h1 = custom.tza_h1;
-        tzaAttributes.metaTitle = custom.tza_metatitle;
-        tzaAttributes.metaDescription = custom.tza_metadescription;
-        tzaAttributes.noIndex = custom.tza_noindex;
-        tzaAttributes.openGraph = replaceImagePlaceholders(custom.tza_opengraph, product);
-
-        var schemaOrg = replaceImagePlaceholders(custom.tza_schema_org, product);
-        schemaOrg = replaceLinkPlaceholders(schemaOrg);
-        schemaOrg = replaceBreadcrumbPlaceholders(schemaOrg, product);
-        schemaOrg = replacePricePlaceholders(schemaOrg, viewData.product);
-        tzaAttributes.schemaOrg = schemaOrg;
-
-    } catch (e) {
-        tzaAttributes.error = e.name + " - " + e.message;
-    }
-    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
-    viewData.tzaAttributes = tzaAttributes;
-
-    // Logs the data if the product doesn't have pricebook OR any images to display.
-    if (viewData.product && viewData.product.raw && viewData.product.raw.isMaster() === false) {
-        var chkProductImg = productHelper.getAllImages(viewData.product.raw, "hi-res").size();
-        var alternateImages = productHelper.getCustomAttribute(viewData.product.raw.getMasterProduct(), "gapIncAlternateImages");
-        if (chkProductImg === 0 && !alternateImages) {
-            Logger.error("Images (hi-res) are not available for : " + viewData.product.raw);
+            var colorSwatches = {
+                groups: stylesPopUpvariationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
+                selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+                    if (attr.attributeId === "color") {
+                        return attr.values ? attr.values.find(function (value) {
+                            return value.selected;
+                        }) : false;
+                    }
+                }) : ""
+            };
         }
-    }
 
-    res.setViewData(viewData);
+        var tzaAttributes = {};
+        try {
+            var product = showProductPageHelperResult.product.raw;
+            var custom = product.custom;
+
+            tzaAttributes.canonicalUrl = makeCanonical(custom.tza_canonical);
+            tzaAttributes.h1 = custom.tza_h1;
+            tzaAttributes.metaTitle = custom.tza_metatitle;
+            tzaAttributes.metaDescription = custom.tza_metadescription;
+            tzaAttributes.noIndex = custom.tza_noindex;
+            tzaAttributes.openGraph = replaceImagePlaceholders(custom.tza_opengraph, product);
+
+            var schemaOrg = replaceImagePlaceholders(custom.tza_schema_org, product);
+            schemaOrg = replaceLinkPlaceholders(schemaOrg);
+            schemaOrg = replaceBreadcrumbPlaceholders(schemaOrg, product);
+            schemaOrg = replacePricePlaceholders(schemaOrg, showProductPageHelperResult.product);
+            tzaAttributes.schemaOrg = schemaOrg;
+
+        } catch (e) {
+            tzaAttributes.error = e.name + " - " + e.message;
+        }
+        var EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+        var tzaAttributes = tzaAttributes;
+
+        // Logs the data if the product doesn't have pricebook OR any images to display.
+        if (showProductPageHelperResult.product && showProductPageHelperResult.product.raw && showProductPageHelperResult.product.raw.isMaster() === false) {
+            var chkProductImg = productHelper.getAllImages(showProductPageHelperResult.product.raw, "hi-res").size();
+            var alternateImages = productHelper.getCustomAttribute(showProductPageHelperResult.product.raw.getMasterProduct(), "gapIncAlternateImages");
+            if (chkProductImg === 0 && !alternateImages) {
+                Logger.error("Images (hi-res) are not available for : " + showProductPageHelperResult.product.raw);
+            }
+        }
+        // Add product details to the array
+        productsDetails.push({
+            template: showProductPageHelperResult.template,
+            product: showProductPageHelperResult.product,
+            addToCartUrl: showProductPageHelperResult.addToCartUrl,
+            resources: showProductPageHelperResult.resources,
+            breadcrumbs: showProductPageHelperResult.breadcrumbs,
+            canonicalUrl: showProductPageHelperResult.canonicalUrl,
+            schemaData: showProductPageHelperResult.schemaData,
+            isGAPBrand: isGAPBrand,
+            carouselObjects: carouselObjects,
+            socialIcons: socialIcons,
+            colorSwatches: colorSwatches,
+            EnableWasPriceMarkdown: EnableWasPriceMarkdown,
+            tzaAttributes: tzaAttributes
+        });
+    });
+
+    var renderedTemplate = renderTemplateHelper.getRenderedHtml(productsDetails, 'product/shopthelookTemplate');
+    res.json({
+        productsDetails: productsDetails,
+    });
     return next();
 });
 
