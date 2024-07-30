@@ -226,7 +226,7 @@
                                 </div>
                             </isif>
                             <div class="d-flex search-filter-section">
-                                <div class="col-6 filter-button px-0">
+                                <div class="col-4 filter-button px-0">
                                     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
                                     <button type="button" class="btn btn-primary filter-results col-12">
                                         <isinlinesvg svg_src="icon-sliders" svg_width="16" />
@@ -234,9 +234,19 @@
                                         ${selectedFilters.length > 0 ? '(' + selectedFilters.length + ')' : ''}
                                     </button>
                                 </div>
-                                <div class="col-6 col-lg-12 px-0 sort-by-section">
+                                <div class="col-4 col-lg-12 px-0 sort-by-section">
                                     <div class="sort-container position-relative">
                                         <isinclude template="search/sortOrderMenu" />
+                                    </div>
+                                </div>
+                                <div class="col search-icon-filters position-relative">
+                                    <span class="svg-icon icon svg-wrapper svg-icon-search">
+                                        <isinlinesvg svg_src="icon-search" svg_width="24" />
+                                    </span>
+                                    <div class="search-show-long">
+                                        <isif condition="${pdict.action == "Search-Show"}">
+                                            <isinclude template="search/components/inlineSearchBox"/>
+                                        </isif>
                                     </div>
                                 </div>
                             </div>
