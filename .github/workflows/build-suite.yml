@@ -67,12 +67,9 @@ jobs:
         run: |
           sfcc-ci client:auth ${{vars.CLIENT_ID}} '${{secrets.CLIENT_SECRET}}'
           sfcc-ci -V
-          sfcc-ci -D instance:add ${{vars.INSTANCE_URL}}
-#         sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d
-          where sfcc-ci
-          systeminfo
-          sfcc-ci --version
-          node --version
+          sfcc-ci -D instance:add ${{vars.INSTANCE_URL}} --version
+#         sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d --version
+
       - name: Rename and ZIP cartridges folder
         run: |
           ln -s cartridges ${{env.BUILD_NUMBER}}
