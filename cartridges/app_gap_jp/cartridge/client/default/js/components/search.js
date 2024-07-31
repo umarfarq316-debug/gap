@@ -473,7 +473,7 @@ module.exports = function () {
         }
     });
     // PTJE-2033 ticket
-    $(".svg-icon-search").on("click", function () {
+    $("body").on("click",".svg-icon-search", function () {
         $(this).hide(); $(".search-show-long").show();
     });
 };
