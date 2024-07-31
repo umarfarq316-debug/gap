@@ -494,11 +494,6 @@
         width: fit-content;
         padding-right: 0;
     }
-    &.moveUp {
-        @include media-breakpoint-up(md) {
-            top: 140px !important;
-        }
-    }
 }
 
 .clear-filters {
