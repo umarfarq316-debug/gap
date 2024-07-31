@@ -244,9 +244,9 @@
                                         <isinlinesvg svg_src="icon-search" svg_width="24" />
                                     </span>
                                     <div class="search-show-long">
-                                        <isif condition="${pdict.action == "Search-Show"}">
+                                         
                                             <isinclude template="search/components/inlineSearchBox"/>
-                                        </isif>
+                                        
                                     </div>
                                 </div>
                             </div>
