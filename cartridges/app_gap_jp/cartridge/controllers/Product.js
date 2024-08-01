@@ -296,7 +296,6 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
-    var isComingFromPLP = false;
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     // Collect all product IDs from query parameters
@@ -308,13 +307,9 @@ server.get("ShowStylesPopUp", function (req, res, next) {
 
     //Loop through each product ID and fetch product details
     productIDs.forEach(function (pid) {
-        var showProductPageHelperResult = productHelper.showProductPage({ pid: pid }, req.pageMetaData);
-        var productType = showProductPageHelperResult.product.productType;
-
+        var showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
         
-        var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
         var carouselObjects = productHelper.getCarouselPopUpObject(req, true);
-        var socialIcons = socialPreferences;
 
         if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
             var variationAttributes = showProductPageHelperResult.product.variationAttributes;
@@ -331,29 +326,7 @@ server.get("ShowStylesPopUp", function (req, res, next) {
             };
         }
 
-        var tzaAttributes = {};
-        try {
-            var product = showProductPageHelperResult.product.raw;
-            var custom = product.custom;
-
-            tzaAttributes.canonicalUrl = makeCanonical(custom.tza_canonical);
-            tzaAttributes.h1 = custom.tza_h1;
-            tzaAttributes.metaTitle = custom.tza_metatitle;
-            tzaAttributes.metaDescription = custom.tza_metadescription;
-            tzaAttributes.noIndex = custom.tza_noindex;
-            tzaAttributes.openGraph = replaceImagePlaceholders(custom.tza_opengraph, product);
-
-            var schemaOrg = replaceImagePlaceholders(custom.tza_schema_org, product);
-            schemaOrg = replaceLinkPlaceholders(schemaOrg);
-            schemaOrg = replaceBreadcrumbPlaceholders(schemaOrg, product);
-            schemaOrg = replacePricePlaceholders(schemaOrg, showProductPageHelperResult.product);
-            tzaAttributes.schemaOrg = schemaOrg;
-
-        } catch (e) {
-            tzaAttributes.error = e.name + " - " + e.message;
-        }
         var EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
-        var tzaAttributes = tzaAttributes;
 
         // Logs the data if the product doesn't have pricebook OR any images to display.
         if (showProductPageHelperResult.product && showProductPageHelperResult.product.raw && showProductPageHelperResult.product.raw.isMaster() === false) {
@@ -369,15 +342,10 @@ server.get("ShowStylesPopUp", function (req, res, next) {
             product: showProductPageHelperResult.product,
             addToCartUrl: showProductPageHelperResult.addToCartUrl,
             resources: showProductPageHelperResult.resources,
-            breadcrumbs: showProductPageHelperResult.breadcrumbs,
-            canonicalUrl: showProductPageHelperResult.canonicalUrl,
-            schemaData: showProductPageHelperResult.schemaData,
             isGAPBrand: isGAPBrand,
             carouselObjects: carouselObjects,
-            socialIcons: socialIcons,
             colorSwatches: colorSwatches,
-            EnableWasPriceMarkdown: EnableWasPriceMarkdown,
-            tzaAttributes: tzaAttributes
+            EnableWasPriceMarkdown: EnableWasPriceMarkdown
         });
     });
 

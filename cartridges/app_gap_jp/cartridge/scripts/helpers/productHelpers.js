@@ -173,6 +173,46 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     };
 };
 
+base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) {
+    var URLUtils = require("dw/web/URLUtils");
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
+
+    var params = querystring;
+    var product = ProductFactory.get(params);
+
+    if (product.productType === "variant" || product.productType === "variationGroup") {
+        var prd = ProductMgr.getProduct(params.pid);
+        var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
+
+        if (masterProduct && masterProduct.price && masterProduct.price.type === "range") {
+            product.rangePrice = masterProduct.price;
+        }
+    }
+
+    var addToCartUrl = URLUtils.url("Cart-AddProduct");
+    var orderable = this.getOrderableStatus(product.id);
+
+    var template = "product/productDetails";
+
+    if (product.productType === "bundle" && !product.template) {
+        template = "product/bundleDetails";
+    } else if (product.productType === "set" && !product.template) {
+        template = "product/setDetails";
+    } else if (product.template) {
+        template = product.template;
+    }
+
+    return {
+        template: template,
+        product: product,
+        addToCartUrl: addToCartUrl,
+        resources: base.getResources(),
+        orderable: orderable
+    };
+};
+
 base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
     var URLUtils = require("dw/web/URLUtils");
     var CatalogMgr = require("dw/catalog/CatalogMgr");
