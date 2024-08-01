@@ -33,37 +33,35 @@
         margin: 0;
     }
     .search-icon-filters  {
+        
         .search-show-long {
             display: none;
             position: relative;
-            .site-search  {
-                margin-left: 18px;
+             form {
+                display: flex;
+             }
+            .svg-icon-search {
+                padding-top: 4px;
+                margin-left: 12px;
+                margin-right: 2px;
+                margin-top: 3px;
             }
-            .search-box .search-field:focus, .site-search {
-                background-color: transparent !important;
-            }
-            .site-search {
-                .svg-icon-search {
-                    color: $white;
-                    top: 0;
-                    left: -4px;
-                    margin: 0 6px;
+            .header-search-input {
+                padding: 8px 10px 5px 3px;
+                background: transparent;
+                border: 0;
+                color: white;
+                border-bottom: 1px solid #fff;
+                margin-bottom: 6px;
+                margin-right: 10px;
+                border-radius: 0;
+                &.is-invalid {
+                    background-image: none;
+                    border-color: $white;
                 }
-                input {
-                    color: $white;
-                    border-bottom: 1px solid $white;
-                    padding-bottom: 3px;
-                    &.is-invalid {
-                        background-image: none;
-                        border-color: $white;
-                    }
-                    &:not(:invalid):focus {
-                        border-color: $white;
-                    }
+                &:not(:invalid):focus {
+                    border-color: $white;
                 }
-            }
-            .custom-feedback {
-                display: none;
             }
         }
     }
