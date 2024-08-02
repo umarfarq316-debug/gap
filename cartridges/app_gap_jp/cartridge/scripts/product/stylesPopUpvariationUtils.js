@@ -1,39 +1,6 @@
 "use strict";
 
 /**
- *
- * @param  {dw.catalog.ProductVariationModel} - productVariationModel
- * @return {Object} - color and size variation attribute values grouped
- */
-function getAttributeValues(productVariationModel) {
-    var collections = require("*/cartridge/scripts/util/collections");
-
-    let variationValues =  {
-        color: "",
-        size : []
-    };
-
-    if (!empty(productVariationModel)) {
-        const variationAttrs  = productVariationModel.getProductVariationAttributes();
-
-        // Group the color variants by prices
-        collections.forEach(variationAttrs, function (variationAttr) {
-            let selectedVariationValue = productVariationModel.getSelectedValue(variationAttr);
-
-            if (!empty(selectedVariationValue)) {
-                if (variationAttr.attributeID === "color") {
-                    variationValues.color = selectedVariationValue.displayValue;
-                } else if (variationAttr.attributeID === "size") {
-                    variationValues.size.push(selectedVariationValue.displayValue);
-                }
-            }
-        });
-    }
-
-    return variationValues;
-}
-
-/**
  * Returns color attribute price groups by price
  *
  * @param {Object} product
@@ -131,6 +98,5 @@ function getColorAttrGroupsByPrice(product) {
 }
 
 module.exports = {
-    getColorAttrGroupsByPrice: getColorAttrGroupsByPrice,
-    getAttributeValues: getAttributeValues
+    getColorAttrGroupsByPrice: getColorAttrGroupsByPrice
 };

@@ -11,5 +11,7 @@ module.exports = Object.assign(module.superModule, {
     flags: require("*/cartridge/models/product/decorators/flags"),
     plpflags: require("*/cartridge/models/product/decorators/plpflags"),
     pdpUrl: require("*/cartridge/models/product/decorators/pdpUrl"),
-    sizeGuide: require("*/cartridge/models/product/decorators/sizeGuide")
+    sizeGuide: require("*/cartridge/models/product/decorators/sizeGuide"),
+    shopTheLookAttribute: require('*/cartridge/models/product/decorators/shopTheLookAttribute'),
+    shopLookQuantitySelector: require('*/cartridge/models/product/decorators/shopLookQuantitySelector')
 });

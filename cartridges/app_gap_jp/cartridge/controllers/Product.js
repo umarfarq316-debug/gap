@@ -338,7 +338,6 @@ server.get("ShowStylesPopUp", function (req, res, next) {
         }
         // Add product details to the array
         productsDetails.push({
-            template: showProductPageHelperResult.template,
             product: showProductPageHelperResult.product,
             addToCartUrl: showProductPageHelperResult.addToCartUrl,
             resources: showProductPageHelperResult.resources,
