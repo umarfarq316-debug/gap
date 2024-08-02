@@ -476,4 +476,8 @@ module.exports = function () {
     $("body").on("click",".br-plp-search-icon", function () {
         $(this).hide(); $(".search-show-long").show();
     });
+
+    if ($(".br-section .search-box-section").length > 0) {
+        $(".br-plp-search-icon").hide(); $(".search-show-long").show();
+    }
 };
