@@ -60,7 +60,7 @@
                     border-color: $white;
                 }
                 &::-webkit-search-cancel-button {
-                    -webkit-border-image: none;
+                    -webkit-appearance: none;
                 }
             }
         }
