@@ -55,12 +55,12 @@
                 margin-bottom: 6px;
                 margin-right: 10px;
                 border-radius: 0;
-                &.is-invalid {
+                &.is-invalid , &:not(:invalid):focus {
                     background-image: none;
                     border-color: $white;
                 }
-                &:not(:invalid):focus {
-                    border-color: $white;
+                &::-webkit-search-cancel-button {
+                    -webkit-border-image: none;
                 }
             }
         }
