@@ -822,8 +822,8 @@ OrderManager.prototype = {
                     ccAuth.serviceCode = transactionDetails.aci;
                 }
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.transactionNumber)) {
-                    ccAuth.transactionId = transactionDetails.transactionNumber;
+                if (!empty(transactionDetails) && !empty(transactionDetails.transaction_number)) {
+                    ccAuth.transactionId = transactionDetails.transaction_number;
                 }
 
                 if (!empty(transactionDetails)) {
