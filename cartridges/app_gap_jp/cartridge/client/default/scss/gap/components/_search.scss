@@ -362,18 +362,8 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     color: #404040;
 }
 
-header.gap.fixed {
-    + {
-        .top-banner-section {
-            + {
-                #maincontent {
-                    .refinement-bar {
-                        @include media-breakpoint-up (lg) {
-                            top: 170px !important;
-                        }
-                    }
-                }
-            }
-        }
+header.gap.fixed+.top-banner-section+#maincontent .desktop-sticky + .no-result-clear-filter + .search-refinements-with-results .refinement-bar {
+    @include media-breakpoint-up(lg) {
+        top: 124px !important;
     }
 }
