@@ -29,20 +29,24 @@
 .search-applied-container {
     position: sticky;
     z-index: 5;
-
-    @include media-breakpoint-down(lg) {
+    @include media-breakpoint-down(md) {
         gap: 0;
         top: 62px;
     }
     @include media-breakpoint-up(md) {
         gap: 0;
-        top: 0 ;
+        top: 72px;
         position: sticky !important;
     }
-    &.desktop-sticky {
-        @include media-breakpoint-up(md) {
-            top: 72px !important ;
-        }
+    @media screen and  (min-width: 1200px) and (max-width:1399px) {
+        top: 122px;
+    }
+     
+    @media screen and  (min-width: 1400px)  { 
+        top: 72px;
+    }
+    .sort-by-section {
+        padding-bottom: 0 !important;
     }
 }
 
@@ -362,8 +366,3 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     color: #404040;
 }
 
-header.gap.fixed+.top-banner-section+#maincontent .desktop-sticky + .no-result-clear-filter + .search-refinements-with-results .refinement-bar {
-    @include media-breakpoint-up(lg) {
-        top: 124px !important;
-    }
-}
