@@ -861,13 +861,13 @@ $(document).ready(function () {
 
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
-                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
+                    refinementBar.css("top",navBarOuterHeight);
                     searchAppliedContainer.css("position", "sticky");
                     searchAppliedContainer.removeClass("desktop-sticky");
                 } else {
                     // searchAppliedContainer.css("top", "0");
                     searchAppliedContainer.css("position", "static");
-                    refinementBar.css("top", stickySearchOuterHeight);
+                    refinementBar.css("top",navBarOuterHeight);
                     searchAppliedContainer.addClass("desktop-sticky");
                 }
             } else {
