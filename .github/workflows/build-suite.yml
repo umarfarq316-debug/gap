@@ -52,12 +52,6 @@ jobs:
         if: github.event.inputs.environment == 'staging'
         run: npm run prod
 
-#       - name: Install sfcc-ci
-#         run: |
-#           wget https://github.com/SalesforceCommerceCloud/sfcc-ci/releases/latest/download/sfcc-ci-linux
-#           chmod +x ./sfcc-ci-linux
-#            mv ./sfcc-ci-linux ./bin/sfcc-ci
-
       - name: Install sfcc-ci
         run: |
           npm install -g sfcc-ci
@@ -68,7 +62,6 @@ jobs:
           sfcc-ci client:auth ${{vars.CLIENT_ID}} '${{secrets.CLIENT_SECRET}}'
           sfcc-ci -V
           sfcc-ci instance:add ${{vars.INSTANCE_URL}}
-#         sfcc-ci instance:add ${{vars.INSTANCE_URL}} -d --version
 
       - name: Rename and ZIP cartridges folder
         run: |
@@ -78,33 +71,6 @@ jobs:
       - name: Upload and activate code version
         if: github.event.inputs.environment != 'staging'
         run: sfcc-ci code:deploy "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
-        
-#       - name: Upload to Staging and activate code version
-#         if: github.event.inputs.environment == 'staging'
-#         env:
-#           CERT_B64: ${{ secrets.CERTIFICATE_2FA_TEST }}
-#         run: |
-#           echo "$CERT_B64" | base64 --decode > certificate.p12
-#           sfcc-ci code:deploy -i ${{vars.CERT_INSTANCE_URL}} --certificate certificate.p12 --passphrase "${{secrets.CERTIFICATE_PASSWORD_TEST}}" "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
-#           rm -f certificate.p12
-
-#       - name: Upload to Staging and activate code version
-#         if: github.event.inputs.environment == 'staging'
-#         env:
-#           CERT_B64: ${{ secrets.CERTIFICATE_2FA}}
-#         run: |
-#           echo "$CERT_B64" | base64 --decode > certificate.p12
-#           sfcc-ci code:deploy -i ${{vars.CERT_INSTANCE_URL}} --certificate certificate.p12 --passphrase "${{secrets.CERTIFICATE_PASSWORD}}" "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
-#           rm -f certificate.p12
-
-#       - name: Upload to Staging and activate code version
-#         if: github.event.inputs.environment == 'staging'
-#         env:
-#           CERT_B64: ${{ secrets.CERTIFICATE_2FA_TEST }}
-#         run: |
-#           echo "$CERT_B64" | base64 --decode > certificate.p12
-#           sfcc-ci code:deploy -i ${{vars.CERT_INSTANCE_URL}} --certificate certificate.p12 --passphrase "${{secrets.CERTIFICATE_PASSWORD_TEST}}" "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
-#           rm -f certificate.p12
 
       - name: Upload to Staging and activate code version
         if: github.event.inputs.environment == 'staging'
