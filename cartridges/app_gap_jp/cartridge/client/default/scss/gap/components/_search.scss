@@ -29,7 +29,10 @@
 .search-applied-container {
     position: sticky;
     z-index: 5;
-    
+    @include media-breakpoint-down(md) {
+        gap: 0;
+        top: 62px;
+    }
     @include media-breakpoint-up(md) {
         gap: 0;
         top: 72px;
@@ -363,22 +366,3 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     color: #404040;
 }
 
-header.gap.fixed {
-    + {
-        .top-banner-section {
-            + {
-                #maincontent {
-                    .refinement-bar {
-                        @media screen and  (min-width: 1200px) and (max-width:1399px) {
-                            top: 126px !important;
-                        }
-                         
-                        @media screen and  (min-width: 1400px)  { 
-                            top: 85px !important;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
