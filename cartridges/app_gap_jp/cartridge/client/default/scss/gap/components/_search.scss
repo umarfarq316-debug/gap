@@ -41,7 +41,7 @@
     }
     &.desktop-sticky {
         @include media-breakpoint-up(md) {
-            top: 0 !important ;
+            top: 72px !important ;
         }
     }
 }
