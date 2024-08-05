@@ -836,6 +836,9 @@ $(document).ready(function () {
                 searchAppliedContainer.addClass("sticky");
             } else {
                 searchAppliedContainer.removeClass("sticky");
+                if(!IsMobile){
+                    searchAppliedContainer.css("top", "0");
+                }
             } 
 
             lastScrollTopSearchBr = position;
@@ -861,13 +864,13 @@ $(document).ready(function () {
 
                 if (position < lastScrollTopSearch) {
                     searchAppliedContainer.css("top", navBarOuterHeight);
-                    refinementBar.css("top",navBarOuterHeight);
+                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.css("position", "sticky");
                     searchAppliedContainer.removeClass("desktop-sticky");
                 } else {
                     // searchAppliedContainer.css("top", "0");
                     searchAppliedContainer.css("position", "static");
-                    refinementBar.css("top",navBarOuterHeight);
+                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.addClass("desktop-sticky");
                 }
             } else {
