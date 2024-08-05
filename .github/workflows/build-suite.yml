@@ -111,9 +111,3 @@ jobs:
           sfcc-ci instance:upload metadata.zip
           sfcc-ci instance:import metadata.zip -s -f
           
-      - name: ZIP and import metadata on staging stage
-        if: github.event.inputs.site_import == 'true' && github.event.inputs.environment == 'staging'
-        run: |
-          zip -qq -r metadata.zip metadata
-          sfcc-ci instance:upload metadata.zip
-          sfcc-ci instance:import metadata.zip -s -f
