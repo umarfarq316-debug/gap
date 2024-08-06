@@ -171,7 +171,7 @@ function processResponse(response) {
  */
 function getSuggestions(scope) {
     if ($(scope).val().length >= minChars) {
-        $(".suggestions-wrapper-static").addClass("d-none");
+        $(".site-search .suggestions-wrapper-static").addClass("d-none");
         var $suggestionsWrapper = getSuggestionsWrapper(scope);
         var mobileSearch = isMobileSearch(scope);
         var searchURL = endpoint + encodeURIComponent($(scope).val()) + "&mobile=" + mobileSearch;
@@ -192,7 +192,7 @@ function getSuggestions(scope) {
         clearModals();
         getSuggestionsWrapper(scope).empty();
         if ($(scope).val().length == 0) {
-            $(".suggestions-wrapper-static").removeClass("d-none");
+            $(".site-search .suggestions-wrapper-static").removeClass("d-none");
         }
     }
 }
@@ -332,7 +332,7 @@ module.exports = function () {
     });
 
     $(document).click(function (event) { 
-        var $flyout = $('.suggestions-wrapper-static');
+        var $flyout = $('.site-search .suggestions-wrapper-static');
         if (!IsMobile) {
             if (!$flyout.is(event.target) && $flyout.has(event.target).length === 0 && !$(event.target).is(".header-search-input")) {
                 $flyout.addClass('d-none');
@@ -357,11 +357,11 @@ module.exports = function () {
         var japaneseRegex = /[\u3040-\u309F\u30A0-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
 
         if (japaneseRegex.test($(this).val())) {
-            $(".suggestions-wrapper-static").addClass("d-none");
+            $(".site-search .suggestions-wrapper-static").addClass("d-none");
         }
         
         if (!$(this).val()) {
-            $(".suggestions-wrapper-static").removeClass("d-none");
+            $(".site-search .suggestions-wrapper-static").removeClass("d-none");
         }
     });
 
