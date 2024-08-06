@@ -65,6 +65,9 @@
                     -webkit-appearance: none;
                 }
             }
+            .suggestions-wrapper-static {
+                display: none !important;
+            }
         }
     }
 }
