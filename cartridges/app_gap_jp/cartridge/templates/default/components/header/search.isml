@@ -1,6 +1,8 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="popularSearchItems" value="${require('*/cartridge/scripts/helpers/search').getPopularSearchTerms()}" scope="page" />
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
+<input type="hidden" class="recentSuggestion" value="${URLUtils.url('SearchServices-GetRecentSearchPhrases')}">
+<input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
 <div class="site-search d-none d-lg-block">
     <form role="search"
         action="${URLUtils.url('Search-Show')}"
@@ -25,7 +27,8 @@
             autocomplete="off" />
         <button type="reset" name="reset-button" class="fa fa-times reset-button d-none" aria-label="${Resource.msg('label.header.search.clear', 'common', null)}"></button>
         <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
-        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
+        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}">
+        </div>
         <div class="suggestions-wrapper-static d-none">
             <isinclude template="/components/header/defaultSuggestions" />
         </div>
@@ -96,7 +99,10 @@
                             <isinclude template="/components/header/defaultSuggestions" />
                         </div>
                         <input type="hidden" value="${pdict.locale}" name="lang">
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <div class="close-btn-wrap" data-bs-dismiss="modal" ><button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            <span class="close-text"> ${Resource.msg('button.close', 'search', null)} </span>
+                        </div>
+                        
                     </form>
                 </div>
             </div>
