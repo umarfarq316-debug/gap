@@ -678,10 +678,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             .view-all-search-results {
-                margin-left: 23%;
+                 
 
                 @include media-breakpoint-down(lg) {
-                    margin-left: 29%;
+                     
                     margin-top: rem-calc(15);
                 }
 
@@ -690,6 +690,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     letter-spacing: rem-calc(1);
                     padding: rem-calc(13 30);
                     font-weight: 600;
+                    &:hover {
+                        background-color: $black;
+                        color: $white;
+                    }
                 }
             }
         }
@@ -704,19 +708,19 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
     .suggestions {
         .search-results {
-            margin-left: 10%;
-
-            .header {
-                margin-left: rem-calc(-52);
+            margin-left: 20px;
+            @include media-breakpoint-down(md) { 
+                margin-left: 0;
+            }
+            color: $black;
+            a{ font-family: "Lynstone-regular";
                 color: $black;
-
-                @include media-breakpoint-down(lg) {
-                    margin-left: rem-calc(-30);
-                    padding-top: rem-calc(4);
-                }
-
-                @include media-breakpoint-between(sm, lg) {
-                    margin-left: rem-calc(-95);
+                b {
+                    color: black;
+                    font-family: $font-lynstone;
+                    font-size: 16px !important;
+                    font-style: normal;
+                    font-weight: 700;
                 }
             }
         }
@@ -774,7 +778,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
             }
             .modal-body-search {
+                
                 @include media-breakpoint-down(lg) { 
+                    background-color: $light-gray;
                     padding: rem-calc(6);
                 }
             }
@@ -798,6 +804,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     border: 0;
                     background-image: none;
                     outline: 0;
+                    margin-left: 10px;
                 }
             }
 
@@ -825,7 +832,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 @include media-breakpoint-down(lg) {
                     position: absolute;
                     top: rem-calc(16);
-                    left: rem-calc(12);
+                    left: rem-calc(25);
                 }
             }
 
@@ -887,7 +894,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .default-suggestions {
     background-color: $light-gray;
     top: 0;
-
+    color: $black;
     @include media-breakpoint-up(lg) {
         box-shadow: rem-calc(0 4 8 0) rgba(0, 0, 0, 0.10);
     }
@@ -911,6 +918,53 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     .header {
         margin-top: rem-calc(20);
         color: $black;
+    }
+    .header-icon { 
+        &.trend {
+            background-image: url("../images/Trending-br.svg");
+        }
+        &.history {
+            background-image: url("../images/Clock-new-br.svg");
+        }
+    }
+    .feature-header {
+        color: $black;
+        overflow: hidden;
+        span {
+        position: relative;
+        border-bottom: 0;
+        padding: 0 12px;
+        &::after , &::before {
+            content: "";
+            display: block;
+            margin-top: -1px;
+            position: absolute;
+            top: 50%;
+            width: 30rem;
+            border-top: 1px solid #ccc;
+        }
+        &::before {
+            right: 100%;
+        }
+        &::after {
+            left: 100%;
+        }
+    }
+    }
+    .feature-section , .store-section {
+        border-bottom: 0;
+    }
+    .history-list li {
+        color: $black;
+    }
+    .history-list li .icon-del {
+        font-family: sans-serif;
+    }
+    .trending-words ul li a{ 
+        color: $black
+    }
+    .icon-del {
+        color: $charcoal-gray;
     }
 }
 
@@ -949,4 +1003,12 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     @include media-breakpoint-down(sm) {
         flex-direction: column !important;
     }
+}
+ 
+.parentCatStyle {
+    color: #6666;
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
 }
