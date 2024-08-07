@@ -61,7 +61,6 @@ module.exports = function () {
         var position = $(window).scrollTop();
         $("header").css("height", $("header").height());
         var stickyPosition = $("header").height() - $(".navbar-header").outerHeight();
-        var navBarOuterHeight = $(".navbar-header").outerHeight();
         if ($("header.br").length) {
             stickyPosition = $("header").height();
         } 
@@ -70,7 +69,6 @@ module.exports = function () {
             if ($('.page[data-action="Search-Show"]').length > 0) {
                 if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
                     $("header").addClass("fixed");
-                    searchAppliedContainer.css("top", navBarOuterHeight );
                 } else {
                     $("header").removeClass("fixed");
                     $("header").css("height", "auto");
@@ -78,7 +76,6 @@ module.exports = function () {
             } else {
                 if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
                     $("header").addClass("fixed");
-                    searchAppliedContainer.css("top", navBarOuterHeight);
                 } else {
                     $("header").removeClass("fixed");
                     $("header").css("height", "auto");
