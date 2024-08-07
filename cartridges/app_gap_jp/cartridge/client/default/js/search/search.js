@@ -836,6 +836,9 @@ $(document).ready(function () {
                 searchAppliedContainer.addClass("sticky");
             } else {
                 searchAppliedContainer.removeClass("sticky");
+                if(!IsMobile){
+                    searchAppliedContainer.css("top", "0");
+                }
             } 
 
             lastScrollTopSearchBr = position;
@@ -867,7 +870,7 @@ $(document).ready(function () {
                 } else {
                     // searchAppliedContainer.css("top", "0");
                     searchAppliedContainer.css("position", "static");
-                    refinementBar.css("top", stickySearchOuterHeight);
+                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.addClass("desktop-sticky");
                 }
             } else {

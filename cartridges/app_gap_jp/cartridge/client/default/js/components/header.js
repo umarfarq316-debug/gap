@@ -64,21 +64,41 @@ module.exports = function () {
         if ($("header.br").length) {
             stickyPosition = $("header").height();
         } 
-        if (IsMobile && $('.page[data-action="Search-Show"]').length > 0) {
-            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-                $("header").addClass("fixed");
+      
+      if ($("header").hasClass("gap")) {
+            if ($('.page[data-action="Search-Show"]').length > 0) {
+                if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             } else {
-                $("header").removeClass("fixed");
-                $("header").css("height", "auto");
+                if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             }
-        } else {
-            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-                $("header").addClass("fixed");
+         } else {
+            if (IsMobile && $('.page[data-action="Search-Show"]').length > 0) {
+                if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             } else {
-                $("header").removeClass("fixed");
-                $("header").css("height", "auto");
+                if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             }
-        }
+         }
+        
         
         
         lastScrollTop = position;
