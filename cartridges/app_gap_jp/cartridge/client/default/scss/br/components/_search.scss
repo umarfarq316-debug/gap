@@ -1016,3 +1016,38 @@ header {
         width: 24rem !important;
     }
 }
+
+// Sticky Search BR Icon Starts
+.search-applied-container.sticky {
+    justify-content: right;
+    overflow: hidden;
+    @include media-breakpoint-up(md) { 
+        overflow: unset;
+    }
+
+    .search-icon-filters {
+        cursor: pointer;
+        @include media-breakpoint-up(md) {
+            order: 3;
+            display: block;
+        }
+    }
+}
+.search-icon-filters {
+    .svg-icon-search {
+        padding-top: 4px;
+        margin-left: 8px;
+        margin-right: 18px;
+    }
+    display: none;
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        height: calc(100% - 2.4rem);
+        top: 1.2rem;
+        border: 1px solid $black;
+        border-color: $white;
+    }
+}
+// Sticky Search BR Icon Ends
