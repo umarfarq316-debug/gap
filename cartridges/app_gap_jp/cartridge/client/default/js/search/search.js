@@ -825,9 +825,11 @@ $(document).ready(function () {
             var searchAppliedContainer = $(".search-applied-container");
             var topValue = 0;
             
-            topValue = searchResultsTopContainer.offset().top;
-            if (IsMobile) {
-                topValue = searchResultsTopContainer.offset().top + 2000;
+            if (searchResultsTopContainer && searchResultsTopContainer.length) {
+                topValue = searchResultsTopContainer.offset().top;
+                if (IsMobile) {
+                    topValue = searchResultsTopContainer.offset().top + 2000;
+                }
             }
 
             if (position > topValue) {
@@ -866,9 +868,11 @@ $(document).ready(function () {
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
             var topValue = 0;
             
-            topValue = searchResultsTopContainer.offset().top;
-            if (IsMobile) {
-                topValue = searchResultsTopContainer.offset().top + 2000;
+            if (searchResultsTopContainer && searchResultsTopContainer.length) {
+                topValue = searchResultsTopContainer.offset().top;
+                if (IsMobile) {
+                    topValue = searchResultsTopContainer.offset().top + 2000;
+                }
             }
             if (position > topValue) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
