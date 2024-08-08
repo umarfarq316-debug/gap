@@ -78,7 +78,15 @@
                                 </span>
                             </a>
                         </li>
-                        <span class="parentCatStyle"><isprint value="${category.parentCategoryName}" encoding="off" /></span>
+                        <isif condition="${category.parentName}">
+                            <span class="parentCatStyle">
+                                <isprint value="${category.parentName}" encoding="off" />
+                            </span>
+                        <iselseif condition="${category.parentCategoryName}">
+                            <span class="parentCatStyle">
+                                <isprint value="${category.parentCategoryName}" encoding="off" />
+                            </span>
+                        </isif>
                     </isloop>
                 </ul>
             </isif>
