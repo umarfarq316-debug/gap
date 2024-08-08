@@ -791,12 +791,18 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     // Display the remaining percentage
     var sliderBarWidth = parseInt(100 - remainingPercentage);
     if (sliderBarWidth > 100) {
-        $(".slider-bar").css("width", "100%");
+        setTimeout( function () {
+            $(".slider-bar").css("width", "100%");
+            $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+        },500);
         $(".qualified-text").hide();
         $(".after-qualified-text").removeClass("d-none");
         $(".shipping-text").hide();
     } else {
-        $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+        setTimeout( function () {
+            $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+            $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+        },500);
         $(".qualified-text").show();
     }
     $(".remaining_value").text(remainingAmount.toLocaleString());
