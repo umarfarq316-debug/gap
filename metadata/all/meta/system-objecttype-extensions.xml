@@ -6653,13 +6653,11 @@
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
-                            "showOnRecommendation": true
                         },
                         "br": {
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
-                            "showOnRecommendation": true
                         }
                     }
                 </default-value>
