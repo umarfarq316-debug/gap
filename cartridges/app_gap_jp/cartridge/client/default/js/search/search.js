@@ -716,9 +716,9 @@ Object.assign(search, {
     },
 });
 function swatchesSlider() {
-    $(".swatches-slider")
-        .not(".slick-initialized")
-        .slick({
+    $(".swatches-slider").each(function(){
+        if ($(this).children().length > 5) {
+          $(this).slick({
             dots: false,
             infinite: false,
             speed: 300,
@@ -735,7 +735,10 @@ function swatchesSlider() {
                     },
                 },
             ],
-        });
+          });
+        }
+      });
+
 }
 
 function applyCustomSelectSort() {
