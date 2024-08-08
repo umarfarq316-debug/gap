@@ -1,7 +1,7 @@
 <iscontent type="application/javascript" encoding="off" charset="utf-8"/>
 <isset name="profile" value="${pdict.CurrentCustomer.profile}" scope="page" />
 
-<script>
+<isscript>
   (function(){try{
     var config = window.POWER_REVIEWS_CONFIG;
     var tracker = POWERREVIEWS.tracker.createTracker({merchantGroupId: config.merchant_group_id});
@@ -22,4 +22,4 @@
       tracker.trackCheckout(orderFeed);
 
   }catch(e){window.console && window.console.log(e)}}());
-</script>
+</isscript>
