@@ -95,4 +95,3 @@ jobs:
           sfcc-ci instance:upload metadata.zip
           sfcc-ci instance:import metadata.zip -s -f
           
-          
