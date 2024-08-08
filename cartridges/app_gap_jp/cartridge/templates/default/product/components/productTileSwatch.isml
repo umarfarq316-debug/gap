@@ -1,5 +1,6 @@
+<isset name="enableSliderForSwatches" value="${require("*/cartridge/scripts/helpers/preference").getValue("enableSliderForColorSwatches")}" scope="page"/>
 <div class="color-swatches plp-swatches-slider">
-    <div class="swatches">
+    <div class="swatches  enable-swatch-${enableSliderForSwatches}">
         <isif condition="${product.variationAttributes && product.variationAttributes.length > 0}">
             <div class="swatches-slider">
                 <isloop items="${product.variationAttributes[0].values}" var="swatch" status="loopState">

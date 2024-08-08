@@ -725,25 +725,27 @@ Object.assign(search, {
 });
 function swatchesSlider() {
     $(".swatches-slider").each(function(){
-        if ($(this).children().length > 5) {
-          $(this).slick({
-            dots: false,
-            infinite: false,
-            speed: 300,
-            slidesToShow: 5,
-            slidesToScroll: 5,
-            responsive: [
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: 4,
-                        slidesToScroll: 4,
-                        infinite: false,
-                        dots: false,
-                    },
-                },
-            ],
-          });
+        if ($(this).parent().hasClass("enable-swatch-true")) {
+            if ($(this).children().length > 5) {
+                $(this).slick({
+                  dots: false,
+                  infinite: false,
+                  speed: 300,
+                  slidesToShow: 5,
+                  slidesToScroll: 5,
+                  responsive: [
+                      {
+                          breakpoint: 768,
+                          settings: {
+                              slidesToShow: 4,
+                              slidesToScroll: 4,
+                              infinite: false,
+                              dots: false,
+                          },
+                      },
+                  ],
+                });
+              }
         }
       });
 
