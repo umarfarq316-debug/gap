@@ -621,6 +621,14 @@ Object.assign(search, {
                 $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
+            .on("click", ".selected-refinement, .reset-container span", function () {
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
+                $('body').removeClass('no-scroll');
+            })
             // Handle apply filter refinement selection for mobile
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
