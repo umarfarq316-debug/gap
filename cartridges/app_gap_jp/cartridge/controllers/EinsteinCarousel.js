@@ -24,6 +24,7 @@ server.replace('Load', function (req) {
     var newFactory = require('*/cartridge/scripts/factories/product');
     var URLUtils = require('dw/web/URLUtils');
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var brand = require("*/cartridge/scripts/helpers/brand");
     var components = (JSON.parse(req.querystring.components));
     var recommender = req.querystring.recommender;
 
@@ -39,6 +40,7 @@ server.replace('Load', function (req) {
         model.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
         model.showOnPLPPage = true;
         model.showShade = 'false';
+        model.isGAPBrand = brand.isGAPBrand();
 
         if (component.model.type === 'product') {
             var product = ProductMgr.getProduct(component.model.id);
