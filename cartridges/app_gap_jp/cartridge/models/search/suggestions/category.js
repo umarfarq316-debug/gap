@@ -36,7 +36,7 @@ function CategorySuggestions(suggestions, maxItems) {
                 url: URLUtils.url(endpoint, 'cgid', category.ID),
                 parentID: category.parent.ID,
                 parentCategoryName : parentCategory ? parentCategory.parent.displayName : null,
-                parentName: category.parent.displayName
+                parentName: category.parent.displayName ? category.parent.displayName : ""
             });
         }
     }
