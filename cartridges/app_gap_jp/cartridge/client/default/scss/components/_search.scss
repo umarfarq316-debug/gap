@@ -853,6 +853,22 @@
     .modal-content {
         .modal-bottom {
             padding: 16px 24px !important;
+
+            @include media-breakpoint-down(sm) {
+                padding-bottom: 10px !important;
+            }
+        }
+    }
+
+    .moder-right {
+        @include media-breakpoint-down(sm) {
+            padding-right: 4px !important;
+        }
+    }
+
+    .moder-left {
+        @include media-breakpoint-down(sm) {
+            padding-left: 4px !important;
         }
     }
 }

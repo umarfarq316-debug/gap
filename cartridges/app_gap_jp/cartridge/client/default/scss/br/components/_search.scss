@@ -954,6 +954,10 @@ header {
 
 #addToCartSuccess .modal-content .modal-bottom {
     padding: 16px 24px !important;
+
+    @include media-breakpoint-down(sm) {
+        padding-bottom: 10px !important;
+    }
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-bottom .continue-shopping {
