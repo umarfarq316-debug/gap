@@ -1360,6 +1360,8 @@
             left: 0;
             top: 0;
             border-radius: 5px;
+            transition: width 1.5s ease-in-out;
+            width: 0;
         }
     }
     .icon-hover-info {
