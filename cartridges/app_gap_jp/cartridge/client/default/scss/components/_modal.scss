@@ -389,6 +389,10 @@
     font-style: normal;
     font-weight: 400;
     margin-bottom: -10px !important;
+
+    @include media-breakpoint-down(sm) {
+        padding-bottom: 4px;
+    }
 }
 
 .prod-quantityTotal {
