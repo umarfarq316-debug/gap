@@ -500,7 +500,7 @@ server.replace("Logout", function (req, res, next) {
         var path = cookie.path ? cookie.path : "/";
         var domain = cookie.domain ? cookie.domain : ".gap.co.jp";
         cookieUtil.deleteCookie(cookie, path, domain);
-    }  [] 
+    }
    
     CustomerMgr.logoutCustomer(false);
 
