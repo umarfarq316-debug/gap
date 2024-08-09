@@ -71,7 +71,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
             for (var i = 0; i < popularSuggestions.phrases.length; i++) {
                 var suggestion = popularSuggestions.phrases[i];
                 if (suggestion.value.toLowerCase().indexOf(searchTerms.toLowerCase()) !== -1) {
-                    filteredSuggestions.push(suggestion);
+                    filteredPopularSuggestions.push(suggestion);
                 }
             }
     
