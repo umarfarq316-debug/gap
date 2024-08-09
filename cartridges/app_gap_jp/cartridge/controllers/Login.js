@@ -479,8 +479,10 @@ server.replace("Logout", function (req, res, next) {
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var Logger = require("dw/system/Logger").getLogger("LLSISession", "OAuth");
+    var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
+
     var pi_Sri = JSONHelper.parse(session.privacy.auth); 
-    if (pi_Sri.piSriValue) {
+    if (!empty(pi_Sri.piSriValue)) {
         var piSriValue = pi_Sri.piSriValue;
         var revokeResponse = auth.revokeLLSISession(piSriValue);
         if (revokeResponse.error) {
@@ -492,6 +494,14 @@ server.replace("Logout", function (req, res, next) {
     }
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
+    
+    var cookie = cookieUtil.getCookie("tmxSessionID");
+    if (cookie) {
+        var path = cookie.path ? cookie.path : "/";
+        var domain = cookie.domain ? cookie.domain : ".gap.co.jp";
+        cookieUtil.deleteCookie(cookie, path, domain);
+    }  [] 
+   
     CustomerMgr.logoutCustomer(false);
 
     res.redirect(brandHelper.getBrandSpecificURL("Home-Show"));

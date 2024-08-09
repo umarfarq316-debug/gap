@@ -44,6 +44,15 @@ function setCookie(data) {
     }
 }
 
+function deleteCookie(cookies, path, domain) {
+    var Cookie = require("dw/web/Cookie");
+    var cookie = new Cookie(cookies.name, cookies.value);
+    cookie.setMaxAge(0);
+    cookie.setPath(path);
+    cookie.setDomain(domain);
+    response.addHttpCookie(cookie);
+}
+
 /**
  * Sets the the cookie to the response with provided cookie values
  * @param {string} cookieName - The cookie name
@@ -100,5 +109,6 @@ module.exports = {
     getCookieSaveLaterList : getCookieSaveLaterList,
     getCookie: getCookie,
     setCookie: setCookie,
-    storeHistoryCookie : storeHistoryCookie
+    storeHistoryCookie : storeHistoryCookie,
+    deleteCookie: deleteCookie
 };
