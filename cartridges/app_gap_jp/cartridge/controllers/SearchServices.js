@@ -65,7 +65,17 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                 }).join('');
             });
     
-            popularSuggestions.phrases.forEach(popular => {
+            var filteredPopularSuggestions = [];
+
+            //Manually filter the suggestions
+            for (var i = 0; i < popularSuggestions.phrases.length; i++) {
+                var suggestion = popularSuggestions.phrases[i];
+                if (suggestion.value.toLowerCase().indexOf(searchTerms.toLowerCase()) !== -1) {
+                    filteredSuggestions.push(suggestion);
+                }
+            }
+    
+            filteredPopularSuggestions.forEach(popular => {
                 // Wrap the unmatched parts with <b> tags
                 let parts = popular.value.split(regex);
                 popular.value = parts.map(part => {
@@ -82,7 +92,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                 suggestions: {
                     product: productSuggestions,
                     category: categorySuggestions,
-                    popular: popularSuggestions,
+                    popular: filteredPopularSuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
