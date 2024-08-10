@@ -66,13 +66,15 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
             });
     
             var filteredPopularSuggestions = [];
-
-            //Manually filter the suggestions
+            filteredPopularSuggestions.available = true;
             for (var i = 0; i < popularSuggestions.phrases.length; i++) {
-                var suggestion = popularSuggestions.phrases[i];
-                if (suggestion.value.toLowerCase().indexOf(searchTerms.toLowerCase()) !== -1) {
-                    filteredPopularSuggestions.push(suggestion);
-                }
+                var suggestion1 = popularSuggestions.phrases[i];
+                let parts = suggestion1.value.split(regex);
+                parts.map(part => {
+                    if (part.match(regex)) {
+                        filteredPopularSuggestions.push(suggestion1);
+                    }
+                });
             }
     
             filteredPopularSuggestions.forEach(popular => {
