@@ -1,0 +1,213 @@
+<isset name="productDetails" value="${pdict.productDetails.product}" scope="page"/>
+<isset name="productCopy" value="${productDetails.product}" scope="page"/>
+<isset name="product" value="${productDetails.product}" scope="page"/>
+<isset name="isBundle" value="${false}" scope="page"/>
+<isset name="isQuickView" value="${true}" scope="page"/>
+<isset name="isProductSet" value="${false}" scope="page" />
+<isset name="loopState" value="${{count: 1}}" scope="page" />
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<div class="product-quickview js-quickview-popup product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">
+    <div class="row">
+        <!-- Product Images Carousel -->
+        <isinclude template="product/components/quickViewImageCarousel" />
+
+        <!-- Product Name and Number -->
+        <div class="col-sm-6">
+            <div class="row">
+                <div class="col">
+                    <section>
+                        <a class="prod-name-link" href="${URLUtils.url("Product-Show", "pid" , product.id)}">
+                            <h1 class="product-name"><b>${product.productName}</b></h1>
+                        </a>
+                    </section>
+                </div>
+            </div>
+            <!-- Prices -->
+            <div class="prices">
+                <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
+                <isinclude template="product/components/pricing/main" />
+            </div>
+            <!-- Rating -->
+            <div class="tile-body-footer">
+                <div class="ratings">
+                    <isinclude template="product/components/ratings" />
+                </div>
+            </div>
+            <div class="d-flex flex-wrap marketing-flags pdp-flag">
+                <isinclude template="product/components/marketingFlags" />
+            </div>
+            <div class="detail-panel">
+                <!-- Attributes -->
+                <section class="attributes">
+                    <isinclude template="product/components/mainAttributes" />
+                    <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
+                        <div data-attr="${attr.id}" class="swatch row">
+                            <div class="col-12 col-lg-12">
+                                <isset name="isBundle" value="${false}" scope="page" />
+                                <isset name="loopState" value="${{count: 1}}" scope="page" />
+                                <div class="${attr.id}-block" data-attr="${attr.id}">
+                                    <isinclude template="product/components/quickViewVariationAttribute" />
+                                </div>
+                            </div>
+                            <div>
+                            </div>
+                            <isif condition="${attributeStatus.last}">
+                                <!-- Quantity Drop Down Menu -->
+                                <div class="attribute quantity col-4 d-none">
+                                    <isif condition="${productDetails.addToCartUrl}">
+                                        <isinclude template="product/components/quantity" />
+                                    </isif>
+                                </div>
+                            </isif>
+                        </div>
+                    </isloop>
+                    <div class="d-none row availability align-self-end " data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                        <isinclude template="product/components/availability" />
+                    </div>
+
+                    <hr>
+                </section>
+
+                <isif condition="${product.productType !== 'bundle'}">
+                    <!-- Options -->
+                    <isif condition="${product.options && product.options.length > 0}">
+                        <isinclude template="product/components/options" />
+                    </isif>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <isif condition="${product.productType === 'bundle'}">
+        <div class="hidden-xs-down">
+            <hr>
+        </div>
+        <isinclude template="product/components/bundleItems" />
+
+        <hr>
+        <!-- Quantity Drop Down Menu -->
+        <div class="row d-sm-none">
+            <div class="quantity col-10 mx-auto">
+                <isinclude template="product/components/quantity" />
+            </div>
+        </div>
+        <!-- Availability -->
+        <div class="row d-sm-none">
+            <div class="col-11 mx-auto availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                <isinclude template="product/components/availability" />
+            </div>
+        </div>
+    </isif>
+
+    <isset name="product" value="${productCopy}" scope="page"/>
+</div>
+<div class="modal-footer row align-items-end">
+    <isset name="loopState" value="${{count: 1}}" scope="page" />
+
+    <div class="hidden-xs-down col availability align-self-end global-availability mt-0 mb-0" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+        <div class="row">
+            <isinclude template="product/components/availability" />
+        </div>
+    </div>
+
+    <div class="col-12 mt-0">
+        <div class="row align-items-end">
+            <div class="qty_error_msg "></div>
+            <!-- Quantity -->
+            <div class="hidden-xs-down col-4 d-none">
+                <isif condition="${productDetails.addToCartUrl || productDetails.updateCartUrl}">
+                    <isinclude template="product/components/quantity" />
+                </isif>
+            </div>
+            <div class="col-12 d-flex">
+                <!-- Add to Wishlist -->
+                <isif condition="${IsWishlistEnabled}">
+                    <isif condition="${productDetails.customer.profile !== null}">
+                        <div class="col-2 col-lg-6 quickview-btn pl-md-2">
+                            <span class="add-to-wishlist-icon-quick-view">
+                                <div class="wishlist-button product-id-${product.id}">
+                                    <button type="submit" hidden class="pdp-wishlist-add-remove remove-from-wishlist" data-is-pdp="false" data-url="${URLUtils.url('Wishlist-RemoveProduct','pid', product.id)}">
+                                        <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                        <isif condition="${IsGAPBrand}">
+                                            <span class="wishlist-remove-icon">
+                                                <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
+                                            </span>
+                                            <span hidden class="wishlist-add-icon">
+                                                <isinlinesvg svg_src="icon-heart" svg_width="20" />
+                                            </span>
+                                        <iselse>
+                                            <span class="wishlist-remove-icon">
+                                                <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
+                                            </span>
+                                            <span hidden class="wishlist-add-icon">
+                                                <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
+                                            </span>
+                                        </isif>
+                                    </button>
+                                    <isif condition="${session.customer.authenticated}">
+                                        <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-list quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', productDetails.redirect)}">
+                                            <span class="wishlist-add-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
+                                                <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                            <span hidden class="wishlist-remove-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span hidden class="whishlist-registered-button wishlist-remove-icon">
+                                                <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                        </button>
+                                    </isif>
+                                    <isif condition="${!session.customer.authenticated}">
+                                        <button type="submit" class="product pdp-wishlist-add-remove add-to-wish-listTwo quick-view-wishlist" data-pid="${product.id}" data-href="${URLUtils.url("Wishlist-AddProduct", 'cgid', productDetails.redirect)}">
+                                            <span class="wishlist-add-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span class="whishlist-register-button register-to-favorite wishlist-add-icon">
+                                                <isprint value="${Resource.msg("button.register_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                            <span hidden class="wishlist-remove-icon">
+                                                <isif condition="${IsGAPBrand}">
+                                                    <isinlinesvg svg_src="icon-heart-filled" svg_width="20" />
+                                                <iselse>
+                                                    <isinlinesvg svg_src="icon-heart-filled-black" svg_width="20" />
+                                                </isif>
+                                            </span>
+                                            <span hidden class="whishlist-registered-button wishlist-remove-icon">
+                                                <isprint value="${Resource.msg("button.registered_to_favorite", "common", null)}" encoding="off" />
+                                            </span>
+                                        </button>
+                                    </isif>
+                                </div>
+                            </span>
+                        </div>
+                    </isif>
+                </isif>
+                <!-- Cart and [Optionally] Apple Pay -->
+                <div class="  pr-md-2 product-details-block   ${productDetails.customer.profile !== null ? 'col-lg-6 col-10': 'col-lg-12 col-12'}">
+                    <isif condition="${productDetails.addToCartUrl}">
+                        <isinclude template="product/components/addToCartProduct" />
+                    <iselse>
+                        <isinclude template="product/components/updateProduct" />
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
