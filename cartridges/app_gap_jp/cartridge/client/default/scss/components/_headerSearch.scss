@@ -87,7 +87,7 @@
             }
 
             .header {
-                color: $menu-gray;
+                color: $tundora;
                 font-size: rem-calc(12);
                 line-height: rem-calc(16);
                 padding-left: rem-calc(4);
@@ -275,6 +275,10 @@
             line-height: 22px;
             padding: 5px 0;
             position: relative;
+
+            a {
+                text-decoration: none;
+            }
 
             .icon-del {
                 position: absolute;
@@ -493,6 +497,7 @@
             margin-top: 8px;
             margin-bottom: 10px;
             line-height: 20px;
+            color: $tundora;
         }
     }
 }
