@@ -175,9 +175,10 @@
         }
     }
     .swatches-slider {
-        display: flex;
+        font-size: 0;
         .swatch-item {
-            width: 45px;
+            width: 40px;
+            display: inline-block;
         }
     }
     .swatches-slider .slick-list .slick-track {
