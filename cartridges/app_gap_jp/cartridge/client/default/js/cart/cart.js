@@ -1458,19 +1458,27 @@ module.exports = function () {
     });
     
     //  code for freeshipping thershold slider bar -PTJE-843
-    var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   
+    var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {
+        $(".slider-bar").css("width", '0');
+        $(".slider-bar").css("transition", 'none');
         // Calculate the remaining amount and percentage for free shipping
         const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
         const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
         // Display the remaining percentage
         var sliderBarWidth = parseInt(100 - remainingPercentage);
         if (sliderBarWidth > 100) {
-            $(".slider-bar").css("width", "100%");
+            setTimeout( function () {
+                $(".slider-bar").css("width", "100%");
+                $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+            },500);
             $(".qualified-text").hide();
             $(".after-qualified-text-color-text").removeClass('d-none');
             $(".after-qualified-text-color-shipping").addClass('d-none');
         } else {
-            $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+            setTimeout( function () {
+                $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+                $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+            },500);
             $(".qualified-text").show();
             $(".after-qualified-text-color-text").addClass('d-none');
             $(".after-qualified-text-color-shipping").removeClass('d-none');
