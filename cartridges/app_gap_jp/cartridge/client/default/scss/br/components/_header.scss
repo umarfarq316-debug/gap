@@ -956,6 +956,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
     .history-list li {
         color: $black;
+        a {
+            text-decoration: none;
+        }
     }
     .history-list li .icon-del {
         font-family: sans-serif;

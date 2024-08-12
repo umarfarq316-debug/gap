@@ -276,6 +276,10 @@
             padding: 5px 0;
             position: relative;
 
+            a {
+                text-decoration: none;
+            }
+
             .icon-del {
                 position: absolute;
                 right: 0;
