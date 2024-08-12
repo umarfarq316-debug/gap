@@ -309,7 +309,7 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     productIDs.forEach(function (pid) {
         var showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
         
-        var carouselObjects = productHelper.getCarouselPopUpObject(req, true);
+        var carouselObjects = productHelper.getCarouselPopUpObject(pid, true);
 
         if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
             var variationAttributes = showProductPageHelperResult.product.variationAttributes;
@@ -353,7 +353,8 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
         var renderedTemplate = renderTemplateHelper.getRenderedHtml(productsDetails[0], 'product/shopthelookTemplate');
         res.json({
-            renderedTemplate: renderedTemplate
+            renderedTemplate: renderedTemplate,
+            allProductsDetails: productsDetails
         });
     });
     return next();

@@ -66,12 +66,13 @@ base.getCarouselObject = function (req) {
     return carouselObjectList;
 };
 
-base.getCarouselPopUpObject = function (req) {
+base.getCarouselPopUpObject = function (pid) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var ProductMgr = require("dw/catalog/ProductMgr");
 
     var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
-    var params = req.querystring;
+    var params = {};
+    params.pid = pid;
     var product = ProductFactory.get(params);
     var apiProduct = ProductMgr.getProduct(product.id);
     var images = product.images ? product.images["hi-res"] : [];
