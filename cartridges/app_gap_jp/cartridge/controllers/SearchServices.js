@@ -69,7 +69,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
             filteredPopularSuggestions.available = true;
             for (var i = 0; i < popularSuggestions.phrases.length; i++) {
                 var p_suggestion = popularSuggestions.phrases[i];
-                let parts = suggestion1.value.split(regex);
+                let parts = p_suggestion.value.split(regex);
                 parts.map(part => {
                     if (part.match(regex)) {
                         filteredPopularSuggestions.push(p_suggestion);
