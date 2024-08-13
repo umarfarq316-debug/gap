@@ -351,9 +351,10 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
-        var renderedTemplate = renderTemplateHelper.getRenderedHtml(productsDetails[0], 'product/shopthelookTemplate');
+        var renderedTemplate = renderTemplateHelper.getRenderedHtml(
+            { productsDetails: productsDetails }, 'product/shopthelookTemplate');
         res.json({
-            renderedTemplate: renderedTemplate,
+            //renderedTemplate: renderedTemplate,
             allProductsDetails: productsDetails
         });
     });
