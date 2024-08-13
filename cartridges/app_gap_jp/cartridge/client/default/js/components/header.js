@@ -203,6 +203,13 @@ module.exports = function () {
         $(".header-search-input").select();
     });
 
+    $(".header-search-input").on('input', function() {
+        var inputLength = $(this).val().length;
+        if(inputLength === 0) {
+            $(".suggestions-wrapper").hide();
+        }
+    });
+
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
