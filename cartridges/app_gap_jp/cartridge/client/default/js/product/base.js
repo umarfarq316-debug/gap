@@ -517,6 +517,19 @@ function updateDefaultVariationSelection() {
     }));
 }
 
+function updateCTAForComingSoonPDP(response, $productContainer) {
+    // Check if the response has the isComingSoon attribute
+    if (response.isComingSoon) {
+        // Disable the add-to-cart button
+        $productContainer.find('.add-to-cart').prop('disabled', true);
+        $productContainer.find('.quantity-select').prop('disabled', true);
+    } else {
+        // Enable the add-to-cart button if it's not coming soon
+        $productContainer.find('.add-to-cart').prop('disabled', false);
+        $productContainer.find('.quantity-select').prop('disabled', false);
+    }
+}
+
 /**
  * updates the product view when a product attribute is selected or deselected or when
  *         changing quantity
@@ -533,6 +546,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             method: "GET",
             success: function (data) {
                 handleVariantResponse(data, $productContainer);
+                updateCTAForComingSoonPDP(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
                 updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer);
                 var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
@@ -564,22 +578,25 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 }
                 
                 // Display the error messages
-                
-                if (errorMessages) {
-                    if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                        $("button.add-to-cart").text("Add to cart");
-                    } else {
-                        $("button.add-to-cart").text("カートに追加");
-                    }
+                if (data.isComingSoon) {
+                    $("button.add-to-cart").text("COMING SOON");
                     $.spinner().stop();
                 } else {
-                    if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                        $("button.add-to-cart").text("Select size");
+                    if (errorMessages) {
+                        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                            $("button.add-to-cart").text("Add to cart");
+                        } else {
+                            $("button.add-to-cart").text("カートに追加");
+                        }
+                        $.spinner().stop();
                     } else {
-                        $("button.add-to-cart").text("サイズを選択");
-                    }
-                }    
-                
+                        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                            $("button.add-to-cart").text("Select size");
+                        } else {
+                            $("button.add-to-cart").text("サイズを選択");
+                        }
+                    }    
+                }   
             },
             error: function () {
                 $.spinner().stop();

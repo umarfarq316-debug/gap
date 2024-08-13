@@ -217,6 +217,16 @@ server.append("Variation", function (req, res, next) {
 
     //Purchase Limit
     var apiProduct = ProductMgr.getProduct(viewData.product.id);
+    var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
+    var productColorID;
+    if (apiProduct.ID.length == 13 || apiProduct.ID.length == 14) {
+        productColorID = apiProduct.ID.length == 13 ? apiProduct.ID.substring(0, 9): apiProduct.ID.substring(0, 10);
+    } else {
+        productColorID = viewData.product.id;
+    }
+    var comingSoon = cartHelpers.isProductComingSoon(productColorID);
+    viewData.isComingSoon = comingSoon;
+    viewData.comingSoonMsg = require('dw/web/Resource').msgf('label.comingSoon', 'common', null);
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     viewData.isPLEnabled = isPLEnabled;
     if (viewData.product.productType === "master") {
