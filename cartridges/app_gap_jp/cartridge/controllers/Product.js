@@ -295,79 +295,63 @@ server.get("GetUpdatedChart", function (req, res, next) {
 server.get("ShowStylesPopUp", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
-    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     // Collect all product IDs from query parameters
     var productIDs = Object.keys(req.querystring)
-    .filter(key => key.startsWith('pid'))
-    .map(key => req.querystring[key]);
+        .filter(key => key.startsWith('pid'))
+        .map(key => req.querystring[key]);
 
-    var productsDetails = {};
-    var pid = productIDs[0];
-    var showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
-    if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
-        var variationAttributes = showProductPageHelperResult.product.variationAttributes;
+    var productsDetails = [];
+    
+    // Loop through all product IDs to populate the response
+    productIDs.forEach(function (pid, index) {
+        var showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
 
-        var colorSwatches = {
-            groups: stylesPopUpvariationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
-            selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
-                if (attr.attributeId === "color") {
-                    return attr.values ? attr.values.find(function (value) {
-                        return value.selected;
-                    }) : false;
-                }
-            }) : ""
-        };
-    }
+        if (index === 0) {
+            // First product gets detailed information
+            if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
+                var variationAttributes = showProductPageHelperResult.product.variationAttributes;
 
-    var EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
-    var carouselObjects;
+                var colorSwatches = {
+                    groups: stylesPopUpvariationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
+                    selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+                        if (attr.attributeId === "color") {
+                            return attr.values ? attr.values.find(function (value) {
+                                return value.selected;
+                            }) : false;
+                        }
+                    }) : ""
+                };
+            }
 
-    if (req.querystring.imageCarousel === "true") {
-        // Fetch and add carousel objects if the initial request
-        carouselObjects = productIDs.map(function (pid) {
-            return productHelper.getCarouselPopUpObject(pid, true);
-        });
-    }
+            var EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
-    // Add product details to the array
-    productsDetails = {
-        product: showProductPageHelperResult.product,
-        addToCartUrl: showProductPageHelperResult.addToCartUrl,
-        resources: showProductPageHelperResult.resources,
-        isGAPBrand: isGAPBrand,
-        carouselObjects: carouselObjects,
-        colorSwatches: colorSwatches,
-        EnableWasPriceMarkdown: EnableWasPriceMarkdown,
-        customer: req.currentCustomer.raw,
-        redirect: req.querystring.cgid
-    };
+            var image = productHelper.getCarouselPopUpObject(pid, true);
+            // Add detailed product information to the first style
+            productsDetails.push({
+                product: showProductPageHelperResult.product,
+                addToCartUrl: showProductPageHelperResult.addToCartUrl,
+                resources: showProductPageHelperResult.resources,
+                isGAPBrand: isGAPBrand,
+                mainImage: image[0],
+                colorSwatches: colorSwatches,
+                EnableWasPriceMarkdown: EnableWasPriceMarkdown,
+                customer: req.currentCustomer.raw,
+                redirect: req.querystring.cgid
+            });
+        } else {
+            // For subsequent styles, only add the main image
+            var mainImageObject = productHelper.getCarouselPopUpObject(pid);
+            productsDetails.push({
+                mainImage: mainImageObject[0]
+            });
+        }
+    });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
-        res.json({
-            allProductsDetails: productsDetails
-        });
+        res.json(productsDetails);
     });
-    return next();
-});
-
-server.append("ShowStylesPopUp", function (req, res, next) {
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    
-    // Collect all product IDs from query parameters
-    var productIDs = Object.keys(req.querystring)
-    .filter(key => key.startsWith('pid'))
-    .map(key => req.querystring[key]);
-
-    if (req.querystring.imageCarousel === "false") {
-        // Skip fetching carousel objects for subsequent requests
-        var mainImageObject = productHelper.getCarouselPopUpObject(productIDs[0]);
-
-        var viewData = res.getViewData();
-        viewData.mainImageObject = mainImageObject;
-        res.setViewData(viewData);
-    }
-
     return next();
 });
 
