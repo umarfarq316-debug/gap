@@ -141,3 +141,9 @@
 .cart-page .totals .card .shipping-indicator .qualified-text:hover .icon-hover-info {
     display: none;
 }
+
+@media (max-width: 340px) {
+    .remaining_amount_color {
+        font-size: 12px;
+    }
+}
