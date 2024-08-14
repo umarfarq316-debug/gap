@@ -84,41 +84,16 @@ function fillModalElement(selectedValueUrl, dataIDs) {
         }
     });
 }
-
-
-function shopLookMainSlider() {
-    var $mainSlider = $(".shoplook-mainslider");
-    if (($mainSlider).find(".carousel-item").length > 2) {
-        $mainSlider.not('.slick-initialized').slick({
-            dots: false,
-            infinite: false,
-            speed: 300,
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            asNavFor: ".carousel-indicators",
-            responsive: [
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: 1,
-                        slidesToScroll: 1,
-                        infinite: false,
-                    }
-                }
-            ]
-        });
-    }
-}
+ 
 
 function thumbnailsSlider() {
-    var $thumbnailsSlider = $(".thumbnails .carousel-indicators");
+    var $thumbnailsSlider = $(".shoplook-thumbnail-slider .carousel-indicators");
     $thumbnailsSlider.not('.slick-initialized').slick({
         dots: false,
         infinite: false,
         speed: 300,
         slidesToShow: 5,
-        slidesToScroll: 1,
-        asNavFor: ".shoplook-mainslider",
+        slidesToScroll: 1, 
         focusOnSelect: true,
         verticalSwiping: true,
         vertical: true,
@@ -184,7 +159,7 @@ module.exports = {
     focusQuickview: function () {
         $('body').on('shown.bs.modal', '#shopLookModal', function () {
             $('#quickViewModal .close').focus();
-            shopLookMainSlider();
+            
             thumbnailsSlider();
             var oneSize = $('.quick-view-dialog div.swatch[data-attr="size"]');
             if (oneSize.find(".attribute button.js-attribute-selector").length == 2) {
@@ -202,5 +177,16 @@ module.exports = {
             $('#shopLookModal').modal('hide');
         });
     },
-     
 };
+
+
+// Attach a click event handler to all images in the left section
+$(document).on('click', '.shoplook-thumbnail-slider .img-wrap img', function() {
+    // Get the src of the clicked image
+    let newSrc = $(this).attr('src');
+    
+    // Set the src of the right section image to the clicked image's src
+    $('.shoplook-mainslider .prod-image img').attr('src', newSrc);
+
+
+});
