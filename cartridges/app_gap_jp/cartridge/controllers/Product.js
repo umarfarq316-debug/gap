@@ -301,7 +301,7 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     // Collect all product IDs from query parameters
     var productIDs = Object.keys(req.querystring)
         .filter(key => key.startsWith('pid'))
-        .map(key => req.querystring[key]);
+        .map(key => req.querystring[key]).reverse();
 
     var carouselObjects = [];
     
@@ -331,10 +331,12 @@ server.get("ShowStylesPopUp", function (req, res, next) {
             EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
             var imageObjects = productHelper.getCarouselPopUpObject(pid, true);
+            imageObjects[0].pid = pid;
             carouselObjects.push(imageObjects[0]);
         } else {
             // For subsequent styles, only add the main image
             var mainImageObject = productHelper.getCarouselPopUpObject(pid);
+            mainImageObject[0].pid = pid;
             carouselObjects.push(mainImageObject[0]);
         }
     });
