@@ -26,7 +26,6 @@ module.exports = function fullProduct(product, apiProduct, options) {
     });
     decorators.description(product, apiProduct);
     decorators.promotions(product, options.promotions);
-    decorators.shopTheLookAttribute(product, apiProduct.attributeModel);
     decorators.availability(product, options.quantity, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);
     decorators.options(product, options.optionModel, options.variables, options.quantity);
     decorators.shopLookQuantitySelector(product, apiProduct.stepQuantity.value, options.variables, options.options);

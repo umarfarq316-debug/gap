@@ -47,6 +47,6 @@ function getQuantities(minOrderQty, maxOrderQty, stepQuantity, selectedQty, pid,
 module.exports = function (object, stepQuantity, attributes, options) {
     Object.defineProperty(object, 'quantities', {
         enumerable: true,
-        value: getQuantities(object.minOrderQuantity, object.maxOrderQuantity, stepQuantity, object.selectedQuantity, object.id, attributes, options, object.shopTheLookAttribute.productPageMaxQuantity)
+        value: getQuantities(object.minOrderQuantity, object.maxOrderQuantity, stepQuantity, object.selectedQuantity, object.id, attributes, options, null)
     });
 };
