@@ -340,8 +340,17 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
-        var renderedTemplate = renderTemplateHelper.getRenderedHtml(
-            { productsDetails: productsDetails }, 'product/shopthelookTemplate');
+        var renderedTemplate = renderTemplateHelper.getRenderedHtml({
+            product: showProductPageHelperResult.product,
+            addToCartUrl: showProductPageHelperResult.addToCartUrl,
+            resources: showProductPageHelperResult.resources,
+            isGAPBrand: isGAPBrand,
+            colorSwatches: colorSwatches,
+            EnableWasPriceMarkdown: EnableWasPriceMarkdown,
+            customer: req.currentCustomer.raw,
+            redirect: req.querystring.cgid,
+            carouselObjects: carouselObjects 
+        }, 'product/shopthelookTemplate');
         res.json({
             renderedTemplate: renderedTemplate,
             product: showProductPageHelperResult.product,
