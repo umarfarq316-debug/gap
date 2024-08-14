@@ -321,6 +321,14 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     }
 
     var EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+    var carouselObjects;
+
+    if (req.querystring.imageCarousel === "true") {
+        // Fetch and add carousel objects if the initial request
+        carouselObjects = productIDs.map(function (pid) {
+            return productHelper.getCarouselPopUpObject(pid, true);
+        });
+    }
 
     // Add product details to the array
     productsDetails = {
@@ -328,6 +336,7 @@ server.get("ShowStylesPopUp", function (req, res, next) {
         addToCartUrl: showProductPageHelperResult.addToCartUrl,
         resources: showProductPageHelperResult.resources,
         isGAPBrand: isGAPBrand,
+        carouselObjects: carouselObjects,
         colorSwatches: colorSwatches,
         EnableWasPriceMarkdown: EnableWasPriceMarkdown,
         customer: req.currentCustomer.raw,
@@ -350,15 +359,14 @@ server.append("ShowStylesPopUp", function (req, res, next) {
     .filter(key => key.startsWith('pid'))
     .map(key => req.querystring[key]);
 
-    var carouselObjects = [];
-    productIDs.forEach(function (pid) {
-        var carouselObject = productHelper.getCarouselPopUpObject(pid, true);
-        carouselObjects.push(carouselObject);
-    });
+    if (req.querystring.imageCarousel === "false") {
+        // Skip fetching carousel objects for subsequent requests
+        var mainImageObject = productHelper.getCarouselPopUpObject(productIDs[0]);
 
-    var viewData = res.getViewData();
-    viewData.carouselObjects = carouselObjects;
-    res.setViewData(viewData);
+        var viewData = res.getViewData();
+        viewData.mainImageObject = mainImageObject;
+        res.setViewData(viewData);
+    }
 
     return next();
 });
