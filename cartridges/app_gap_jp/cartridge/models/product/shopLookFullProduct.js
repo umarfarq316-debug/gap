@@ -19,13 +19,6 @@ var decorators = require("*/cartridge/models/product/decorators/index");
 module.exports = function fullProduct(product, apiProduct, options) {
     decorators.base(product, apiProduct, options.productType);
     decorators.price(product, apiProduct, options.promotions, false, options.optionModel);
-
-    if (options.variationModel) {
-        decorators.images(product, options.variationModel, { types: ["hi-res"], quantity: "all" });
-    } else {
-        decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "all" });
-    }
-
     decorators.quantity(product, apiProduct, options.quantity);
     decorators.variationAttributes(product, options.variationModel, {
         attributes: "*",
@@ -41,7 +34,6 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.readyToOrder(product, options.variationModel);
     decorators.online(product, apiProduct);
     decorators.raw(product, apiProduct);
-    decorators.flags(product, apiProduct);
 
     return product;
 };
