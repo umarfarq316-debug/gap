@@ -449,9 +449,6 @@
                 background: $black;
                 border: rem-calc(1) solid $black;
                 font-weight: 600;
-                @include media-breakpoint-down(md) { 
-                    margin-bottom: rem-calc(8);
-                }
             }
         } 
     }
@@ -1072,4 +1069,9 @@
 }
 #addToCartSuccess .free-shippping .slider .slider-bar {
     background-color: black;
+}
+.add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
+    @include media-breakpoint-down(sm) {
+        padding: 8px 1.6rem !important;
+    }
 }
