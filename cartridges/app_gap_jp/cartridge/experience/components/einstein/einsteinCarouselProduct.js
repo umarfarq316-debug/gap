@@ -66,8 +66,6 @@ module.exports.render = function (context, modelIn) {
     model.mlink = context.content.mlink;
     model.maxWidth = context.content.maxWidth;
 
-    model.swatches = context.content.swatches;
-
     var backgroundImage = context.content.backgroundImage;
     var backgroundImageMobile = context.content.backgroundImageMobile;
     model.bgImage = backgroundImage ? ImageTransformation.getScaledImage(backgroundImage) : null;
