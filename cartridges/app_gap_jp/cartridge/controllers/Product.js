@@ -294,7 +294,6 @@ server.get("GetUpdatedChart", function (req, res, next) {
  */
 server.get("ShowStylesPopUp", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
@@ -323,14 +322,6 @@ server.get("ShowStylesPopUp", function (req, res, next) {
 
     var EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
-    // Logs the data if the product doesn't have pricebook OR any images to display.
-    if (showProductPageHelperResult.product && showProductPageHelperResult.product.raw && showProductPageHelperResult.product.raw.isMaster() === false) {
-        var chkProductImg = productHelper.getAllImages(showProductPageHelperResult.product.raw, "hi-res").size();
-        var alternateImages = productHelper.getCustomAttribute(showProductPageHelperResult.product.raw.getMasterProduct(), "gapIncAlternateImages");
-        if (chkProductImg === 0 && !alternateImages) {
-            Logger.error("Images (hi-res) are not available for : " + showProductPageHelperResult.product.raw);
-        }
-    }
     // Add product details to the array
     productsDetails = {
         product: showProductPageHelperResult.product,
