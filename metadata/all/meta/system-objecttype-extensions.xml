@@ -4869,6 +4869,17 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="orderOfImages">
+                <display-name xml:lang="x-default">order Of Images</display-name>
+                <type>set-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="lastUpdatedDate">
                 <display-name xml:lang="x-default">Last Updated Date</display-name>
                 <type>string</type>
@@ -5030,6 +5041,7 @@
                 <attribute attribute-id="tabDescription"/>
                 <attribute attribute-id="tabDetails"/>
                 <attribute attribute-id="refinementColor"/>
+                <attribute attribute-id="orderOfImages"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
