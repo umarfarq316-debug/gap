@@ -15,28 +15,31 @@
             <!-- Product Images Carousel -->
             <div class="col-md-7">
                 <div class="row">
-                    <div class="col-12 col-md-3">
-                        <div class="thumbnails shoplook-thumbnail-slider">
+                    <div class="col-12 col-md-9 order-md-2">
+                            <div class="shoplook-mainslider">
+                                <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState">
+                                    <isif condition="${loopState.count == 1}">
+                                        <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
+                                            <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                        </div>
+                                    </isif>
+                                </isloop>
+                            </div>
+                        </div>
+                    <div class="col-12 col-md-3 order-md-1">
+                        <div class="shoplook-thumbnail-slider">
                             <div  class="carousel-indicators" >
-                                <isloop items="${pdict.productsDetails}" var="productsImages">
-                                    <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
-                                        <img alt="${productsImages.mainImage.alt}" src="${productsImages.mainImage.url}" />
+                                <isloop items="${pdict.carouselObjects}" var="productsImages">
+                                    <div class="prod-image carousel-item" data-pid="${productsImages.pid}">
+                                        <div class="img-wrap" data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
+                                            <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                        </div>
                                     </div>
                                 </isloop>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-9">
-
-                        <div class="shoplook-mainslider">
-                            <isloop items="${pdict.productsDetails}" var="productsImages">
-                                <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
-                                    <img alt="${productsImages.mainImage.alt}" src="${productsImages.mainImage.url}" />
-                                </div>
-                            </isloop>
-                        </div>
-                        
-                    </div>
+                    
                 </div>
             </div>
             <!-- Product Name and Number -->
@@ -48,7 +51,7 @@
                                     <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
                                         <isprint value="${pdict.tzaAttributes.h1}"/>
                                     <iselse>
-                                        <isprint value="${product.productName}"/>
+                                        <isprint value="${pdict.product.productName}"/>
                                     </isif>
                                 </h1>
                             </div>

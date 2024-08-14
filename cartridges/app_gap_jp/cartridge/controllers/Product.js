@@ -342,19 +342,19 @@ server.get("ShowStylesPopUp", function (req, res, next) {
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
         var renderedTemplate = renderTemplateHelper.getRenderedHtml({
             product: showProductPageHelperResult.product,
-            addToCartUrl: showProductPageHelperResult.addToCartUrl,
+            addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
             resources: showProductPageHelperResult.resources,
             isGAPBrand: isGAPBrand,
             colorSwatches: colorSwatches,
             EnableWasPriceMarkdown: EnableWasPriceMarkdown,
             customer: req.currentCustomer.raw,
             redirect: req.querystring.cgid,
-            carouselObjects: carouselObjects 
+            carouselObjects: carouselObjects
         }, 'product/shopthelookTemplate');
         res.json({
             renderedTemplate: renderedTemplate,
             product: showProductPageHelperResult.product,
-            addToCartUrl: showProductPageHelperResult.addToCartUrl,
+            addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
             resources: showProductPageHelperResult.resources,
             isGAPBrand: isGAPBrand,
             colorSwatches: colorSwatches,
