@@ -293,6 +293,7 @@ server.get("GetUpdatedChart", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.get("ShowStylesPopUp", function (req, res, next) {
+    var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
@@ -347,10 +348,16 @@ server.get("ShowStylesPopUp", function (req, res, next) {
                 mainImage: mainImageObject[0]
             });
         }
+        
     });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
-        res.json(productsDetails);
+        var renderedTemplate = renderTemplateHelper.getRenderedHtml(
+            { productsDetails: productsDetails }, 'product/shopthelookTemplate');
+        res.json({
+            renderedTemplate: renderedTemplate,
+            allProductsDetails: productsDetails
+        });
     });
     return next();
 });
