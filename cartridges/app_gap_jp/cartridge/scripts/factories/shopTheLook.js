@@ -4,6 +4,7 @@
 var ProductMgr = require("dw/catalog/ProductMgr");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var shopLookFullProduct = require("*/cartridge/models/product/shopLookFullProduct");
+var Site = require("dw/system/Site");
 
 module.exports = {
     get: function (params) {
@@ -15,6 +16,25 @@ module.exports = {
         }
         var options = productHelper.getConfig(apiProduct, params);
         product = shopLookFullProduct(product, options.apiProduct, options);                
+        
+        var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+        var images = product.images ? product.images["hi-res"] : [];
+        var carouselObjectList= [];
+        var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
+    
+        if (!empty(altered_Images)) {
+            images = images.map(function (alternateImage, index) {
+                return {
+                    absURL: urlPrefix + altered_Images[index],
+                    alt: alternateImage.alt,
+                    index: alternateImage.index,
+                    title: alternateImage.title,
+                    url: urlPrefix + altered_Images[index]
+                };
+            });
+        }
+        product.images = images;
+        
         return product;
     }
 };

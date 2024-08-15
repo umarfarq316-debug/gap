@@ -292,7 +292,7 @@ server.get("GetUpdatedChart", function (req, res, next) {
  * @param {returns} - json
  * @param {serverfunction} - get
  */
-server.get("ShowStylesPopUp", function (req, res, next) {
+server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
@@ -330,7 +330,7 @@ server.get("ShowStylesPopUp", function (req, res, next) {
 
             EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
-            var imageObjects = productHelper.getCarouselPopUpObject(pid, true);
+            var imageObjects = showProductPageHelperResult.product.images;
             imageObjects[0].pid = pid;
             carouselObjects.push(imageObjects[0]);
         } else {

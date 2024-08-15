@@ -24,6 +24,13 @@ module.exports = function fullProduct(product, apiProduct, options) {
         attributes: "*",
         endPoint: "Variation"
     });
+
+    if (options.variationModel) {
+        decorators.images(product, options.variationModel, { types: ["hi-res"], quantity: "all" });
+    } else {
+        decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "all" });
+    }
+    
     decorators.description(product, apiProduct);
     decorators.promotions(product, options.promotions);
     decorators.availability(product, options.quantity, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);

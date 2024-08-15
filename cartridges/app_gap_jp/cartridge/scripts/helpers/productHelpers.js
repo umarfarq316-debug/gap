@@ -154,15 +154,6 @@ base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) 
     var params = querystring;
     var product = ProductFactory.get(params);
 
-    if (product.productType === "variant" || product.productType === "variationGroup") {
-        var prd = ProductMgr.getProduct(params.pid);
-        var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
-
-        if (masterProduct && masterProduct.price && masterProduct.price.type === "range") {
-            product.rangePrice = masterProduct.price;
-        }
-    }
-
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
     var orderable = this.getOrderableStatus(product.id);
 
