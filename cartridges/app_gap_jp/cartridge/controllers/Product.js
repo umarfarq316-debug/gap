@@ -335,9 +335,9 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
             carouselObjects.push(imageObjects[0]);
         } else {
             // For subsequent styles, only add the main image
-            var mainImageObject = productHelper.getCarouselPopUpObject(pid);
-            mainImageObject[0].pid = pid;
-            carouselObjects.push(mainImageObject[0]);
+            var mainImageObject = productHelper.getShopTheLookImages(pid);
+            mainImageObject.pid = pid;
+            carouselObjects.push(mainImageObject);
         }
     });
 

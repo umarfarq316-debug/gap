@@ -66,34 +66,12 @@ base.getCarouselObject = function (req) {
     return carouselObjectList;
 };
 
-base.getCarouselPopUpObject = function (pid) {
-    var ProductFactory = require("*/cartridge/scripts/factories/product");
-    var ProductMgr = require("dw/catalog/ProductMgr");
-
-    var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+base.getShopTheLookImages = function (pid) {
+    var ProductFactory = require("*/cartridge/scripts/factories/shopLookImage"); 
     var params = {};
     params.pid = pid;
-    var product = ProductFactory.get(params);
-    var apiProduct = ProductMgr.getProduct(product.id);
-    var images = product.images ? product.images["hi-res"] : [];
-
-    var carouselObjectList= [];
-    var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
-
-    if (!empty(altered_Images)) {
-        images = images.map(function (alternateImage, index) {
-            return {
-                absURL: urlPrefix + altered_Images[index],
-                alt: alternateImage.alt,
-                index: alternateImage.index,
-                title: alternateImage.title,
-                url: urlPrefix + altered_Images[index]
-            };
-        });
-    }
-    carouselObjectList = images ;
-
-    return carouselObjectList;
+    var images = ProductFactory.get(params);
+    return images;
 };
 
 base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
