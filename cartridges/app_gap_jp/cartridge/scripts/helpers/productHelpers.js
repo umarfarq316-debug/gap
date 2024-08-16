@@ -270,6 +270,78 @@ base.getAllImages = function (product, type) {
     return images;
 };
 
+base.getShopLookImages = function (product, type) {
+    var images = product.getImages(type);
+
+    if (images.length == 0 && product.master)  {
+        var variants = product.getVariants();
+        if (!empty(variants)) {
+            images = variants[0].getImages(type);
+        }
+        if (images.length == 0) {
+            var product_variants = product.getVariants().iterator();
+            while (product_variants.hasNext()) {
+                var variant = product_variants.next();
+                images = variant.getImages(type);
+                if (images.length >= 1) {
+                    break;
+                }
+            }
+        }
+    }
+
+    // Get alternate images from master product, if product has less than one image or one image
+    if (images.length < 1) {
+        var ProductMgr = require("dw/catalog/ProductMgr");
+        var object = require("*/cartridge/scripts/util/object");
+        var currentVariationGroup;
+        var selectedColor;
+
+        if (product instanceof ProductVariationModel && !object.safeGet(product, "variant")) {
+            var colorAttribute = product.getProductVariationAttribute("color");
+            selectedColor = colorAttribute ? product.getSelectedValue(colorAttribute) : null;
+        }
+
+        if (selectedColor && selectedColor.ID) {
+            currentVariationGroup = ProductMgr.getProduct(selectedColor.ID);
+        }
+
+        // If more than one images are available for the current product-variation-group, then return those images
+        if (currentVariationGroup && currentVariationGroup.getImages(type).length > 1) {
+            images = currentVariationGroup.getImages(type);
+        } else {
+            // Else, fallback to alternate images
+            var Resource = require("dw/web/Resource");
+            var alternateImages;
+
+            var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP") || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
+
+            // Get the alternate images from the product-variation-group if there is any
+            if (currentVariationGroup) {
+                alternateImages = base.getCustomAttribute(currentVariationGroup, "gapIncAlternateImages");
+            }
+
+            // Generate the objects for alternate images
+            if (alternateImages && alternateImages.length > 0) {
+                var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+
+                alternateImages = alternateImages.map(function (alternateImage) {
+                    return {
+                        alt: product.selectedVariant ? product.selectedVariant.name : product.master.name,
+                        URL: urlPrefix + alternateImage,
+                        title: product.selectedVariant ? product.selectedVariant.name : product.master.name,
+                        absURL: urlPrefix + alternateImage
+                    };
+                });
+
+                images = images.concat(alternateImages.slice(0, maxAlternateImages));
+            }
+        }
+    }
+
+    return images;
+};
+
 function getDefaultSizeGuide() {
     var CUSTOM_OBJECT_SIZE_GUIDE = "SizeGuide";
     var GAP_CUSTOM_OBJECT_DEFAULT = "GapSizeChartDefault";

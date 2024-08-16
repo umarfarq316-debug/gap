@@ -26,9 +26,9 @@ module.exports = function fullProduct(product, apiProduct, options) {
     });
 
     if (options.variationModel) {
-        decorators.images(product, options.variationModel, { types: ["hi-res"], quantity: "all" });
+        decorators.shopLookImages(product, options.variationModel, { types: ["hi-res"], quantity: "single" });
     } else {
-        decorators.images(product, apiProduct, { types: ["hi-res"], quantity: "all" });
+        decorators.shopLookImages(product, apiProduct, { types: ["hi-res"], quantity: "single" });
     }
     
     decorators.description(product, apiProduct);
