@@ -292,7 +292,7 @@ server.get("GetUpdatedChart", function (req, res, next) {
  * @param {returns} - json
  * @param {serverfunction} - get
  */
-server.get("ShowStylesPopUp", function (req, res, next) {
+server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
@@ -313,7 +313,7 @@ server.get("ShowStylesPopUp", function (req, res, next) {
         if (index === 0) {
             showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
             // First product gets detailed information
-            if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
+            if (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
                 var variationAttributes = showProductPageHelperResult.product.variationAttributes;
 
                 colorSwatches = {
@@ -330,18 +330,27 @@ server.get("ShowStylesPopUp", function (req, res, next) {
 
             EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
-            var imageObjects = productHelper.getCarouselPopUpObject(pid, true);
-            imageObjects[0].pid = pid;
-            carouselObjects.push(imageObjects[0]);
-        } else {
+            var imageObjects = (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.images) ? showProductPageHelperResult.product.images : null;
+            if (imageObjects) {
+                imageObjects[0].pid = pid;
+                carouselObjects.push(imageObjects[0]);
+            }
+        } else if (req.querystring.imageCarousel === "true") {
             // For subsequent styles, only add the main image
-            var mainImageObject = productHelper.getCarouselPopUpObject(pid);
-            mainImageObject[0].pid = pid;
-            carouselObjects.push(mainImageObject[0]);
+            var mainImageObject = productHelper.getShopTheLookImages(pid);
+            mainImageObject.pid = pid;
+            carouselObjects.push(mainImageObject);
         }
     });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
+        // if (!showProductPageHelperResult || !showProductPageHelperResult.product) {
+        //     res.json({
+        //         error: true,
+        //         message: "The main product is not available."
+        //     });
+        //     return;
+        // }
         var renderedTemplate = renderTemplateHelper.getRenderedHtml({
             product: showProductPageHelperResult.product,
             addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),

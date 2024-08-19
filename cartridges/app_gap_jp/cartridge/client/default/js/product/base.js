@@ -337,17 +337,20 @@ function createCarousel(imgs, $productContainer) {
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
-
-    for (var i = 0; i < imgs.length; i++) {
-        if (imgs[i].isVideo && i==1) {
-            thumbnails.find(".carousel-indicators").append("<li><div class=\"carousel-item\"><video class=\"d-block thumbnail-video\"><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"thumbnail-video-play-button\"><div class=\"thumbnail-video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div></li>");
-            gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
-            brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
-        }
-        else {
-            thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
-            gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-            brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+    if($productContainer.hasClass("js-shoplook-popup")) {
+        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
+    } else {
+        for (var i = 0; i < imgs.length; i++) {
+            if (imgs[i].isVideo && i==1) {
+                thumbnails.find(".carousel-indicators").append("<li><div class=\"carousel-item\"><video class=\"d-block thumbnail-video\"><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"thumbnail-video-play-button\"><div class=\"thumbnail-video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div></li>");
+                gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
+                brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
+            }
+            else {
+                thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
+                gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+                brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+            }
         }
     }
 
@@ -1045,8 +1048,13 @@ module.exports = {
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
                                 }
                                 
-                                $(".add-to-cart-modal").trigger("click");
+                                if($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
+                                    $(".product-details-block button.add-to-cart").text("カートに追加しました");
+                                } else {
+                                    $(".add-to-cart-modal").trigger("click");
                                 $(".add-to-cart-modal-container").appendTo("body");
+                                }
+                                
                             }
                         },
                         error: function (data) {

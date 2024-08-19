@@ -10,35 +10,37 @@
     <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
     <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-    <div class="product-quickview js-quickview-popup product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">
-        <div class="row">
+    <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail pb-3" data-pid="${product.id}">
+        <div class="row g-3">
             <!-- Product Images Carousel -->
             <div class="col-md-7">
-                <div class="row">
-                    <div class="col-12 col-md-9 order-md-2">
-                            <div class="shoplook-mainslider">
-                                <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState">
-                                    <isif condition="${loopState.count == 1}">
-                                        <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
-                                            <img alt="${productsImages.alt}" src="${productsImages.url}" />
-                                        </div>
-                                    </isif>
-                                </isloop>
-                            </div>
-                        </div>
-                    <div class="col-12 col-md-3 order-md-1">
-                        <div class="shoplook-thumbnail-slider">
-                            <div  class="carousel-indicators" >
-                                <isloop items="${pdict.carouselObjects}" var="productsImages">
-                                    <div class="prod-image carousel-item" data-pid="${productsImages.pid}">
-                                        <div class="img-wrap" data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
-                                            <img alt="${productsImages.alt}" src="${productsImages.url}" />
-                                        </div>
+                <div class="row prod-imgs-section g-2">
+                    <div class="col-12  ${pdict.carouselObjects.length > 1 ? ' col-md-9' : 'col-md-12'}  order-md-2 gap-carousel">
+                        <div class="shoplook-mainslider carousel-inner pdp-main-carousel js-carousel-init">
+                            <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState">
+                                <isif condition="${loopState.count == 1}">
+                                    <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
+                                        <img alt="${productsImages.alt}" src="${productsImages.url}" />
                                     </div>
-                                </isloop>
-                            </div>
+                                </isif>
+                            </isloop>
                         </div>
                     </div>
+                    <isif condition="${pdict.carouselObjects.length > 1}">
+                        <div class="col-12 col-md-3 order-md-1  thumbnail-slider-wrap">
+                            <div class="shoplook-thumbnail-slider ">
+                                <div  class="carousel-indicators" >
+                                    <isloop items="${pdict.carouselObjects}" var="productsImages">
+                                        <div class="prod-image carousel-item" data-pid="${productsImages.pid}">
+                                            <div class="img-wrap" data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
+                                                <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                            </div>
+                                        </div>
+                                    </isloop>
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
                     
                 </div>
             </div>
@@ -58,8 +60,8 @@
                             <div class="pricing-rating-container">
                                 <!-- Prices -->
                                 <div class="prices">
-                                    <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
-                                    <isset name="brand" value="${product.brand}" scope="page" />
+                                    <isset name="price" value="${!empty(pdict.product.rangePrice) ? pdict.product.rangePrice : pdict.product.price}" scope="page" />
+                                    <isset name="brand" value="${pdict.product.brand}" scope="page" />
                                     <isinclude template="product/components/pricing/main" />
                                 </div>
                                 <div class="review-section">
@@ -90,43 +92,50 @@
                                         <isinclude template="product/components/sizeChart" />
                                     </div>
                                 </isif>
+                                <div class="quantity-cart-wrap">
+                                    <div class="availability-qty">
+                                        <div class="qty-message-container">
+                                            <div class="simple-quantity form-group">
+                                                <isinclude template="product/components/quantity" />
+                                            </div>
+                                        </div>
 
-                                <div class="availability-qty">
-                                    <div class="qty-message-container">
-                                        <div class="simple-quantity form-group">
-                                            <isinclude template="product/components/quantity" />
+                                        <!-- Product Availability -->
+                                        <div class="availability-message-container">
+                                            <isinclude template="product/components/productAvailability" />
                                         </div>
                                     </div>
+                                    <div class="prices-add-to-cart">
+                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}"/>
+                                            
+                                        <div class="row cart-and-ipay">
+                                            <div class="col-sm-12">
+                                                <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
 
-                                    <!-- Product Availability -->
-                                    <div class="availability-message-container">
-                                        <isinclude template="product/components/productAvailability" />
+                                                <div class="add-to-cart-wrap">
+                                                    <button class="add-to-cart btn btn-primary shoplook-add-to-cart mx-0 mx-ms-2 "
+                                                        data-pid="${pdict.product.id}">
+                                                        <i class="fa fa-shopping-bag"></i>
+                                                        <isif condition="${!pdict.product.readyToOrder}">
+                                                            ${Resource.msg('label.size', 'forms', null)}
+                                                        <iselse/>
+                                                            ${Resource.msg('label.addtocart', 'forms', null)}
+                                                        </isif>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="qty_error_msg"></div>
-                                <div class="prices-add-to-cart-actions">
-                                    <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
-                                    <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
-                                    <isinclude template="product/components/addToCartProduct" />
+                                <div class="view-prod-details text-center my-1 py-2 px-0">
+                                    <a class="view-fullDetails-link" href="" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
                                 </div>
-                                <div class="outofstockinside my-2 py-2 px-0">
-                                    <div class="outofstockinsidetotal text-center">
-                                        <isprint value="${Resource.msg('addtocart.popup.tile.outofstock', 'product', null)}" encoding="off" />
-                                    </div>
-                                </div>
-                                <isif condition="${!brandHelper.isGAPBrand()}">
-                                    <div class="row">
-                                        <div class="col-12 pdp-attributes-section">
-                                            <isinclude template="product/components/descriptionAndDetails" />
-                                        </div>
-                                    </div>
-                                </isif>
                             </div>
                         </div>
                     </div>
         </div>
-
-       
 
         <isset name="product" value="${productCopy}" scope="page"/>
     </div>
