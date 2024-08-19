@@ -12,7 +12,7 @@ module.exports = {
         var product = Object.create(null);
         var apiProduct = ProductMgr.getProduct(productId);
         if (apiProduct === null) {
-            return product;
+            return null;
         }
         var options = productHelper.getConfig(apiProduct, params);
         product = shopLookFullProduct(product, options.apiProduct, options);                

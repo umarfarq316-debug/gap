@@ -133,7 +133,7 @@ base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) 
     var product = ProductFactory.get(params);
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
-    var orderable = this.getOrderableStatus(product.id);
+    var orderable = product ? this.getOrderableStatus(product.id) : null;
 
     return {
         product: product,
@@ -314,8 +314,6 @@ base.getShopLookImages = function (product, type) {
             var Resource = require("dw/web/Resource");
             var alternateImages;
 
-            var maxAlternateImages = preferences.getValue("maxAlternateImagesPDP") || Number(Resource.msg("pdp.alternate.images.limit", "product", null));
-
             // Get the alternate images from the product-variation-group if there is any
             if (currentVariationGroup) {
                 alternateImages = base.getCustomAttribute(currentVariationGroup, "gapIncAlternateImages");
@@ -334,7 +332,7 @@ base.getShopLookImages = function (product, type) {
                     };
                 });
 
-                images = images.concat(alternateImages.slice(0, maxAlternateImages));
+                images = images.concat(alternateImages.slice(0, 1));
             }
         }
     }

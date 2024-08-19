@@ -313,7 +313,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
         if (index === 0) {
             showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
             // First product gets detailed information
-            if (showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
+            if (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
                 var variationAttributes = showProductPageHelperResult.product.variationAttributes;
 
                 colorSwatches = {
@@ -330,10 +330,12 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
 
             EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
 
-            var imageObjects = showProductPageHelperResult.product.images;
-            imageObjects[0].pid = pid;
-            carouselObjects.push(imageObjects[0]);
-        } else {
+            var imageObjects = (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.images) ? showProductPageHelperResult.product.images : null;
+            if (imageObjects) {
+                imageObjects[0].pid = pid;
+                carouselObjects.push(imageObjects[0]);
+            }
+        } else if (req.querystring.imageCarousel === "true") {
             // For subsequent styles, only add the main image
             var mainImageObject = productHelper.getShopTheLookImages(pid);
             mainImageObject.pid = pid;
@@ -342,6 +344,13 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
     });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
+        // if (!showProductPageHelperResult || !showProductPageHelperResult.product) {
+        //     res.json({
+        //         error: true,
+        //         message: "The main product is not available."
+        //     });
+        //     return;
+        // }
         var renderedTemplate = renderTemplateHelper.getRenderedHtml({
             product: showProductPageHelperResult.product,
             addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
