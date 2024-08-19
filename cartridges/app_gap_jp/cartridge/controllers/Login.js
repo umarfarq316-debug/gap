@@ -480,6 +480,7 @@ server.replace("Logout", function (req, res, next) {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var Logger = require("dw/system/Logger").getLogger("LLSISession", "OAuth");
     var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
+    var Site = require("dw/system/Site");
 
     var pi_Sri = JSONHelper.parse(session.privacy.auth); 
     if (!empty(pi_Sri.piSriValue)) {
@@ -497,8 +498,9 @@ server.replace("Logout", function (req, res, next) {
     
     var cookie = cookieUtil.getCookie("tmxSessionID");
     if (cookie) {
+        var cookieDomain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
         var path = cookie.path ? cookie.path : "/";
-        var domain = cookie.domain ? cookie.domain : ".gap.co.jp";
+        var domain = cookie.domain ? cookie.domain : cookieDomain;
         cookieUtil.deleteCookie(cookie, path, domain);
     }
    
