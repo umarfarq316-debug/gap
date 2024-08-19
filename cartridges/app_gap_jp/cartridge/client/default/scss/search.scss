@@ -176,9 +176,15 @@
     }
     .swatches-slider {
         font-size: 0;
+        @include media-breakpoint-down(md) { 
+            text-align: center;
+        }
         .swatch-item {
             width: 40px;
             display: inline-block;
+            @include media-breakpoint-down(md) { 
+                width: 38px;
+            }
         }
     }
     .swatches-slider .slick-list .slick-track {
