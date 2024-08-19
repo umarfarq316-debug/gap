@@ -724,9 +724,18 @@ Object.assign(search, {
     },
 });
 function swatchesSlider() {
+    var breakpointSize = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    var swatchesLimit = 0;
+    if(IsMobile){
+        swatchesLimit = 4;
+    } else {
+        swatchesLimit = 5;
+    }
     $(".swatches-slider").each(function(){
         if ($(this).parent().hasClass("enable-swatch-true")) {
-            if ($(this).children().length > 5) {
+            if ($(this).children().length > swatchesLimit) {
                 $(this).slick({
                   dots: false,
                   infinite: false,
