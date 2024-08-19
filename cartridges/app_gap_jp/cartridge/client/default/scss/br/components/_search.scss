@@ -968,6 +968,13 @@ header {
     }
 }
 
+
+.add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
+    @include media-breakpoint-down(sm) {
+        padding: 8px 1.6rem !important;
+    }
+}
+
 .add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .prod-name, .shipping-text.shipping-text-color, .totals, .grandtotaltext, .continue-shopping {
     color: $black !important;
 }
