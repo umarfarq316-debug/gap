@@ -12,20 +12,30 @@ function getModalHtmlElement() {
     if ($("#shopLookModal").length !== 0) {
         $("#shopLookModal").remove();
     }
-    var htmlString = '<!-- Modal -->'
-        + '<div class="modal fade" id="shopLookModal" role="dialog">'
-        + '<span class="enter-message sr-only" ></span>'
-        + '<div class="modal-dialog shop-Look-Modal-dialog">'
-        + '<!-- Modal content-->'
-        + '<div class="modal-content">'
-        + '<div class="modal-header">'
-        + '    <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">'
-        + '    </button>'
-        + '</div>'
-        + '<div class="modal-body pb-0"></div>'
-        + '</div>'
-        + '</div>'
-        + '</div>';
+    var htmlString = ` <div class="modal fade" id="shopLookModal" role="dialog">
+    <span class="enter-message sr-only" ></span>
+    <div class="modal-dialog shop-Look-Modal-dialog">
+    <div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">
+        </button>
+    </div>
+    <div class="modal-body pb-0">
+          <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail pb-3"  >
+                 <div class="row g-3">
+                     <!-- Product Images Carousel -->
+                     <div class="col-md-7">
+                         <div class="row prod-imgs-section g-2">
+                               <div class="col-12   col-md-9 order-md-2 gap-carousel"></div>
+                               <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap"></div>
+                        </div>
+                 </div>
+                 <div class="col-md-5 product-details-block"></div>
+          </div>
+    </div>
+    </div>
+   </div>
+    </div>`
     $("#maincontent").append(htmlString);
 }
 
@@ -44,19 +54,18 @@ function getModalHtmlElement() {
  */
 function parseHtml(html) {
     var $html = $('<div>').append($.parseHTML(html));
-
     var body = $html.find('.product-detail');
-
-    var footer = $html.find('.modal-footer').children();
-
-    return { body: body, footer: footer };
+    var productDetails =  $html.find('.full-product-details');
+    var thunmbnailImages =  $html.find('.shoplook-thumbnail-slider');
+    var mainImage =  $html.find('.shoplook-mainslider');
+    return { body: body, productDetails: productDetails,thunmbnailImages:thunmbnailImages,mainImage:mainImage };
 }
 
 /**
  * replaces the content in the modal window on for the selected product variation.
  * @param {string} selectedValueUrl - url to be used to retrieve a new product model
  */
-
+var isThumbnailUpdated = false;
 function fillModalElement(selectedValueUrl, dataIDs) {
     $('.modal-body').spinner().start();
     
@@ -67,14 +76,17 @@ function fillModalElement(selectedValueUrl, dataIDs) {
         data: dataIDs,
         success: function (data) {
             var parsedHtml = parseHtml(data.renderedTemplate);
-
-            $('.modal-body').empty();
-            $('#shopLookModal .modal-body').html(parsedHtml.body);
+            $('#shopLookModal .product-details-block').html(parsedHtml.productDetails);
+            if (!isThumbnailUpdated) {
+                $('#shopLookModal .thumbnail-slider-wrap').html(parsedHtml.thunmbnailImages);
+                isThumbnailUpdated = true; // Set the flag to true after the first update
+            }
+            $('#shopLookModal .gap-carousel').html(parsedHtml.mainImage);
             $('#shopLookModal').modal('show');
-            
-            
+            if($("#shopLookModal .thumbnail-slider-wrap .carousel-item").length < 1) {
+                $(".gap-carousel").addClass("col-md-12").removeClass("col-md-9");
+            }
             $.spinner().stop();
-            
         },
         error: function () {
             $.spinner().stop();
@@ -140,6 +152,7 @@ module.exports = {
             // $(e.target).trigger('quickview:show');
             getModalHtmlElement(); 
             fillModalElement(selectedValueUrl, dataIDs);
+            isThumbnailUpdated =false;
             $(".swatches-group-items .swatches__color .selected").trigger("click");
         });
         $('body').on('click', '.add-to-cart', function () {
@@ -170,8 +183,8 @@ module.exports = {
     },
      
     hideDialog: function () {
-        $('body').on('product:afterAddToCart', function () {
-           // $('#shopLookModal').modal('hide');
+        $('#shopLookModal').on('hidden.bs.modal', function () {
+            isThumbnailUpdated = false;
         });
     },
 };
