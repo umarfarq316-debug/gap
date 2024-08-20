@@ -98,7 +98,8 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
-                activeBrand: activeBrand
+                activeBrand: activeBrand,
+                searchTerms: searchTerms
             });
         } else {
             res.json({});
