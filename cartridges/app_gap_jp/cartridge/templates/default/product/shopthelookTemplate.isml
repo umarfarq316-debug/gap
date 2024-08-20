@@ -27,7 +27,7 @@
                         </div>
                     </div>
                     <isif condition="${pdict.carouselObjects.length > 1}">
-                        <div class="col-12 col-md-3 order-md-1  thumbnail-slider-wrap">
+                        <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap">
                             <div class="shoplook-thumbnail-slider ">
                                 <div  class="carousel-indicators" >
                                     <isloop items="${pdict.carouselObjects}" var="productsImages">
@@ -41,12 +41,11 @@
                             </div>
                         </div>
                     </isif>
-                    
                 </div>
             </div>
             <!-- Product Name and Number -->
              <div class="col-md-5 product-details-block">
-                        <div class="is-sticky">
+                        <div class="full-product-details">
                             <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
                                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>

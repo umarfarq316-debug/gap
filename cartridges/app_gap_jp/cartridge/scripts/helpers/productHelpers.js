@@ -133,13 +133,11 @@ base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) 
     var product = ProductFactory.get(params);
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
-    var orderable = product ? this.getOrderableStatus(product.id) : null;
 
     return {
         product: product,
         addToCartUrl: addToCartUrl,
-        resources: base.getResources(),
-        orderable: orderable
+        resources: base.getResources()
     };
 };
 

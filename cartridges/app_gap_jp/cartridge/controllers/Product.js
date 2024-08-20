@@ -302,6 +302,10 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
     var productIDs = Object.keys(req.querystring)
         .filter(key => key.startsWith('pid'))
         .map(key => req.querystring[key]).reverse();
+    
+    productIDs = productIDs.filter(function (pid) {
+        return productHelper.getOrderableStatus(pid);
+    });
 
     var carouselObjects = [];
     
@@ -335,7 +339,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
                 imageObjects[0].pid = pid;
                 carouselObjects.push(imageObjects[0]);
             }
-        } else if (req.querystring.imageCarousel === "true") {
+        } else {
             // For subsequent styles, only add the main image
             var mainImageObject = productHelper.getShopTheLookImages(pid);
             mainImageObject.pid = pid;
@@ -344,13 +348,6 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
     });
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
-        // if (!showProductPageHelperResult || !showProductPageHelperResult.product) {
-        //     res.json({
-        //         error: true,
-        //         message: "The main product is not available."
-        //     });
-        //     return;
-        // }
         var renderedTemplate = renderTemplateHelper.getRenderedHtml({
             product: showProductPageHelperResult.product,
             addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
@@ -363,16 +360,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
             carouselObjects: carouselObjects
         }, 'product/shopthelookTemplate');
         res.json({
-            renderedTemplate: renderedTemplate,
-            product: showProductPageHelperResult.product,
-            addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
-            resources: showProductPageHelperResult.resources,
-            isGAPBrand: isGAPBrand,
-            colorSwatches: colorSwatches,
-            EnableWasPriceMarkdown: EnableWasPriceMarkdown,
-            customer: req.currentCustomer.raw,
-            redirect: req.querystring.cgid,
-            carouselObjects: carouselObjects
+            renderedTemplate: renderedTemplate
         });
     });
     return next();
