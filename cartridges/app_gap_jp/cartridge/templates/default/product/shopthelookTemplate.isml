@@ -129,7 +129,7 @@
                                 </div>
                                 <div class="qty_error_msg"></div>
                                 <div class="view-prod-details text-center my-1 py-2 px-0">
-                                    <a class="view-fullDetails-link" href="" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
+                                    <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
                                 </div>
                             </div>
                         </div>
