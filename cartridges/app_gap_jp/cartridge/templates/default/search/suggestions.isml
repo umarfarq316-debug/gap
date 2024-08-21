@@ -35,19 +35,13 @@
 
     <div class="search-results" role="listbox" id="search-results">
         <div class="prod-results">
-            <isif condition="${pdict.suggestions.product && pdict.suggestions.product.phrases.length > 0}">
-                    
-                <ul class="items">
-                    <iscomment> Show only 5 matching search items </iscomment>
-                    <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex" begin="0" end="0">
-                        <li class="item"  id="phrase-1-${listindex.index}" role="option">
-                            <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
-                                <isprint value="${phrase.value}" />
-                            </a>
-                        </li>
-                    </isloop>
-                </ul>
-            </isif>
+            <ul class="items">
+                <li class="item"  id="phrase-1-${listindex.index}" role="option">
+                    <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', pdict.searchTerms)}">
+                        <b><isprint value="${pdict.searchTerms}" /></b>
+                    </a>
+                </li>
+            </ul>
         </div>
 
         <iscomment> As typing the keywords show 2 top popular suggestion </iscomment>
