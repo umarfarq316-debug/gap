@@ -15,9 +15,9 @@
             <!-- Product Images Carousel -->
             <div class="col-md-7">
                 <div class="row prod-imgs-section g-2">
-                    <div class="col-12  ${pdict.carouselObjects.length > 1 ? ' col-md-9' : 'col-md-12'}  order-md-2 gap-carousel">
+                    <div class="col-12  ${pdict.mainImage.length > 1 ? ' col-md-9' : 'col-md-12'}  order-md-2 gap-carousel">
                         <div class="shoplook-mainslider carousel-inner pdp-main-carousel js-carousel-init">
-                            <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState">
+                            <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
                                 <isif condition="${loopState.count == 1}">
                                     <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
@@ -30,9 +30,9 @@
                         <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap">
                             <div class="shoplook-thumbnail-slider ">
                                 <div  class="carousel-indicators" >
-                                    <isloop items="${pdict.carouselObjects}" var="productsImages">
-                                        <div class="prod-image carousel-item" data-pid="${productsImages.pid}">
-                                            <div class="img-wrap" data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
+                                    <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState" >
+                                        <div class="prod-image carousel-item <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
+                                            <div class="img-wrap " data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
                                                 <img alt="${productsImages.alt}" src="${productsImages.url}" />
                                             </div>
                                         </div>
@@ -129,7 +129,7 @@
                                 </div>
                                 <div class="qty_error_msg"></div>
                                 <div class="view-prod-details text-center my-1 py-2 px-0">
-                                    <a class="view-fullDetails-link" href="" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
+                                    <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
                                 </div>
                             </div>
                         </div>

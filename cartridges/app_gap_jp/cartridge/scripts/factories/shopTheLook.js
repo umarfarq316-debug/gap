@@ -19,11 +19,11 @@ module.exports = {
         
         var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
         var images = product.images ? product.images["hi-res"] : [];
-        var carouselObjectList= [];
+        var mainImage = [];
         var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
     
         if (!empty(altered_Images)) {
-            images = images.map(function (alternateImage, index) {
+            mainImage = images.map(function (alternateImage, index) {
                 return {
                     absURL: urlPrefix + altered_Images[index],
                     alt: alternateImage.alt,
@@ -34,7 +34,9 @@ module.exports = {
             });
         }
         product.images = images;
-        
-        return product;
+        return {
+            product: product,
+            mainImage: mainImage.length > 0 ? mainImage : images
+        }
     }
 };

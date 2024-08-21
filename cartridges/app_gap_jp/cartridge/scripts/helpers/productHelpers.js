@@ -130,12 +130,13 @@ base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) 
     var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
 
     var params = querystring;
-    var product = ProductFactory.get(params);
+    var ShopLookproduct = ProductFactory.get(params);
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
 
     return {
-        product: product,
+        product: ShopLookproduct.product,
+        mainImage: ShopLookproduct.mainImage,
         addToCartUrl: addToCartUrl,
         resources: base.getResources()
     };
@@ -271,15 +272,12 @@ base.getAllImages = function (product, type) {
 base.getShopLookImages = function (product, type) {
     var images = product.getImages(type);
 
-    if (images.length == 0 && product.master)  {
-        var variants = product.getVariants();
-        if (!empty(variants)) {
-            images = variants[0].getImages(type);
-        }
-        if (images.length == 0) {
-            var product_variants = product.getVariants().iterator();
-            while (product_variants.hasNext()) {
-                var variant = product_variants.next();
+    if (images.length == 0) {
+        var product_variants = product.getVariants().iterator();
+        while (product_variants.hasNext()) {
+            var variant = product_variants.next();
+            var availabilityStatus = variant.availabilityModel ? variant.availabilityModel.availabilityStatus : '';
+            if (availabilityStatus === "IN_STOCK") {
                 images = variant.getImages(type);
                 if (images.length >= 1) {
                     break;
