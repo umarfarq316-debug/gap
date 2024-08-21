@@ -36,7 +36,7 @@ module.exports = {
         product.images = images;
         return {
             product: product,
-            mainImage: mainImage
+            mainImage: mainImage.length > 0 ? mainImage : images
         }
     }
 };
