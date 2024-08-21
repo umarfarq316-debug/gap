@@ -1215,7 +1215,7 @@
     .slick-slider .slick-list {
         @include media-breakpoint-up(md) {
             max-height: 424px;
-            overflow: auto; 
+            overflow-y: auto; 
         }
     }
     .shoplook-thumbnail-slider  .slick-arrow.slick-prev, .slick-arrow.slick-next {
@@ -1225,5 +1225,8 @@
         @include media-breakpoint-down(md) {
             margin-top: 8px;
         }
+    }
+    .slick-slide .active-prod{
+        border: 1px solid $tundora;
     }
 }
