@@ -44,9 +44,7 @@ function setCookie(data) {
     }
 }
 
-function deleteCookie(cookies, path, domain) {
-    var Cookie = require("dw/web/Cookie");
-    var cookie = new Cookie(cookies.name, cookies.value);
+function deleteCookie(cookie, path, domain) {
     cookie.setMaxAge(0);
     cookie.setPath(path);
     cookie.setDomain(domain);
