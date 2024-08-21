@@ -357,10 +357,12 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
             EnableWasPriceMarkdown: EnableWasPriceMarkdown,
             customer: req.currentCustomer.raw,
             redirect: req.querystring.cgid,
-            carouselObjects: carouselObjects
+            carouselObjects: carouselObjects,
+            mainImage: showProductPageHelperResult.mainImage ? showProductPageHelperResult.mainImage : null
         }, 'product/shopthelookTemplate');
         res.json({
-            renderedTemplate: renderedTemplate
+            renderedTemplate: renderedTemplate,
+            productUrl: URLUtils.url('Product-Show', 'pid', showProductPageHelperResult.product.id).relative().toString()
         });
     });
     return next();

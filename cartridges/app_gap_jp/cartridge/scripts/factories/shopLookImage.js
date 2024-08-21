@@ -21,22 +21,6 @@ module.exports = {
 
         var images = product.images ? product.images["hi-res"] : [];
 
-        var carouselObjectList= [];
-        var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
-        var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
-    
-        if (!empty(altered_Images)) {
-            images = images.map(function (alternateImage, index) {
-                return {
-                    absURL: urlPrefix + altered_Images[index],
-                    alt: alternateImage.alt,
-                    index: alternateImage.index,
-                    title: alternateImage.title,
-                    url: urlPrefix + altered_Images[index]
-                };
-            });
-        }
-        carouselObjectList = images[0];
-        return carouselObjectList;
+        return images[0];
     }
 };

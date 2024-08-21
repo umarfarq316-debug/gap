@@ -130,12 +130,13 @@ base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) 
     var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
 
     var params = querystring;
-    var product = ProductFactory.get(params);
+    var ShopLookproduct = ProductFactory.get(params);
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
 
     return {
-        product: product,
+        product: ShopLookproduct.product,
+        mainImage: ShopLookproduct.mainImage,
         addToCartUrl: addToCartUrl,
         resources: base.getResources()
     };
