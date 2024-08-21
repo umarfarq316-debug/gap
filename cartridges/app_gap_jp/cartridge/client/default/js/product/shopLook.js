@@ -203,6 +203,7 @@ $(document).on('click', '.shoplook-thumbnail-slider .img-wrap img', function() {
     for (let [key, value] of params.entries()) {
         dataIDs[key] = value;
     }
-     
+    $(".shoplook-thumbnail-slider .prod-image").removeClass("active-prod");
+    $(this).parent().parent().addClass("active-prod");
     fillModalElement(selectedValueUrl, dataIDs);
 });

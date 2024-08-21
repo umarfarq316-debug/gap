@@ -30,9 +30,9 @@
                         <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap">
                             <div class="shoplook-thumbnail-slider ">
                                 <div  class="carousel-indicators" >
-                                    <isloop items="${pdict.carouselObjects}" var="productsImages">
-                                        <div class="prod-image carousel-item" data-pid="${productsImages.pid}">
-                                            <div class="img-wrap" data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
+                                    <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState" >
+                                        <div class="prod-image carousel-item <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
+                                            <div class="img-wrap " data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
                                                 <img alt="${productsImages.alt}" src="${productsImages.url}" />
                                             </div>
                                         </div>
