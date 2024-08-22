@@ -174,6 +174,17 @@
             width: 100%;
         }
     }
+    .swatches-slider {
+        font-size: 0;
+         
+        .swatch-item {
+            width: 38px;
+            display: inline-block;
+            @include media-breakpoint-down(md) { 
+                width: 36px;
+            }
+        }
+    }
     .swatches-slider .slick-list .slick-track {
         margin-left: 0 !important;
     }

@@ -96,13 +96,6 @@
                     "required": true
                 },
                 {
-                    "id": "swatches",
-                    "name": "Display swatches",
-                    "description": "Specify whether or not to display swatches in product tile.",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
                     "id": "productname",
                     "name": "Display productname",
                     "description": "Specify whether or not to display productname in product tile.",
