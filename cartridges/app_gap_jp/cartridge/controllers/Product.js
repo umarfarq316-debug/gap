@@ -9,6 +9,7 @@ var cache = require("*/cartridge/scripts/middleware/cache");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
+var stylesPopUpvariationUtils = require("*/cartridge/scripts/product/stylesPopUpvariationUtils");
 var Logger = require("dw/system/Logger");
 var storefrontpreferences = require("*/cartridge/config/preferences.js");
 
@@ -280,6 +281,91 @@ server.get("GetUpdatedChart", function (req, res, next) {
 
     res.render("product/components/sizeguidechartdetails", model);
     next();
+});
+
+/**
+ * Product-ShowStylesPopUp : This endpoint is called when the shop the look page product link clicked
+ * @name Base/Product-GetUpdatedChart
+ * @function
+ * @memberof Product
+ * @param {querystringparameter} - sizeGuideJson - a json containing division and category selected on the size chart
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req, res, next) {
+    var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+
+    // Collect all product IDs from query parameters
+    var productIDs = Object.keys(req.querystring)
+        .filter(key => key.startsWith('pid'))
+        .map(key => req.querystring[key]).reverse();
+    
+    productIDs = productIDs.filter(function (pid) {
+        return productHelper.getOrderableStatus(pid);
+    });
+
+    var carouselObjects = [];
+    
+    // Loop through all product IDs to populate the response
+    var showProductPageHelperResult;
+    var EnableWasPriceMarkdown;
+    var colorSwatches;
+    productIDs.forEach(function (pid, index) {
+        if (index === 0) {
+            showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
+            // First product gets detailed information
+            if (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
+                var variationAttributes = showProductPageHelperResult.product.variationAttributes;
+
+                colorSwatches = {
+                    groups: stylesPopUpvariationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
+                    selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+                        if (attr.attributeId === "color") {
+                            return attr.values ? attr.values.find(function (value) {
+                                return value.selected;
+                            }) : false;
+                        }
+                    }) : ""
+                };
+            }
+
+            EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+
+            var imageObjects = (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.images) ? showProductPageHelperResult.product.images : null;
+            if (imageObjects) {
+                imageObjects[0].pid = pid;
+                carouselObjects.push(imageObjects[0]);
+            }
+        } else {
+            // For subsequent styles, only add the main image
+            var mainImageObject = productHelper.getShopTheLookImages(pid);
+            mainImageObject.pid = pid;
+            carouselObjects.push(mainImageObject);
+        }
+    });
+
+    this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
+        var renderedTemplate = renderTemplateHelper.getRenderedHtml({
+            product: showProductPageHelperResult.product,
+            addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
+            resources: showProductPageHelperResult.resources,
+            isGAPBrand: isGAPBrand,
+            colorSwatches: colorSwatches,
+            EnableWasPriceMarkdown: EnableWasPriceMarkdown,
+            customer: req.currentCustomer.raw,
+            redirect: req.querystring.cgid,
+            carouselObjects: carouselObjects,
+            mainImage: showProductPageHelperResult.mainImage ? showProductPageHelperResult.mainImage : null,
+            productUrl: URLUtils.url('Product-Show', 'pid', showProductPageHelperResult.product.id).relative().toString()
+        }, 'product/shopthelookTemplate');
+        res.json({
+            renderedTemplate: renderedTemplate,
+        });
+    });
+    return next();
 });
 
 /**
