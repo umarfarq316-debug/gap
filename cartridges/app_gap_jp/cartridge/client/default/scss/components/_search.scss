@@ -1229,4 +1229,35 @@
     .slick-slide .active-prod{
         border: 1px solid $tundora;
     }
+    .availability-qty  {
+        display: block;
+    }
+    .list-unstyled.availability-msg {
+        li {
+            display: block;
+            position: relative;
+            top: 0;
+            padding-left: 25px;
+            margin-bottom: 16px;
+            padding-top: 2px;
+        }
+    }
+    .low-stock-warning {
+        display: flex;
+        align-items: center;
+        gap: rem-calc(9);
+        margin-top: rem-calc(2);
+
+        &::before {
+            content: "";
+            top: 0.2rem;
+            width: 1.8rem;
+            height: 2.5rem;
+            background-image: url($icon-alarm);
+            background-repeat: no-repeat;
+            background-size: rem-calc(18);
+            position: absolute;
+            left: 0;
+        }
+    }
 }
