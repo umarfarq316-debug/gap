@@ -82,6 +82,5 @@ module.exports = function () {
 
     $(".site-search").on("click", function () {
         $('.header-search-input').focus();
-        $('.header-search-input').select();
     });
 };
