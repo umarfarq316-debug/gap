@@ -863,7 +863,9 @@ module.exports = {
                 if (element == "stateCode" && (shipmentUUID.indexOf("ab_") === 0)) {
                     var statecode = $("[name$=" + element + "]", form);
                     var option = statecode[0][attrs[attr]];
-                    option.selected = true;
+                    if (option) {
+                        option.selected = true;
+                    }
                 }
             });
             $("[name$=stateCode]", form).trigger("change");
