@@ -1,4 +1,5 @@
 "use strict";
+var utils = require("../utils");
 var breakpointUtil = require("../util/breakpoints");
 var breakpointSize = breakpointUtil.breakpoints.lg;
 var windowWidth = $(window).width();
@@ -149,6 +150,21 @@ module.exports = function () {
                 localStorage.removeItem("divClosedTimeTwo"); // Remove the closed time
             }
         }
+
+        var recentSuggestionsUrl = $(".recentSuggestion").val();
+
+        $.ajax({
+            url: recentSuggestionsUrl,
+            method: 'GET',
+            dataType: 'json',  
+            success: function (response) {
+                renderList(response.recent.phrases);  
+            },
+            error: function (xhr, status, error) {
+                console.error(status, error);  
+            }
+        });
+
     });
 
     $("body").on("blur", ".saved-payment-security-code", function () {
@@ -187,9 +203,68 @@ module.exports = function () {
         $(".header-search-input").select();
     });
 
+    $(".header-search-input").on('input', function() {
+        var inputLength = $(this).val().length;
+        if(inputLength === 0) {
+            $(".suggestions-wrapper").hide();
+        }
+    });
+
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
+
+    //  ------ search new improvements ------ //
+
+    // Function to render list items
+    function renderList(data) {
+        var ul = $('.history-list'); // Get the UL element by ID
+        ul.empty(); // Clear any existing items
+        var historyUrl = $('#historyUrl').val();
+        // Loop through the data and create list items
+        $.each(data, function (index, item) {
+            var li = $('<li>'); // Create a new list item with the text from the response
+            let url = utils.appendParamsToUrl(historyUrl, {
+                q: item.value
+            });
+            var link = $('<a>').attr('href', url).text(item.value);
+            var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
+            iconRemove.on('click', function () {
+                sendValue(item.value); // Call sendValue function with the text of the selected list item
+            });
+            li.append(link).append(iconRemove); 
+            ul.append(li); // Append the list item to the UL
+        });
+    }
+
+    var deleterecentSuggestionUrl = $(".deleterecentSuggestion").val();
+    function sendValue(value) {
+        var deleteurl = utils.appendParamsToUrl(deleterecentSuggestionUrl, {
+            deleteKeyword: value
+        });
+        $.ajax({
+            url: deleteurl,
+            method: 'POST', // Assuming you're sending the value via POST method
+            data: { data : value },
+            dataType: 'json',
+            success: function (response) {
+                console.log('Value sent successfully:', response);
+                // $('.item[data-value="' + responseValue + '"]').remove();
+                var queryString = response.queryString;
+                var params = new URLSearchParams(queryString);
+                var deleteKeyword = params.get('deleteKeyword');
+
+                // Find and remove the .item <li> element that contains the text matching deleteKeyword
+                $('.history-list li').filter(function () {
+                    return $(this).text().trim().includes(deleteKeyword);
+                }).remove();
+            },
+            error: function (xhr, status, error) {
+                console.error('Error sending value:', status, error);
+                // Handle error response from server
+            }
+        });
+    }
 
     $("body").on("click", ".borderMsgHeader", function (event) {
         event.preventDefault();

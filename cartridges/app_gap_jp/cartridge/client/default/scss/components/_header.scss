@@ -323,3 +323,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         top: 0;
     }
 }
+
+.suggestions-wrapper-static .default-suggestions {
+    height: 500px;
+    overflow: scroll;
+}
