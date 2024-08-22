@@ -8,7 +8,6 @@ var collections = require("*/cartridge/scripts/util/collections");
 var arrayHelper = require("*/cartridge/scripts/util/array");
 var Transaction = require("dw/system/Transaction");
 var storefrontpreferences = require("*/cartridge/config/preferences.js");
-var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
 var ContentMgr = require("dw/content/ContentMgr");
 
 function checkStock(product) {
@@ -52,7 +51,7 @@ base.isFlipComingSoon = function (productID) {
     return checkFlipComingSoon(ProductMgr.getProduct(productID));
 };
 function checkFlipComingSoon(product) {
-    var showComingSoonFlag = product.custom.flipComingSoonFlag ? product.custom.flipComingSoonFlag: false;
+    var showComingSoonFlag = product.custom.futureProductActualOnlineDate > new Date() ? true : false;
     if (!product) {
         Logger.error(Resource.msg("product.not.found"));
         return false;
@@ -60,6 +59,21 @@ function checkFlipComingSoon(product) {
     //check online from and change for case/instock/oOS 
     return showComingSoonFlag;
 }
+
+base.isComingSoonStartDate = function (productID) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
+
+    if (!productID) {
+        Logger.error(Resource.msg("ComingSoon.check.missing.productid", "cart", null));
+        return false;
+    }
+    return checkComingSoonStartDate(ProductMgr.getProduct(productID));
+};
+function checkComingSoonStartDate(product) {
+    var status = product.custom.comingSoonStartDate > new Date();
+    return status;
+}
+
 base.isProductComingSoon = function (productID) {
     var ProductMgr = require("dw/catalog/ProductMgr");
 
@@ -73,11 +87,12 @@ base.isProductComingSoon = function (productID) {
 function checkComingSoon(product) {
     var showComingSoonFlag = product.custom.showComingSoonFlag ? product.custom.showComingSoonFlag: false;
     var isInstock = base.isProductInStock(product.ID);
+
     if (!product) {
         Logger.error(Resource.msg("product.not.found"));
         return false;
     }
-    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date() && (product.custom.flipComingSoonFlag == true)) {
+    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date()) {
         return true;
     } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && !isInstock) {
         return true;

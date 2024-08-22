@@ -4540,16 +4540,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="flipComingSoonFlag">
-                <display-name xml:lang="x-default">Flip ComingSoon Flag</display-name>
-                <description xml:lang="x-default">When "On" changes the ComingSoon Status</description>
-                <type>boolean</type>
-                <site-specific-flag>false</site-specific-flag>
+            <attribute-definition attribute-id="comingSoonStartDate">
+                <display-name xml:lang="x-default">Coming Soon start date/time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
-                <visible-flag>false</visible-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <order-required-flag>false</order-required-flag>
-                <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
             <attribute-definition attribute-id="refinementColor">
                 <display-name xml:lang="x-default">Refinement Color</display-name>
@@ -5038,7 +5034,7 @@
                 <attribute attribute-id="onlineExclusive"/>
                 <attribute attribute-id="showComingSoonFlag"/>
                 <attribute attribute-id="futureProductActualOnlineDate"/>
-                <attribute attribute-id="flipComingSoonFlag"/>
+                <attribute attribute-id="comingSoonStartDate"/>
                 <attribute attribute-id="gapincProductName"/>
                 <attribute attribute-id="lastUpdatedDate"/>
                 <attribute attribute-id="universalSkuNumber"/>
