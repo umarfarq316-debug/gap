@@ -6653,16 +6653,22 @@
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
-                            "showOnRecommendation": true
                         },
                         "br": {
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
-                            "showOnRecommendation": true
                         }
                     }
                 </default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableSliderForColorSwatches">
+                <display-name xml:lang="x-default">Enable Slider For Color Swatch</display-name>
+                <description xml:lang="x-default">Enable Slider For Color Swatch</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="enableDynamicMarketingFlag">
                 <display-name xml:lang="x-default">Enable Tile Sync</display-name>
@@ -7959,6 +7965,7 @@
                 <attribute attribute-id="collabCategoryIds"/>
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
+                <attribute attribute-id="enableSliderForColorSwatches"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">

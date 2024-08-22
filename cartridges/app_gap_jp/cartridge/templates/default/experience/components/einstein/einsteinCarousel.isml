@@ -9,7 +9,7 @@
     assets.addJs("/js/carousel.js");
 </isscript>
 
-<div class="container carousel-brand-${pdict.brand} ${pdict.maxWidth}" style="height:fit-content;">
+<div class="container pd-einsteincarousel carousel-brand-${pdict.brand} ${pdict.maxWidth}" style="height:fit-content;">
 
     <div class="experience-einstein-carousel 
         displayProduct-${pdict.hidePrice} 
