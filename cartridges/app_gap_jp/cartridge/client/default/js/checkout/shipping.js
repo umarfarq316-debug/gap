@@ -516,6 +516,10 @@ function shippingFormResponse(defer, data) {
     // highlight fields with errors
     if (data.error) {
         if (data.invalidAddressMessage) {
+            // validating whether the Bluefin Library URL has loaded
+            if (!window.ShieldconexIFrame) {
+                $(".bluefin-error-message").text(data.invalidAddressMessage);
+            }
             $(".invalid-address-err-message").show();
         }
         if (data.fieldErrors.length) {
