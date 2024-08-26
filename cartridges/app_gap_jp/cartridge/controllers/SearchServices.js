@@ -66,6 +66,11 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
             });
     
             var filteredPopularSuggestions = [];
+
+            popularSuggestions.phrases = popularSuggestions.phrases.filter(
+                item => item.value.toLowerCase() !== searchTerms.toLowerCase()
+            );
+            
             filteredPopularSuggestions.available = true;
             for (var i = 0; i < popularSuggestions.phrases.length; i++) {
                 var p_suggestion = popularSuggestions.phrases[i];
