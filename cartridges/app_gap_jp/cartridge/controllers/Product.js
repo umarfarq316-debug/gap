@@ -9,7 +9,6 @@ var cache = require("*/cartridge/scripts/middleware/cache");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
-var stylesPopUpvariationUtils = require("*/cartridge/scripts/product/stylesPopUpvariationUtils");
 var Logger = require("dw/system/Logger");
 var storefrontpreferences = require("*/cartridge/config/preferences.js");
 
@@ -321,7 +320,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
                 var variationAttributes = showProductPageHelperResult.product.variationAttributes;
 
                 colorSwatches = {
-                    groups: stylesPopUpvariationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
+                    groups: variationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
                     selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
                         if (attr.attributeId === "color") {
                             return attr.values ? attr.values.find(function (value) {
