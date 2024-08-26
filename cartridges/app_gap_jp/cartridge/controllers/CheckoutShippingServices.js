@@ -46,8 +46,10 @@ server.append("SubmitShipping", function (req, res, next) {
 
     // validating whether the Bluefin Library URL has loaded
     if (req.form && req.form.bluefinLibraryURL === "false") {
-        var externalID =  session.customer.externalProfiles && !session.customer.externalProfiles.empty ? session.customer.externalProfiles[0].externalID : "Guest Customer";
-        Logger.error("The URL for Bluefin Library is not loaded for this customer: external custId-" + externalID);
+        var isExternal = session.customer.externalProfiles && !session.customer.externalProfiles.empty;
+        var custId = isExternal ? session.customer.externalProfiles[0].externalID : session.customer.ID;
+        var custIdText = isExternal ? "external custId-" : "guest user custId-";
+        Logger.error("The URL for Bluefin Library is not loaded for this customer: " + custIdText + custId);
         res.json({
             error: true,
             invalidAddressMessage: Resource.msg("bluefin.technical.error", "checkout", null),
