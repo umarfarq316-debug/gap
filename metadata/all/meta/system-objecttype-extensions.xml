@@ -896,6 +896,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="comingSoonStartDate">
+                <display-name xml:lang="x-default">Coming Soon start date/time</display-name>
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="comingSoonDetail">
                 <display-name xml:lang="x-default">Coming Soon Detail</display-name>
                 <description xml:lang="x-default">Coming Soon Details.</description>
@@ -955,6 +962,7 @@
                 <attribute attribute-id="categoryGridSize"/>
                 <attribute attribute-id="showOOSProduct"/>
                 <attribute attribute-id="showComingSoonProduct"/>
+                <attribute attribute-id="comingSoonStartDate"/>
                 <attribute attribute-id="comingSoonDetail"/>
             </attribute-group>
             <attribute-group group-id="xtm">

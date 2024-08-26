@@ -3,6 +3,7 @@
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="showComingSoonFlag" value="${pdict.showComingSoonFlag}" scope="page" />
 <isset name="comingSoonDetail" value="${pdict.comingSoonDetail ? pdict.comingSoonDetail : ""}" scope="page" />
+<isset name="catComingSoonStartDate" value="${pdict.catComingSoonStartDate ? pdict.catComingSoonStartDate : ""}" scope="page" />
 
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
@@ -10,10 +11,17 @@
     <isset name="isInStock" value="${cartHelper.isProductInStock(product.productID)}" scope="page" />
     <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.productID)}" scope="page" />
     <isset name="FlipComingSOonStatus" value="${cartHelper.isFlipComingSoon(product.productID)}" scope="page" />
+    <isset name="comingSoonStartDate" value="${cartHelper.isComingSoonStartDate(product.productID)}" scope="page" />
     <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
     <isset name="showShade" value="${ !isInStock && catCustomAttr === true ? true : false}" scope="page" />
+    <isif condition="${comingSoonStartDate}">
+    <iselse/>
+        <isset name="comingSoonStartDate" value="${catComingSoonStartDate}" scope="page" />
+    </isif>
+    
     <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
     <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
+    <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate}">
     <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
     <iselse>
         <isif condition="${catCustomAttr}">
