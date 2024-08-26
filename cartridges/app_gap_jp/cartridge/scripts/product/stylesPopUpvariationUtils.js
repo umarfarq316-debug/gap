@@ -33,6 +33,11 @@ function getColorAttrGroupsByPrice(product) {
 
         // Loop through all color variations
         collections.forEach(attrValues, function (attrValue) {
+            // exclude OOS variants
+            if (!variationMaster.hasOrderableVariants(variationAttr, attrValue)) {
+                return;
+            }
+
             var filterMap = new HashMap();
             filterMap.put("color", attrValue.ID);
 
@@ -43,7 +48,7 @@ function getColorAttrGroupsByPrice(product) {
                 // Get the first available variant
                 var variantProduct = collections.find(variants, function (variant) {
                     variant = ProductFactory.get({ pid: variant.ID });
-                    return variant;
+                    return variant.available;
                 });
 
                 variantProduct = variantProduct ? ProductFactory.get({ pid: variantProduct.ID }) : null;
