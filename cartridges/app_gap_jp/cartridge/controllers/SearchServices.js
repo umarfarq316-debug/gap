@@ -46,7 +46,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
         categorySuggestions = new CategorySuggestions(suggestions, 3);
-        popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions);
+        popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, searchTerms);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
         if (productSuggestions.available || categorySuggestions.available || popularSuggestions.available) {
@@ -67,9 +67,6 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     
             var filteredPopularSuggestions = [];
 
-            popularSuggestions.phrases = popularSuggestions.phrases.filter(
-                item => item.value.toLowerCase() !== searchTerms.toLowerCase()
-            );
             
             filteredPopularSuggestions.available = true;
             for (var i = 0; i < popularSuggestions.phrases.length; i++) {
