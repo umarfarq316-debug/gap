@@ -4,7 +4,7 @@
 var ProductMgr = require("dw/catalog/ProductMgr");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var shopLookFullProduct = require("*/cartridge/models/product/shopLookFullProduct");
-var Site = require("dw/system/Site");
+var preferences = require("*/cartridge/scripts/helpers/preference");
 
 module.exports = {
     get: function (params) {
@@ -17,7 +17,7 @@ module.exports = {
         var options = productHelper.getConfig(apiProduct, params);
         product = shopLookFullProduct(product, options.apiProduct, options);                
         
-        var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+        var urlPrefix = preferences.getValue("akamaiPrefix");
         var images = product.images ? product.images["hi-res"] : [];
         var mainImage = [];
         var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
