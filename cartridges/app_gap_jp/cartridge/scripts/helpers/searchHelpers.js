@@ -64,6 +64,7 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var showOOSProduct = mainCategory.custom.showOOSProduct;
     var showComingSoonProduct = false;
     var comingSoonDetail = "";
+    var comingSoonStartDate = "";
     if (!empty(mainCategory) && mainCategory.parent) {
         showComingSoonProduct = mainCategory.parent && mainCategory.parent.custom && mainCategory.parent.custom.showComingSoonProduct ? mainCategory.parent.custom.showComingSoonProduct : false;
     } 
@@ -75,6 +76,12 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     }
     if (empty(comingSoonDetail)) {
         comingSoonDetail = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonDetail ? mainCategory.custom.comingSoonDetail : "";
+    }
+    if (!empty(mainCategory) && mainCategory.parent) {
+        comingSoonStartDate = mainCategory.parent.custom && mainCategory.parent.custom.comingSoonStartDate ? mainCategory.parent.custom.comingSoonStartDate : "";
+    }
+    if (empty(comingSoonStartDate)) {
+        comingSoonStartDate = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonStartDate ? mainCategory.custom.comingSoonStartDate : "";
     }
     var productSearchCategories = [];
     var plpCount = 0;
@@ -122,6 +129,7 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     }
     result.showComingSoonFlag = showComingSoonProduct;
     result.comingSoonDetail = comingSoonDetail;
+    result.catComingSoonStartDate = comingSoonStartDate;
     return result;
 };
 
