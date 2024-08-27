@@ -193,7 +193,6 @@ server.append("Variation", function (req, res, next) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var carouselObjects = productHelper.getCarouselObject(req);
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-    var Site = require("dw/system/Site");
     var isShopTheLook = req.querystring.shopTheLook ? req.querystring.shopTheLook : false;
 
     var viewData = res.getViewData();
@@ -221,7 +220,7 @@ server.append("Variation", function (req, res, next) {
     var apiProduct = ProductMgr.getProduct(viewData.product.id);
 
     if (isShopTheLook) {
-        var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+        var urlPrefix = preferences.getValue("akamaiPrefix");
         var images = viewData.product.images ? viewData.product.images["hi-res"] : [];
         var mainImage = [];
         var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
@@ -245,7 +244,7 @@ server.append("Variation", function (req, res, next) {
     viewData.isPLEnabled = isPLEnabled;
     if (viewData.product.productType === "master") {
         viewData.pdpQuantity = (isPLEnabled && !empty(viewData.product.attributes.productPageMaxQuantity)) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
-    } else if (viewData.product.productType === "variant" || viewData.product.productType === "variationGroup") {
+    } else if (!isShopTheLook && (viewData.product.productType === "variant" || viewData.product.productType === "variationGroup")) {
         var prd = apiProduct;
         var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
         viewData.pdpQuantity = (isPLEnabled && !empty(masterProduct.attributes.productPageMaxQuantity)) ? masterProduct.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;

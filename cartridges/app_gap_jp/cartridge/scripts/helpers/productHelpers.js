@@ -25,7 +25,7 @@ base.getCarouselObject = function (req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var ProductMgr = require("dw/catalog/ProductMgr");
 
-    var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+    var urlPrefix = preferences.getValue("akamaiPrefix");
     var params = req.querystring;
     var product = ProductFactory.get(params);
     var apiProduct = ProductMgr.getProduct(product.id);
@@ -250,7 +250,7 @@ base.getAllImages = function (product, type) {
 
             // Generate the objects for alternate images
             if (alternateImages && alternateImages.length > 0) {
-                var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+                var urlPrefix = preferences.getValue("akamaiPrefix");
 
                 alternateImages = alternateImages.map(function (alternateImage) {
                     return {
@@ -317,7 +317,7 @@ base.getShopLookImages = function (product, type) {
 
             // Generate the objects for alternate images
             if (alternateImages && alternateImages.length > 0) {
-                var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+                var urlPrefix = preferences.getValue("akamaiPrefix");
 
                 alternateImages = alternateImages.map(function (alternateImage) {
                     return {

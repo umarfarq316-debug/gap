@@ -74,12 +74,11 @@
                                     <isif condition="${color === attrValue.id}">
                                         <li class="swatches__${attr.attributeId.toLowerCase()}">
                                             <isif condition="${!(isBundle && product.productType === "variant" && !attrValue.selected) }">
-                                                <isset name="shopTheLook" value="${!empty(pdict.shopTheLook) ? attrValue.url+"&shopTheLook=true" : attrValue.url}" scope="page" />
                                                 <button class="color-attribute"
                                                     aria-label="${Resource.msg("label.select", "common", null)} ${attr.displayName} ${attrValue.displayValue}"
                                                     aria-describedby="${attrValue.id}"
                                                     data-variantpid="${attrValue.id}"
-                                                    data-url="${shopTheLook}" ${product.productType === "variant" && isBundle ? "disabled" : "" }
+                                                    data-url="${attrValue.url}" ${product.productType === "variant" && isBundle ? "disabled" : "" }
                                                 >
                                                     <div data-attr-value="${attrValue.value}"
                                                         class="
