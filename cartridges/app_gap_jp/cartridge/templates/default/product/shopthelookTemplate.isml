@@ -19,7 +19,7 @@
                         <div class="shoplook-mainslider carousel-inner pdp-main-carousel js-carousel-init">
                             <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
                                 <isif condition="${loopState.count == 1}">
-                                    <div class="prod-image carousel-item" data-pid="${productsImages.product.id}">
+                                    <div class="prod-image carousel-item" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
                                     </div>
                                 </isif>
