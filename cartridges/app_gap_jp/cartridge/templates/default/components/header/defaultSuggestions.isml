@@ -15,7 +15,7 @@
                 </div>
             </div>
             <div class="sec-content">
-                <isif condition="${popularSearchItems.available}">
+                <isif condition="${!empty(popularSearchItems) && popularSearchItems.available}">
                     <ul class="sec-list">
                         <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
                             <li id="phrase-3-${listindex.index}" role="option">

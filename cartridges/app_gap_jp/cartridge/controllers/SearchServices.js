@@ -28,6 +28,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
     var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
     var SearchPhraseSuggestions = require('*/cartridge/models/search/suggestions/searchPhrase');
+    var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     var productSuggestions;
     var categorySuggestions;
     var searchTerms = req.querystring.q;
@@ -46,7 +47,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
         categorySuggestions = new CategorySuggestions(suggestions, 3);
-        popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, searchTerms);
+        popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
         if (productSuggestions.available || categorySuggestions.available || popularSuggestions.available) {
@@ -64,33 +65,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
                     return `<b>${part}</b>`;
                 }).join('');
             });
-    
-            var filteredPopularSuggestions = [];
-
-            
-            filteredPopularSuggestions.available = true;
-            for (var i = 0; i < popularSuggestions.phrases.length; i++) {
-                var p_suggestion = popularSuggestions.phrases[i];
-                let parts = p_suggestion.value.split(regex);
-                parts.map(part => {
-                    if (part.match(regex)) {
-                        filteredPopularSuggestions.push(p_suggestion);
-                    }
-                });
-            }
-    
-            filteredPopularSuggestions.forEach(popular => {
-                // Wrap the unmatched parts with <b> tags
-                let parts = popular.value.split(regex);
-                popular.value = parts.map(part => {
-                    // If the part matches the search terms, leave it unbolded
-                    if (part.match(regex)) {
-                        return part;
-                    }
-                    // Otherwise, wrap it in <b> tags
-                    return `<b>${part}</b>`;
-                }).join('');
-            });
+            var filteredPopularSuggestions = searchHelper.getFilteredSuggestions(popularSuggestions, searchTerms, regex);
             
             res.render("search/suggestions", {
                 suggestions: {
