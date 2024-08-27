@@ -199,15 +199,8 @@ module.exports = function () {
     });
 
     $("body").on("click", ".search-link", function () {
-        $(".header-search-input").focus();
-        $(".header-search-input").select();
-    });
-
-    $(".header-search-input").on('input', function() {
-        var inputLength = $(this).val().length;
-        if(inputLength === 0) {
-            $(".suggestions-wrapper").hide();
-        }
+        $(".search-mobile .header-search-input").focus();
+        $(".search-mobile .header-search-input").select();
     });
 
     $("body").on("click", ".searchbarpdp", function () {
@@ -407,6 +400,7 @@ module.exports = function () {
     $(".mobile-menu-search,.plp-sticky-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
         $(".suggestions-wrapper-static").removeClass("d-none");
+        $(".search-mobile .header-search-input").focus();
     });
 
 };

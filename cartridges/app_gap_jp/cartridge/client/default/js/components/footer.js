@@ -81,6 +81,7 @@ module.exports = function () {
     });
 
     $(".site-search").on("click", function () {
-        $('.header-search-input').focus();
+        $('.search-mobile .header-search-input').focus();
+        $('.search-mobile .header-search-input').select();
     });
 };
