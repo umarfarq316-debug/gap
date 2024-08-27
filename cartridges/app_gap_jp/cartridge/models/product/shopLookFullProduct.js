@@ -20,9 +20,10 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.base(product, apiProduct, options.productType);
     decorators.price(product, apiProduct, options.promotions, false, options.optionModel);
     decorators.quantity(product, apiProduct, options.quantity);
-    decorators.variationAttributes(product, options.variationModel, {
+    decorators.shopLookVariationAttributes(product, options.variationModel, {
         attributes: "*",
-        endPoint: "Variation"
+        endPoint: "Variation",
+        shopTheLook: true
     });
 
     if (options.variationModel) {

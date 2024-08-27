@@ -13,5 +13,6 @@ module.exports = Object.assign(module.superModule, {
     pdpUrl: require("*/cartridge/models/product/decorators/pdpUrl"),
     sizeGuide: require("*/cartridge/models/product/decorators/sizeGuide"),
     shopLookQuantitySelector: require('*/cartridge/models/product/decorators/shopLookQuantitySelector'),
-    shopLookImages: require('*/cartridge/models/product/decorators/shopLookImages')
+    shopLookImages: require('*/cartridge/models/product/decorators/shopLookImages'),
+    shopLookVariationAttributes: require('*/cartridge/models/product/decorators/shopLookVariationAttributes')
 });

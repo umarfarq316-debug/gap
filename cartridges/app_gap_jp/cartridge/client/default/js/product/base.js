@@ -119,7 +119,7 @@ function getQuantitySelected($el) {
  * @param {jQuery} $productContainer - DOM container for a given product
  * @param {Object} msgs - object containing resource messages
  */
-function processSwatchValues(attr, $productContainer, msgs) {
+function processSwatchValues(attr, $productContainer, msgs, shopTheLook) {
     attr.values.forEach(function (attrValue) {
         var $attrValue = $productContainer.find("[data-attr=\"" + attr.id + "\"] [data-attr-value=\"" +
             attrValue.value + "\"]");
@@ -136,7 +136,11 @@ function processSwatchValues(attr, $productContainer, msgs) {
         }
 
         if (attrValue.url) {
-            $swatchButton.attr("data-url", attrValue.url);
+            if (shopTheLook) {
+                $swatchButton.attr("data-url", attrValue.url+"&shopTheLook=true");
+            } else {
+                $swatchButton.attr("data-url", attrValue.url);
+            }
         } else {
             $swatchButton.removeAttr("data-url");
         }
@@ -179,7 +183,7 @@ function processSwatchValues(attr, $productContainer, msgs) {
  *     values, an attribute may be disabled in the Product Detail Page
  * @param {jQuery} $productContainer - DOM container for a given product
  */
-function processNonSwatchValues(attr, $productContainer) {
+function processNonSwatchValues(attr, $productContainer, shopTheLook) {
     var $attr = "[data-attr=\"" + attr.id + "\"]";
     var $defaultOption = $productContainer.find($attr + " .select-" + attr.id + " option:first");
     $defaultOption.attr("value", attr.resetUrl);
@@ -187,8 +191,13 @@ function processNonSwatchValues(attr, $productContainer) {
     attr.values.forEach(function (attrValue) {
         var $attrValue = $productContainer
             .find($attr + " [data-attr-value=\"" + attrValue.value + "\"]");
-        $attrValue.attr("value", attrValue.url)
+        if (shopTheLook) {
+            $attrValue.attr("value", attrValue.url+"&shopTheLook=true")
             .removeAttr("disabled");
+        } else {
+            $attrValue.attr("value", attrValue.url)
+            .removeAttr("disabled");
+        }
         $attrValue.removeClass("not-available");
 
         if (!attrValue.selectable) {
@@ -219,15 +228,15 @@ function processNonSwatchValues(attr, $productContainer) {
  * @param {jQuery} $productContainer - DOM element for a given product
  * @param {Object} msgs - object containing resource messages
  */
-function updateAttrs(attrs, $productContainer, msgs) {
+function updateAttrs(attrs, $productContainer, msgs, shopTheLook) {
     // Currently, the only attribute type that has image swatches is Color.
     var attrsWithSwatches = ["color"];
 
     attrs.forEach(function (attr) {
         if (attrsWithSwatches.indexOf(attr.id) > -1) {
-            processSwatchValues(attr, $productContainer, msgs);
+            processSwatchValues(attr, $productContainer, msgs, shopTheLook);
         } else {
-            processNonSwatchValues(attr, $productContainer);
+            processNonSwatchValues(attr, $productContainer, shopTheLook);
         }
     });
 }
@@ -411,7 +420,11 @@ function handleVariantResponse(response, $productContainer) {
         $productContainer.parents(".choose-bonus-product-dialog").length > 0;
     var isVaraint;
     if (response.product.variationAttributes) {
-        updateAttrs(response.product.variationAttributes, $productContainer, response.resources);
+        if (response.shopTheLook) {
+            updateAttrs(response.product.variationAttributes, $productContainer, response.resources, response.shopTheLook);
+        } else {
+            updateAttrs(response.product.variationAttributes, $productContainer, response.resources, false);
+        }
         isVaraint = response.product.productType === "variant";
         if (isChoiceOfBonusProducts && isVaraint) {
             $productContainer.parent(".bonus-product-item")
@@ -423,8 +436,14 @@ function handleVariantResponse(response, $productContainer) {
     }
 
     // Update primary images
-    var primaryImageUrls = response.product.carouselObjects;
-    createCarousel(primaryImageUrls, $productContainer);
+    if (response.shopTheLook && response.mainImage) {
+        var shopImageUrls = [];
+        shopImageUrls[0] = response.mainImage;
+        createCarousel(shopImageUrls, $productContainer);
+    } else {
+        var primaryImageUrls = response.product.carouselObjects;
+        createCarousel(primaryImageUrls, $productContainer);
+    }
 
     // Update promotions
     $productContainer.find(".promotions").empty().html(response.product.promotionsHtml);

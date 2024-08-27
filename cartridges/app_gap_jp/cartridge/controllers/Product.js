@@ -193,6 +193,8 @@ server.append("Variation", function (req, res, next) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var carouselObjects = productHelper.getCarouselObject(req);
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+    var Site = require("dw/system/Site");
+    var isShopTheLook = req.querystring.shopTheLook ? req.querystring.shopTheLook : false;
 
     var viewData = res.getViewData();
     var wishListProdUrl = URLUtils.url("Wishlist-RemoveProduct", "pid", viewData.product.id).toString();
@@ -217,6 +219,28 @@ server.append("Variation", function (req, res, next) {
 
     //Purchase Limit
     var apiProduct = ProductMgr.getProduct(viewData.product.id);
+
+    if (isShopTheLook) {
+        var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+        var images = viewData.product.images ? viewData.product.images["hi-res"] : [];
+        var mainImage = [];
+        var altered_Images = apiProduct && apiProduct.custom ? apiProduct.custom.orderOfImages : null;
+
+        if (!empty(altered_Images)) {
+            mainImage = images.map(function (alternateImage, index) {
+                return {
+                    absURL: urlPrefix + altered_Images[index],
+                    alt: alternateImage.alt,
+                    index: alternateImage.index,
+                    title: alternateImage.title,
+                    url: urlPrefix + altered_Images[index]
+                };
+            });
+        }
+        viewData.mainImage = mainImage[0];
+    }
+    viewData.shopTheLook = isShopTheLook;
+
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     viewData.isPLEnabled = isPLEnabled;
     if (viewData.product.productType === "master") {
@@ -358,10 +382,12 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
             redirect: req.querystring.cgid,
             carouselObjects: carouselObjects,
             mainImage: showProductPageHelperResult.mainImage ? showProductPageHelperResult.mainImage : null,
-            productUrl: URLUtils.url('Product-Show', 'pid', showProductPageHelperResult.product.id).relative().toString()
+            productUrl: URLUtils.url('Product-Show', 'pid', showProductPageHelperResult.product.id).relative().toString(),
+            shopTheLook: true
         }, 'product/shopthelookTemplate');
         res.json({
             renderedTemplate: renderedTemplate,
+            product: showProductPageHelperResult.product
         });
     });
     return next();
