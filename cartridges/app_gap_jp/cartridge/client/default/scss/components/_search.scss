@@ -11,6 +11,9 @@
         @include media-breakpoint-up(lg) {
             margin: 0 rem-calc(16 16);
         }
+        .svg-icon-search  {
+            pointer-events: none;
+        }
     }
 }
 
@@ -1003,7 +1006,7 @@
     }
     .navbar-header .search-link .modal .modal-dialog .backspace-icon {
         top: 14px !important;
-        right: 11% !important;
+        right: 15% !important;
    }
     .br .navbar-header .search-link .modal .modal-dialog .backspace-icon {
         top: 25% !important;
