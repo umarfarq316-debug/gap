@@ -347,9 +347,3 @@ span.ship-to-city-st-zip {
         margin-top: 10px;
     }
 }
-
-.invalid-address-err-message.msg2.bluefin-error-message {
-    @include media-breakpoint-down(sm) {
-    padding-left: 20px;
-    }
-}
