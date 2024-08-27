@@ -108,7 +108,7 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
         viewData.plpCount = plpProductSearch.plpCount ;
         viewData.showComingSoonFlag  = plpProductSearch.showComingSoonFlag;
         viewData.comingSoonDetail  = plpProductSearch.comingSoonDetail;
-        viewData.catComingSoonStartDate = plpProductSearch.comingSoonStartDate;
+        viewData.catComingSoonStartDate = plpProductSearch.catComingSoonStartDate;
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
