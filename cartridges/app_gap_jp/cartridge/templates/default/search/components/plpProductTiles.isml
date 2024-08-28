@@ -57,7 +57,7 @@
             <iscomment> For Future Products other categories we will skip the product display </iscomment>
             <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
             <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
-            <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate}">
+            <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate > new Date()}">
             <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
             <iselse>
                 <isif condition="${Orderable}">
