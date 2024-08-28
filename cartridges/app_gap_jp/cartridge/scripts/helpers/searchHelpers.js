@@ -443,20 +443,9 @@ base.search = function (req, res) {
 
 base.getFilteredSuggestions = function (popularSuggestions, searchTerms, regex) {
     var filteredPopularSuggestions = [];
-    var matchedPopularSuggestions = [];
+    filteredPopularSuggestions.available = true;
     for (var i = 0; i < popularSuggestions.phrases.length; i++) {
         var p_suggestion = popularSuggestions.phrases[i];
-        if (!empty(p_suggestion) && (p_suggestion.value.toLowerCase() !== searchTerms.toLowerCase())) {
-            matchedPopularSuggestions.push({
-                value: p_suggestion.value,
-                url: URLUtils.url(ACTION_ENDPOINT, 'q', p_suggestion.phrase)
-            });
-        }
-    }
-    
-    filteredPopularSuggestions.available = true;
-    for (var i = 0; i < matchedPopularSuggestions.length; i++) {
-        var p_suggestion = matchedPopularSuggestions[i];
         let parts = p_suggestion.value.split(regex);
         parts.map(part => {
             if (part.match(regex)) {
