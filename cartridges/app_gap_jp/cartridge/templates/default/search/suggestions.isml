@@ -58,7 +58,7 @@
         </div>
 
         <iscomment> category  suggestion </iscomment>
-        <div class="category-results">
+        <iscomment> <div class="category-results">
             <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
                 <div class="category-header">
                         ${Resource.msg('label.suggest.categories', 'search', null)}
@@ -80,7 +80,7 @@
                     </isloop>
                 </ul>
             </isif>
-        </div>
+        </div> </iscomment>
      </div>
 </div>
 
