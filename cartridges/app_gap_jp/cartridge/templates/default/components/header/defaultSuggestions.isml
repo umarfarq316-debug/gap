@@ -43,9 +43,6 @@
         </div>
         <!-- features section -->
         <div class="feature-section">
-            <div class="text-center">
-                <div class="feature-header"><span> ${Resource.msg('label.featured', 'search', null)} </span> </div>
-            </div>
             <div class="featured-slot">
                  <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="features-slot-gap" context="global" description="content solt for Featured content for GAP" />
@@ -56,9 +53,6 @@
         </div>
         <!-- store section -->
         <div class="store-section">
-            <div class="text-center">
-                <div class="feature-header"> <span>  ${Resource.msg('label.store', 'search', null)}  </span> </div>
-            </div>
             <div class="store-slot">
                  <isif condition="${brandHelper.isGAPBrand()}">
                     <isslot id="store-info-slot-gap" context="global" description="content solt for store  info for GAP" />
