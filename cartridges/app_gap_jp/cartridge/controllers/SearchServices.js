@@ -65,7 +65,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
             //         return `<b>${part}</b>`;
             //     }).join('');
             // });
-            var filteredPopularSuggestions = searchHelper.getFilteredSuggestions(popularSuggestions, searchTerms, regex);
+            var filteredPopularSuggestions = searchHelper.getFilteredSuggestions(popularSuggestions, maxSuggestions, searchTerms);
             
             res.render("search/suggestions", {
                 suggestions: {
