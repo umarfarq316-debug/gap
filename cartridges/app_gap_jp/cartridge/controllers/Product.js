@@ -244,7 +244,7 @@ server.append("Variation", function (req, res, next) {
     viewData.isPLEnabled = isPLEnabled;
     if (viewData.product.productType === "master") {
         viewData.pdpQuantity = (isPLEnabled && !empty(viewData.product.attributes.productPageMaxQuantity)) ? viewData.product.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
-    } else if (!isShopTheLook && (viewData.product.productType === "variant" || viewData.product.productType === "variationGroup")) {
+    } else if (viewData.product.productType === "variant" || viewData.product.productType === "variationGroup") {
         var prd = apiProduct;
         var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
         viewData.pdpQuantity = (isPLEnabled && !empty(masterProduct.attributes.productPageMaxQuantity)) ? masterProduct.attributes.productPageMaxQuantity : storefrontpreferences.maxOrderQty;
