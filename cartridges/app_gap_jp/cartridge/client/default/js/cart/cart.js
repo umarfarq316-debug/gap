@@ -490,7 +490,7 @@ module.exports = function () {
                     $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                    freeShippingVal1= $(".free_shipping_thershold").text();
+                    freeShippingVal1= data.freeShippingAmount;
                     updateCartTotals(data.basket);
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
                     updatePromoCallOutMessage(data.basket);
@@ -546,7 +546,7 @@ module.exports = function () {
                 $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                freeShippingVal1= $(".free_shipping_thershold").text();
+                freeShippingVal1= data.freeShippingAmount;
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 updateAvailability(data, uuid);
@@ -661,7 +661,7 @@ module.exports = function () {
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                        freeShippingVal1= $(".free_shipping_thershold").text();
+                        freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         validateBasket(data);
@@ -733,7 +733,7 @@ module.exports = function () {
                 $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                freeShippingVal1= $(".free_shipping_thershold").text();
+                freeShippingVal1= data.freeShippingAmount;
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 validateBasket(data);
@@ -1214,7 +1214,7 @@ module.exports = function () {
                     $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                    freeShippingVal1= $(".free_shipping_thershold").text();
+                    freeShippingVal1= data.freeShippingAmount;
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
                             $(".uuid-" + data.toBeDeletedUUIDs[i]).remove();
@@ -1347,7 +1347,7 @@ module.exports = function () {
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                        freeShippingVal1= $(".free_shipping_thershold").text();
+                        freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         updateAvailability(data, uuid);
@@ -1489,8 +1489,8 @@ module.exports = function () {
         }
     };
     var shippingCost = 0;
-    var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
-    var totalPrice = parseInt($(".total_price").text()); 
+    var freeShippingThreshold = parseInt($(".free_shipping_thershold").attr("data-val"));
+    var totalPrice = parseInt($(".total_price").attr("data-val"));
     $(".free_shipping_value_popup").empty().append($(".free_shipping_value").text());
     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
 
