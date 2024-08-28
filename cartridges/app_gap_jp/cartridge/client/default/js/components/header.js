@@ -206,9 +206,15 @@ module.exports = function () {
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
+     //  ------ search new improvements ------ //
 
-    //  ------ search new improvements ------ //
-
+    $(".header-desktop-search .header-search-input").on('input', function() {
+        var inputLength = $(this).val().length;
+        if(inputLength === 0) {
+            $(".header-desktop-search .suggestions-wrapper").hide();
+        }
+    });
+   
     // Function to render list items
     function renderList(data) {
         var ul = $('.history-list'); // Get the UL element by ID
