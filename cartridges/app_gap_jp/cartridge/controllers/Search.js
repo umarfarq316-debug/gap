@@ -106,6 +106,9 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
         var plpProductSearch = searchHelper.getPlpProductSearch(viewData.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
+        viewData.showComingSoonFlag  = plpProductSearch.showComingSoonFlag;
+        viewData.comingSoonDetail  = plpProductSearch.comingSoonDetail;
+        viewData.catComingSoonStartDate = plpProductSearch.catComingSoonStartDate;
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
@@ -223,11 +226,34 @@ server.replace("UpdateGrid", function (req, res, next) {
     if (result.productSearch.isCategorySearch && !req.querystring.preferences) {
         result.productSearch.category = CatalogMgr.getCategory(cgid);
     }
-    
+    var comingSoonDetail = "";
+    var comingSoonStartDate = "";
+    var showComingSoonFlag = false;
     var catCustomAttr = (!empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct)) === true ? true : false;
+    if (!empty(result.productSearch.category) && result.productSearch.category.parent) {
+        showComingSoonFlag = result.productSearch.category.parent && result.productSearch.category.parent.custom && result.productSearch.category.parent.custom.showComingSoonProduct ? result.productSearch.category.parent.custom.showComingSoonProduct : false;
+    } 
+    if (!showComingSoonFlag) {
+        showComingSoonFlag = !empty(result.productSearch.category) && result.productSearch.category.custom && result.productSearch.category.custom.showComingSoonProduct ? result.productSearch.category.custom.showComingSoonProduct : false;
+    }
+    if (!empty(result.productSearch.category) && result.productSearch.category.parent) {
+        comingSoonDetail = result.productSearch.category.parent && result.productSearch.category.parent.custom && result.productSearch.category.parent.custom.comingSoonDetail ? result.productSearch.category.parent.custom.comingSoonDetail : "";
+    }
+    if (empty(comingSoonDetail)) {
+        comingSoonDetail = !empty(result.productSearch.category) && result.productSearch.category.custom && result.productSearch.category.custom.comingSoonDetail ? result.productSearch.category.custom.comingSoonDetail : "";
+    }
+    if (!empty(result.productSearch.category) && result.productSearch.category.parent) {
+        comingSoonStartDate = result.productSearch.category.parent && result.productSearch.category.parent.custom && result.productSearch.category.parent.custom.comingSoonStartDate ? result.productSearch.category.parent.custom.comingSoonStartDate : "";
+    }
+    if (empty(comingSoonDetail)) {
+        comingSoonStartDate = !empty(result.productSearch.category) && result.productSearch.category.custom && result.productSearch.category.custom.comingSoonStartDate ? result.productSearch.category.custom.comingSoonStartDate : "";
+    }
 
     res.render("search/searchResultsNoDecorator", {
         apiProductSearch: result.apiProductSearch,
+        comingSoonDetail: comingSoonDetail,
+        catComingSoonStartDate: comingSoonStartDate,
+        showComingSoonFlag: showComingSoonFlag,
         productSearch: result.productSearch,
         maxSlots: result.maxSlots,
         reportingURLs: result.reportingURLs,

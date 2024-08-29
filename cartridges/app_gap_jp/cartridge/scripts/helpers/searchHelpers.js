@@ -65,7 +65,28 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var subCategories = apiProductSearch.category.getOnlineSubCategories().toArray();
     var mainCategory = apiProductSearch.category;
-    var showOOSProduct = mainCategory.custom.showOOSProduct; 
+    var showOOSProduct = mainCategory.custom.showOOSProduct;
+    var showComingSoonProduct = false;
+    var comingSoonDetail = "";
+    var comingSoonStartDate = "";
+    if (!empty(mainCategory) && mainCategory.parent) {
+        showComingSoonProduct = mainCategory.parent && mainCategory.parent.custom && mainCategory.parent.custom.showComingSoonProduct ? mainCategory.parent.custom.showComingSoonProduct : false;
+    } 
+    if (!showComingSoonProduct) {
+        showComingSoonProduct = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.showComingSoonProduct ? mainCategory.custom.showComingSoonProduct : false;
+    }
+    if (!empty(mainCategory) && mainCategory.parent) {
+        comingSoonDetail = mainCategory.parent.custom && mainCategory.parent.custom.comingSoonDetail ? mainCategory.parent.custom.comingSoonDetail : "";
+    }
+    if (empty(comingSoonDetail)) {
+        comingSoonDetail = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonDetail ? mainCategory.custom.comingSoonDetail : "";
+    }
+    if (!empty(mainCategory) && mainCategory.parent) {
+        comingSoonStartDate = mainCategory.parent.custom && mainCategory.parent.custom.comingSoonStartDate ? mainCategory.parent.custom.comingSoonStartDate : "";
+    }
+    if (empty(comingSoonStartDate)) {
+        comingSoonStartDate = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonStartDate ? mainCategory.custom.comingSoonStartDate : "";
+    }
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
@@ -110,6 +131,9 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
             plpCount : plpCount
         };
     }
+    result.showComingSoonFlag = showComingSoonProduct;
+    result.comingSoonDetail = comingSoonDetail;
+    result.catComingSoonStartDate = comingSoonStartDate;
     return result;
 };
 
