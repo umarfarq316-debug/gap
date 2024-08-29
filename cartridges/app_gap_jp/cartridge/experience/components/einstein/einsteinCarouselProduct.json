@@ -20,6 +20,12 @@
                     "required": false
                 },
                 {
+                    "id": "lineHeight",
+                    "name": "Text Line height  (Ex: 14px)",
+                    "type": "string",
+                    "required": false
+                },
+                {
                     "id": "textFontColor",
                     "name": "Text Font Color (Ex: #0000)",
                     "type": "string",
@@ -83,7 +89,9 @@
                         "3",
                         "4",
                         "5",
-                        "6"
+                        "6",
+                        "7",
+                        "8"
                     ],
                     "default_value": "1",
                     "required": true
@@ -162,6 +170,24 @@
                     ],
                     "default_value": "Button",
                     "required": false
+                },
+                {
+                    "id": "ctaBorderColor",
+                    "name": "cta Border Color (Ex: #0000)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaFontColor",
+                    "name": "cta Font Color (Ex: #0000)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaBackgroundColor",
+                    "name": "cta background Color (Ex: #0000)",
+                    "type": "string",
+                    "required": false
                 }
             ]
         },
@@ -186,7 +212,7 @@
                     "id": "xsCarouselSlidesToDisplay",
                     "name": "Number of slides to display on phones",
                     "type": "enum",
-                    "values": [1, 2, 3],
+                    "values": ["1", "2", "2.5", "3"],
                     "required": true
                 }
             ]
@@ -232,7 +258,7 @@
                     "id": "mdCarouselSlidesToDisplay",
                     "name": "Number of slides to display on desktop",
                     "type": "enum",
-                    "values": [1, 2, 3, 4, 6],
+                    "values": [1, 2, 3, 4, 5, 6],
                     "required": true
                 }
             ]

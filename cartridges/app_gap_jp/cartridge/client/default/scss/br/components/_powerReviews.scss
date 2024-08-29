@@ -44,6 +44,12 @@
             .pr-no-reviews {
                 display: none;
             }
+            .pr-snippet div {
+                background: transparent;
+            }
+            .pr-snippet span {
+                background: transparent;
+            }
         }
     }
 }
