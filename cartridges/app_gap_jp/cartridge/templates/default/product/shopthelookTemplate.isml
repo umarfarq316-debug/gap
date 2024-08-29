@@ -10,7 +10,7 @@
     <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
     <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-    <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail pb-3" data-pid="${product.id}">
+    <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail pb-md-3" data-pid="${product.id}">
         <div class="row g-3">
             <!-- Product Images Carousel -->
             <div class="col-md-7">
@@ -95,7 +95,6 @@
                                     <div class="availability-qty">
                                         <div class="qty-message-container">
                                             <div class="simple-quantity form-group">
-                                                <isinclude template="product/components/quantity" />
                                             </div>
                                         </div>
 
@@ -113,6 +112,7 @@
                                                 <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
 
                                                 <div class="add-to-cart-wrap">
+                                                    <isinclude template="product/components/quantity" />
                                                     <button class="add-to-cart btn btn-primary shoplook-add-to-cart mx-0 mx-ms-2 "
                                                         data-pid="${pdict.product.id}">
                                                         <i class="fa fa-shopping-bag"></i>
@@ -128,7 +128,7 @@
                                     </div>
                                 </div>
                                 <div class="qty_error_msg"></div>
-                                <div class="view-prod-details text-center my-1 py-2 px-0">
+                                <div class="view-prod-details text-center my-1 pt-2 px-0">
                                     <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
                                 </div>
                             </div>

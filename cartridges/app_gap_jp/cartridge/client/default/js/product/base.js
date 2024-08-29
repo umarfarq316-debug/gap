@@ -1076,7 +1076,7 @@ module.exports = {
                                 }
                                 
                                 if($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
-                                    $(".product-details-block button.add-to-cart").text("カートに追加しました");
+                                    $(".product-details-block button.add-to-cart").text("カートに追加しました").addClass("added-to-cart");
                                 } else {
                                     $(".add-to-cart-modal").trigger("click");
                                 $(".add-to-cart-modal-container").appendTo("body");
