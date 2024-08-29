@@ -6,6 +6,11 @@
         }
         assets.addJs("/js/storeLocator.js");
         assets.addCss("/css/storeLocator.css");
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Store",
+            type: "Store",
+            ns: "store"
+        };
     </isscript>
 
     <div class="row d-flex container store-locator-page">
