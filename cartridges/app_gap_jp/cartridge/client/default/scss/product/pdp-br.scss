@@ -38,6 +38,12 @@
             @include media-breakpoint-down(md) { 
                 padding-bottom: rem-calc(8);
                 padding-top: rem-calc(0);
+                &:first-child{
+                    padding-bottom: rem-calc(8);
+                }
+                &:last-child{
+                    padding-bottom: rem-calc(16);
+                }
             }
         }
     }
@@ -951,7 +957,7 @@
         margin-bottom: 0;
         line-height: 24px;
         color: $black;
-        padding-bottom: 4px;
+        padding-bottom: 6px;
     }
 }
 
@@ -1002,7 +1008,14 @@
 }
 
 .brPDP .marketing-flag.flag-no-borders {
-    margin-top: 8px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    &:first-child {
+        margin-top: 8px !important;
+    }
+    &:last-child {
+        margin-bottom: 8px !important;
+    }
 }
 .pdp-attributes-section li {
     color: #000;
@@ -1074,4 +1087,8 @@
     @include media-breakpoint-down(sm) {
         padding: 8px 1.6rem !important;
     }
+}
+
+.marketing-flag-mobile {
+    display: grid;
 }
