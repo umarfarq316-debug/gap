@@ -9,6 +9,7 @@ var server = require("server");
 server.extend(module.superModule);
 
 var Resource = require('dw/web/Resource');
+var Logger = require("dw/system/Logger");
 
 /**
  * CheckoutShippingServices-SubmitShipping : The CheckoutShippingServices-SubmitShipping endpoint submits the shopper's shipping addresse(s) and shipping method(s) and saves them to the basket
@@ -42,6 +43,22 @@ server.append("SubmitShipping", function (req, res, next) {
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var addressFields = shippingForm.shippingAddress.addressFields;
+
+    // validating whether the Bluefin Library URL has loaded
+    if (req.form && req.form.bluefinLibraryURL === "false") {
+        var isExternal = session.customer.externalProfiles && !session.customer.externalProfiles.empty;
+        var custId = isExternal ? session.customer.externalProfiles[0].externalID : session.customer.ID;
+        var custIdText = isExternal ? "external custId-" : "guest user custId-";
+        Logger.error("The URL for Bluefin Library is not loaded for this customer: " + custIdText + custId);
+        res.json({
+            error: true,
+            invalidAddressMessage: Resource.msg("bluefin.technical.error", "checkout", null),
+            cartError: false,
+            fieldErrors: [],
+            serverErrors: []
+        });
+        return next(); 
+    }
    
     if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
         res.json({
