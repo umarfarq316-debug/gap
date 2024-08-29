@@ -1,3 +1,0 @@
-<isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('BlogLinkEnableProduct')}">
-    <script defer src="${URLUtils.staticURL('/js/bloglink.js')}"></script>
-</isif>

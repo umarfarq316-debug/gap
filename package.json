@@ -23,8 +23,6 @@
         "fix:isml": "isml-linter --autofix"
     },
     "cartridges": [
-        "int_bloglink_sfra",
-        "bloglink_sfra_changes",
         "app_gap_jp"
     ],
     "aliasJS": {
@@ -36,7 +34,6 @@
         "base": "cartridges/app_storefront_base/cartridge/client/default/scss",
         "gap": "cartridges/app_gap_jp/cartridge/client/default/scss",
         "flag-icon": "node_modules/flag-icons/sass/flag-icons.scss",
-        "bloglink-sfra": "cartridges/bloglink_sfra_changes/cartridge/client/default/scss"
     },
     "browserslist": [
         "last 2 versions",

@@ -25,41 +25,6 @@
     <custom-preferences>
         <all-instances/>
         <development>
-            <preference preference-id="BlogLinkArchiveArticleCount">5</preference>
-            <preference preference-id="BlogLinkArchiveArticleTileType">articleTile1</preference>
-            <preference preference-id="BlogLinkBlogDescription">GAP JP Blog Description</preference>
-            <preference preference-id="BlogLinkBlogName">GAP JP Blog</preference>
-            <preference preference-id="BlogLinkCategoryArticleTileType">articleTile1</preference>
-            <preference preference-id="BlogLinkEnableProduct">true</preference>
-            <preference preference-id="BlogLinkFeaturedArticleGap">featured-article-1</preference>
-            <preference preference-id="BlogLinkFeaturedArticleBr">featured-article-1</preference>
-            <preference preference-id="BlogLinkFolderId">blog</preference>
-            <preference preference-id="BlogLinkHomeArticleTileType">articleTile1</preference>
-            <preference preference-id="BlogLinkImageAspectRatio">aspectratio11</preference>
-            <preference preference-id="BlogLinkImageObjectFit">cover</preference>
-            <preference preference-id="BlogLinkLatestPostID">6</preference>
-            <preference preference-id="BlogLinkLocalBlogName">jp</preference>
-            <preference preference-id="BlogLinkMainCategories">
-                <value>blog-jp-c-test-category-1</value>
-                <value>blog-jp-c-test-category-2</value>
-                <value>blog-jp-t-test-tag-1</value>
-                <value>blog-jp-t-test-tag-2</value>
-            </preference>
-            <preference preference-id="BlogLinkPageArticleCount">3</preference>
-            <preference preference-id="BlogLinkPaginationArticle">8</preference>
-            <preference preference-id="BlogLinkPaginationCategory">8</preference>
-            <preference preference-id="BlogLinkPaginationTag">8</preference>
-            <preference preference-id="BlogLinkPopularPosts">
-                <value>popular-post-1-br</value>
-                <value>popular-post-2-br</value>
-                <value>popular-post-1-gap</value>
-                <value>popular-post-2-gap</value>
-            </preference>
-            <preference preference-id="BlogLinkPopulateArticlePageUrl">yes</preference>
-            <preference preference-id="BlogLinkPopulateCategoryPageUrl">yes</preference>
-            <preference preference-id="BlogLinkRelatedPostCount">3</preference>
-            <preference preference-id="BlogLinkRelatedTagPercentageThreshhold">1</preference>
-            <preference preference-id="BlogLinkUrlDisplay">default</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
             <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
