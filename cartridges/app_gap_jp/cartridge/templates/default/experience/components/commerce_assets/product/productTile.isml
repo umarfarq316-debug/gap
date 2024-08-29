@@ -1,6 +1,6 @@
 <isset name="showQuickView" value="${false}" scope="page" />
 <isset name="product" value="${pdict.product || product}" scope="page" />
-<isset name="urls" value="${urls}" scope="page" />
+<isset name="urls" value="${pdict.urls.product}" scope="page" />
 <isscript>
     var assets = require("*/cartridge/scripts/assets.js");
     assets.addCss("/css/experience/components/commerceAssets/productTile.css");
