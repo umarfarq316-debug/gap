@@ -204,3 +204,87 @@
 .sfcc-recom-prods .recently-viewed .hasDuplicate .slick-list  .slick-track [data-slick-index="0"] {
     order: 0;
 }
+
+.pdp-decision-box {
+    .tablinks {
+        font-weight: 400 !important;
+        line-height: 24px;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .tabs-br .collapse.show {
+        box-shadow: none !important;
+    }
+
+    .collapse.show {
+        margin: 8px 0 0 0 !important;
+        box-shadow: none !important;
+    }
+
+    .tablinks.mobile-collapsible[aria-expanded=false] {
+        display: inline-block;
+    }
+
+    .tablinks.mobile-collapsible {
+        display: inline-block;
+    }
+
+    .tabs-br .card-header img {
+        margin-top: -4px;
+    }
+
+    #pane-materialone {
+        a {
+            padding-top: 4px;
+            padding-bottom: 4px;
+            margin: 0;
+            background-position-x: 100%;
+            padding-right: 20px;
+        }
+
+        .collapse-content {
+            text-align: left;
+            font-weight: 400 !important;
+            padding-bottom: 0px !important;
+            margin: 0 !important;
+            padding-top: 0;
+        }
+    }
+
+    #pane-materialtwo {
+        a {
+            padding-top: 4px;
+            padding-bottom: 4px;
+            margin: 0;
+            background-position-x: 100%;
+            padding-right: 20px;
+        }
+
+        .collapse-content {
+            text-align: left;
+            font-weight: 400 !important;
+            padding-bottom: 0px !important;
+            margin: 0 !important;
+            padding-top: 0;
+        }
+    }
+
+    #pane-materialthree {
+        a {
+            padding-top: 4px;
+            padding-bottom: 4px;
+            margin: 0;
+            background-position-x: 100%;
+            padding-right: 20px;
+        }
+
+        .collapse-content {
+            text-align: left;
+            font-weight: 400 !important;
+            padding-bottom: 0px !important;
+            margin: 0 !important;
+            padding-top: 0;
+        }
+    }
+}

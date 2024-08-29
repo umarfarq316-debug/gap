@@ -134,6 +134,9 @@
                                     </div>
                                 </isif>
                             </div>
+                            <div class="col-12 pdp-attributes-section pdp-decision-box">
+                                <iscontentasset aid="decision-box-gap" />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -309,6 +312,9 @@
                                     </div>
                                 </div>
                                 <isif condition="${!brandHelper.isGAPBrand()}">
+                                    <div class="col-12 pdp-attributes-section pdp-decision-box">
+                                        <iscontentasset aid="decision-box-br" />
+                                    </div>
                                     <div class="row">
                                         <div class="col-12 pdp-attributes-section">
                                             <isinclude template="product/components/descriptionAndDetails" />
