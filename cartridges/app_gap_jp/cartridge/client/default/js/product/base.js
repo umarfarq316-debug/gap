@@ -470,6 +470,9 @@ function handleVariantResponse(response, $productContainer) {
     if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
         $(".pdp-flag").html(response.product.marketingFlagsHtml);
     }
+    if (response.productUrl) {
+        $(".view-fullDetails-link").attr("href", response.productUrl);
+    }
 }
 
 /**

@@ -257,7 +257,7 @@ server.append("Variation", function (req, res, next) {
     if (apiProduct.variant && apiProduct.getPriceModel() && !apiProduct.getPriceModel().getPriceInfo()) {
         Logger.error("Pricebook is not available for : " + apiProduct);
     }
-    
+    viewData.productUrl = URLUtils.url('Product-Show', 'pid', viewData.product.id).relative().toString()
     res.setViewData(viewData);
 
     return next();
