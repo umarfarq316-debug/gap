@@ -26,7 +26,7 @@ module.exports = {
 
         var $feedbackDiv = form.closest(".site-search").next(".custom-feedback");
 
-        if ($feedbackDiv.length != 0 && $feedbackDiv[0].getInnerHTML().length == 0) {
+        if ($feedbackDiv.length != 0 && $feedbackDiv[0].innerHTML.length == 0) {
             $feedbackDiv.append(message);
             form.addClass("error-state");
 
