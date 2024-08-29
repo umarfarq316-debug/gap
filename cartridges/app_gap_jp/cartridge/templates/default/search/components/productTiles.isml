@@ -18,10 +18,10 @@
     <iselse/>
         <isset name="comingSoonStartDate" value="${catComingSoonStartDate}" scope="page" />
     </isif>
-    
+
     <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
     <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
-    <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate}">
+    <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate > new Date()}">
     <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
     <iselse>
         <isif condition="${catCustomAttr}">

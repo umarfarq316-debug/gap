@@ -70,7 +70,7 @@ base.isComingSoonStartDate = function (productID) {
     return checkComingSoonStartDate(ProductMgr.getProduct(productID));
 };
 function checkComingSoonStartDate(product) {
-    var status = product.custom.comingSoonStartDate > new Date();
+    var status = product.custom.comingSoonStartDate ? product.custom.comingSoonStartDate : "";
     return status;
 }
 
