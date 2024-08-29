@@ -26,7 +26,7 @@ function getModalHtmlElement() {
                      <!-- Product Images Carousel -->
                      <div class="col-md-7">
                          <div class="row prod-imgs-section g-2">
-                               <div class="col-12   col-md-9 order-md-2 gap-carousel"></div>
+                               <div class="col-12 col-md-9 order-md-2 gap-carousel"></div>
                                <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap"></div>
                         </div>
                  </div>
@@ -84,7 +84,7 @@ function fillModalElement(selectedValueUrl, dataIDs) {
             $('#shopLookModal .gap-carousel').html(parsedHtml.mainImage);
             $('#shopLookModal').modal('show');
             if($("#shopLookModal .thumbnail-slider-wrap .carousel-item").length < 1) {
-                $(".gap-carousel").addClass("col-md-12").removeClass("col-md-9");
+                $(".gap-carousel").addClass("col-md-12 one-style").removeClass("col-md-9");
             }
             $.spinner().stop();
         },
@@ -101,12 +101,12 @@ function thumbnailsSlider() {
         dots: false,
         infinite: false,
         speed: 300,
-        slidesToShow: 4,
+        slidesToShow: 3,
         slidesToScroll: 1, 
         focusOnSelect: true,
         verticalSwiping: true,
         vertical: true,
-        arrows: false,
+        arrows: true,
         responsive: [
             {
                 breakpoint: 1024,
@@ -115,6 +115,7 @@ function thumbnailsSlider() {
                     slidesToScroll: 1,
                     infinite: false,
                     vertical: true,
+                    arrows: true,
                 }
             },
             {
