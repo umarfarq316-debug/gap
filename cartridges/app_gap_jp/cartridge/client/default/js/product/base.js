@@ -811,9 +811,10 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     // Calculate the remaining amount and percentage for free shipping
     const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
     const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
+    const adjustedPrice = totalPrice - totalShippingCost;
     // Display the remaining percentage
     var sliderBarWidth = parseInt(100 - remainingPercentage);
-    if (sliderBarWidth > 100) {
+    if (sliderBarWidth > 100 || adjustedPrice >= freeShippingThreshold) {
         setTimeout( function () {
             $(".slider-bar").css("width", "100%");
             $(".slider-bar").css("transition", "width 1.5s ease-in-out");
@@ -828,9 +829,7 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
             $(".slider-bar").css("transition", "width 1.5s ease-in-out");
         },500);
         $(".qualified-text").show();
-    }
-    $(".remaining_value").text(remainingAmount.toLocaleString());
-    if (totalPrice < freeShippingThreshold) {
+        $(".remaining_value").text(remainingAmount.toLocaleString());
         $(".remaining_amount").show();
     }
 };
