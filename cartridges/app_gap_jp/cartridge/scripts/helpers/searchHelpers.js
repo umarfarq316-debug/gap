@@ -4,6 +4,8 @@ var base = module.superModule;
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 var RECENT_SEARCH_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
+var URLUtils = require("dw/web/URLUtils");
+var ACTION_ENDPOINT = 'Search-Show';
 
 
 /**
@@ -437,6 +439,35 @@ base.search = function (req, res) {
     }
 
     return result;
+};
+
+base.getFilteredSuggestions = function (popularSuggestions, searchTerms, regex) {
+    var filteredPopularSuggestions = [];
+    filteredPopularSuggestions.available = true;
+    for (var i = 0; i < popularSuggestions.phrases.length; i++) {
+        var p_suggestion = popularSuggestions.phrases[i];
+        let parts = p_suggestion.value.split(regex);
+        parts.map(part => {
+            if (part.match(regex)) {
+                filteredPopularSuggestions.push(p_suggestion);
+            }
+        });
+    }
+
+    filteredPopularSuggestions.forEach(popular => {
+        // Wrap the unmatched parts with <b> tags
+        let parts = popular.value.split(regex);
+        popular.value = parts.map(part => {
+            // If the part matches the search terms, leave it unbolded
+            if (part.match(regex)) {
+                return part;
+            }
+            // Otherwise, wrap it in <b> tags
+            return `<b>${part}</b>`;
+        }).join('');
+    });
+
+    return filteredPopularSuggestions;
 };
 
 module.exports = base;

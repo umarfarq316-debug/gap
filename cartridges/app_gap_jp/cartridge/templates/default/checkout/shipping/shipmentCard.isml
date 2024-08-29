@@ -12,6 +12,7 @@
 
         <input name="originalShipmentUUID" type="hidden" value="${shippingModel.UUID}" />
         <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+        <input name="bluefinLibraryURL" type="hidden" value="${true}"/>
 
         <div class="shipping-address ${pdict.order.usingMultiShipping ? 'd-none' : ''}">
             <isif condition="${pdict.customer.registeredUser}">

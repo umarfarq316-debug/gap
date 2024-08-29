@@ -29,14 +29,22 @@ function CategorySuggestions(suggestions, maxItems) {
 
         if (iter.hasNext()) {
             category = iter.next().category;
-            var parentCategory = catalogMgr.getCategory(category.parent.ID);
+            var currentCategory = category;
+            var level2Category = null;
+            while (currentCategory.parent && currentCategory.parent.ID) {
+                level2Category = currentCategory;
+                currentCategory = catalogMgr.getCategory(currentCategory.parent.ID);
+                if (currentCategory.topLevel || !currentCategory.topLevel === "true") {
+                    break;
+                }
+            }
             this.categories.push({
                 name: category.displayName,
                 imageUrl: category.image ? category.image.url : '',
                 url: URLUtils.url(endpoint, 'cgid', category.ID),
                 parentID: category.parent.ID,
-                parentCategoryName : parentCategory ? parentCategory.parent.displayName : null,
-                parentName: category.parent.displayName
+                parentCategoryName: level2Category ? level2Category.displayName :  "",
+                parentName: category.parent.displayName ? category.parent.displayName : ""
             });
         }
     }

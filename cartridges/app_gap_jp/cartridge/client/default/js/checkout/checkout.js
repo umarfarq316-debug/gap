@@ -277,6 +277,10 @@ var address = require("../components/address");
                             }
                         });
                     } else {
+                        // validating whether the Bluefin Library URL has loaded
+                        if (!window.ShieldconexIFrame) {
+                            form.find("input[name='bluefinLibraryURL']").val("false");
+                        }
                         var shippingFormData = form.serialize();
 
                         $("body").trigger("checkout:serializeShipping", {

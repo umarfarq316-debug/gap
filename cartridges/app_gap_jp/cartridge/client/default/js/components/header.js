@@ -199,29 +199,39 @@ module.exports = function () {
     });
 
     $("body").on("click", ".search-link", function () {
-        $(".header-search-input").focus();
-        $(".header-search-input").select();
+        $(".search-mobile .header-search-input").focus();
+        $(".search-mobile .header-search-input").select();
     });
 
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
+     //  ------ search new improvements ------ //
 
-    //  ------ search new improvements ------ //
-
+    $(".header-desktop-search .header-search-input").on('input', function() {
+        var inputLength = $(this).val().length;
+        if(inputLength === 0) {
+            $(".header-desktop-search .suggestions-wrapper").hide();
+        }
+    });
+   
     // Function to render list items
     function renderList(data) {
         var ul = $('.history-list'); // Get the UL element by ID
         ul.empty(); // Clear any existing items
-
+        var historyUrl = $('#historyUrl').val();
         // Loop through the data and create list items
         $.each(data, function (index, item) {
-            var li = $('<li>').text(item.value); // Create a new list item with the text from the response
+            var li = $('<li>'); // Create a new list item with the text from the response
+            let url = utils.appendParamsToUrl(historyUrl, {
+                q: item.value
+            });
+            var link = $('<a>').attr('href', url).text(item.value);
             var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
             iconRemove.on('click', function () {
                 sendValue(item.value); // Call sendValue function with the text of the selected list item
             });
-            li.append(iconRemove); // Append the icon span to the list item
+            li.append(link).append(iconRemove); 
             ul.append(li); // Append the list item to the UL
         });
     }
@@ -396,6 +406,7 @@ module.exports = function () {
     $(".mobile-menu-search,.plp-sticky-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
         $(".suggestions-wrapper-static").removeClass("d-none");
+        $(".search-mobile .header-search-input").focus();
     });
 
 };

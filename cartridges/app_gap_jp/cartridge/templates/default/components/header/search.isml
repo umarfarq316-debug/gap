@@ -3,7 +3,7 @@
 <isset name="activeBrandID" value="${brandHelper.getActiveBrandId()}" scope="page"/>
 <input type="hidden" class="recentSuggestion" value="${URLUtils.url('SearchServices-GetRecentSearchPhrases')}">
 <input type="hidden" class="deleterecentSuggestion" value="${URLUtils.url('SearchServices-DeleteRecentSearchPhrase')}">
-<div class="site-search d-none d-lg-block">
+<div class="site-search d-none d-lg-block header-desktop-search">
     <form role="search"
         action="${URLUtils.url('Search-Show')}"
         method="get"
