@@ -329,9 +329,10 @@ module.exports = function () {
 
     collapseSubcateg();
 
+    var links;
     if (windowWidth < breakpointSize) {
         // code for mobile menu option retain
-        var links = $(".nav-item.dropdown.main-nav-link a.nav-link.dropdown-toggle");
+        links = $(".nav-item.dropdown.main-nav-link a.nav-link.dropdown-toggle");
         var linkVisited = $(".dropdown-item a");
         var staticLinks = $(".static-links li a");
 
@@ -358,7 +359,7 @@ module.exports = function () {
             var storedLink = localStorage.getItem("selectedLink");
             $(".modal-background").hide();
             // Check if there is a stored link in local storage
-            if (storedLink) {
+            if (storedLink && links) {
                 // Find the link with the stored href attribute and trigger its click event
                 var selectedLink = links.filter('[href="' + storedLink + '"]');
                 selectedLink.trigger("click");
