@@ -32,8 +32,7 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
     var isComingFromPLP = false;
     var cid = req.querystring.cid;
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-
-
+    var params = req.querystring;
     if (cid !== undefined) {
         isComingFromPLP = true;
     }
@@ -65,7 +64,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
                 schemaData: showProductPageHelperResult.schemaData,
                 isComingFromPLP: isComingFromPLP,
                 isGAPBrand:isGAPBrand,
-                cid: cid
+                cid: cid,
+                params: params
             });
         }
     }
@@ -84,9 +84,10 @@ server.append("Show", function (req, res, next) {
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
+    var storeSearchEnable = preferences.getBrandValueFromJson("store_search_enable");
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     viewData.socialIcons = socialPreferences;
-
+    viewData.storeSearchEnable = storeSearchEnable.enable;
     if (viewData.product && viewData.product.variationAttributes) {
         var variationAttributes = viewData.product.variationAttributes;
 

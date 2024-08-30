@@ -6881,6 +6881,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapStoreInventoryApiKey">
+                <display-name xml:lang="x-default">GAP Store Services Api Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapTechSizeRefinementIDsAttributeID">
                 <display-name xml:lang="x-default">Gap size Refinement IDs Attribute ID</display-name>
                 <description xml:lang="x-default">Mention the size refinement attribute ID for refinements where the gap Tech Size ID (e.g 3b07aa86374dd9a3845e8e4fbf88d6e9) information is stored on product level.</description>
@@ -7083,6 +7090,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="store_search_enable">
+                <display-name xml:lang="x-default">Store Search Enable</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="sessionCustomCacheTimeout">
                 <display-name xml:lang="x-default">Session Custom Cache Timeout (minute)</display-name>
                 <description xml:lang="x-default">Timeout to keep an object in session for X minute</description>
@@ -7232,6 +7245,19 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="status_order">
+                <display-name xml:lang="x-default">Status Order</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "IN_STOCK": 1,
+                        "ONLY_A_FEW_LEFT": 2,
+                        "OUT_OF_STOCK": 3
+                    }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="storeDetailsUrl">
                 <display-name xml:lang="x-default">Store Details static Url</display-name>
                 <type>string</type>
@@ -7291,6 +7317,12 @@
                         <value>mi</value>
                     </value-definition>
                 </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeType">
+                <display-name xml:lang="x-default">Store Type</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="tealium_account">
                 <display-name xml:lang="x-default">Tealium Account</display-name>
@@ -8033,6 +8065,9 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
+                <attribute attribute-id="status_order"/>
+                <attribute attribute-id="storeType"/>
+                <attribute attribute-id="store_search_enable"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -8081,6 +8116,7 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
+                <attribute attribute-id="gapStoreInventoryApiKey"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
@@ -8470,6 +8506,22 @@
             <attribute-definition attribute-id="storeEvents"/>
             <attribute-definition attribute-id="storeHours"/>
             <attribute-definition attribute-id="storeLocatorEnabled"/>
+             <attribute-definition attribute-id="prefecture">
+                <display-name xml:lang="x-default">Prefecture/District</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="region">
+                <display-name xml:lang="x-default">Region</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
             <attribute-definition attribute-id="brand">
@@ -8499,6 +8551,28 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="prefecture">
+                <display-name xml:lang="x-default">Prefecture/District</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="prefectureEnable">
+                <display-name xml:lang="x-default">Prefecture Enable</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="region">
+                <display-name xml:lang="x-default">Region</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="store-specialty">
                 <display-name xml:lang="x-default">store-specialty</display-name>
                 <description xml:lang="x-default">store-specialty</description>
@@ -8506,6 +8580,14 @@
                 <localizable-flag>true</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeDisplayOrder">
+                <display-name xml:lang="x-default">Store Display Order</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="storeInformation">
                 <display-name xml:lang="x-default">storeInformation</display-name>
@@ -8586,6 +8668,10 @@
                 <attribute attribute-id="countryCodeValue"/>
                 <attribute attribute-id="inventoryListId"/>
                 <attribute attribute-id="storeInformation"/>
+                <attribute attribute-id="prefecture"/>
+                <attribute attribute-id="region"/>
+                <attribute attribute-id="prefectureEnable"/>
+                <attribute attribute-id="storeDisplayOrder"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
