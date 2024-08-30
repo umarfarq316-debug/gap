@@ -50,9 +50,11 @@
             <isset name="comingSoonStartDate" value="${cartHelper.isComingSoonStartDate(product.productID)}" scope="page" />
             <isset name="catCustomAttr" value="${pdict.tzaAttributes ? pdict.tzaAttributes.showOOSProduct : false}" scope="page" />
             <isset name="Orderable" value="${product.productSearchHit.representedProducts[0].availabilityModel.orderable}" scope="page" />
-            <isif condition="${comingSoonStartDate}">
-            <iselse/>
+            <isif condition="${!empty(comingSoonStartDate)}">
+            <iselseif condition="${!empty(catComingSoonStartDate)}">
                 <isset name="comingSoonStartDate" value="${catComingSoonStartDate}" scope="page" />
+            <iselse>
+                <isset name="comingSoonStartDate" value="${false}" scope="page" />
             </isif>
             <iscomment> For Future Products other categories we will skip the product display </iscomment>
             <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
