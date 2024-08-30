@@ -20,12 +20,12 @@ function getModalHtmlElement() {
         <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" data-dismiss="modal">
         </button>
     </div>
-    <div class="modal-body pb-0">
-          <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail pb-3"  >
-                 <div class="row g-3">
+    <div class="modal-body">
+          <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail">
+                 <div class="row details-row">
                      <!-- Product Images Carousel -->
                      <div class="col-md-7">
-                         <div class="row prod-imgs-section g-2">
+                         <div class="row prod-imgs-section g-0">
                                <div class="col-12 col-md-9 order-md-2 gap-carousel"></div>
                                <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap"></div>
                         </div>
