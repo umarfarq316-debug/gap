@@ -489,9 +489,12 @@ function handleVariantResponse(response, $productContainer) {
  * @param {UpdatedQuantity[]} quantities -
  * @param {jQuery} $productContainer - DOM container for a given product
  */
-function updateQuantities(maxLimit, quantities, $productContainer) {
+function updateQuantities(maxLimit, quantities, $productContainer, shopTheLook) {
     if ($productContainer.parent(".bonus-product-item").length <= 0) {
         var optionsHtml = quantities.map(function (quantity) {
+            if (shopTheLook) {
+                quantity.url = quantity.url+"&shopTheLook=true";
+            }
             if(quantity.value <= maxLimit) {
                 var selected = quantity.selected ? " selected " : "";
                 return "<option value=\"" + quantity.value + "\"  data-url=\"" + quantity.url + "\"" +
@@ -559,7 +562,11 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             success: function (data) {
                 handleVariantResponse(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
-                updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer);
+                if (data.shopTheLook) {
+                    updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, data.shopTheLook);
+                } else {
+                    updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, '');
+                } 
                 var colorDetails = data.product.selectedColor.displayValue + ' (' + data.product.selectedColor.displayColorCode +')';
                 updateColorSwatches(colorDetails, $productContainer);
                 var quickViewColorDetails = data.product.selectedColor.displayValue;
