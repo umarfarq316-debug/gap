@@ -195,6 +195,59 @@
                 "timeout-in-seconds": 14400
             },
             {
+                "@type-id": "custom.AssignFutureProductsToCategories",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Read Categories IDs and prepare Future Products to become Active",
+                "module": "app_gap_jp/cartridge/scripts/jobs/AssignFutureProductsToCategories.js",
+                "function": "execute",
+                "transactional": "false",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "CategoryID",
+                           "description": "Catagory ID, which is going Activate Future Products",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "OutputFolder",
+                            "description": "Output folder with files (from IMPEX, with a / at the beginning, and a / at the end)",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "OutputFileName",
+                            "description": "Merge File Name eg: UnAssigned_Products_From_Categories",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "true"
+                        },
+                        {
+                            "@name": "DisableStep",
+                            "description": "Disable Step",
+                            "@type": "boolean",
+                            "@required": "false",
+                            "@trim": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR"
+                        },
+                        {
+                            "@code": "OK"
+                        }
+                    ]
+                },
+                "timeout-in-seconds": 14400
+            },
+            {
                 "@type-id": "custom.GenerateCustomSiteMap",
                 "description": "Custom SiteMap",
                 "@supports-site-context": "true",

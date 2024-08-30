@@ -1298,4 +1298,15 @@
     @include media-breakpoint-up(md) {
         margin-left: -20px;
     }
+
+.comingSoon-plp {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    text-align: center;
+ 
+    @include media-breakpoint-down(sm) {
+        font-size: 12px;
+	}
 }
