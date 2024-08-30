@@ -32,9 +32,10 @@ function getModalHtmlElement() {
                  </div>
                  <div class="col-md-5 product-details-block"></div>
           </div>
+          <div class="mlink-code d-none"> </div>
     </div>
     </div>
-   </div>
+   </div> 
     </div>`
     $("#maincontent").append(htmlString);
 }
@@ -57,7 +58,7 @@ function parseHtml(html) {
     var body = $html.find('.product-detail');
     var productDetails =  $html.find('.full-product-details');
     var thunmbnailImages =  $html.find('.shoplook-thumbnail-slider');
-    var mainImage =  $html.find('.shoplook-mainslider');
+    var mainImage =  $html.find('.pdp-main-carousel');
     return { body: body, productDetails: productDetails,thunmbnailImages:thunmbnailImages,mainImage:mainImage };
 }
 
@@ -86,6 +87,19 @@ function fillModalElement(selectedValueUrl, dataIDs) {
             if($("#shopLookModal .thumbnail-slider-wrap .carousel-item").length < 1) {
                 $(".gap-carousel").addClass("col-md-12 one-style").removeClass("col-md-9");
             }
+            var mlinkCode = $("#shopLookModal .mlink-code").text();
+            var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
+            var mlinkParam = 'mlink=' + mlinkCode; // The mlink parameter you want to add
+
+            // Check if the URL already has query parameters
+            if (originalUrl.indexOf('?') === -1) {
+                // No query parameters, so add the mlink parameter
+                originalUrl += '?' + mlinkParam;
+            } else {
+                // Query parameters exist, so append the mlink parameter
+                originalUrl += '&' + mlinkParam;
+            }
+            $("#shopLookModal .view-fullDetails-link").attr('href', originalUrl);
             $.spinner().stop();
         },
         error: function () {
@@ -155,6 +169,9 @@ module.exports = {
             fillModalElement(selectedValueUrl, dataIDs);
             isThumbnailUpdated =false;
             $(".swatches-group-items .swatches__color .selected").trigger("click");
+            var mlinkCode = $(this).data('mlink');
+            $("#shopLookModal .mlink-code").text(mlinkCode);
+            
         });
         $('body').on('click', '.add-to-cart', function () {
              // $('body').addClass('removeFstModal');
@@ -179,6 +196,14 @@ module.exports = {
             }
             if (oneSize.find(".attribute button.selectable").length == 1) {
                 oneSize.find(".attribute button.selectable").trigger("click");
+            }
+
+            var slider = $(".shoplook-thumbnail-slider");
+            var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
+            if (arrowsVisible) {
+                slider.addClass("arrows-visible");
+            } else {
+                slider.removeClass("arrows-visible");
             }
         });
     },
