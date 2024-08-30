@@ -127,20 +127,18 @@
                                     <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
                                     <isinclude template="product/components/addToCartProduct" />
                                 </div>
-                                <isif condition="${storeSearchEnable}">
-                                <div class="outofstockinside my-2 px-0">
-                                    <div class="outofstockinsidetotal text-center">
-                                        <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}"/>
-                                        <div class="store-inventory"
-                                            data-pid="${product.id}"
-                                            >
-                                            <isif condition="${pdict.storeSearchEnable}">
+                                <isif condition="${pdict.storeSearchEnable}">
+                                    <div class="outofstockinside my-2 px-0">
+                                        <div class="outofstockinsidetotal text-center">
+                                            <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}"/>
+                                            <div class="store-inventory"
+                                                data-pid="${product.id}"
+                                                >
                                                 <a href="${storeInventoryPageUrl}" class="btn btn-primary btn-block">
-                                                ${Resource.msg('search.store.inventory', 'storeInventory', null)}</a>                                            
-                                            </isif>                            
+                                                ${Resource.msg('search.store.inventory', 'storeInventory', null)}</a>                                                                      
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
                                 </isif>
                                 <isif condition="${!brandHelper.isGAPBrand()}">
                                     <div class="row">
@@ -328,17 +326,17 @@
                                     </div>
                                 </div>
                                 <isif condition="${pdict.storeSearchEnable}">
-                                <div class="outofstockinside my-2 px-0">
-                                    <div class="outofstockinsidetotal text-center">
-                                        <img src="${URLUtils.staticURL('/images/Store-Outline.svg')}"/>
-                                        <div class="store-inventory"
-                                            data-pid="${product.id}"
-                                            >
-                                            <a href="${storeInventoryPageUrl}" class="btn btn-primary btn-block">
+                                    <div class="outofstockinside my-2 px-0">
+                                        <div class="outofstockinsidetotal text-center">
+                                            <img src="${URLUtils.staticURL('/images/Store-Outline.svg')}"/>
+                                            <div class="store-inventory"
+                                                data-pid="${product.id}"
+                                                >
+                                                <a href="${storeInventoryPageUrl}" class="btn btn-primary btn-block">
                                                 ${Resource.msg('search.store.inventory', 'storeInventory', null)}                                            </a>
-                                        </div> 
-                                                                           </div>
-                                </div>
+                                            </div> 
+                                        </div>
+                                    </div>
                                </isif>
                             
                                 <isif condition="${!brandHelper.isGAPBrand()}">
