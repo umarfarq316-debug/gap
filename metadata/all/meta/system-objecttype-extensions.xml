@@ -8506,22 +8506,6 @@
             <attribute-definition attribute-id="storeEvents"/>
             <attribute-definition attribute-id="storeHours"/>
             <attribute-definition attribute-id="storeLocatorEnabled"/>
-             <attribute-definition attribute-id="prefecture">
-                <display-name xml:lang="x-default">Prefecture/District</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="region">
-                <display-name xml:lang="x-default">Region</display-name>
-                <type>string</type>
-                <localizable-flag>false</localizable-flag>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
             <attribute-definition attribute-id="brand">
