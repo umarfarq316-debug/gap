@@ -83,6 +83,11 @@
             data-keyboard="true"
             data-interval="false"
             data-number-of-slides="<isprint value="${pdict.limit-1}" formatter="#" />"
+            data-displaycontrolsxs="${pdict.displayControls.xs ? pdict.displayControls.xs : false}"
+            data-displaycontrolssm="${pdict.displayControls.sm ? pdict.displayControls.sm : false}"
+            data-displayIndicatorsxs="${pdict.displayIndicators.xs ? pdict.displayIndicators.xs : false}"
+            data-displayIndicatorssm="${pdict.displayIndicators.sm ? pdict.displayIndicators.sm :false}"
+            data-displayIndicatorsmd="${pdict.displayIndicators.md ? pdict.displayIndicators.md : false}"
             data-sm="${pdict.slidesToDisplay.sm}"
             data-xs="${pdict.slidesToDisplay.xs}"
             data-md="${pdict.slidesToDisplay.md}"
@@ -106,23 +111,7 @@
             data-category-id="${pdict.categoryId}"
             data-brand="${pdict.brand}">
 
-            <div class="carousel-inner"></div>
-
-            <ol class="pd-carousel-indicators"></ol>
-
-            <ol class="hidden-indicators-template">
-                <li class="active"></li>
-            </ol>
-
-            <a class="carousel-control-prev" href="${"#" + pdict.id}" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Previous</span>
-            </a>
-
-            <a class="carousel-control-next" href="${"#" + pdict.id}" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Next</span>
-            </a>
+            <div class="carousel-inner sliderpd"></div>
 
         </div>
     </div>

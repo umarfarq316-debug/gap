@@ -56,6 +56,10 @@ module.exports.render = function (context, modelIn) {
         sm: context.content.smCarouselIndicators ? 'indicators-sm' : '',
         md: context.content.mdCarouselIndicators ? 'indicators-md' : ''
     };
+    model.displayIndicators = {
+        xs: context.content.xsCarouselControls ? 'controls-xs' : false,
+        sm: context.content.smCarouselControls ? 'controls-sm' : false
+    };
     
     model.brand = BrandHelper.getActiveBrandId();
     model = carouselBuilder.init(model, context);
