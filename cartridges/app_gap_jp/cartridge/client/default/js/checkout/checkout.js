@@ -693,7 +693,12 @@ var address = require("../components/address");
                                         option.attr("data-country-code", address.country);
                                         option.attr("data-phone", address.phone);
                                         option.attr("data-address1", address.a1);
-                                        option.attr("data-address2", address.a2);
+                                        if ("a2" in address) {
+                                            option.attr("data-address2", address.a2);
+                                        }
+                                        else {
+                                            option.attr("data-address2", "");
+                                        }
                                         option.attr("data-postal-code", address.zip);
                                         if (address.default) {
                                             option.prop("selected", "selected");
