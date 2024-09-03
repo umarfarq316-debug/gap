@@ -11,7 +11,7 @@
                 disabled>
                 <option value="${Resource.msg('store.region','storeInventory', null)}" selected="selected" disabled="disabled"></option>
                 <isloop items=${pdict.uniqueRegionsArray} var="region">
-                    <option id="${region.regionName}" class="${region.check ? '' : 'getstores' }" value="${region.check ? (URLUtils.url('StoreInventorySearch-UpdatePrefecture', 'region', region.regionName)) : (URLUtils.url('StoreInventorySearch-GetStores', 'region', region.regionName))}" <isif condition="${region.regionName.selected}">selected</isif>>${region.regionName}</option> 
+                    <option id="${region.regionName}" class="${region.check ? '' : 'getStoreList' }" value="${region.check ? (URLUtils.url('StoreInventorySearch-UpdatePrefecture', 'region', region.regionName)) : (URLUtils.url('StoreInventorySearch-GetStores', 'region', region.regionName))}" <isif condition="${region.regionName.selected}">selected</isif>>${region.regionName}</option>
                 </isloop>
             </select>
             <label class="form-control-label form-con-store" for="shippingState${lineItem ? lineItem.UUID : 'default'}">

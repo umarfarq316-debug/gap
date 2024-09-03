@@ -596,16 +596,29 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 if (prodIdInput) {
                     prodIdInput.value = newProductId;
                 }
-                var optionGetStore = $(".getstores").attr("value");
-                if (optionGetStore) {
-                    if (optionGetStore.includes("productId")) {
-                        optionGetStore = optionGetStore.substr(0, optionGetStore.indexOf("&productId=")) + "&productId=" + $(".prodId").val();
-                    } else {    
-                        optionGetStore = optionGetStore + "&productId=" + $(".prodId").val();
-                    }            
-                    $(".getstores").attr("value", optionGetStore);
-                }               
-             
+                // Loop through each region's option and update the value accordingly
+                $(".getStoreList").each(function () {
+                    var $option = $(this);
+
+                    // Get the base store value specific to the current region
+                    var optionGetStore = $option.attr("value");
+
+                    // Check if the base store value exists
+                    if (optionGetStore) {
+                        var updatedValue;
+
+                        // Check if productId is already included in the URL
+                        if (optionGetStore.includes("productId")) {
+                            updatedValue = optionGetStore.substr(0, optionGetStore.indexOf("&productId=")) + "&productId=" + $(".prodId").val();
+                        } else {
+                            updatedValue = optionGetStore + "&productId=" + $(".prodId").val();
+                        }
+
+                        // Set the updated value for the current option element
+                        $option.attr("value", updatedValue);
+                    }
+                });
+
                 var selectedSize = $("#maincontent .size-block").find("button.selected").length;
                 var selectedLength = $("#maincontent .size2-block").find("button.selected").length;
                 var errorMessages = false;

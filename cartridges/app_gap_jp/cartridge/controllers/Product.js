@@ -87,7 +87,7 @@ server.append("Show", function (req, res, next) {
     var storeSearchEnable = preferences.getBrandValueFromJson("store_search_enable");
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     viewData.socialIcons = socialPreferences;
-    viewData.storeSearchEnable = storeSearchEnable.enable;
+    viewData.storeSearchEnable = storeSearchEnable ? storeSearchEnable.enable : "" ;
     if (viewData.product && viewData.product.variationAttributes) {
         var variationAttributes = viewData.product.variationAttributes;
 
