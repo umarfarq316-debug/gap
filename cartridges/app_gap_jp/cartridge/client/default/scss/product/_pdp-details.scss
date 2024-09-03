@@ -517,6 +517,10 @@
         .form-select:disabled {
             background-color: #F5F6F8 !important;
         }
+        .form-select:disabled+label { 
+            top: 1.2rem !important;
+            background-color: transparent !important;
+        }
         .store-address {
             margin-bottom: 18px;
             margin-top: 5px;
@@ -553,6 +557,9 @@
             display: inline-block;
             vertical-align: top;
         }   
+        @include media-breakpoint-down(md) {
+            position: static;
+        }
     }
 
     height: fit-content;
