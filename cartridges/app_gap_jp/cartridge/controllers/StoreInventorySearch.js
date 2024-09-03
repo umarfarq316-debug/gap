@@ -4,13 +4,13 @@ var server = require("server");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var brandHelper = require("*/cartridge/scripts/helpers/brand");
 var Resource = require("dw/web/Resource");
+var SystemObjectMgr = require("dw/object/SystemObjectMgr");
 
 server.get("Show", consentTracking.consent, function (req, res, next) {
     var ProductFactory = require("*/cartridge/scripts/store/storeProduct");
     var variationUtils = require("*/cartridge/scripts/product/variationUtils");
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var storeForm = server.forms.getForm("storeSearch");
-    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var brandCondition = brandHelper.isGAPBrand() ? "custom.brand='Gap'" : "custom.brand='br'";
     var storeList = SystemObjectMgr.querySystemObjects("Store", brandCondition, null, null);
@@ -101,7 +101,6 @@ server.get("Variation", function (req, res, next) {
 });
 
 server.get("UpdatePrefecture", function (req, res, next) {
-    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
     var params = req.querystring.region;
     var query = "custom.region={0}";
     var storeList = SystemObjectMgr.querySystemObjects("Store", query, null, params);
@@ -119,15 +118,21 @@ server.get("UpdatePrefecture", function (req, res, next) {
 });
 
 server.get("GetStores", function (req, res, next) {
-    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
     var storeAPI = require("*/cartridge/scripts/api/storeInventoryAPI");
     var storeInventory = require("*/cartridge/scripts/helpers/storeInventory");
     var Logger = require("dw/system/Logger").getLogger("StoreInventory");
     var params = req.querystring;
     var productId = req.querystring.productId;
     var brand  =  brandHelper.isGAPBrand() ? "GAP" : "BR"; 
-    var query = params.region && params.district ? "custom.region={0} AND custom.prefecture={1}" : "custom.region={0}";
-    var storeList = SystemObjectMgr.querySystemObjects("Store", query, null, params.region, params.district);
+    // Construct the query based on the presence of region and district
+    var query = params.region && params.district 
+        ? "custom.region='" + params.region + "' AND custom.prefecture='" + params.district + "'" 
+        : "custom.region='" + params.region + "'";
+
+    // Add the brand condition
+    query += " AND " + (brandHelper.isGAPBrand() ? "custom.brand='Gap'" : "custom.brand='br'");
+    
+    var storeList = SystemObjectMgr.querySystemObjects("Store", query, null);
     var storesId = [];
     var responseBody;
     while (storeList.hasNext()) {
