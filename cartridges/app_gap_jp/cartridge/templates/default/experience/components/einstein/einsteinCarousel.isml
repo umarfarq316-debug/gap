@@ -18,7 +18,7 @@
         displayRatings-${pdict.hideRatings}
         experience-einstein-carouselCategory experience-einstein-carouselProduct einstein-carousel-category
         <isif condition="${pdict.bgImage !== null}"> einstein-carousel-relative</isif>"
-        <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor.value}"</isif>
+        <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor ? pdict.bgColor.value : ''}"</isif>
         >
         <div class="position-relative">
             <isif condition="${pdict.textHeadline}">
@@ -31,6 +31,7 @@
                             color: ${pdict.textFontColor}; 
                             font-size: ${pdict.textFontSize}; 
                             font-weight: ${pdict.textFontWeight};
+                            line-height: ${pdict.lineHeight};
                             text-align: ${pdict.textAlign};
                             display: block;
                             z-index: 9;
@@ -39,7 +40,7 @@
                         <isif condition="${pdict.ctaControl === true}">
                             <isif condition="${pdict.ctaText && pdict.ctaLink && pdict.bgImage}">
                                 <div class="explore-btn text-right headerAlign ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
-                                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink ? pdict.ctaLink : ""}${pdict.mlink ? (pdict.ctaLink && pdict.ctaLink.indexOf('?') != -1 ? '&' : '?') + 'mlink=' + pdict.mlink : ''}" style="border-color:${pdict.ctaBorderColor ? pdict.ctaBorderColor : ''};color:${pdict.ctaFontColor ? pdict.ctaFontColor : ''};background-color:${pdict.ctaBackgroundColor ? pdict.ctaBackgroundColor : ''};">
                                         <isprint value="${pdict.ctaText}" encoding="on" />
                                     </a>
                                 </div>
@@ -66,7 +67,7 @@
         <isif condition="${pdict.ctaControl === true}">
             <isif condition="${pdict.ctaText && pdict.ctaLink && !pdict.bgImage}">
                 <div class="explore-btn text-right ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
-                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
+                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink ? pdict.ctaLink : ""}${pdict.mlink ? (pdict.ctaLink && pdict.ctaLink.indexOf('?') != -1 ? '&' : '?') + 'mlink=' + pdict.mlink : ''}" style="border-color:${pdict.ctaBorderColor ? pdict.ctaBorderColor : ''};color:${pdict.ctaFontColor ? pdict.ctaFontColor : ''};background-color:${pdict.ctaBackgroundColor ? pdict.ctaBackgroundColor : ''};">
                         <isprint value="${pdict.ctaText}" encoding="on" />
                     </a>
                 </div>
