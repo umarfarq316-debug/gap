@@ -586,7 +586,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 updateOptions(data.product.optionsHtml, $productContainer);
                 if (data.shopTheLook) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, data.shopTheLook);
-                } else {
+                } else if (data.pdpQuantity) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, '');
                 }
                 var colorCode = data.product.selectedColor.displayColorCode;
