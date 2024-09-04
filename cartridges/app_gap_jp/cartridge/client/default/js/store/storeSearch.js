@@ -54,7 +54,7 @@ function updatePrefecture() {
                     if ($("#district").length > 0) {
                         $("#district").prop('disabled', true);
                     }
-                    const inStockStores = Object.values(data).filter(store => store.status === 'In_STOCK'); 
+                    const inStockStores = Object.values(data).filter(store => store.status === 'IN_STOCK'); 
                     if (inStockStores.length === 0) {
                         $('.no-store-msg').text('全店舗ありませんでした。');
                         $('.no-store-msg').show();
@@ -81,7 +81,7 @@ function generateStoreHtml(store) {
             statusText = '在庫残りわずか';
             statusClass = 'low-stock'
             break;
-        case 'In_STOCK':
+        case 'IN_STOCK':
             statusText = '在庫あり';
             statusClass = 'in-stock'
             break;
@@ -160,7 +160,7 @@ function getStores() {
                     $(".store-time").hide();
                     $(".no-store-msg").show()
                 } else {         
-                    const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'In_STOCK');              
+                    const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'IN_STOCK');              
                     $(".store-time").show();
                     $('#store-checkbox').prop('checked', true);
                     var storesHtml = renderStores(storeInventoryList);
