@@ -41,6 +41,7 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.readyToOrder(product, options.variationModel);
     decorators.online(product, apiProduct);
     decorators.raw(product, apiProduct);
+    decorators.flags(product, apiProduct);
 
     return product;
 };
