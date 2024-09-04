@@ -611,6 +611,22 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                         $("button.add-to-cart").text("サイズを選択");
                     }
                 }    
+
+                if($("#shopLookModal").length > 0) {
+                    var mlinkCode = $("#shopLookModal .mlink-code").text();
+                    var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
+                    var mlinkParam = 'mlink=' + mlinkCode; // The mlink parameter you want to add
+
+                    // Check if the URL already has query parameters
+                    if (originalUrl.indexOf('?') === -1) {
+                        // No query parameters, so add the mlink parameter
+                        originalUrl += '?' + mlinkParam;
+                    } else {
+                        // Query parameters exist, so append the mlink parameter
+                        originalUrl += '&' + mlinkParam;
+                    }
+                    $("#shopLookModal .view-fullDetails-link").attr('href', originalUrl);
+                }
                 
             },
             error: function () {
