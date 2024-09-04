@@ -465,7 +465,7 @@ base.search = function (req, res) {
     return result;
 };
 
-base.getFilteredSuggestions = function (popularSuggestions, searchTerms, regex) {
+base.getFilteredSuggestions = function (popularSuggestions, regex) {
     var filteredPopularSuggestions = [];
     filteredPopularSuggestions.available = true;
     for (var i = 0; i < popularSuggestions.phrases.length; i++) {

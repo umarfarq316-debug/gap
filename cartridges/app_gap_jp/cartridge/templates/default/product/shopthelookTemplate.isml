@@ -10,11 +10,11 @@
     <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
     <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-    <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail pb-3" data-pid="${product.id}">
-        <div class="row g-3">
+    <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail" data-pid="${product.id}">
+        <div class="row details-row">
             <!-- Product Images Carousel -->
             <div class="col-md-7">
-                <div class="row prod-imgs-section g-2">
+                <div class="row prod-imgs-section g-0">
                     <div class="col-12  ${pdict.mainImage.length > 1 ? ' col-md-9' : 'col-md-12'}  order-md-2 gap-carousel">
                         <div class="shoplook-mainslider carousel-inner pdp-main-carousel js-carousel-init">
                             <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
@@ -95,7 +95,6 @@
                                     <div class="availability-qty">
                                         <div class="qty-message-container">
                                             <div class="simple-quantity form-group">
-                                                <isinclude template="product/components/quantity" />
                                             </div>
                                         </div>
 
@@ -113,6 +112,7 @@
                                                 <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
 
                                                 <div class="add-to-cart-wrap">
+                                                    <isinclude template="product/components/quantity" />
                                                     <button class="add-to-cart btn btn-primary shoplook-add-to-cart mx-0 mx-ms-2 "
                                                         data-pid="${pdict.product.id}">
                                                         <i class="fa fa-shopping-bag"></i>
@@ -128,14 +128,14 @@
                                     </div>
                                 </div>
                                 <div class="qty_error_msg"></div>
-                                <div class="view-prod-details text-center my-1 py-2 px-0">
+                                <div class="view-prod-details text-center">
                                     <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
                                 </div>
                             </div>
                         </div>
                     </div>
         </div>
-
+        <div class="mlink-code d-none"> </div>
         <isset name="product" value="${productCopy}" scope="page"/>
     </div>
 

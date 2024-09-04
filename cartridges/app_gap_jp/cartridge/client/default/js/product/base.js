@@ -478,6 +478,9 @@ function handleVariantResponse(response, $productContainer) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
         }
     }
+    if (response.productUrl) {
+        $(".view-fullDetails-link").attr("href", response.productUrl);
+    }
 }
 
 /**
@@ -494,9 +497,12 @@ function handleVariantResponse(response, $productContainer) {
  * @param {UpdatedQuantity[]} quantities -
  * @param {jQuery} $productContainer - DOM container for a given product
  */
-function updateQuantities(maxLimit, quantities, $productContainer) {
+function updateQuantities(maxLimit, quantities, $productContainer, shopTheLook) {
     if ($productContainer.parent(".bonus-product-item").length <= 0) {
         var optionsHtml = quantities.map(function (quantity) {
+            if (shopTheLook) {
+                quantity.url = quantity.url+"&shopTheLook=true";
+            }
             if(quantity.value <= maxLimit) {
                 var selected = quantity.selected ? " selected " : "";
                 return "<option value=\"" + quantity.value + "\"  data-url=\"" + quantity.url + "\"" +
@@ -578,9 +584,11 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 handleVariantResponse(data, $productContainer);
                 updateCTAForComingSoonPDP(data, $productContainer);
                 updateOptions(data.product.optionsHtml, $productContainer);
-                if (data.pdpQuantity) {
-                    updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer);
-                } 
+                if (data.shopTheLook) {
+                    updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, data.shopTheLook);
+                } else {
+                    updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, '');
+                }
                 var colorCode = data.product.selectedColor.displayColorCode;
                 var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
                 var colorDetails = data.product.selectedColor.displayValue + " (" + showColorCode +")";
@@ -1138,7 +1146,7 @@ module.exports = {
                                 }
                                 
                                 if($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
-                                    $(".product-details-block button.add-to-cart").text("カートに追加しました");
+                                    $(".product-details-block button.add-to-cart").text("カートに追加しました").addClass("added-to-cart");
                                 } else {
                                     $(".add-to-cart-modal").trigger("click");
                                 $(".add-to-cart-modal-container").appendTo("body");
