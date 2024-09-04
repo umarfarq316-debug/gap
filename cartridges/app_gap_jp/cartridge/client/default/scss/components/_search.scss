@@ -1162,8 +1162,6 @@
 
 .shop-Look-Modal-dialog {
     max-width: 56.25em;
-
-    
 }
 
 #shopLookModal {
@@ -1400,4 +1398,48 @@
             padding-right: 10px;
         }
     }
+}
+
+.outofstockinsidetotal {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.28px;
+    font-family: $font-helvetica-neue;
+    display: flex;
+    justify-content: center;
+}
+
+.inventorynamestore {
+    color: var(--Text-Black-100, #2B2B2B);
+    font-family: $font-helvetica-neue;
+    font-size: 23px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 40px;
+    margin-bottom: 16px;
+
+    @include media-breakpoint-up(md) {
+        margin-left: -20px;
+        font-size: 32px;
+    }
+}
+
+.inventorybreadcrumbs {
+    @include media-breakpoint-up(md) {
+        margin-left: -20px;
+    }
+}
+
+.comingSoon-plp {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    text-align: center;
+ 
+    @include media-breakpoint-down(sm) {
+        font-size: 12px;
+	}
 }
