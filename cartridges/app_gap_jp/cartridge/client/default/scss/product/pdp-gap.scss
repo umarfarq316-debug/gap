@@ -206,6 +206,8 @@
 }
 
 .pdp-decision-box {
+    padding-bottom: 16px;
+
     .tablinks {
         font-weight: 400 !important;
         line-height: 24px;
@@ -218,8 +220,12 @@
     }
 
     .collapse.show {
-        margin: 8px 0 0 0 !important;
+        margin: 32px 0 32px 0 !important;
         box-shadow: none !important;
+
+        @include media-breakpoint-down(sm) {
+            margin: 32px 0 0 0 !important;
+        }
     }
 
     .tablinks.mobile-collapsible[aria-expanded=false] {
@@ -246,9 +252,9 @@
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 0px !important;
+            padding-bottom: 4px !important;
             margin: 0 !important;
-            padding-top: 0;
+            padding-top: 4px;
         }
     }
 
@@ -264,9 +270,9 @@
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 0px !important;
+            padding-bottom: 4px !important;
             margin: 0 !important;
-            padding-top: 0;
+            padding-top: 4px;
         }
     }
 
@@ -282,9 +288,9 @@
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 0px !important;
+            padding-bottom: 4px !important;
             margin: 0 !important;
-            padding-top: 0;
+            padding-top: 4px;
         }
     }
 }
