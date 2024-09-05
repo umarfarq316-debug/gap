@@ -36,7 +36,7 @@
     <div class="search-results" role="listbox" id="search-results">
         <div class="prod-results">
             <ul class="items">
-                <li class="item"  id="phrase-1-${listindex.index}" role="option">
+                <li class="item"  id="phrase-1-0" role="option">
                     <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', pdict.searchTerms)}">
                         <b><isprint value="${pdict.searchTerms}" /></b>
                     </a>
@@ -58,10 +58,10 @@
         </div>
 
         <iscomment> category  suggestion </iscomment>
-        <iscomment> <div class="category-results">
+        <div class="category-results">
             <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
                 <div class="category-header">
-                        ${Resource.msg('label.suggest.categories', 'search', null)}
+                    ${Resource.msg('label.suggest.categories', 'search', null)}
                 </div>
                 <ul class="items list">
                     <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex" begin="0" end="2">
@@ -80,8 +80,8 @@
                     </isloop>
                 </ul>
             </isif>
-        </div> </iscomment>
-     </div>
+        </div>
+    </div>
 </div>
 
 
