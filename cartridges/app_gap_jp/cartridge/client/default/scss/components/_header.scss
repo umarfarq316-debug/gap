@@ -331,16 +331,6 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     overflow: scroll;
 }
 
-.headerAlign {
-    @include media-breakpoint-down(sm) {
-          display: block !important;
-          position: absolute;
-          bottom: 50px;
-          z-index: 2000;
-          right: 0px;
-    }
-}
-
 h3.carousel-title.carouselHeader > span {
     @include media-breakpoint-down (sm) {
         font-size: 19px !important;
