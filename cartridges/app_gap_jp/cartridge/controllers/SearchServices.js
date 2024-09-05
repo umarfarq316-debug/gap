@@ -50,7 +50,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, searchTerms);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
-        if (productSuggestions.available || categorySuggestions.available || popularSuggestions.available) {
+        if (productSuggestions.available || (!empty(categorySuggestions) && categorySuggestions.available) || popularSuggestions.available) {
 
             const regex = new RegExp(`(${searchTerms.toLowerCase()})`, 'gi');
             categorySuggestions.categories.forEach(category => {
