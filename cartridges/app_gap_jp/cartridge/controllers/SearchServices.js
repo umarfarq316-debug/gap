@@ -26,11 +26,11 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var SuggestModel = require("dw/suggest/SuggestModel");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
-    var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
+    //var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
     var SearchPhraseSuggestions = require('*/cartridge/models/search/suggestions/searchPhrase');
     var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     var productSuggestions;
-    var categorySuggestions;
+    //var categorySuggestions;
     var searchTerms = req.querystring.q;
     var suggestions;
     var popularSuggestions;
@@ -50,7 +50,7 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, searchTerms);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
-        if (productSuggestions.available || categorySuggestions.available || popularSuggestions.available) {
+        if (productSuggestions.available || popularSuggestions.available) {
 
             const regex = new RegExp(`(${searchTerms.toLowerCase()})`, 'gi');
             // categorySuggestions.categories.forEach(category => {
