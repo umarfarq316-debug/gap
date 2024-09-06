@@ -539,7 +539,9 @@
                 }
             }
         }
-
+        .store-phone {
+            margin-bottom: 18px;
+        }
         .stores-container .store, .store-time {
             display: none;
         }
@@ -681,6 +683,13 @@
                 vertical-align: middle;
             }
         }
+    }
+    .variation-attribute-label::after {
+        content: "";
+    }
+    .please-select {
+        font-weight: 600;
+        font-size: 14px;
     }
 }
 

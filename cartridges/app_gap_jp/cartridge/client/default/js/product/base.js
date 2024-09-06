@@ -980,6 +980,7 @@ module.exports = {
             $(".qty_error_msg").addClass("d-none"); 
             if ($("#regionSelect").length > 0) {
                 $("#regionSelect").removeAttr("disabled");
+                $(".please-select").hide();
             }  
         });
         
