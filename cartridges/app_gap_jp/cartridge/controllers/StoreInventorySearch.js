@@ -17,6 +17,11 @@ server.get("Show", consentTracking.consent, function (req, res, next) {
     var uniqueRegions = new Set();
     var regionNamesSet = new Set();
     var storeInventoryCarouselObj = productHelper.getCarouselObject(req);
+    var isComingFromPDP = false;
+    var cgid = req.querystring.cid;
+    if (cgid !== undefined) {
+        isComingFromPDP = true;
+    }
 
     while (storeList.hasNext()) {
         var store = storeList.next();
@@ -55,7 +60,9 @@ server.get("Show", consentTracking.consent, function (req, res, next) {
         storeForm: storeForm,
         breadcrumbs: showProductPageHelperResult.breadcrumbs,
         uniqueRegionsArray: uniqueRegionsArray,
-        carouselObjects: storeInventoryCarouselObj
+        carouselObjects: storeInventoryCarouselObj,
+        isComingFromPDP: isComingFromPDP,
+        cgid: cgid
 
     });
     next();
