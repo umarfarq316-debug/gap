@@ -235,6 +235,16 @@ function updateJapanTime() {
 }
 updateJapanTime();
 
+$('.store-search-field .custom-select').on('change', function() {
+    var selectedValue = $(this).val();
+     
+    if (selectedValue !== null) {
+        $(this).closest('.form-group').addClass('moveup-label'); // Move label up
+    } else {
+        $(this).closest('.form-group').removeClass('moveup-label'); // Reset label position
+    }
+});
+
 module.exports = {
     updatePrefecture: updatePrefecture,
     getStores: getStores,
