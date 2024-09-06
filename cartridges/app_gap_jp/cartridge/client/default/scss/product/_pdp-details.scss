@@ -517,10 +517,17 @@
         .form-select:disabled {
             background-color: #F5F6F8 !important;
         }
-        .form-select:disabled+label { 
+        .form-select+label { 
             top: 1.2rem !important;
             background-color: transparent !important;
+        }
+        .form-select:disabled + label { 
             color: #959595;
+        }
+        .moveup-label .form-select + .form-con-store { 
+            top: -0.8rem !important;
+            background-color: #FFF !important;
+            padding: 0 3px !important;
         }
         .store-address {
             margin-bottom: 18px;
@@ -682,7 +689,6 @@
 }
 
 .form-con-store {
-    top: -0.8rem !important;
     font-size: 1.2rem !important;
     line-height: 1.6rem !important;
 }
