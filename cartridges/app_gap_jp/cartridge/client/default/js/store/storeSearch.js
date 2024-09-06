@@ -109,7 +109,7 @@ function generateStoreHtml(store) {
                             <div class="store-address">
                             <p>住所: </p>
                             <p>〒${store.postalCode}</p>
-                            <p>${store.stateCode}, ${store.city} </p>
+                            <p>${store.stateCode} ${store.city} </p>
                             <p>${store.address1} ${store.address2 ? ` ${store.address2} ` : ''}</p>
                             
                             
