@@ -11,9 +11,6 @@
 
 <div class="container pd-einsteincarousel carousel-brand-${pdict.brand} ${pdict.maxWidth}" style="height:fit-content;">
     <isif condition="${pdict.textHeadline}">
-        <h3 class="carousel-title carouselHeader" style="background-color: ${pdict.textBackGroundColor};width: 100%;">
-            <span style="color: ${pdict.textFontColor};font-size: ${pdict.textFontSize};font-weight: ${pdict.textFontWeight};line-height: ${pdict.lineHeight};text-align: ${pdict.textAlign};display: block;z-index: 9;position: relative;">${pdict.textHeadline}</span>
-        </h3>
         <isif condition="${pdict.ctaControl === true}">
             <isif condition="${pdict.ctaText && pdict.ctaLink}">
                 <div class="explore-btn text-right headerAlign ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
@@ -23,6 +20,9 @@
                 </div>
             </isif>
         </isif>
+        <h3 class="carousel-title carouselHeader" style="background-color: ${pdict.textBackGroundColor};width: 100%;">
+            <span style="color:${pdict.textFontColor};font-size:${pdict.textFontSize};font-weight:${pdict.textFontWeight};text-align:${pdict.textAlign};display:block;z-index:9;position:relative;">${pdict.textHeadline}</span>
+        </h3>
     </isif>
     <div class="experience-einstein-carousel 
         displayProduct-${pdict.hidePrice} 

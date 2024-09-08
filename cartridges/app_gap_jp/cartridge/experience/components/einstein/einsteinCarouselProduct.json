@@ -20,12 +20,6 @@
                     "required": false
                 },
                 {
-                    "id": "lineHeight",
-                    "name": "Text Line height  (Ex: 14px)",
-                    "type": "string",
-                    "required": false
-                },
-                {
                     "id": "textFontColor",
                     "name": "Text Font Color (Ex: #0000)",
                     "type": "string",

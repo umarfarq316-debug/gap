@@ -92,7 +92,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                     var showIndicatorssm = $parentElement.data('displayindicatorssm');
                     var showIndicatorsmd = $parentElement.data('displayindicatorsmd');
                     $carouselInner.not(".slick-initialized").slick({
-                        infinite: true,
+                        infinite: false,
                         mobileFirst: true,
                         dots: showIndicatorsxs == "indicators-xs" ? true : false,
                         arrows: showArrowsxs == "controls-xs" ? true : false,
