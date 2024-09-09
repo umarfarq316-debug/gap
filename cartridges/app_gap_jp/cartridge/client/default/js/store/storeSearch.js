@@ -111,12 +111,12 @@ function generateStoreHtml(store) {
                             <p>〒${store.postalCode}</p>
                             <p>${store.stateCode} ${store.city} </p>
                             <p>${store.address1} ${store.address2 ? ` ${store.address2} ` : ''}</p>
-                            
-                            
+                            </div>
+                            <div class="store-phone-number">
+                               <p> ${store.phone[0]} </p>
                             </div>
                             <p>営業時間:</p>
                             <div class="store-hours">${store.storeHours}</div>
-                            
                             <div>
                                 <a class="store-map" target="_blank" href="https://maps.google.com/?daddr=${store.latitude},${store.longitude}" rel="noopener">
                                     <button type="button" class="btn get-direction">道順を調べる</button>
@@ -130,12 +130,27 @@ function generateStoreHtml(store) {
 }
 
 function renderStores(stores) {
+    // Convert the object into an array if it's not already
+    var storesArray = Object.keys(stores).map(function(key) {
+        return stores[key];
+    });
+
+    // Sort the stores array by stock status
+    storesArray.sort(function(a, b) {
+        var statusOrder = {
+            'IN_STOCK': 1,
+            'LOW_STOCK': 2,
+            'OUT_OF_STOCK': 3
+        };
+        return statusOrder[a.status] - statusOrder[b.status];
+    });
+
+    // Generate the HTML for sorted stores
     var storesHtml = "";
-    for (var key in stores) {
-        if (stores.hasOwnProperty(key) && typeof stores[key] === "object") {
-            storesHtml += generateStoreHtml(stores[key]);
-        }
+    for (var i = 0; i < storesArray.length; i++) {
+        storesHtml += generateStoreHtml(storesArray[i]);
     }
+
     return storesHtml;
 }
 
