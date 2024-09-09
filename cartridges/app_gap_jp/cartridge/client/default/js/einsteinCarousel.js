@@ -1,4 +1,5 @@
 'use strict';
+var breakpointUtil = require("./util/breakpoints");
 
 /**
  * Validates and Return the cquotient namespace provided by the commerce cloud platform
@@ -79,8 +80,46 @@ function fillDomElement(einsteinResponse, $parentElement) {
             dataType: 'html',
             success: function (html) {
                 $parentElement.find('.carousel-inner').html(html);
-                showControls($parentElement);
-                $('body').trigger('carousel:setup', {});
+                //showControls($parentElement);
+                $('body').on('carousel:setup', function () {
+                    var $carouselInner = $(".experience-einstein-carousel .carousel-inner.sliderpd");
+                    $carouselInner.find("script").remove();
+        
+                    var slideContainer = $carouselInner.find(".einstein-carousel");
+                    var showArrowsxs = $parentElement.data('displaycontrolsxs');
+                    var showArrowssm = $parentElement.data('displaycontrolssm');
+                    var showIndicatorsxs = $parentElement.data('displayindicatorsxs');
+                    var showIndicatorssm = $parentElement.data('displayindicatorssm');
+                    var showIndicatorsmd = $parentElement.data('displayindicatorsmd');
+                    $carouselInner.not(".slick-initialized").slick({
+                        infinite: true,
+                        mobileFirst: true,
+                        dots: showIndicatorsxs == "indicators-xs" ? true : false,
+                        arrows: showArrowsxs == "controls-xs" ? true : false,
+                        slidesToShow: slideContainer.data("xs") ? slideContainer.data("xs") : 2.5,
+                        responsive: [
+                            {
+                                breakpoint: breakpointUtil.breakpoints.lg,
+                                settings: {
+                                    slidesToShow: slideContainer.data("md") ? slideContainer.data("md") : 5.1,
+                                    dots:  showIndicatorsmd == "indicators-md"? true :false,
+                                    arrows: true
+                                }
+                            },
+                            {
+                                breakpoint: breakpointUtil.breakpoints.sm,
+                                settings: {
+                                    slidesToShow: slideContainer.data("sm") ? slideContainer.data("sm") : 3.1,
+                                    dots: showIndicatorssm =="indicators-sm" ? true : false,
+                                    arrows: showArrowssm =="controls-sm" ? true : false
+                                }
+                            }
+                        ]
+                    });
+        
+                    slideContainer.removeClass("d-none");
+                    $("[class^=carousel-control-]").remove();
+                });
             },
             error: function () {
                 $parentElement.spinner().stop();
