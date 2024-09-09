@@ -28,7 +28,6 @@ module.exports.render = function (context, modelIn) {
     model.ctaBackgroundColor = content.get("ctaBackgroundColor");
     model.ctaBorderColor = content.get("ctaBorderColor");
     model.ctaFontColor = content.get("ctaFontColor");
-    model.lineHeight = content.get("lineHeight") ? content.get("lineHeight") : null;
     var product = context.content.product;
     if (product) {
         model.secondaryProductId = '';
