@@ -696,6 +696,9 @@
             color: #959595;
         }
     }
+    .slick-arrow , .store-undefined {
+        display: none !important;
+    }
 }
 
 .storemain {

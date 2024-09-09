@@ -91,7 +91,7 @@ function generateStoreHtml(store) {
             break;
     }
     return `
-        <div class="accordion store ${statusClass}" id="accordionExample store-${store.ID}"  >
+        <div class="accordion store ${statusClass} store-${store.ID}" id="accordionExample"  >
                 <div class="accordion-item form-group">
                     <h2 class="accordion-header" id="headingOne">
                         <button class="accordion-button px-0 collapsed custom-select  svg-bg-icon-arrow-down" type="button" data-bs-toggle="collapse" data-bs-target=".collapseOne-${store.ID}" aria-expanded="false" aria-controls="collapseOne-${store.ID}">
@@ -113,7 +113,8 @@ function generateStoreHtml(store) {
                             <p>${store.address1} ${store.address2 ? ` ${store.address2} ` : ''}</p>
                             </div>
                             <div class="store-phone-number">
-                               <p> ${store.phone[0]} </p>
+                                <p>電話番号: </p>
+                               <p> ${store.phone} </p>
                             </div>
                             <p>営業時間:</p>
                             <div class="store-hours">${store.storeHours}</div>
