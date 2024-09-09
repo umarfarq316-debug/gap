@@ -14,8 +14,8 @@
                     <option id="${region.regionName}" class="${region.check ? '' : 'getStoreList' }" value="${region.check ? (URLUtils.url('StoreInventorySearch-UpdatePrefecture', 'region', region.regionName)) : (URLUtils.url('StoreInventorySearch-GetStores', 'region', region.regionName))}" <isif condition="${region.regionName.selected}">selected</isif>>${region.regionName}</option>
                 </isloop>
             </select>
-            <label class="form-control-label form-con-store" for="shippingState${lineItem ? lineItem.UUID : 'default'}">
-                <isprint value="${Resource.msg('field.shipping.address.prefecture.state','address',null)}" />
+            <label class="form-control-label form-con-store" for="storeInventory">
+                <isprint value="${Resource.msg('store.region','storeInventory',null)}" />
             </label>
         </div>
     </div>
@@ -30,8 +30,8 @@
                 <option value='${Resource.msg('store.prefecture','storeInventory', null)}' selected="selected" disabled="disabled"></option>
                 <!-- Options will be dynamically inserted here by JavaScript -->
             </select>
-            <label class="form-control-label form-con-store" for="shippingState${lineItem ? lineItem.UUID : 'default'}">
-                <isprint value="${Resource.msg('field.shipping.address.prefecture.district','address',null)}" />
+            <label class="form-control-label form-con-store" for="storeInventory">
+                <isprint value="${Resource.msg('store.prefecture','storeInventory',null)}" />
             </label>
         </div>
     </div>

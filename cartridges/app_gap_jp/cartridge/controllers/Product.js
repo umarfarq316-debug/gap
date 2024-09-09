@@ -136,6 +136,25 @@ server.append("Show", function (req, res, next) {
         }
     }
 
+    if (viewData.product.productType === "variant") {
+        var ProductMgr = require("dw/catalog/ProductMgr");
+        var apiProduct = ProductMgr.getProduct(viewData.product.id);        
+        var variationGroups = apiProduct.getVariationModel().getVariationGroups();
+        var storeProdId = null;
+        
+        for (var i = 0; i < variationGroups.length; i++) {
+            var variationGroup = variationGroups[i];
+            var variants = variationGroup.getVariants();
+            for (var j = 0; j < variants.length; j++) {
+                if (variants[j].getID() === viewData.product.id) {
+                    storeProdId = variationGroup.ID;
+                    break;
+                }
+            }
+        }
+        viewData.storeProdId = storeProdId;
+    }
+
     res.setViewData(viewData);
     return next();
 });

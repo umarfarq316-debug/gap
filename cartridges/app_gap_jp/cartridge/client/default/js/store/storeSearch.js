@@ -56,7 +56,7 @@ function updatePrefecture() {
                     }
                     const inStockStores = Object.values(data).filter(store => store.status === 'IN_STOCK'); 
                     if (inStockStores.length === 0) {
-                        $('.no-store-msg').text('全店舗ありませんでした。');
+                        $('.no-store-msg').text('在庫ありの店舗が見つかりませんでした。');
                         $('.no-store-msg').show();
                     } else {
                         $('.no-store-msg').hide();
@@ -167,7 +167,7 @@ function getStores() {
                     $('.stores-container').empty();
                     $(".stores-container").html(storesHtml);
                     if (inStockStores.length === 0) {
-                        $('.no-store-msg').text('全店舗ありませんでした。');
+                        $('.no-store-msg').text('在庫ありの店舗が見つかりませんでした。');
                         $('.no-store-msg').show();
                     } else {
                         $('.no-store-msg').hide();
