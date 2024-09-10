@@ -5,15 +5,17 @@
                 <div class="gap-carousel main-images col-lg-10 order-1 order-lg-2">
                     <div class="carousel-inner pdp-main-carousel ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-carousel-init': ''}" role="listbox">
                         <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
-                            <div class='carousel-item zoom-box image-video-section <isif condition="${loopStatus.index == 0}">active</isif>'>
-                                <ispicture
-                                    p_img_class="${'d-block img-fluid'}"
-                                    p_src="${carouselObject.url}"
-                                    p_alt="${carouselObject.alt + '-' + carouselObject.index}"
-                                    p_img_type="${pdict.carouselObjects.length > 1 ? 'pdpMain' : ''}"
-                                    p_data_attrs="${'ref=' + carouselObject.url}"
-                                />
-                            </div>
+                            
+                                <div class='carousel-item zoom-box image-video-section <isif condition="${loopStatus.index == 0}">active</isif>'>
+                                    <ispicture
+                                        p_img_class="${'d-block img-fluid'}"
+                                        p_src="${carouselObject.url}"
+                                        p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                        p_img_type="${pdict.carouselObjects.length > 1 ? 'pdpMain' : ''}"
+                                        p_data_attrs="${'ref=' + carouselObject.url}"
+                                    />
+                                </div>
+                             
                         </isloop>
                     </div>
                 </div>

@@ -591,7 +591,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 }
                 var colorCode = data.product.selectedColor.displayColorCode;
                 var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
-                var colorDetails = data.product.selectedColor.displayValue + " (" + showColorCode +")";
+                var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
                 updateColorSwatches(colorDetails, $productContainer);
                 var quickViewColorDetails = data.product.selectedColor.displayValue;
                 updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
@@ -1378,3 +1378,4 @@ module.exports = {
     generatePDFGuest: generatePDFGuest,
     miniCartReportingUrl: miniCartReportingUrl
 };
+

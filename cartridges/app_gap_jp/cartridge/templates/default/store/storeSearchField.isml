@@ -37,14 +37,3 @@
     </div>
 </div>
 
-
-<div class="stote-inventory-msg py-2 pt-0 d-block d-md-none" style="font-size: 14px;">
-    <iscontentasset aid="store_inventory_msg" />
-</div>
-<div class="return-to-pdp mx-0 mb-2 d-block d-md-none" data-pid="${product.id}">
-    <div class="go-to-pdp px-2 py-1" >
-        <a href="${URLUtils.url("Product-Show", 'pid', product.id, pdict.param)}"  class="p-0 btn btn-primary btn-block" >
-            ${Resource.msg('return.to.pdp', 'storeInventory', null)}
-        </a>
-    </div>
-</div>

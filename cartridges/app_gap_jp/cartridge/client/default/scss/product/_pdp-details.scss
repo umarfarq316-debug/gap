@@ -539,7 +539,7 @@
                 }
             }
         }
-        .store-phone {
+        .store-phone-number {
             margin-bottom: 18px;
         }
         .stores-container .store, .store-time {
@@ -690,6 +690,14 @@
     .please-select {
         font-weight: 600;
         font-size: 14px;
+    }
+    .selected-color {
+        span {
+            color: #959595;
+        }
+    }
+    .slick-arrow , .store-undefined {
+        display: none !important;
     }
 }
 
