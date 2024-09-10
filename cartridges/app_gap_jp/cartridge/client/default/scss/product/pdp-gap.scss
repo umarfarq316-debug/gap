@@ -205,14 +205,33 @@
     order: 0;
 }
 
+
+.outofstockinsidetotal {
+    @include media-breakpoint-down(sm) {
+        padding: 8px 0;
+    }
+}
+
 .pdp-decision-box {
-    padding-bottom: 16px;
+    padding-bottom: 12px;
 
     .tablinks {
         font-weight: 400 !important;
         line-height: 24px;
         border: none !important;
         box-shadow: none !important;
+    }
+
+    a {
+        color: #2b2b2b !important;
+    }
+
+    .tabs-br div {
+        line-height: 24px;
+    }
+
+    .tabs-br a {
+        line-height: 24px;
     }
 
     .tabs-br .collapse.show {
@@ -238,6 +257,9 @@
 
     .tabs-br .card-header img {
         margin-top: -4px;
+        margin-right: 8px;
+        width: 16px;
+        height: 16px;
     }
 
     #pane-materialone {
