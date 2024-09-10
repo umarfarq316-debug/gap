@@ -545,7 +545,7 @@
         .stores-container .store, .store-time {
             display: none;
         }
-        .stores-container .store.in-stock {
+        .stores-container .store.in-stock,  .stores-container .store.low-stock {
             display: block;
         }
         .store-hours {
