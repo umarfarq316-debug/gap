@@ -1096,8 +1096,13 @@
     display: grid;
 }
 
+.outofstockinsidetotal a {
+    @include media-breakpoint-up(md) {
+        padding: 1.6rem;
+    }
+}
+
 .pdp-decision-box {
-    padding-bottom: 32px;
  
     .tablinks {
         font-weight: 400 !important;
@@ -1106,16 +1111,28 @@
         box-shadow: none !important;
     }
 
+    a {
+        color: #000 !important;
+    }
+
+    .tabs-br div {
+        line-height: 24px;
+    }
+
+    .tabs-br a {
+        line-height: 24px;
+    }
+
     .tabs-br .collapse.show {
         box-shadow: none !important;
     }
 
     .collapse.show {
-        margin: 32px 0 16px 0 !important;
+        margin: 32px 0 32px 0 !important;
         box-shadow: none !important;
 
         @include media-breakpoint-down(sm) {
-            margin: 32px 0 0 0 !important;
+            margin: 32px 0 16px 0 !important;
         }
     }
 
