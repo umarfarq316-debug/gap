@@ -4542,7 +4542,7 @@
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
             <attribute-definition attribute-id="futureProductActualOnlineDate">
-                <display-name xml:lang="x-default">Future Product Actual Onine Date</display-name>
+                <display-name xml:lang="x-default">Future Product Actual Online Date</display-name>
                 <type>datetime</type>
                 <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
