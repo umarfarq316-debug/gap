@@ -211,11 +211,11 @@ function appendToUrl(url, params) {
 function getStoreInventory() {
     $("#store-checkbox").on("change", function (e) {
         if (this.checked) {
-            $(".accordion.store.low-stock, .accordion.store.out-of-stock").hide();
-            $(".no-store-msg").show();
+            $(".accordion.store.out-of-stock").hide();
+            // $(".no-store-msg").show();
         } else {
             $(".accordion.store").show();
-            $(".no-store-msg").hide();
+            // $(".no-store-msg").hide();
         }
     });
 }
