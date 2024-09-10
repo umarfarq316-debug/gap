@@ -961,6 +961,12 @@ module.exports = {
             $(".pdp-flag").empty();
             variantPid = $(this).attr("data-variantpid");
             attributeSelect($(this).attr("data-url"), $productContainer);
+            if ($("#regionSelect").length > 0) {
+                $('.stores-container').empty();
+                $('#regionSelect').val("");
+                $('#district').val(" ").prop('disabled', true);
+                $(".store-time , .no-store-msg").hide();
+            }
         });
     },
 
@@ -979,9 +985,51 @@ module.exports = {
             }
             $(".qty_error_msg").addClass("d-none"); 
             if ($("#regionSelect").length > 0) {
-                $("#regionSelect").removeAttr("disabled");
-                $(".please-select").hide();
-            }  
+                var selectedFromDiv1 = false;
+                var selectedFromDiv2 = false;
+                var parentDiv = $(this).closest('div').parent().attr('class');
+
+                // Check for size-block div (div1)
+                if (parentDiv.includes('size-block')) {
+                    $('.size-block .attribute-selector-button').removeClass('selected');
+                    $(this).addClass('selected');
+                    selectedFromDiv1 = true;
+                    if ($(".size2-block").find("button.selected").length){
+                        selectedFromDiv2 = true;
+                    }
+                    $(".size-block .please-select").hide();
+                    $('.stores-container').empty();
+                    $('#regionSelect').val("");
+                    $('#district').val(" ").prop('disabled', true);
+                   $(".store-time , .no-store-msg").hide();
+                } 
+                // Check for size2-block div (div2)
+                else if (parentDiv.includes('size2-block')) {
+                    $('.size2-block .attribute-selector-button').removeClass('selected');
+                    $(this).addClass('selected');
+                    if ($(".size-block").find("button.selected").length){
+                        selectedFromDiv1 = true;
+                    }
+                    selectedFromDiv2 = true;
+                    $(".size2-block .please-select").hide();
+                }
+
+                // Enable input field only if a button is selected from both div1 and div2
+                if ($(".size2-block").is(':visible')) {
+                    if ($(".size2-block").find("button").length > 1) {
+                        if (selectedFromDiv1 && selectedFromDiv2) {
+                            $('#regionSelect').prop('disabled', false);
+                        } else {
+                            $('#regionSelect').prop('disabled', true);
+                        }
+                    }
+                    else {
+                        $('#regionSelect').prop('disabled', false);
+                    } 
+                } else {
+                    $('#regionSelect').prop('disabled', false);
+                } 
+            }
         });
         
         window.addEventListener("load", function () {
