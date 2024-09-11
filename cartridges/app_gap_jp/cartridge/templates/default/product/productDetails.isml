@@ -59,11 +59,21 @@
                 </div>
                 <div class="row product-details-section">
                     <!-- Product Images Carousel -->
+                    <div class="product-name-container d-md-none ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
+                        <h1 class="product-name">
+                            <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                            <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                                <isprint value="${pdict.tzaAttributes.h1}"/>
+                            <iselse>
+                                <isprint value="${product.productName}"/>
+                            </isif>
+                        </h1>
+                    </div>
                     <isinclude template="product/components/imageCarousel" />
 
                     <div class="col-12 col-lg product-details-block">
                         <div class="is-sticky">
-                            <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
+                            <div class="product-name-container d-none d-md-block ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
                                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
                                     <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
