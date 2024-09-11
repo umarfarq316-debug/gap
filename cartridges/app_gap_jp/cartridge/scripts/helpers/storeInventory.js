@@ -12,8 +12,12 @@ function getStoreLists(responseBody) {
 
     // Collect all store models into an array
     storeInventory.forEach(function (store) {
-        var storeObj = StoreMgr.getStore(store.store_id);
-        var storeType = storeObj.custom.storeType ? storeObj.custom.storeType : "";
+        var storeId = store.store_id.toString();
+        if (storeId.length === 3) {
+            storeId = "0" + storeId;
+        }
+        var storeObj = StoreMgr.getStore(storeId);
+        var storeType = storeObj && storeObj.custom.storeType ? storeObj.custom.storeType : "";
         var outletStoreType = preferences.getBrandValueFromJson("storeType");
         if (storeObj && (storeType !== outletStoreType.store_Type)) {
             var storeModel = new StoreModel(storeObj, null);
