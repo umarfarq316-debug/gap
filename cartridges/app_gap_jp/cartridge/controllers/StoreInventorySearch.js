@@ -145,7 +145,7 @@ server.get("GetStores", function (req, res, next) {
     while (storeList.hasNext()) {
         var store = storeList.next();
         if (store.custom.prefecture) {
-            storesId.push(store.ID);
+            storesId.push(parseInt(store.ID, 10));
         }
     }
 
