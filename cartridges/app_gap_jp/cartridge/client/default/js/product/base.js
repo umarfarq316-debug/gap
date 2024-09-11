@@ -964,7 +964,7 @@ module.exports = {
             if ($("#regionSelect").length > 0) {
                 $('.stores-container').empty();
                 $('#regionSelect').val("");
-                $('#district').val(" ").prop('disabled', true);
+                $('#district').prop('disabled', true);
                 $(".store-time , .no-store-msg").hide();
             }
         });
@@ -1000,7 +1000,7 @@ module.exports = {
                     $(".size-block .please-select").hide();
                     $('.stores-container').empty();
                     $('#regionSelect').val("");
-                    $('#district').val(" ").prop('disabled', true);
+                    $('#district').prop('disabled', true);
                    $(".store-time , .no-store-msg").hide();
                 } 
                 // Check for size2-block div (div2)
