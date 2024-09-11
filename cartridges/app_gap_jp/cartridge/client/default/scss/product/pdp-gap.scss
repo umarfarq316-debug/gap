@@ -323,3 +323,15 @@
         max-width: 126px;
     }
 }
+.product-detail {
+    .product-name {
+        @include media-breakpoint-down(md) {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+            letter-spacing: 0.28px;
+            padding-bottom: 14px;
+        }
+    }
+}
