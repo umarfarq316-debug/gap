@@ -20,11 +20,7 @@
             </isif>
             <isif condition="${loopStatus.index != listLength - 1 }">
                 <div class="separator d-inline-block">
-                    <isif condition="${brandHelper.isGAPBrand()}">
-                        <img src="${URLUtils.staticURL('/images/breadcrumb-link.png')}"/>
-                    <iselse>
-                        <isinlinesvg svg_src="icon-right-simple" svg_width="5">
-                    </isif>
+                    <isinlinesvg svg_src="icon-right-simple" svg_width="5">
                 </div>
             </isif>
             <isif condition="${loopStatus.index == listLength-1}">
