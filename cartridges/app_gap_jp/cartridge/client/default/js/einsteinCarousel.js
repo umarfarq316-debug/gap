@@ -92,7 +92,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                     var noOfTilesxs = $parentElement.data('xs');
                     var noOfTilesmd = $parentElement.data('md');
                     $carouselInner.not(".slick-initialized").slick({
-                        infinite: false,
+                        infinite: true,
                         mobileFirst: true,
                         dots: false,
                         arrows: false,
@@ -101,14 +101,16 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             {
                                 breakpoint: breakpointUtil.breakpoints.lg,
                                 settings: {
+                                    infinite: false,
                                     slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
-                                    dots:  showIndicatorsmd == "indicators-md"? true :false,
+                                    dots: showIndicatorsmd == "indicators-md" ? true : false,
                                     arrows: true
                                 }
                             },
                             {
                                 breakpoint: breakpointUtil.breakpoints.sm,
                                 settings: {
+                                    infinite: false,
                                     slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
                                     dots: showIndicatorssm =="indicators-sm" ? true : false,
                                     arrows: showArrowssm =="controls-sm" ? true : false
