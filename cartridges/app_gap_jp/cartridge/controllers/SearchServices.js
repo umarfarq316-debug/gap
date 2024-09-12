@@ -26,11 +26,11 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var SuggestModel = require("dw/suggest/SuggestModel");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
-    //var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
+    var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
     var SearchPhraseSuggestions = require('*/cartridge/models/search/suggestions/searchPhrase');
     var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     var productSuggestions;
-    //var categorySuggestions;
+    var categorySuggestions;
     var searchTerms = req.querystring.q;
     var suggestions;
     var popularSuggestions;
