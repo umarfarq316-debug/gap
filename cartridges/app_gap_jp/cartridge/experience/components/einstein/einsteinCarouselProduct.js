@@ -51,11 +51,13 @@ module.exports.render = function (context, modelIn) {
         }
     }
     model.displayIndicators = {
+        xs: context.content.xsCarouselIndicators ? 'indicators-xs' : '',
         sm: context.content.smCarouselIndicators ? 'indicators-sm' : '',
         md: context.content.mdCarouselIndicators ? 'indicators-md' : ''
     };
-    model.displayIndicators = {
-        sm: context.content.smCarouselControls ? 'controls-sm' : false
+    model.displayControls = {
+        xs: context.content.xsCarouselControls ? 'controls-xs' : '',
+        sm: context.content.smCarouselControls ? 'controls-sm' : ''
     };
     
     model.brand = BrandHelper.getActiveBrandId();
