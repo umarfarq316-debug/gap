@@ -42,6 +42,7 @@ function getAllAttrValues(
     return collections.map(attrValues, function (value) {
         var isSelected = (selectedValue && selectedValue.equals(value)) || false;
         var valueUrl = "";
+        var searchStore = "";
 
         var processedAttr = {
             id: value.ID,
@@ -58,6 +59,9 @@ function getAllAttrValues(
                 : variationModel.urlSelectVariationValue(actionEndpoint, attr, value);
             processedAttr.url = urlHelper.appendQueryParams(valueUrl, [selectedOptionsQueryParams,
                 "quantity=" + quantity]);
+            searchStore =  variationModel.urlSelectVariationValue("StoreInventorySearch-Show", attr, value);
+            processedAttr.inventoryUrl = urlHelper.appendQueryParams(searchStore, [selectedOptionsQueryParams]);
+            processedAttr.inventoryUrl = variationModel.urlSelectVariationValue("StoreInventorySearch-Show", attr, value); 
         }
 
         if (isSwatchable(attr.attributeID)) {

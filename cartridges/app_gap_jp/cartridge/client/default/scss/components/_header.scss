@@ -269,8 +269,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     padding-right: 20px;
 }
 .headerAlign {
-    z-index: 999;
-    position: relative;
+    bottom: 110px;
+    right: 30px;
 }
 .experience-einstein-carousel .carousel-control-next {
     background-image: url($icon-chevron-right);
@@ -327,4 +327,15 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .suggestions-wrapper-static .default-suggestions {
     height: 500px;
     overflow: scroll;
+}
+
+h3.carousel-title.carouselHeader > span {
+    @include media-breakpoint-down (sm) {
+        font-size: 19px !important;
+    }
+}
+.experience-einstein-carouselCategory.experience-einstein-carouselProduct.einstein-carousel-category.veiled .slick-next.slick-arrow {
+    @include media-breakpoint-down (sm) {
+        display: none;
+    }
 }
