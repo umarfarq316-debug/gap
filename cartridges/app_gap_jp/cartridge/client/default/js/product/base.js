@@ -577,6 +577,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
         $("body").trigger("product:beforeAttributeSelect",
             { url: selectedValueUrl, container: $productContainer });
 
+        $('.product-quickview').spinner().start();
         $.ajax({
             url: selectedValueUrl,
             method: "GET",
@@ -651,20 +652,22 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $("button.add-to-cart").text("COMING SOON");
                     $.spinner().stop();
                 } else {
-                    if (errorMessages) {
-                        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                            $("button.add-to-cart").text("Add to cart");
+                    setTimeout(function () {
+                        if (errorMessages) {
+                            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                $("button.add-to-cart").text("Add to cart");
+                            } else {
+                                $("button.add-to-cart").text("カートに追加");
+                            }
+                            $.spinner().stop();
                         } else {
-                            $("button.add-to-cart").text("カートに追加");
+                            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                $("button.add-to-cart").text("Select size");
+                            } else {
+                                $("button.add-to-cart").text("サイズを選択");
+                            }
                         }
-                        $.spinner().stop();
-                    } else {
-                        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                            $("button.add-to-cart").text("Select size");
-                        } else {
-                            $("button.add-to-cart").text("サイズを選択");
-                        }
-                    }    
+                    } ,5000);
                 }   
 
                 if($("#shopLookModal").length > 0) {
