@@ -127,6 +127,8 @@ function fillDomElement(einsteinResponse, $parentElement) {
                 $parentElement.spinner().stop();
             }
         });
+    } else {
+        $('.pd-einsteincarousel').addClass('d-none');
     }
 }
 
