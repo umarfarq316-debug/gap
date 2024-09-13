@@ -256,6 +256,34 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
+.pd-einsteincarousel {
+    .carouselHeader span {
+        padding: 0 15px 0 25px;
+        @include media-breakpoint-down(sm) {
+            padding: 0 16px 0 16px;
+        }
+    }
+    .carousel.einstein-carousel {
+        @include media-breakpoint-down(sm) {
+            margin: 0 16px;
+        }
+        
+    }
+    .einstein-carousel-category .carousel-item {
+        @include media-breakpoint-up(md) {
+            padding: 0 15px;
+        }
+        @include media-breakpoint-down(sm) {
+            padding: 0 8px;
+        }
+    }
+    .einstein-carousel-category .carousel-inner {
+        @include media-breakpoint-down(sm) {
+            width: 100%;
+        }
+    }
+}
+
 .experience-component.experience-einstein-einsteinCarouselProduct .container.yes {
     max-width: 100%;
 }
