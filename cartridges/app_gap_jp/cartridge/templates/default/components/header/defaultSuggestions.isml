@@ -28,7 +28,7 @@
         </div>
 
         <!-- search history section -->
-        <div class="history-section">
+        <div class="history-section d-none">
             <input type="hidden" name="historyUrl" id="historyUrl" value="${URLUtils.url('Search-Show')}">
             <div class="sec-header">
                 <div class="header-text">
