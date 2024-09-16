@@ -1390,6 +1390,7 @@
     .product-details-block{
         @include media-breakpoint-up(md) { 
             padding-left: 0 !important;
+            margin: 0;
         }
     }
     .gap-carousel.one-style {
