@@ -578,12 +578,14 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             { url: selectedValueUrl, container: $productContainer });
 
         $('.product-quickview').spinner().start();
+        $('.quick-view-dialog').addClass('highlight');
         $.ajax({
             url: selectedValueUrl,
             method: "GET",
             success: function (data) {
                 handleVariantResponse(data, $productContainer);
                 updateCTAForComingSoonPDP(data, $productContainer);
+                $('.quick-view-dialog').removeClass('highlight');
                 updateOptions(data.product.optionsHtml, $productContainer);
                 if (data.shopTheLook) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, data.shopTheLook);
@@ -669,7 +671,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                         }
                     } ,5000);
                 }   
-
+                
                 if($("#shopLookModal").length > 0) {
                     var mlinkCode = $("#shopLookModal .mlink-code").text();
                     var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
@@ -688,6 +690,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             },
             error: function () {
                 $.spinner().stop();
+                $('.quick-view-dialog').removeClass('highlight');
             }
         });
     }

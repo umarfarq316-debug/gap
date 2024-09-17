@@ -368,3 +368,17 @@ h3.carousel-title.carouselHeader > span {
         display: none;
     }
 }
+
+.js-quickview-popup .veil:nth-child(2) {
+    display: block;
+}
+
+.js-quickview-popup .veil {
+    display: none;
+}
+.modal-dialog.quick-view-dialog.highlight .modal-footer, .modal-dialog.quick-view-dialog.highlight .modal-header {
+    background-color: #000 !important;
+    opacity: 0.5;
+    border-top: transparent !important;
+    pointer-events: none;
+}
