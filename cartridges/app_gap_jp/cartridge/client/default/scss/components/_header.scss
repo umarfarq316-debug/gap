@@ -299,6 +299,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .headerAlign {
     bottom: 110px;
     right: 30px;
+    width: -webkit-fill-available;
 }
 .experience-einstein-carousel .carousel-control-next {
     background-image: url($icon-chevron-right);
