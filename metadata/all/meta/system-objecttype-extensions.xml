@@ -6650,6 +6650,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+                <attribute-definition attribute-id="enableCategorySuggestion">
+                <display-name xml:lang="x-default">Enable Category Suggestion</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableInfiniteScroll">
                 <display-name xml:lang="x-default">Enable Infinite Scroll</display-name>
                 <description xml:lang="x-default">This Boolean toggles the option for infinite scrolling or pagination from within the search grid.</description>
@@ -8099,6 +8105,7 @@
                 <attribute attribute-id="gapTechSizeRefinementValuesAttributeID"/>
                 <attribute attribute-id="gapTechSizeRefinementIDsAttributeID"/>
                 <attribute attribute-id="sizeAttributeOrder"/>
+                <attribute attribute-id="enableCategorySuggestion"/>
             </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>
