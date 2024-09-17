@@ -669,7 +669,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 $("button.add-to-cart").text("サイズを選択");
                             }
                         }
-                    } ,5000);
+                    } ,1500);
                 }   
                 
                 if($("#shopLookModal").length > 0) {
