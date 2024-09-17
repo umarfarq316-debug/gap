@@ -1317,3 +1317,4 @@ module.exports = {
     generatePDFGuest: generatePDFGuest,
     miniCartReportingUrl: miniCartReportingUrl
 };
+

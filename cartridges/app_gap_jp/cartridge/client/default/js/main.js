@@ -32,6 +32,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./thirdParty/gapscrollTo"));
     processInclude(require("./product/quickView"));
     processInclude(require("./product/shopLook"));
+    processInclude(require("./store/storeSearch"));
 });
 
 require("./util/global");

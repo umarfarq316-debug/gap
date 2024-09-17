@@ -14,5 +14,6 @@ module.exports = Object.assign(module.superModule, {
     sizeGuide: require("*/cartridge/models/product/decorators/sizeGuide"),
     shopLookQuantitySelector: require('*/cartridge/models/product/decorators/shopLookQuantitySelector'),
     shopLookImages: require('*/cartridge/models/product/decorators/shopLookImages'),
-    shopLookVariationAttributes: require('*/cartridge/models/product/decorators/shopLookVariationAttributes')
+    shopLookVariationAttributes: require('*/cartridge/models/product/decorators/shopLookVariationAttributes'),
+    storeVariationAttributes: require("*/cartridge/scripts/store/storeVariationAttributes")
 });
