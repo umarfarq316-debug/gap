@@ -186,6 +186,21 @@
                 padding: 0 0 rem-calc(16);
             }
         }
+        @include media-breakpoint-down(sm) { 
+            .tablinks {
+                padding-right: 8px;
+            }
+            .tablinks.mobile-collapsible[aria-expanded=false] ,.tablinks.mobile-collapsible[aria-expanded=true] {
+                background-size: 12px;
+                background-position-x: 97%;
+            }
+            .tablinks.mobile-collapsible[aria-expanded=true] {
+                background-image: url("../../images/minus.svg");
+            }
+            .tablinks.mobile-collapsible[aria-expanded=false] { 
+                background-image: url("../../images/plus.svg");
+            }
+        } 
     }
 
     .recommendations {
