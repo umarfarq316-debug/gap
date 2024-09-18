@@ -7,7 +7,7 @@
         <isprint value="${Resource.msg('show.only.stores.stock','storeInventory',null)}" encoding="off" />
     </div>
     <div>
-        <isif condition="${pdict.stores.length === 0}">
+        <isif condition="${!empty(pdict.stores) && (pdict.stores.length === 0)}">
             <isprint value="${Resource.msg('no.stores','storeInventory',null)}" encoding="off" />
         </isif>
     </div>
