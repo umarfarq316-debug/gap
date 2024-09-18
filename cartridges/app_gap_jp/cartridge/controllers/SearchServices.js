@@ -26,9 +26,14 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var SuggestModel = require("dw/suggest/SuggestModel");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
+    var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
+    var SearchPhraseSuggestions = require('*/cartridge/models/search/suggestions/searchPhrase');
+    var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     var productSuggestions;
+    var categorySuggestions;
     var searchTerms = req.querystring.q;
     var suggestions;
+    var popularSuggestions;
 
     var activeBrand = BrandHelper.getActiveBrandId();
     var minChars = preferences.minTermLength;
@@ -41,16 +46,36 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setCategoryID(activeBrand);
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
+        categorySuggestions = new CategorySuggestions(suggestions, maxSuggestions);
+        popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, searchTerms);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
-        if (productSuggestions.available) {
+        if (productSuggestions.available || (!empty(categorySuggestions) && categorySuggestions.available) || popularSuggestions.available) {
+            const regex = new RegExp(`(${searchTerms.toLowerCase()})`, 'gi');
+            categorySuggestions.categories.forEach(category => {
+                // Wrap the unmatched parts with <b> tags
+                let parts = category.name.split(regex);
+                category.name = parts.map(part => {
+                    // If the part matches the search terms, leave it unbolded
+                    if (part.match(regex)) {
+                        return part;
+                    }
+                    // Otherwise, wrap it in <b> tags
+                    return `<b>${part}</b>`;
+                }).join('');
+            });
+            var filteredPopularSuggestions = searchHelper.getFilteredSuggestions(popularSuggestions, regex);
+            
             res.render("search/suggestions", {
                 suggestions: {
                     product: productSuggestions,
+                    category: categorySuggestions,
+                    popular: filteredPopularSuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
                 },
-                activeBrand: activeBrand
+                activeBrand: activeBrand,
+                searchTerms: searchTerms
             });
         } else {
             res.json({});
@@ -62,6 +87,53 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         res.json({});
     }
 
+    next();
+});
+/**
+ * SearchServices-GetRecentSearchPhrases : The SearchServices-GetRecentSearchPhrases endpoint is Retrieves recent search suggestions from the cookie using SearchHelpers module.
+ * @name SearchServices-GetRecentSearchPhrases
+ * @function
+ * @memberof SearchServices
+ * @param {querystringparameter} - q - the query string a shopper is searching for
+ * @param {returns} - Sends a JSON object containing recent search suggestions or an error flag.
+ * @param {serverfunction} - get
+ */
+server.get('GetRecentSearchPhrases', function (req, res, next) {
+    var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
+    try {
+        var recentSuggestions = searchHelper.getRecentSearchSuggestions(preferences.maxSuggestions);
+        res.json({
+            recent: recentSuggestions
+        });
+    } catch (e) {
+        res.json({
+            error: true
+        });
+    }
+    next();
+});
+
+/**
+ * SearchServices-DeleteRecentSearchPhrase : The SearchServices-GetRecentSearchPhrases endpoint is responsible for delete recent search suggestion cookie with search query string from request
+ * @name SearchServices-DeleteRecentSearchPhrase
+ * @function
+ * @memberof SearchServices
+ * @param {querystringparameter} - q - the query string a shopper is searching for
+ * @param {returns} - Sends a JSON object containing recent search suggestions or an error flag.
+ * @param {serverfunction} - get
+ */
+server.post('DeleteRecentSearchPhrase', function (req, res, next) {
+    var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
+    try {
+        var result = searchHelper.deleteRecentSearchSuggestion(req);
+        res.json({
+            result: result
+        });
+    } catch (e) {
+        res.json({
+            error: true
+        });
+    }
     next();
 });
 

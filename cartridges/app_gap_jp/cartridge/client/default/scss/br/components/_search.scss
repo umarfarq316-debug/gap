@@ -954,10 +954,25 @@ header {
 
 #addToCartSuccess .modal-content .modal-bottom {
     padding: 16px 24px !important;
+
+    @include media-breakpoint-down(sm) {
+        padding-bottom: 16px !important;
+    }
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-bottom .continue-shopping {
     padding: 12px 0 !important;
+
+    @include media-breakpoint-down(sm) {
+        padding: 8px 0 !important;
+    }
+}
+
+
+.add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
+    @include media-breakpoint-down(sm) {
+        padding: 8px 1.6rem !important;
+    }
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .prod-name, .shipping-text.shipping-text-color, .totals, .grandtotaltext, .continue-shopping {
@@ -1022,25 +1037,25 @@ header {
 .search-applied-container.sticky {
     justify-content: right;
     overflow: hidden;
+    @include media-breakpoint-up(md) { 
+        overflow: unset;
+    }
 
     .search-icon-filters {
-        display: block;
         cursor: pointer;
-
-        @include media-breakpoint-down(sm) {
+        @include media-breakpoint-up(md) {
             order: 3;
+            display: block;
         }
     }
 }
-
 .search-icon-filters {
     .svg-icon-search {
         padding-top: 4px;
-        margin-left: 5px;
+        margin-left: 8px;
+        margin-right: 18px;
     }
-
     display: none;
-
     &::before {
         content: "";
         position: absolute;
@@ -1053,3 +1068,4 @@ header {
 }
 
 // Sticky Search BR Icon Ends
+

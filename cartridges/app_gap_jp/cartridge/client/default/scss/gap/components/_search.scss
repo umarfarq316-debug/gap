@@ -29,20 +29,24 @@
 .search-applied-container {
     position: sticky;
     z-index: 5;
-
-    @include media-breakpoint-down(lg) {
+    @include media-breakpoint-down(md) {
         gap: 0;
         top: 62px;
     }
     @include media-breakpoint-up(md) {
         gap: 0;
-        top: 0 ;
+        top: 72px;
         position: sticky !important;
     }
-    &.desktop-sticky {
-        @include media-breakpoint-up(md) {
-            top: 0 !important ;
-        }
+    @media screen and  (min-width: 1200px) and (max-width:1399px) {
+        top: 122px;
+    }
+     
+    @media screen and  (min-width: 1400px)  { 
+        top: 72px;
+    }
+    .sort-by-section {
+        padding-bottom: 0 !important;
     }
 }
 
@@ -347,7 +351,13 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
 .add-to-cart-modal-container .modal-dialog .modal-bottom .continue-shopping {
     @include media-breakpoint-down(sm) {
-        padding: 12px 0px !important;
+        padding: 8px 0px !important;
+    }
+}
+
+.add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
+    @include media-breakpoint-down(sm) {
+        padding: 8px 1.6rem !important;
     }
 }
 
@@ -361,3 +371,4 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .modal-open .add-to-cart-modal-container .modal-dialog .modal-body .product-summary .prod-details .label, .prod-color, .prod-size, .prod-quantity, .sale-text {
     color: #404040;
 }
+

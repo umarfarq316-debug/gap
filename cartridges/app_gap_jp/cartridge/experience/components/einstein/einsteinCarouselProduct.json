@@ -83,7 +83,11 @@
                         "3",
                         "4",
                         "5",
-                        "6"
+                        "6",
+                        "7",
+                        "8",
+                        "9",
+                        "10"
                     ],
                     "default_value": "1",
                     "required": true
@@ -94,13 +98,6 @@
                     "description": "Specify whether or not to display ratings in product tile.",
                     "type": "boolean",
                     "required": true
-                },
-                {
-                    "id": "swatches",
-                    "name": "Display swatches",
-                    "description": "Specify whether or not to display swatches in product tile.",
-                    "type": "boolean",
-                    "required": false
                 },
                 {
                     "id": "productname",
@@ -169,6 +166,24 @@
                     ],
                     "default_value": "Button",
                     "required": false
+                },
+                {
+                    "id": "ctaBorderColor",
+                    "name": "cta Border Color (Ex: #0000)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaFontColor",
+                    "name": "cta Font Color (Ex: #0000)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "ctaBackgroundColor",
+                    "name": "cta background Color (Ex: #0000)",
+                    "type": "string",
+                    "required": false
                 }
             ]
         },
@@ -178,22 +193,10 @@
             "description": "Configuration for how the carousel will display on phones.",
             "attribute_definitions": [
                 {
-                    "id": "xsCarouselIndicators",
-                    "name": "Display carousel indicators on phones",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
-                    "id": "xsCarouselControls",
-                    "name": "Display carousel controls on phones",
-                    "type": "boolean",
-                    "required": false
-                },
-                {
                     "id": "xsCarouselSlidesToDisplay",
                     "name": "Number of slides to display on phones",
                     "type": "enum",
-                    "values": [1, 2, 3],
+                    "values": ["1", "2", "2.5", "3"],
                     "required": true
                 }
             ]
@@ -239,7 +242,7 @@
                     "id": "mdCarouselSlidesToDisplay",
                     "name": "Number of slides to display on desktop",
                     "type": "enum",
-                    "values": [1, 2, 3, 4, 6],
+                    "values": [1, 2, 3, 4, 5, 6],
                     "required": true
                 }
             ]

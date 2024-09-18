@@ -621,6 +621,14 @@ Object.assign(search, {
                 $('body').removeClass('no-scroll');
                 return updatePriceRefinementUrl($(this), e, IsMobile);
             })
+            .on("click", ".selected-refinement, .reset-container span", function () {
+                if ($(window).width() > 767) {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top - 95);
+                } else {
+                    $('html, body').scrollTop($(".heghtWidth").offset().top -35);
+                }
+                $('body').removeClass('no-scroll');
+            })
             // Handle apply filter refinement selection for mobile
             .on("click", ".refinements .apply-filter-button", function (e) {
                 e.preventDefault();
@@ -716,26 +724,40 @@ Object.assign(search, {
     },
 });
 function swatchesSlider() {
-    $(".swatches-slider")
-        .not(".slick-initialized")
-        .slick({
-            dots: false,
-            infinite: false,
-            speed: 300,
-            slidesToShow: 5,
-            slidesToScroll: 5,
-            responsive: [
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: 4,
-                        slidesToScroll: 4,
-                        infinite: false,
-                        dots: false,
-                    },
-                },
-            ],
-        });
+    var breakpointSize = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    var swatchesLimit = 0;
+    if(IsMobile){
+        swatchesLimit = 4;
+    } else {
+        swatchesLimit = 5;
+    }
+    $(".swatches-slider").each(function(){
+        if ($(this).parent().hasClass("enable-swatch-true")) {
+            if ($(this).children().length > swatchesLimit) {
+                $(this).slick({
+                  dots: false,
+                  infinite: false,
+                  speed: 300,
+                  slidesToShow: 5,
+                  slidesToScroll: 5,
+                  responsive: [
+                      {
+                          breakpoint: 768,
+                          settings: {
+                              slidesToShow: 4,
+                              slidesToScroll: 4,
+                              infinite: false,
+                              dots: false,
+                          },
+                      },
+                  ],
+                });
+              }
+        }
+      });
+
 }
 
 function applyCustomSelectSort() {
@@ -812,9 +834,11 @@ $(document).ready(function () {
             var searchAppliedContainer = $(".search-applied-container");
             var topValue = 0;
             
-            topValue = searchResultsTopContainer.offset().top;
-            if (IsMobile) {
-                topValue = searchResultsTopContainer.offset().top + 2000;
+            if (searchResultsTopContainer && searchResultsTopContainer.length) {
+                topValue = searchResultsTopContainer.offset().top;
+                if (IsMobile) {
+                    topValue = searchResultsTopContainer.offset().top + 2000;
+                }
             }
 
             if (position > topValue) {
@@ -836,6 +860,9 @@ $(document).ready(function () {
                 searchAppliedContainer.addClass("sticky");
             } else {
                 searchAppliedContainer.removeClass("sticky");
+                if(!IsMobile){
+                    searchAppliedContainer.css("top", "0");
+                }
             } 
 
             lastScrollTopSearchBr = position;
@@ -850,9 +877,11 @@ $(document).ready(function () {
             var refinementBar = searchResultsTopContainer.parent().find(".refinement-bar");
             var topValue = 0;
             
-            topValue = searchResultsTopContainer.offset().top;
-            if (IsMobile) {
-                topValue = searchResultsTopContainer.offset().top + 2000;
+            if (searchResultsTopContainer && searchResultsTopContainer.length) {
+                topValue = searchResultsTopContainer.offset().top;
+                if (IsMobile) {
+                    topValue = searchResultsTopContainer.offset().top + 2000;
+                }
             }
             if (position > topValue) {
                 var stickySearchOuterHeight = searchAppliedContainer.outerHeight();
@@ -867,7 +896,7 @@ $(document).ready(function () {
                 } else {
                     // searchAppliedContainer.css("top", "0");
                     searchAppliedContainer.css("position", "static");
-                    refinementBar.css("top", stickySearchOuterHeight);
+                    refinementBar.css("top", stickySearchOuterHeight + navBarOuterHeight);
                     searchAppliedContainer.addClass("desktop-sticky");
                 }
             } else {

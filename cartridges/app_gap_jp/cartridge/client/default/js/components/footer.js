@@ -79,9 +79,13 @@ module.exports = function () {
             $('.modal-backdrop.show').hide();
         }
     });
-
+    
     $(".site-search").on("click", function () {
-        $('.header-search-input').focus();
-        $('.header-search-input').select();
+        $('.search-mobile .header-search-input').focus();
+    });
+
+    $(".plp-sticky-search .site-search, .search-result-section .site-search ").on("click", function () { 
+        $('.search-mobile .header-search-input').focus();
+        $('.search-mobile .header-search-input').select();
     });
 };

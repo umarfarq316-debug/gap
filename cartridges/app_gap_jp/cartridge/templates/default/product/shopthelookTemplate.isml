@@ -1,0 +1,141 @@
+
+    <isset name="allProductDetails" value="${pdict.productsDetails}" scope="page"/>
+    <isset name="productDetails" value="${allProductDetails[0].product}" scope="page"/>
+    <isset name="productCopy" value="${productDetails}" scope="page"/>
+    <isset name="product" value="${productDetails}" scope="page"/>
+    <isset name="isBundle" value="${false}" scope="page"/>
+    <isset name="isQuickView" value="${true}" scope="page"/>
+    <isset name="isProductSet" value="${false}" scope="page" />
+    <isset name="loopState" value="${{count: 1}}" scope="page" />
+    <isinclude template="/components/modules" sf-toolkit="off" />
+    <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
+    <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+    <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail" data-pid="${product.id}">
+        <div class="row details-row">
+            <!-- Product Images Carousel -->
+            <div class="col-md-7">
+                <div class="row prod-imgs-section g-0">
+                    <div class="col-12  ${pdict.mainImage.length > 1 ? ' col-md-9' : 'col-md-12'}  order-md-2 gap-carousel">
+                        <div class="shoplook-mainslider carousel-inner pdp-main-carousel js-carousel-init">
+                            <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
+                                <isif condition="${loopState.count == 1}">
+                                    <div class="prod-image carousel-item" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
+                                        <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                    </div>
+                                </isif>
+                            </isloop>
+                        </div>
+                    </div>
+                    <isif condition="${pdict.carouselObjects.length > 1}">
+                        <div class="col-12 col-md-3 order-md-1 thumbnail-slider-wrap">
+                            <div class="shoplook-thumbnail-slider ">
+                                <div  class="carousel-indicators" >
+                                    <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState" >
+                                        <div class="prod-image carousel-item <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
+                                            <div class="img-wrap " data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
+                                                <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                            </div>
+                                        </div>
+                                    </isloop>
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+            <!-- Product Name and Number -->
+             <div class="col-md-5 product-details-block">
+                        <div class="full-product-details">
+                            <div class="product-name-container ${IsGAPBrand ? '' : 'hidden-lg-down'}">
+                                <h1 class="product-name">
+                                    <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                                    <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                                        <isprint value="${pdict.tzaAttributes.h1}"/>
+                                    <iselse>
+                                        <isprint value="${pdict.product.productName}"/>
+                                    </isif>
+                                </h1>
+                            </div>
+                            <div class="pricing-rating-container">
+                                <!-- Prices -->
+                                <div class="prices">
+                                    <isset name="price" value="${!empty(pdict.product.rangePrice) ? pdict.product.rangePrice : pdict.product.price}" scope="page" />
+                                    <isset name="brand" value="${pdict.product.brand}" scope="page" />
+                                    <isinclude template="product/components/pricing/main" />
+                                </div>
+                                <div class="review-section">
+                                    <isinclude template="product/components/pidRating" />
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap marketing-flags pdp-flag">
+                                <isinclude template="product/components/marketingFlags" />
+                            </div>
+
+                            <div class="attributes px-0">
+                                <!-- Attributes and Quantity -->
+                                <isinclude template="product/components/mainAttributes" />
+
+                                <isset name="isBundle" value="${false}" scope="page" />
+                                <isset name="loopState" value="${{count: 1}}" scope="page" />
+                                <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
+                                    <div class="${attr.id}-block" data-attr="${attr.id}">
+                                        <isinclude template="product/components/variationAttribute" />
+                                    </div>
+                                </isloop>
+
+                                <!-- Size Chart -->
+                                <isif condition="${product.variationAttributes && product.sizeChartId}">
+                                    <div class="size-chart">
+                                        <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
+                                        <isinclude template="product/components/sizeChart" />
+                                    </div>
+                                </isif>
+                                <div class="quantity-cart-wrap">
+                                    <div class="availability-qty">
+                                        <div class="qty-message-container">
+                                            <div class="simple-quantity form-group">
+                                            </div>
+                                        </div>
+
+                                        <!-- Product Availability -->
+                                        <div class="availability-message-container">
+                                            <isinclude template="product/components/productAvailability" />
+                                        </div>
+                                    </div>
+                                    <div class="prices-add-to-cart">
+                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}"/>
+                                            
+                                        <div class="row cart-and-ipay">
+                                            <div class="col-sm-12">
+                                                <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+
+                                                <div class="add-to-cart-wrap">
+                                                    <isinclude template="product/components/quantity" />
+                                                    <button class="add-to-cart btn btn-primary shoplook-add-to-cart mx-0 mx-ms-2 "
+                                                        data-pid="${pdict.product.id}">
+                                                        <i class="fa fa-shopping-bag"></i>
+                                                        <isif condition="${!pdict.product.readyToOrder}">
+                                                            ${Resource.msg('label.size', 'forms', null)}
+                                                        <iselse/>
+                                                            ${Resource.msg('label.addtocart', 'forms', null)}
+                                                        </isif>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="qty_error_msg"></div>
+                                <div class="view-prod-details text-center">
+                                    <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+        <div class="mlink-code d-none"> </div>
+        <isset name="product" value="${productCopy}" scope="page"/>
+    </div>
+

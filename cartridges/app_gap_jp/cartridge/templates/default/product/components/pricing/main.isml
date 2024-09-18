@@ -16,8 +16,15 @@
     </isif>
 
 <iselse>
-    <div class="price">
-        <isset name="isLowPrice" value="${}" scope="page" />
-        <isinclude template="/product/components/pricing/default" />
-    </div>
+    <isif condition="${pdict.shopTheLook && pdict.colorSwatches.groups && pdict.colorSwatches.groups.length <= 1}">
+        <div class="price">
+            <isset name="isLowPrice" value="${}" scope="page" />
+            <isinclude template="/product/components/pricing/default" />
+        </div>
+    <iselseif condition="${!pdict.shopTheLook}">
+        <div class="price">
+            <isset name="isLowPrice" value="${}" scope="page" />
+            <isinclude template="/product/components/pricing/default" />
+        </div>
+    </isif>
 </isif>

@@ -6,11 +6,25 @@
     assets.addCss("/css/experience/components/einstein/einsteinCarousel.css");
 
     assets.addJs("/js/einsteinCarousel.js");
-    assets.addJs("/js/carousel.js");
 </isscript>
 
-<div class="container carousel-brand-${pdict.brand} ${pdict.maxWidth}" style="height:fit-content;">
-
+<div class="container pd-einsteincarousel carousel-brand-${pdict.brand} ${pdict.maxWidth}" style="height:fit-content;">
+    <div class="ctitle d-flex">
+        <isif condition="${pdict.textHeadline}">
+            <h3 class="carousel-title carouselHeader" style="background-color: ${pdict.textBackGroundColor};width: 100%;">
+                <span style="color:${pdict.textFontColor};font-size:${pdict.textFontSize};line-height:${pdict.textFontSize};font-weight:${pdict.textFontWeight};text-align:${pdict.textAlign};display:block;position:relative;">${pdict.textHeadline}</span>
+            </h3>
+        </isif>
+        <isif condition="${pdict.ctaControl === true}">
+            <isif condition="${pdict.ctaText && pdict.ctaLink}">
+                <div class="explore-btn text-right headerAlign">
+                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink ? pdict.ctaLink : ""}${pdict.mlink ? (pdict.ctaLink && pdict.ctaLink.indexOf('?') != -1 ? '&' : '?') + 'mlink=' + pdict.mlink : ''}" style="border-color:${pdict.ctaBorderColor ? pdict.ctaBorderColor : ''};color:${pdict.ctaFontColor ? pdict.ctaFontColor : ''};background-color:${pdict.ctaBackgroundColor ? pdict.ctaBackgroundColor : ''};text-transform:none;text-decoration:none">
+                        <isprint value="${pdict.ctaText}" encoding="on" />
+                    </a>
+                </div>
+            </isif>
+        </isif>
+    </div>
     <div class="experience-einstein-carousel 
         displayProduct-${pdict.hidePrice} 
         displayPrice-${pdict.hidePrice}
@@ -18,59 +32,21 @@
         displayRatings-${pdict.hideRatings}
         experience-einstein-carouselCategory experience-einstein-carouselProduct einstein-carousel-category
         <isif condition="${pdict.bgImage !== null}"> einstein-carousel-relative</isif>"
-        <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor.value}"</isif>
+        <isif condition="${pdict.bgImage == null}">style="background-color:${pdict.bgColor ? pdict.bgColor.value : ''}"</isif>
         >
-        <div class="position-relative">
-            <isif condition="${pdict.textHeadline}">
-                <div class="row">
-                    <div class="col-12 ${pdict.bgImage ? 'position-absolute': ''}">
-                        <h3 class="carousel-title carouselHeader" style="
-                        background-color: ${pdict.textBackGroundColor};
-                        width: 100%;">
-                            <span style="
-                            color: ${pdict.textFontColor}; 
-                            font-size: ${pdict.textFontSize}; 
-                            font-weight: ${pdict.textFontWeight};
-                            text-align: ${pdict.textAlign};
-                            display: block;
-                            z-index: 9;
-                            position: relative;">${pdict.textHeadline}</span>
-                        </h3>
-                        <isif condition="${pdict.ctaControl === true}">
-                            <isif condition="${pdict.ctaText && pdict.ctaLink && pdict.bgImage}">
-                                <div class="explore-btn text-right headerAlign ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
-                                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
-                                        <isprint value="${pdict.ctaText}" encoding="on" />
-                                    </a>
-                                </div>
-                            </isif>
-                        </isif>
-                    </div>
-                </div>
-            </isif>
-            <isif condition="${pdict.bgImage}">
-                <figure class="photo-tile-figure">
-                    <picture>
-                        <source srcset="${pdict.bgImage.src.desktop}" media="(min-width: 1024px)"/>
-                        <source srcset="${pdict.bgImage.src.tablet}" media="(min-width: 768px)"/>
-                        <source srcset="${pdict.bgImageMobile.src.mobile}" media="(min-width: 300px)"/>
-                        <img
-                            class="photo-tile-image image-fluid" src=""
-                            style="--focal-point-x:${pdict.bgImage.focalPointX}; --focal-point-y:${pdict.bgImage.focalPointY}"
-                            <isif condition="${pdict.bgImage.alt}">alt="${pdict.bgImage.alt}" title="${pdict.bgImage.alt}"</isif>
-                        />
-                    </picture>
-                </figure>
-            </isif>
-        </div>
-        <isif condition="${pdict.ctaControl === true}">
-            <isif condition="${pdict.ctaText && pdict.ctaLink && !pdict.bgImage}">
-                <div class="explore-btn text-right ${pdict.ctaAppearance == "Button" ? "d-none d-md-block" : ""}">
-                    <a class="text-center ${pdict.ctaAppearance == "Button" ? "btn btn-outline-primary" : ""}" href="${pdict.ctaLink}" >
-                        <isprint value="${pdict.ctaText}" encoding="on" />
-                    </a>
-                </div>
-            </isif>
+        <isif condition="${pdict.bgImage}">
+            <figure class="photo-tile-figure">
+                <picture>
+                    <source srcset="${pdict.bgImage.src.desktop}" media="(min-width: 1024px)"/>
+                    <source srcset="${pdict.bgImage.src.tablet}" media="(min-width: 768px)"/>
+                    <source srcset="${pdict.bgImageMobile.src.mobile}" media="(min-width: 300px)"/>
+                    <img
+                        class="photo-tile-image image-fluid" src=""
+                        style="--focal-point-x:${pdict.bgImage.focalPointX}; --focal-point-y:${pdict.bgImage.focalPointY}"
+                        <isif condition="${pdict.bgImage.alt}">alt="${pdict.bgImage.alt}" title="${pdict.bgImage.alt}"</isif>
+                    />
+                </picture>
+            </figure>
         </isif>
         <div id="${pdict.id}"
             class="carousel einstein-carousel hide-indicators slide carousel-xs-${pdict.slidesToDisplay.xs}
@@ -82,6 +58,11 @@
             data-keyboard="true"
             data-interval="false"
             data-number-of-slides="<isprint value="${pdict.limit-1}" formatter="#" />"
+            data-displaycontrolsxs="${pdict.displayControls.xs ? pdict.displayControls.xs : false}"
+            data-displaycontrolssm="${pdict.displayControls.sm ? pdict.displayControls.sm : false}"
+            data-displayIndicatorsxs="${pdict.displayIndicators.xs ? pdict.displayIndicators.xs : false}"
+            data-displayIndicatorssm="${pdict.displayIndicators.sm ? pdict.displayIndicators.sm :false}"
+            data-displayIndicatorsmd="${pdict.displayIndicators.md ? pdict.displayIndicators.md : false}"
             data-sm="${pdict.slidesToDisplay.sm}"
             data-xs="${pdict.slidesToDisplay.xs}"
             data-md="${pdict.slidesToDisplay.md}"
@@ -105,23 +86,7 @@
             data-category-id="${pdict.categoryId}"
             data-brand="${pdict.brand}">
 
-            <div class="carousel-inner"></div>
-
-            <ol class="pd-carousel-indicators"></ol>
-
-            <ol class="hidden-indicators-template">
-                <li class="active"></li>
-            </ol>
-
-            <a class="carousel-control-prev" href="${"#" + pdict.id}" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Previous</span>
-            </a>
-
-            <a class="carousel-control-next" href="${"#" + pdict.id}" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Next</span>
-            </a>
+            <div class="carousel-inner sliderpd"></div>
 
         </div>
     </div>
