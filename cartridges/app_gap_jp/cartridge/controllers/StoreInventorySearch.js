@@ -159,8 +159,8 @@ server.get("GetStores", function (req, res, next) {
             var apiResponse = storeAPI.storeInventoryAPI(data);
             responseBody = apiResponse.response ? require("*/cartridge/scripts/helpers/json").parse(apiResponse.response) : null;
             if (apiResponse.responseCode === 200) {
-                var storeInventoryList = storeInventory.getStoreLists(responseBody);
-                if (storeInventoryList.length > 0) {
+                var storeInventoryList = (responseBody && responseBody.skus.length > 0) ? storeInventory.getStoreLists(responseBody) : "";
+                if (!empty (storeInventoryList) && (storeInventoryList.length > 0)) {
                     res.json(storeInventoryList);
                 } else {
                     res.json({
