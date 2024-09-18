@@ -55,7 +55,8 @@ function updatePrefecture() {
                         $("#district").prop('disabled', true);
                     }
                     const inStockStores = Object.values(data).filter(store => store.status === 'IN_STOCK'); 
-                    if (inStockStores.length === 0) {
+                    const lowStockStores = Object.values(data).filter(store => store.status === 'LOW_STOCK'); 
+                    if (inStockStores.length === 0 && lowStockStores.length === 0) {
                         $('.no-store-msg').text('在庫ありの店舗が見つかりませんでした。');
                         $('.no-store-msg').show();
                     } else {
@@ -176,13 +177,14 @@ function getStores() {
                     $(".store-time").hide();
                     $(".no-store-msg").show()
                 } else {         
-                    const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'IN_STOCK');              
+                    const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'IN_STOCK'); 
+                    const lowStockStores = Object.values(storeInventoryList).filter(store => store.status === 'LOW_STOCK');       
                     $(".store-time").show();
                     $('#store-checkbox').prop('checked', true);
                     var storesHtml = renderStores(storeInventoryList);
                     $('.stores-container').empty();
                     $(".stores-container").html(storesHtml);
-                    if (inStockStores.length === 0) {
+                    if (inStockStores.length === 0 && lowStockStores.length === 0) {
                         $('.no-store-msg').text('在庫ありの店舗が見つかりませんでした。');
                         $('.no-store-msg').show();
                     } else {
