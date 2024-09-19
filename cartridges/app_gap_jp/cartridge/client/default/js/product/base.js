@@ -577,12 +577,15 @@ function attributeSelect(selectedValueUrl, $productContainer) {
         $("body").trigger("product:beforeAttributeSelect",
             { url: selectedValueUrl, container: $productContainer });
 
+        $('.js-quickview-popup').spinner().start();
+        $('.quick-view-dialog').addClass('highlight');
         $.ajax({
             url: selectedValueUrl,
             method: "GET",
             success: function (data) {
                 handleVariantResponse(data, $productContainer);
                 updateCTAForComingSoonPDP(data, $productContainer);
+                $('.quick-view-dialog').removeClass('highlight');
                 updateOptions(data.product.optionsHtml, $productContainer);
                 if (data.shopTheLook) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, data.shopTheLook);
@@ -651,22 +654,41 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $("button.add-to-cart").text("COMING SOON");
                     $.spinner().stop();
                 } else {
-                    if (errorMessages) {
-                        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                            $("button.add-to-cart").text("Add to cart");
+                    if(data.shopTheLook) {
+                        if (errorMessages) {
+                            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                $("button.add-to-cart").text("Add to cart");
+                            } else {
+                                $("button.add-to-cart").text("カートに追加");
+                            }
+                            $.spinner().stop();
                         } else {
-                            $("button.add-to-cart").text("カートに追加");
+                            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                $("button.add-to-cart").text("Select size");
+                            } else {
+                                $("button.add-to-cart").text("サイズを選択");
+                            }
                         }
-                        $.spinner().stop();
                     } else {
-                        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                            $("button.add-to-cart").text("Select size");
-                        } else {
-                            $("button.add-to-cart").text("サイズを選択");
-                        }
-                    }    
+                        setTimeout(function () {
+                            if (errorMessages) {
+                                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                    $("button.add-to-cart").text("Add to cart");
+                                } else {
+                                    $("button.add-to-cart").text("カートに追加");
+                                }
+                                $.spinner().stop();
+                            } else {
+                                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                    $("button.add-to-cart").text("Select size");
+                                } else {
+                                    $("button.add-to-cart").text("サイズを選択");
+                                }
+                            }
+                        } ,1500);
+                    }
                 }   
-
+                
                 if($("#shopLookModal").length > 0) {
                     var mlinkCode = $("#shopLookModal .mlink-code").text();
                     var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
@@ -685,6 +707,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             },
             error: function () {
                 $.spinner().stop();
+                $('.quick-view-dialog').removeClass('highlight');
             }
         });
     }
