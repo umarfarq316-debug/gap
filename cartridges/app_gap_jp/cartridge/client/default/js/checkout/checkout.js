@@ -532,6 +532,7 @@ var address = require("../components/address");
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
                                 }
+                                $.spinner().stop();
                             } else {
                                 $(".invalid-address-err-message").hide();
                                 var redirect = $("<form>")
