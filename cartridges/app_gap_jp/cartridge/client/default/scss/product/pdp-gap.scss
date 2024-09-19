@@ -150,7 +150,7 @@
     .attributes {
         .swatch-circle {
             border: 0;
-            border-radius: 50%;
+            border-radius: 0;
             height: 3.8rem;
             width: 3.8rem;
         }
@@ -346,5 +346,53 @@
 
     .size-chart {
         box-shadow: none;
+    }
+}
+
+.product-detail {
+    .attributes, .size-chart {
+        box-shadow: none !important;
+    }
+    .pdp-color-swatches .color-attribute {
+        margin-right: 16px;
+    }
+    .pdp-color-swatches .color-attribute .swatch-circle.selected {
+        border: 2px solid #404040;
+        padding: 2px;
+    }
+    .product-details-block {
+        @include media-breakpoint-up(md) {
+            margin: 0 48px;
+        }
+    }
+    .attributes {
+        margin-top: 27px;
+    }
+    .swatches__scroll.pdp-color-swatches {
+        width: 100%;
+        display: flex;
+    }
+    .pdp-color-swatches .swatches-group-items {
+        display: block;
+    }
+    .swatches__color {
+        float: left;
+        width: 40px;
+        height: 40px;
+        margin-right: 16px;
+        margin-bottom: 16px;
+    }
+    .attribute .swatches-group {
+        margin-bottom: 16px;
+    }
+    .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
+        width: 6.365rem;
+        height: 4px;
+        left: -13px;
+        top: 17px;
+        background: #EDEDED;
+        border: 0.1rem solid #EDEDED;
+        transform: rotate(-46deg);
+        bottom: -5%;
     }
 }
