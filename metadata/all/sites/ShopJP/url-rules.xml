@@ -31,7 +31,6 @@
         <pipeline-alias pipeline="Login-Logout">logout</pipeline-alias>
         <pipeline-alias pipeline="Address-AddAddress">addnewaddress</pipeline-alias>
         <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
-        <pipeline-alias pipeline="BlogLink-Home">blog</pipeline-alias>
         <pipeline-alias pipeline="Cart-Show">cart</pipeline-alias>
         <pipeline-alias pipeline="Account-EditProfile">editprofile</pipeline-alias>
         <pipeline-alias pipeline="StaffStyling-GaiaxShowThumbnail">staffstyling-post</pipeline-alias>
@@ -57,7 +56,6 @@
         <pipeline-alias pipeline="CustomerService-HelpPage">customerservice</pipeline-alias>
         <pipeline-alias pipeline="Product-GetPrimaryImage">getPrimaryImage</pipeline-alias>
         <pipeline-alias pipeline="Account-Rewards">rewards</pipeline-alias>
-        <pipeline-alias pipeline="BlogLink-Home">blog</pipeline-alias>
     </pipeline-aliases>
     <pipeline-trailing-slash>true</pipeline-trailing-slash>
     <pipeline-perform-redirect>true</pipeline-perform-redirect>
