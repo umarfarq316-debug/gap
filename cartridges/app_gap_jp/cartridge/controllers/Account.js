@@ -296,7 +296,6 @@ server.replace(
                 var target = req.querystring.rurl || 1;
                 res.json({
                     success: true,
-                    apiResponse: apiResponse,
                     redirectUrl: URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString()
                 });
 
