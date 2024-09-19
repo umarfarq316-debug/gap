@@ -260,6 +260,12 @@ module.exports = function () {
                 $('.history-list li').filter(function () {
                     return $(this).text().trim().includes(deleteKeyword);
                 }).remove();
+
+                if ($('.history-list li').length === 0) {
+                    $('.history-section').addClass('d-none');
+                } else {
+                    $('.history-section').removeClass('d-none');  // Ensure the section is visible if there are items
+                }
             },
             error: function (xhr, status, error) {
                 console.error('Error sending value:', status, error);
