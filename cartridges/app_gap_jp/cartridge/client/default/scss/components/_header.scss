@@ -354,8 +354,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 }
 
 .suggestions-wrapper-static .default-suggestions {
-    height: 500px;
-    overflow: scroll;
+    max-height: 500px;
+    overflow-y: auto;
 }
 
 h3.carousel-title.carouselHeader > span {
@@ -367,4 +367,24 @@ h3.carousel-title.carouselHeader > span {
     @include media-breakpoint-down (sm) {
         display: none;
     }
+}
+
+.js-quickview-popup .veil:nth-child(2) {
+    display: block;
+}
+
+.js-quickview-popup .veil {
+    display: none;
+}
+.modal-dialog.quick-view-dialog.highlight .modal-footer, .modal-dialog.quick-view-dialog.highlight .modal-header {
+    background-color: #000 !important;
+    opacity: 0.5;
+    border-top: transparent !important;
+    pointer-events: none;
+}
+
+.highlight .add-to-cart {
+    border: none;
+    background: #000;
+    opacity: 0.3;
 }
