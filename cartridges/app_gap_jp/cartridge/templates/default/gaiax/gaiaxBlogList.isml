@@ -6,9 +6,9 @@
     <isdecorate template="common/layout/page">
         <isscript>
             var pageContext = { // eslint-disable-line no-unused-vars
-                title: "blogList",
-                type: "blogList",
-                ns: "blogList"
+                title: "Blog",
+                type: "Blog",
+                ns: "Blog"
             };
         </isscript>
         <div class="gaiax-container container px-lg-6">
