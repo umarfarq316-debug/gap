@@ -44,9 +44,6 @@ server.replace('Load', function (req) {
 
         if (component.model.type === 'product') {
             var product = ProductMgr.getProduct(component.model.id);
-            if (!product || !product.online) {
-                return;
-            }
             model.apiProduct = product;
             model.product = newFactory.get({ pid: component.model.id, pview: 'tile' });
             model.urls = {

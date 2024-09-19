@@ -36,7 +36,7 @@
     <div class="search-results" role="listbox" id="search-results">
         <div class="prod-results">
             <ul class="items">
-                <li class="item"  id="phrase-1-${listindex.index}" role="option">
+                <li class="item"  id="phrase-1-0" role="option">
                     <a class="suggestion-link d-flex" href="${URLUtils.url('Search-Show', 'q', pdict.searchTerms)}">
                         <b><isprint value="${pdict.searchTerms}" /></b>
                     </a>
@@ -58,30 +58,33 @@
         </div>
 
         <iscomment> category  suggestion </iscomment>
-        <iscomment> <div class="category-results">
-            <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
-                <div class="category-header">
+        <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+        <isif condition="${preferences.getValue('enableCategorySuggestion')}">
+            <div class="category-results">
+                <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
+                    <div class="category-header">
                         ${Resource.msg('label.suggest.categories', 'search', null)}
-                </div>
-                <ul class="items list">
-                    <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex" begin="0" end="2">
-                        <li class="item" id="category-${listindex.index}" role="option" style="font">
-                            <a href="${category.url}" class="suggestion-link d-flex">
-                                <span class="name">
-                                    <isprint value="${category.name}" encoding="off" />
+                    </div>
+                    <ul class="items list">
+                        <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex" begin="0" end="2">
+                            <li class="item" id="category-${listindex.index}" role="option" style="font">
+                                <a href="${category.url}" class="suggestion-link d-flex">
+                                    <span class="name">
+                                        <isprint value="${category.name}" encoding="off" />
+                                    </span>
+                                </a>
+                            </li>
+                            <isif condition="${category.parentCategoryName}">
+                                <span class="parentCatStyle">
+                                    <isprint value="${category.parentCategoryName}" encoding="off" />
                                 </span>
-                            </a>
-                        </li>
-                        <isif condition="${category.parentCategoryName}">
-                            <span class="parentCatStyle">
-                                <isprint value="${category.parentCategoryName}" encoding="off" />
-                            </span>
-                        </isif>
-                    </isloop>
-                </ul>
-            </isif>
-        </div> </iscomment>
-     </div>
+                            </isif>
+                        </isloop>
+                    </ul>
+                </isif>
+            </div>
+        </isif>
+    </div>
 </div>
 
 

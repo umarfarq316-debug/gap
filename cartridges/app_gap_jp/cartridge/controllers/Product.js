@@ -32,8 +32,7 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
     var isComingFromPLP = false;
     var cid = req.querystring.cid;
     var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-
-
+    var params = req.querystring;
     if (cid !== undefined) {
         isComingFromPLP = true;
     }
@@ -65,7 +64,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
                 schemaData: showProductPageHelperResult.schemaData,
                 isComingFromPLP: isComingFromPLP,
                 isGAPBrand:isGAPBrand,
-                cid: cid
+                cid: cid,
+                params: params
             });
         }
     }
@@ -84,9 +84,10 @@ server.append("Show", function (req, res, next) {
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
+    var storeSearchEnable = preferences.getBrandValueFromJson("store_search_enable");
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     viewData.socialIcons = socialPreferences;
-
+    viewData.storeSearchEnable = storeSearchEnable ? storeSearchEnable.enable : "" ;
     if (viewData.product && viewData.product.variationAttributes) {
         var variationAttributes = viewData.product.variationAttributes;
 
@@ -133,6 +134,25 @@ server.append("Show", function (req, res, next) {
         if (chkProductImg === 0 && !alternateImages) {
             Logger.error("Images (hi-res) are not available for : " + viewData.product.raw);
         }
+    }
+
+    if (viewData.product.productType === "variant") {
+        var ProductMgr = require("dw/catalog/ProductMgr");
+        var apiProduct = ProductMgr.getProduct(viewData.product.id);        
+        var variationGroups = apiProduct.getVariationModel().getVariationGroups();
+        var storeProdId = null;
+        
+        for (var i = 0; i < variationGroups.length; i++) {
+            var variationGroup = variationGroups[i];
+            var variants = variationGroup.getVariants();
+            for (var j = 0; j < variants.length; j++) {
+                if (variants[j].getID() === viewData.product.id) {
+                    storeProdId = variationGroup.ID;
+                    break;
+                }
+            }
+        }
+        viewData.storeProdId = storeProdId;
     }
 
     res.setViewData(viewData);
@@ -218,7 +238,17 @@ server.append("Variation", function (req, res, next) {
 
     //Purchase Limit
     var apiProduct = ProductMgr.getProduct(viewData.product.id);
-
+    var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
+    var productColorID;
+    if (apiProduct.ID.length == 13 || apiProduct.ID.length == 14) {
+        productColorID = apiProduct.ID.length == 13 ? apiProduct.ID.substring(0, 9): apiProduct.ID.substring(0, 10);
+    } else {
+        productColorID = viewData.product.id;
+    }
+    var comingSoon = cartHelpers.isProductComingSoon(productColorID);
+    viewData.isComingSoon = comingSoon;
+    viewData.comingSoonMsg = require('dw/web/Resource').msgf('label.comingSoon', 'common', null);
+    
     if (isShopTheLook) {
         var urlPrefix = preferences.getValue("akamaiPrefix");
         var images = viewData.product.images ? viewData.product.images["hi-res"] : [];
@@ -257,7 +287,7 @@ server.append("Variation", function (req, res, next) {
     if (apiProduct.variant && apiProduct.getPriceModel() && !apiProduct.getPriceModel().getPriceInfo()) {
         Logger.error("Pricebook is not available for : " + apiProduct);
     }
-    
+    viewData.productUrl = URLUtils.url('Product-Show', 'pid', viewData.product.id).relative().toString()
     res.setViewData(viewData);
 
     return next();

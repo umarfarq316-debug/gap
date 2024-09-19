@@ -81,18 +81,19 @@ function init(model, context) {
     model.CTAButton = context.content.CTAButton ? context.content.CTAButton : null;
 
     model.carouselConfig = {
-        infinite: false,
+        infinite: true,
         mobileFirst: true,
         slidesToShow: context.content.xsCarouselSlidesToDisplay + 0.5,
-        dots: context.content.xsCarouselIndicators,
-        arrows: context.content.xsCarouselControls,
+        dots: context.content.xsCarouselIndicators ? context.content.xsCarouselIndicators : false,
+        arrows: context.content.xsCarouselControls ? context.content.xsCarouselControls : false,
         responsive: [
             {
                 breakpoint: 768,
                 settings: {
                     slidesToShow: context.content.smCarouselSlidesToDisplay + 0.5,
                     dots: context.content.smCarouselIndicators,
-                    arrows: context.content.smCarouselControls
+                    arrows: context.content.smCarouselControls,
+                    infinite: false,
                 }
             },
             {
@@ -100,7 +101,8 @@ function init(model, context) {
                 settings: {
                     slidesToShow: context.content.mdCarouselSlidesToDisplay + 0.1,
                     dots: context.content.mdCarouselIndicators,
-                    arrows: context.content.mdCarouselControls
+                    arrows: context.content.mdCarouselControls,
+                    infinite: false,
                 }
             }
         ]

@@ -1,0 +1,45 @@
+<isif condition="${brandHelper.isGAPBrand()}">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-7 col-xl pe-lg-0 ${!brandHelper.isGAPBrand() ? "px-0 ps-lg-3" : ""}">
+        <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
+            <div class="product-image-container d-flex">
+                <div class="gap-carousel main-images col-lg-10 order-1 order-lg-2">
+                    <div class="carousel-inner pdp-main-carousel ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-carousel-init': ''}" role="listbox">
+                        <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                            
+                                <div class='carousel-item zoom-box image-video-section <isif condition="${loopStatus.index == 0}">active</isif>'>
+                                    <ispicture
+                                        p_img_class="${'d-block img-fluid'}"
+                                        p_src="${carouselObject.url}"
+                                        p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                        p_img_type="${pdict.carouselObjects.length > 1 ? 'pdpMain' : ''}"
+                                        p_data_attrs="${'ref=' + carouselObject.url}"
+                                    />
+                                </div>
+                             
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<iselse>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0">
+        <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
+            <div class="product-image-container d-md-flex">
+                <div class="br-carousel main-images pdp-images ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''}">
+                    <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                        <div class="product-image col-12" id="img-container">
+                            <ispicture
+                                p_img_class="${'d-block img-fluid'}"
+                                p_src="${carouselObject.url}"
+                                p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                p_img_type="${product.carouselObject && product.carouselObject.length > 1 ? 'pdpMain' : ''}"
+                                p_data_attrs="${'ref=' + carouselObject.url}"
+                            />
+                        </div>
+                    </isloop>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>

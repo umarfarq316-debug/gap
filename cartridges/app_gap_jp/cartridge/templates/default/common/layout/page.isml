@@ -23,7 +23,9 @@
             <div role="main" id="maincontent">
                 <isreplace/>
             </div>
-            <isinclude template="/components/footer/pageFooter" />
+            <isif condition="${pdict.action !== 'StoreInventorySearch-Show'}">
+                <isinclude template="/components/footer/pageFooter" />
+            </isif>
         </div>
         <div class="error-messaging"></div>
         <div class="modal-background"></div>

@@ -25,6 +25,9 @@ module.exports.render = function (context, modelIn) {
     model.ctaControl = content.get("ctaControl");
     model.ctaLink = content.get("ctaLink");
     model.ctaAppearance = content.get("ctaAppearance");
+    model.ctaBackgroundColor = content.get("ctaBackgroundColor");
+    model.ctaBorderColor = content.get("ctaBorderColor");
+    model.ctaFontColor = content.get("ctaFontColor");
     var product = context.content.product;
     if (product) {
         model.secondaryProductId = '';
@@ -52,6 +55,10 @@ module.exports.render = function (context, modelIn) {
         sm: context.content.smCarouselIndicators ? 'indicators-sm' : '',
         md: context.content.mdCarouselIndicators ? 'indicators-md' : ''
     };
+    model.displayControls = {
+        xs: context.content.xsCarouselControls ? 'controls-xs' : '',
+        sm: context.content.smCarouselControls ? 'controls-sm' : ''
+    };
     
     model.brand = BrandHelper.getActiveBrandId();
     model = carouselBuilder.init(model, context);
@@ -63,7 +70,7 @@ module.exports.render = function (context, modelIn) {
     model.productname = context.content.productname;
     model.price = context.content.price;
     model.marketingflag = context.content.marketingflag;
-    model.mlink = context.content.mlink;
+    model.mlink = context.content.mlink ? context.content.mlink : null;
     model.maxWidth = context.content.maxWidth;
 
     var backgroundImage = context.content.backgroundImage;
