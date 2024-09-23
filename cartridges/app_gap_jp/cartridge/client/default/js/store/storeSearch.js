@@ -45,6 +45,7 @@ function updatePrefecture() {
                 } else if (data.noStoreMsg) {
                     $(".no-store-msg").text(data.noStoreMsg); 
                     $(".no-store-msg").show();
+                    $("#district").prop('disabled', true);
                 } else {
                     var storesHtml = renderStores(data);
                     $('.stores-container').empty();
