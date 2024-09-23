@@ -1,0 +1,39 @@
+
+<input type="hidden" class="store-inventory" value="${URLUtils.url('StoreInventorySearch-UpdatePrefecture')}">
+<input type="hidden" class="get-stores" value="${URLUtils.url('StoreInventorySearch-GetStores')}">
+<input type="hidden" class="prodId" value="">
+<div class="form-group field-main field-standard region-selector col-12  mt-0 mb-3 <isif condition="${!!pdict.storeForm.storeField.region.mandatory === true}">required</isif>">
+    <div class="d-flex flex-row mx-0 g-0 gap-1">
+        <div class="form-group field-main required mb-0">
+            <select id="regionSelect"
+                name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
+                class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1"
+                disabled>
+                <option value="${Resource.msg('store.region','storeInventory', null)}" selected="selected" disabled="disabled"></option>
+                <isloop items=${pdict.uniqueRegionsArray} var="region">
+                    <option id="${region.regionName}" class="${region.check ? '' : 'getStoreList' }" value="${region.check ? (URLUtils.url('StoreInventorySearch-UpdatePrefecture', 'region', region.regionName)) : (URLUtils.url('StoreInventorySearch-GetStores', 'region', region.regionName))}" <isif condition="${region.regionName.selected}">selected</isif>>${region.regionName}</option>
+                </isloop>
+            </select>
+            <label class="form-control-label form-con-store" for="storeInventory">
+                <isprint value="${Resource.msg('store.region','storeInventory',null)}" />
+            </label>
+        </div>
+    </div>
+</div>
+<div class="form-group field-main field-standard district-selector col-12   mt-0 mb-3 <isif condition="${!!pdict.storeForm.storeField.district.mandatory === true}">required</isif>">
+    <div class="d-flex flex-row mx-0 g-0 gap-1">
+        <div class="district-field form-group field-main required mb-0">
+            <select id="district"
+                name="district" data-label="${Resource.msg('store.prefecture','storeInventory',null)}"
+                class="district-selector form-select custom-select district-selector svg-bg-icon-arrow-down px-2 py-1"
+                disabled >
+                <option value='${Resource.msg('store.prefecture','storeInventory', null)}' selected="selected" disabled="disabled"></option>
+                <!-- Options will be dynamically inserted here by JavaScript -->
+            </select>
+            <label class="form-control-label form-con-store" for="storeInventory">
+                <isprint value="${Resource.msg('store.prefecture','storeInventory',null)}" />
+            </label>
+        </div>
+    </div>
+</div>
+

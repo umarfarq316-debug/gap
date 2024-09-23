@@ -306,6 +306,16 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 .search-results {
                     margin-left: 40px;
 
+                    a{
+                        b {
+                            color: $nero;
+                            font-family: $font-lynstone;
+                            font-size: 16px !important;
+                            font-style: normal;
+                            font-weight: 700;
+                        }
+                    }
+
                     @include media-breakpoint-down(lg) {
                         margin-left: 0;
                     }
@@ -484,4 +494,17 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
     }
 }
+ 
+.parentCatStyle {
+    color: $gray42;
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+}
 
+.js-quickview-popup {
+    .veil {
+        z-index: 2010;
+    }
+}

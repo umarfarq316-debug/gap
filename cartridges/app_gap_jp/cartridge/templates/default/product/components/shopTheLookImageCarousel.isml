@@ -1,0 +1,60 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl pe-lg-0 ${!brandHelper.isGAPBrand() ? " ps-lg-3" : ""}">
+    <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
+        <div class="product-image-container ${pdict.carouselObjects && pdict.carouselObjects.length == 1 ? 'd-block': ''}">
+            <div class="gap-carousel main-images col-lg-12 ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'col-9 col-lg-12': ''} ">
+                <div class="carousel-inner pdp-main-carousel ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-carousel-init': ''}" role="listbox">
+                    <isloop items="${pdict.C}" var="carouselObject" status="loopStatus">
+                        <div class='carousel-item zoom-box image-video-section <isif condition="${loopStatus.index == 0}">active</isif>'>
+                            <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
+                                <video class="product-video" id="home-video" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
+                                    <source src="${carouselObject.url}" type="video/mp4">
+                                </video>
+                                <div class="video-play-button">
+                                    <div class="video-play-icon">
+                                        <i class="svg-icon svg-bg-icon-play"></i>
+                                    </div>
+                                </div>
+                            <iselse>
+                                <ispicture
+                                    p_img_class="${'d-block img-fluid'}"
+                                    p_src="${carouselObject.url}"
+                                    p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                    p_img_type="${pdict.carouselObjects.length > 1 ? 'pdpMain' : ''}"
+                                    p_data_attrs="${'ref=' + carouselObject.url}"
+                                />
+                            </isif>
+                        </div>
+                    </isloop>
+                </div>
+            </div>
+
+            <div class="thumbnails  col-lg-12 ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'col-3 col-lg-12': ''} ${pdict.carouselObjects && pdict.carouselObjects.length == 1 ? 'd-none': ''}">
+                <ol class="carousel-indicators" aria-hidden="true">
+                    <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                        <li data-target="${"#"}pdpCarousel-${product.id}" data-slide-to="${loopStatus.index}" class='<isif condition="${loopStatus.index == 0}">active</isif>'>
+                            <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
+                                <video class="d-block img-fluid" alt="${carouselObject.alt}-${carouselObject.index} controls" playsinline>
+                                    <source src="${carouselObject.url}" type="video/mp4">
+                                </video>
+                                <div class="thumbnail-video-play-button">
+                                    <div class="thumbnail-video-play-icon">
+                                        <i class="svg-icon svg-bg-icon-play"></i>
+                                    </div>
+                                </div>
+                            <iselse>
+                                <ispicture
+                                    p_img_class="${'d-block img-fluid'}"
+                                    p_src="${carouselObject.url}"
+                                    p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                    p_img_type="${'pdpThumbnail'}"
+                                />
+                            </isif>
+                        </li>
+                    </isloop>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>

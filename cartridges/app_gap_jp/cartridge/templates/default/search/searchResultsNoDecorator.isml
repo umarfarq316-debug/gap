@@ -226,7 +226,7 @@
                                 </div>
                             </isif>
                             <div class="d-flex search-filter-section">
-                                <div class="col-6 filter-button px-0">
+                                <div class="col-4 filter-button px-0">
                                     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
                                     <button type="button" class="btn btn-primary filter-results col-12">
                                         <isinlinesvg svg_src="icon-sliders" svg_width="16" />
@@ -234,9 +234,45 @@
                                         ${selectedFilters.length > 0 ? '(' + selectedFilters.length + ')' : ''}
                                     </button>
                                 </div>
-                                <div class="col-6 col-lg-12 px-0 sort-by-section">
+                                <div class="col-4 col-lg-12 px-0 sort-by-section">
                                     <div class="sort-container position-relative">
                                         <isinclude template="search/sortOrderMenu" />
+                                    </div>
+                                </div>
+                                <div class="col search-icon-filters position-relative">
+                                    <span class="svg-icon icon svg-wrapper svg-icon-search br-plp-search-icon">
+                                        <isinlinesvg svg_src="icon-search" svg_width="24" />
+                                    </span>
+                                    <div class="search-show-long">
+                                        <form role="search"
+                                            action="${URLUtils.url('Search-Show')}"
+                                            method="get"
+                                            name="simpleSearch"
+                                        >
+                                            <isinlinesvg svg_src="icon-search" svg_width="24" />
+                                            <input class="form-control search-field header-search-input"
+                                                type="search"
+                                                name="q"
+                                                value="${"productSearch" in pdict ? pdict.productSearch.headerSearchValue : ""}"
+                                                placeholder="${brandHelper.getResourceMsg('label.header.searchwatermark','search')}"
+                                                role="combobox"
+                                                aria-describedby="search-assistive-text"
+                                                aria-haspopup="listbox"
+                                                aria-owns="search-results"
+                                                aria-expanded="false"
+                                                aria-autocomplete="list"
+                                                aria-activedescendant=""
+                                                aria-controls="search-results"
+                                                aria-label="${Resource.msg('simplesearch.searchtext', 'common', null)}"
+                                                autocomplete="off" />
+                                            <button type="reset" name="reset-button" class="fa fa-times reset-button d-none" aria-label="${Resource.msg('label.header.search.clear', 'common', null)}"></button>
+                                            <button type="submit" name="search-button" class="fa fa-search d-none" aria-label="${Resource.msg('label.header.search.go', 'common', null)}"></button>
+                                            <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
+                                            <div class="suggestions-wrapper-static d-none">
+                                                <isinclude template="/components/header/defaultSuggestions" />
+                                            </div>
+                                            <input type="hidden" value="${pdict.locale}" name="lang">
+                                        </form>
                                     </div>
                                 </div>
                             </div>

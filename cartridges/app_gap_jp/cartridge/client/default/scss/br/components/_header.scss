@@ -716,7 +716,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             a{ font-family: "Lynstone-regular";
                 color: $black;
                 b {
-                    font-family: "Lynstone";
+                    color: black;
+                    font-family: $font-lynstone;
+                    font-size: 16px !important;
+                    font-style: normal;
+                    font-weight: 700;
                 }
             }
         }
@@ -952,6 +956,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
     .history-list li {
         color: $black;
+        a {
+            text-decoration: none;
+        }
     }
     .history-list li .icon-del {
         font-family: sans-serif;
@@ -999,4 +1006,12 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     @include media-breakpoint-down(sm) {
         flex-direction: column !important;
     }
+}
+ 
+.parentCatStyle {
+    color: #6666;
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
 }

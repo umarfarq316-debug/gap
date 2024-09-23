@@ -8,12 +8,13 @@ module.exports = {
     ORDER_NUMBER_SERVICE: "gaptech.orders.https.all",
     CC_TOKEN_SERVICE: "gaptech.vault.vaultid.post",
     AVS_SERVICE: "gaptech.avs.https.post",
-    CC_AUTH_FRAUD_SERVICE: "gaptech.cc.auth.fraud.post",
+    CC_AUTH_SERVICE: "gaptech.cc.auth.post",
     ADDRESS_GET_SERVICE: "gaptech.address.https.get",
     ADDRESSES_GET_SERVICE: "gaptech.addresses.https.get",
     ADDRESS_POST_SERVICE: "gaptech.address.https.post",
     ADDRESS_UPDATE_SERVICE: "gaptech.address.https.update",
     ADDRESS_DELETE_SERVICE: "gaptech.address.https.delete",
+    CC_FRAUD_CHECK_SERVICE: "gaptech.cc.fraud.validation.post",
     GET_CUSTOMER_FRAUD_STATUS_SERVICE: "gaptech.customer.fraud.status.get",
     VERTEX_SERVICE: "gaptech.vertex.post.taxes",
     CUSTOMER_GET_SERVICE: "gaptech.profile.customers.all",
@@ -28,6 +29,7 @@ module.exports = {
     CUSTOMER_NOTIFICATION_SERVICE: "gaptech.customer.notification.all",
     BLUEFIN_PAYMENT_TOKEN_SERVICE: "gaptech.bluefin.token.post",
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",
+    STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -46,6 +48,7 @@ module.exports = {
     CREDIT_CARD_VAULT_IDS_ENDPOINT: "/vault-ids",
     CREDIT_CARD_BLUEFIN_VAULT_IDS_ENDPOINT: "/token-entries/search",
     BLUEFIN_TOKEN_READ_ENDPOINT: "/api/tokenization/read",
+    STORE_INVENTORY_ENDPOINT: "/catalog_inventory_statuses/v2/store_sku_statuses?market=JP",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
@@ -65,4 +68,5 @@ module.exports = {
     CONTENT_TYPE_MULTIPART: "multipart/form-data",
     CONTENT_TYPE_TEXT: "text/plain",
     CONTENT_TYPE_HTML: "text/html",
+    STORE_CONTENT_TYPE_JSON: "application/vnd.snake+json",
 };

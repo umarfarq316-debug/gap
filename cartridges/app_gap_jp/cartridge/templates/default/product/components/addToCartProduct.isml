@@ -157,12 +157,12 @@
 
                             </div>
                             <div class="row button-row">
-                                <div class="col-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons moder-right">
                                     <a class="continue-shopping " href="" data-bs-dismiss="modal">
                                         <isprint value="${Resource.msg('addtocart.modal.continue.shopping', 'product', null)}" encoding="off" />
                                     </a>
                                 </div>
-                                <div class="col-6 bottom-buttons">
+                                <div class="col-6 bottom-buttons moder-left">
                                     <a class="proceed-checkout" href="${URLUtils.url("Cart-Show")}">
                                         <isprint value="${Resource.msg('addtocart.modal.proceed.checkout', 'product', null)}" encoding="off" />
                                     </a>

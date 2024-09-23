@@ -31,7 +31,7 @@
 
             <isinclude template="checkout/shipping/shipmentCard" />
         </div>
-        <div class="invalid-address-err-message msg2">
+        <div class="invalid-address-err-message msg2 bluefin-error-message">
             ${Resource.msg("address.service.invalid.address.error","address",null)}
         </div>
         <div class="col-12 next-step-button-shipping next-step-button d-none">

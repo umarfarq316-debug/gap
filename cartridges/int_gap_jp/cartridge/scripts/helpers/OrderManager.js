@@ -708,7 +708,7 @@ OrderManager.prototype = {
                 var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
 
                 // If Auth call throws error or in case of timeout, send basic details for reauthorization
-                if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
+                if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.authorizations)) {
 
                     var failedAuthCard = {
                         cardIdentifier: currentPaymentInstrument.creditCardToken,
@@ -728,21 +728,21 @@ OrderManager.prototype = {
 
                     creditcards.push(failedAuthCard);
                 } else {
-                    var authHeader = paymentGatewayResponse.auth_response;
-                    var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                    var authHeader = paymentGatewayResponse.header;
+                    var paymentAuthorization = paymentGatewayResponse.authorizations[0];
                     var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
                         ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
-                    var transactionGuid = paymentAuthorization.payment_transaction_guid;
+                    var transactionGuid = paymentAuthorization.paymentTransactionGUID;
                     var requestedAmount = paymentTransaction.amount.value;
 
                     // payment card/payment instrument details
                     var creditcard = {
-                        cardIdentifier: paymentAuthorization.payment_identifier,
-                        cardIdentifierFormat: paymentAuthorization.payment_identifier_format,
+                        cardIdentifier: paymentAuthorization.paymentIdentifier,
+                        cardIdentifierFormat: paymentAuthorization.paymentIdentifierFormat,
                         cardHolderName: currentPaymentInstrument.creditCardHolder,
                         expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
                         expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                        cardType: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                        cardType: paymentAuthorization.cardType || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
                         displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
                         paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
                         creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
@@ -783,39 +783,39 @@ OrderManager.prototype = {
 
         try {
             if (!empty(paymentAuthorization)) {
-                var transactionGuid = paymentAuthorization.payment_transaction_guid;
+                var transactionGuid = paymentAuthorization.paymentTransactionGUID;
                 var transactionDetails = paymentAuthorization.details || {};
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.response_code)) {
-                    ccAuth.authorizationStatusCode = transactionDetails.response_code;
+                if (!empty(transactionDetails) && !empty(transactionDetails.responseCode)) {
+                    ccAuth.authorizationStatusCode = transactionDetails.responseCode;
                 }
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.authorization_code)) {
-                    ccAuth.authorizationId = transactionDetails.authorization_code;
+                if (!empty(transactionDetails) && !empty(transactionDetails.authorizationCode)) {
+                    ccAuth.authorizationId = transactionDetails.authorizationCode;
                 }
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.address_verification_result_code)) {
-                    ccAuth.avsResponse = transactionDetails.address_verification_result_code;
+                if (!empty(transactionDetails) && !empty(transactionDetails.addressVerificationResultCode)) {
+                    ccAuth.avsResponse = transactionDetails.addressVerificationResultCode;
                 }
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.authorization_expiry_date)) {
-                    ccAuth.authExpirationDate = transactionDetails.authorization_expiry_date;
+                if (!empty(transactionDetails) && !empty(transactionDetails.authorizationExpiryDate)) {
+                    ccAuth.authExpirationDate = transactionDetails.authorizationExpiryDate;
                 }
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.transaction_date_time)) {
-                    ccAuth.authDateTime = transactionDetails.transaction_date_time;
+                if (!empty(transactionDetails) && !empty(transactionDetails.transactionDateTime)) {
+                    ccAuth.authDateTime = transactionDetails.transactionDateTime;
                 }
 
-                if (!empty(transactionDetails) && !empty(transactionDetails.cvv_response_code)) {
-                    ccAuth.cvvResponse = transactionDetails.cvv_response_code;
+                if (!empty(transactionDetails) && !empty(transactionDetails.cvvResponseCode)) {
+                    ccAuth.cvvResponse = transactionDetails.cvvResponseCode;
                 }
 
                 if (!empty(requestedAmount)) {
                     ccAuth.requestedAmount = requestedAmount.toString();
                 }
 
-                if (!empty(paymentAuthorization.auth_amount)) {
-                    ccAuth.processedAmount = paymentAuthorization.auth_amount;
+                if (!empty(paymentAuthorization.authAmount)) {
+                    ccAuth.processedAmount = paymentAuthorization.authAmount;
                 }
 
                 if (!empty(transactionDetails) && !empty(transactionDetails.aci)) {

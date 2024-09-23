@@ -12,10 +12,6 @@
                     <isif condition="${pdict.display.swatches !== false}">
                         <isinclude template="product/components/productTileSwatch" />
                     </isif>
-                <iselseif condition="${pdict.showOnRecommendation !== "false" && pdict.showOnRecommendation !== null}">
-                    <isif condition="${pdict.display.swatches !== false}">
-                        <isinclude template="product/components/productTileSwatch" />
-                    </isif>
                 </isif>
             </isif>
         </isif>

@@ -12,10 +12,12 @@ var PowerReviews = require("*/cartridge/scripts/lib/libPowerReviews");
 function afterFooter(pdict) {
     var libPR = new PowerReviews(request.locale);
 
-    if (libPR.getOnlineStatus() && libPR.isPageAllowed(pdict.action)) {
-        ISML.renderTemplate("powerreviews/include", {
-            libPR: libPR
-        });
+    if (libPR.getOnlineStatus()) {
+        if (libPR.isPageAllowed(pdict.action) || (!empty(pdict.page) && libPR.isPageAllowed(pdict.page.ID))) {
+            ISML.renderTemplate("powerreviews/include", {
+                libPR: libPR
+            });
+        }
     }
 }
 

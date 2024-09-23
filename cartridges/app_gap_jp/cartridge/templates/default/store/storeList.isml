@@ -1,0 +1,19 @@
+<div class="store-time">
+    <div class="store-date">
+        <iscontentasset aid="store_time_info" />
+    </div>
+    <div class="store-stock-checkbox">
+        <input type="checkbox" name="store-stock-checkbox" value="${URLUtils.url('StoreInventorySearch-GetStores')}" id="store-checkbox" checked>
+        <isprint value="${Resource.msg('show.only.stores.stock','storeInventory',null)}" encoding="off" />
+    </div>
+    <div>
+        <isif condition="${pdict.stores.length === 0}">
+            <isprint value="${Resource.msg('no.stores','storeInventory',null)}" encoding="off" />
+        </isif>
+    </div>
+
+</div>
+<div class="no-store-msg"></div>
+<div class="stores-container">
+
+</div>

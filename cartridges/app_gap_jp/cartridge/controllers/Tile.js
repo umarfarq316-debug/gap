@@ -31,6 +31,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var productUrl;
     var quickViewUrl;
     var cgid = req.querystring.cgid;
+    var comingSoonDetail = req.querystring && req.querystring.comingSoonDetailMsg ? req.querystring.comingSoonDetailMsg : "";
     var isBrProduct = false;
     var showOldPrice;
     var prodUrl;
@@ -62,6 +63,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
 
     var context = {
         product: product,
+        comingSoonDetailMsg: comingSoonDetail,
         urls: {
             product: productUrl,
             quickView: quickViewUrl

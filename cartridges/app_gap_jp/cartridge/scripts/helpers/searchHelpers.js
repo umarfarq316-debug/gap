@@ -4,6 +4,8 @@ var base = module.superModule;
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 var RECENT_SEARCH_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
+var URLUtils = require("dw/web/URLUtils");
+var ACTION_ENDPOINT = 'Search-Show';
 
 
 /**
@@ -63,7 +65,28 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
     var CatalogMgr = require("dw/catalog/CatalogMgr");
     var subCategories = apiProductSearch.category.getOnlineSubCategories().toArray();
     var mainCategory = apiProductSearch.category;
-    var showOOSProduct = mainCategory.custom.showOOSProduct; 
+    var showOOSProduct = mainCategory.custom.showOOSProduct;
+    var showComingSoonProduct = false;
+    var comingSoonDetail = "";
+    var comingSoonStartDate = "";
+    if (!empty(mainCategory) && mainCategory.parent) {
+        showComingSoonProduct = mainCategory.parent && mainCategory.parent.custom && mainCategory.parent.custom.showComingSoonProduct ? mainCategory.parent.custom.showComingSoonProduct : false;
+    } 
+    if (!showComingSoonProduct) {
+        showComingSoonProduct = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.showComingSoonProduct ? mainCategory.custom.showComingSoonProduct : false;
+    }
+    if (!empty(mainCategory) && mainCategory.parent) {
+        comingSoonDetail = mainCategory.parent.custom && mainCategory.parent.custom.comingSoonDetail ? mainCategory.parent.custom.comingSoonDetail : "";
+    }
+    if (empty(comingSoonDetail)) {
+        comingSoonDetail = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonDetail ? mainCategory.custom.comingSoonDetail : "";
+    }
+    if (!empty(mainCategory) && mainCategory.parent) {
+        comingSoonStartDate = mainCategory.parent.custom && mainCategory.parent.custom.comingSoonStartDate ? mainCategory.parent.custom.comingSoonStartDate : "";
+    }
+    if (empty(comingSoonStartDate)) {
+        comingSoonStartDate = !empty(mainCategory) && mainCategory.custom && mainCategory.custom.comingSoonStartDate ? mainCategory.custom.comingSoonStartDate : "";
+    }
     var productSearchCategories = [];
     var plpCount = 0;
     var result = {};
@@ -108,6 +131,9 @@ base.getPlpProductSearch = function (apiProductSearch, req, res) {
             plpCount : plpCount
         };
     }
+    result.showComingSoonFlag = showComingSoonProduct;
+    result.comingSoonDetail = comingSoonDetail;
+    result.catComingSoonStartDate = comingSoonStartDate;
     return result;
 };
 
@@ -345,13 +371,20 @@ base.search = function (req, res) {
     var ProductSearch = require("*/cartridge/models/search/productSearch");
     var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
     var schemaHelper = require("*/cartridge/scripts/helpers/structuredDataHelper");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
 
     var apiProductSearch = new ProductSearchModel();
     var categoryTemplate = "";
     var maxSlots = 4;
     var productSearch;
     var reportingURLs;
-    var searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;    
+    var searchTerm = req.querystring.q;
+    let suffix = brandHelper.isGAPBrand() ? "-gap" : "-br";
+    let keyWord = searchTerm + suffix;
+    let searchRedirect = keyWord ? apiProductSearch.getSearchRedirect(keyWord) : null;
+    if (empty(searchRedirect)) {
+        searchRedirect = req.querystring.q ? apiProductSearch.getSearchRedirect(req.querystring.q) : null;
+    }
     if (searchRedirect) {
         return { searchRedirect: searchRedirect.getLocation() };
     }
@@ -430,6 +463,35 @@ base.search = function (req, res) {
     }
 
     return result;
+};
+
+base.getFilteredSuggestions = function (popularSuggestions, regex) {
+    var filteredPopularSuggestions = [];
+    filteredPopularSuggestions.available = true;
+    for (var i = 0; i < popularSuggestions.phrases.length; i++) {
+        var p_suggestion = popularSuggestions.phrases[i];
+        let parts = p_suggestion.value.split(regex);
+        parts.map(part => {
+            if (part.match(regex)) {
+                filteredPopularSuggestions.push(p_suggestion);
+            }
+        });
+    }
+
+    filteredPopularSuggestions.forEach(popular => {
+        // Wrap the unmatched parts with <b> tags
+        let parts = popular.value.split(regex);
+        popular.value = parts.map(part => {
+            // If the part matches the search terms, leave it unbolded
+            if (part.match(regex)) {
+                return part;
+            }
+            // Otherwise, wrap it in <b> tags
+            return `<b>${part}</b>`;
+        }).join('');
+    });
+
+    return filteredPopularSuggestions;
 };
 
 module.exports = base;

@@ -490,7 +490,7 @@ module.exports = function () {
                     $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                    freeShippingVal1= $(".free_shipping_thershold").text();
+                    freeShippingVal1= data.freeShippingAmount;
                     updateCartTotals(data.basket);
                     updateApproachingDiscounts(data.basket.approachingDiscounts);
                     updatePromoCallOutMessage(data.basket);
@@ -546,7 +546,7 @@ module.exports = function () {
                 $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                freeShippingVal1= $(".free_shipping_thershold").text();
+                freeShippingVal1= data.freeShippingAmount;
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 updateAvailability(data, uuid);
@@ -661,7 +661,7 @@ module.exports = function () {
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                        freeShippingVal1= $(".free_shipping_thershold").text();
+                        freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         validateBasket(data);
@@ -733,7 +733,7 @@ module.exports = function () {
                 $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                 $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                freeShippingVal1= $(".free_shipping_thershold").text();
+                freeShippingVal1= data.freeShippingAmount;
                 updateCartTotals(data);
                 updateApproachingDiscounts(data.approachingDiscounts);
                 validateBasket(data);
@@ -1214,7 +1214,7 @@ module.exports = function () {
                     $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                     $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                    freeShippingVal1= $(".free_shipping_thershold").text();
+                    freeShippingVal1= data.freeShippingAmount;
                     if (data.toBeDeletedUUIDs && data.toBeDeletedUUIDs.length > 0) {
                         for (var i = 0; i < data.toBeDeletedUUIDs.length; i++) {
                             $(".uuid-" + data.toBeDeletedUUIDs[i]).remove();
@@ -1347,7 +1347,7 @@ module.exports = function () {
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
-                        freeShippingVal1= $(".free_shipping_thershold").text();
+                        freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         updateAvailability(data, uuid);
@@ -1458,31 +1458,38 @@ module.exports = function () {
     });
     
     //  code for freeshipping thershold slider bar -PTJE-843
-    var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {   
+    var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {
+        $(".slider-bar").css("width", '0');
+        $(".slider-bar").css("transition", 'none');
         // Calculate the remaining amount and percentage for free shipping
         const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
         const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
+        const adjustedPrice = totalPrice - totalShippingCost;
         // Display the remaining percentage
         var sliderBarWidth = parseInt(100 - remainingPercentage);
-        if (sliderBarWidth > 100) {
-            $(".slider-bar").css("width", "100%");
+        if (sliderBarWidth > 100 || adjustedPrice >= freeShippingThreshold) {
+            setTimeout( function () {
+                $(".slider-bar").css("width", "100%");
+                $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+            },500);
             $(".qualified-text").hide();
             $(".after-qualified-text-color-text").removeClass('d-none');
             $(".after-qualified-text-color-shipping").addClass('d-none');
         } else {
-            $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+            setTimeout( function () {
+                $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+                $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+            },500);
             $(".qualified-text").show();
             $(".after-qualified-text-color-text").addClass('d-none');
             $(".after-qualified-text-color-shipping").removeClass('d-none');
-        }
-        $(".remaining_value").text(remainingAmount.toLocaleString());
-        if (totalPrice < freeShippingThreshold) {
+            $(".remaining_value").text(remainingAmount.toLocaleString());
             $(".remaining_amount").show();
         }
     };
     var shippingCost = 0;
-    var freeShippingThreshold = parseInt($(".free_shipping_thershold").text());
-    var totalPrice = parseInt($(".total_price").text()); 
+    var freeShippingThreshold = parseInt($(".free_shipping_thershold").attr("data-val"));
+    var totalPrice = parseInt($(".total_price").attr("data-val"));
     $(".free_shipping_value_popup").empty().append($(".free_shipping_value").text());
     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
 
