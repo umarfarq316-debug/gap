@@ -108,24 +108,24 @@
                                         <isinclude template="product/components/sizeChart" />
                                     </div>
                                 </isif>
-
-                                <div class="availability-qty">
-                                    <div class="qty-message-container">
-                                        <div class="simple-quantity form-group">
-                                            <isinclude template="product/components/quantity" />
-                                        </div>
-                                    </div>
-
-                                    <!-- Product Availability -->
-                                    <div class="availability-message-container">
-                                        <isinclude template="product/components/productAvailability" />
-                                    </div>
+                                <!-- Product Availability -->
+                                <div class="availability-message-container">
+                                    <isinclude template="product/components/productAvailability" />
                                 </div>
                                 <div class="qty_error_msg"></div>
-                                <div class="prices-add-to-cart-actions">
-                                    <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
-                                    <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
-                                    <isinclude template="product/components/addToCartProduct" />
+                                <div class="d-flex pdp-wishlist-section">
+                                    <div class="availability-qty">
+                                        <div class="qty-message-container">
+                                            <div class="simple-quantity form-group">
+                                                <isinclude template="product/components/quantity" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="prices-add-to-cart-actions">
+                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                        <isinclude template="product/components/addToCartProduct" />
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+                                    </div>
                                 </div>
                                 <isif condition="${pdict.storeSearchEnable}">
                                     <div class="outofstockinside my-2 px-0">
