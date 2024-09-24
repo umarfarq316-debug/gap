@@ -74,7 +74,9 @@ server.replace(
         var requestStage = req.querystring.stage;
         var currentStage = requestStage || "customer";
         var billingAddress = currentBasket.billingAddress;
-
+        if (session.custom.couponLineItemValid === false) {
+            session.custom.couponLineItemValid = true;
+        }
         var currentCustomer = req.currentCustomer.raw;
         var currentLocale = Locale.getLocale(req.locale.id);
         var preferredAddress;

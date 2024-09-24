@@ -87,6 +87,7 @@
         margin: rem-calc(8 0 0 0);
     }
 
+    .coupon-expire-error-message,
     .coupon-error-message {
         padding: 0;
         margin: rem-calc(8 0 0 0);
@@ -169,6 +170,7 @@
     }
 }
 
+.coupon-expire-error-message,
 .coupon-missing-error,
 .coupon-error-message {
     color: $dark-red;

@@ -624,7 +624,9 @@ module.exports = function () {
         $.spinner().start();
         $(".coupon-missing-error").hide();
         $(".coupon-error-message").empty();
-
+        if ($(".coupon-expire-error-message").length) {
+            $(".coupon-expire-error-message").hide();
+        }
         var $eventTarget = $data ? $data.$target : $(this);
         $eventTarget.parents(".coupon-info-card").find(".coupon-error").empty();
 
