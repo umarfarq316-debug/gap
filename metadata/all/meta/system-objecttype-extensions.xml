@@ -8083,9 +8083,6 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
-                <attribute attribute-id="status_order"/>
-                <attribute attribute-id="storeType"/>
-                <attribute attribute-id="store_search_enable"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -8135,7 +8132,6 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
-                <attribute attribute-id="gapStoreInventoryApiKey"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
