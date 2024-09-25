@@ -513,7 +513,6 @@ var address = require("../components/address");
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
                     
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
-                    $.spinner().start();
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
@@ -565,7 +564,6 @@ var address = require("../components/address");
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", $(".next-step-button button"));
                             $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
-                            $.spinner().stop();
                         },
                         complete: function (data) {
                             $("body").trigger("checkout:enableButton", ".next-step-button button");     
