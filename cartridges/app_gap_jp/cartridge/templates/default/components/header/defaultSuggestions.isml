@@ -45,9 +45,9 @@
         <div class="feature-section">
             <div class="featured-slot">
                  <isif condition="${brandHelper.isGAPBrand()}">
-                    <isslot id="features-slot-gap" context="global" description="content solt for Featured content for GAP" />
+                    <isslot id="searchpopup-banner1-gap" context="global" description="content solt for Featured content for GAP" />
                 <iselse>
-                    <isslot id="features-slot-br" context="global" description="content solt for Featured content for BR"  />
+                    <isslot id="searchpopup-banner1-br" context="global" description="content solt for Featured content for BR"  />
                 </isif>
             </div>
         </div>
@@ -55,9 +55,9 @@
         <div class="store-section">
             <div class="store-slot">
                  <isif condition="${brandHelper.isGAPBrand()}">
-                    <isslot id="store-info-slot-gap" context="global" description="content solt for store  info for GAP" />
+                    <isslot id="searchpopup-banner2-gap" context="global" description="content solt for store  info for GAP" />
                 <iselse>
-                    <isslot id="store-info-slot-br" context="global" description="content solt for store  info  for BR"  />
+                    <isslot id="searchpopup-banner2-br" context="global" description="content solt for store  info  for BR"  />
                 </isif>
             </div>
         </div>

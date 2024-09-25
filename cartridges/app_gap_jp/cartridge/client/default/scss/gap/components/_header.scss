@@ -502,3 +502,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     font-style: normal;
     font-weight: 400;
 }
+
+.js-quickview-popup {
+    .veil {
+        z-index: 2010;
+    }
+}

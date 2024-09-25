@@ -1,30 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
 
-    <service-credential service-credential-id="BlogLink.http.cred">
-        <url/>
-        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
-        <password masked="true">********</password>
-    </service-credential>
-
-    <service-credential service-credential-id="BlogLinkJobExecution.cred">
-        <url/>
-        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
-        <password masked="true">********</password>
-    </service-credential>
-
-    <service-credential service-credential-id="BlogLinkOCAPI.cred">
-        <url/>
-        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
-        <password masked="true">********</password>
-    </service-credential>
-
-    <service-credential service-credential-id="BlogLinkOCAPIAuth.cred">
-        <url>https://account.demandware.com/dwsso/oauth2/access_token</url>
-        <user-id>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</user-id>
-        <password masked="true">********</password>
-    </service-credential>
-
     <service-credential service-credential-id="OSFLicenseManagerService.http.cred">
         <url>http://osf-license.cloudapp.net/qlmLicenseServer/qlmservice.asmx/ValidateLicenseHttp</url>
     </service-credential>
@@ -187,36 +163,6 @@
         <user-id/>
         <password />
     </service-credential>
-
-    <service-profile service-profile-id="BlogLink.http.prof">
-        <timeout-millis>6000</timeout-millis>
-        <rate-limit-enabled>false</rate-limit-enabled>
-        <rate-limit-calls>10</rate-limit-calls>
-        <rate-limit-millis>10000</rate-limit-millis>
-        <cb-enabled>false</cb-enabled>
-        <cb-calls>10</cb-calls>
-        <cb-millis>10000</cb-millis>
-    </service-profile>
-
-    <service-profile service-profile-id="BlogLinkOCAPI.prof">
-        <timeout-millis>60000</timeout-millis>
-        <rate-limit-enabled>false</rate-limit-enabled>
-        <rate-limit-calls>0</rate-limit-calls>
-        <rate-limit-millis>0</rate-limit-millis>
-        <cb-enabled>false</cb-enabled>
-        <cb-calls>0</cb-calls>
-        <cb-millis>0</cb-millis>
-    </service-profile>
-
-    <service-profile service-profile-id="BlogLinkJobExecution.prof">
-        <timeout-millis>60000</timeout-millis>
-        <rate-limit-enabled>false</rate-limit-enabled>
-        <rate-limit-calls>0</rate-limit-calls>
-        <rate-limit-millis>0</rate-limit-millis>
-        <cb-enabled>false</cb-enabled>
-        <cb-calls>0</cb-calls>
-        <cb-millis>0</cb-millis>
-    </service-profile>
 
     <service-profile service-profile-id="OSFLicenseManagerService.http.prof">
         <timeout-millis>60000</timeout-millis>
@@ -580,50 +526,6 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.delete.profile</profile-id>
         <credential-id>gaptech.profile.delete.credential</credential-id>
-    </service>
-
-    <service service-id="BlogLink.http.get">
-        <service-type>HTTP</service-type>
-        <enabled>true</enabled>
-        <log-prefix>BlogLink</log-prefix>
-        <comm-log-enabled>true</comm-log-enabled>
-        <force-prd-enabled>false</force-prd-enabled>
-        <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>BlogLink.http.prof</profile-id>
-        <credential-id>BlogLink.http.cred</credential-id>
-    </service>
-
-    <service service-id="BlogLinkJobExecution">
-        <service-type>HTTP</service-type>
-        <enabled>true</enabled>
-        <log-prefix>BlogLinkJobExecution</log-prefix>
-        <comm-log-enabled>true</comm-log-enabled>
-        <force-prd-enabled>true</force-prd-enabled>
-        <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>BlogLinkJobExecution.prof</profile-id>
-        <credential-id>BlogLinkJobExecution.cred</credential-id>
-    </service>
-
-    <service service-id="BlogLinkOCAPI">
-        <service-type>HTTP</service-type>
-        <enabled>true</enabled>
-        <log-prefix>BlogLinkOCAPI</log-prefix>
-        <comm-log-enabled>true</comm-log-enabled>
-        <force-prd-enabled>true</force-prd-enabled>
-        <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>BlogLinkOCAPI.prof</profile-id>
-        <credential-id>BlogLinkOCAPI.cred</credential-id>
-    </service>
-
-    <service service-id="BlogLinkOCAPIAuth">
-        <service-type>HTTP</service-type>
-        <enabled>true</enabled>
-        <log-prefix>BlogLinkOCAPIAuth</log-prefix>
-        <comm-log-enabled>true</comm-log-enabled>
-        <force-prd-enabled>true</force-prd-enabled>
-        <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>BlogLinkOCAPI.prof</profile-id>
-        <credential-id>BlogLinkOCAPIAuth.cred</credential-id>
     </service>
 
     <service service-id="OSFLicenseManagerActivationService.http">

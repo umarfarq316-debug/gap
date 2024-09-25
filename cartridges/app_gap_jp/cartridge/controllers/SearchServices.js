@@ -26,11 +26,11 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
     var SuggestModel = require("dw/suggest/SuggestModel");
     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
-    //var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
+    var CategorySuggestions = require("*/cartridge/models/search/suggestions/category");
     var SearchPhraseSuggestions = require('*/cartridge/models/search/suggestions/searchPhrase');
     var searchHelper = require('*/cartridge/scripts/helpers/searchHelpers');
     var productSuggestions;
-    //var categorySuggestions;
+    var categorySuggestions;
     var searchTerms = req.querystring.q;
     var suggestions;
     var popularSuggestions;
@@ -46,30 +46,30 @@ server.replace("GetSuggestions", cache.applyDefaultCache, function (req, res, ne
         suggestions.setCategoryID(activeBrand);
         suggestions.setMaxSuggestions(maxSuggestions);
         productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
-        //categorySuggestions = new CategorySuggestions(suggestions, 3);
+        categorySuggestions = new CategorySuggestions(suggestions, maxSuggestions);
         popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, searchTerms);
         var maxProductsToShow = req.querystring.mobile == "true" ? preferences.maxProductSuggestionsForMobile : preferences.maxProductSuggestionsForDesktop;
 
-        if (productSuggestions.available || popularSuggestions.available) {
-
+        if (productSuggestions.available || (!empty(categorySuggestions) && categorySuggestions.available) || popularSuggestions.available) {
             const regex = new RegExp(`(${searchTerms.toLowerCase()})`, 'gi');
-            // categorySuggestions.categories.forEach(category => {
-            //     // Wrap the unmatched parts with <b> tags
-            //     let parts = category.name.split(regex);
-            //     category.name = parts.map(part => {
-            //         // If the part matches the search terms, leave it unbolded
-            //         if (part.match(regex)) {
-            //             return part;
-            //         }
-            //         // Otherwise, wrap it in <b> tags
-            //         return `<b>${part}</b>`;
-            //     }).join('');
-            // });
+            categorySuggestions.categories.forEach(category => {
+                // Wrap the unmatched parts with <b> tags
+                let parts = category.name.split(regex);
+                category.name = parts.map(part => {
+                    // If the part matches the search terms, leave it unbolded
+                    if (part.match(regex)) {
+                        return part;
+                    }
+                    // Otherwise, wrap it in <b> tags
+                    return `<b>${part}</b>`;
+                }).join('');
+            });
             var filteredPopularSuggestions = searchHelper.getFilteredSuggestions(popularSuggestions, regex);
             
             res.render("search/suggestions", {
                 suggestions: {
                     product: productSuggestions,
+                    category: categorySuggestions,
                     popular: filteredPopularSuggestions,
                     searchTermsUrl: URLUtils.url("Search-Show", "q", searchTerms).toString(),
                     maxProductsToShow: maxProductsToShow - 1
