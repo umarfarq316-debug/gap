@@ -7184,6 +7184,13 @@
                 <min-length>0</min-length>
                 <default-value>e04kqxof</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="user_agent_value">
+                <display-name xml:lang="x-default">user_agent_value</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="variationAttrOrder">
                 <display-name xml:lang="x-default">Variation Attribute Order</display-name>
                 <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
@@ -7581,6 +7588,7 @@
                 <attribute attribute-id="status_order"/>
                 <attribute attribute-id="storeType"/>
                 <attribute attribute-id="store_search_enable"/>
+                <attribute attribute-id="user_agent_value"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
