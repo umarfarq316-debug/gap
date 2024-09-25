@@ -7375,6 +7375,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="regionOrderObj">
+                <display-name xml:lang="x-default">Region Order Obj</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="prefectureOrderObj">
+                <display-name xml:lang="x-default">Prefecture Order Obj</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="maxOrderQty">
                 <display-name xml:lang="x-default">MaximumOrderQuantity</display-name>
                 <type>text</type>
@@ -7673,6 +7685,15 @@
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="Store Inventory">
+                <display-name xml:lang="x-default">Store Inventory</display-name>
+                <attribute attribute-id="store_search_enable"/>
+                <attribute attribute-id="storeType"/>
+                <attribute attribute-id="regionOrderObj"/>
+                <attribute attribute-id="prefectureOrderObj"/>
+                <attribute attribute-id="status_order"/>
+                <attribute attribute-id="gapStoreInventoryApiKey"/>
             </attribute-group>
             <attribute-group group-id="xtmConfig">
                 <display-name xml:lang="x-default">XTM Config</display-name>

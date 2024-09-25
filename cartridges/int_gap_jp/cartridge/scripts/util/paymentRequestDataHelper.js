@@ -66,10 +66,9 @@ function getDeviceType() {
  * @returns
  */
 function getAuditData(auditData, order, paymentApiAttributes) {
-    auditData.customerId = getExternalCustomerID(order.customer);
-    auditData.clientApp = paymentApiAttributes.clientApp;
-    auditData.trackingId = session.sessionID;
-    auditData.userAgent = getDeviceType();
+    auditData.client_app = paymentApiAttributes.clientApp;
+    auditData.transaction_originated_client = getDeviceType();
+    auditData.tracking_id = session.sessionID;
 
     return auditData;
 }
@@ -171,15 +170,15 @@ function getGapCreditCardType(PaymentInstrument, requestedCardType) {
  * @returns
  */
 function getHeaders(header, order, paymentApiAttributes) {
+    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
-
-    header.marketCode = paymentApiAttributes.marketCode;
-    header.brand = paymentApiAttributes.brand;
+    header.market_code = paymentApiAttributes.marketCode;
+    header.brand = isGAPBrand? "GAP": "BR";
     header.channel = PaymentApiConst.CHANNEL;
     header.currency = PaymentApiConst.CURRENCY;
-    header.correlationId = order.getOrderNo();
-    header.orderNumber = order.getOrderNo();
-
+    header.correlation_id = order.getOrderNo();
+    header.order_number = order.getOrderNo();
+    header.transaction_type = "AuthAndFraud";
     return header;
 }
 
@@ -239,6 +238,28 @@ function getStateCode(prefectureName) {
     return (!empty(stateOption) && !empty(stateOption.id)) ? stateOption.id : "";
 }
 
+function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var address = {};
+    address.address_line1 = apiAddress.address1;
+    address.address_line2 = apiAddress.address2 || "";
+    address.address_line3 = "";
+    address.address_line4 = "";
+    address.city_name = apiAddress.city;
+    address.country_code = apiAddress.countryCode.value;
+    address.country_name = getCountryName(apiAddress.countryCode.value);
+    address.postal_code = apiAddress.postalCode;
+    address.state_province_code = getStateCode(apiAddress.stateCode);
+    address.state_province_name = apiAddress.stateCode;
+
+    if (shippingAddress == true) {//these fields are used in fraud validation and order placement services
+        // Store email dynamically in defined key or use emailAddress as default
+        address.verification_status = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+    }
+
+
+    return address;
+}
 /**
  * Returns country name
  * @param {String} countryCode
@@ -278,5 +299,6 @@ module.exports = {
     getStateCode: getStateCode,
     getCountryName: getCountryName,
     getExternalCustomerCreationDate: getExternalCustomerCreationDate,
-    getProductBrand: getProductBrand
+    getProductBrand: getProductBrand,
+    copyAddressToObjectNewAPI: copyAddressToObjectNewAPI
 };

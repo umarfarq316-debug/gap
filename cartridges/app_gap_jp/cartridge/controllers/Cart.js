@@ -91,6 +91,12 @@ server.prepend("Show", function (req, res, next) {
     var anonymousList = anonymousListHelper.getAnonymousListForCustomer(req.currentCustomer);
     var BasketMgr = require("dw/order/BasketMgr");
     var currentBasket = BasketMgr.getCurrentBasket();
+    if (session.custom.couponLineItemValid === false) {
+        session.custom.couponLineItemValid = true;
+    }
+    if (currentBasket && currentBasket.couponLineItems.length) {
+        cartHelper.removeInvalidCouponLineItem(currentBasket);
+    }
     var viewData = res.getViewData();
     viewData.isAllSaveLater = !empty(anonymousList) ? true : false;
     viewData.isLineItemAvailable = false;
@@ -181,6 +187,9 @@ server.append("AddCoupon", function (req, res, next) {
     var StringUtils = require("dw/util/StringUtils");
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
+    if (session.custom.couponLineItemValid === false) {
+        session.custom.couponLineItemValid = true;
+    }
     cartHelper.setShippingMethod();
     Transaction.wrap(function () {
         basketCalculationHelpers.calculateTotals(currentBasket);

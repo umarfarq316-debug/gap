@@ -597,4 +597,19 @@ base.addProductToCart = function (currentBasket, productId, quantity, childProdu
     return result;
 };
 
+/**
+ * If the coupon code is invalid, remove it and save the value in session flagged.
+ * @param {dw.order.Basket} currentBasket - Current users's basket
+ */
+base.removeInvalidCouponLineItem = function (currentBasket) {
+    collections.find(currentBasket.couponLineItems, function (couponLineItem) {
+        if (!couponLineItem.valid) {
+            Transaction.wrap(function () {
+                currentBasket.removeCouponLineItem(couponLineItem);
+                session.custom.couponLineItemValid = false;
+            });
+        }
+    });
+};
+
 module.exports = base;

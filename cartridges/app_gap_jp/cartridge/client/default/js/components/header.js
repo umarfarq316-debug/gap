@@ -217,23 +217,26 @@ module.exports = function () {
    
     // Function to render list items
     function renderList(data) {
-        var ul = $('.history-list'); // Get the UL element by ID
-        ul.empty(); // Clear any existing items
-        var historyUrl = $('#historyUrl').val();
-        // Loop through the data and create list items
-        $.each(data, function (index, item) {
-            var li = $('<li>'); // Create a new list item with the text from the response
-            let url = utils.appendParamsToUrl(historyUrl, {
-                q: item.value
+        if (data.length > 0) {
+            $('.history-section').removeClass('d-none');
+            var ul = $('.history-list'); // Get the UL element by ID
+            ul.empty(); // Clear any existing items
+            var historyUrl = $('#historyUrl').val();
+            // Loop through the data and create list items
+            $.each(data, function (index, item) {
+                var li = $('<li>'); // Create a new list item with the text from the response
+                let url = utils.appendParamsToUrl(historyUrl, {
+                    q: item.value
+                });
+                var link = $('<a>').attr('href', url).text(item.value);
+                var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
+                iconRemove.on('click', function () {
+                    sendValue(item.value); // Call sendValue function with the text of the selected list item
+                });
+                li.append(link).append(iconRemove); 
+                ul.append(li); // Append the list item to the UL
             });
-            var link = $('<a>').attr('href', url).text(item.value);
-            var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
-            iconRemove.on('click', function () {
-                sendValue(item.value); // Call sendValue function with the text of the selected list item
-            });
-            li.append(link).append(iconRemove); 
-            ul.append(li); // Append the list item to the UL
-        });
+        }
     }
 
     var deleterecentSuggestionUrl = $(".deleterecentSuggestion").val();
@@ -257,6 +260,12 @@ module.exports = function () {
                 $('.history-list li').filter(function () {
                     return $(this).text().trim().includes(deleteKeyword);
                 }).remove();
+
+                if ($('.history-list li').length === 0) {
+                    $('.history-section').addClass('d-none');
+                } else {
+                    $('.history-section').removeClass('d-none');  // Ensure the section is visible if there are items
+                }
             },
             error: function (xhr, status, error) {
                 console.error('Error sending value:', status, error);
