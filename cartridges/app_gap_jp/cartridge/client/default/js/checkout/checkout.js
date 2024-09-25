@@ -565,7 +565,7 @@ var address = require("../components/address");
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", $(".next-step-button button"));
                             $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
-                            $.spinner().start();
+                            $.spinner().stop();
                         },
                         complete: function (data) {
                             $("body").trigger("checkout:enableButton", ".next-step-button button");     
