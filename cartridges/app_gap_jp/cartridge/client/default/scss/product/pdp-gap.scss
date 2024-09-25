@@ -396,3 +396,43 @@
         bottom: -5%;
     }
 }
+
+.pdp-wishlist-section {
+    .simple-quantity {
+        margin: 0;
+    }
+    .variation-attribute-label {
+        display: none;
+    }
+    .prices-add-to-cart-actions {
+        margin: 0 !important;
+    }
+    .add-to-cart.sticky-add-to-cart {
+        height: 50px;
+    }
+    .add-to-wishlist-icon {
+        margin-left: 0.8rem;
+        margin-right: 0;
+    }
+    .quantity-select {
+        border: 1px solid #E6E9EF;
+    }
+    .form-group .custom-select.svg-bg-icon-arrow-down {
+        background-size: 10px;
+        width: 57px !important;
+    }
+}
+.product-details-block {
+    .availability-message-container {
+        justify-content: flex-start;
+        padding-bottom: 10px;
+    }
+    li.low-stock-warning {
+        color: #d00000;
+
+        &::before {
+            content: "";
+            background-image: url($icon-svg-pdp-clock) !important;
+        } 
+    }
+}
