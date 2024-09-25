@@ -57,6 +57,12 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.cc.auth.fraud.post.credential">
+        <url>https://stage.api.gap.com/commerce/payments/authorizations</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-credential service-credential-id="gaptech.cc.fraud.validation.post.credential">
         <url>https://stage.api.gap.com/commerce/payments/payer-validations/v2/fraud-validations</url>
         <user-id/>
@@ -284,6 +290,16 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.cc.auth.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.cc.auth.fraud.post.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -657,6 +673,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.cc.auth.post.profile</profile-id>
         <credential-id>gaptech.cc.auth.post.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.cc.auth.fraud.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-cc-auth-fraud</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.cc.auth.fraud.post.profile</profile-id>
+        <credential-id>gaptech.cc.auth.fraud.post.credential</credential-id>
     </service>
 
     <service service-id="gaptech.address.https.post">
