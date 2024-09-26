@@ -128,13 +128,8 @@
 
     .view-all-search-results {
         margin-bottom: rem-calc(15);
-        margin-top: rem-calc(15);
+        margin-top: 16px;
         text-align: center;
-
-        @include media-breakpoint-down(sm) {
-            margin-top: 16px;
-        }
-
         a {
             color: $nero;
             line-height: rem-calc(24);
@@ -378,15 +373,11 @@
     .header {
         color: $grey4;
         font-size: 0.875em;
-        padding-top: 0.625em;
+        padding-top: 16px;
+        padding-bottom: 8px;
 
         &:not(:first-child) {
             border-top: 1px solid $grey3;
-        }
-
-        @include media-breakpoint-down(sm) {
-            padding-top: 16px;
-            padding-bottom: 8px;
         }
     }
 
@@ -397,10 +388,7 @@
             align-items: flex-start;
 
             li {
-                padding: rem-calc(8 4 0 4);
-                @include media-breakpoint-down(sm) { 
-                    padding-bottom: 8px;
-                }
+                padding: rem-calc(8 4 8 4);
             }
         }
 
@@ -497,38 +485,28 @@
 
     .search-results {
         .popular-results .items {
-            @include media-breakpoint-down(sm) { 
                 margin-bottom: 8px;
-            }
         }
         .item {
             display: block;
-            padding: rem-calc(4 0);
+            padding: 8px 0 0;
             font-size: 16px;
             line-height: 22px; 
             a {
                 text-decoration: none;
                 color: &nero;
             }
-            @include media-breakpoint-down(sm) { 
-                padding: 8px 0 0;
-            }
         }
-        .category-results {
-            @include media-breakpoint-down(sm) {
-                margin-bottom: 8px;
-            }
+        .category-results { 
+            margin-bottom: 8px; 
         }
         .category-header {
             font-size: 14px;
             margin-top: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            padding-top: 16px;
             line-height: 20px;
-            color: $tundora;
-            @include media-breakpoint-down(sm) {
-                margin-bottom: 8px;
-                padding-top: 16px;
-            }
+            color: $tundora; 
         }
     }
 }
