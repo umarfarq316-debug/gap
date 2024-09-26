@@ -296,7 +296,9 @@
         }
     }
     .feature-section , .store-section {
-        border-bottom: 1px solid $bright-gray;
+        .mainfeature {
+            border-bottom: 1px solid $bright-gray;
+        }
     }
 
     .feature-header {
