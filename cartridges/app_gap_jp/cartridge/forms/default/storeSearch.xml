@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+	<group formid="storeField">
+		<field
+			formid="region"
+			label="label.input.region.profile"
+			mandatory="true"
+			missing-error="error.message.required"
+			range-error="error.message.30orless"
+			type="string" />
+
+		<field
+			formid="district"
+			label="label.input.district.profile"
+			mandatory="true"
+			missing-error="error.message.required"
+			range-error="error.message.30orless"
+			type="string" />
+	</group>
+</form>

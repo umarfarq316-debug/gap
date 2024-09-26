@@ -65,21 +65,41 @@ module.exports = function () {
         if ($("header.br").length) {
             stickyPosition = $("header").height();
         } 
-        if (IsMobile && $('.page[data-action="Search-Show"]').length > 0) {
-            if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-                $("header").addClass("fixed");
+      
+      if ($("header").hasClass("gap")) {
+            if ($('.page[data-action="Search-Show"]').length > 0) {
+                if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             } else {
-                $("header").removeClass("fixed");
-                $("header").css("height", "auto");
+                if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             }
-        } else {
-            if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
-                $("header").addClass("fixed");
+         } else {
+            if (IsMobile && $('.page[data-action="Search-Show"]').length > 0) {
+                if (position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             } else {
-                $("header").removeClass("fixed");
-                $("header").css("height", "auto");
+                if (position < lastScrollTop && position > stickyPosition && (!$(".main-menu").hasClass("in"))) {
+                    $("header").addClass("fixed");
+                } else {
+                    $("header").removeClass("fixed");
+                    $("header").css("height", "auto");
+                }
             }
-        }
+         }
+        
         
         
         lastScrollTop = position;
@@ -179,31 +199,44 @@ module.exports = function () {
     });
 
     $("body").on("click", ".search-link", function () {
-        $(".header-search-input").focus();
-        $(".header-search-input").select();
+        $(".search-mobile .header-search-input").focus();
+        $(".search-mobile .header-search-input").select();
     });
 
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
+     //  ------ search new improvements ------ //
 
-    //  ------ search new improvements ------ //
-
+    $(".header-desktop-search .header-search-input").on('input', function() {
+        var inputLength = $(this).val().length;
+        if(inputLength === 0) {
+            $(".header-desktop-search .suggestions-wrapper").hide();
+        }
+    });
+   
     // Function to render list items
     function renderList(data) {
-        var ul = $('.history-list'); // Get the UL element by ID
-        ul.empty(); // Clear any existing items
-
-        // Loop through the data and create list items
-        $.each(data, function (index, item) {
-            var li = $('<li>').text(item.value); // Create a new list item with the text from the response
-            var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
-            iconRemove.on('click', function () {
-                sendValue(item.value); // Call sendValue function with the text of the selected list item
+        if (data.length > 0) {
+            $('.history-section').removeClass('d-none');
+            var ul = $('.history-list'); // Get the UL element by ID
+            ul.empty(); // Clear any existing items
+            var historyUrl = $('#historyUrl').val();
+            // Loop through the data and create list items
+            $.each(data, function (index, item) {
+                var li = $('<li>'); // Create a new list item with the text from the response
+                let url = utils.appendParamsToUrl(historyUrl, {
+                    q: item.value
+                });
+                var link = $('<a>').attr('href', url).text(item.value);
+                var iconRemove = $('<span aria-hidden="true">').addClass('icon-del').html(' &times; ');
+                iconRemove.on('click', function () {
+                    sendValue(item.value); // Call sendValue function with the text of the selected list item
+                });
+                li.append(link).append(iconRemove); 
+                ul.append(li); // Append the list item to the UL
             });
-            li.append(iconRemove); // Append the icon span to the list item
-            ul.append(li); // Append the list item to the UL
-        });
+        }
     }
 
     var deleterecentSuggestionUrl = $(".deleterecentSuggestion").val();
@@ -227,6 +260,12 @@ module.exports = function () {
                 $('.history-list li').filter(function () {
                     return $(this).text().trim().includes(deleteKeyword);
                 }).remove();
+
+                if ($('.history-list li').length === 0) {
+                    $('.history-section').addClass('d-none');
+                } else {
+                    $('.history-section').removeClass('d-none');  // Ensure the section is visible if there are items
+                }
             },
             error: function (xhr, status, error) {
                 console.error('Error sending value:', status, error);
@@ -299,9 +338,10 @@ module.exports = function () {
 
     collapseSubcateg();
 
+    var links;
     if (windowWidth < breakpointSize) {
         // code for mobile menu option retain
-        var links = $(".nav-item.dropdown.main-nav-link a.nav-link.dropdown-toggle");
+        links = $(".nav-item.dropdown.main-nav-link a.nav-link.dropdown-toggle");
         var linkVisited = $(".dropdown-item a");
         var staticLinks = $(".static-links li a");
 
@@ -328,7 +368,7 @@ module.exports = function () {
             var storedLink = localStorage.getItem("selectedLink");
             $(".modal-background").hide();
             // Check if there is a stored link in local storage
-            if (storedLink) {
+            if (storedLink && links) {
                 // Find the link with the stored href attribute and trigger its click event
                 var selectedLink = links.filter('[href="' + storedLink + '"]');
                 selectedLink.trigger("click");
@@ -376,6 +416,7 @@ module.exports = function () {
     $(".mobile-menu-search,.plp-sticky-search").click(function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
         $(".suggestions-wrapper-static").removeClass("d-none");
+        $(".search-mobile .header-search-input").focus();
     });
 
 };

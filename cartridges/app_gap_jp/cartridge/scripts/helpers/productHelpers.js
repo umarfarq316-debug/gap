@@ -25,7 +25,7 @@ base.getCarouselObject = function (req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var ProductMgr = require("dw/catalog/ProductMgr");
 
-    var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+    var urlPrefix = preferences.getValue("akamaiPrefix");
     var params = req.querystring;
     var product = ProductFactory.get(params);
     var apiProduct = ProductMgr.getProduct(product.id);
@@ -64,6 +64,14 @@ base.getCarouselObject = function (req) {
     }
 
     return carouselObjectList;
+};
+
+base.getShopTheLookImages = function (pid) {
+    var ProductFactory = require("*/cartridge/scripts/factories/shopLookImage"); 
+    var params = {};
+    params.pid = pid;
+    var images = ProductFactory.get(params);
+    return images;
 };
 
 base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
@@ -112,6 +120,25 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
         canonicalUrl: canonicalUrl,
         schemaData: schemaData,
         orderable: orderable
+    };
+};
+
+base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) {
+    var URLUtils = require("dw/web/URLUtils");
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var ProductFactory = require("*/cartridge/scripts/factories/shopTheLook");
+    var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
+
+    var params = querystring;
+    var ShopLookproduct = ProductFactory.get(params);
+
+    var addToCartUrl = URLUtils.url("Cart-AddProduct");
+
+    return {
+        product: ShopLookproduct.product,
+        mainImage: ShopLookproduct.mainImage,
+        addToCartUrl: addToCartUrl,
+        resources: base.getResources()
     };
 };
 
@@ -223,7 +250,7 @@ base.getAllImages = function (product, type) {
 
             // Generate the objects for alternate images
             if (alternateImages && alternateImages.length > 0) {
-                var urlPrefix = Site.getCurrent().getCustomPreferenceValue("akamaiPrefix");
+                var urlPrefix = preferences.getValue("akamaiPrefix");
 
                 alternateImages = alternateImages.map(function (alternateImage) {
                     return {
@@ -235,6 +262,73 @@ base.getAllImages = function (product, type) {
                 });
 
                 images = images.concat(alternateImages.slice(0, maxAlternateImages));
+            }
+        }
+    }
+
+    return images;
+};
+
+base.getShopLookImages = function (product, type) {
+    var images = product.getImages(type);
+
+    if (images.length == 0) {
+        var product_variants = product.getVariants().iterator();
+        while (product_variants.hasNext()) {
+            var variant = product_variants.next();
+            var availabilityStatus = variant.availabilityModel ? variant.availabilityModel.availabilityStatus : '';
+            if (availabilityStatus === "IN_STOCK") {
+                images = variant.getImages(type);
+                if (images.length >= 1) {
+                    break;
+                }
+            }
+        }
+    }
+
+    // Get alternate images from master product, if product has less than one image or one image
+    if (images.length < 1) {
+        var ProductMgr = require("dw/catalog/ProductMgr");
+        var object = require("*/cartridge/scripts/util/object");
+        var currentVariationGroup;
+        var selectedColor;
+
+        if (product instanceof ProductVariationModel && !object.safeGet(product, "variant")) {
+            var colorAttribute = product.getProductVariationAttribute("color");
+            selectedColor = colorAttribute ? product.getSelectedValue(colorAttribute) : null;
+        }
+
+        if (selectedColor && selectedColor.ID) {
+            currentVariationGroup = ProductMgr.getProduct(selectedColor.ID);
+        }
+
+        // If more than one images are available for the current product-variation-group, then return those images
+        if (currentVariationGroup && currentVariationGroup.getImages(type).length > 1) {
+            images = currentVariationGroup.getImages(type);
+        } else {
+            // Else, fallback to alternate images
+            var Resource = require("dw/web/Resource");
+            var alternateImages;
+
+            // Get the alternate images from the product-variation-group if there is any
+            if (currentVariationGroup) {
+                alternateImages = base.getCustomAttribute(currentVariationGroup, "gapIncAlternateImages");
+            }
+
+            // Generate the objects for alternate images
+            if (alternateImages && alternateImages.length > 0) {
+                var urlPrefix = preferences.getValue("akamaiPrefix");
+
+                alternateImages = alternateImages.map(function (alternateImage) {
+                    return {
+                        alt: product.selectedVariant ? product.selectedVariant.name : product.master.name,
+                        URL: urlPrefix + alternateImage,
+                        title: product.selectedVariant ? product.selectedVariant.name : product.master.name,
+                        absURL: urlPrefix + alternateImage
+                    };
+                });
+
+                images = images.concat(alternateImages.slice(0, 1));
             }
         }
     }

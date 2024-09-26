@@ -862,45 +862,67 @@ La pagina non è più disponibile: (Pagina o file non trovati: errore 404). Prov
         </custom-attributes>
     </content>
 
-    <content content-id="feature-info-gap">
-        <display-name xml:lang="x-default">feature-info-gap</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
-    <content content-id="feature-info-br">
-        <display-name xml:lang="x-default">feature-info-br</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;&#13;    .mainfeature {&#13;        overflow: hidden;&#13;    }&#13;.mainfeature a {&#13;    text-decoration: none;&#13;}&#13;    .colhead {&#13;        background: linear-gradient(1deg, rgba(0, 0, 0, 0.59) 1.89%, rgba(0, 0, 0, 0.56) 1.9%, rgba(0, 0, 0, 0.38) 65.18%, rgba(0, 0, 0, 0.12) 86.29%, rgba(0, 0, 0, 0.00) 98.56%);&#13;        width: 100%;&#13;        bottom: 0;&#13;        top: auto;&#13;    }&#13;    .mainfeature:hover a {&#13;        color: white !important;&#13;    }&#13;    &lt;/style&gt;&#13;    &#13;    &#13;    &lt;div class=&quot;mainfeature position-relative&quot;&gt;&#13;        &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;            &lt;img alt=&quot;&quot; src=&quot;br/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;position-absolute colhead&quot;&gt;&#13;            &lt;div class=&quot;col&quot;&gt;&#13;                &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;Gifted. The LookBook&#13;                    &lt;div class=&quot;col text-right&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                    &lt;/div&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
-    <content content-id="feature-asset-br">
-        <display-name xml:lang="x-default">feature-asset-br</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;&#13;    .mainfeature {&#13;        overflow: hidden;&#13;    }&#13;    .colhead {&#13;        background: linear-gradient(1deg, rgba(0, 0, 0, 0.59) 1.89%, rgba(0, 0, 0, 0.56) 1.9%, rgba(0, 0, 0, 0.38) 65.18%, rgba(0, 0, 0, 0.12) 86.29%, rgba(0, 0, 0, 0.00) 98.56%);&#13;        position: absolute;&#13;        top: auto;&#13;        bottom: 0;&#13;        width: 100%;&#13;    }&#13;    .mainfeature:hover a {&#13;        color: white !important;&#13;        text-decoration: none;&#13;    }&#13;    .mainfeature a {&#13;        color: white !important;&#13;    }&#13;    &lt;/style&gt;&#13;    &#13;    &#13;    &lt;div class=&quot;mainfeature&quot;&gt;&#13;        &lt;div class=&quot;mainimgfeture position-relative&quot;&gt;&#13;            &lt;div class=&quot;&quot;&gt;&#13;                &lt;img alt=&quot;&quot; src=&quot;br/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;            &lt;/div&gt;&#13;            &lt;div class=&quot;colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;Gifted. The LookBook&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;mainimgfeture position-relative&quot;&gt;&#13;            &lt;div class=&quot;&quot;&gt;&#13;                &lt;img alt=&quot;&quot; src=&quot;br/feature-2.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;            &lt;/div&gt;&#13;            &lt;div class=&quot;colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;Re-Issue by Sean Wotherspoon&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;mainimgfeture position-relative&quot;&gt;&#13;            &lt;div class=&quot;&quot;&gt;&#13;                &lt;img alt=&quot;&quot; src=&quot;br/feature-3.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;            &lt;/div&gt;&#13;            &lt;div class=&quot;colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;スナップから探す&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-        <folder-links>
-        </folder-links>
-    </content>
-
-    <content content-id="feature-asset-gap">
+     <content content-id="feature-asset-gap">
         <display-name xml:lang="x-default">feature-asset-gap</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>true</searchable-flag>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-2.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Re-Issue by Sean Wotherspoon&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;img alt=&quot;&quot; src=&quot;gap/feature-3.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;スナップから探す&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;a href=&quot;#&quot;&gt;&#13;            &lt;img alt=&quot;&quot; src=&quot;gap/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;a href=&quot;#&quot;&gt;&#13;            &lt;img alt=&quot;&quot; src=&quot;gap/feature-2.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Re-Issue by Sean Wotherspoon&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;a href=&quot;#&quot;&gt;&#13;             &lt;img alt=&quot;&quot; src=&quot;gap/feature-3.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;スナップから探す&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+      <content content-id="feature-asset-br">
+        <display-name xml:lang="x-default">feature-asset-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;&#13;    .mainfeature {&#13;        overflow: hidden;&#13;    }&#13;    .colhead {&#13;        background: linear-gradient(1deg, rgba(0, 0, 0, 0.59) 1.89%, rgba(0, 0, 0, 0.56) 1.9%, rgba(0, 0, 0, 0.38) 65.18%, rgba(0, 0, 0, 0.12) 86.29%, rgba(0, 0, 0, 0.00) 98.56%);&#13;        position: absolute;&#13;        top: auto;&#13;        bottom: 0;&#13;        width: 100%;&#13;    }&#13;    .mainfeature:hover a {&#13;        color: white !important;&#13;        text-decoration: none;&#13;    }&#13;    .mainfeature a {&#13;        color: white !important;&#13;    }&#13;    &lt;/style&gt;&#13;    &#13;    &#13;    &lt;div class=&quot;mainfeature&quot;&gt;&#13;        &lt;div class=&quot;mainimgfeture position-relative&quot;&gt;&#13;            &lt;div class=&quot;&quot;&gt;&#13;                &lt;a href=&quot;#&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;br/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;            &lt;div class=&quot;colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;Gifted. The LookBook&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;mainimgfeture position-relative&quot;&gt;&#13;            &lt;div class=&quot;&quot;&gt;&#13;                &lt;a href=&quot;#&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;br/feature-2.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;            &lt;div class=&quot;colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;Re-Issue by Sean Wotherspoon&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;mainimgfeture position-relative&quot;&gt;&#13;            &lt;div class=&quot;&quot;&gt;&#13;                &lt;a href=&quot;#&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;br/feature-3.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;            &lt;div class=&quot;colhead&quot;&gt;&#13;                &lt;div class=&quot;col&quot;&gt;&#13;                    &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;スナップから探す&#13;                        &lt;div class=&quot;col text-right&quot;&gt;&#13;                            &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot;/&gt;&#13;                        &lt;/div&gt;&#13;                    &lt;/a&gt;&#13;                &lt;/div&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+    <content content-id="decision-box-br">
+        <display-name xml:lang="x-default">decision-box-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;tabrBRmobile&quot;&gt;&#13;    &lt;div id=&quot;content&quot; class=&quot;tabs-br&quot; role=&quot;tablist&quot;&gt;&#13;        &lt;div id=&quot;pane-materialone&quot; class=&quot;fade show&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;material-tab&quot;&gt;&#13;            &lt;div class=&quot;card-header&quot; role=&quot;tab&quot; id=&quot;heading-material&quot;&gt;&#13;                &lt;h5 class=&quot;mb-0&quot;&gt;&#13;                    &lt;a data-bs-toggle=&quot;collapse&quot; href=&quot;#collapse-materialone&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapse-materialone&quot; class=&quot;text-left tablinks mobile-collapsible&quot;&gt;&#13;                        最短お届け日 8月14日 詳細&#13;                    &lt;/a&gt;&#13;                &lt;/h5&gt;&#13;            &lt;/div&gt;&#13;            &lt;div id=&quot;collapse-materialone&quot; class=&quot;collapse collapse-content&quot; data-parent=&quot;#content&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;heading-material&quot;&gt;&#13;                Testing 1&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div id=&quot;pane-materialtwo&quot; class=&quot;fade show&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;material-tab&quot;&gt;&#13;            &lt;div class=&quot;card-header&quot; role=&quot;tab&quot; id=&quot;heading-material&quot;&gt;&#13;                &lt;h5 class=&quot;mb-0&quot;&gt;&#13;                    &lt;a data-bs-toggle=&quot;collapse&quot; href=&quot;#collapse-materialtwo&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapse-materialtwo&quot; class=&quot;text-left tablinks mobile-collapsible&quot;&gt;&#13;                        らくらく返品 詳細&#13;                    &lt;/a&gt;&#13;                &lt;/h5&gt;&#13;            &lt;/div&gt;&#13;            &lt;div id=&quot;collapse-materialtwo&quot; class=&quot;collapse collapse-content&quot; data-parent=&quot;#content&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;heading-material&quot;&gt;&#13;                Testing 2&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div id=&quot;pane-materialthree&quot; class=&quot;fade show&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;material-tab&quot;&gt;&#13;            &lt;div class=&quot;card-header&quot; role=&quot;tab&quot; id=&quot;heading-material&quot;&gt;&#13;                &lt;h5 class=&quot;mb-0&quot;&gt;&#13;                    &lt;a data-bs-toggle=&quot;collapse&quot; href=&quot;#collapse-materialthree&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapse-materialthree&quot; class=&quot;text-left tablinks mobile-collapsible&quot;&gt;&#13;                        お近くの店舗にて返品無料 詳細&#13;                    &lt;/a&gt;&#13;                &lt;/h5&gt;&#13;            &lt;/div&gt;&#13;            &lt;div id=&quot;collapse-materialthree&quot; class=&quot;collapse collapse-content&quot; data-parent=&quot;#content&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;heading-material&quot;&gt;&#13;                Testing 3&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+     <content content-id="decision-box-gap">
+        <display-name xml:lang="x-default">decision-box-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;tabrBRmobile&quot;&gt;&#13;    &lt;div id=&quot;content&quot; class=&quot;tabs-br&quot; role=&quot;tablist&quot;&gt;&#13;        &lt;div id=&quot;pane-materialone&quot; class=&quot;fade show&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;material-tab&quot;&gt;&#13;            &lt;div class=&quot;card-header&quot; role=&quot;tab&quot; id=&quot;heading-material&quot;&gt;&#13;                &lt;h5 class=&quot;mb-0&quot;&gt;&#13;                    &lt;a data-bs-toggle=&quot;collapse&quot; href=&quot;#collapse-materialone&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapse-materialone&quot; class=&quot;text-left tablinks mobile-collapsible&quot;&gt;&#13;                       &lt;img alt=&quot;&quot; src=&quot;gap/package.png?$staticlink$&quot; title=&quot;&quot; /&gt;  最短お届け日 8月14日 詳細&#13;                    &lt;/a&gt;&#13;                &lt;/h5&gt;&#13;            &lt;/div&gt;&#13;            &lt;div id=&quot;collapse-materialone&quot; class=&quot;collapse collapse-content&quot; data-parent=&quot;#content&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;heading-material&quot;&gt;&#13;                Testing 1&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div id=&quot;pane-materialtwo&quot; class=&quot;fade show&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;material-tab&quot;&gt;&#13;            &lt;div class=&quot;card-header&quot; role=&quot;tab&quot; id=&quot;heading-material&quot;&gt;&#13;                &lt;h5 class=&quot;mb-0&quot;&gt;&#13;                    &lt;a data-bs-toggle=&quot;collapse&quot; href=&quot;#collapse-materialtwo&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapse-materialtwo&quot; class=&quot;text-left tablinks mobile-collapsible&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;gap/Return.png?$staticlink$&quot; title=&quot;&quot; /&gt;  らくらく返品 詳細&#13;                    &lt;/a&gt;&#13;                &lt;/h5&gt;&#13;            &lt;/div&gt;&#13;            &lt;div id=&quot;collapse-materialtwo&quot; class=&quot;collapse collapse-content&quot; data-parent=&quot;#content&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;heading-material&quot;&gt;&#13;                Testing 2&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;        &lt;div id=&quot;pane-materialthree&quot; class=&quot;fade show&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;material-tab&quot;&gt;&#13;            &lt;div class=&quot;card-header&quot; role=&quot;tab&quot; id=&quot;heading-material&quot;&gt;&#13;                &lt;h5 class=&quot;mb-0&quot;&gt;&#13;                    &lt;a data-bs-toggle=&quot;collapse&quot; href=&quot;#collapse-materialthree&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;collapse-materialthree&quot; class=&quot;text-left tablinks mobile-collapsible&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;gap/Return-store.png?$staticlink$&quot; title=&quot;&quot; /&gt;  お近くの店舗にて返品無料 詳細&#13;                    &lt;/a&gt;&#13;                &lt;/h5&gt;&#13;            &lt;/div&gt;&#13;            &lt;div id=&quot;collapse-materialthree&quot; class=&quot;collapse collapse-content&quot; data-parent=&quot;#content&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;heading-material&quot;&gt;&#13;                Testing 3&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+      <content content-id="feature-info-gap">
+        <display-name xml:lang="x-default">feature-info-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;mainfeature&quot;&gt;&#13;    &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;        &lt;a href=&quot;#&quot;&gt;&#13;             &lt;img alt=&quot;&quot; src=&quot;gap/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;row&quot;&gt;&#13;        &lt;div class=&quot;col&quot;&gt;&#13;            &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;&lt;u&gt;Gifted. The LookBook&lt;/u&gt;&#13;                &lt;div class=&quot;col text-right&quot;&gt;&#13;                    &lt;img alt=&quot;&quot; src=&quot;gap/arrow-right.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                &lt;/div&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+      <content content-id="feature-info-br">
+        <display-name xml:lang="x-default">feature-info-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;style&gt;&#13;    .mainfeature {&#13;        overflow: hidden;&#13;    }&#13;.mainfeature a {&#13;    text-decoration: none;&#13;}&#13;    .colhead {&#13;        background: linear-gradient(1deg, rgba(0, 0, 0, 0.59) 1.89%, rgba(0, 0, 0, 0.56) 1.9%, rgba(0, 0, 0, 0.38) 65.18%, rgba(0, 0, 0, 0.12) 86.29%, rgba(0, 0, 0, 0.00) 98.56%);&#13;        width: 100%;&#13;        bottom: 0;&#13;        top: auto;&#13;    }&#13;    .mainfeature:hover a {&#13;        color: white !important;&#13;    }&#13;    &lt;/style&gt;&#13;    &#13;    &#13;    &lt;div class=&quot;mainfeature position-relative&quot;&gt;&#13;        &lt;div class=&quot;mainimgfeture&quot;&gt;&#13;            &lt;a href=&quot;#&quot;&gt;&#13;                &lt;img alt=&quot;&quot; src=&quot;br/feature-1.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;            &lt;/a&gt;&#13;        &lt;/div&gt;&#13;        &lt;div class=&quot;position-absolute colhead&quot;&gt;&#13;            &lt;div class=&quot;col&quot;&gt;&#13;                &lt;a href=&quot;#&quot; class=&quot;py-1 px-2 d-flex&quot;&gt;Gifted. The LookBook&#13;                    &lt;div class=&quot;col text-right&quot;&gt;&#13;                        &lt;img alt=&quot;&quot; src=&quot;br/Shape.png?$staticlink$&quot; title=&quot;&quot; /&gt;&#13;                    &lt;/div&gt;&#13;                &lt;/a&gt;&#13;            &lt;/div&gt;&#13;        &lt;/div&gt;&#13;    &lt;/div&gt;</custom-attribute>
         </custom-attributes>
         <folder-links>
         </folder-links>
@@ -11074,6 +11096,46 @@ Consideriamo molto seriamente i diritti relativi alla privacy degli utenti di qu
             <page-title xml:lang="ja-JP">RefArch 店舗検索</page-title>
             <page-title xml:lang="zh-CN">RefArch 实体店地址搜索</page-title>
         </page-attributes>
+    </content>
+
+    <content content-id="store_inventory_msg">
+        <display-name xml:lang="x-default">Store Inventory Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">※在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。</custom-attribute>
+        </custom-attributes>
+    </content>
+
+        <content content-id="store_inventory_msg">
+        <display-name xml:lang="x-default">Store Inventory Msg</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">※在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。在庫数は、2024/03/30 00時時点の情報となります。</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="store_inventory_msg-br">
+        <display-name xml:lang="x-default">Store Inventory Msg br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">※電話でのお受け取り不可。免責文言。電話でのお受け取り不可。免責文言。</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="store_time_info">
+        <display-name xml:lang="x-default">Store Time Info</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;&lt;span class="current-time"&gt;2024/03/30 00 &lt;/span&gt; 時時点の情報となります。&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
     </content>
 
     <content content-id="super-save-shipping">

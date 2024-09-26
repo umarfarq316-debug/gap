@@ -87,14 +87,15 @@ DateOfBirthSelector.prototype.renderDays = function () {
 
 DateOfBirthSelector.prototype.setDateOfBirth = function () {
     var $errorContainer = this.selectedDateOfBirth.siblings(".invalid-feedback");  
+    var self = this;
     $errorContainer.empty();
 
     this.selectedDateOfBirth.removeClass("is-invalid");
  
     this.selectedDateOfBirth.on("change blur", function () {
-        if (isNaN(this.selectedYear) || isNaN(this.selectedMonth) || isNaN(this.selectedDay)) {
-            this.selectedDateOfBirth.addClass("is-invalid");
-            $errorContainer.text(this.selectedDateOfBirth.data("missing-error"));
+        if (isNaN(self.selectedYear) || isNaN(self.selectedMonth) || isNaN(self.selectedDay)) {
+            self.selectedDateOfBirth.addClass("is-invalid");
+            $errorContainer.text(self.selectedDateOfBirth.data("missing-error"));
             return;
         }
     });

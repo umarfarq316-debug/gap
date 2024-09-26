@@ -39,7 +39,7 @@ function getEinsteinPopularSearchTerms() {
     var SuggestModel = require("dw/suggest/SuggestModel");
     var SearchPhraseSuggestions = require("*/cartridge/models/search/suggestions/searchPhrase");
     var suggestions = new SuggestModel();
-    var popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions);
+    var popularSuggestions = new SearchPhraseSuggestions(suggestions.popularSearchPhrases, maxSuggestions, "");
 
     return popularSuggestions;
 

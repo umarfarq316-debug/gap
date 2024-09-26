@@ -87,7 +87,7 @@
             }
 
             .header {
-                color: $menu-gray;
+                color: $tundora;
                 font-size: rem-calc(12);
                 line-height: rem-calc(16);
                 padding-left: rem-calc(4);
@@ -130,6 +130,10 @@
         margin-bottom: rem-calc(15);
         margin-top: rem-calc(15);
         text-align: center;
+
+        @include media-breakpoint-down(sm) {
+            margin-top: 16px;
+        }
 
         a {
             color: $nero;
@@ -276,6 +280,10 @@
             padding: 5px 0;
             position: relative;
 
+            a {
+                text-decoration: none;
+            }
+
             .icon-del {
                 position: absolute;
                 right: 0;
@@ -373,6 +381,11 @@
         &:not(:first-child) {
             border-top: 1px solid $grey3;
         }
+
+        @include media-breakpoint-down(sm) {
+            padding-top: 16px;
+            padding-bottom: 8px;
+        }
     }
 
     .items {
@@ -383,6 +396,9 @@
 
             li {
                 padding: rem-calc(8 4 0 4);
+                @include media-breakpoint-down(sm) { 
+                    padding-bottom: 8px;
+                }
             }
         }
 
@@ -478,6 +494,11 @@
     }   
 
     .search-results {
+        .popular-results .items {
+            @include media-breakpoint-down(sm) { 
+                margin-bottom: 8px;
+            }
+        }
         .item {
             display: block;
             padding: rem-calc(4 0);
@@ -487,12 +508,25 @@
                 text-decoration: none;
                 color: &nero;
             }
+            @include media-breakpoint-down(sm) { 
+                padding: 8px 0 0;
+            }
+        }
+        .category-results {
+            @include media-breakpoint-down(sm) {
+                margin-bottom: 8px;
+            }
         }
         .category-header {
             font-size: 14px;
             margin-top: 8px;
             margin-bottom: 10px;
             line-height: 20px;
+            color: $tundora;
+            @include media-breakpoint-down(sm) {
+                margin-bottom: 8px;
+                padding-top: 16px;
+            }
         }
     }
 }

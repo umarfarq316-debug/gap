@@ -15,7 +15,7 @@
                 </div>
             </div>
             <div class="sec-content">
-                <isif condition="${popularSearchItems.available}">
+                <isif condition="${!empty(popularSearchItems) && popularSearchItems.available}">
                     <ul class="sec-list">
                         <isloop items="${popularSearchItems.phrases}" var="phrase" status="listindex" begin="0" end="${maxSuggestions}">
                             <li id="phrase-3-${listindex.index}" role="option">
@@ -28,7 +28,8 @@
         </div>
 
         <!-- search history section -->
-        <div class="history-section">
+        <div class="history-section d-none">
+            <input type="hidden" name="historyUrl" id="historyUrl" value="${URLUtils.url('Search-Show')}">
             <div class="sec-header">
                 <div class="header-text">
                     <span class="header-icon history"></span>
@@ -42,27 +43,21 @@
         </div>
         <!-- features section -->
         <div class="feature-section">
-            <div class="text-center">
-                <div class="feature-header"><span> ${Resource.msg('label.featured', 'search', null)} </span> </div>
-            </div>
             <div class="featured-slot">
                  <isif condition="${brandHelper.isGAPBrand()}">
-                    <isslot id="features-slot-gap" context="global" description="content solt for Featured content for GAP" />
+                    <isslot id="searchpopup-banner1-gap" context="global" description="content solt for Featured content for GAP" />
                 <iselse>
-                    <isslot id="features-slot-br" context="global" description="content solt for Featured content for BR"  />
+                    <isslot id="searchpopup-banner1-br" context="global" description="content solt for Featured content for BR"  />
                 </isif>
             </div>
         </div>
         <!-- store section -->
         <div class="store-section">
-            <div class="text-center">
-                <div class="feature-header"> <span>  ${Resource.msg('label.store', 'search', null)}  </span> </div>
-            </div>
             <div class="store-slot">
                  <isif condition="${brandHelper.isGAPBrand()}">
-                    <isslot id="store-info-slot-gap" context="global" description="content solt for store  info for GAP" />
+                    <isslot id="searchpopup-banner2-gap" context="global" description="content solt for store  info for GAP" />
                 <iselse>
-                    <isslot id="store-info-slot-br" context="global" description="content solt for store  info  for BR"  />
+                    <isslot id="searchpopup-banner2-br" context="global" description="content solt for store  info  for BR"  />
                 </isif>
             </div>
         </div>

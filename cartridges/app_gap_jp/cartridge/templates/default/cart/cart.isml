@@ -35,7 +35,7 @@
 
                     <!---totals, and checkout actions--->
                     <div class="totals">
-                        <div class="js-cart-summary">
+                        <div class="js-cart-summary d-none d-md-block">
                             <isinclude template="cart/cartSummary" sf-toolkit="on" />
                         </div>
                         <div class="promos-coupons shadow-sm">
@@ -49,6 +49,9 @@
                                 <isinclude template="cart/components/cartCoupons" />
                             </div>
                         </isif>
+                        <div class="js-cart-summary d-block d-md-none">
+                            <isinclude template="cart/cartSummary" sf-toolkit="on" />
+                        </div>
                         <!---Membership marketing banner--->
                         <isslot id="cart-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Desktop)" />
                     </div>

@@ -68,7 +68,6 @@ function getDeviceType() {
 function getAuditData(auditData, order, paymentApiAttributes) {
     auditData.client_app = paymentApiAttributes.clientApp;
     auditData.transaction_originated_client = getDeviceType();
-    auditData.synthetic =  order && order.custom && order.custom.isSyntheticOrder ? order.custom.isSyntheticOrder : false;//??
     auditData.tracking_id = session.sessionID;
 
     return auditData;

@@ -256,6 +256,34 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
+.pd-einsteincarousel {
+    .carouselHeader span {
+        padding: 0 15px 0 25px;
+        @include media-breakpoint-down(sm) {
+            padding: 0 16px 0 16px;
+        }
+    }
+    .carousel.einstein-carousel {
+        @include media-breakpoint-down(sm) {
+            margin: 0 16px;
+        }
+        
+    }
+    .einstein-carousel-category .carousel-item {
+        @include media-breakpoint-up(md) {
+            padding: 0 15px;
+        }
+        @include media-breakpoint-down(sm) {
+            padding: 0 8px;
+        }
+    }
+    .einstein-carousel-category .carousel-inner {
+        @include media-breakpoint-down(sm) {
+            width: 100%;
+        }
+    }
+}
+
 .experience-component.experience-einstein-einsteinCarouselProduct .container.yes {
     max-width: 100%;
 }
@@ -269,8 +297,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     padding-right: 20px;
 }
 .headerAlign {
-    z-index: 999;
-    position: relative;
+    bottom: 110px;
+    right: 30px;
+    width: -webkit-fill-available;
 }
 .experience-einstein-carousel .carousel-control-next {
     background-image: url($icon-chevron-right);
@@ -322,4 +351,40 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     @include media-breakpoint-down(sm) {
         top: 0;
     }
+}
+
+.suggestions-wrapper-static .default-suggestions {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+h3.carousel-title.carouselHeader > span {
+    @include media-breakpoint-down (sm) {
+        font-size: 19px !important;
+    }
+}
+.experience-einstein-carouselCategory.experience-einstein-carouselProduct.einstein-carousel-category.veiled .slick-next.slick-arrow {
+    @include media-breakpoint-down (sm) {
+        display: none;
+    }
+}
+
+.js-quickview-popup .veil:nth-child(2) {
+    display: block;
+}
+
+.js-quickview-popup .veil {
+    display: none;
+}
+.modal-dialog.quick-view-dialog.highlight .modal-footer, .modal-dialog.quick-view-dialog.highlight .modal-header {
+    background-color: #000 !important;
+    opacity: 0.5;
+    border-top: transparent !important;
+    pointer-events: none;
+}
+
+.highlight .add-to-cart {
+    border: none;
+    background: #000;
+    opacity: 0.3;
 }

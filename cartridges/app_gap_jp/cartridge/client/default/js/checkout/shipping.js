@@ -482,6 +482,10 @@ function shippingFormResponse(defer, data) {
     // highlight fields with errors
     if (data.error) {
         if (data.invalidAddressMessage) {
+            // validating whether the Bluefin Library URL has loaded
+            if (!window.ShieldconexIFrame) {
+                $(".bluefin-error-message").text(data.invalidAddressMessage);
+            }
             $(".invalid-address-err-message").show();
         }
         if (data.fieldErrors.length) {
@@ -829,7 +833,9 @@ module.exports = {
                 if (element == "stateCode" && (shipmentUUID.indexOf("ab_") === 0)) {
                     var statecode = $("[name$=" + element + "]", form);
                     var option = statecode[0][attrs[attr]];
-                    option.selected = true;
+                    if (option) {
+                        option.selected = true;
+                    }
                 }
             });
             $("[name$=stateCode]", form).trigger("change");

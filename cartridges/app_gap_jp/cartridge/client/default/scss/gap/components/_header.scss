@@ -308,7 +308,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
                     a{
                         b {
-                            color: $tundora;
+                            color: $nero;
                             font-family: $font-lynstone;
                             font-size: 16px !important;
                             font-style: normal;
@@ -501,4 +501,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
+}
+
+.js-quickview-popup {
+    .veil {
+        z-index: 2010;
+    }
 }

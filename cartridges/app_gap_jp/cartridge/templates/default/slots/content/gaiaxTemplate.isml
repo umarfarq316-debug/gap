@@ -1,0 +1,18 @@
+<isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
+<div class="gaiax-container container-fluid">
+    <div class="gaiax-header">
+        <p class="text-left">
+            <isprint value="${Resource.msg("homepage.gaiax.carousel.title","homePage",null)}" />
+        </p>
+        <a class="text-right" href="${URLUtils.url('StaffStyling-GaiaxShowAll', "brand", "gap")}">
+            <isprint value="${Resource.msg("homepage.gaiax.viewall","homePage",null)}" />
+        </a>
+    </div>
+    <isif condition="${slotcontent != null}">
+        <isloop items="${slotcontent.content}" var="contentAsset">
+            <isprint value="${contentAsset.custom.body}" encoding="off"/>
+        </isloop>
+    </isif>
+    <isinclude template="gaiax/gaiaxScript"/>
+</div>
+

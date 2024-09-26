@@ -241,6 +241,10 @@ var address = require("../components/address");
                             }
                         });
                     } else {
+                        // validating whether the Bluefin Library URL has loaded
+                        if (!window.ShieldconexIFrame) {
+                            form.find("input[name='bluefinLibraryURL']").val("false");
+                        }
                         var shippingFormData = form.serialize();
 
                         $("body").trigger("checkout:serializeShipping", {
@@ -470,6 +474,7 @@ var address = require("../components/address");
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
                     
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
+                    $.spinner().start();
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
@@ -489,6 +494,7 @@ var address = require("../components/address");
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
                                 }
+                                $.spinner().stop();
                             } else {
                                 $(".invalid-address-err-message").hide();
                                 var redirect = $("<form>")
@@ -520,6 +526,7 @@ var address = require("../components/address");
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", $(".next-step-button button"));
                             $("body").trigger("checkout:enableButton", ".order-review-actions .sticky-place-order-btn");
+                            $.spinner().stop();
                         },
                         complete: function (data) {
                             $("body").trigger("checkout:enableButton", ".next-step-button button");     
@@ -637,15 +644,24 @@ var address = require("../components/address");
                                         var option = $("<option>");
                                         option.attr("data-first-name", address.fn);
                                         option.attr("data-last-name", address.ln);
-                                        if (address.a2) {
-                                            option.attr("data-address", `${address.a1}, ${address.a2}`);
-                                        } else {
-                                            option.attr("data-address", `${address.a1}`);
-                                        }
+                                        // Added a comment to the code to fix PTJE-2183.
+                                        // if (address.a2) {
+                                        //     option.attr("data-address", `${address.a1}, ${address.a2}`);
+                                        // } else {
+                                        //     option.attr("data-address", `${address.a1}`);
+                                        // }
                                         option.attr("data-city", address.city);
                                         option.attr("data-state-code", address.state);
                                         option.attr("data-country-code", address.country);
                                         option.attr("data-phone", address.phone);
+                                        option.attr("data-address1", address.a1);
+                                        if ("a2" in address) {
+                                            option.attr("data-address2", address.a2);
+                                        }
+                                        else {
+                                            option.attr("data-address2", "");
+                                        }
+                                        option.attr("data-postal-code", address.zip);
                                         if (address.default) {
                                             option.prop("selected", "selected");
                                         }

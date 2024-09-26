@@ -1,8 +1,9 @@
 <label for="quantity-${loopState && loopState.count ? loopState.count : '1' }" class="variation-attribute-label">${Resource.msg('label.quantity', 'common', null)}</label>
 <select class="quantity-select custom-select form-control svg-bg-icon-arrow-down " id="quantity-${loopState && loopState.count ? loopState.count : '1' }">
     <isloop items="${product.quantities}" var="quantity">
+        <isset name="quantityurl" value="${pdict.shopTheLook ? quantity.url+"&shopTheLook=true" : quantity.url}" scope="page" />
         <option value="${quantity.value}"
-            <isif condition="${product.productType !== 'bundle'}">data-url="${quantity.url}"</isif>
+            <isif condition="${product.productType !== 'bundle'}">data-url="${quantityurl}"</isif>
             ${quantity.selected ? 'selected' : ''}
         >
             <isprint value="${quantity.value}" encoding="off" />

@@ -21,6 +21,7 @@ function getAttributes(product) {
     var masterProduct = product && product.isMaster() ? product.ID : product.masterProduct.ID;
 
     var ItemNumber = Resource.msgf("product.id.prefix", "product", null, masterProduct);
+    var imageSortOrder = productHelpers.getCustomAttribute(product, "imageSortOrder") || null;
     var FitAndSizeCopy = productHelpers.getCustomAttribute(product, "gapIncFitCopy") || null;
     var FitAndSizeBullets = productHelpers.getCustomAttribute(product, "gapIncFitBullets") || null;
     var fabricCopy = productHelpers.getCustomAttribute(product, "gapIncFabricCopy") || null;
@@ -42,7 +43,7 @@ function getAttributes(product) {
     }
 
     size.push(FitAndSizeCopy, FitAndSizeBullets);
-    itemDetails.push(overviewCopy, overviewBullets, ItemNumber);
+    itemDetails.push(overviewCopy, overviewBullets, ItemNumber, imageSortOrder);
     materialsAndCare.push(fabricCopy, fabricBullets, careInstructions, flammabilityWarning, waterResistant);
 
     attributes.size = size;
@@ -50,6 +51,7 @@ function getAttributes(product) {
     attributes.materialsAndCare = materialsAndCare;
     attributes.maximumOrderQuantity = maximumOrderQuantity;
     attributes.productPageMaxQuantity = productPageMaxQuantity;
+    attributes.imageSortOrder = imageSortOrder;
 
     return attributes;
 }

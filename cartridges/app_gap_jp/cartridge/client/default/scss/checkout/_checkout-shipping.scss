@@ -558,3 +558,10 @@
         height: rem-calc(48);
     }
 }
+
+.invalid-address-err-message.msg2.bluefin-error-message {
+    @include media-breakpoint-down(sm) {
+    padding-left: 20px;
+    padding-right: 25px;
+    }
+}
