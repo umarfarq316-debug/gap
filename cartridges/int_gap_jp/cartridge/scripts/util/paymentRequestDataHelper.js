@@ -42,6 +42,7 @@ function getDeviceType() {
     var deviceType = "desktop", httpUserAgent = request.httpUserAgent;
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var user_agent_name = preferences.getValue("user_agent_name");
+    var user_agent_value = preferences.getValue("user_agent_value");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
     if (!httpUserAgent) {
         return "";
@@ -53,7 +54,7 @@ function getDeviceType() {
     } else if (httpUserAgent.indexOf("iPad") > -1) {
         deviceType = "tablet";
     } else if (httpUserAgent.indexOf(user_agent_name) > -1 && addSyntheticHeader) {
-        deviceType = user_agent_name;
+        deviceType = user_agent_value;
     }
 
     return deviceType;
@@ -68,6 +69,7 @@ function getDeviceType() {
 function getAuditData(auditData, order, paymentApiAttributes) {
     auditData.client_app = paymentApiAttributes.clientApp;
     auditData.transaction_originated_client = getDeviceType();
+    auditData.synthetic =  order && order.custom && order.custom.isSyntheticOrder ? order.custom.isSyntheticOrder : false;
     auditData.tracking_id = session.sessionID;
 
     return auditData;
