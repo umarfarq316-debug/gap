@@ -6299,6 +6299,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="cookieDomain">
+                <display-name xml:lang="x-default">cookie Domain</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>.gap.co.jp</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="countryCode">
                 <display-name xml:lang="x-default">Default Country Code</display-name>
                 <description xml:lang="x-default">Default country code for store searches</description>
@@ -7578,6 +7586,7 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
+                <attribute attribute-id="cookieDomain"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
