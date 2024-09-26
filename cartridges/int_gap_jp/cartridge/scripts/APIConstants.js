@@ -28,7 +28,7 @@ module.exports = {
     CUSTOMER_NOTIFICATION_SERVICE: "gaptech.customer.notification.all",
     BLUEFIN_PAYMENT_TOKEN_SERVICE: "gaptech.bluefin.token.post",
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",
-    LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
+    STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -47,7 +47,7 @@ module.exports = {
     CREDIT_CARD_VAULT_IDS_ENDPOINT: "/vault-ids",
     CREDIT_CARD_BLUEFIN_VAULT_IDS_ENDPOINT: "/token-entries/search",
     BLUEFIN_TOKEN_READ_ENDPOINT: "/api/tokenization/read",
-    LLSI_SESSION_ENDPOINT: "/revocations/sessions",
+    STORE_INVENTORY_ENDPOINT: "/catalog_inventory_statuses/v2/store_sku_statuses?market=JP",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
@@ -67,4 +67,5 @@ module.exports = {
     CONTENT_TYPE_MULTIPART: "multipart/form-data",
     CONTENT_TYPE_TEXT: "text/plain",
     CONTENT_TYPE_HTML: "text/html",
+    STORE_CONTENT_TYPE_JSON: "application/vnd.snake+json",
 };
