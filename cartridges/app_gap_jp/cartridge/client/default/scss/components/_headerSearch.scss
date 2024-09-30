@@ -374,7 +374,6 @@
         color: $grey4;
         font-size: 0.875em;
         padding-top: 16px;
-        padding-bottom: 8px;
 
         &:not(:first-child) {
             border-top: 1px solid $grey3;
@@ -386,6 +385,8 @@
             padding: 0;
             list-style-type: none;
             align-items: flex-start;
+            margin: 0 -4px;
+            min-width: fit-content;
 
             li {
                 padding: rem-calc(8 4 8 4);
@@ -502,7 +503,7 @@
         }
         .category-header {
             font-size: 14px;
-            margin-top: 8px;
+            margin-top: 13px;
             margin-bottom: 8px;
             padding-top: 16px;
             line-height: 20px;
@@ -554,10 +555,13 @@
             .suggestions-wrapper {
                 .suggestions {
                     padding-bottom: 24px;
+                    padding-top: 13px;
                 }
                 .view-all-search-results {
                     a {
                         padding: 12px 22px;
+                        line-height: 14px;
+                        border-width: 1px;
                     }
                 }
             }
@@ -571,3 +575,10 @@
     }
 }
 
+.parentCatStyle { 
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+}
