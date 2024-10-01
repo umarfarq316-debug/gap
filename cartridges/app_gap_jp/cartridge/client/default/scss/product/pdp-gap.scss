@@ -273,14 +273,14 @@
     .tabs-br .card-header img {
         margin-top: -4px;
         margin-right: 8px;
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
     }
 
     #pane-materialone {
         a {
-            padding-top: 4px;
-            padding-bottom: 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
             margin: 0;
             background-position-x: 100%;
             padding-right: 20px;
@@ -289,16 +289,19 @@
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 4px !important;
+            padding-bottom: 0px !important;
             margin: 0 !important;
-            padding-top: 4px;
+            color: #404040;
+            font-size: 14px;
+            font-style: normal;
+            line-height: 24px;
         }
     }
 
     #pane-materialtwo {
         a {
-            padding-top: 4px;
-            padding-bottom: 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
             margin: 0;
             background-position-x: 100%;
             padding-right: 20px;
@@ -307,16 +310,19 @@
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 4px !important;
+            padding-bottom: 0px !important;
             margin: 0 !important;
-            padding-top: 4px;
+            color: #404040;
+            font-size: 14px;
+            font-style: normal;
+            line-height: 24px;
         }
     }
 
     #pane-materialthree {
         a {
-            padding-top: 4px;
-            padding-bottom: 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
             margin: 0;
             background-position-x: 100%;
             padding-right: 20px;
@@ -325,9 +331,12 @@
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 4px !important;
+            padding-bottom: 0px !important;
             margin: 0 !important;
-            padding-top: 4px;
+            color: #404040;
+            font-size: 14px;
+            font-style: normal;
+            line-height: 24px;
         }
     }
 }
@@ -434,5 +443,43 @@
             content: "";
             background-image: url($icon-svg-pdp-clock) !important;
         } 
+    }
+}
+
+.product-detail .main-images .zoom-box img {
+    @include media-breakpoint-down(md) {
+        cursor: auto;
+        touch-action: none;
+        user-select: none; /* Prevent selecting the image */
+        -webkit-user-drag: none; /* Prevent dragging on mobile Safari */
+        pointer-events: none; 
+    }
+}
+
+.product-details-section {
+    .imagepdp {
+        @include media-breakpoint-down(md) {
+            padding: 0 !important;
+        }
+    }
+}
+
+.pdp-carousels .thumbnails ol:after {
+    @include media-breakpoint-down(md) {
+        background: -webkit-gradient(linear, right top, left top, from(hsla(0, 0%, 100%, 0)), color-stop(83.85%, #fff));
+        background: linear-gradient(90deg, hsla(0, 0%, 100%, 0), #fff 83.85%);
+        right: 0;
+        content: "";
+        display: block;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        width: 5rem;
+    }
+}
+
+.product-detail .product-details-section .product-image-container .carousel-indicators .slick-arrow {
+    @include media-breakpoint-down(md) {
+        background-color: transparent;
     }
 }
