@@ -7184,6 +7184,13 @@
                 <min-length>0</min-length>
                 <default-value>e04kqxof</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="user_agent_value">
+                <display-name xml:lang="x-default">user_agent_value</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="variationAttrOrder">
                 <display-name xml:lang="x-default">Variation Attribute Order</display-name>
                 <description xml:lang="x-default">Add comma-separated variation attributes, to display them sorted on PDP, cart, and order summary</description>
@@ -7564,10 +7571,7 @@
                 <attribute attribute-id="enableQuickBuy"/>
                 <attribute attribute-id="enableSwatch"/>
                 <attribute attribute-id="appDownloadDetails"/>
-                <attribute attribute-id="addSyntheticheader"/>
-                <attribute attribute-id="isExportSyntheticOrder"/>
                 <attribute attribute-id="enableShowoos"/>
-                <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="KeywordSortingEnable"/>
                 <attribute attribute-id="enableTealiumToken"/>
                 <attribute attribute-id="productTileImageSize"/>
@@ -7578,9 +7582,6 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
-                <attribute attribute-id="status_order"/>
-                <attribute attribute-id="storeType"/>
-                <attribute attribute-id="store_search_enable"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -7614,6 +7615,13 @@
                 <attribute attribute-id="sizeAttributeOrder"/>
                 <attribute attribute-id="enableCategorySuggestion"/>
             </attribute-group>
+            <attribute-group group-id="Synthetic Config">
+                <display-name xml:lang="x-default">Synthetic Config</display-name>
+                <attribute attribute-id="user_agent_value"/>
+                <attribute attribute-id="user_agent_name"/>
+                <attribute attribute-id="isExportSyntheticOrder"/>
+                <attribute attribute-id="addSyntheticheader"/>
+            </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>
                 <attribute attribute-id="gapApigeeApiKey"/>
@@ -7630,7 +7638,6 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
-                <attribute attribute-id="gapStoreInventoryApiKey"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>

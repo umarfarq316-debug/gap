@@ -592,12 +592,14 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 } else if (data.pdpQuantity) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, '');
                 }
-                var colorCode = data.product.selectedColor.displayColorCode;
-                var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
-                var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
-                updateColorSwatches(colorDetails, $productContainer);
-                var quickViewColorDetails = data.product.selectedColor.displayValue;
-                updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                if (data.product && data.product.selectedColor && data.product.selectedColor.displayColorCode) {
+                    var colorCode = data.product.selectedColor.displayColorCode;
+                    var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
+                    var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
+                    updateColorSwatches(colorDetails, $productContainer);
+                    var quickViewColorDetails = data.product.selectedColor.displayValue;
+                    updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                }
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
 
