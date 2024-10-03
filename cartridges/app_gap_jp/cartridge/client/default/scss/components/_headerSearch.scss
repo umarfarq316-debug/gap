@@ -128,9 +128,8 @@
 
     .view-all-search-results {
         margin-bottom: rem-calc(15);
-        margin-top: rem-calc(15);
+        margin-top: 16px;
         text-align: center;
-
         a {
             color: $nero;
             line-height: rem-calc(24);
@@ -292,7 +291,9 @@
         }
     }
     .feature-section , .store-section {
-        border-bottom: 1px solid $bright-gray;
+        .mainfeature {
+            border-bottom: 1px solid $bright-gray;
+        }
     }
 
     .feature-header {
@@ -372,7 +373,7 @@
     .header {
         color: $grey4;
         font-size: 0.875em;
-        padding-top: 0.625em;
+        padding-top: 16px;
 
         &:not(:first-child) {
             border-top: 1px solid $grey3;
@@ -384,9 +385,11 @@
             padding: 0;
             list-style-type: none;
             align-items: flex-start;
+            margin: 0 -4px;
+            min-width: fit-content;
 
             li {
-                padding: rem-calc(8 4 0 4);
+                padding: rem-calc(8 4 8 4);
             }
         }
 
@@ -482,9 +485,12 @@
     }   
 
     .search-results {
+        .popular-results .items {
+                margin-bottom: 8px;
+        }
         .item {
             display: block;
-            padding: rem-calc(4 0);
+            padding: 8px 0 0;
             font-size: 16px;
             line-height: 22px; 
             a {
@@ -492,12 +498,16 @@
                 color: &nero;
             }
         }
+        .category-results { 
+            margin-bottom: 8px; 
+        }
         .category-header {
             font-size: 14px;
-            margin-top: 8px;
-            margin-bottom: 10px;
+            margin-top: 13px;
+            margin-bottom: 8px;
+            padding-top: 16px;
             line-height: 20px;
-            color: $tundora;
+            color: $tundora; 
         }
     }
 }
@@ -545,10 +555,13 @@
             .suggestions-wrapper {
                 .suggestions {
                     padding-bottom: 24px;
+                    padding-top: 13px;
                 }
                 .view-all-search-results {
                     a {
                         padding: 12px 22px;
+                        line-height: 14px;
+                        border-width: 1px;
                     }
                 }
             }
@@ -562,3 +575,10 @@
     }
 }
 
+.parentCatStyle { 
+    font-family: $font-lynstone;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+}
