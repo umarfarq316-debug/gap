@@ -33,5 +33,23 @@ server.get("GaiaxShowStaff", function (req, res, next) {
     next();
 });
 
+/**
+ * StaffStyling-List
+ */
+server.get("List", function (req, res, next) {
+    res.render("/gaiax/gaiaxBlogList");
+
+    next();
+});
+
+/**
+ * StaffStyling-Article
+ */
+server.get("Article", function (req, res, next) {
+    res.render("/gaiax/gaiaxBlogArticle");
+
+    next();
+});
+
 module.exports = server.exports();
 

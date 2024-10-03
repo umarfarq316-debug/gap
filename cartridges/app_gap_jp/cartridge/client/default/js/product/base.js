@@ -577,7 +577,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
         $("body").trigger("product:beforeAttributeSelect",
             { url: selectedValueUrl, container: $productContainer });
 
-        $('.product-quickview').spinner().start();
+        $('.js-quickview-popup').spinner().start();
         $('.quick-view-dialog').addClass('highlight');
         $.ajax({
             url: selectedValueUrl,
@@ -592,12 +592,14 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 } else if (data.pdpQuantity) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, '');
                 }
-                var colorCode = data.product.selectedColor.displayColorCode;
-                var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
-                var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
-                updateColorSwatches(colorDetails, $productContainer);
-                var quickViewColorDetails = data.product.selectedColor.displayValue;
-                updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                if (data.product && data.product.selectedColor && data.product.selectedColor.displayColorCode) {
+                    var colorCode = data.product.selectedColor.displayColorCode;
+                    var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
+                    var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
+                    updateColorSwatches(colorDetails, $productContainer);
+                    var quickViewColorDetails = data.product.selectedColor.displayValue;
+                    updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                }
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
 
@@ -654,7 +656,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $("button.add-to-cart").text("COMING SOON");
                     $.spinner().stop();
                 } else {
-                    setTimeout(function () {
+                    if(data.shopTheLook) {
                         if (errorMessages) {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                 $("button.add-to-cart").text("Add to cart");
@@ -669,7 +671,24 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 $("button.add-to-cart").text("サイズを選択");
                             }
                         }
-                    } ,1500);
+                    } else {
+                        setTimeout(function () {
+                            if (errorMessages) {
+                                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                    $("button.add-to-cart").text("Add to cart");
+                                } else {
+                                    $("button.add-to-cart").text("カートに追加");
+                                }
+                                $.spinner().stop();
+                            } else {
+                                if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                                    $("button.add-to-cart").text("Select size");
+                                } else {
+                                    $("button.add-to-cart").text("サイズを選択");
+                                }
+                            }
+                        } ,1500);
+                    }
                 }   
                 
                 if($("#shopLookModal").length > 0) {

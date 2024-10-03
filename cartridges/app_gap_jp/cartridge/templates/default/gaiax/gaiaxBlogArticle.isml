@@ -1,0 +1,19 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
+<isset name="gaiaxContentAsset" value="${require('*/cartridge/scripts/helpers/brand').getContentId('gaiax-div')}" scope="page" />
+
+<isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
+    <isdecorate template="common/layout/page">
+        <isscript>
+            var pageContext = { // eslint-disable-line no-unused-vars
+                title: "News",
+                type: "News",
+                ns: "News"
+            };
+        </isscript>
+        <div class="gaiax-container container px-lg-6">
+            <iscontentasset aid="${gaiaxContentAsset}"/>
+            <isinclude template="gaiax/gaiaxScript"/>
+        </div>
+    </isdecorate>
+</isif>

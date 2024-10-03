@@ -5,6 +5,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var brandHelper = require("*/cartridge/scripts/helpers/brand");
 var Resource = require("dw/web/Resource");
 var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+var preferences = require("*/cartridge/scripts/helpers/preference");
 
 server.get("Show", consentTracking.consent, function (req, res, next) {
     var ProductFactory = require("*/cartridge/scripts/store/storeProduct");
@@ -14,7 +15,7 @@ server.get("Show", consentTracking.consent, function (req, res, next) {
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var brandCondition = brandHelper.isGAPBrand() ? "custom.brand='Gap'" : "custom.brand='br'";
     var storeList = SystemObjectMgr.querySystemObjects("Store", brandCondition, null, null);
-    var uniqueRegions = new Set();
+    var uniqueRegions = [];
     var regionNamesSet = new Set();
     var storeInventoryCarouselObj = productHelper.getCarouselObject(req);
     var isComingFromPDP = false;
@@ -22,20 +23,32 @@ server.get("Show", consentTracking.consent, function (req, res, next) {
     if (cgid !== undefined) {
         isComingFromPDP = true;
     }
+    var regionOrderObj = preferences.getBrandValueFromJson("regionOrderObj");
+    let regionMap = {};
+
+    regionOrderObj.region.forEach(region => {
+        regionMap[region.name] = region.code;
+    });
 
     while (storeList.hasNext()) {
-        var store = storeList.next();
-        if (store.custom.region) {
-            if (!regionNamesSet.has(store.custom.region)) {
-                var regObj = {
-                    regionName: store.custom.region,
-                    check: (store.custom.prefectureEnable === false) ? false : true,
+        let store = storeList.next();
+        if (store.custom.region && !regionNamesSet.has(store.custom.region)) {
+            let regionName = store.custom.region;
+            // Check if the region exists in the regionMap
+            if (regionMap[regionName] !== undefined) {
+                let regObj = {
+                    regionName: regionName,
+                    check: store.custom.prefectureEnable !== false,
+                    code: regionMap[regionName]
                 };
-                uniqueRegions.add(regObj);
-                regionNamesSet.add(store.custom.region);
+                uniqueRegions.push(regObj);
+                regionNamesSet.add(regionName);
             }
         }
     }
+
+    uniqueRegions.sort((a, b) => a.code - b.code);
+
     var uniqueRegionsArray = Array.from(uniqueRegions);
     var param = req.querystring;
     var product = ProductFactory.get(param); 
@@ -111,16 +124,34 @@ server.get("UpdatePrefecture", function (req, res, next) {
     var params = req.querystring.region;
     var query = "custom.region={0}";
     var storeList = SystemObjectMgr.querySystemObjects("Store", query, null, params);
+    var prefectureOrderObj = preferences.getBrandValueFromJson("prefectureOrderObj");
     var prefectureRegions = [];
+    let prefectureMap = {};
+
+    prefectureOrderObj.prefecture.forEach(prefecture => {
+        prefectureMap[prefecture.name] = prefecture.code;
+    });
+    
     while (storeList.hasNext()) {
-        var store = storeList.next();
-        if (store.custom.prefecture) {
-            prefectureRegions.push({prefecture: store.custom.prefecture});
+        let store = storeList.next();
+        if (!empty(store.custom.prefecture)) {
+            let prefectureName = store.custom.prefecture;            
+            // Check if the store's prefecture exists in the prefectureMap
+            if (prefectureMap[prefectureName] !== undefined) {
+                prefectureRegions.push({
+                    prefecture: prefectureName,
+                    code: prefectureMap[prefectureName]
+                });
+            }
         }
-    }    
+    }
+
+    prefectureRegions.sort((a, b) => a.code - b.code);
+
     res.json({
         prefectureRegions: prefectureRegions,
     });
+
     next();
 });
 
@@ -159,8 +190,8 @@ server.get("GetStores", function (req, res, next) {
             var apiResponse = storeAPI.storeInventoryAPI(data);
             responseBody = apiResponse.response ? require("*/cartridge/scripts/helpers/json").parse(apiResponse.response) : null;
             if (apiResponse.responseCode === 200) {
-                var storeInventoryList = storeInventory.getStoreLists(responseBody);
-                if (storeInventoryList.length > 0) {
+                var storeInventoryList = (responseBody && responseBody.skus.length > 0) ? storeInventory.getStoreLists(responseBody) : "";
+                if (!empty (storeInventoryList) && (storeInventoryList.length > 0)) {
                     res.json(storeInventoryList);
                 } else {
                     res.json({
