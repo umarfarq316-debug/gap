@@ -41,6 +41,7 @@ function updatePrefecture() {
                     });
                     if ($("#district").length > 0) {
                         $("#district").removeAttr("disabled");
+                        $("#district").parent().addClass("moveup-label");
                     }
                 } else if (data.noStoreMsg) {
                     $(".no-store-msg").text(data.noStoreMsg); 
@@ -54,6 +55,7 @@ function updatePrefecture() {
                     $('#store-checkbox').prop('checked', true);
                     if ($("#district").length > 0) {
                         $("#district").prop('disabled', true);
+                        $("#district").parent().removeClass("moveup-label");
                     }
                     const inStockStores = Object.values(data).filter(store => store.status === 'IN_STOCK'); 
                     const lowStockStores = Object.values(data).filter(store => store.status === 'LOW_STOCK'); 
@@ -171,8 +173,6 @@ function getStores() {
             type: "GET",
             success: function (storeInventoryList) {
                 // var storeInventoryLists = storeInventoryList;
-
-
                 if (storeInventoryList.noStoreMsg) {
                     $(".no-store-msg").text(storeInventoryList.noStoreMsg);
                     $(".store-time").hide();

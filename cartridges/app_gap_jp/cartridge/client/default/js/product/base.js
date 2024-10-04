@@ -990,6 +990,8 @@ module.exports = {
                 $('.stores-container').empty();
                 $('#regionSelect').val("");
                 $('#district').prop('disabled', true);
+                $('#district').val("");
+                $('#regionSelect , #district').parent().removeClass("moveup-label");
                 $(".store-time , .no-store-msg").hide();
             }
         });
@@ -1026,6 +1028,8 @@ module.exports = {
                     $('.stores-container').empty();
                     $('#regionSelect').val("");
                     $('#district').prop('disabled', true);
+                    $('#district').val(" ");
+                    $('#regionSelect , #district').parent().removeClass("moveup-label");
                    $(".store-time , .no-store-msg").hide();
                 } 
                 // Check for size2-block div (div2)
