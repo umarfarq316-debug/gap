@@ -4,6 +4,7 @@
 <isset name="showComingSoonFlag" value="${pdict.showComingSoonFlag}" scope="page" />
 <isset name="comingSoonDetail" value="${pdict.comingSoonDetail ? pdict.comingSoonDetail : ""}" scope="page" />
 <isset name="catComingSoonStartDate" value="${pdict.catComingSoonStartDate ? pdict.catComingSoonStartDate : ""}" scope="page" />
+<isset name="today" value="${require('dw/system/Site').getCalendar().time}" scope="page" />
 
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
@@ -21,7 +22,7 @@
 
     <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
     <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
-    <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate > new Date()}">
+    <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate > today}">
     <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
     <iselse>
         <isif condition="${catCustomAttr}">
@@ -37,7 +38,7 @@
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true, 'cgid', pdict.cgid, 'showOnSearchResultPage', showOnSearchPage, 'showShade', showShade, 'comingSoonDetailMsg', comingSoonDetail,'isComingSoon', isComingSoon)}" />
                     </isobject>
                 </div>
-            <iselseif condition="${showComingSoonFlag && isComingSoon && product.onlineFrom > new Date()}">
+            <iselseif condition="${showComingSoonFlag && isComingSoon && product.onlineFrom > today}">
                 <div class="col-6 ${IsGAPBrand ? 'col-sm-3' : 'col-sm-4'} plp-category ${isComingSoon ? 'PCS' : ''}">
                     <isobject object="${product.productSearchHit}" view="searchhit">
                         <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true,'cgid', pdict.cgid, 'showOnPLPPage', showOnPLPPage, 'showShade', catCustomAttr, 'comingSoonDetailMsg', comingSoonDetail,'isComingSoon', isComingSoon)}" />
