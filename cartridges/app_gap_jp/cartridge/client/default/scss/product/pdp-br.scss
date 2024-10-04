@@ -1154,6 +1154,13 @@
             padding-bottom: 8px;
             background-position-x: 100%;
             padding-right: 20px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700 !important;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
         }
 
         .collapse-content {
@@ -1170,6 +1177,13 @@
             padding-bottom: 8px;
             background-position-x: 100%;
             padding-right: 20px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700 !important;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
         }
 
         .collapse-content {
@@ -1186,6 +1200,13 @@
             padding-bottom: 8px;
             background-position-x: 100%;
             padding-right: 20px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700 !important;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
         }
 
         .collapse-content {
