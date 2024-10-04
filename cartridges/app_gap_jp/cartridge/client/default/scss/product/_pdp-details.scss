@@ -543,10 +543,10 @@
         .store-phone-number {
             margin-bottom: 18px;
         }
-        .stores-container .store, .store-time {
+        .stores-container.gap .store, .store-time {
             display: none;
         }
-        .stores-container .store.in-stock,  .stores-container .store.low-stock {
+        .stores-container.gap .store.in-stock,  .stores-container.gap .store.low-stock {
             display: block;
         }
         .store-hours {
