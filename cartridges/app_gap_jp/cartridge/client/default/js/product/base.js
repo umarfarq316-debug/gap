@@ -473,7 +473,7 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    if ($(".PDP-page").length > 0) {
+    if ($(".PDP-page").length > 0 || $(".product-quickview").find(".pdp-flag").length > 0) {
         if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
         }
