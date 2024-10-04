@@ -1,15 +1,17 @@
 <iscontent type="application/javascript" encoding="off" charset="utf-8"/>
 <isset name="profile" value="${pdict.CurrentCustomer.profile}" scope="page" />
+<isset name="merchant_id" value="${pdict.libPR.getMerchantId()}" scope="page" />
+<isset name="merchantGroupId" value="${pdict.libPR.getGroupId()}" scope="page" />
+<isset name="locale" value="${request.locale}" scope="page" />
 
 <isscript>
   (function(){try{
-    var config = window.POWER_REVIEWS_CONFIG;
-    var tracker = POWERREVIEWS.tracker.createTracker({merchantGroupId: config.merchant_group_id});
+    var tracker = POWERREVIEWS.tracker.createTracker({merchantGroupId: merchantGroupId});
 
       var orderFeed = {
-          merchantGroupId: config.merchant_group_id,
-          merchantId: config.merchant_id,
-          locale: config.locale,
+          merchantGroupId: merchantGroupId,
+          merchantId: merchant_id,
+          locale: locale,
           merchantUserId: "${pdict.Order.getCustomer().getID()}",
           marketingOptIn: true,
           userEmail: "${pdict.Order.getCustomerEmail()}",
@@ -21,5 +23,5 @@
 
       tracker.trackCheckout(orderFeed);
 
-  }catch(e){window.console && window.console.log(e)}}());
+  }catch(e){}}());
 </isscript>
