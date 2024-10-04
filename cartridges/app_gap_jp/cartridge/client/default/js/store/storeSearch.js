@@ -41,6 +41,7 @@ function updatePrefecture() {
                     });
                     if ($("#district").length > 0) {
                         $("#district").removeAttr("disabled");
+                        $("#district").parent().addClass("moveup-label");
                     }
                 } else if (data.noStoreMsg) {
                     $(".no-store-msg").text(data.noStoreMsg); 
@@ -51,9 +52,15 @@ function updatePrefecture() {
                     $('.stores-container').empty();
                     $('.stores-container').html(storesHtml);
                     $(".store-time").show();
-                    $('#store-checkbox').prop('checked', true);
+                    if ($("header").hasClass("br")) {
+                        $('#store-checkbox').prop('checked', false);
+                    } else {
+                        $('#store-checkbox').prop('checked', true);
+                    }
+
                     if ($("#district").length > 0) {
                         $("#district").prop('disabled', true);
+                        $("#district").parent().removeClass("moveup-label");
                     }
                     const inStockStores = Object.values(data).filter(store => store.status === 'IN_STOCK'); 
                     const lowStockStores = Object.values(data).filter(store => store.status === 'LOW_STOCK'); 
@@ -171,8 +178,6 @@ function getStores() {
             type: "GET",
             success: function (storeInventoryList) {
                 // var storeInventoryLists = storeInventoryList;
-
-
                 if (storeInventoryList.noStoreMsg) {
                     $(".no-store-msg").text(storeInventoryList.noStoreMsg);
                     $(".store-time").hide();
@@ -181,7 +186,11 @@ function getStores() {
                     const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'IN_STOCK'); 
                     const lowStockStores = Object.values(storeInventoryList).filter(store => store.status === 'LOW_STOCK');       
                     $(".store-time").show();
-                    $('#store-checkbox').prop('checked', true);
+                    if ($("header").hasClass("br")) {
+                        $('#store-checkbox').prop('checked', false);
+                    } else {
+                        $('#store-checkbox').prop('checked', true);
+                    }
                     var storesHtml = renderStores(storeInventoryList);
                     $('.stores-container').empty();
                     $(".stores-container").html(storesHtml);

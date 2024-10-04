@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="store-time">
     <div class="store-date">
         <iscontentasset aid="store_time_info" />
@@ -14,6 +15,9 @@
 
 </div>
 <div class="no-store-msg"></div>
-<div class="stores-container">
+<isif condition="${brandHelper.isGAPBrand()}">
+    <div class="stores-container gap"></div>
+    <iselse>
+    <div class="stores-container br"> </div>
+</isif>
 
-</div>
