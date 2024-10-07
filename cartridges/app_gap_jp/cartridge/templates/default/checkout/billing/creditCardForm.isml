@@ -161,6 +161,6 @@
 <isif condition="${paymentHelper.isBluefinProcessorEnabled()}">
     <isset name="iFrameConfigs" value="${paymentHelper.getIframeConfig()}" scope="page" />
 
-    <script src="${URLUtils.staticURL('/js/bluefinURL.js')}"> </script>
+    <script async src="${URLUtils.staticURL('/js/bluefinURL.js')}"> </script>
     <input type="hidden" name="bluefin-data" value="${JSON.stringify(iFrameConfigs)}">
 </isif>
