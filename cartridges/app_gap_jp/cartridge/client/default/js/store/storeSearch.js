@@ -41,7 +41,10 @@ function updatePrefecture() {
                     });
                     if ($("#district").length > 0) {
                         $("#district").removeAttr("disabled");
-                        $("#district").parent().addClass("moveup-label");
+                        $('.stores-container').empty(); 
+                        $('#district').val("");
+                        $('#district').parent().removeClass("moveup-label");
+                        $(".store-time , .no-store-msg").hide();
                     }
                 } else if (data.noStoreMsg) {
                     $(".no-store-msg").text(data.noStoreMsg); 
