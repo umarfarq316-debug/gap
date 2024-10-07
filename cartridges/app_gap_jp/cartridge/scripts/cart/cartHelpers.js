@@ -51,7 +51,9 @@ base.isFlipComingSoon = function (productID) {
     return checkFlipComingSoon(ProductMgr.getProduct(productID));
 };
 function checkFlipComingSoon(product) {
-    var showComingSoonFlag = product.custom.futureProductActualOnlineDate > new Date() ? true : false;
+    var Site = require('dw/system/Site');
+    var today = Site.getCalendar().time;
+    var showComingSoonFlag = product.custom.futureProductActualOnlineDate > today ? true : false;
     if (!product) {
         Logger.error(Resource.msg("product.not.found"));
         return false;
@@ -85,6 +87,8 @@ base.isProductComingSoon = function (productID) {
 };
 
 function checkComingSoon(product) {
+    var Site = require('dw/system/Site');
+    var today = Site.getCalendar().time;
     var showComingSoonFlag = product.custom.showComingSoonFlag ? product.custom.showComingSoonFlag: false;
     var isInstock = base.isProductInStock(product.ID);
 
@@ -92,9 +96,9 @@ function checkComingSoon(product) {
         Logger.error(Resource.msg("product.not.found"));
         return false;
     }
-    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > new Date()) {
+    if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < today && product.custom.futureProductActualOnlineDate && product.custom.futureProductActualOnlineDate > today) {
         return true;
-    } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < new Date() && !isInstock) {
+    } else if (showComingSoonFlag && product.custom.gapIncProductStatus =="APPROVED" && product.onlineFrom < today && !isInstock) {
         return true;
     }
     return false;

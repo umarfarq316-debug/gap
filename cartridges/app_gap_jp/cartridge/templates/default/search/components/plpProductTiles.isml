@@ -5,6 +5,7 @@
 <isset name="topCatShowComingSoonFlag" value="${pdict.showComingSoonFlag}" scope="page" />
 <isset name="topCatComingSoonDetail" value="${pdict.comingSoonDetail}" scope="page" />
 <isset name="catComingSoonStartDate" value="${pdict.catComingSoonStartDate}" scope="page" />
+<isset name="today" value="${require('dw/system/Site').getCalendar().time}" scope="page" />
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />
@@ -59,7 +60,7 @@
             <iscomment> For Future Products other categories we will skip the product display </iscomment>
             <isif condition="${isComingSoon && !showComingSoonFlag && FlipComingSOonStatus}">
             <iselseif condition="${!isComingSoon && showComingSoonFlag && FlipComingSOonStatus}">
-            <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate > new Date()}">
+            <iselseif condition="${isComingSoon && showComingSoonFlag && comingSoonStartDate > today}">
             <iselseif condition="${isComingSoon && showComingSoonFlag && !product.productSearchHit.maxPrice.available && !product.productSearchHit.minPrice.available}">
             <iselse>
                 <isif condition="${Orderable}">
