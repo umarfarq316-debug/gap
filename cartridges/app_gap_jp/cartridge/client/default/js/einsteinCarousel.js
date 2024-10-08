@@ -162,6 +162,7 @@ function processRecommendationsTile($parentElement, einsteinUtils, anchorsArray)
     */
     function recommendationsReceived(einsteinResponse) {
         fillDomElement(einsteinResponse, $parentElement);
+        $(".experience-einstein-carousel .carousel-inner.sliderpd").slick("refresh");
         $parentElement.spinner().stop();
     }
 
