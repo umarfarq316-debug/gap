@@ -30,8 +30,8 @@
     <isset name="isInStock" value="${cartHelper.isProductInStock(colorDetails.ID)}" scope="page" />
     <isset name="temporaryDiscount" value="${product.price ? product.price.promotionPriceAvailable : null}" scope="page" />
     <isset name="storeProductId" value="${pdict.storeProdId ? pdict.storeProdId : product.id}" scope="page" />
-    <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId, pdict.params, '&', 'cid', pdict.cid,'mlink','JP_GAP_STORESTOCK') : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,pdict.params,'mlink','JP_GAP_STORESTOCK')}" scope="page" />
-    <isset name="storeInventoryPageUrlBR" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId, pdict.params, '&', 'cid', pdict.cid,'mlink','JP_BR_STORESTOCK') : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,pdict.params,'mlink','JP_BR_STORESTOCK')}" scope="page" />
+    <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK',pdict.params,)}" scope="page" />
+    <isset name="storeInventoryPageUrlBR" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK',pdict.params)}" scope="page" />
     <isobject object="${product.raw}" view="detail">
         <isif condition="${brandHelper.isGAPBrand()}">
             <div class="container product-detail product-wrapper" data-pid="${product.id}">
