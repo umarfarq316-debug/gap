@@ -84,14 +84,17 @@ function fillDomElement(einsteinResponse, $parentElement) {
                     var $carouselInner = $(".experience-einstein-carousel .carousel-inner.sliderpd");
         
                     var slideContainer = $carouselInner.find(".einstein-carousel");
-                    var showArrowssm = $parentElement.data('displaycontrolssm');
-                    var showIndicatorssm = $parentElement.data('displayindicatorssm');
-                    var showIndicatorsmd = $parentElement.data('displayindicatorsmd');
-                    var noOfTilessm = $parentElement.data('sm');
-                    var noOfTilesxs = $parentElement.data('xs');
-                    var noOfTilesmd = $parentElement.data('md');
                     $carouselInner.each(function () {
+                        var showArrowssm = $(this).parent().data('displaycontrolssm');
+                        var showIndicatorssm = $(this).parent().data('displayindicatorssm');
+                        var showIndicatorsmd = $(this).parent().data('displayindicatorsmd');
+                        var noOfTilessm = $(this).parent().data('sm');
+                        var noOfTilesxs = $(this).parent().data('xs');
+                        var noOfTilesmd = $(this).parent().data('md'); 
                         $(this).find("script").remove();
+                        if ($(this).hasClass('slick-initialized')) {
+                            $(this).slick('unslick'); 
+                        }
                         $(this).not(".slick-initialized").slick({
                             infinite: true,
                             mobileFirst: true,
