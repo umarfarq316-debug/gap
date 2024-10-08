@@ -43,7 +43,7 @@ function CategorySuggestions(suggestions, maxItems) {
             level4Category.custom && 
             level4Category.custom.showInMenu && 
             level4Category.custom.showCategorySuggestion && 
-            level4Category.onlineFlag &&
+            level4Category.online &&
             (!level4Category.onlineFrom || new Date(level4Category.onlineFrom) <= new Date()) && 
             (!level4Category.onlineTo || new Date(level4Category.onlineTo) >= new Date())) { 
             
