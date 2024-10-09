@@ -630,8 +630,10 @@
             margin-bottom: 4px !important;
         }
     }
-    .swatches-group:last-child{
-        margin-bottom: 0 !important;
+    .color-block {
+        margin: auto;
+    }
+    .swatches-group { 
         text-align: center;
         display: block !important;
     }
@@ -1302,5 +1304,14 @@
 
     .product-name {
         margin-top: 0;
+    }
+
+    .left-sec .attribute .swatches-group  {
+        display: block;
+    }
+    .pdp-color-swatches {
+        @include media-breakpoint-up(lg) { 
+            margin: auto;
+        }
     }
 }

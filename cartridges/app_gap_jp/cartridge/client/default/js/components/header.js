@@ -151,19 +151,20 @@ module.exports = function () {
             }
         }
 
-        var recentSuggestionsUrl = $(".recentSuggestion").val();
-
-        $.ajax({
-            url: recentSuggestionsUrl,
-            method: 'GET',
-            dataType: 'json',  
-            success: function (response) {
-                renderList(response.recent.phrases);  
-            },
-            error: function (xhr, status, error) {
-                console.error(status, error);  
-            }
-        });
+        if ($(".recentSuggestion").length) {
+            var recentSuggestionsUrl = $(".recentSuggestion").val();
+            $.ajax({
+                url: recentSuggestionsUrl,
+                method: "GET",
+                dataType: "json",  
+                success: function (response) {
+                    renderList(response.recent.phrases);  
+                },
+                error: function (xhr, status, error) {
+                    console.error(status, error);  
+                }
+            });
+        }
 
     });
 
