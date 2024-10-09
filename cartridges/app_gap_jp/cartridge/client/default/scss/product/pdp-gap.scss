@@ -206,11 +206,16 @@
     .recommendations {
         .slick-slide {
             @include media-breakpoint-up(lg) {
-                padding: 0 rem-calc(16) 0 0;
+                padding: 0 rem-calc(22) 0 0;
             }
         }
     }
 }
+
+.recommendations {
+    margin: 32px 0 !important;
+}
+
 .sfcc-recom-prods .recently-viewed .slick-list  .slick-track { display: flex !important;}
 
 .sfcc-recom-prods .recently-viewed .slick-list  .slick-track [data-slick-index="0"] {
