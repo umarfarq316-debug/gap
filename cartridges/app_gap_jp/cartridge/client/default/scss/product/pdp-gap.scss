@@ -258,61 +258,94 @@
     .tabs-br .card-header img {
         margin-top: -4px;
         margin-right: 8px;
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
     }
 
     #pane-materialone {
         a {
-            padding-top: 4px;
-            padding-bottom: 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
             margin: 0;
             background-position-x: 100%;
             padding-right: 20px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700 !important;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
         }
 
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 4px !important;
+            padding-bottom: 8px !important;
             margin: 0 !important;
-            padding-top: 4px;
+            color: #404040;
+            font-size: 14px;
+            font-style: normal;
+            line-height: 24px;
+            padding-top: 0;
         }
     }
 
     #pane-materialtwo {
         a {
-            padding-top: 4px;
-            padding-bottom: 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
             margin: 0;
             background-position-x: 100%;
             padding-right: 20px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700 !important;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
         }
 
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 4px !important;
+            padding-bottom: 8px !important;
             margin: 0 !important;
-            padding-top: 4px;
+            color: #404040;
+            font-size: 14px;
+            font-style: normal;
+            line-height: 24px;
+            padding-top: 0;
         }
     }
 
     #pane-materialthree {
         a {
-            padding-top: 4px;
-            padding-bottom: 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
             margin: 0;
             background-position-x: 100%;
             padding-right: 20px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700 !important;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
         }
 
         .collapse-content {
             text-align: left;
             font-weight: 400 !important;
-            padding-bottom: 4px !important;
+            padding-bottom: 16px !important;
             margin: 0 !important;
-            padding-top: 4px;
+            color: #404040;
+            font-size: 14px;
+            font-style: normal;
+            line-height: 24px;
+            padding-top: 0;
         }
     }
 }

@@ -767,6 +767,12 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="showCategorySuggestion">
+                <display-name xml:lang="x-default">show Category Suggestion</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="showInMenu">
                 <display-name xml:lang="x-default">Show in Menu Navigation</display-name>
                 <description xml:lang="x-default">Used to indicate that a category (such as Mens -&gt; Footwear -&gt; Boots) will display in the roll-over navigation. A sub-category only shows if also the parent category is marked as showInMenu. Up to three category levels are shown in roll-over navigation.</description>
@@ -964,6 +970,7 @@
                 <attribute attribute-id="showComingSoonProduct"/>
                 <attribute attribute-id="comingSoonStartDate"/>
                 <attribute attribute-id="comingSoonDetail"/>
+                <attribute attribute-id="showCategorySuggestion"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>

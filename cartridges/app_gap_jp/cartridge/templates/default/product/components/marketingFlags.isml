@@ -2,15 +2,31 @@
 <isset name="product" value="${typeof product === 'undefined' || empty(product) ? pdict.product : product}" scope="page" />
 
 <isif condition="${!empty(product.marketingFlags)}">
-    <isloop items="${product.marketingFlags}" var="flag" status="loopstatus" begin="0" end="2">
-        <isif condition="${flag.borderColor!='transparent' && flag.borderColor!='none'}">
-            <span class="marketing-flag ${isGAPBrand ? '' : 'flag-no-borders'}" style='color: ${flag.color}; <isif condition="${isGAPBrand}"> border : 1px solid ${flag.borderColor};</isif>'>
-                <isprint value="${flag.value}" encoding="on" />
-            </span>
-        <iselse>
-            <span class="marketing-flag flag-no-borders" style="color: ${flag.color};">
-                <isprint value="${flag.value}" encoding="on" />
-            </span>
+    <isif condition="${pdict.action == "Tile-Show"}">
+        <isif condition="${pdict.isComingSoon === "false"}">
+            <isloop items="${product.marketingFlags}" var="flag" status="loopstatus" begin="0" end="2">
+                <isif condition="${flag.borderColor!='transparent' && flag.borderColor!='none'}">
+                    <span class="marketing-flag ${isGAPBrand ? '' : 'flag-no-borders'}" style='color: ${flag.color}; <isif condition="${isGAPBrand}"> border : 1px solid ${flag.borderColor};</isif>'>
+                        <isprint value="${flag.value}" encoding="on" />
+                    </span>
+                <iselse>
+                    <span class="marketing-flag flag-no-borders" style="color: ${flag.color};">
+                        <isprint value="${flag.value}" encoding="on" />
+                    </span>
+                </isif>
+            </isloop>
         </isif>
-    </isloop>
+    <iselse/>
+        <isloop items="${product.marketingFlags}" var="flag" status="loopstatus" begin="0" end="2">
+            <isif condition="${flag.borderColor!='transparent' && flag.borderColor!='none'}">
+                <span class="marketing-flag ${isGAPBrand ? '' : 'flag-no-borders'}" style='color: ${flag.color}; <isif condition="${isGAPBrand}"> border : 1px solid ${flag.borderColor};</isif>'>
+                    <isprint value="${flag.value}" encoding="on" />
+                </span>
+            <iselse>
+                <span class="marketing-flag flag-no-borders" style="color: ${flag.color};">
+                    <isprint value="${flag.value}" encoding="on" />
+                </span>
+            </isif>
+        </isloop>
+    </isif>
 </isif>
