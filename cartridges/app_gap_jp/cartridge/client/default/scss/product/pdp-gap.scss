@@ -488,3 +488,17 @@
         background-color: transparent;
     }
 }
+
+.size-block {
+    position: relative;
+
+    .variation-attribute-label.size {
+        margin-bottom: 20px;
+    }
+
+    .size-chart {
+        position: absolute;
+        right: 0;
+        top: -15px;
+    }
+}

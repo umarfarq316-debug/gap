@@ -92,22 +92,20 @@
                             <div class="attributes px-0">
                                 <!-- Attributes and Quantity -->
                                 <isinclude template="product/components/mainAttributes" />
-
+                                
                                 <isset name="isBundle" value="${false}" scope="page" />
                                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                                 <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                                     <div class="${attr.id}-block" data-attr="${attr.id}">
+                                        <isif condition="${product.variationAttributes && product.sizeChartId && attr.id == "size"}">
+                                            <div class="size-chart">
+                                                <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
+                                                <isinclude template="product/components/sizeChart" />
+                                            </div>
+                                        </isif>
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
-
-                                <!-- Size Chart -->
-                                <isif condition="${product.variationAttributes && product.sizeChartId}">
-                                    <div class="size-chart">
-                                        <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
-                                        <isinclude template="product/components/sizeChart" />
-                                    </div>
-                                </isif>
                                 <!-- Product Availability -->
                                 <div class="availability-message-container">
                                     <isinclude template="product/components/productAvailability" />
