@@ -53,7 +53,7 @@ function CategorySuggestions(suggestions, maxItems) {
                 imageUrl: level4Category.image ? level4Category.image.url : '',
                 url: URLUtils.url(endpoint, 'cgid', level4Category.ID),
                 parentID: level4Category.parent.ID,
-                parentCategoryName: level3Category ? level3Category.displayName || level3Category.ID : '',
+                parentCategoryName: level2Category ? level2Category.displayName || level2Category.ID : '',
                 parentName: level4Category.parent.displayName ? level4Category.parent.displayName : ''
             });
         }
