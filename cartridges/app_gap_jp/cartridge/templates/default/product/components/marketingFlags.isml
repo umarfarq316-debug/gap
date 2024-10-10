@@ -2,7 +2,7 @@
 <isset name="product" value="${typeof product === 'undefined' || empty(product) ? pdict.product : product}" scope="page" />
 
 <isif condition="${!empty(product.marketingFlags)}">
-    <isif condition="${pdict.action == "Tile-Show"}">
+    <isif condition="${pdict.action == "Tile-Show" || pdict.action == "Product-Show"}">
         <isif condition="${pdict.isComingSoon === "false"}">
             <isloop items="${product.marketingFlags}" var="flag" status="loopstatus" begin="0" end="2">
                 <isif condition="${flag.borderColor!='transparent' && flag.borderColor!='none'}">
