@@ -382,6 +382,9 @@ module.exports = {
             if (tokenObj.pisri) {
                 authObj.piSriValue = tokenObj.pisri;
             }
+            if (!empty(tokenObj.userType2)) {
+                authObj.userType2 = tokenObj.userType2;
+            }
         }
 
         // sets the auth object to the session so that it can be used by other scripts.
@@ -404,6 +407,7 @@ module.exports = {
             var customerID = "";
             var customerEmail = "";
             var pisri = "";
+            var userType2 = "";
 
             // The decoded string is split into chunks, each chunk is a JSON object.
             for (var chunk of jsonChunks) {
@@ -423,6 +427,10 @@ module.exports = {
                     if (obj["pi.sri"]) {
                         pisri = obj["pi.sri"];
                     }
+
+                    if (obj["usertype2"]) {
+                        userType2 = obj["usertype2"];
+                    }
                         
                     break;
                 }
@@ -431,7 +439,8 @@ module.exports = {
             return {
                 customerEmail: customerEmail,
                 customerID: customerID,
-                pisri: pisri
+                pisri: pisri,
+                userType2: userType2
             };
         } catch (error) {
             Logger.error(error);

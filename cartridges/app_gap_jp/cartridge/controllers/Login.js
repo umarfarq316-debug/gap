@@ -187,6 +187,8 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
     var oAuthRedirectEndpoints = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
     var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+    var auth = require("*/cartridge/scripts/login/auth");
+    var LLSILogger = require("dw/system/Logger").getLogger("LLSISession", "OAuth");
 
     // script modules
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
@@ -206,6 +208,15 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     try {
         // final OAuth call, this internally calls the token and profile API to get the access token and customer profile.
         var finalizeOAuthLoginResult = AuthHelper.finalizeOAuthLogin(oauthProvider);
+        var user_Type = JSONHelper.parse(session.privacy.auth);
+        if (!empty(user_Type.userType2) && (user_Type.userType2 === "challenged") && !empty(user_Type.piSriValue)) {
+            var piSriValue = user_Type.piSriValue;
+            var revokeResponse = auth.revokeLLSISession(piSriValue);
+            if (revokeResponse.error) {
+                // Log the error
+                LLSILogger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+            }
+        }
         var enableDNSSConentObject = preferenceHelper.getValue("enableDNSSConentObject");
         var ConsentDataObj = {};
         if (finalizeOAuthLoginResult) {
