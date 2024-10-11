@@ -112,7 +112,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                     settings: {
                                         infinite: false,
                                         slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
-                                        dots: showIndicatorsmd === "indicators-md",
+                                        dots: showIndicatorsmd == "indicators-md" ? true : false,
                                         arrows: true
                                     }
                                 },
@@ -121,8 +121,8 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                     settings: {
                                         infinite: false,
                                         slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
-                                        dots: showIndicatorssm === "indicators-sm",
-                                        arrows: showArrowssm === "controls-sm"
+                                        dots: showIndicatorssm == "indicators-sm" ? true : false,
+                                        arrows: showArrowssm == "controls-sm" ? true : false
                                     }
                                 }
                             ]
