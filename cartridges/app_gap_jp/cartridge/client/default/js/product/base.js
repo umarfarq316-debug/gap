@@ -477,6 +477,10 @@ function handleVariantResponse(response, $productContainer) {
         if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
         }
+        // If the product is "Coming Soon", remove the marketing flags
+        if (response.isComingSoon) {
+            $(".pdp-flag").remove();
+        }
     }
     if (response.productUrl) {
         $(".view-fullDetails-link").attr("href", response.productUrl);
