@@ -28,7 +28,7 @@
                         aria-label="${Resource.msgf('label.social.twitter', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                        <i class="svg-icon svg-bg-icon-twitter-blue"></i>
+                        <i class="svg-icon svg-bg-icon-twitter-white"></i>
                     </a>
                 </li>
             </isif>
