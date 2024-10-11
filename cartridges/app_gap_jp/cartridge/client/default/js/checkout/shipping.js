@@ -884,6 +884,9 @@ module.exports = {
                 $(form).attr("data-address-mode", "edit");
             }
         });
+        $(document).ready(function () {
+            $(".single-shipping .addressSelector").trigger("focus");
+        });
     },
 
     selectMultiShipAddress: function () {
