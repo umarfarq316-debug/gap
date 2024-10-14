@@ -475,11 +475,15 @@ function handleVariantResponse(response, $productContainer) {
     // Update marketing flags
     if ($(".PDP-page").length > 0) {
         if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
-            $(".pdp-flag").html(response.product.marketingFlagsHtml);
+            // If the product is "Coming Soon", remove the marketing flags
+            if (response.isComingSoon) {
+                $(".pdp-flag").remove();
+            } else {
+                $(".pdp-flag").html(response.product.marketingFlagsHtml);
+            }
         }
-        // If the product is "Coming Soon", remove the marketing flags
-        if (response.isComingSoon) {
-            $(".pdp-flag").remove();
+        if (!response.isComingSoon) {
+            $(".pdp-flag").html(response.product.marketingFlagsHtml);
         }
     }
     if (response.productUrl) {
