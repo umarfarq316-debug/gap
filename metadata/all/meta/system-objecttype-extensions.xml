@@ -6508,11 +6508,14 @@
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false,
+                            "showOnSearchPopup": true
                         },
                         "br": {
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false
                         }
                     }
                 </default-value>
