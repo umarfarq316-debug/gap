@@ -82,6 +82,7 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
 server.append("Show", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
+    var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
     var storeSearchEnable = preferences.getBrandValueFromJson("store_search_enable");
@@ -153,6 +154,11 @@ server.append("Show", function (req, res, next) {
             }
         }
         viewData.storeProdId = storeProdId;
+    }
+
+    if (viewData.product) {
+        var comingSoon = cartHelpers.isProductComingSoon(viewData.product.id);
+        viewData.isComingSoon = comingSoon ? "true" : "false";
     }
 
     res.setViewData(viewData);
