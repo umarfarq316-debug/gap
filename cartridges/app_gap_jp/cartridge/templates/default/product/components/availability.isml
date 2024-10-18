@@ -14,7 +14,7 @@
             </div>
         <iselse>
             <isloop items="${product.availability.messages}" var="message">
-                <div>111
+                <div>
                     <isprint value="${message}" encoding="off" />
                 </div>
             </isloop>
