@@ -535,3 +535,33 @@
         top: -15px;
     }
 }
+
+.product-details-block {
+    .js-attribute-selector {
+        border-radius: 0 !important;
+        height: 40px !important;
+    }
+    .js-attribute-selector.attribute-selector-button.unselectable.not-available {
+        background: transparent !important;
+        border: 2px solid #E6E9EF !important;
+        width: 50px;
+        padding: 0;
+        margin-right: 4px;
+        overflow: hidden;
+    }
+    .size-block .attribute-selector-button.not-available::after {
+        content: "";
+        background: #E6E9EF !important;
+        width: 7.365rem;
+        height: 3px;
+        left: -13px;
+        top: 16px;
+        border: 0.1rem solid #EDEDED;
+        transform: rotate(-38deg);
+        bottom: -5%;
+    }
+    .js-attribute-selector.attribute-selector-button.selectable.selected.client-selectable {
+        width: 50px;
+        margin-right: 4px;
+    }
+}
