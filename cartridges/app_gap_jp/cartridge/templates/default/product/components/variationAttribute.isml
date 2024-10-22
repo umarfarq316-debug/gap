@@ -77,6 +77,7 @@
                                                 <button class="color-attribute"
                                                     aria-label="${Resource.msg("label.select", "common", null)} ${attr.displayName} ${attrValue.displayValue}"
                                                     aria-describedby="${attrValue.id}"
+                                                    data-variantpid="${attrValue.id}"
                                                     data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
                                                     data-inventory-url="${attrValue.inventoryUrl}&cid=${pdict.cid}"
                                                 >

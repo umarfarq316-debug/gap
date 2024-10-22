@@ -60,6 +60,12 @@
                     "description": "Specify a redirect URL on image click",
                     "type": "url",
                     "required": false
+                },
+                {
+                    "id": "mlink",
+                    "name": "mlink",
+                    "type": "string",
+                    "required": false
                 }
             ]
         },

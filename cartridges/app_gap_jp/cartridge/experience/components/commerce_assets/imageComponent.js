@@ -20,6 +20,7 @@ module.exports.render = function (context) {
     model.imageLink = content.imageLink || null;
     model.alt = content.alt || "image";
     model.overlayText = content.overlayText || null;
+    model.mlink = context.content.mlink ? context.content.mlink : null;
 
     if (!model.imageBackgroundMobile) {
         if (model.imageBackgroundDesktop) {

@@ -14,7 +14,7 @@
     <div class="position-absolute top-0 w-100 h-100">
         <isif condition="${!empty(pdict.svgImageDesktop)}">
             <isif condition="${!empty(pdict.imageLink)}">
-                <a href="${pdict.imageLink}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
+                <a href="${pdict.imageLink}${pdict.mlink ? (pdict.imageLink && pdict.imageLink.indexOf('?') != -1 ? '&' : '?') + 'mlink=' + pdict.mlink : ''}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
                     <isif condition="${!empty(pdict.overlayText)}">
                         <div class="text-center mb-2">
                             <isprint value="${pdict.overlayText}" encoding="off" />

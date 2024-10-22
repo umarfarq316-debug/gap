@@ -528,6 +528,7 @@
             top: -0.8rem !important;
             background-color: #FFF !important;
             padding: 0 3px !important;
+            font-size: 12px !important;
         }
         .store-address {
             margin-bottom: 18px;
@@ -542,10 +543,10 @@
         .store-phone-number {
             margin-bottom: 18px;
         }
-        .stores-container .store, .store-time {
+        .stores-container.gap .store, .store-time {
             display: none;
         }
-        .stores-container .store.in-stock,  .stores-container .store.low-stock {
+        .stores-container.gap .store.in-stock,  .stores-container.gap .store.low-stock {
             display: block;
         }
         .store-hours {
@@ -580,7 +581,16 @@
         left: 160px;
     }
     .swatches-group-items {
-        height: 38px;
+        height: auto;
+        flex-wrap: wrap;
+        li {
+            height: 42px;
+        }
+    }
+    .color-block {
+        @include media-breakpoint-up(lg) {
+            max-width: 480px;
+        }
     }
     .attributes {
         box-shadow: none !important;
@@ -592,6 +602,9 @@
         font-style: normal;
         font-weight: 400;
         line-height: 20px;
+    }
+    option.disabled-option {
+        display: none;
     }
     .go-to-pdp {
         border: 1px solid $nero;
@@ -706,7 +719,7 @@
 }
 
 .form-con-store {
-    font-size: 1.2rem !important;
+    font-size: 16px !important;
     line-height: 1.6rem !important;
 }
 .outofstockinsidetotal {
