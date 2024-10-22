@@ -4,7 +4,7 @@
     <div class="tile-body">
         <isif condition="${product.readyToOrder || product.available}">
             <isif condition="${pdict.enableSwatch && pdict.enableSwatch.enableSwatch}">
-                <isif condition="${pdict.showOnPLPPage !== "false" && pdict.showOnPLPPage !== null}">
+                <isif condition="${pdict.showOnPLPPage !== "false" }">
                     <isif condition="${pdict.display.swatches !== false}">
                         <isinclude template="product/components/productTileSwatch" />
                     </isif>
