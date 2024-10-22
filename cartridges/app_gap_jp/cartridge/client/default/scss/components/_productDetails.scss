@@ -150,3 +150,49 @@
 .pd-einsteincarousel .ctitle {
     padding: 16px 0px;
 }
+
+.social-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    position: relative;
+
+    @include media-breakpoint-down(md) {
+        display: block;
+        padding: 40px 15px !important;
+    }
+
+    .social-icons {
+        li {
+            padding: 4px;
+
+            a {
+                border: none;
+                width: 24px;
+                height: 24px;
+                padding: 2px;
+                margin: 6px;
+            }
+        }
+
+        @include media-breakpoint-down(md) {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translate(-0%, -50%);
+        }
+    }
+
+    .share-on-title {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+        padding-top: 4px;
+        margin-right: 4px;
+
+        @include media-breakpoint-down(md) {
+            text-align: left;
+        }
+    }
+}
