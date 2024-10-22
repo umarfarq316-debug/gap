@@ -62,6 +62,9 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
         var plpProductSearch = searchHelper.getPlpProductSearch(result.apiProductSearch, req, res);
         viewData.productSearchCategories = plpProductSearch.productSearchCategories;
         viewData.plpCount = plpProductSearch.plpCount ;
+        viewData.showComingSoonFlag  = plpProductSearch.showComingSoonFlag;
+        viewData.comingSoonDetail  = plpProductSearch.comingSoonDetail;
+        viewData.catComingSoonStartDate = plpProductSearch.catComingSoonStartDate;
     }
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
