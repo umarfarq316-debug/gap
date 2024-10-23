@@ -7113,13 +7113,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="store_name">
-                <display-name xml:lang="x-default">store_name</display-name>
+                <display-name xml:lang="x-default">Store_name</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="product_version">
-                <display-name xml:lang="x-default">product_version</display-name>
+                <display-name xml:lang="x-default">Product_version</display-name>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -7133,7 +7133,7 @@
                 <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="virtusize_enable">
-                <display-name xml:lang="x-default">Virtusize_enable</display-name>
+                <display-name xml:lang="x-default">virtusize_enable</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -7660,7 +7660,7 @@
                 <attribute attribute-id="page"/>
                 <attribute attribute-id="product_version"/>
                 <attribute attribute-id="store_name"/>
-                <attribute attribute-id="Virtusize_enable"/>
+                <attribute attribute-id="virtusize_enable"/>
             </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>

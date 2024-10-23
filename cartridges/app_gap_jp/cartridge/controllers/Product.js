@@ -161,7 +161,7 @@ server.append("Show", function (req, res, next) {
         viewData.isComingSoon = comingSoon ? "true" : "false";
     }
 
-    var virtusizeEnable = preferences.getValue("Virtusize_enable");
+    var virtusizeEnable = preferences.getValue("virtusize_enable");
     if (!empty(virtusizeEnable)) {
         var virtuSizeHelper = require("*/cartridge/scripts/helpers/virtuSizeHelper");
         var virtuSizeObj = virtuSizeHelper.getVirtuSizeObj(req, product);
