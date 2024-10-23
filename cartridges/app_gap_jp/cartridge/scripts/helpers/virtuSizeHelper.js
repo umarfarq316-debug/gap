@@ -14,6 +14,7 @@ function getVirtuSizeObj(req, product) {
     var prodVersion = preferences.getValue("product_version");
     var storeName = preferences.getBrandValueFromJson("store_name");
     var customer = req.currentCustomer.raw;
+    var instance = "staging";
 
     if (customer && customer.profile) {
         var MessageDigest = require("dw/crypto/MessageDigest");
@@ -23,10 +24,14 @@ function getVirtuSizeObj(req, product) {
         var hashedBytes = msgDigest.digestBytes(userIdBytes); 
         var hashedUserId = Encoding.toHex(hashedBytes);
     }
-
+    
+    if (instanceType === System.PRODUCTION_SYSTEM) {
+        instance = "production";
+    }
+    
     var virtuSizeObj = {
         store: storeName ? storeName.store_name : "",
-        instanceType : instanceType,
+        instanceType : instance,
         deviceType : device,
         hashedUserId : hashedUserId ? hashedUserId : "",
         prodVersion : formattedDate ? formattedDate : prodVersion,
