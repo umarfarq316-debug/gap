@@ -1,6 +1,12 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
+<isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
+
+<isif condition="${!empty(virtusizeEnable)}">
+    <input type="hidden" class="virtu-size-data" value="${pdict.virtuSizeObj}">
+    <input type="hidden" class="virtu-size-prodId" value="${pdict.product.id}">
+</isif>
 
 <isdecorate template="common/layout/page">
 
@@ -107,6 +113,11 @@
                                         <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
                                         <isinclude template="product/components/sizeChart" />
                                     </div>
+                                </isif>
+
+                                <isif condition="${!empty(virtusizeEnable)}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
                                 </isif>
 
                                 <div class="availability-qty">
@@ -264,6 +275,11 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
+
+                                <isif condition="${!empty(virtusizeEnable)}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
+                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">

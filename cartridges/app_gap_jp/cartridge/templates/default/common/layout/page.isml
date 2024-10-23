@@ -44,5 +44,8 @@
         <isif condition="${enableThreatMatrix}">
             <isinclude template="threatMatrix" />
         </isif>
+        <isif condition="${!empty(pdict.virtusizeEnable)}">
+            <script defer type="text/javascript" src = "${URLUtils.staticURL('/js/virtuSize.js')}"></script>
+        </isif>
     </body>
 </html>
