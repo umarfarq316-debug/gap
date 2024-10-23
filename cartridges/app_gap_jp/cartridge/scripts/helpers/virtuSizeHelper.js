@@ -5,16 +5,15 @@ var Bytes = require("dw/util/Bytes");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 
 function getVirtuSizeObj(req, product) {
-    var deviceType = require("*/cartridge/scripts/util/paymentRequestDataHelper");
     var dateObj = product.getOnlineFrom();
     var formattedDate = formatDate(dateObj);
-    var device = deviceType.getDeviceType();
     var instanceType = System.getInstanceType();
     var pageType = preferences.getValue("page");
     var prodVersion = preferences.getValue("product_version");
     var storeName = preferences.getBrandValueFromJson("store_name");
     var customer = req.currentCustomer.raw;
     var instance = "staging";
+    var device = "desktop";
 
     if (customer && customer.profile) {
         var MessageDigest = require("dw/crypto/MessageDigest");
