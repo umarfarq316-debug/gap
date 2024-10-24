@@ -3,11 +3,6 @@
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 <isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
 
-<isif condition="${!empty(virtusizeEnable)}">
-    <input type="hidden" class="virtu-size-data" value="${pdict.virtuSizeObj}">
-    <input type="hidden" class="virtu-size-prodId" value="${pdict.product.id}">
-</isif>
-
 <isdecorate template="common/layout/page">
 
     <isscript>
@@ -38,6 +33,12 @@
     <isset name="storeProductId" value="${pdict.storeProdId ? pdict.storeProdId : product.id}" scope="page" />
     <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK',pdict.params,)}" scope="page" />
     <isset name="storeInventoryPageUrlBR" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK',pdict.params)}" scope="page" />
+
+    <isif condition="${virtusizeEnable}">
+        <input type="hidden" class="virtu-size-data" value="${pdict.virtuSizeObj}">
+        <input type="hidden" class="virtu-size-prodId" value="${pdict.product.id}">
+    </isif>
+
     <isobject object="${product.raw}" view="detail">
         <isif condition="${brandHelper.isGAPBrand()}">
             <div class="container product-detail product-wrapper" data-pid="${product.id}">
@@ -115,7 +116,7 @@
                                     </div>
                                 </isif>
 
-                                <isif condition="${!empty(virtusizeEnable)}">
+                                <isif condition="${virtusizeEnable}">
                                     <div class="vs-placeholder-inpage"></div>
                                     <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
                                 </isif>
@@ -276,7 +277,7 @@
                                     </div>
                                 </isloop>
 
-                                <isif condition="${!empty(virtusizeEnable)}">
+                                <isif condition="${virtusizeEnable}">
                                     <div class="vs-placeholder-inpage"></div>
                                     <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
                                 </isif>
