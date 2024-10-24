@@ -162,7 +162,7 @@ server.append("Show", function (req, res, next) {
     }
 
     var virtusizeEnable = preferences.getValue("virtusize_enable");
-    if (!empty(virtusizeEnable)) {
+    if (virtusizeEnable) {
         var virtuSizeHelper = require("*/cartridge/scripts/helpers/virtuSizeHelper");
         var virtuSizeObj = virtuSizeHelper.getVirtuSizeObj(req, product);
         viewData.virtusizeEnable = virtusizeEnable;
