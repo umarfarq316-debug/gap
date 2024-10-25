@@ -5,7 +5,7 @@
     <currency>JPY</currency>
     <taxation>gross</taxation>
     <brand>GAP</brand>
-    <custom-cartridges>app_gap_jp:int_tza_catalog:int_gap_jp:plugin_wishlists:lib_productlist:int_tealium:int_powerreviews_sfra:bloglink_sfra_changes:int_bloglink_page_designer:int_bloglink_sfra:int_osflicensemanager:app_storefront_base:plugin_sitemap</custom-cartridges>
+    <custom-cartridges>app_gap_jp:int_tza_catalog:int_gap_jp:plugin_wishlists:lib_productlist:int_tealium:int_powerreviews_sfra:bloglink_sfra_changes:int_bloglink_page_designer:int_bloglink_sfra:app_storefront_base:plugin_sitemap</custom-cartridges>
     <storefront-status>protected</storefront-status>
     <storefront-password>$s0$b0401$RRlHFMICPUzQsk9lSpMqMQ==$WnDQjtIa6Gi6Fs1Bw6Udc8i7AmPaCJ6G6LKsbGKEJko=</storefront-password>
 </site>
