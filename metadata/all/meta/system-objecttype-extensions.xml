@@ -7115,6 +7115,32 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="store_name">
+                <display-name xml:lang="x-default">Store_name</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="product_version">
+                <display-name xml:lang="x-default">Product_version</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="page">
+                <display-name xml:lang="x-default">Page</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="virtusize_enable">
+                <display-name xml:lang="x-default">virtusize_enable</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="tealium_account">
                 <display-name xml:lang="x-default">Tealium Account</display-name>
                 <description xml:lang="x-default">Your Tealium account identifier</description>
@@ -7631,6 +7657,13 @@
                 <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="isExportSyntheticOrder"/>
                 <attribute attribute-id="addSyntheticheader"/>
+            </attribute-group>
+            <attribute-group group-id="Virtusize Configs">
+                <display-name xml:lang="x-default">Virtusize Configs</display-name>
+                <attribute attribute-id="page"/>
+                <attribute attribute-id="product_version"/>
+                <attribute attribute-id="store_name"/>
+                <attribute attribute-id="virtusize_enable"/>
             </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>
