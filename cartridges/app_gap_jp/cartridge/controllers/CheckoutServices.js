@@ -50,7 +50,7 @@ server.append("SubmitPayment", function (req, res, next) {
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
-    var billingAddress = currentBasket.billingAddress ? currentBasket.billingAddress : {};
+    var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
     if (empty(viewData.phone && viewData.phone.value)) {
