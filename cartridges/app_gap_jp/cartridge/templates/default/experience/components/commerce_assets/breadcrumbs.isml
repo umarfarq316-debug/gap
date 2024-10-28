@@ -4,7 +4,7 @@
 
 <isset name="customPreferenceId" value="${"enableBreadcrumbs" + pdict.brandId}" scope="page" />
 <isif condition="${Site.getCurrent().getCustomPreferenceValue(customPreferenceId)}">
-    <div id="${pdict.id}" class="breadcrumbs ${!brandHelper.isGAPBrand() ? ' ' : ''}">
+    <div id="${pdict.id}" class="breadcrumbs ${!brandHelper.isGAPBrand() ? ' ' : 'gapheadertop'}">
         <isset name="listLength" value="${pdict.breadcrumbList ? pdict.breadcrumbList.length : 0 }" scope="page" />
         <isloop items="${pdict.breadcrumbList}" var="breadcrumb" status="loopStatus" >
             <isset name="breadcrumbName" value="${breadcrumb.split("||")[0]}" scope="page" />
@@ -14,13 +14,17 @@
                     <isprint value="${breadcrumbName}" encoding="on" />
                 </a>
             <iselse>
-                <span class="d-inline-block breadcrumbs-item">
+                <span class="d-none breadcrumbs-item">
                     <isprint value="${breadcrumbName}" encoding="on" />
                 </span>
             </isif>
-            <isif condition="${loopStatus.index != listLength - 1 }">
+            <isif condition="${breadcrumbLink && loopStatus.index != listLength - 1 }">
                 <div class="separator d-inline-block">
-                    <isinlinesvg svg_src="icon-right-simple" svg_width="5">
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <img src="${URLUtils.staticURL('/images/breadcrumbsicon.png')}" alt=""/>
+                    <iselse>
+                        <isinlinesvg svg_src="icon-right-simple" svg_width="5">
+                    </isif>
                 </div>
             </isif>
             <isif condition="${loopStatus.index == listLength-1}">
