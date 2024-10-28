@@ -856,7 +856,6 @@ module.exports = {
             var form = $(this).parents("form")[0];
             var selectedOption = $("option:selected", this);
             var attrs = selectedOption.data();
-            attrs.stateCode = parseInt(attrs.stateCode, 10);
             var shipmentUUID = selectedOption[0].value;
             var originalUUID = $("input[name=shipmentUUID]", form).val();
             var element;
