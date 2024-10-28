@@ -6509,7 +6509,8 @@
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
                             "showOnRecommendation": false,
-                            "showOnSearchPopup": true
+                            "showOnSearchPopup": true,
+                            "enableSwatchSliderOnSearchPopup":true
                         },
                         "br": {
                             "enableSwatch": true,
