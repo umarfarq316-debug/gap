@@ -1444,3 +1444,15 @@
         font-size: 12px;
 	}
 }
+.suggestions-wrapper {
+    .swatches {
+        width: 100%;
+    }
+     
+    .suggestions .items .list {
+        min-width: auto;
+        .product {
+            width: 100%;
+        }
+    }
+}

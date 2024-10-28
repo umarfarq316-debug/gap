@@ -195,6 +195,11 @@ function getSuggestions(scope) {
             $(".suggestions-wrapper-static").removeClass("d-none");
         }
     }
+    setTimeout(function () {
+        swatchesSlider();
+        checkArrowsVisibility();
+    }, 500);
+    
 }
 
 function containsForbiddenCombination(str) {
@@ -482,3 +487,56 @@ module.exports = function () {
         $(".br-plp-search-icon").hide(); $(".search-show-long").show();
     }
 };
+
+
+function swatchesSlider() {
+    var breakpointSize = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    var swatchesLimit = 0;
+    if(IsMobile){
+        swatchesLimit = 3;
+    } else {
+        swatchesLimit = 4;
+    }
+    $(".suggestions-wrapper .swatches-slider").each(function(){
+        if ($(this).parents("li.suggestion-prod").hasClass("enable-slider-true")) {
+            if ($(this).children().length > swatchesLimit) {
+                 
+                    $(this).slick({
+                    dots: false,
+                    infinite: false,
+                    speed: 300,
+                    slidesToShow: 4,
+                    slidesToScroll: 4,
+                    adaptiveHeight: true,
+                    variableWidth: false, 
+                    responsive: [
+                        {
+                            breakpoint: 768,
+                            settings: {
+                                slidesToShow: 3,
+                                slidesToScroll: 3,
+                                infinite: false,
+                                dots: false,
+                            },
+                        },
+                    ],
+                    });
+                 
+              }
+        }
+    });
+}
+ 
+function checkArrowsVisibility() {
+    $(".suggestions-wrapper .swatches-slider").each(function () {
+        var slider = $(this);
+        var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
+        if (arrowsVisible) {
+            slider.addClass("arrows-visible");
+        } else {
+            slider.removeClass("arrows-visible");
+        }
+    });
+}
