@@ -116,7 +116,6 @@ server.replace(
 
         var guestCustomerForm = COHelpers.prepareCustomerForm("coCustomer");
         var registeredCustomerForm = COHelpers.prepareCustomerForm("coRegisteredCustomer");
-        // var shippingForm = COHelpers.prepareShippingForm();
         var shippingForm = server.forms.getForm("shipping");
         var billingForm = COHelpers.prepareBillingForm();
         var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");

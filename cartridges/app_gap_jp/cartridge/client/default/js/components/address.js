@@ -158,7 +158,6 @@ module.exports = {
                 var addressLine = optionSelected.data("address1");
                 if (addressLine) {
                     displayOrHideCheckoutNextButton(true);
-                    // $(document).find(".shipping-address-block").addClass("d-none");
                 }
             });
         }
