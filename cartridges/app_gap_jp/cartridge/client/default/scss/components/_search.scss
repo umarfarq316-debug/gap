@@ -1457,14 +1457,24 @@
     }
     .slick-slider.arrows-visible {
         padding: 0 14px;
+        @include media-breakpoint-down(sm) {
+            padding: 0 7px;
+        }
         .slick-arrow {
             top: 1px;
         }
         .slick-prev {
             left: -6px;
+            @include media-breakpoint-down(sm) {
+                left: -10px;
+            }
+
         }
         .slick-next {
             right: -6px;
+            @include media-breakpoint-down(sm) {
+                right: -11px;
+            }
         }
     }
 }
