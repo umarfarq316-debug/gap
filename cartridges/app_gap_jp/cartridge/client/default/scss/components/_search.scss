@@ -1455,4 +1455,16 @@
             width: 100%;
         }
     }
+    .slick-slider.arrows-visible {
+        padding: 0 14px;
+        .slick-arrow {
+            top: 1px;
+        }
+        .slick-prev {
+            left: -6px;
+        }
+        .slick-next {
+            right: -6px;
+        }
+    }
 }
