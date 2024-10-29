@@ -13,6 +13,9 @@
                         <isinclude template="product/components/productTileSwatch" />
                     </isif>
                 </isif>
+                <isif condition="${pdict.showOnSearchPopup !== "false" && (pdict.showOnPLPPage === null) && (pdict.showOnSearchPage === null) && (pdict.showOnRecommendation === null)}">
+                    <isinclude template="product/components/productTileSwatch" />
+                </isif>
             </isif>
         </isif>
 
