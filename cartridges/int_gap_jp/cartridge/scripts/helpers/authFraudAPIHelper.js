@@ -1,0 +1,241 @@
+"use strict";
+
+/* global request */
+
+//API Includes
+var Logger = require("dw/system/Logger").getLogger("GapCCFraudValidation");
+var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+
+/**
+ * Builds Order Lines/product line items object for auth/fraud check API
+ * @param {Object} orderLines
+ * @param {dw.order.Order} order
+ */
+function getOrderNewAPILines(orderLines, order) {
+    //Scripts Includes
+    var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
+    var country = paymentApiAttributes && paymentApiAttributes.country ? paymentApiAttributes.country : "JP"; //default is JP
+    var itemType = paymentApiAttributes && paymentApiAttributes.itemType ? paymentApiAttributes.itemType : "Merch Products"; //default is Merch Products
+    var pickupType = paymentApiAttributes && paymentApiAttributes.pickupType ? paymentApiAttributes.pickupType : "SHIP"; //default is SHIP
+    var collections = require("*/cartridge/scripts/util/collections");
+    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+    //orderLines attributes
+    var product, lineItemObj, item, PVM, masterProduct, selectedColor, selectedSize, itemStyleDescription, colorVariationAttribute, sizeVariationAttribute, colorCode, sizeCode, itemColorDes, itemSizeDes;
+
+    collections.forEach(order.getProductLineItems(), function (lineItem) {
+
+        product = lineItem.product;
+        PVM = product.getVariationModel();
+        if (PVM) {
+            colorVariationAttribute = PVM.getProductVariationAttribute("color");
+            sizeVariationAttribute = PVM.getProductVariationAttribute("size");
+            selectedColor = colorVariationAttribute ? PVM.getSelectedValue(colorVariationAttribute) : null;
+            selectedSize = sizeVariationAttribute ? PVM.getSelectedValue(sizeVariationAttribute) : null;
+            masterProduct = PVM.getMaster();
+        }
+
+        if (selectedColor) {
+            itemColorDes = selectedColor.getDisplayValue() || "";
+            colorCode = selectedColor.getValue() || "";
+        } else {
+            colorCode = product.custom.color || "";
+            itemColorDes = colorCode;
+        }
+
+        if (selectedSize) {
+            itemSizeDes = selectedSize.getDisplayValue() || "";
+            sizeCode = selectedSize.getValue() || "";
+        } else {
+            sizeCode = product.custom.size || "";
+            itemSizeDes = sizeCode;
+        }
+
+        if (masterProduct && masterProduct.getShortDescription()) {
+            itemStyleDescription  = masterProduct.getShortDescription().getMarkup();
+        } else {
+            itemStyleDescription = masterProduct ? masterProduct.getName() : "";
+        }
+
+
+        lineItemObj = {};
+        item = lineItemObj.item = {};
+
+        item.market_code = country;
+        item.brand = isGAPBrand ? "GAP": "BR";
+        item.enterprise_code = item.brand !== "" ? (item.brand === "GAP" ? "GOL_JP" : "BROL_JP") : "";
+        item.customer_choice_id = colorCode;
+        item.color_description = itemColorDes;
+        item.sku_id = product.ID;
+        item.size_code = sizeCode;
+        item.size_description = itemSizeDes;
+        item.style_description = itemStyleDescription;
+        item.style_id = masterProduct ? masterProduct.getID() : "";
+        item.type = itemType;
+        item.tax_product_code = lineItem.taxClassID;
+        item.non_merch_type = "NonMerch";
+
+        lineItemObj.line_total = lineItem.getAdjustedGrossPrice().getDecimalValue().round(2).toString();
+        lineItemObj.net_price = lineItem.getAdjustedNetPrice().getDecimalValue().round(2).toString();
+        lineItemObj.ordered_quantity = lineItem.getQuantityValue();
+        lineItemObj.pickup_type = pickupType;
+        lineItemObj.ship_node = "";
+
+        orderLines.push(lineItemObj);
+
+
+    });
+    //returns orderLines
+    return orderLines;
+}
+
+/**
+ * Returns the Array of promotion ID extracted from the order
+ * @param {Array} promotionIDs
+ * @param {dw.order.Order} order
+ * @returns
+ */
+function getPromotionIDs(promotionIDs, order) {
+    var collections = require("*/cartridge/scripts/util/collections");
+
+    collections.forEach(order.getPriceAdjustments(), function (priceAdjustment) {
+        promotionIDs.push(priceAdjustment.promotionID);
+    });
+
+    return promotionIDs;
+}
+
+/**
+ * Builds order information for fraud validation API payload
+ * @param {Object} orderInfo
+ * @param {dw.order.Order} order
+ * @returns
+ */
+function getOrderNewAPIInfo(orderInfo, order) {
+
+    var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+    var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
+    
+    var entryType = paymentApiAttributes && paymentApiAttributes.entryType ? paymentApiAttributes.entryType : "Web"; //default is Web
+    var StringUtils = require("dw/util/StringUtils");
+    var Calendar = require("dw/util/Calendar");
+    var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var sessionProfile = session.customer.profile;
+
+    orderInfo.order_date = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
+    orderInfo.order_total = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+    orderInfo.shipping_method = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
+
+    orderInfo.entry_type = entryType;
+    orderInfo.enterprise_code = brandHelper.isGAPBrand() ? "GOL_JP" : "BROL_JP";
+    orderInfo.ship_charge_amount = order.getAdjustedShippingTotalNetPrice().getDecimalValue().round(2).toString();
+    orderInfo.total_tax_amount = order.getAdjustedMerchandizeTotalTax().add(order.getShippingTotalTax()).getDecimalValue().round(2).toString();
+    orderInfo.associate_id = sessionProfile && sessionProfile.firstName + sessionProfile && sessionProfile.lastName;
+    //additionalData
+    var additionalData = orderInfo.additional_data = {};
+    additionalData.gift_message = order.getDefaultShipment().getGiftMessage() || ""; //gift message is not implement, yet we fetch it. because it will be developed later.
+    additionalData.promotion_ids = getPromotionIDs([], order);
+
+    //orderLines
+    orderInfo.order_lines = getOrderNewAPILines([], order);
+
+    return orderInfo;
+}
+
+//Public functions
+module.exports = {
+    /**
+     * Returns GapServicesManager instance for the CC Authorization/Fraud Aggregated Service
+     * @returns {Object} service object instantiated for the CC Authorization
+     */
+    getCCAuthFraudService: function () {
+        var APIConstants = require("*/cartridge/scripts/APIConstants");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+        var headers = {
+            "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+            "Accept": APIConstants.CONTENT_TYPE_JSON,
+        };
+
+        try {
+            var accessToken = AuthHelper.getOAuthAccessToken();
+            if (!accessToken) {
+                Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+            } else {
+                headers.Authorization = "Bearer " + accessToken;
+            }
+        } catch (error) {
+            Logger.error(error);
+        }
+
+        return GapServicesManager.post(APIConstants.CC_AUTH_FRAUD_SERVICE).setHeaders(headers);
+    },
+
+    /**
+     * Returns the payload for the Auth/fraud validation API
+     * @param {dw.order.Order} order
+     * @returns {Object}
+     */
+    getAuthFraudValidationRequestBody: function (order) {
+        
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
+        var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+
+        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
+        var customer = order.customer;
+        //request object for Auth/fraud validation check
+        var fvReqBody = {};
+
+        //header
+        fvReqBody.order_header = paymentRequestDataHelper.getHeaders({}, order, paymentApiAttributes);
+        //payments
+        var payments = fvReqBody.payments = {};
+
+        var payment = {};
+        var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+        var server = require("server");
+        var paymentForm = server.forms.getForm("billing");
+
+        if (paymentInstrument && paymentForm) {
+            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+            payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
+            payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
+            payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
+            payment.identifier = paymentInstrument.getCreditCardToken();
+            payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+        }
+        payments.credit_cards = [payment];
+
+        //orderDetail
+        var customerObj = {};
+        fvReqBody.order_details = getOrderNewAPIInfo({}, order);
+
+        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false);
+        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true);
+        var sessionProfile = session.customer.profile;
+        customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
+        customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
+        customerObj.email_address = order.getCustomerEmail();
+        customerObj.phone_number = order.billingAddress.phone;
+        customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
+        customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
+        customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+        customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
+        customerObj.billing_address = [billingAddress];
+        customerObj.shipping_address = [shippingAddress];
+
+        //clientInfo
+        var blackboxForm = server.forms.getForm("blackbox");
+        var clientInfo = customerObj.client_info = {};
+        clientInfo.ip_address = request.getHttpRemoteAddress();
+        clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
+        //orderInfo
+        fvReqBody.customer_details = customerObj;
+
+        //auditData
+        fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
+
+        return fvReqBody;
+    }
+
+};

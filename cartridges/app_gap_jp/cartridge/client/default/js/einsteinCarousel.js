@@ -79,54 +79,66 @@ function fillDomElement(einsteinResponse, $parentElement) {
             type: 'get',
             dataType: 'html',
             success: function (html) {
+                // Inject the HTML content into the carousel
                 $parentElement.find('.carousel-inner').html(html);
-                $('body').on('carousel:setup', function () {
-                    var $carouselInner = $(".experience-einstein-carousel .carousel-inner.sliderpd");
-                    $carouselInner.find("script").remove();
-        
+                setTimeout(function() {
+                    var $carouselInner = $parentElement.find(".carousel-inner.sliderpd");
                     var slideContainer = $carouselInner.find(".einstein-carousel");
-                    var showArrowssm = $parentElement.data('displaycontrolssm');
-                    var showIndicatorssm = $parentElement.data('displayindicatorssm');
-                    var showIndicatorsmd = $parentElement.data('displayindicatorsmd');
-                    var noOfTilessm = $parentElement.data('sm');
-                    var noOfTilesxs = $parentElement.data('xs');
-                    var noOfTilesmd = $parentElement.data('md');
-                    $carouselInner.not(".slick-initialized").slick({
-                        infinite: true,
-                        mobileFirst: true,
-                        dots: false,
-                        arrows: false,
-                        slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
-                        responsive: [
-                            {
-                                breakpoint: breakpointUtil.breakpoints.lg,
-                                settings: {
-                                    infinite: false,
-                                    slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
-                                    dots: showIndicatorsmd == "indicators-md" ? true : false,
-                                    arrows: true
+        
+                    $carouselInner.each(function () {
+                        var showArrowssm = $(this).parent().data('displaycontrolssm');
+                        var showIndicatorssm = $(this).parent().data('displayindicatorssm');
+                        var showIndicatorsmd = $(this).parent().data('displayindicatorsmd');
+                        var noOfTilessm = $(this).parent().data('sm');
+                        var noOfTilesxs = $(this).parent().data('xs');
+                        var noOfTilesmd = $(this).parent().data('md'); 
+                        $(this).find("script").remove();
+            
+                        // Destroy existing slick instance if already initialized
+                        if ($(this).hasClass('slick-initialized')) {
+                            $(this).slick('unslick');
+                        }
+            
+                        // Initialize slick slider
+                        $(this).slick({
+                            infinite: true,
+                            mobileFirst: true,
+                            dots: false,
+                            arrows: false,
+                            slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
+                            responsive: [
+                                {
+                                    breakpoint: breakpointUtil.breakpoints.lg,
+                                    settings: {
+                                        infinite: false,
+                                        slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
+                                        dots: showIndicatorsmd == "indicators-md" ? true : false,
+                                        arrows: true
+                                    }
+                                },
+                                {
+                                    breakpoint: breakpointUtil.breakpoints.sm,
+                                    settings: {
+                                        infinite: false,
+                                        slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
+                                        dots: showIndicatorssm == "indicators-sm" ? true : false,
+                                        arrows: showArrowssm == "controls-sm" ? true : false
+                                    }
                                 }
-                            },
-                            {
-                                breakpoint: breakpointUtil.breakpoints.sm,
-                                settings: {
-                                    infinite: false,
-                                    slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
-                                    dots: showIndicatorssm =="indicators-sm" ? true : false,
-                                    arrows: showArrowssm =="controls-sm" ? true : false
-                                }
-                            }
-                        ]
+                            ]
+                        });
                     });
         
                     slideContainer.removeClass("d-none");
+        
                     $("[class^=carousel-control-]").remove();
-                });
+                }, 2000);
             },
             error: function () {
                 $parentElement.spinner().stop();
             }
         });
+        
     } else {
         $('.pd-einsteincarousel').addClass('d-none');
     }
@@ -157,6 +169,7 @@ function processRecommendationsTile($parentElement, einsteinUtils, anchorsArray)
     */
     function recommendationsReceived(einsteinResponse) {
         fillDomElement(einsteinResponse, $parentElement);
+        $(".experience-einstein-carousel .carousel-inner.sliderpd").slick("refresh");
         $parentElement.spinner().stop();
     }
 

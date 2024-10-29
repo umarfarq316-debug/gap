@@ -1,6 +1,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
+<isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
 
 <isdecorate template="common/layout/page">
 
@@ -30,7 +31,13 @@
     <isset name="isInStock" value="${cartHelper.isProductInStock(colorDetails.ID)}" scope="page" />
     <isset name="temporaryDiscount" value="${product.price ? product.price.promotionPriceAvailable : null}" scope="page" />
     <isset name="storeProductId" value="${pdict.storeProdId ? pdict.storeProdId : product.id}" scope="page" />
-    <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId, pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId, pdict.params)}" scope="page" />
+    <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK',pdict.params,)}" scope="page" />
+    <isset name="storeInventoryPageUrlBR" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK',pdict.params)}" scope="page" />
+
+    <isif condition="${virtusizeEnable}">
+        <input type="hidden" class="virtu-size-data" value="${pdict.virtuSizeObj}">
+        <input type="hidden" class="virtu-size-prodId" value="${pdict.product.id}">
+    </isif>
 
     <isobject object="${product.raw}" view="detail">
         <isif condition="${brandHelper.isGAPBrand()}">
@@ -107,6 +114,11 @@
                                         <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
                                         <isinclude template="product/components/sizeChart" />
                                     </div>
+                                </isif>
+
+                                <isif condition="${virtusizeEnable}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
                                 </isif>
 
                                 <div class="availability-qty">
@@ -265,6 +277,11 @@
                                     </div>
                                 </isloop>
 
+                                <isif condition="${virtusizeEnable}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
+                                </isif>
+
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
                                     <div class="size-chart d-none">
@@ -321,9 +338,9 @@
                                             <div class="store-inventory"
                                                 data-pid="${product.id}"
                                                 >
-                                                <a href="${storeInventoryPageUrl}" class="btn btn-primary btn-block">
+                                                <a href="${storeInventoryPageUrlBR}" class="btn btn-primary btn-block">
                                                 ${Resource.msg('search.store.inventory', 'storeInventory', null)}                                            </a>
-                                            </div> 
+                                            </div>
                                         </div>
                                     </div>
                                </isif>

@@ -74,7 +74,9 @@ server.replace(
         var requestStage = req.querystring.stage;
         var currentStage = requestStage || "customer";
         var billingAddress = currentBasket.billingAddress;
-
+        if (session.custom.couponLineItemValid === false) {
+            session.custom.couponLineItemValid = true;
+        }
         var currentCustomer = req.currentCustomer.raw;
         var currentLocale = Locale.getLocale(req.locale.id);
         var preferredAddress;
@@ -114,7 +116,7 @@ server.replace(
 
         var guestCustomerForm = COHelpers.prepareCustomerForm("coCustomer");
         var registeredCustomerForm = COHelpers.prepareCustomerForm("coRegisteredCustomer");
-        var shippingForm = COHelpers.prepareShippingForm();
+        var shippingForm = server.forms.getForm("shipping");
         var billingForm = COHelpers.prepareBillingForm();
         var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
 

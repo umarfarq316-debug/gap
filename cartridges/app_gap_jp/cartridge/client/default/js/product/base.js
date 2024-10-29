@@ -473,8 +473,8 @@ function handleVariantResponse(response, $productContainer) {
         .html(getAttributesHtml(response.product.attributes));
 
     // Update marketing flags
-    if ($(".PDP-page").length > 0) {
-        if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
+    if ($(".PDP-page").length > 0 || $(".product-quickview").find(".pdp-flag").length > 0) {
+        if ((response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) && !response.isComingSoon) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
         }
     }
@@ -592,12 +592,14 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 } else if (data.pdpQuantity) {
                     updateQuantities(data.pdpQuantity, data.product.quantities, $productContainer, '');
                 }
-                var colorCode = data.product.selectedColor.displayColorCode;
-                var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
-                var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
-                updateColorSwatches(colorDetails, $productContainer);
-                var quickViewColorDetails = data.product.selectedColor.displayValue;
-                updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                if (data.product && data.product.selectedColor && data.product.selectedColor.displayColorCode) {
+                    var colorCode = data.product.selectedColor.displayColorCode;
+                    var showColorCode = ($(".storemain").length > 0 ? (colorCode) : (colorCode && colorCode.length >= 3 ? colorCode.substring(colorCode.length-3) : ""));
+                    var colorDetails = data.product.selectedColor.displayValue + " <span>(" +  showColorCode  +")</span>";
+                    updateColorSwatches(colorDetails, $productContainer);
+                    var quickViewColorDetails = data.product.selectedColor.displayValue;
+                    updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                }
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
 
@@ -988,6 +990,8 @@ module.exports = {
                 $('.stores-container').empty();
                 $('#regionSelect').val("");
                 $('#district').prop('disabled', true);
+                $('#district').val("");
+                $('#regionSelect , #district').parent().removeClass("moveup-label");
                 $(".store-time , .no-store-msg").hide();
             }
         });
@@ -1024,6 +1028,8 @@ module.exports = {
                     $('.stores-container').empty();
                     $('#regionSelect').val("");
                     $('#district').prop('disabled', true);
+                    $('#district').val(" ");
+                    $('#regionSelect , #district').parent().removeClass("moveup-label");
                    $(".store-time , .no-store-msg").hide();
                 } 
                 // Check for size2-block div (div2)

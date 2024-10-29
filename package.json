@@ -33,7 +33,7 @@
     "aliasCSS": {
         "base": "cartridges/app_storefront_base/cartridge/client/default/scss",
         "gap": "cartridges/app_gap_jp/cartridge/client/default/scss",
-        "flag-icon": "node_modules/flag-icons/sass/flag-icons.scss",
+        "flag-icon": "node_modules/flag-icons/sass/flag-icons.scss"
     },
     "browserslist": [
         "last 2 versions",

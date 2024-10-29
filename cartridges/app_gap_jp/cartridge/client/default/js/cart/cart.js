@@ -624,7 +624,9 @@ module.exports = function () {
         $.spinner().start();
         $(".coupon-missing-error").hide();
         $(".coupon-error-message").empty();
-
+        if ($(".coupon-expire-error-message").length) {
+            $(".coupon-expire-error-message").hide();
+        }
         var $eventTarget = $data ? $data.$target : $(this);
         $eventTarget.parents(".coupon-info-card").find(".coupon-error").empty();
 
@@ -669,6 +671,9 @@ module.exports = function () {
                         updateCouponsList(data);
                         $("body").trigger("promotion:success", data);
                         $(".total_price").text(data.totals.grandTotal);
+                        if ($(".coupon-expire-error-message").length) {
+                            $(".coupon-expire-error-message").hide();
+                        }
                         var UpdatedfreeShippingThreshold =  freeShippingVal1;
                         var grandTotal = data.totals.grandTotal;
                         var grandTotalNum = grandTotal.replace(/[^0-9]/g, "");

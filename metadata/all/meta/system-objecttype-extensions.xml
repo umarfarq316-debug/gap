@@ -767,6 +767,12 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="showCategorySuggestion">
+                <display-name xml:lang="x-default">show Category Suggestion</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="showInMenu">
                 <display-name xml:lang="x-default">Show in Menu Navigation</display-name>
                 <description xml:lang="x-default">Used to indicate that a category (such as Mens -&gt; Footwear -&gt; Boots) will display in the roll-over navigation. A sub-category only shows if also the parent category is marked as showInMenu. Up to three category levels are shown in roll-over navigation.</description>
@@ -964,6 +970,7 @@
                 <attribute attribute-id="showComingSoonProduct"/>
                 <attribute attribute-id="comingSoonStartDate"/>
                 <attribute attribute-id="comingSoonDetail"/>
+                <attribute attribute-id="showCategorySuggestion"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
@@ -6501,11 +6508,15 @@
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false,
+                            "showOnSearchPopup": true,
+                            "enableSwatchSliderOnSearchPopup":true
                         },
                         "br": {
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false
                         }
                     }
                 </default-value>
@@ -7105,6 +7116,32 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="store_name">
+                <display-name xml:lang="x-default">Store_name</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="product_version">
+                <display-name xml:lang="x-default">Product_version</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="page">
+                <display-name xml:lang="x-default">Page</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="virtusize_enable">
+                <display-name xml:lang="x-default">virtusize_enable</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="tealium_account">
                 <display-name xml:lang="x-default">Tealium Account</display-name>
                 <description xml:lang="x-default">Your Tealium account identifier</description>
@@ -7183,6 +7220,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
                 <default-value>e04kqxof</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="user_agent_value">
+                <display-name xml:lang="x-default">user_agent_value</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="variationAttrOrder">
                 <display-name xml:lang="x-default">Variation Attribute Order</display-name>
@@ -7375,6 +7419,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="regionOrderObj">
+                <display-name xml:lang="x-default">Region Order Obj</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="prefectureOrderObj">
+                <display-name xml:lang="x-default">Prefecture Order Obj</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="maxOrderQty">
                 <display-name xml:lang="x-default">MaximumOrderQuantity</display-name>
                 <type>text</type>
@@ -7552,10 +7608,7 @@
                 <attribute attribute-id="enableQuickBuy"/>
                 <attribute attribute-id="enableSwatch"/>
                 <attribute attribute-id="appDownloadDetails"/>
-                <attribute attribute-id="addSyntheticheader"/>
-                <attribute attribute-id="isExportSyntheticOrder"/>
                 <attribute attribute-id="enableShowoos"/>
-                <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="KeywordSortingEnable"/>
                 <attribute attribute-id="enableTealiumToken"/>
                 <attribute attribute-id="productTileImageSize"/>
@@ -7566,9 +7619,6 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
-                <attribute attribute-id="status_order"/>
-                <attribute attribute-id="storeType"/>
-                <attribute attribute-id="store_search_enable"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -7602,6 +7652,20 @@
                 <attribute attribute-id="sizeAttributeOrder"/>
                 <attribute attribute-id="enableCategorySuggestion"/>
             </attribute-group>
+            <attribute-group group-id="Synthetic Config">
+                <display-name xml:lang="x-default">Synthetic Config</display-name>
+                <attribute attribute-id="user_agent_value"/>
+                <attribute attribute-id="user_agent_name"/>
+                <attribute attribute-id="isExportSyntheticOrder"/>
+                <attribute attribute-id="addSyntheticheader"/>
+            </attribute-group>
+            <attribute-group group-id="Virtusize Configs">
+                <display-name xml:lang="x-default">Virtusize Configs</display-name>
+                <attribute attribute-id="page"/>
+                <attribute attribute-id="product_version"/>
+                <attribute attribute-id="store_name"/>
+                <attribute attribute-id="virtusize_enable"/>
+            </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>
                 <attribute attribute-id="gapApigeeApiKey"/>
@@ -7618,7 +7682,6 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
-                <attribute attribute-id="gapStoreInventoryApiKey"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
@@ -7673,6 +7736,15 @@
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="Store Inventory">
+                <display-name xml:lang="x-default">Store Inventory</display-name>
+                <attribute attribute-id="store_search_enable"/>
+                <attribute attribute-id="storeType"/>
+                <attribute attribute-id="regionOrderObj"/>
+                <attribute attribute-id="prefectureOrderObj"/>
+                <attribute attribute-id="status_order"/>
+                <attribute attribute-id="gapStoreInventoryApiKey"/>
             </attribute-group>
             <attribute-group group-id="xtmConfig">
                 <display-name xml:lang="x-default">XTM Config</display-name>

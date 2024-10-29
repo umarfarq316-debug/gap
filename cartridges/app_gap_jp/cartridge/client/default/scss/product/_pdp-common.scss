@@ -95,16 +95,6 @@
         margin-right: rem-calc(4);
         margin-top: 0;
 
-        .unselectable {
-            &:not(.selected) {
-                background-color: $bright-gray;
-
-                img {
-                    display: none;
-                }
-            }
-        }
-
         .swatch-circle {
             position: relative;
             height: rem-calc(38);
@@ -127,6 +117,7 @@
                 border: rem-calc(1) solid $tundora;
                 border-radius: rem-calc(2);
                 transform: rotate(-45deg);
+                z-index: 1;
             }
         }
     }
@@ -542,4 +533,8 @@
 .br-pdp .qty_error_msg {
     position: relative;
     top: -6px;
+}
+
+.swatches-slider .swatch-item {
+    display: inline-block;
 }

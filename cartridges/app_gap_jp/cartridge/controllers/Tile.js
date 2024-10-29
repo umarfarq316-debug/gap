@@ -32,6 +32,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var quickViewUrl;
     var cgid = req.querystring.cgid;
     var comingSoonDetail = req.querystring && req.querystring.comingSoonDetailMsg ? req.querystring.comingSoonDetailMsg : "";
+    var isComingSoon = req.querystring && req.querystring.isComingSoon ? req.querystring.isComingSoon : "";
     var isBrProduct = false;
     var showOldPrice;
     var prodUrl;
@@ -64,6 +65,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
     var context = {
         product: product,
         comingSoonDetailMsg: comingSoonDetail,
+        isComingSoon: isComingSoon,
         urls: {
             product: productUrl,
             quickView: quickViewUrl
@@ -80,7 +82,8 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         showOnSearchPage : (swatchShowPage && swatchShowPage.showOnSearchResultPage) ? swatchShowPage.showOnSearchResultPage.value : "",
         showOnRecommendation : (swatchShowPage && swatchShowPage.swatchShowOnRecommendation) ? swatchShowPage.swatchShowOnRecommendation.value : "",
         showShade: (swatchShowPage && swatchShowPage.showShade) ? swatchShowPage.showShade.value : false,
-        isGAPBrand:isGAPBrand
+        isGAPBrand:isGAPBrand,
+        showOnSearchPopup : (swatchShowPage && swatchShowPage.showOnSearchPopup) ? swatchShowPage.showOnSearchPopup.value : "",
     };
 
     Object.keys(req.querystring).forEach(function (key) {
