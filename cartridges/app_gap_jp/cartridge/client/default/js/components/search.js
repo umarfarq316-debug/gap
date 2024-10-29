@@ -198,7 +198,7 @@ function getSuggestions(scope) {
     setTimeout(function () {
         swatchesSlider();
         checkArrowsVisibility();
-    }, 500);
+    }, 1500);
     
 }
 
@@ -540,3 +540,34 @@ function checkArrowsVisibility() {
         }
     });
 }
+
+$("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    var newImage = $(this).data("prodimgsrc");
+    var newpdpurl = $(this).attr("href");
+    var pdplink = $(this).attr("href");
+    var quickViewUrl = $(this).data("quickviewurl");
+    var tileShowUrl = $(this).data("tileshowurl");
+    $(this).parents(".swatches").find("a").removeClass("selected-color");
+    $(this).closest(".product-tile").find(".image-container a .tile-image").attr("src", newImage);
+    // $(this).closest(".product-tile").find(".image-container img").attr("data-srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
+    $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+    $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
+    $(this).addClass("selected-color");
+    if ($(this).data("enabledynamicmarketingflag")) {
+        var self = this;
+        $.ajax({
+            url: tileShowUrl,
+            dataType: "json",
+            method: "GET",
+            success: function (response) {
+                updateTileData(response, self);
+            },
+            error: function () {
+            }
+        });
+    }
+});
