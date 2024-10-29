@@ -4,10 +4,31 @@
         <all-instances>
             <preference preference-id="AccountNumberRetentionDays">30</preference>
             <preference preference-id="AddProductToBasketBehavior">IncrementQuantities</preference>
-            <preference preference-id="CouponGeneratorIncludeDashes">true</preference>
+            <preference preference-id="AllowTracking">true</preference>
+            <preference preference-id="BasketLifetime">43200</preference>
+            <preference preference-id="BasketLifetimeUnregistered">43200</preference>
+            <preference preference-id="BasketPersistence">all</preference>
+            <preference preference-id="ClickstreamHonorDNT">false</preference>
+            <preference preference-id="CouponGeneratorCodeLength">12</preference>
+            <preference preference-id="CouponGeneratorIncludeDashes">false</preference>
             <preference preference-id="CouponGeneratorIncludeVowels">true</preference>
-            <preference preference-id="EnableSiteOrderNumbers">false</preference>
+            <preference preference-id="EnableSiteOrderNumbers">true</preference>
+            <preference preference-id="EnforceHTTPS">false</preference>
+            <preference preference-id="FailNonPlacedOrdersAfter">0</preference>
+            <preference preference-id="FailedOrderRetention">0</preference>
+            <preference preference-id="GenerateCustomerNumberEnabled">false</preference>
             <preference preference-id="IntegrationOrderCenterIncludeSite">true</preference>
+            <preference preference-id="ItemPriceRoundingPolicy">Item-Level</preference>
+            <preference preference-id="OrderEditExportDelay">30</preference>
+            <preference preference-id="OrderExportDelay">30</preference>
+            <preference preference-id="OrderExportFormat">22.1</preference>
+            <preference preference-id="OrderIPLoggingEnabled">true</preference>
+            <preference preference-id="OrderLifetime">0</preference>
+            <preference preference-id="OrderRetentionDateField">CreationDate</preference>
+            <preference preference-id="OversellWhenUndoCancelOrder">false</preference>
+            <preference preference-id="OversellWhenUndoFailOrder">false</preference>
+            <preference preference-id="RedirectUrlCopySourceParameters">false</preference>
+            <preference preference-id="RetainNonExportedOrders">false</preference>
             <preference preference-id="SiteCatalog">gap-storefront-catalog-jp</preference>
             <preference preference-id="SiteCurrencies">JPY</preference>
             <preference preference-id="SiteCustomerList">ShopJP</preference>
@@ -15,28 +36,140 @@
             <preference preference-id="SiteInventoryList">inventory_jp</preference>
             <preference preference-id="SiteLibrary">ShopJP</preference>
             <preference preference-id="SiteLocales">ja_JP:default</preference>
-            <preference preference-id="SitePriceBooks">jp-sales-yen:jp-standard-yen:jp-br-sales-yen:jp-br-standard-yen:jp-gap-sales-yen:jp-gap-standard-yen</preference>
+            <preference preference-id="SitePriceBooks">jp-br-sales-yen:jp-br-standard-yen:jp-gap-sales-yen:jp-gap-standard-yen</preference>
             <preference preference-id="SiteTimezone">Japan</preference>
+            <preference preference-id="SkipCouponRedemptionLimitWhenUndoCancelOrder">false</preference>
+            <preference preference-id="SkipCouponRedemptionLimitWhenUndoFailOrder">false</preference>
+            <preference preference-id="SourceCodeCookieMaxAge">30</preference>
+            <preference preference-id="SourceCodeRedirectURL"/>
+            <preference preference-id="SourceCodeURLParameterName">src</preference>
             <preference preference-id="StorefrontOrderAccess">customer_or_session_match</preference>
             <preference preference-id="StorefrontOrderFiltering">true</preference>
             <preference preference-id="StorefrontURLsEnabled">true</preference>
+            <preference preference-id="TaxKey">JurisdictionID</preference>
+            <preference preference-id="TaxKey1">Country</preference>
+            <preference preference-id="TaxKey2"/>
+            <preference preference-id="TaxRoundingMode">HALF_UP</preference>
         </all-instances>
+        <development>
+            <preference preference-id="ABTestEnabled">Enabled</preference>
+            <preference preference-id="ABTestMultipleParticipationEnabled">Disabled</preference>
+            <preference preference-id="ABTestRetrieveStatisticsFromProductionEnabled">Enabled</preference>
+            <preference preference-id="ABTestStatisticsCollectionEnabled">Enabled</preference>
+            <preference preference-id="AvailabilityFiltering">Enabled</preference>
+            <preference preference-id="AvailabilityLowRankingThreshold">0.0</preference>
+            <preference preference-id="ExternallyPublishProductIndex">false</preference>
+            <preference preference-id="IncludePromotionIDInProductIndex">true</preference>
+            <preference preference-id="MergedVariationGroupsDisplayMode">false</preference>
+            <preference preference-id="PersonalizedSearchRecommendations">Disabled</preference>
+            <preference preference-id="RobotsTxtContent"/>
+            <preference preference-id="RobotsTxtMode">DisallowAll</preference>
+            <preference preference-id="SearchAutoCorrection">Enabled</preference>
+            <preference preference-id="SearchDictionaryLocaleFallback">Disabled</preference>
+            <preference preference-id="SearchIgnoreLeadingZeros">Disabled</preference>
+            <preference preference-id="SearchRedirectKeywordRuleEnabled">Disabled</preference>
+            <preference preference-id="SearchSuggestions">Disabled</preference>
+        </development>
+        <staging>
+            <preference preference-id="ABTestEnabled">Enabled</preference>
+            <preference preference-id="ABTestMultipleParticipationEnabled">Disabled</preference>
+            <preference preference-id="ABTestRetrieveStatisticsFromProductionEnabled">Enabled</preference>
+            <preference preference-id="ABTestStatisticsCollectionEnabled">Enabled</preference>
+            <preference preference-id="AvailabilityFiltering">Enabled</preference>
+            <preference preference-id="AvailabilityLowRankingThreshold">0.0</preference>
+            <preference preference-id="ExternallyPublishProductIndex">false</preference>
+            <preference preference-id="IncludePromotionIDInProductIndex">true</preference>
+            <preference preference-id="MergedVariationGroupsDisplayMode">false</preference>
+            <preference preference-id="PersonalizedSearchRecommendations">Disabled</preference>
+            <preference preference-id="RobotsTxtContent"/>
+            <preference preference-id="RobotsTxtMode">DisallowAll</preference>
+            <preference preference-id="SearchAutoCorrection">Enabled</preference>
+            <preference preference-id="SearchDictionaryLocaleFallback">Disabled</preference>
+            <preference preference-id="SearchIgnoreLeadingZeros">Disabled</preference>
+            <preference preference-id="SearchRedirectKeywordRuleEnabled">Disabled</preference>
+            <preference preference-id="SearchSuggestions">Enabled</preference>
+        </staging>
+        <production>
+            <preference preference-id="ABTestEnabled">Enabled</preference>
+            <preference preference-id="ABTestMultipleParticipationEnabled">Disabled</preference>
+            <preference preference-id="ABTestRetrieveStatisticsFromProductionEnabled">Enabled</preference>
+            <preference preference-id="ABTestStatisticsCollectionEnabled">Enabled</preference>
+            <preference preference-id="AvailabilityFiltering">Enabled</preference>
+            <preference preference-id="AvailabilityLowRankingThreshold">0.0</preference>
+            <preference preference-id="ExternallyPublishProductIndex">false</preference>
+            <preference preference-id="IncludePromotionIDInProductIndex">true</preference>
+            <preference preference-id="MergedVariationGroupsDisplayMode">false</preference>
+            <preference preference-id="PersonalizedSearchRecommendations">Disabled</preference>
+            <preference preference-id="RobotsTxtContent">User-agent: *&#13;
+Disallow: /cart&#13;
+Disallow: /checkout&#13;
+Disallow: /profileinfo&#13;
+Disallow: /resetpassword&#13;
+Disallow: /orderhistory&#13;
+Disallow: /order-details&#13;
+Disallow: /wishlist&#13;
+Disallow: /search&#13;
+Disallow: /*prefn1=&#13;
+Noindex: /*prefn1=&#13;
+Disallow: /*prefn2=&#13;
+Noindex: /*prefn2=&#13;
+Disallow: /*prefn3=&#13;
+Noindex: /*prefn3=&#13;
+Disallow: /*prefn4=&#13;
+Noindex: /*prefn4=&#13;
+Disallow: /*prefv1=&#13;
+Noindex: /*prefv1=&#13;
+Disallow: /*prefv2=&#13;
+Noindex: /*prefv2=&#13;
+Disallow: /*prefv3=&#13;
+Noindex: /*prefv3=&#13;
+Disallow: /*prefv4=&#13;
+Noindex: /*prefv4=&#13;
+Disallow: /*subid=*&#13;
+Noindex: /*subid=*&#13;
+Disallow: /*pmax=*&#13;
+Disallow: /*pmin=*&#13;
+Disallow: /*start=*&#13;
+Noindex: /*start=*&#13;
+Disallow: /*cgid=*&#13;
+Noindex: /*cgid=*&#13;
+Disallow: /*format=*&#13;
+Noindex: /*format=*&#13;
+Disallow: /*linksrc=*&#13;
+Noindex: /*linksrc=*&#13;
+Disallow: /*variantID=*&#13;
+Noindex: /*variantID=*&#13;
+&#13;
+Sitemap: https://www.gap.co.jp/sitemap_index.xml&#13;
+Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
+            <preference preference-id="RobotsTxtMode">Custom</preference>
+            <preference preference-id="SearchAutoCorrection">Enabled</preference>
+            <preference preference-id="SearchDictionaryLocaleFallback">Disabled</preference>
+            <preference preference-id="SearchIgnoreLeadingZeros">Disabled</preference>
+            <preference preference-id="SearchRedirectKeywordRuleEnabled">Disabled</preference>
+            <preference preference-id="SearchSuggestions">Disabled</preference>
+        </production>
     </standard-preferences>
     <custom-preferences>
         <all-instances/>
         <development>
-            <preference preference-id="GoogleVerificationTag">pageTitle</preference>
-            <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
-            <preference preference-id="PRDefaultLocale">ja_JP</preference>
-            <preference preference-id="PRID">80933</preference>
-            <preference preference-id="PRLocalesConfigs">
-                {
-                    "gap": ["ja_JP|ShopJP|17756"],
-                    "br": ["ja_JP|ShopJP|985394"]
-                }
-            </preference>
-            <preference preference-id="CRMExternalLinkUrls">
-                {
+            <preference preference-id="CRMExternalLinkUrls">{
+	"gap": {
+		"base": "https://stg.i.gap.co.jp",
+		"integrations": "/rd/from-ec",
+		"terms": "/terms-of-members",
+		"membershipLink": "/pc/index.php?lpc=2",
+		"text": "GAP Membership"
+	},
+	"br": {
+		"base": "https://stg.myrepublic.jp",
+		"integrations": "/rd/from-ec",
+		"terms": "/terms-of-members",
+		"membershipLink": "/pc/index.php?cmd=MYP001PC",
+		"title": "My Republic | Banana Republic"
+	}
+}</preference>
+            <preference preference-id="CRMExternalLoginUrl">{
                     "gap": {
                         "base": "https://stg.i.gap.co.jp",
                         "integrations": "/rd/from-ec",
@@ -51,425 +184,372 @@
                         "membershipLink": "/pc/index.php?cmd=MYP001PC",
                         "title": "My Republic | Banana Republic"
                     }
-                }
-            </preference>
+                }</preference>
+            <preference preference-id="GoogleVerificationTag">pageTitle</preference>
+            <preference preference-id="OrderTypeList">SALES</preference>
+            <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
+            <preference preference-id="PRDefaultLocale">ja_JP</preference>
+            <preference preference-id="PRID">80933</preference>
+            <preference preference-id="PRLocalesConfigs">{
+                    "gap": ["ja_JP|ShopJP|17756"],
+                    "br": ["ja_JP|ShopJP|985394"]
+                }</preference>
             <preference preference-id="PR_Allowed_Pages">Product-Show,Search-Show,Cart-Show</preference>
             <preference preference-id="PR_Online_Status">true</preference>
             <preference preference-id="SizeGuideDropDown">{
-                "gap": {
-                    "divisions": [{
-                            "name": "ウィメンズ",
-                            "key": "ウィメンズ",
-                            "category": [{
-                                    "name": "トップス・アウター・ワンピース",
-                                    "key": "トップス・アウター・ワンピース",
-                                    "content": "WomenTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ・スカート",
-                                    "key": "デニム・パンツ・スカート",
-                                    "content": "WomenJeans"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "WomenShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "メンズ",
-                            "key": "メンズ",
-                            "category": [{
-                                    "name": "トップス・アウター",
-                                    "key": "トップス・アウター",
-                                    "content": "MenTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ・ボトムス",
-                                    "key": "デニム・パンツ・ボトムス",
-                                    "content": "MenBottoms"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "MenShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "マタニティ",
-                            "key": "マタニティ",
-                            "category": [{
-                                    "name": "トップス＆アウター",
-                                    "key": "トップス＆アウター",
-                                    "content": "MatTops"
-                                },
-                                {
-                                    "name": "ボトムス",
-                                    "key": "ボトムス",
-                                    "content": "MatBottoms"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "赤ちゃん",
-                            "key": "赤ちゃん",
-                            "category": [{
-                                    "name": "幼児・ベビー服",
-                                    "key": "幼児・ベビー服",
-                                    "content": "BabyApparel"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "BabyShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "ボーイズ",
-                            "key": "ボーイズ",
-                            "category": [{
-                                    "name": "トップス・アウター",
-                                    "key": "トップス・アウター",
-                                    "content": "BoyTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ",
-                                    "key": "デニム・パンツ",
-                                    "content": "BoyBottoms"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "BoyShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "ガールズ",
-                            "key": "ガールズ",
-                            "category": [{
-                                    "name": "トップス・アウター",
-                                    "key": "トップス・アウター",
-                                    "content": "GirlTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ",
-                                    "key": "デニム・パンツ",
-                                    "content": "GirlBottoms"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "GirlShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "Love by Gap インナー",
-                            "key": "Love",
-                            "category": [{
-                                    "name": "ブラジャー",
-                                    "key": "ブラジャー",
-                                    "content": "Bra"
-                                },
-                                {
-                                    "name": "アンディ・ショーツ",
-                                    "key": "アンディ・ショーツ",
-                                    "content": "Shorts"
-                                },
-                                {
-                                    "name": "スイムウェア・水着",
-                                    "key": "スイムウェア・水着",
-                                    "content": "Swimwear"
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "br": {
-                    "divisions": [{
-                            "name": "ウィメンズ",
-                            "key": "ウィメンズ",
-                            "category": [{
-                                    "name": "トップス・アウター・ワンピース",
-                                    "key": "トップス・アウター・ワンピース",
-                                    "content": "WomenTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ・スカート",
-                                    "key": "デニム・パンツ・スカート",
-                                    "content": "WomenJeans"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "WomenShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "メンズ",
-                            "key": "メンズ",
-                            "category": [{
-                                    "name": "トップス・アウター",
-                                    "key": "トップス・アウター",
-                                    "content": "MenTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ・ボトムス",
-                                    "key": "デニム・パンツ・ボトムス",
-                                    "content": "MenBottoms"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "MenShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "マタニティ",
-                            "key": "マタニティ",
-                            "category": [{
-                                    "name": "トップス＆アウター",
-                                    "key": "トップス＆アウター",
-                                    "content": "MatTops"
-                                },
-                                {
-                                    "name": "ボトムス",
-                                    "key": "ボトムス",
-                                    "content": "MatBottoms"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "赤ちゃん",
-                            "key": "赤ちゃん",
-                            "category": [{
-                                    "name": "幼児・ベビー服",
-                                    "key": "幼児・ベビー服",
-                                    "content": "BabyApparel"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "BabyShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "ボーイズ",
-                            "key": "ボーイズ",
-                            "category": [{
-                                    "name": "トップス・アウター",
-                                    "key": "トップス・アウター",
-                                    "content": "BoyTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ",
-                                    "key": "デニム・パンツ",
-                                    "content": "BoyBottoms"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "BoyShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "ガールズ",
-                            "key": "ガールズ",
-                            "category": [{
-                                    "name": "トップス・アウター",
-                                    "key": "トップス・アウター",
-                                    "content": "GirlTopsOuterwear"
-                                },
-                                {
-                                    "name": "デニム・パンツ",
-                                    "key": "デニム・パンツ",
-                                    "content": "GirlBottoms"
-                                },
-                                {
-                                    "name": "靴・小物",
-                                    "key": "靴・小物",
-                                    "content": "GirlShoes"
-                                }
-                            ]
-                        },
-                        {
-                            "name": "Love by Gap インナー",
-                            "key": "Love",
-                            "category": [{
-                                    "name": "ブラジャー",
-                                    "key": "ブラジャー",
-                                    "content": "Bra"
-                                },
-                                {
-                                    "name": "アンディ・ショーツ",
-                                    "key": "アンディ・ショーツ",
-                                    "content": "Shorts"
-                                },
-                                {
-                                    "name": "スイムウェア・水着",
-                                    "key": "スイムウェア・水着",
-                                    "content": "Swimwear"
-                                }
-                            ]
-                        }
-                    ]
-                }
-            }</preference>
-            <preference preference-id="sizeGuideDefaultChart">{
-                    "gap": "GapSizeChartDefault",
-                    "br": "BrSizeChartDefault"
-            }
-            </preference>
+	"gap": {
+		"divisions": [{
+			"name": "ウィメンズ",
+			"key": "ウィメンズ",
+			"category": [{
+				"name": "トップス・アウター・ワンピース",
+				"key": "トップス・アウター・ワンピース",
+				"content": "WomenTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ・スカート",
+				"key": "デニム・パンツ・スカート",
+				"content": "WomenJeans"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "WomenShoes"
+			}]
+		}, {
+			"name": "メンズ",
+			"key": "メンズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "MenTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ・ボトムス",
+				"key": "デニム・パンツ・ボトムス",
+				"content": "MenBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "MenShoes"
+			}]
+		}, {
+			"name": "マタニティ",
+			"key": "マタニティ",
+			"category": [{
+				"name": "トップス＆アウター",
+				"key": "トップス＆アウター",
+				"content": "MatTops"
+			}, {
+				"name": "ボトムス",
+				"key": "ボトムス",
+				"content": "MatBottoms"
+			}]
+		}, {
+			"name": "幼児・ベビー",
+			"key": "幼児・ベビー",
+			"category": [{
+				"name": "幼児・ベビー服",
+				"key": "幼児・ベビー服",
+				"content": "BabyApparel"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "BabyShoes"
+			}]
+		}, {
+			"name": "ボーイズ",
+			"key": "ボーイズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "BoyTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ",
+				"key": "デニム・パンツ",
+				"content": "BoyBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "BoyShoes"
+			}]
+		}, {
+			"name": "ガールズ",
+			"key": "ガールズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "GirlTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ",
+				"key": "デニム・パンツ",
+				"content": "GirlBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "GirlShoes"
+			}]
+		}, {
+			"name": "Love by Gap インナー",
+			"key": "Love",
+			"category": [{
+				"name": "ブラジャー",
+				"key": "ブラジャー",
+				"content": "Bra"
+			}, {
+				"name": "アンディ・ショーツ",
+				"key": "アンディ・ショーツ",
+				"content": "Shorts"
+			}, {
+				"name": "スイムウェア・水着",
+				"key": "スイムウェア・水着",
+				"content": "Swimwear"
+			}]
+		}]
+	},
+	"br": {
+		"divisions": [{
+			"name": "女性",
+			"key": "女性",
+			"category": [{
+				"name": "トップス＆セーター",
+				"key": "トップス＆セーター",
+				"content": "women's tops and sweaters"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "women's pants and jeans"
+			}, {
+				"name": "ブレザー＆アウターウェア",
+				"key": "ブレザー＆アウターウェア",
+				"content": "women's blazers and outerwear"
+			}, {
+				"name": "ドレス",
+				"key": "ドレス",
+				"content": "women's dresses"
+			}, {
+				"name": "スカート",
+				"key": "スカート",
+				"content": "women's skirts"
+			}, {
+				"name": "アクセサリー",
+				"key": " アクセサリー",
+				"content": "women's accessories"
+			}, {
+				"name": "シューズ",
+				"key": "シューズ",
+				"content": "women's shoes"
+			}]
+		}, {
+			"name": "メンズ",
+			"key": "メンズ",
+			"category": [{
+				"name": "シャツ＆セーター",
+				"key": "シャツ＆セーター",
+				"content": "MenTopsOuterwear"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "MenBottoms"
+			}, {
+				"name": "ブレザー",
+				"key": "ブレザー",
+				"content": "men's blazers"
+			}, {
+				"name": "アウターウェア",
+				"key": "アウターウェア",
+				"content": "men's outerwear"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "MenBottoms"
+			}, {
+				"name": "シューズ",
+				"key": "シューズ",
+				"content": "MenShoes"
+			}, {
+				"name": "アクセサリー",
+				"key": "アクセサリー",
+				"content": "men's accessories"
+			}]
+		}]
+	}
+}</preference>
+            <preference preference-id="accountID">1542405</preference>
+            <preference preference-id="agentID">718353816</preference>
             <preference preference-id="akamaiPrefix">https://www2.assets-gap.com/</preference>
-            <preference preference-id="applicableBusinessHoursForNGCCChat">
-                {
+            <preference preference-id="applicableBusinessHoursForNGCCChat">{
                     "sunday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     },
                     "monday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     },
                     "tuesday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     },
                     "wednesday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     },
                     "thursday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     },
                     "friday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     },
                     "saturday": {
-                        "start": "00:01:00",
-                        "end": "23:59:00"
+                        "start": "1:00:00",
+                        "end": "23:30:00"
                     }
-                }
-            </preference>
+                }</preference>
             <preference preference-id="applicablePageTypesForNGCCChatInitiation">
                 <value>CustomerService-HelpPage</value>
+                <value>cart</value>
                 <value>Cart-Show</value>
                 <value>customerservice</value>
-                <value>cart</value>
             </preference>
-            <preference preference-id="brHostName">demo-ap01-gap.demandware.net</preference>
-            <preference preference-id="whitelistedHostnamesGAP">development-sfcc.gap.co.jp, staging-sfcc.gap.co.jp, production-sfcc.gap.co.jp, bananarepublic.gap.co.jp, www.gap.co.jp, gap.co.jp</preference>
-            <preference preference-id="whitelistedHostnamesBR">development-sfcc.bananarepublic.gap.co.jp, staging-sfcc.bananarepublic.gap.co.jp, production-sfcc.bananarepublic.gap.co.jp, bananarepublic.gap.co.jp</preference>
+            <preference preference-id="applicationID">718353816</preference>
+            <preference preference-id="bluefin_api_config">{
+    "baseURL": "https://secure-cert.shieldconex.com",
+    "hmacKey": "NzkyYWNmNjgzNTEwZmVlYzU1NGRkNjcxOWVhOWU5MDc=",
+    "libraryURL": "https://secure-cert.shieldconex.com/js/iframe.api.v1.js",
+    "partnerID": "gap_hmac",
+    "partnerKey": "792acf683510feec554dd6719ea9e907",
+    "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
+    "templateID": "48d522d7f3b20846fe40660fecb23ffc",
+    "templateName": "SFCC_UI_HMAC",
+    "iframeStyle": {
+        "width": "100%",
+        "height": "65px",
+        "frameborder": 0
+    }
+}</preference>
+            <preference preference-id="brHostName">development-sfcc.bananarepublic.gap.co.jp</preference>
             <preference preference-id="brandCodeMap">{
                 "gap": "GP",
                 "br": "BR"
             }</preference>
             <preference preference-id="brandSpecificPreferences">{
-                "gap": {
-                    "showMemberHamburgerDetails": true,
-                    "customerServiceConfigs": {
-                        "folderID": "customerServiceContentGap",
-                        "contactID": "contact-us-section-gap"
-                    },
-                    "customerServiceAssetName": "customer-service-gap",
-                    "showOldPrice": true,
-                    "privacyPolicyUrl":"https://www.gapinc.com/ja-jp/consumer-privacy-policy",
-                    "termsUrl":"https://www.gapinc.com/ja-jp/policy/terms-of-use",
-                    "newsLink": "https://gapnews.jp/",
-                    "defaultSortingRuleID":"best-matches",
-                    "lowStockThreshold": 5,
-                    "EnableWasPriceMarkdown":true,
-                    "promoCalloutLength": 19
-                },
-                "br": {
-                    "showMemberHamburgerDetails": false,
-                    "customerServiceConfigs": {
-                        "folderID": "customerServiceContentBr",
-                        "contactID": "contact-us-section-br"
-                    },
-                    "customerServiceAssetName": "customer-service-br",
-                    "showOldPrice": false,
-                    "privacyPolicyUrl":"https://www.gapinc.com/ja-jp/consumer-privacy-policy",
-                    "termsUrl":"https://www.gapinc.com/ja-jp/policy/terms-of-use",
-                    "defaultSortingRuleID":"best-matches",
-                    "lowStockThreshold": 5,
-                    "EnableWasPriceMarkdown":true,
-                    "promoCalloutLength": 19
-                }
-            }</preference>
-            <preference preference-id="enableOptimizely">true</preference>
-            <preference preference-id="optimizelyScripts">{
-                "gap": {
-                    "scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/gapjp.js"
-                },
-                "br": {
-                    "scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/brjp.js"
-                }
-            }</preference>
-            <preference preference-id="notApplicablePageTypesForOptimizely">
-                <value>Cart</value>
-                <value>Checkout</value>
-                <value>Account</value>
-                <value>Address</value>
-                <value>Order</value>
-                <value>PaymentInstruments</value>
-            </preference>
+	"gap": {
+		"showMemberHamburgerDetails": true,
+		"customerServiceConfigs": {
+			"folderID": "customerServiceContentGap",
+			"contactID": "contact-us-section-gap"
+		},
+		"membershipLink": {
+			"url": "https://i.gap.co.jp/pc/index.php?lpc=2",
+			"text": "GAP Membership"
+		},
+		"customerServiceAssetName": "customer-service-gap",
+		"showOldPrice": true,
+		"privacyPolicyUrl": "https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+		"termsUrl": "https://www.gapinc.com/ja-jp/policy/terms-of-use",
+		"newsLink": "https://gapnews.jp/",
+		"defaultSortingRuleID": "Newest First",
+		"membershipTermsGap": "https://i.gap.co.jp/terms-of-members",
+		"membershipTermsBr": "https://myrepublic.jp/terms-of-members",
+		"integrationUrl": "https://i.gap.co.jp/integrations",
+		"lowStockThreshold": 5,
+		"EnableWasPriceMarkdown": true,
+                "promoCalloutLength": 34
+	},
+	"br": {
+		"showMemberHamburgerDetails": false,
+		"customerServiceConfigs": {
+			"folderID": "customerServiceContentBr",
+			"contactID": "contact-us-section-br"
+		},
+		"membershipLink": {
+			"url": "https://myrepublic.jp/pc/index.php?cmd=MYP001PC",
+			"text": "My Republic | Banana Republic"
+		},
+		"customerServiceAssetName": "customer-service-br",
+		"showOldPrice": false,
+		"privacyPolicyUrl": "https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+		"termsUrl": "https://www.gapinc.com/ja-jp/policy/terms-of-use",
+		"defaultSortingRuleID": "Newest First",
+		"membershipTermsGap": "https://i.gap.co.jp/terms-of-members",
+		"membershipTermsBr": "https://myrepublic.jp/terms-of-members",
+		"integrationUrl": "https://i.gap.co.jp/integrations",
+		"lowStockThreshold": 5,
+		"EnableWasPriceMarkdown": true,
+                "promoCalloutLength": 34
+	}
+}</preference>
             <preference preference-id="brandSpecificTealiumPreferences">{
-                "gap": {
-                    "id": "gp",
-                    "businessUnitID": "24",
-                    "entry_brand": "GAP_JP"
-                },
-                "br": {
-                    "id": "br",
-                    "businessUnitID": "25",
-                    "entry_brand": "BR_JP"
-                }
-            }</preference>
+	"gap": {
+		"id": "gp",
+		"businessUnitID": "24",
+		"entry_brand": "GAP_JP"
+	},
+	"br": {
+		"id": "br",
+		"businessUnitID": "25",
+		"entry_brand": "BR_JP"
+	}
+}</preference>
+            <preference preference-id="collabCategoryIds">3018210,3012486,1161242,1001828</preference>
             <preference preference-id="contactUsConfigs">{
-                "gap": {
-                    "noreply_email": "no-reply@gap.co.jp",
-                    "contactus_email": "inquiry@gap.co.jp"
-                },
-                "br": {
-                    "noreply_email": "no-reply@bananarepublic.co.jp",
-                    "contactus_email": "inquiry@bananarepublic.co.jp"
-                }
+    "gap": {
+        "noreply_email": "no-reply@gap.co.jp",
+        "contactus_email": "inquiry-gaptest@gap.jp"
+    },
+    "br": {
+        "noreply_email": "no-reply@bananarepublic.gap.co.jp",
+        "contactus_email": "inquiry-brtest@bananarepublic.jp"
+    }
+}</preference>
+            <preference preference-id="customChangeFrequencies">{
+                "category": "daily",
+                "content": "weekly",
+                "pipeline": "daily",
+                "product": "daily",
+                "folder": "weekly"
             }</preference>
+            <preference preference-id="customPriorities">{
+                "category": 1.0,
+                "content": 1.0,
+                "pipeline": 1.0,
+                "product": 1.0,
+                "folder": 1.0
+            }</preference>
+            <preference preference-id="customSitemapPipelines">[
+                "Home-Show",
+                "Login-Show"
+            ]</preference>
             <preference preference-id="customerNotificationsServiceAttributes">{
+    "gap": {
+        "messageType": "ORDER_CONFIRMATION_GP_TEST",
+        "channelType": "EMAIL"
+    },
+    "br": {
+        "messageType": "ORDER_CONFIRMATION_BR_TEST",
+        "channelType": "EMAIL"
+    }
+}</preference>
+            <preference preference-id="customerServiceAssetName">cs-landing</preference>
+            <preference preference-id="defaultPageSize">40</preference>
+            <preference preference-id="defaultSortingRuleID">Newest First</preference>
+            <preference preference-id="defaultVariationValues">{
+    "color": ["not applicable"],
+    "size": ["not applicable"],
+    "size2": ["not applicable"],
+    "fit": ["not applicable"]
+}</preference>
+            <preference preference-id="displayFreeShippingInfo">{
                 "gap": {
-                    "messageType": "ORDER_CONFIRMATION_GP_V7",
-                    "channelType": "EMAIL"
+                    "enabled": true,
+                    "showSliderImage":true
                 },
                 "br": {
-                    "messageType": "ORDER_CONFIRMATION_BR_V7",
-                    "channelType": "EMAIL"
+                    "enabled": true,
+                    "showSliderImage":true
                 }
             }</preference>
-            <preference preference-id="customerServiceAssetName">cs-landing</preference>
-            <preference preference-id="defaultPageSize">8.0</preference>
-            <preference preference-id="defaultPopularSearchTerms">
-                <value>Shirt</value>
-                <value>Denim</value>
-                <value>Socks</value>
-                <value>Skirts</value>
-            </preference>
-            <preference preference-id="defaultVariationValues">{
-                "color": ["not applicable"],
-                "size": ["not applicable"],
-                "size2": ["not applicable"],
-                "fit": ["regular", "not applicable"]
-            }</preference>
+            <preference preference-id="dnssConsentKeyAlias">dnss.consent</preference>
             <preference preference-id="efoConfigs">{
                 "gap": {
                     "efoScripts": {
@@ -500,132 +580,361 @@
                     }
                 }
             }</preference>
-            <preference preference-id="enableBrandSwitchByHostname">false</preference>
+            <preference preference-id="eligibleReturnLocationCode">Mail Only</preference>
+            <preference preference-id="enableBrandSwitchByHostname">true</preference>
             <preference preference-id="enableBreadcrumbsBR">true</preference>
             <preference preference-id="enableBreadcrumbsGAP">true</preference>
-            <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>
-            <preference preference-id="enableEinsteinPopularSearchTermsGAP">false</preference>
+            <preference preference-id="enableDNSSConentObject">true</preference>
+            <preference preference-id="enableDynamicMarketingFlag">{
+                        "gap": {
+                            "enableDynamicMarketingFlag": true
+                        },
+                        "br": {
+                            "enableDynamicMarketingFlag": true
+                        }
+                    }</preference>
+            <preference preference-id="enableEinsteinPopularSearchTermsGAP">true</preference>
             <preference preference-id="enableNGCCChat">true</preference>
+            <preference preference-id="enableOptimizely">true</preference>
             <preference preference-id="enablePLPCategoryMarketingBanner">true</preference>
+            <preference preference-id="enablePurchaseLimit">true</preference>
+            <preference preference-id="enableStaticCollabMsg">{
+	"gap":{
+		"enable":true
+	}
+	"br":{
+		"enable":true
+	}
+}</preference>
+            <preference preference-id="enableSwatch">{
+                        "gap": {
+                            "enableSwatch": true,
+                            "showOnPLPPage": true,
+                            "showOnSearchResultPage": true,
+                            "showOnRecommendation": false
+                        },
+                        "br": {
+                            "enableSwatch": false,
+                            "showOnPLPPage":false,
+                            "showOnSearchResultPage": false,
+                            "showOnRecommendation": false
+                        }
+                    }</preference>
+            <preference preference-id="enableThreatMatrix">false</preference>
             <preference preference-id="enableVertexTax">true</preference>
             <preference preference-id="enableWishlistForBR">true</preference>
             <preference preference-id="enableWishlistForGAP">true</preference>
-            <preference preference-id="gaiaxConfiguration">
-                {
-                    "gap": {
-                        "enable": true,
-                        "conversionScriptUrl": "https://admin.snapboard.jp/js/ec_conversions.js",
-                        "scripts": [
-                            "https://d9h11wq8gr0oq.cloudfront.net/v1.0.4/489aa3acdc1d39437213.js",
-                            "https://d9h11wq8gr0oq.cloudfront.net/v1.0.4/23dfd72f70b8a611bed6.js",
-                            "https://d9h11wq8gr0oq.cloudfront.net/v1.0.4/270d4071fbfc2a546be7.js",
-                            "https://d9h11wq8gr0oq.cloudfront.net/v1.0.4/6989dd3165c8c69aba7d.js"
-                        ]
-                    }
-                }
-            </preference>
+            <preference preference-id="fmConfiguration">{
+	"gap": {
+		"enable": true,
+"appID": "B923A3015F4BD343AF06"
+	},
+	"br": {
+		"enable": true,
+"appID": "FFB20A4966136052DB3C"
+	}
+}</preference>
+            <preference preference-id="fullStoryScriptEnabled">false</preference>
+            <preference preference-id="fullStoryScriptSettings">{
+    "gap": {
+        "org_id": "o-1E4WM0-na1"
+    },
+    "br": {
+        "org_id": "o-1E4WM0-na1"
+    }
+}</preference>
+            <preference preference-id="gaiaxConfiguration">{
+    "gap": {
+        "enable": true,
+        "conversionScriptUrl": "https://admin.snapboard.jp/js/ec_conversions.js",
+        "scripts": [
+            "https://d9h11wq8gr0oq.cloudfront.net/v2.1/619e5c6681284f7a3fdf.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v2.1/880b1cf0ec92a2041f79.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v2.1/1b4e6e3c05b7d9a951e9.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v2.1/a555256d388a4ec67fca.js"
+        ]
+    }
+}</preference>
             <preference preference-id="gapApigeeAnonymousApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
             <preference preference-id="gapApigeeAnonymousApiSecret">Y4EOGiACM6oD9wPN</preference>
             <preference preference-id="gapApigeeApiKey">Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</preference>
             <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
             <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
             <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
-            <preference preference-id="gapHostName">demo-ap01-gap.demandware.net</preference>
+            <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
+            <preference preference-id="gapHostName">development-sfcc.gap.co.jp</preference>
             <preference preference-id="gapIncMarketingFlagsConfig">{
-                "gap":{
-                    "2点で30%OFF 3点で40%OFF":{
-                        "borderColor":"#002554",
-                        "fontColor":"#002554"
-                    },
-                    "オンラインストア限定":{
-                        "borderColor":"#2B2B2B",
-                        "fontColor":""
-                    },
-                    "オンラインストア限定 さらに20%OFF":{
-                        "borderColor":"#E83827",
-                        "fontColor":"#E83827"
-                    }
+	"gap": {
+		"2点で30％OFF 3点以上で40％OFF": {
+			"borderColor": "#0A5694",
+			"fontColor": "#0A5694"
+		},
+"2点で30%OFF 3点で40%OFF": {
+			"borderColor": "#0A5694",
+			"fontColor": "#0A5694"
+		},
+		"オンラインストア限定": {
+			"borderColor": "#2B2B2B",
+			"fontColor": ""
+		},
+              "表示価格から40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "2点以上で40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "2点で20%OFF 3点以上で30%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "キッズ・幼児・ベビーと同時購入で総額からさらに20％OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+	"オンラインストア限定 さらに20%OFF": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"オンラインストア限定 さらに10%OFF": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+	"残りわずか!": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"SNS着用アイテム": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"再入荷": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+                "新着": {
+	"borderColor": "#658ABB",
+	"fontColor": "#658ABB"
+	},
+	"プロモーション対象外": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"値下げしました！": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"表示価格より30％OFF 8/17まで": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+	"さらに値下げしました！": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
                 },
-                "br":{
-                    "GW Special 40% Off just for testing this feature. Given larger text":{
-                        "borderColor":"#f7058e",
-                        "fontColor":"#18edd4"
-                    },
-                    "SNS":{
-                        "borderColor":"#d3f743",
-                        "fontColor":"#f7058e"
-                    },
-                    "Online products":{
-                        "borderColor":"#18edd4",
-                        "fontColor":"#3118ed"
-                    }
-                }
-            }</preference>
+	"さらに20%オフ": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"さらに30%オフ": {
+		"borderColor": "0A5694",
+		"fontColor": "#0A5694"
+	},
+	"さらに30%OFF": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+                "１点でも30%OFF 2点以上なら40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+                 "GW SPECIALS 表示価格より40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	        },
+                "キッズ・幼児・ベビーご購入で総額からさらに20％OFF対象商品": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥990  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,290  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,490  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,690  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,990  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+              "￥2,490  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "Thanks, Mom! 母の日スペシャル ウィメンズアイテム さらに20%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "2 点で20%OFF 3点以上で30％OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               }
+	},
+
+	"br": {
+		"GW Special 40% Off just for testing this feature. Given larger text": {
+			"borderColor": "#f7058e",
+			"fontColor": "#18edd4"
+		},
+		"SNS": {
+			"borderColor": "#d3f743",
+			"fontColor": "#f7058e"
+		},
+		"Online products": {
+			"borderColor": "#18edd4",
+			"fontColor": "#3118ed"
+		}
+	}
+}</preference>
+            <preference preference-id="gapStoreInventoryApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
-                "gap": {
-                    "productTile": {
-                        "imagesHW": {"width": 250}
-                    },
-                    "pdpMain": {
-                        "desktop": {"width": 655},
-                        "mobile": {"width": 375}
-                    },
-                    "pdpThumbnail": {
-                        "desktop": {"width": 105},
-                        "mobile": {"width": 48}
-                    },
-                    "minicart": {
-                        "desktop": {"width": 116}
-                    },
-                    "cart": {
-                        "desktop": {"width": 150},
-                        "mobile": {"width": 116}
-                    },
-                    "summary": {
-                        "desktop": {"width": 80}
-                    },
-                    "wishlist": {
-                        "desktop": {"width": 150},
-                        "mobile": {"width": 116}
-                    }
-                },
-                "br": {
-                    "productTile": {
-                        "imagesHW": {"width": 386}
-                    },
-                    "pdpMain": {
-                        "desktop": {"width": 395},
-                        "mobile": {"width": 375}
-                    },
-                    "minicart": {
-                        "desktop": {"width": 116}
-                    },
-                    "cart": {
-                        "desktop": {"width": 150},
-                        "mobile": {"width": 116}
-                    },
-                    "summary": {
-                        "desktop": {"width": 80}
-                    },
-                    "wishlist": {
-                        "desktop": {"width": 150},
-                        "mobile": {"width": 116}
-                    }
-                }
-            }</preference>
+	"gap": {
+		"productTile": {
+			"imagesHW": {"width": 300}
+		},
+		"pdpMain": {
+			"desktop": {
+				"width": 655
+			},
+			"mobile": {
+				"width": 375
+			}
+		},
+		"pdpThumbnail": {
+			"desktop": {
+				"width": 105
+			},
+			"mobile": {
+				"width": 48
+			}
+		},
+		"minicart": {
+			"desktop": {
+				"width": 116
+			}
+		},
+		"cart": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		},
+		"summary": {
+			"desktop": {
+				"width": 80
+			}
+		},
+		"wishlist": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		}
+	},
+	"br": {
+		"productTile": {
+			"imagesHW": {"width": 500}
+		},
+		"pdpMain": {
+			"desktop": {
+				"width": 395
+			},
+			"mobile": {
+				"width": 375
+			}
+		},
+		"minicart": {
+			"desktop": {
+				"width": 116
+			}
+		},
+		"cart": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		},
+		"summary": {
+			"desktop": {
+				"width": 80
+			}
+		},
+		"wishlist": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		}
+	}
+}</preference>
             <preference preference-id="includeAdobeFonts">{
-                "gap": "jim2xei",
-                "br": "olm5ttm"
+  "gap": "jim2xei",
+  "br": "olm5ttm"
+}</preference>
+            <preference preference-id="isCRMEnabled">{
+                "gap": true,
+                "br": true
             }</preference>
+            <preference preference-id="licenseKey">NRBR-6a7b8a1b21aebe2edb6</preference>
+            <preference preference-id="linksPerSitemapFile">45000</preference>
             <preference preference-id="listPriceDefault">{
                 "gap": "jp-gap-standard-yen",
                 "br": "jp-br-standard-yen"
             }</preference>
-            <preference preference-id="mapAPI">AIzaSyAVs9HS6GWlswT6FpToO8e2gbdhWHecuNE</preference>
-            <preference preference-id="maxAlternateImagesPDP">7.0</preference>
-            <preference preference-id="orderConfirmationNotificationsEnabled">false</preference>
+            <preference preference-id="logFileNames">{
+	"logfilenames": "{jobs-blade,api-blade,error-blade,service-sftp-blade,customerror-blade,service-customers-blade,service-avs-blade,service-access_token-blade,service-gaptech-address-blade,service-bluefin-blade,service-order-blade,service-gaptech-cc-auth-blade,service-gaptech-vaultid-blade,service-cc-fraud-validation-blade,service-cc_cancel_auth-blade,service-customer-notification-blade,service-gaptech_vertex-blade,service-gaptech_place_order-blade,service-customer-credentials-blade,service-get-customer-fraud-status-blade,service-gaptech-order-details-blade,service-geptech_order_history-blade}"
+}</preference>
+            <preference preference-id="mapAPI">AIzaSyC7LoiqHQHYl0DYYt9PyWU_GLy0l7CzsIU</preference>
+            <preference preference-id="maxAlternateImagesPDP">7</preference>
+            <preference preference-id="newRelicEnabled">true</preference>
+            <preference preference-id="notApplicablePageTypesForOptimizely">
+                <value>Cart</value>
+                <value>Checkout</value>
+                <value>Account</value>
+                <value>Address</value>
+                <value>Order</value>
+                <value>PaymentInstruments</value>
+            </preference>
+            <preference preference-id="onlineMertixPrefix">https://content.gap.com/</preference>
+            <preference preference-id="optimizelyScripts">{
+                "gap": {
+                    "scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/gapjp.js"
+                },
+                "br": {
+                    "scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/brjp.js"
+                }
+            }</preference>
+            <preference preference-id="orderConfirmationNotificationsEnabled">true</preference>
             <preference preference-id="paymentApiAttributes">{
                 "marketCode": "JP",
                 "clientApp": "ECOM",
@@ -638,7 +947,7 @@
                 "productBrandBR": "BR",
                 "shippingMethod": "Standard Shipping",
                 "specialCareFlag": "N",
-                "ACIFraudScript":"https://ci-mpsnare.iovation.com/snare.js"
+                "ACIFraudScript": "https://ci-mpsnare.iovation.com/snare.js"
             }</preference>
             <preference preference-id="pixleeConfiguration">{
                 "br": {
@@ -651,21 +960,221 @@
                     "accountId": "1527"
                 }
             }</preference>
-            <preference preference-id="fmConfiguration">{
-                "gap": {
-                    "enable": true,
-                    "appID": "B923A3015F4BD343AF06"
-                },
-                    "br": {
-                    "enable": true,
-                    "appID": "FFB20A4966136052DB3C"
-                }
-            }</preference>
-            <preference preference-id="plpGridSize">8.0</preference>
+            <preference preference-id="plpGridSize">40</preference>
             <preference preference-id="plpRefinementSortOrder">{
-                "gap": ["部門", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
-                "br": ["部門", "カテゴリー", "サイズ", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"]
+                "gap": ["性別カテゴリー", "商品カテゴリー", "サイズ", "カラー", "価格", "ウォッシュ", "フィット", "素材", "丈感", "袖丈", "ネックライン", "サステナブル", "ユニセックス"],
+                "br": ["性別カテゴリー", "商品カテゴリー", "サイズ", "カラー", "価格"]
             }</preference>
+            <preference preference-id="prefectureOrderObj">{
+  "gap": {
+    "prefecture": [
+      {
+        "name": "23区",
+        "code": 1
+      },
+      {
+        "name": "23区外",
+        "code": 2
+      },
+      {
+        "name": "茨城県",
+        "code": 3
+      },
+      {
+        "name": "栃木県",
+        "code": 4
+      },
+      {
+        "name": "群馬県",
+        "code": 5
+      },
+      {
+        "name": "埼玉県",
+        "code": 6
+      },
+      {
+        "name": "千葉県",
+        "code": 7
+      },
+      {
+        "name": "神奈川県",
+        "code": 8
+      },
+      {
+        "name": "北海道",
+        "code": 9
+      },
+      {
+        "name": "青森県",
+        "code": 10
+      },
+      {
+        "name": "岩手県",
+        "code": 11
+      },
+      {
+        "name": "宮城県",
+        "code": 12
+      },
+      {
+        "name": "秋田県",
+        "code": 13
+      },
+      {
+        "name": "山形県",
+        "code": 14
+      },
+      {
+        "name": "福島県",
+        "code": 15
+      },
+      {
+        "name": "新潟県",
+        "code": 16
+      },
+      {
+        "name": "富山県",
+        "code": 17
+      },
+      {
+        "name": "石川県",
+        "code": 18
+      },
+      {
+        "name": "福井県",
+        "code": 19
+      },
+      {
+        "name": "山梨県",
+        "code": 20
+      },
+      {
+        "name": "長野県",
+        "code": 21
+      },
+      {
+        "name": "岐阜県",
+        "code": 22
+      },
+      {
+        "name": "静岡県",
+        "code": 23
+      },
+      {
+        "name": "愛知県",
+        "code": 24
+      },
+      {
+        "name": "三重県",
+        "code": 25
+      },
+      {
+        "name": "滋賀県",
+        "code": 26
+      },
+      {
+        "name": "京都府",
+        "code": 27
+      },
+      {
+        "name": "大阪府",
+        "code": 28
+      },
+      {
+        "name": "兵庫県",
+        "code": 29
+      },
+      {
+        "name": "奈良県",
+        "code": 30
+      },
+      {
+        "name": "和歌山県",
+        "code": 31
+      },
+      {
+        "name": "鳥取県",
+        "code": 32
+      },
+      {
+        "name": "島根県",
+        "code": 33
+      },
+      {
+        "name": "岡山県",
+        "code": 34
+      },
+      {
+        "name": "広島県",
+        "code": 35
+      },
+      {
+        "name": "山口県",
+        "code": 36
+      },
+      {
+        "name": "徳島県",
+        "code": 37
+      },
+      {
+        "name": "香川県",
+        "code": 38
+      },
+      {
+        "name": "愛媛県",
+        "code": 39
+      },
+      {
+        "name": "高知県",
+        "code": 40
+      },
+      {
+        "name": "福岡県",
+        "code": 41
+      },
+      {
+        "name": "佐賀県",
+        "code": 42
+      },
+      {
+        "name": "長崎県",
+        "code": 43
+      },
+      {
+        "name": "熊本県",
+        "code": 44
+      },
+      {
+        "name": "大分県",
+        "code": 45
+      },
+      {
+        "name": "宮崎県",
+        "code": 46
+      },
+      {
+        "name": "鹿児島県",
+        "code": 47
+      },
+      {
+        "name": "沖縄県",
+        "code": 48
+      }
+    ]
+  },
+  "br": {
+"prefecture" : [
+    {
+      "name": "23区",
+      "code": 1
+    },
+    {
+      "name": "23区外",
+      "code": 2
+    }
+  ]
+}
+}</preference>
             <preference preference-id="productCarouselSizeForBR">{
                 "desktop": 3.1,
                 "mobile": 1.1
@@ -676,84 +1185,218 @@
                 "mobile": 3.1
             }</preference>
             <preference preference-id="productSharingConfigs">{
-                "gap":{
-                    "facebook": {
-                        "enabled": true,
-                        "baseUrl": "https://www.facebook.com/"
-                        },
-                    "twitter": {
-                        "enabled": true,
-                        "baseUrl": "https://twitter.com/"
-                    },
-                    "line": {
-                        "enabled": true,
-                        "baseUrl": "https://social-plugins.line.me/"
-                    },
-                    "enableSocialSharing":true
-                },
-                "br":{
-                    "facebook": {
-                        "enabled": true,
-                        "baseUrl": "https://www.facebook.com/"
-                    },
-                    "twitter": {
-                        "enabled": true,
-                        "baseUrl": "https://twitter.com/"
-                    },
-                    "line": {
-                        "enabled": true,
-                        "baseUrl": "https://social-plugins.line.me/"
-                    },
-                    "enableSocialSharing":false
-                }
-                }
-                </preference>
+	"gap": {
+		"facebook": {
+			"enabled": true,
+			"baseUrl": "https://www.facebook.com/"
+		},
+		"twitter": {
+			"enabled": true,
+			"baseUrl": "https://twitter.com/"
+		},
+		"line": {
+			"enabled": true,
+			"baseUrl": "https://social-plugins.line.me/"
+		},
+		"enableSocialSharing": true
+	},
+	"br": {
+		"facebook": {
+			"enabled": true,
+			"baseUrl": "https://www.facebook.com/"
+		},
+		"twitter": {
+			"enabled": true,
+			"baseUrl": "https://twitter.com/"
+		},
+		"line": {
+			"enabled": true,
+			"baseUrl": "https://social-plugins.line.me/"
+		},
+		"enableSocialSharing": false
+	}
+}</preference>
             <preference preference-id="profileServiceHeaders">{
                 "appName": "SFCCGapJP",
                 "apiVersion": "v3"
             }</preference>
+            <preference preference-id="recommendationConfig">{
+                "cart" : 2,
+                "noresult" : 2,
+                "searchresult" : 2
+            }</preference>
+            <preference preference-id="regionOrderObj">{
+  "gap": {
+    "region": [
+      {
+        "name": "東京",
+        "code": 1
+      },
+      {
+        "name": "関東",
+        "code": 2
+      },
+      {
+        "name": "北海道・東北",
+        "code": 3
+      },
+      {
+        "name": "中部",
+        "code": 4
+      },
+      {
+        "name": "近畿",
+        "code": 5
+      },
+      {
+        "name": "中国・四国",
+        "code": 6
+      },
+      {
+        "name": "九州・沖縄",
+        "code": 7
+      }
+    ]
+  },
+  "br": {
+    "region": [
+      {
+        "name": "東京",
+        "code": 1
+      },
+      {
+        "name": "関東",
+        "code": 2
+      },
+      {
+        "name": "中部",
+        "code": 3
+      },
+      {
+        "name": "近畿",
+        "code": 4
+      }
+    ]
+  }
+}</preference>
+            <preference preference-id="removeClientIDFromAnonymousOauthURL">false</preference>
             <preference preference-id="removeClientIDFromGuestOauthURL">false</preference>
             <preference preference-id="removeClientIDFromOauthURL">false</preference>
             <preference preference-id="returnPortalUrl">https://www.return-portal.co.jp/gapinc</preference>
             <preference preference-id="salePriceDefault">{
-                "gap": "jp-gap-sales-yen",
-                "br": "jp-br-sales-yen"
-            }</preference>
-            <preference preference-id="scriptUrlNGCC">https://ngccuat-athletaclienteling.cs125.force.com/liveagent/resource/PS_EmbeddedChat</preference>
-            <preference preference-id="sdx_schema_pricing">srchdex/c_sdx_pricing</preference>
+	"gap": "jp-gap-sales-yen",
+	"br": "jp-br-sales-yen"
+}</preference>
+            <preference preference-id="scriptUrlNGCC">https://gapinc--reltest.sandbox.my.salesforce-sites.com/liveagent/resource/PS_EmbeddedChat</preference>
             <preference preference-id="searchRefinementSortOrder">{
-                "gap": ["部門", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"],
-                "br": ["部門", "色", "価格", "ウォッシュ", "フィットキャンプ", "布地", "長さ", "袖長さ", "ネックライン", "オンラインストア限定", "SNSで見た", "持続可能性", "ユニセックス"]
+                "gap": ["性別カテゴリー", "サイズ", "カラー", "価格", "ウォッシュ", "フィット", "素材", "丈感", "袖丈", "ネックライン", "サステナブル", "ユニセックス"],
+                "br": ["性別カテゴリー", "サイズ", "カラー", "価格"]
             }</preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
             <preference preference-id="shipmentPreferences">{
-                "standardShipping": {
-                    "maxDaysToDeliver": 3,
-                    "minDaysToDeliver": 5,
-                    "inBusinessDays": true,
-                    "withinCutoff": false
-                }
-            }</preference>
-            <preference preference-id="sizeAttributeOrder">XXXL,XXS,XS,S,M,L,XL,XXL,XXXL,4,6,8,10,12,14,16,18,20,22,24,2/26,4/27,6/28,12/31,18/34,0-3 M,6-12 M,18-24 M,JP 6/EU 34,JP 8/EU 36,JP 14/EU 42</preference>
+	"standardShipping": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 5,
+		"inBusinessDays": true,
+		"withinCutoff": false
+	},
+"standardShippingBR": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 5,
+		"inBusinessDays": true,
+		"withinCutoff": false
+	}
+}</preference>
+            <preference preference-id="sizeAttributeOrder">1,2,3,4,4/5,5,6,6/7,7,8,9,10,11,12,13,14,15,16,16.5,17,18,19,20,21,22,23,24,120,1/2,000/23,00/24,0/25,2/26,3/4,4/27,5/6,6/7,6/28,8/9,9/10,10/11,12/13,12/31,14/32,16/33,18/34,9-11,10-13,12.5,13.5,22-23,24-25,18-19,16.5-17,100-110,130-140,150-160,110CM,120CM,130CM,140CM,150CM,155CM,160CM,16-18CM,19-21CM,20-21CM,21-23CM,23-25CM,52-54CM,54-56CM,0-3 M,0-6 M,3-6 M,6-9 M,6-12 M,12-18 M,12-24 M,18-24 M,0-2 YRS,2 YRS,3 YRS,4 YRS,5 YRS,2-3 YRS,4-5 YRS,2T,3T,4T,5T,JP 6/EU 34,JP 8/EU 36,JP 14/EU 42, One Size,UK 4.5,UK 5.5,000 (JP 3),2 (JP 9),4 (JP 11),28W,30W,32W,34W,36W,38W,1X,2X,3X,4X,XXS,XXS/XS,XS,XS/S,S,S/M,M,M/L,L,L/XL,XL,XL/XXL,XXL,XXXL,30A,30B,30C,30D,32A,32B,32C,32D,32DD,34A,34B,34C,34D,34DD,34DDD,36A,36B,36C,36D,36DD,36DDD,38A,38B,38C,38D,38DD,38DDD,40A,40B,40C,40D,28,29,30,31,32,33,34,35,36,37,38,39,40,42,44,46,48,50cm,60cm,65cm,70cm,80cm,90cm,95cm,100cm,105cm,110cm,120cm,130cm,140cm,150cm,155cm,160cm,170cm,</preference>
+            <preference preference-id="sizeGuideDefaultChart">{
+    "gap": "GapSizeChartDefault",
+    "br": "BrSizeChartDefault"
+}</preference>
+            <preference preference-id="status_order">{
+        "IN_STOCK": 1,
+        "ONLY_A_FEW_LEFT": 2,
+        "OUT_OF_STOCK": 3
+}</preference>
             <preference preference-id="storeDetailsUrl">https://gapnews.jp/shops/</preference>
-            <preference preference-id="storeLocatorRadius">10.0</preference>
+            <preference preference-id="storeLocatorRadius">50</preference>
+            <preference preference-id="storeType">{
+  "gap": {
+    "store_Type": "Gap Outlet"
+  },
+  "br": {
+    "store_Type": "アウトレット（ファクトリーストア）"
+  }
+}</preference>
+            <preference preference-id="store_search_enable">{
+  "gap": {
+    "enable": true
+  },
+  "br": {
+    "enable": true
+  }
+}</preference>
             <preference preference-id="tealium_account">gapinc</preference>
             <preference preference-id="tealium_cookie_sync_header">storefront:gapbr01</preference>
             <preference preference-id="tealium_cookie_sync_header_enabled">true</preference>
             <preference preference-id="tealium_cross_domain_urls">["development-sfcc.gap.co.jp", "development-sfcc.bananarepublic.gap.co.jp"]</preference>
             <preference preference-id="tealium_enabled_flag">true</preference>
             <preference preference-id="tealium_env">dev</preference>
+            <preference preference-id="tealium_partner_cookie_maxAge">7</preference>
             <preference preference-id="tealium_profile">jpgap</preference>
-            <preference preference-id="tealium_referrers">[
-                {
-                    "url":"www.google.com",
-                    "code":"GOGONS1"
+            <preference preference-id="tealium_referrers">{
+        "gap": [{
+                        "url": "google.com",
+                        "code": "GOGONS1"
                 },
                 {
-                    "url":"www.yahoo.com",
-                    "code":"GOYSNS1"
+                        "url": "yahoo.com",
+                        "code": "GOYSNS1"
+                },
+                {
+                        "url": "bing.com",
+                        "code": "GOMSNS1"
+                },
+                {
+                        "url": "google.co.jp",
+                        "code": "GOGONS1"
+                },
+                {
+                        "url": "yahoo.co.jp",
+                        "code": "GOYSNS1"
                 }
-            ]</preference>
+        ],
+        "br": [{
+                        "url": "google.com",
+                        "code": "BRGONS1"
+                },
+                {
+                        "url": "yahoo.com",
+                        "code": "BRYSNS1"
+                },
+                {
+                        "url": "bing.com",
+                        "code": "BRMSNS1"
+                },
+                {
+                        "url": "google.co.jp",
+                        "code": "BRGONS1"
+                },
+                {
+                        "url": "yahoo.co.jp",
+                        "code": "BRYSNS1"
+                }
+        ]
+}</preference>
+            <preference preference-id="tfConfiguration">{
+	"gap": {
+		"enable": true
+	},
+	"br": {
+		"enable": true
+	}
+}</preference>
+            <preference preference-id="threatMatrixOrgId">9g7u2cwt</preference>
+            <preference preference-id="trustKey">1798415</preference>
             <preference preference-id="variationAttrOrder">color,size,size2,fit</preference>
             <preference preference-id="vertexConfigs">{
                 "primaryCompanyCode": 4000,
@@ -768,51 +1411,1798 @@
                     "countryCode": "JP"
                 }
             }</preference>
-            <preference preference-id="tealium_referrers">{
-
-                "gap": [{
-                                "url": "google.com",
-                                "code": "GOGONS1"
-                        },
-                        {
-                                "url": "yahoo.com",
-                                "code": "GOYSNS1"
-                        },
-                        {
-                                "url": "bing.com",
-                                "code": "GOMSNS1"
-                        },
-                        {
-                                "url": "google.co.jp",
-                                "code": "GOGONS1"
-                        },
-                        {
-                                "url": "yahoo.co.jp",
-                                "code": "GOYSNS1"
-                        }
-                ],
-                "br": [{
-                                "url": "google.com",
-                                "code": "BRGONS1"
-                        },
-                        {
-                                "url": "yahoo.com",
-                                "code": "BRYSNS1"
-                        },
-                        {
-                                "url": "bing.com",
-                                "code": "BRMSNS1"
-                        },
-                        {
-                                "url": "google.co.jp",
-                                "code": "BRGONS1"
-                        },
-                        {
-                                "url": "yahoo.co.jp",
-                                "code": "BRYSNS1"
-                        }
-                ]
+            <preference preference-id="whitelistedHostnamesBR">development-sfcc.bananarepublic.gap.co.jp, staging-sfcc.bananarepublic.gap.co.jp, production-sfcc.bananarepublic.gap.co.jp, bananarepublic.gap.co.jp</preference>
+            <preference preference-id="whitelistedHostnamesGAP">development-sfcc.gap.co.jp, staging-sfcc.gap.co.jp, production-sfcc.gap.co.jp, bananarepublic.gap.co.jp, www.gap.co.jp, gap.co.jp</preference>
+        </development>
+        <staging>
+            <preference preference-id="CRMExternalLinkUrls">{
+	"gap": {
+		"base": "https://stg.i.gap.co.jp",
+		"integrations": "/rd/from-ec",
+		"terms": "/terms-of-members",
+		"membershipLink": "/pc/index.php?lpc=2",
+		"text": "GAP Membership"
+	},
+	"br": {
+		"base": "https://stg.myrepublic.jp",
+		"integrations": "/rd/from-ec",
+		"terms": "/terms-of-members",
+		"membershipLink": "/pc/index.php?cmd=MYP001PC",
+		"title": "My Republic | Banana Republic"
+	}
+}</preference>
+            <preference preference-id="CRMExternalLoginUrl">{
+                    "gap": {
+                        "base": "https://stg.i.gap.co.jp",
+                        "integrations": "/rd/from-ec",
+                        "terms": "/terms-of-members",
+                        "membershipLink": "/pc/index.php?lpc=2",
+                        "text": "GAP Membership"
+                    },
+                    "br": {
+                        "base": "https://stg.myrepublic.jp",
+                        "integrations": "/rd/from-ec",
+                        "terms": "/terms-of-members",
+                        "membershipLink": "/pc/index.php?cmd=MYP001PC",
+                        "title": "My Republic | Banana Republic"
+                    }
+                }</preference>
+            <preference preference-id="GoogleVerificationTag">pageTitle</preference>
+            <preference preference-id="KeywordSortingEnable">true</preference>
+            <preference preference-id="OrderTypeList">SALES</preference>
+            <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
+            <preference preference-id="PRDefaultLocale">ja_JP</preference>
+            <preference preference-id="PRID">80933</preference>
+            <preference preference-id="PRLocalesConfigs">{
+                    "gap": ["ja_JP|ShopJP|17756"],
+                    "br": ["ja_JP|ShopJP|985394"]
+                }</preference>
+            <preference preference-id="PR_Allowed_Pages">Product-Show,Search-Show,Cart-Show,PageDesigner-CommerceAssets_ProductTile,PageDesigner-CommerceAssets_ProductTile</preference>
+            <preference preference-id="PR_Online_Status">true</preference>
+            <preference preference-id="SKULimitToPurchase">{
+                "gap": {
+                    "SKULimitToPurchase":"25"
+                },
+                "br": {
+                    "SKULimitToPurchase":"25"
+                }
             }</preference>
+            <preference preference-id="SizeGuideDropDown">{
+	"gap": {
+		"divisions": [{
+			"name": "ウィメンズ",
+			"key": "ウィメンズ",
+			"category": [{
+				"name": "トップス・アウター・ワンピース",
+				"key": "トップス・アウター・ワンピース",
+				"content": "WomenTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ・スカート",
+				"key": "デニム・パンツ・スカート",
+				"content": "WomenJeans"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "WomenShoes"
+			}]
+		}, {
+			"name": "メンズ",
+			"key": "メンズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "MenTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ・ボトムス",
+				"key": "デニム・パンツ・ボトムス",
+				"content": "MenBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "MenShoes"
+			}]
+		}, {
+			"name": "マタニティ",
+			"key": "マタニティ",
+			"category": [{
+				"name": "トップス＆アウター",
+				"key": "トップス＆アウター",
+				"content": "MatTops"
+			}, {
+				"name": "ボトムス",
+				"key": "ボトムス",
+				"content": "MatBottoms"
+			}]
+		}, {
+			"name": "幼児・ベビー",
+			"key": "幼児・ベビー",
+			"category": [{
+				"name": "幼児・ベビー服",
+				"key": "幼児・ベビー服",
+				"content": "BabyApparel"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "BabyShoes"
+			}]
+		}, {
+			"name": "ボーイズ",
+			"key": "ボーイズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "BoyTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ",
+				"key": "デニム・パンツ",
+				"content": "BoyBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "BoyShoes"
+			}]
+		}, {
+			"name": "ガールズ",
+			"key": "ガールズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "GirlTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ",
+				"key": "デニム・パンツ",
+				"content": "GirlBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "GirlShoes"
+			}]
+		}, {
+			"name": "Love by Gap インナー",
+			"key": "Love",
+			"category": [{
+				"name": "ブラジャー",
+				"key": "ブラジャー",
+				"content": "Bra"
+			}, {
+				"name": "アンディ・ショーツ",
+				"key": "アンディ・ショーツ",
+				"content": "Shorts"
+			}, {
+				"name": "スイムウェア・水着",
+				"key": "スイムウェア・水着",
+				"content": "Swimwear"
+			}]
+		}]
+	},
+	"br": {
+		"divisions": [{
+			"name": "ウィメンズ",
+			"key": "ウィメンズ",
+			"category": [{
+				"name": "トップス＆セーター",
+				"key": "トップス＆セーター",
+				"content": "women's tops and sweaters"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "women's pants and jeans"
+			}, {
+				"name": "ブレザー＆アウターウェア",
+				"key": "ブレザー＆アウターウェア",
+				"content": "women's blazers and outerwear"
+			}, {
+				"name": "ドレス",
+				"key": "ドレス",
+				"content": "women's dresses"
+			}, {
+				"name": "スカート",
+				"key": "スカート",
+				"content": "women's skirts"
+			}, {
+				"name": "アクセサリー",
+				"key": "アクセサリー",
+				"content": "women's accessories"
+			}, {
+				"name": "シューズ",
+				"key": "シューズ",
+				"content": "women's shoes"
+			}]
+		}, {
+			"name": "メンズ",
+			"key": "メンズ",
+			"category": [{
+				"name": "シャツ＆セーター",
+				"key": "シャツ＆セーター",
+				"content": "MenTopsOuterwear"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "MenBottoms"
+			}, {
+				"name": "ブレザー",
+				"key": "ブレザー",
+				"content": "men's blazers"
+			}, {
+				"name": "アウターウェア",
+				"key": "アウターウェア",
+				"content": "men's outerwear"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "MenBottoms"
+			}, {
+				"name": "シューズ",
+				"key": "シューズ",
+				"content": "MenShoes"
+			}, {
+				"name": "アクセサリー",
+				"key": "アクセサリー",
+				"content": "men's accessories"
+			}]
+		}]
+	}
+}</preference>
+            <preference preference-id="Virtusize_enable">true</preference>
+            <preference preference-id="XTM_CategoryAttributes">
+                <value>ID</value>
+                <value>description</value>
+                <value>displayName</value>
+            </preference>
+            <preference preference-id="XTM_ContentAssetAttributes">
+                <value>ID</value>
+                <value>name</value>
+            </preference>
+            <preference preference-id="XTM_ContentSlotAttributes">
+                <value>configuration_id</value>
+                <value>callout_msg</value>
+                <value>slot_content.type</value>
+                <value>slot_content.body</value>
+                <value>context_id</value>
+                <value>context</value>
+            </preference>
+            <preference preference-id="XTM_LocalizableCategoryAttributes">
+                <value>description</value>
+                <value>displayName</value>
+            </preference>
+            <preference preference-id="XTM_LocalizableContentAssetAttributes">
+                <value>name</value>
+                <value>custom.body</value>
+            </preference>
+            <preference preference-id="XTM_LocalizableContentSlotAttributes">
+                <value>callout_msg</value>
+                <value>body</value>
+            </preference>
+            <preference preference-id="XTM_LocalizableProductAttributes">
+                <value>shortDescription</value>
+                <value>longDescription</value>
+                <value>name</value>
+            </preference>
+            <preference preference-id="XTM_LocalizablePromotionAttributes">
+                <value>name</value>
+                <value>calloutMsg</value>
+                <value>details</value>
+            </preference>
+            <preference preference-id="XTM_LocalizableShippingMethodAttributes">
+                <value>description</value>
+                <value>displayName</value>
+            </preference>
+            <preference preference-id="XTM_LocalizableStoresAttributes">
+                <value>storeHours</value>
+                <value>custom.store-specialty</value>
+                <value>custom.storespecialhrs</value>
+                <value>custom.storeType</value>
+            </preference>
+            <preference preference-id="XTM_ProductAttributes">
+                <value>ID</value>
+                <value>name</value>
+                <value>shortDescription</value>
+                <value>longDescription</value>
+            </preference>
+            <preference preference-id="XTM_PromotionAttributes">
+                <value>ID</value>
+                <value>name</value>
+                <value>calloutMsg</value>
+                <value>details</value>
+            </preference>
+            <preference preference-id="XTM_ShippingMethodAttributes">
+                <value>ID</value>
+                <value>displayName</value>
+                <value>description</value>
+            </preference>
+            <preference preference-id="XTM_StoresAttributes">
+                <value>ID</value>
+                <value>name</value>
+                <value>address1</value>
+                <value>city</value>
+                <value>storeHours</value>
+                <value>address2</value>
+                <value>custom.storeType</value>
+                <value>custom.store-specialty</value>
+                <value>custom.storespecialhrs</value>
+            </preference>
+            <preference preference-id="accountID">1542405</preference>
+            <preference preference-id="addSyntheticheader">true</preference>
+            <preference preference-id="agentID">718353816</preference>
+            <preference preference-id="akamaiPrefix">https://www2.assets-gap.com/</preference>
+            <preference preference-id="appDownloadDetails">{
+	"gap": {
+		"enableAppDownload": true,
+		"appDownloadReapperTime": 43200
+	},
+	"br": {
+		"enableAppDownload": false,
+		"appDownloadReapperTime": 43200
+	}
+}</preference>
+            <preference preference-id="applicableBusinessHoursForNGCCChat">{
+                    "sunday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    },
+                    "monday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    },
+                    "tuesday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    },
+                    "wednesday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    },
+                    "thursday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    },
+                    "friday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    },
+                    "saturday": {
+                        "start": "1:00:00",
+                        "end": "23:30:00"
+                    }
+                }</preference>
+            <preference preference-id="applicablePageTypesForNGCCChatInitiation">
+                <value>CustomerService-HelpPage</value>
+                <value>customerservice</value>
+                <value>cart</value>
+                <value>Cart-Show</value>
+            </preference>
+            <preference preference-id="applicationID">718353816</preference>
+            <preference preference-id="basketLifeTime">240</preference>
+            <preference preference-id="bluefin_api_config">{
+    "baseURL": "https://secure-cert.shieldconex.com",
+    "hmacKey": "NzkyYWNmNjgzNTEwZmVlYzU1NGRkNjcxOWVhOWU5MDc=",
+    "libraryURL": "https://secure-cert.shieldconex.com/js/iframe.api.v1.js",
+    "partnerID": "gap_hmac",
+    "partnerKey": "792acf683510feec554dd6719ea9e907",
+    "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
+    "templateID": "48d522d7f3b20846fe40660fecb23ffc",
+    "templateName": "SFCC_UI_HMAC",
+    "iframeStyle": {
+        "width": "100%",
+        "height": "65px",
+        "frameborder": 0
+    }
+}</preference>
+            <preference preference-id="brHostName">staging-sfcc.bananarepublic.gap.co.jp</preference>
+            <preference preference-id="brandCodeMap">{
+                "gap": "GP",
+                "br": "BR"
+            }</preference>
+            <preference preference-id="brandSpecificPreferences">{
+	"gap": {
+		"showMemberHamburgerDetails": false,
+		"customerServiceConfigs": {
+			"folderID": "customerServiceContentGap",
+			"contactID": "contact-us-section-gap"
+		},
+		"membershipLink": {
+			"url": "https://i.gap.co.jp/pc/index.php?lpc=2",
+			"text": "GAP Membership"
+		},
+		"customerServiceAssetName": "customer-service-gap",
+		"showOldPrice": true,
+		"privacyPolicyUrl": "https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+		"termsUrl": "https://www.gapinc.com/ja-jp/policy/terms-of-use",
+		"newsLink": "https://gapnews.jp/",
+		"defaultSortingRuleID": "Newest First",
+		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
+		"lowStockThreshold": 5,
+		"EnableWasPriceMarkdown": false,
+		"promoCalloutLength": 19
+	},
+	"br": {
+		"showMemberHamburgerDetails": false,
+		"customerServiceConfigs": {
+			"folderID": "customerServiceContentBr",
+			"contactID": "contact-us-section-br"
+		},
+		"membershipLink": {
+			"url": "https://myrepublic.jp/pc/index.php?cmd=MYP001PC",
+			"text": "My Republic | Banana Republic"
+		},
+		"customerServiceAssetName": "customer-service-br",
+		"showOldPrice": false,
+		"privacyPolicyUrl": "https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+		"termsUrl": "https://www.gapinc.com/ja-jp/policy/terms-of-use",
+		"defaultSortingRuleID": "Newest First",
+		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
+		"lowStockThreshold": 5,
+		"EnableWasPriceMarkdown": true,
+		"promoCalloutLength": 19
+	}
+}</preference>
+            <preference preference-id="brandSpecificTealiumPreferences">{
+	"gap": {
+		"id": "gp",
+		"businessUnitID": "24",
+		"entry_brand": "GAP_JP"
+	},
+	"br": {
+		"id": "br",
+		"businessUnitID": "25",
+		"entry_brand": "BR_JP"
+	}
+}</preference>
+            <preference preference-id="collabCategoryIds">3035579,3036260</preference>
+            <preference preference-id="contactUsConfigs">{
+    "gap": {
+        "noreply_email": "no-reply@gap.co.jp",
+        "contactus_email": "inquiry-gaptest@gap.jp"
+    },
+    "br": {
+        "noreply_email": "no-reply@bananarepublic.gap.co.jp",
+        "contactus_email": "inquiry-brtest@bananarepublic.jp"
+    }
+}</preference>
+            <preference preference-id="countryCode">JP</preference>
+            <preference preference-id="customChangeFrequencies">{
+    "category": "daily",
+    "content": "weekly",
+    "pipeline": "daily",
+    "product": "daily",
+    "folder": "weekly"
+}</preference>
+            <preference preference-id="customPriorities">{
+    "category": 1.0,
+    "content": 1.0,
+    "pipeline": 1.0,
+    "product": 1.0,
+    "folder": 1.0
+}</preference>
+            <preference preference-id="customSitemapPipelines">[
+    "Home-Show",
+    "Login-Show"
+]</preference>
+            <preference preference-id="customerNotificationsServiceAttributes">{
+    "gap": {
+        "messageType": "ORDER_CONFIRMATION_GP_TEST",
+        "channelType": "EMAIL"
+    },
+    "br": {
+        "messageType": "ORDER_CONFIRMATION_BR_TEST",
+        "channelType": "EMAIL"
+    }
+}</preference>
+            <preference preference-id="customerServiceAssetName">cs-landing</preference>
+            <preference preference-id="defaultPageSize">60</preference>
+            <preference preference-id="defaultPopularSearchTerms">{
+"gap": ["パーカー","スウェット","ディズニー", "デニム","gapロゴ"],
+"br": ["ワンピース", "シャツ", "カーディガン","ジャケット", "パンツ"]
+}</preference>
+            <preference preference-id="defaultSortingRuleID">Newest First</preference>
+            <preference preference-id="defaultVariationValues">{
+    "color": ["not applicable"],
+    "size": ["not applicable"],
+    "size2": ["not applicable"],
+    "fit": ["not applicable"]
+}</preference>
+            <preference preference-id="displayFreeShippingInfo">{
+                "gap": {
+                    "enabled": true,
+                    "showSliderImage":true
+                },
+                "br": {
+                    "enabled": true,
+                    "showSliderImage":true
+                }
+            }</preference>
+            <preference preference-id="displayFreeShippingInfoForPopup">{
+                        "gap": {
+                            "enabled": true,
+                            "showSliderImage":true
+                        },
+                        "br": {
+                            "enabled": true,
+                            "showSliderImage":true
+                        }
+                    }</preference>
+            <preference preference-id="efoConfigs">{
+                "gap": {
+                    "efoScripts": {
+                    "shipping_guest": "//app2.gorilla-efo.com/js/efo.4788_test.js",
+                    "shipping": "//app2.gorilla-efo.com/js/efo.4789_test.js",
+                    "payment_guest": "//app2.gorilla-efo.com/js/efo.4790_test.js",
+                    "payment": "//app2.gorilla-efo.com/js/efo.4791_test.js",
+                    "profile_address_add": "//app2.gorilla-efo.com/js/efo.4792_test.js",
+                    "profile_address_edit": "//app2.gorilla-efo.com/js/efo.4793_test.js",
+                    "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4794_test.js",
+                    "account_registration": "//app2.gorilla-efo.com/js/efo.4829_test.js",
+                    "account_upgrade": "//app2.gorilla-efo.com/js/efo.4830_test.js",
+                    "profile_edit": "//app2.gorilla-efo.com/js/efo.4831_test.js"
+                    }
+                },
+                "br": {
+                    "efoScripts": {
+                    "shipping_guest": "//app2.gorilla-efo.com/js/efo.4773_test.js",
+                    "shipping": "//app2.gorilla-efo.com/js/efo.4774_test.js",
+                    "payment_guest": "//app2.gorilla-efo.com/js/efo.4775_test.js",
+                    "payment": "//app2.gorilla-efo.com/js/efo.4776_test.js",
+                    "profile_address_add": "//app2.gorilla-efo.com/js/efo.4785_test.js",
+                    "profile_address_edit": "//app2.gorilla-efo.com/js/efo.4786_test.js",
+                    "profile_payment_address": "//app2.gorilla-efo.com/js/efo.4787_test.js",
+                    "account_registration": "//app2.gorilla-efo.com/js/efo.4836_test.js",
+                    "account_upgrade": "//app2.gorilla-efo.com/js/efo.4837_test.js",
+                    "profile_edit": "//app2.gorilla-efo.com/js/efo.4838_test.js"
+                    }
+                }
+            }</preference>
+            <preference preference-id="eligibleReturnLocationCode">Mail Only</preference>
+            <preference preference-id="enableBrandSwitchByHostname">true</preference>
+            <preference preference-id="enableBreadcrumbsBR">true</preference>
+            <preference preference-id="enableBreadcrumbsGAP">true</preference>
+            <preference preference-id="enableCategorySuggestion">true</preference>
+            <preference preference-id="enableDNSSConentObject">false</preference>
+            <preference preference-id="enableDynamicMarketingFlag">{
+                        "gap": {
+                            "enableDynamicMarketingFlag": true
+                        },
+                        "br": {
+                            "enableDynamicMarketingFlag": false
+                        }
+                    }</preference>
+            <preference preference-id="enableEinsteinPopularSearchTermsBR">false</preference>
+            <preference preference-id="enableEinsteinPopularSearchTermsGAP">false</preference>
+            <preference preference-id="enableNGCCChat">true</preference>
+            <preference preference-id="enableOptimizely">true</preference>
+            <preference preference-id="enablePDPStickyCTA">{
+	"gap": {
+		"enablePDPStickyCTA": true
+	},
+	"br": {
+		"enablePDPStickyCTA": true
+	}
+}</preference>
+            <preference preference-id="enablePLPCategoryMarketingBanner">true</preference>
+            <preference preference-id="enablePurchaseLimit">false</preference>
+            <preference preference-id="enableQuickBuy">true</preference>
+            <preference preference-id="enableShowoos">true</preference>
+            <preference preference-id="enableSliderForColorSwatches">true</preference>
+            <preference preference-id="enableStaticCollabMsg">{
+                "gap": {
+                    "enable": true
+                },
+                "br": {
+                    "enable": true
+                }
+            }</preference>
+            <preference preference-id="enableSwatch">{
+                        "gap": {
+                            "enableSwatch": true,
+                            "showOnPLPPage": true,
+                            "showOnSearchResultPage": true
+                            
+                        },
+                        "br": {
+                            "enableSwatch": false,
+                            "showOnPLPPage":false,
+                            "showOnSearchResultPage": false
+                            
+                        }
+                    }</preference>
+            <preference preference-id="enableThreatMatrix">false</preference>
+            <preference preference-id="enableVertexTax">true</preference>
+            <preference preference-id="enableWishlistForBR">true</preference>
+            <preference preference-id="enableWishlistForGAP">true</preference>
+            <preference preference-id="fmConfiguration">{
+	"gap": {
+		"enable": true,
+"appID": "B923A3015F4BD343AF06"
+	},
+	"br": {
+		"enable": true,
+"appID": "FFB20A4966136052DB3C"
+	}
+}</preference>
+            <preference preference-id="fullStoryScriptEnabled">false</preference>
+            <preference preference-id="fullStoryScriptSettings">{
+    "gap": {
+        "org_id": "o-1E4WM0-na1"
+    },
+    "br": {
+        "org_id": "o-1E4WM0-na1"
+    }
+}</preference>
+            <preference preference-id="gaiaxConfiguration">{
+    "gap": {
+        "enable": true,
+        "conversionScriptUrl": "https://admin.snapboard.jp/js/ec_conversions.js",
+        "scripts": [
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.2/ac23606d0deb77252921.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.2/dab03188e9443bec9312.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.2/dcbe9fe772e0669191e3.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.2/54c90efaec123c754dbe.js"
+        ]
+    }
+}</preference>
+            <preference preference-id="gapApigeeAnonymousApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
+            <preference preference-id="gapApigeeAnonymousApiSecret">Y4EOGiACM6oD9wPN</preference>
+            <preference preference-id="gapApigeeApiKey">Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</preference>
+            <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
+            <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
+            <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
+            <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
+            <preference preference-id="gapHostName">staging-sfcc.gap.co.jp</preference>
+            <preference preference-id="gapIncMarketingFlagsConfig">{
+	"gap": {
+		"2点で30％OFF 3点以上で40％OFF": {
+			"borderColor": "#0A5694",
+			"fontColor": "#0A5694"
+		},
+"2点で30%OFF 3点で40%OFF": {
+			"borderColor": "#0A5694",
+			"fontColor": "#0A5694"
+		},
+		"オンラインストア限定": {
+			"borderColor": "#2B2B2B",
+			"fontColor": ""
+		},
+              "表示価格から40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "2点以上で40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "2点で20%OFF 3点以上で30%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "キッズ・幼児・ベビーと同時購入で総額からさらに20％OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+	"オンラインストア限定 さらに20%OFF": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"オンラインストア限定 さらに10%OFF": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+	"残りわずか!": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"SNS着用アイテム": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"再入荷": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+                "新着": {
+	"borderColor": "#658ABB",
+	"fontColor": "#658ABB"
+	},
+	"プロモーション対象外": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"値下げしました！": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"表示価格より30％OFF 8/17まで": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+	"さらに値下げしました！": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+                },
+	"さらに20%オフ": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"さらに30%オフ": {
+		"borderColor": "0A5694",
+		"fontColor": "#0A5694"
+	},
+	"さらに30%OFF": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+                "１点でも30%OFF 2点以上なら40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+                 "GW SPECIALS 表示価格より40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	        },
+                "キッズ・幼児・ベビーご購入で総額からさらに20％OFF対象商品": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥990  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,290  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,490  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,690  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,990  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+              "タイムセール開催中！10/22(日)23:59まで さらに15%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "タイムセール開催中！10/22(日)23:59まで さらに15%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "2 点で20%OFF 3点以上で30％OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               }
+	},
+
+	"br": {
+		"GW Special 40% Off just for testing this feature. Given larger text": {
+			"borderColor": "#f7058e",
+			"fontColor": "#18edd4"
+		},
+		"SNS": {
+			"borderColor": "#d3f743",
+			"fontColor": "#f7058e"
+		},
+		"Online products": {
+			"borderColor": "#18edd4",
+			"fontColor": "#3118ed"
+		}
+	}
+}</preference>
+            <preference preference-id="gapStoreInventoryApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
+            <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
+            <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
+            <preference preference-id="imageConfig">{
+	"gap": {
+		"productTile": {
+			"imagesHW": {"width": 300}
+		},
+		"pdpMain": {
+			"desktop": {
+				"width": 655
+			},
+			"mobile": {
+				"width": 375
+			}
+		},
+		"pdpThumbnail": {
+			"desktop": {
+				"width": 105
+			},
+			"mobile": {
+				"width": 48
+			}
+		},
+		"minicart": {
+			"desktop": {
+				"width": 116
+			}
+		},
+		"cart": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		},
+		"summary": {
+			"desktop": {
+				"width": 80
+			}
+		},
+		"wishlist": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		}
+	},
+	"br": {
+		"productTile": {
+			"imagesHW": {"width": 500}
+		},
+		"pdpMain": {
+			"desktop": {
+				"width": 395
+			},
+			"mobile": {
+				"width": 375
+			}
+		},
+		"minicart": {
+			"desktop": {
+				"width": 116
+			}
+		},
+		"cart": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		},
+		"summary": {
+			"desktop": {
+				"width": 80
+			}
+		},
+		"wishlist": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		}
+	}
+}</preference>
+            <preference preference-id="includeAdobeFonts">{
+  "gap": "jim2xei",
+  "br": "olm5ttm"
+}</preference>
+            <preference preference-id="isCRMEnabled">{
+                "gap": true,
+                "br": true
+            }</preference>
+            <preference preference-id="isExportSyntheticOrder">false</preference>
+            <preference preference-id="licenseKey">NRBR-6a7b8a1b21aebe2edb6</preference>
+            <preference preference-id="linksPerSitemapFile">45000</preference>
+            <preference preference-id="listPriceDefault">{
+                "gap": "jp-gap-standard-yen",
+                "br": "jp-br-standard-yen"
+            }</preference>
+            <preference preference-id="logFileNames">{
+	"logfilenames": "{jobs-blade,api-blade,error-blade,service-sftp-blade,customerror-blade,service-customers-blade,service-avs-blade,service-access_token-blade,service-gaptech-address-blade,service-bluefin-blade,service-order-blade,service-gaptech-cc-auth-blade,service-gaptech-vaultid-blade,service-cc-fraud-validation-blade,service-cc_cancel_auth-blade,service-customer-notification-blade,service-gaptech_vertex-blade,service-gaptech_place_order-blade,service-customer-credentials-blade,service-get-customer-fraud-status-blade,service-gaptech-order-details-blade,service-geptech_order_history-blade}"
+}</preference>
+            <preference preference-id="mapAPI">AIzaSyC7LoiqHQHYl0DYYt9PyWU_GLy0l7CzsIU</preference>
+            <preference preference-id="maxAlternateImagesPDP">7</preference>
+            <preference preference-id="maxOrderQty">{
+                "gap": {
+                    "maxOrderQty":"5"
+                },
+                "br": {
+                    "maxOrderQty":"5"
+                }
+            }</preference>
+            <preference preference-id="newRelicEnabled">true</preference>
+            <preference preference-id="notApplicablePageTypesForOptimizely">
+                <value>Cart</value>
+                <value>Checkout</value>
+                <value>Account</value>
+                <value>Address</value>
+                <value>Order</value>
+                <value>PaymentInstruments</value>
+            </preference>
+            <preference preference-id="optimizelyScripts">{
+	"gap": {
+		"scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/gapjp.js"
+	},
+	"br": {
+		"scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/brjp.js"
+	}
+}</preference>
+            <preference preference-id="orderConfirmationNotificationsEnabled">true</preference>
+            <preference preference-id="page">pdp</preference>
+            <preference preference-id="paymentApiAttributes">{
+                "marketCode": "JP",
+                "clientApp": "ECOM",
+                "defaultCustomerFraudStatus": "B",
+                "entryType": "Web",
+                "country": "JP",
+                "pickupType": "SHIP",
+                "itemType": "Merch Products",
+                "productBrandGAP": "GP",
+                "productBrandBR": "BR",
+                "shippingMethod": "Standard Shipping",
+                "specialCareFlag": "N",
+                "ACIFraudScript": "https://ci-mpsnare.iovation.com/snare.js"
+            }</preference>
+            <preference preference-id="pixleeConfiguration">{
+	"br": {
+		"enable": false,
+		"apiKey": "Ccj9ULReyJr51ojSnaYu",
+		"homepagePixleeWidgetId": "4324215",
+		"scriptUrl": "https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js",
+		"pdpWidgetEnable": false,
+		"widgetId": "16721735",
+		"accountId": "1527"
+	}
+}</preference>
+            <preference preference-id="plpGridSize">48</preference>
+            <preference preference-id="plpRefinementSortOrder">{
+                "gap": ["性別カテゴリー", "商品カテゴリー", "サイズ", "カラー", "価格", "ウォッシュ", "フィット", "素材", "丈感", "袖丈", "ネックライン", "サステナブル", "ユニセックス"],
+                "br": ["性別カテゴリー", "商品カテゴリー", "サイズ", "カラー", "価格"]
+            }</preference>
+            <preference preference-id="prefectureOrderObj">{
+  "gap": {
+    "prefecture": [
+      {
+        "name": "23区",
+        "code": 1
+      },
+      {
+        "name": "23区外",
+        "code": 2
+      },
+      {
+        "name": "茨城県",
+        "code": 3
+      },
+      {
+        "name": "栃木県",
+        "code": 4
+      },
+      {
+        "name": "群馬県",
+        "code": 5
+      },
+      {
+        "name": "埼玉県",
+        "code": 6
+      },
+      {
+        "name": "千葉県",
+        "code": 7
+      },
+      {
+        "name": "神奈川県",
+        "code": 8
+      },
+      {
+        "name": "北海道",
+        "code": 9
+      },
+      {
+        "name": "青森県",
+        "code": 10
+      },
+      {
+        "name": "岩手県",
+        "code": 11
+      },
+      {
+        "name": "宮城県",
+        "code": 12
+      },
+      {
+        "name": "秋田県",
+        "code": 13
+      },
+      {
+        "name": "山形県",
+        "code": 14
+      },
+      {
+        "name": "福島県",
+        "code": 15
+      },
+      {
+        "name": "新潟県",
+        "code": 16
+      },
+      {
+        "name": "富山県",
+        "code": 17
+      },
+      {
+        "name": "石川県",
+        "code": 18
+      },
+      {
+        "name": "福井県",
+        "code": 19
+      },
+      {
+        "name": "山梨県",
+        "code": 20
+      },
+      {
+        "name": "長野県",
+        "code": 21
+      },
+      {
+        "name": "岐阜県",
+        "code": 22
+      },
+      {
+        "name": "静岡県",
+        "code": 23
+      },
+      {
+        "name": "愛知県",
+        "code": 24
+      },
+      {
+        "name": "三重県",
+        "code": 25
+      },
+      {
+        "name": "滋賀県",
+        "code": 26
+      },
+      {
+        "name": "京都府",
+        "code": 27
+      },
+      {
+        "name": "大阪府",
+        "code": 28
+      },
+      {
+        "name": "兵庫県",
+        "code": 29
+      },
+      {
+        "name": "奈良県",
+        "code": 30
+      },
+      {
+        "name": "和歌山県",
+        "code": 31
+      },
+      {
+        "name": "鳥取県",
+        "code": 32
+      },
+      {
+        "name": "島根県",
+        "code": 33
+      },
+      {
+        "name": "岡山県",
+        "code": 34
+      },
+      {
+        "name": "広島県",
+        "code": 35
+      },
+      {
+        "name": "山口県",
+        "code": 36
+      },
+      {
+        "name": "徳島県",
+        "code": 37
+      },
+      {
+        "name": "香川県",
+        "code": 38
+      },
+      {
+        "name": "愛媛県",
+        "code": 39
+      },
+      {
+        "name": "高知県",
+        "code": 40
+      },
+      {
+        "name": "福岡県",
+        "code": 41
+      },
+      {
+        "name": "佐賀県",
+        "code": 42
+      },
+      {
+        "name": "長崎県",
+        "code": 43
+      },
+      {
+        "name": "熊本県",
+        "code": 44
+      },
+      {
+        "name": "大分県",
+        "code": 45
+      },
+      {
+        "name": "宮崎県",
+        "code": 46
+      },
+      {
+        "name": "鹿児島県",
+        "code": 47
+      },
+      {
+        "name": "沖縄県",
+        "code": 48
+      }
+    ]
+  },
+  "br": {
+"prefecture" : [
+    {
+      "name": "23区",
+      "code": 1
+    },
+    {
+      "name": "23区外",
+      "code": 2
+    }
+  ]
+}
+}</preference>
+            <preference preference-id="productCarouselSizeForBR">{
+                "desktop": 3.1,
+                "mobile": 1.1
+            }</preference>
+            <preference preference-id="productCarouselSizeForGAP">{
+                "desktop": 5.1,
+                "mobile": 3.1
+            }</preference>
+            <preference preference-id="productSharingConfigs">{
+	"gap": {
+		"facebook": {
+			"enabled": true,
+			"baseUrl": "https://www.facebook.com/"
+		},
+		"twitter": {
+			"enabled": true,
+			"baseUrl": "https://twitter.com/"
+		},
+		"line": {
+			"enabled": true,
+			"baseUrl": "https://social-plugins.line.me/"
+		},
+		"enableSocialSharing": true
+	},
+	"br": {
+		"facebook": {
+			"enabled": true,
+			"baseUrl": "https://www.facebook.com/"
+		},
+		"twitter": {
+			"enabled": true,
+			"baseUrl": "https://twitter.com/"
+		},
+		"line": {
+			"enabled": true,
+			"baseUrl": "https://social-plugins.line.me/"
+		},
+		"enableSocialSharing": false
+	}
+}</preference>
+            <preference preference-id="product_version">1</preference>
+            <preference preference-id="profileServiceHeaders">{
+                "appName": "SFCCGapJP",
+                "apiVersion": "v3"
+            }</preference>
+            <preference preference-id="recommendationConfig">{
+                "cart" : 2,
+                "noresult" : 2,
+                "searchresult" : 2
+            }</preference>
+            <preference preference-id="regionOrderObj">{
+  "gap": {
+    "region": [
+      {
+        "name": "東京",
+        "code": 1
+      },
+      {
+        "name": "関東",
+        "code": 2
+      },
+      {
+        "name": "北海道・東北",
+        "code": 3
+      },
+      {
+        "name": "中部",
+        "code": 4
+      },
+      {
+        "name": "近畿",
+        "code": 5
+      },
+      {
+        "name": "中国・四国",
+        "code": 6
+      },
+      {
+        "name": "九州・沖縄",
+        "code": 7
+      }
+    ]
+  },
+  "br": {
+    "region": [
+      {
+        "name": "東京",
+        "code": 1
+      },
+      {
+        "name": "関東",
+        "code": 2
+      },
+      {
+        "name": "中部",
+        "code": 3
+      },
+      {
+        "name": "近畿",
+        "code": 4
+      }
+    ]
+  }
+}</preference>
+            <preference preference-id="removeClientIDFromAnonymousOauthURL">false</preference>
+            <preference preference-id="removeClientIDFromGuestOauthURL">false</preference>
+            <preference preference-id="removeClientIDFromOauthURL">false</preference>
+            <preference preference-id="returnPortalUrl">https://www.return-portal.co.jp/gapinc</preference>
+            <preference preference-id="salePriceDefault">{
+                "gap": "jp-gap-sales-yen",
+                "br": "jp-br-sales-yen"
+            }</preference>
+            <preference preference-id="scriptUrlNGCC">https://gapinc--reltest.sandbox.my.salesforce-sites.com/liveagent/resource/PS_EmbeddedChat</preference>
+            <preference preference-id="searchRefinementSortOrder">{
+                "gap": ["性別カテゴリー", "サイズ", "カラー", "価格", "ウォッシュ", "フィット", "素材", "丈感", "袖丈", "ネックライン", "サステナブル", "ユニセックス"],
+                "br": ["性別カテゴリー", "サイズ", "カラー", "価格"]
+            }</preference>
+            <preference preference-id="sessionCustomCacheTimeout">30</preference>
+            <preference preference-id="shipmentPreferences">{
+	"standardShipping": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": true
+	},
+"standardShippingBR": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": true
+	}
+}</preference>
+            <preference preference-id="sizeAttributeOrder">1,2,3,4,4/5,5,6,6/7,7,8,9,10,11,12,13,14,15,16,16.5,17,18,19,20,21,22,23,24,120,1/2,000/23,00/24,0/25,2/26,3/4,4/27,5/6,6/7,6/28,8/9,9/10,10/11,12/13,12/31,14/32,16/33,18/34,9-11,10-13,12.5,13.5,22-23,24-25,18-19,16.5-17,100-110,130-140,150-160,110CM,120CM,130CM,140CM,150CM,155CM,160CM,16-18CM,19-21CM,20-21CM,21-23CM,23-25CM,52-54CM,54-56CM,0-3 M,0-6 M,3-6 M,6-9 M,6-12 M,12-18 M,12-24 M,18-24 M,0-2 YRS,2 YRS,3 YRS,4 YRS,5 YRS,2-3 YRS,4-5 YRS,2T,3T,4T,5T,JP 6/EU 34,JP 8/EU 36,JP 14/EU 42,UK 4.5,UK 5.5,000 (JP 3),2 (JP 9),4 (JP 11),28W,30W,32W,34W,36W,38W,1X,2X,3X,4X,XXS,XXS/XS,XS,XS/S,S,S/M,M,M/L,L,L/XL,XL,XL/XXL,XXL,XXXL,One Size,30A,30B,30C,30D,32A,32B,32C,32D,32DD,34A,34B,34C,34D,34DD,34DDD,36A,36B,36C,36D,36DD,36DDD,38A,38B,38C,38D,38DD,38DDD,40A,40B,40C,40D,28,29,30,31,32,33,34,35,36,37,38,39,40,42,44,46,48,50cm,60cm,65cm,70cm,80cm,90cm,95cm,95-100cm,100cm,105cm,105-110cm,110cm,120cm,130cm,140cm,150cm,155cm,160cm,170cm,</preference>
+            <preference preference-id="sizeGuideDefaultChart">{
+    "gap": "2082",
+    "br": "35406"
+}</preference>
+            <preference preference-id="status_order">{
+        "IN_STOCK": 1,
+        "ONLY_A_FEW_LEFT": 2,
+        "OUT_OF_STOCK": 3
+}</preference>
+            <preference preference-id="storeDetailsUrl">https://gapnews.jp/shops/</preference>
+            <preference preference-id="storeLocatorRadius">50</preference>
+            <preference preference-id="storeType">{
+  "gap": {
+    "store_Type": "Gap Outlet"
+  },
+  "br": {
+    "store_Type": "アウトレット（ファクトリーストア）"
+  }
+}</preference>
+            <preference preference-id="store_name">{
+                "gap": {
+                    "store_name":"gap_japan"
+                },
+                "br": {
+                    "store_name":"banana_republic"
+                }
+ }</preference>
+            <preference preference-id="store_search_enable">{
+  "gap": {
+    "enable": true
+  },
+  "br": {
+    "enable": true
+  }
+}</preference>
+            <preference preference-id="tealium_account">gapinc</preference>
+            <preference preference-id="tealium_cookie_sync_header">storefront:gapbr01</preference>
+            <preference preference-id="tealium_cookie_sync_header_enabled">true</preference>
+            <preference preference-id="tealium_cross_domain_urls">["staging-sfcc.gap.co.jp", "staging-sfcc.bananarepublic.gap.co.jp"]</preference>
+            <preference preference-id="tealium_enabled_flag">true</preference>
+            <preference preference-id="tealium_env">dev</preference>
+            <preference preference-id="tealium_partner_cookie_maxAge">7</preference>
+            <preference preference-id="tealium_profile">jpgap</preference>
+            <preference preference-id="tealium_referrers">{
+        "gap": [{
+                        "url": "google.com",
+                        "code": "GOGONS1"
+                },
+                {
+                        "url": "yahoo.com",
+                        "code": "GOYSNS1"
+                },
+                {
+                        "url": "bing.com",
+                        "code": "GOMSNS1"
+                },
+                {
+                        "url": "google.co.jp",
+                        "code": "GOGONS1"
+                },
+                {
+                        "url": "yahoo.co.jp",
+                        "code": "GOYSNS1"
+                }
+        ],
+        "br": [{
+                        "url": "google.com",
+                        "code": "BRGONS1"
+                },
+                {
+                        "url": "yahoo.com",
+                        "code": "BRYSNS1"
+                },
+                {
+                        "url": "bing.com",
+                        "code": "BRMSNS1"
+                },
+                {
+                        "url": "google.co.jp",
+                        "code": "BRGONS1"
+                },
+                {
+                        "url": "yahoo.co.jp",
+                        "code": "BRYSNS1"
+                }
+        ]
+}</preference>
+            <preference preference-id="tfConfiguration">{
+                "gap": {
+                    "enable": false,
+                    "instanceGroup": "staging"
+                },
+                "br": {
+                    "enable": false,
+                    "instanceGroup": "staging"
+                }
+          }</preference>
+            <preference preference-id="threatMatrixOrgId">9g7u2cwt</preference>
+            <preference preference-id="trustKey">1798415</preference>
+            <preference preference-id="user_agent_name">Gid_synthetic</preference>
+            <preference preference-id="user_agent_value">Gid_Synthetic</preference>
+            <preference preference-id="variationAttrOrder">color,size,size2,fit</preference>
+            <preference preference-id="vertexConfigs">{
+                "primaryCompanyCode": 4000,
+                "secondaryCompanyCode": 505,
+                "originAddress": {
+                    "addressLine1": "\u5948\u826f\u770c",
+                    "addressLine2": "",
+                    "addressLine3": "",
+                    "cityName": "\u306a\u3089\u3057",
+                    "stateProvinceCode": "10",
+                    "postalCode": "630-8255",
+                    "countryCode": "JP"
+                }
+            }</preference>
+            <preference preference-id="virtusize_enable">true</preference>
+            <preference preference-id="whitelistedHostnamesBR">development-sfcc.bananarepublic.gap.co.jp, staging-sfcc.bananarepublic.gap.co.jp, production-sfcc.bananarepublic.gap.co.jp, bananarepublic.gap.co.jp</preference>
+            <preference preference-id="whitelistedHostnamesGAP">development-sfcc.gap.co.jp, staging-sfcc.gap.co.jp, production-sfcc.gap.co.jp, bananarepublic.gap.co.jp, www.gap.co.jp, gap.co.jp</preference>
+            <preference preference-id="xtmAttributeMapping">{
+	"Product": {
+		"longDescription": "long_description",
+		"shortDescription": "short_description",
+		"name": "name"
+	},
+	"Category": {
+		"displayName": "name",
+		"pageDescription": "page_description",
+		"pageTitle": "page_title"
+	},
+	"Promotion": {
+		"name": "name"
+	},
+	"ShippingMethod": {
+		"displayName": "display-name"
+	}
+	,
+	"Stores": {	
+               "storeHours": "store_hours"
+	}
+}</preference>
+            <preference preference-id="xtmAuthPassword">yTO42ML5nieZvyIIRj7yTQVVI79hsMa8XLO/Nd/Ymak34/bVIZFit2IvK9zS3zec</preference>
+            <preference preference-id="xtmClientId">Gap</preference>
+            <preference preference-id="xtmCustomerIDs">
+                <value>24927290|Gap Online</value>
+                <value>41364031|BR Online</value>
+            </preference>
+            <preference preference-id="xtmIntegrationKey">8598aaa887ea4475bac820daf3c7aa2e</preference>
+            <preference preference-id="xtmMarkupAttributes">
+                <value>short_description</value>
+                <value>long_description</value>
+                <value>c_body</value>
+                <value>body</value>
+                <value>callout_msg</value>
+                <value>store_hours</value>
+                <value>custom.storespecialhrs</value>
+            </preference>
+            <preference preference-id="xtmSourceLanguage">
+                <value>default</value>
+            </preference>
+            <preference preference-id="xtmUserId">64608328</preference>
+        </staging>
+        <production>
+            <preference preference-id="CRMExternalLinkUrls">{
+	"gap": {
+		"base": "https://i.gap.co.jp",
+		"integrations": "/rd/from-ec",
+		"terms": "/terms-of-members",
+		"membershipLink": "/pc/index.php?lpc=2",
+		"text": "GAP Membership"
+	},
+	"br": {
+		"base": "https://myrepublic.jp",
+		"integrations": "/rd/from-ec",
+		"terms": "/terms-of-members",
+		"membershipLink": "/pc/index.php?cmd=MYP001PC",
+		"title": "My Republic | Banana Republic"
+	}
+}</preference>
+            <preference preference-id="GoogleVerificationTag">pageTitle</preference>
+            <preference preference-id="KeywordSortingEnable">true</preference>
+            <preference preference-id="OrderTypeList">SALES</preference>
+            <preference preference-id="PRApiKey">69b01e4f-17ce-4410-9344-47cd60ed793e</preference>
+            <preference preference-id="PRDefaultLocale">ja_JP</preference>
+            <preference preference-id="PRID">1581891691</preference>
+            <preference preference-id="PRLocalesConfigs">{
+                    "gap": ["ja_JP|ShopJP|596294165"],
+                    "br": ["ja_JP|ShopJP|443345700"]
+                }</preference>
+            <preference preference-id="PR_Allowed_Pages">Product-Show,Search-Show,Cart-Show</preference>
+            <preference preference-id="PR_Online_Status">true</preference>
+            <preference preference-id="SizeGuideDropDown">{
+	"gap": {
+		"divisions": [{
+			"name": "ウィメンズ",
+			"key": "ウィメンズ",
+			"category": [{
+				"name": "トップス・アウター・ワンピース",
+				"key": "トップス・アウター・ワンピース",
+				"content": "WomenTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ・スカート",
+				"key": "デニム・パンツ・スカート",
+				"content": "WomenJeans"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "WomenShoes"
+			}]
+		}, {
+			"name": "メンズ",
+			"key": "メンズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "MenTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ・ボトムス",
+				"key": "デニム・パンツ・ボトムス",
+				"content": "MenBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "MenShoes"
+			}]
+		}, {
+			"name": "マタニティ",
+			"key": "マタニティ",
+			"category": [{
+				"name": "トップス＆アウター",
+				"key": "トップス＆アウター",
+				"content": "MatTops"
+			}, {
+				"name": "ボトムス",
+				"key": "ボトムス",
+				"content": "MatBottoms"
+			}]
+		}, {
+			"name": "幼児・ベビー",
+			"key": "幼児・ベビー",
+			"category": [{
+				"name": "幼児・ベビー服",
+				"key": "幼児・ベビー服",
+				"content": "BabyApparel"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "BabyShoes"
+			}]
+		}, {
+			"name": "ボーイズ",
+			"key": "ボーイズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "BoyTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ",
+				"key": "デニム・パンツ",
+				"content": "BoyBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "BoyShoes"
+			}]
+		}, {
+			"name": "ガールズ",
+			"key": "ガールズ",
+			"category": [{
+				"name": "トップス・アウター",
+				"key": "トップス・アウター",
+				"content": "GirlTopsOuterwear"
+			}, {
+				"name": "デニム・パンツ",
+				"key": "デニム・パンツ",
+				"content": "GirlBottoms"
+			}, {
+				"name": "靴・小物",
+				"key": "靴・小物",
+				"content": "GirlShoes"
+			}]
+		}, {
+			"name": "Love by Gap インナー",
+			"key": "Love",
+			"category": [{
+				"name": "ブラジャー",
+				"key": "ブラジャー",
+				"content": "Bra"
+			}, {
+				"name": "アンディ・ショーツ",
+				"key": "アンディ・ショーツ",
+				"content": "Shorts"
+			}, {
+				"name": "スイムウェア・水着",
+				"key": "スイムウェア・水着",
+				"content": "Swimwear"
+			}]
+		}]
+	},
+	"br": {
+		"divisions": [{
+			"name": "ウィメンズ",
+			"key": "ウィメンズ",
+			"category": [{
+				"name": "トップス＆セーター",
+				"key": "トップス＆セーター",
+				"content": "women's tops and sweaters"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "women's pants and jeans"
+			}, {
+				"name": "ブレザー＆アウターウェア",
+				"key": "ブレザー＆アウターウェア",
+				"content": "women's blazers and outerwear"
+			}, {
+				"name": "ドレス",
+				"key": "ドレス",
+				"content": "women's dresses"
+			}, {
+				"name": "スカート",
+				"key": "スカート",
+				"content": "women's skirts"
+			}, {
+				"name": "アクセサリー",
+				"key": " アクセサリー",
+				"content": "women's accessories"
+			}, {
+				"name": "シューズ",
+				"key": "シューズ",
+				"content": "women's shoes"
+			}]
+		}, {
+			"name": "メンズ",
+			"key": "メンズ",
+			"category": [{
+				"name": "シャツ＆セーター",
+				"key": "シャツ＆セーター",
+				"content": "MenTopsOuterwear"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "MenBottoms"
+			}, {
+				"name": "ブレザー",
+				"key": "ブレザー",
+				"content": "men's blazers"
+			}, {
+				"name": "アウターウェア",
+				"key": "アウターウェア",
+				"content": "men's outerwear"
+			}, {
+				"name": "パンツ＆デニム",
+				"key": "パンツ＆デニム",
+				"content": "MenBottoms"
+			}, {
+				"name": "シューズ",
+				"key": "シューズ",
+				"content": "MenShoes"
+			}, {
+				"name": "アクセサリー",
+				"key": "アクセサリー",
+				"content": "men's accessories"
+			}]
+		}]
+	}
+}</preference>
+            <preference preference-id="accountID">1334766</preference>
+            <preference preference-id="addSyntheticheader">true</preference>
+            <preference preference-id="agentID">718355644</preference>
+            <preference preference-id="akamaiPrefix">https://www2.assets-gap.com/</preference>
+            <preference preference-id="appDownloadDetails">{
+	"gap": {
+		"enableAppDownload": true,
+		"appDownloadReapperTime": 43200
+	},
+	"br": {
+		"enableAppDownload": false,
+		"appDownloadReapperTime": 43200
+	}
+}</preference>
+            <preference preference-id="applicableBusinessHoursForNGCCChat">{
+                    "sunday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "monday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "tuesday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "wednesday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "thursday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "friday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    },
+                    "saturday": {
+                        "start": "9:00:00",
+                        "end": "18:30:00"
+                    }
+                }</preference>
+            <preference preference-id="applicablePageTypesForNGCCChatInitiation">
+                <value>CustomerService-HelpPage</value>
+                <value>customerservice</value>
+            </preference>
+            <preference preference-id="applicationID">718355644</preference>
+            <preference preference-id="bluefin_api_config">{
+    "baseURL": "https://secure.shieldconex.com",
+    "hmacKey": "MDUyN2U3OTJmYWI0NjRjOTRlOTk5OThhNDZkY2M3MGE=",
+    "libraryURL": "https://secure.shieldconex.com/js/iframe.api.v1.js",
+    "partnerID": "GAP",
+    "partnerKey": "0527e792fab464c94e99998a46dcc70a",
+    "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
+    "templateID": "e297f0c087573bd2d01d1e33cc70e812",
+    "templateName": "SFCC_UI_Prod",
+    "iframeStyle": {
+        "width": "100%",
+        "height": "65px",
+        "frameborder": 0
+    }
+}</preference>
+            <preference preference-id="brHostName">bananarepublic.gap.co.jp</preference>
+            <preference preference-id="brandCodeMap">{
+                "gap": "GP",
+                "br": "BR"
+            }</preference>
+            <preference preference-id="brandSpecificPreferences">{
+	"gap": {
+		"showMemberHamburgerDetails": false,
+		"customerServiceConfigs": {
+			"folderID": "customerServiceContentGap",
+			"contactID": "contact-us-section-gap"
+		},
+		"membershipLink": {
+			"url": "https://i.gap.co.jp/pc/index.php?lpc=2",
+			"text": "GAP Membership"
+		},
+		"customerServiceAssetName": "customer-service-gap",
+		"showOldPrice": true,
+		"privacyPolicyUrl": "https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+		"termsUrl": "https://www.gapinc.com/ja-jp/policy/terms-of-use",
+		"newsLink": "https://gapnews.jp/",
+		"defaultSortingRuleID": "Newest First",
+		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
+		"lowStockThreshold": 5,
+		"EnableWasPriceMarkdown": false,
+		"promoCalloutLength": 19
+	},
+	"br": {
+		"showMemberHamburgerDetails": false,
+		"customerServiceConfigs": {
+			"folderID": "customerServiceContentBr",
+			"contactID": "contact-us-section-br"
+		},
+		"membershipLink": {
+			"url": "https://myrepublic.jp/pc/index.php?cmd=MYP001PC",
+			"text": "My Republic | Banana Republic"
+		},
+		"customerServiceAssetName": "customer-service-br",
+		"showOldPrice": false,
+		"privacyPolicyUrl": "https://www.gapinc.com/ja-jp/consumer-privacy-policy",
+		"termsUrl": "https://www.gapinc.com/ja-jp/policy/terms-of-use",
+		"defaultSortingRuleID": "Newest First",
+		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
+		"lowStockThreshold": 5,
+		"EnableWasPriceMarkdown": true,
+		"promoCalloutLength": 19
+	}
+}</preference>
+            <preference preference-id="brandSpecificTealiumPreferences">{
+	"gap": {
+		"id": "gp",
+		"businessUnitID": "24",
+		"entry_brand": "GAP_JP"
+	},
+	"br": {
+		"id": "br",
+		"businessUnitID": "25",
+		"entry_brand": "BR_JP"
+	}
+}</preference>
+            <preference preference-id="collabCategoryIds">3035579,3036260</preference>
+            <preference preference-id="contactUsConfigs">{
+    "gap": {
+        "noreply_email": "no-reply@gap.co.jp",
+        "contactus_email": "inquiry-gap@gap.jp"
+    },
+    "br": {
+        "noreply_email": "no-reply@bananarepublic.gap.co.jp",
+        "contactus_email": "inquiry-br@bananarepublic.jp"
+    }
+}</preference>
+            <preference preference-id="countryCode">JP</preference>
             <preference preference-id="customChangeFrequencies">{
                 "category": "daily",
                 "content": "weekly",
@@ -831,16 +3221,29 @@
                 "Home-Show",
                 "Login-Show"
             ]</preference>
-            <preference preference-id="linksPerSitemapFile">50000</preference>
-            <preference preference-id="fullStoryScriptSettings">{
-                "gap": {
-                    "org_id": "o-1E4WM0-na1"
-                },
-                "br": {
-                    "org_id": "o-1E4WM0-na1"
-                }
-            }</preference>
-            <preference preference-id="fullStoryScriptEnabled">false</preference>
+            <preference preference-id="customerNotificationsServiceAttributes">{
+    "gap": {
+        "messageType": "ORDER_CONFIRMATION_JP_GP_V8a",
+        "channelType": "EMAIL"
+    },
+    "br": {
+        "messageType": "ORDER_CONFIRMATION_JP_BR_V8a",
+        "channelType": "EMAIL"
+    }
+}</preference>
+            <preference preference-id="customerServiceAssetName">cs-landing</preference>
+            <preference preference-id="defaultPageSize">60</preference>
+            <preference preference-id="defaultPopularSearchTerms">{
+"gap": ["パーカー","スウェット","ディズニー", "デニム","gapロゴ"],
+"br": ["ワンピース", "シャツ", "カーディガン","ジャケット", "パンツ"]
+}</preference>
+            <preference preference-id="defaultSortingRuleID">Newest First</preference>
+            <preference preference-id="defaultVariationValues">{
+    "color": ["not applicable"],
+    "size": ["not applicable"],
+    "size2": ["not applicable"],
+    "fit": ["not applicable"]
+}</preference>
             <preference preference-id="displayFreeShippingInfo">{
                 "gap": {
                     "enabled": true,
@@ -851,45 +3254,896 @@
                     "showSliderImage":true
                 }
             }</preference>
-            <preference preference-id="OrderTypeList">SALES,RETURN</preference>
-            <preference preference-id="eligibleReturnLocationCode">Online</preference>
-            <preference preference-id="defaultSortingRuleID">best-matches</preference>
-            <preference preference-id="bluefin_api_config">
-            {
-                "baseURL": "https://secure-cert.shieldconex.com",
-                "hmacKey": "NzkyYWNmNjgzNTEwZmVlYzU1NGRkNjcxOWVhOWU5MDc=",
-                "libraryURL": "https://secure-cert.shieldconex.com/js/iframe.api.v1.js",
-                "partnerID": "gap_hmac",
-                "partnerKey": "792acf683510feec554dd6719ea9e907",
-                "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
-                "templateID": "48d522d7f3b20846fe40660fecb23ffc",
-                "templateName": "SFCC_UI_HMAC",
-                "iframeStyle": {
-                    "width": "100%",
-                    "height": "65px",
-                    "frameborder": 0
+            <preference preference-id="displayFreeShippingInfoForPopup">{
+                        "gap": {
+                            "enabled": true,
+                            "showSliderImage":true
+                        },
+                        "br": {
+                            "enabled": true,
+                            "showSliderImage":true
+                        }
+                    }</preference>
+            <preference preference-id="efoConfigs">{
+	"gap": {
+		"efoScripts": {
+			"shipping_guest": "//app2.gorilla-efo.com/js/efo.4788.js",
+			"shipping": "//app2.gorilla-efo.com/js/efo.4789.js",
+			"payment_guest": "//app2.gorilla-efo.com/js/efo.4790.js",
+			"payment": "//app2.gorilla-efo.com/js/efo.4791.js",
+			"profile_address_add": "//app2.gorilla-efo.com/js/efo.4792.js",
+			"profile_address_edit": "//app2.gorilla-efo.com/js/efo.4793.js",
+			"profile_payment_address": "//app2.gorilla-efo.com/js/efo.4794.js",
+			"account_registration": "//app2.gorilla-efo.com/js/efo.4829.js",
+			"account_upgrade": "//app2.gorilla-efo.com/js/efo.4830.js",
+			"profile_edit": "//app2.gorilla-efo.com/js/efo.4831.js"
+		}
+	},
+	"br": {
+		"efoScripts": {
+			"shipping_guest": "//app2.gorilla-efo.com/js/efo.4773.js",
+			"shipping": "//app2.gorilla-efo.com/js/efo.4774.js",
+			"payment_guest": "//app2.gorilla-efo.com/js/efo.4775.js",
+			"payment": "//app2.gorilla-efo.com/js/efo.4776.js",
+			"profile_address_add": "//app2.gorilla-efo.com/js/efo.4785.js",
+			"profile_address_edit": "//app2.gorilla-efo.com/js/efo.4786.js",
+			"profile_payment_address": "//app2.gorilla-efo.com/js/efo.4787.js",
+			"account_registration": "//app2.gorilla-efo.com/js/efo.4836.js",
+			"account_upgrade": "//app2.gorilla-efo.com/js/efo.4837.js",
+			"profile_edit": "//app2.gorilla-efo.com/js/efo.4838.js"
+		}
+	}
+}</preference>
+            <preference preference-id="eligibleReturnLocationCode">Mail Only</preference>
+            <preference preference-id="enableBrandSwitchByHostname">true</preference>
+            <preference preference-id="enableBreadcrumbsBR">true</preference>
+            <preference preference-id="enableBreadcrumbsGAP">true</preference>
+            <preference preference-id="enableDNSSConentObject">false</preference>
+            <preference preference-id="enableDynamicMarketingFlag">{
+                        "gap": {
+                            "enableDynamicMarketingFlag": true
+                        },
+                        "br": {
+                            "enableDynamicMarketingFlag": false
+                        }
+                    }</preference>
+            <preference preference-id="enableNGCCChat">true</preference>
+            <preference preference-id="enableOptimizely">true</preference>
+            <preference preference-id="enablePDPStickyCTA">{
+	"gap": {
+		"enablePDPStickyCTA": true
+	},
+	"br": {
+		"enablePDPStickyCTA": true
+	}
+}</preference>
+            <preference preference-id="enablePLPCategoryMarketingBanner">true</preference>
+            <preference preference-id="enablePurchaseLimit">false</preference>
+            <preference preference-id="enableQuickBuy">true</preference>
+            <preference preference-id="enableShowoos">true</preference>
+            <preference preference-id="enableSliderForColorSwatches">false</preference>
+            <preference preference-id="enableStaticCollabMsg">{
+                "gap": {
+                    "enable": true
+                },
+                "br": {
+                    "enable": true
                 }
+            }</preference>
+            <preference preference-id="enableSwatch">{
+                        "gap": {
+                            "enableSwatch": true,
+                            "showOnPLPPage": true,
+                            "showOnSearchResultPage": true
+                        },
+                        "br": {
+                            "enableSwatch": false,
+                            "showOnPLPPage":false,
+                            "showOnSearchResultPage": false
+                        }
+                    }</preference>
+            <preference preference-id="enableThreatMatrix">false</preference>
+            <preference preference-id="enableVertexTax">true</preference>
+            <preference preference-id="enableWishlistForBR">true</preference>
+            <preference preference-id="enableWishlistForGAP">true</preference>
+            <preference preference-id="fmConfiguration">{
+	"gap": {
+		"enable": true,
+"appID": "B923A3015F4BD343AF06"
+	},
+	"br": {
+		"enable": true,
+"appID": "FFB20A4966136052DB3C"
+	}
+}</preference>
+            <preference preference-id="fullStoryScriptEnabled">false</preference>
+            <preference preference-id="fullStoryScriptSettings">{
+    "gap": {
+        "org_id": "o-1E4VZR-na1"
+    },
+    "br": {
+        "org_id": "o-1E4VZR-na1"
+    }
+}</preference>
+            <preference preference-id="gaiaxConfiguration">{
+    "gap": {
+        "enable": true,
+        "conversionScriptUrl": "https://admin.snapboard.jp/js/ec_conversions.js",
+        "scripts": [
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.1/4b991ab6cd04454dc31a.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.1/7573a2bcf7c8fbe4c2db.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.1/3bb108eccd1863389f04.js",
+            "https://d9h11wq8gr0oq.cloudfront.net/v3.1/bda439a919075a1d74aa.js"
+        ]
+    }
+}</preference>
+            <preference preference-id="gapApigeeAnonymousApiKey">dH4aGv81O1mtQf8YAoUqu4h0cfJGnxSp</preference>
+            <preference preference-id="gapApigeeAnonymousApiSecret">EV6poxemmGCG7Mr6</preference>
+            <preference preference-id="gapApigeeApiKey">7JkktL8mTJWKjqzcTC0ScDt87OMzigFl</preference>
+            <preference preference-id="gapApigeeApiSecret">F0Xj7Jtg7BK409hV</preference>
+            <preference preference-id="gapApigeeGuestApiKey">jBgQgY2aGVVzKbuIi1FMiPs1x0No6VE7</preference>
+            <preference preference-id="gapApigeeGuestApiSecret">2f244oxi7WJSK4vf</preference>
+            <preference preference-id="gapCrmApiKey">Rqm2vpUEE8gXh6ry2eNE</preference>
+            <preference preference-id="gapHostName">www.gap.co.jp</preference>
+            <preference preference-id="gapIncMarketingFlagsConfig">{
+	"gap": {
+		"2点で30％OFF 3点以上で40％OFF": {
+			"borderColor": "#0A5694",
+			"fontColor": "#0A5694"
+		},
+"2点で30%OFF 3点で40%OFF": {
+			"borderColor": "#0A5694",
+			"fontColor": "#0A5694"
+		},
+		"オンラインストア限定": {
+			"borderColor": "#2B2B2B",
+			"fontColor": ""
+		},
+              "表示価格から40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "2点以上で40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "2点で20%OFF 3点以上で30%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+              "キッズ・幼児・ベビーと同時購入で総額からさらに20％OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	},
+	"オンラインストア限定 さらに20%OFF": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"オンラインストア限定 さらに10%OFF": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+	"残りわずか!": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"SNS着用アイテム": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"再入荷": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+                "新着": {
+	"borderColor": "#658ABB",
+	"fontColor": "#658ABB"
+	},
+	"プロモーション対象外": {
+		"borderColor": "#2B2B2B",
+		"fontColor": ""
+	},
+	"値下げしました！": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"表示価格より30％OFF 8/17まで": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+	"さらに値下げしました！": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+                },
+	"さらに20%オフ": {
+		"borderColor": "#E83827",
+		"fontColor": "#E83827"
+	},
+	"さらに30%オフ": {
+		"borderColor": "0A5694",
+		"fontColor": "#0A5694"
+	},
+	"さらに30%OFF": {
+		"borderColor": "#0A5694",
+		"fontColor": "#0A5694"
+	},
+                "１点でも30%OFF 2点以上なら40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+                 "GW SPECIALS 表示価格より40%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+	        },
+                "キッズ・幼児・ベビーご購入で総額からさらに20％OFF対象商品": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥990  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,290  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,490  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,690  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "￥1,990  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+              "￥2,490  5/7まで40% OFF適用後": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "Thanks, Mom! 母の日スペシャル ウィメンズアイテム さらに20%OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               },
+               "2 点で20%OFF 3点以上で30％OFF": {
+	"borderColor": "#0A5694",
+	"fontColor": "#0A5694"
+               }
+	},
+
+	"br": {
+		"GW Special 40% Off just for testing this feature. Given larger text": {
+			"borderColor": "#f7058e",
+			"fontColor": "#18edd4"
+		},
+		"SNS": {
+			"borderColor": "#d3f743",
+			"fontColor": "#f7058e"
+		},
+		"Online products": {
+			"borderColor": "#18edd4",
+			"fontColor": "#3118ed"
+		}
+	}
+}</preference>
+            <preference preference-id="gapStoreInventoryApiKey">dH4aGv81O1mtQf8YAoUqu4h0cfJGnxSp</preference>
+            <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
+            <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
+            <preference preference-id="imageConfig">{
+	"gap": {
+		"productTile": {
+			"imagesHW": {
+				"width": 300
+			}
+		},
+		"pdpMain": {
+			"desktop": {
+				"width": 655
+			},
+			"mobile": {
+				"width": 375
+			}
+		},
+		"pdpThumbnail": {
+			"desktop": {
+				"width": 105
+			},
+			"mobile": {
+				"width": 48
+			}
+		},
+		"minicart": {
+			"desktop": {
+				"width": 116
+			}
+		},
+		"cart": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		},
+		"summary": {
+			"desktop": {
+				"width": 80
+			}
+		},
+		"wishlist": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		}
+	},
+	"br": {
+		"productTile": {
+			"imagesHW": {
+				"width": 500
+			}
+		},
+		"pdpMain": {
+			"desktop": {
+				"width": 395
+			},
+			"mobile": {
+				"width": 375
+			}
+		},
+		"minicart": {
+			"desktop": {
+				"width": 116
+			}
+		},
+		"cart": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		},
+		"summary": {
+			"desktop": {
+				"width": 80
+			}
+		},
+		"wishlist": {
+			"desktop": {
+				"width": 150
+			},
+			"mobile": {
+				"width": 116
+			}
+		}
+	}
+}</preference>
+            <preference preference-id="includeAdobeFonts">{
+  "gap": "jim2xei",
+  "br": "olm5ttm"
+}</preference>
+            <preference preference-id="isCRMEnabled">{
+	"gap": true,
+	"br": true
+}</preference>
+            <preference preference-id="isExportSyntheticOrder">false</preference>
+            <preference preference-id="licenseKey">NRBR-4c469572768eeedb787</preference>
+            <preference preference-id="linksPerSitemapFile">45000</preference>
+            <preference preference-id="listPriceDefault">{
+                "gap": "jp-gap-standard-yen",
+                "br": "jp-br-standard-yen"
+            }</preference>
+            <preference preference-id="mapAPI">AIzaSyBM6j4-KZAWosh3YNDhtSEaljyaAnHg1F8</preference>
+            <preference preference-id="maxOrderQty">{
+                "gap": {
+                    "maxOrderQty":"5"
+                },
+                "br": {
+                    "maxOrderQty":"5"
+                }
+            }</preference>
+            <preference preference-id="newRelicEnabled">true</preference>
+            <preference preference-id="notApplicablePageTypesForOptimizely">
+                <value>Cart</value>
+                <value>Checkout</value>
+                <value>Account</value>
+                <value>Address</value>
+                <value>Order</value>
+                <value>PaymentInstruments</value>
+            </preference>
+            <preference preference-id="optimizelyScripts">{
+	"gap": {
+		"scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/gapjp.js"
+	},
+	"br": {
+		"scriptUrl": "https://cdn.optimizely.com/public/6529002483/s/brjp.js"
+	}
+}</preference>
+            <preference preference-id="orderConfirmationNotificationsEnabled">true</preference>
+            <preference preference-id="paymentApiAttributes">{
+                "marketCode": "JP",
+                "clientApp": "ECOM",
+                "defaultCustomerFraudStatus": "B",
+                "entryType": "Web",
+                "country": "JP",
+                "pickupType": "SHIP",
+                "itemType": "Merch Products",
+                "productBrandGAP": "GP",
+                "productBrandBR": "BR",
+                "shippingMethod": "Standard Shipping",
+                "specialCareFlag": "N",
+                "ACIFraudScript": "https://mpsnare.iesnare.com/snare.js"
+            }</preference>
+            <preference preference-id="pixleeConfiguration">{
+	"br": {
+		"enable": false,
+		"apiKey": "Ccj9ULReyJr51ojSnaYu",
+		"homepagePixleeWidgetId": "4324215",
+		"scriptUrl": "https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js",
+		"pdpWidgetEnable": false,
+		"widgetId": "16721735",
+		"accountId": "1527"
+	}
+}</preference>
+            <preference preference-id="plpGridSize">48</preference>
+            <preference preference-id="plpRefinementSortOrder">{
+                "gap": ["性別カテゴリー", "商品カテゴリー", "サイズ", "カラー", "価格", "ウォッシュ", "フィット", "素材", "丈感", "袖丈", "ネックライン", "サステナブル", "ユニセックス"],
+                "br": ["性別カテゴリー", "商品カテゴリー", "サイズ", "カラー", "価格"]
+            }</preference>
+            <preference preference-id="prefectureOrderObj">{
+  "gap": {
+    "prefecture": [
+      {
+        "name": "23区",
+        "code": 1
+      },
+      {
+        "name": "23区外",
+        "code": 2
+      },
+      {
+        "name": "茨城県",
+        "code": 3
+      },
+      {
+        "name": "栃木県",
+        "code": 4
+      },
+      {
+        "name": "群馬県",
+        "code": 5
+      },
+      {
+        "name": "埼玉県",
+        "code": 6
+      },
+      {
+        "name": "千葉県",
+        "code": 7
+      },
+      {
+        "name": "神奈川県",
+        "code": 8
+      },
+      {
+        "name": "北海道",
+        "code": 9
+      },
+      {
+        "name": "青森県",
+        "code": 10
+      },
+      {
+        "name": "岩手県",
+        "code": 11
+      },
+      {
+        "name": "宮城県",
+        "code": 12
+      },
+      {
+        "name": "秋田県",
+        "code": 13
+      },
+      {
+        "name": "山形県",
+        "code": 14
+      },
+      {
+        "name": "福島県",
+        "code": 15
+      },
+      {
+        "name": "新潟県",
+        "code": 16
+      },
+      {
+        "name": "富山県",
+        "code": 17
+      },
+      {
+        "name": "石川県",
+        "code": 18
+      },
+      {
+        "name": "福井県",
+        "code": 19
+      },
+      {
+        "name": "山梨県",
+        "code": 20
+      },
+      {
+        "name": "長野県",
+        "code": 21
+      },
+      {
+        "name": "岐阜県",
+        "code": 22
+      },
+      {
+        "name": "静岡県",
+        "code": 23
+      },
+      {
+        "name": "愛知県",
+        "code": 24
+      },
+      {
+        "name": "三重県",
+        "code": 25
+      },
+      {
+        "name": "滋賀県",
+        "code": 26
+      },
+      {
+        "name": "京都府",
+        "code": 27
+      },
+      {
+        "name": "大阪府",
+        "code": 28
+      },
+      {
+        "name": "兵庫県",
+        "code": 29
+      },
+      {
+        "name": "奈良県",
+        "code": 30
+      },
+      {
+        "name": "和歌山県",
+        "code": 31
+      },
+      {
+        "name": "鳥取県",
+        "code": 32
+      },
+      {
+        "name": "島根県",
+        "code": 33
+      },
+      {
+        "name": "岡山県",
+        "code": 34
+      },
+      {
+        "name": "広島県",
+        "code": 35
+      },
+      {
+        "name": "山口県",
+        "code": 36
+      },
+      {
+        "name": "徳島県",
+        "code": 37
+      },
+      {
+        "name": "香川県",
+        "code": 38
+      },
+      {
+        "name": "愛媛県",
+        "code": 39
+      },
+      {
+        "name": "高知県",
+        "code": 40
+      },
+      {
+        "name": "福岡県",
+        "code": 41
+      },
+      {
+        "name": "佐賀県",
+        "code": 42
+      },
+      {
+        "name": "長崎県",
+        "code": 43
+      },
+      {
+        "name": "熊本県",
+        "code": 44
+      },
+      {
+        "name": "大分県",
+        "code": 45
+      },
+      {
+        "name": "宮崎県",
+        "code": 46
+      },
+      {
+        "name": "鹿児島県",
+        "code": 47
+      },
+      {
+        "name": "沖縄県",
+        "code": 48
+      }
+    ]
+  },
+  "br": {
+"prefecture" : [
+    {
+      "name": "23区",
+      "code": 1
+    },
+    {
+      "name": "23区外",
+      "code": 2
+    }
+  ]
+}
+}</preference>
+            <preference preference-id="productCarouselSizeForBR">{
+                "desktop": 3.1,
+                "mobile": 1.1
+            }</preference>
+            <preference preference-id="productCarouselSizeForGAP">{
+                "desktop": 5.1,
+                "mobile": 3.1
+            }</preference>
+            <preference preference-id="productSharingConfigs">{
+	"gap": {
+		"facebook": {
+			"enabled": true,
+			"baseUrl": "https://www.facebook.com/"
+		},
+		"twitter": {
+			"enabled": true,
+			"baseUrl": "https://twitter.com/"
+		},
+		"line": {
+			"enabled": true,
+			"baseUrl": "https://social-plugins.line.me/"
+		},
+		"enableSocialSharing": true
+	},
+	"br": {
+		"facebook": {
+			"enabled": true,
+			"baseUrl": "https://www.facebook.com/"
+		},
+		"twitter": {
+			"enabled": true,
+			"baseUrl": "https://twitter.com/"
+		},
+		"line": {
+			"enabled": true,
+			"baseUrl": "https://social-plugins.line.me/"
+		},
+		"enableSocialSharing": false
+	}
+}</preference>
+            <preference preference-id="profileServiceHeaders">{
+                "appName": "SFCCGapJP",
+                "apiVersion": "v3"
             }</preference>
             <preference preference-id="recommendationConfig">{
                 "cart" : 2,
                 "noresult" : 2,
                 "searchresult" : 2
             }</preference>
-            <preference preference-id="maxOrderQty">{
+            <preference preference-id="regionOrderObj">{
+  "gap": {
+    "region": [
+      {
+        "name": "東京",
+        "code": 1
+      },
+      {
+        "name": "関東",
+        "code": 2
+      },
+      {
+        "name": "北海道・東北",
+        "code": 3
+      },
+      {
+        "name": "中部",
+        "code": 4
+      },
+      {
+        "name": "近畿",
+        "code": 5
+      },
+      {
+        "name": "中国・四国",
+        "code": 6
+      },
+      {
+        "name": "九州・沖縄",
+        "code": 7
+      }
+    ]
+  },
+  "br": {
+    "region": [
+      {
+        "name": "東京",
+        "code": 1
+      },
+      {
+        "name": "関東",
+        "code": 2
+      },
+      {
+        "name": "中部",
+        "code": 3
+      },
+      {
+        "name": "近畿",
+        "code": 4
+      }
+    ]
+  }
+}</preference>
+            <preference preference-id="removeClientIDFromAnonymousOauthURL">true</preference>
+            <preference preference-id="removeClientIDFromGuestOauthURL">true</preference>
+            <preference preference-id="removeClientIDFromOauthURL">true</preference>
+            <preference preference-id="returnPortalUrl">https://www.return-portal.co.jp/gapinc</preference>
+            <preference preference-id="salePriceDefault">{
+                "gap": "jp-gap-sales-yen",
+                "br": "jp-br-sales-yen"
+            }</preference>
+            <preference preference-id="scriptUrlNGCC">https://gapinc.my.salesforce-sites.com/liveagent/resource/PS_EmbeddedChat</preference>
+            <preference preference-id="searchRefinementSortOrder">{
+                "gap": ["性別カテゴリー", "サイズ", "カラー", "価格", "ウォッシュ", "フィット", "素材", "丈感", "袖丈", "ネックライン", "サステナブル", "ユニセックス"],
+                "br": ["性別カテゴリー", "サイズ", "カラー", "価格"]
+            }</preference>
+            <preference preference-id="sessionCustomCacheTimeout">30</preference>
+            <preference preference-id="shipmentPreferences">{
+	"standardShipping": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": true
+	},
+"standardShippingBR": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": true
+	}
+}</preference>
+            <preference preference-id="sizeAttributeOrder">1,2,3,4,4/5,5,6,6/7,7,8,9,10,11,12,13,14,15,16,16.5,17,18,19,20,21,22,23,24,120,1/2,000/23,00/24,0/25,2/26,3/4,4/27,5/6,6/7,6/28,8/9,9/10,10/11,12/13,12/31,14/32,16/33,18/34,9-11,10-13,12.5,13.5,22-23,24-25,18-19,16.5-17,100-110,130-140,150-160,110CM,120CM,130CM,140CM,150CM,155CM,160CM,16-18CM,19-21CM,20-21CM,21-23CM,23-25CM,52-54CM,54-56CM,0-3 M,0-6 M,3-6 M,6-9 M,6-12 M,12-18 M,12-24 M,18-24 M,0-2 YRS,2 YRS,3 YRS,4 YRS,5 YRS,2-3 YRS,4-5 YRS,2T,3T,4T,5T,JP 6/EU 34,JP 8/EU 36,JP 14/EU 42,UK 4.5,UK 5.5,000 (JP 3),2 (JP 9),4 (JP 11),28W,30W,32W,34W,36W,38W,1X,2X,3X,4X,XXS,XXS/XS,XS,XS/S,S,S/M,M,M/L,L,L/XL,XL,XL/XXL,XXL,XXXL,One Size,30A,30B,30C,30D,32A,32B,32C,32D,32DD,34A,34B,34C,34D,34DD,34DDD,36A,36B,36C,36D,36DD,36DDD,38A,38B,38C,38D,38DD,38DDD,40A,40B,40C,40D,28,29,30,31,32,33,34,35,36,37,38,39,40,42,44,46,48,50cm,60cm,65cm,70cm,80cm,90cm,95cm,95-100cm,100cm,105cm,105-110cm,110cm,120cm,130cm,140cm,150cm,155cm,160cm,170cm,</preference>
+            <preference preference-id="sizeGuideDefaultChart">{
+    "gap": "2082",
+    "br": "35406"
+}</preference>
+            <preference preference-id="status_order">{
+        "IN_STOCK": 1,
+        "ONLY_A_FEW_LEFT": 2,
+        "OUT_OF_STOCK": 3
+}</preference>
+            <preference preference-id="storeDetailsUrl">https://gapnews.jp/shops/</preference>
+            <preference preference-id="storeLocatorRadius">50</preference>
+            <preference preference-id="storeType">{
+  "gap": {
+    "store_Type": "Gap Outlet"
+  },
+  "br": {
+    "store_Type": "アウトレット（ファクトリーストア）"
+  }
+}</preference>
+            <preference preference-id="store_search_enable">{
+  "gap": {
+    "enable": true
+  },
+  "br": {
+    "enable": true
+  }
+}</preference>
+            <preference preference-id="tealium_account">gapinc</preference>
+            <preference preference-id="tealium_cookie_sync_header_enabled">false</preference>
+            <preference preference-id="tealium_cross_domain_urls">["www.gap.co.jp", "bananarepublic.gap.co.jp"]</preference>
+            <preference preference-id="tealium_enabled_flag">true</preference>
+            <preference preference-id="tealium_env">prod</preference>
+            <preference preference-id="tealium_partner_cookie_maxAge">7</preference>
+            <preference preference-id="tealium_profile">jpgap</preference>
+            <preference preference-id="tealium_referrers">{
+        "gap": [{
+                        "url": "google.com",
+                        "code": "GOGONS1"
+                },
+                {
+                        "url": "yahoo.com",
+                        "code": "GOYSNS1"
+                },
+                {
+                        "url": "bing.com",
+                        "code": "GOMSNS1"
+                },
+                {
+                        "url": "google.co.jp",
+                        "code": "GOGONS1"
+                },
+                {
+                        "url": "yahoo.co.jp",
+                        "code": "GOYSNS1"
+                }
+        ],
+        "br": [{
+                        "url": "google.com",
+                        "code": "BRGONS1"
+                },
+                {
+                        "url": "yahoo.com",
+                        "code": "BRYSNS1"
+                },
+                {
+                        "url": "bing.com",
+                        "code": "BRMSNS1"
+                },
+                {
+                        "url": "google.co.jp",
+                        "code": "BRGONS1"
+                },
+                {
+                        "url": "yahoo.co.jp",
+                        "code": "BRYSNS1"
+                }
+        ]
+}</preference>
+            <preference preference-id="tfConfiguration">{
                 "gap": {
-                    "maxOrderQty":"10"
+                    "enable": false,
+                    "instanceGroup": "prod"
                 },
                 "br": {
-                    "maxOrderQty":"5"
+                    "enable": false,
+                    "instanceGroup": "prod"
+                }
+          }</preference>
+            <preference preference-id="trustKey">1798415</preference>
+            <preference preference-id="user_agent_name">Gid_synthetic</preference>
+            <preference preference-id="user_agent_value">Gid_Synthetic</preference>
+            <preference preference-id="variationAttrOrder">color,size,size2,fit</preference>
+            <preference preference-id="vertexConfigs">{
+                "primaryCompanyCode": 4000,
+                "secondaryCompanyCode": 505,
+                "originAddress": {
+                    "addressLine1": "\u5948\u826f\u770c",
+                    "addressLine2": "",
+                    "addressLine3": "",
+                    "cityName": "\u306a\u3089\u3057",
+                    "stateProvinceCode": "10",
+                    "postalCode": "630-8255",
+                    "countryCode": "JP"
                 }
             }</preference>
-            <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
-            <preference preference-id="isCRMEnabled">{
-                "gap": true,
-                "br": true
-            }</preference>
-        </development>
-        <staging/>
-        <production/>
+            <preference preference-id="whitelistedHostnamesBR">production-sfcc.bananarepublic.gap.co.jp, bananarepublic.gap.co.jp</preference>
+            <preference preference-id="whitelistedHostnamesGAP">production-sfcc.gap.co.jp, www.gap.co.jp, gap.co.jp</preference>
+        </production>
     </custom-preferences>
 </preferences>
