@@ -1,6 +1,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
+<isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
 
 <isdecorate template="common/layout/page">
 
@@ -32,6 +33,12 @@
     <isset name="storeProductId" value="${pdict.storeProdId ? pdict.storeProdId : product.id}" scope="page" />
     <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK',pdict.params,)}" scope="page" />
     <isset name="storeInventoryPageUrlBR" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK',pdict.params)}" scope="page" />
+
+    <isif condition="${virtusizeEnable}">
+        <input type="hidden" class="virtu-size-data" value="${pdict.virtuSizeObj}">
+        <input type="hidden" class="virtu-size-prodId" value="${pdict.product.id}">
+    </isif>
+
     <isobject object="${product.raw}" view="detail">
         <isif condition="${brandHelper.isGAPBrand()}">
             <div class="container product-detail product-wrapper" data-pid="${product.id}">
@@ -92,38 +99,45 @@
                             <div class="attributes px-0">
                                 <!-- Attributes and Quantity -->
                                 <isinclude template="product/components/mainAttributes" />
-                                
+
                                 <isset name="isBundle" value="${false}" scope="page" />
                                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                                 <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                                     <div class="${attr.id}-block" data-attr="${attr.id}">
-                                        <isif condition="${product.variationAttributes && product.sizeChartId && attr.id == "size"}">
-                                            <div class="size-chart">
-                                                <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
-                                                <isinclude template="product/components/sizeChart" />
-                                            </div>
-                                        </isif>
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
-                                <!-- Product Availability -->
-                                <div class="availability-message-container">
-                                    <isinclude template="product/components/productAvailability" />
-                                </div>
-                                <div class="qty_error_msg"></div>
-                                <div class="d-flex pdp-wishlist-section">
-                                    <div class="availability-qty">
-                                        <div class="qty-message-container">
-                                            <div class="simple-quantity form-group">
-                                                <isinclude template="product/components/quantity" />
-                                            </div>
+
+                                <!-- Size Chart -->
+                                <isif condition="${product.variationAttributes && product.sizeChartId}">
+                                    <div class="size-chart">
+                                        <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
+                                        <isinclude template="product/components/sizeChart" />
+                                    </div>
+                                </isif>
+
+                                <isif condition="${virtusizeEnable}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
+                                </isif>
+
+                                <div class="availability-qty">
+                                    <div class="qty-message-container">
+                                        <div class="simple-quantity form-group">
+                                            <isinclude template="product/components/quantity" />
                                         </div>
                                     </div>
-                                    <div class="prices-add-to-cart-actions">
-                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
-                                        <isinclude template="product/components/addToCartProduct" />
-                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+
+                                    <!-- Product Availability -->
+                                    <div class="availability-message-container">
+                                        <isinclude template="product/components/productAvailability" />
                                     </div>
+                                </div>
+                                <div class="qty_error_msg"></div>
+                                <div class="prices-add-to-cart-actions">
+                                    <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                    <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
+                                    <isinclude template="product/components/addToCartProduct" />
                                 </div>
                                 <isif condition="${pdict.storeSearchEnable}">
                                     <div class="outofstockinside my-2 px-0">
@@ -262,6 +276,11 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
+
+                                <isif condition="${virtusizeEnable}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
+                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
