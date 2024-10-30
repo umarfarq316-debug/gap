@@ -372,3 +372,8 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     color: #404040;
 }
 
+.totalResultCount {
+    @include media-breakpoint-down(sm) {
+        flex-direction: column-reverse;
+    }
+}
