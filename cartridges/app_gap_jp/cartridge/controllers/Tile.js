@@ -82,8 +82,7 @@ server.replace("Show", cache.applyPromotionSensitiveCache, function (req, res, n
         showOnSearchPage : (swatchShowPage && swatchShowPage.showOnSearchResultPage) ? swatchShowPage.showOnSearchResultPage.value : "",
         showOnRecommendation : (swatchShowPage && swatchShowPage.swatchShowOnRecommendation) ? swatchShowPage.swatchShowOnRecommendation.value : "",
         showShade: (swatchShowPage && swatchShowPage.showShade) ? swatchShowPage.showShade.value : false,
-        isGAPBrand:isGAPBrand,
-        showOnSearchPopup : (swatchShowPage && swatchShowPage.showOnSearchPopup) ? swatchShowPage.showOnSearchPopup.value : "",
+        isGAPBrand:isGAPBrand
     };
 
     Object.keys(req.querystring).forEach(function (key) {
