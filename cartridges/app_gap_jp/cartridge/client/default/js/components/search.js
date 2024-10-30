@@ -194,12 +194,8 @@ function getSuggestions(scope) {
         if ($(scope).val().length == 0) {
             $(".suggestions-wrapper-static").removeClass("d-none");
         }
-    }
-    setTimeout(function () {
-        swatchesSlider();
-        checkArrowsVisibility();
-    }, 1500);
-    
+    } 
+
 }
 
 function containsForbiddenCombination(str) {
@@ -488,86 +484,3 @@ module.exports = function () {
     }
 };
 
-
-function swatchesSlider() {
-    var breakpointSize = breakpointUtil.breakpoints.lg;
-    var windowWidth = $(window).width();
-    var IsMobile = windowWidth < breakpointSize;
-    var swatchesLimit = 0;
-    if(IsMobile){
-        swatchesLimit = 3;
-    } else {
-        swatchesLimit = 4;
-    }
-    $(".suggestions-wrapper .swatches-slider").each(function(){
-        if ($(this).parents("li.suggestion-prod").hasClass("enable-slider-true")) {
-            if ($(this).children().length > swatchesLimit) {
-                 
-                    $(this).slick({
-                    dots: false,
-                    infinite: false,
-                    speed: 300,
-                    slidesToShow: 4,
-                    slidesToScroll: 4,
-                    adaptiveHeight: true,
-                    variableWidth: false, 
-                    responsive: [
-                        {
-                            breakpoint: 768,
-                            settings: {
-                                slidesToShow: 3,
-                                slidesToScroll: 3,
-                                infinite: false,
-                                dots: false,
-                            },
-                        },
-                    ],
-                    });
-                 
-              }
-        }
-    });
-}
- 
-function checkArrowsVisibility() {
-    $(".suggestions-wrapper .swatches-slider").each(function () {
-        var slider = $(this);
-        var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
-        if (arrowsVisible) {
-            slider.addClass("arrows-visible");
-        } else {
-            slider.removeClass("arrows-visible");
-        }
-    });
-}
-
-$("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-    e.preventDefault();
-    var newImage = $(this).data("prodimgsrc");
-    var newpdpurl = $(this).attr("href");
-    var pdplink = $(this).attr("href");
-    var quickViewUrl = $(this).data("quickviewurl");
-    var tileShowUrl = $(this).data("tileshowurl");
-    $(this).parents(".swatches").find("a").removeClass("selected-color");
-    $(this).closest(".product-tile").find(".image-container a .tile-image").attr("src", newImage);
-    // $(this).closest(".product-tile").find(".image-container img").attr("data-srcset", newImage);
-    $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
-    $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
-    $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
-    $(this).addClass("selected-color");
-    if ($(this).data("enabledynamicmarketingflag")) {
-        var self = this;
-        $.ajax({
-            url: tileShowUrl,
-            dataType: "json",
-            method: "GET",
-            success: function (response) {
-                updateTileData(response, self);
-            },
-            error: function () {
-            }
-        });
-    }
-});
