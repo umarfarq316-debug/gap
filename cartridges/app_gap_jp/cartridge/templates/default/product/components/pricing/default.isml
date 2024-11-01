@@ -21,7 +21,7 @@
         <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
         <isif condition="${temporaryDiscount || (markdownDiscount && pdict.EnableWasPriceMarkdown)}">
             <iscomment>to display price when is br product and the showOldprice is enabled </iscomment>
-            <isif condition="${((brandHelper.isGAPBrand() || ((pdict.isBrProduct || brand==Resource.msg("global.brand.bananarepublic", "common", null)) && (pdict.showOldPrice || pdict.EnableWasPriceMarkdown))) && empty(isLowPrice) )}">
+            <isif condition="${((brandHelper.isGAPBrand() || ((pdict.isBrProduct || brandHelper.getActiveBrandId()==Resource.msg("global.brand.bananarepublic", "common", null)) && (pdict.showOldPrice || pdict.EnableWasPriceMarkdown))) && empty(isLowPrice) )}">
                 <isset name="price" value="${finalOrigPrice.list}" scope="page" />
                 <del>
                     <span class="strike-through list">

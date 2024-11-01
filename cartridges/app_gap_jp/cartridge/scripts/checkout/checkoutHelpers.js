@@ -370,8 +370,10 @@ function getRenderedPaymentInstruments(req, accountModel) {
         var template = "checkout/billing/storedPaymentInstruments";
 
         var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
-        accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
-        accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
+        if (accountModel) {
+            accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
+            accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
+        }       
 
         context = { customer: accountModel };
 
