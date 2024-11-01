@@ -55,3 +55,13 @@
         }
     }
 }
+
+.breadcrumbs.gapheadertop {
+    .separator.d-inline-block:last-of-type {
+        display: none !important;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
