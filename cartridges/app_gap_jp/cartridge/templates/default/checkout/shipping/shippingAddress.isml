@@ -105,7 +105,7 @@
                 data-value-error="${Resource.msg('address.state.missing', 'forms', null)}"
             >
                 <isloop items=${addressFields.states.stateCode.options} var="state">
-                    <option id="${state.id}" value="${state.htmlValue}" ${state.id===shippingAddress.stateCode ? 'selected' : ''}>
+                    <option id="${state.id}" value="${state.htmlValue}" ${state.htmlValue===shippingAddress.stateCode ? 'selected' : ''}>
                         <isprint value="${state.label}" />
                     </option>
                 </isloop>

@@ -6508,11 +6508,12 @@
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false, 
                         },
                         "br": {
                             "enableSwatch": true,
                             "showOnPLPPage": true,
-                            "showOnSearchResultPage": true,
+                            "showOnSearchResultPage": true
                         }
                     }
                 </default-value>

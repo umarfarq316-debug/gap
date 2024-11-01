@@ -194,7 +194,8 @@ function getSuggestions(scope) {
         if ($(scope).val().length == 0) {
             $(".suggestions-wrapper-static").removeClass("d-none");
         }
-    }
+    } 
+
 }
 
 function containsForbiddenCombination(str) {
@@ -482,3 +483,4 @@ module.exports = function () {
         $(".br-plp-search-icon").hide(); $(".search-show-long").show();
     }
 };
+
