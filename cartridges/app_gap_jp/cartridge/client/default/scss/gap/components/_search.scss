@@ -57,7 +57,7 @@
 }
 
 .applied-filters {
-    padding: 8px 20px 12px 20px;
+    padding: 16px 20px;
 
     @include media-breakpoint-up(lg) {
         padding: 5px 0;
@@ -82,7 +82,8 @@
     }
 
     .selected-refinement {
-        background-color: rgba(255, 255, 255, 0.6);
+        background-color:  #E6E9Ef;
+        color: #2b2b2b;
     }
 
     &::-webkit-scrollbar {
@@ -96,6 +97,15 @@
     &::-webkit-scrollbar-thumb {
         background: $prussian-blue;
         border-radius: rem-calc(100);
+    }
+}
+
+.scrolled-sticky {
+    .applied-filters {
+        @include media-breakpoint-down(sm) {
+            padding: 8px 20px;
+        }
+        
     }
 }
 
