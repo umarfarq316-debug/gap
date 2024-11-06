@@ -997,18 +997,18 @@
         min-height: 1.125em;
         min-width: 1.125em;
     }
-    .navbar-header .search-link .modal .modal-dialog .btn-close {
+    .navbar-header .search-link-modal.modal .modal-dialog .btn-close {
         display: flex;
         z-index: 2;
         margin-left: 5px !important;
         padding: 0.8rem 0.8rem 0 0.8rem !important;
         opacity: 1;
     }
-    .navbar-header .search-link .modal .modal-dialog .backspace-icon {
+    .navbar-header .search-link-modal .modal .modal-dialog .backspace-icon {
         top: 14px !important;
         right: 15% !important;
    }
-    .br .navbar-header .search-link .modal .modal-dialog .backspace-icon {
+    .br .navbar-header .search-link-modal .modal .modal-dialog .backspace-icon {
         top: 25% !important;
     }
     .pausandplay {
@@ -1443,4 +1443,45 @@
     @include media-breakpoint-down(sm) {
         font-size: 12px;
 	}
+}
+
+.suggestions-wrapper {
+    .swatches {
+        width: 100%;
+    }
+    .swatches-slider .swatch-item {
+        @include media-breakpoint-down(sm) { 
+            width: 32px !important;
+            display: inline-block;
+        }
+    }
+
+    .suggestions .items .list {
+        min-width: auto;
+        .product {
+            width: 100%;
+        }
+    }
+    .slick-slider.arrows-visible {
+        padding: 0 14px;
+        @include media-breakpoint-down(sm) {
+            padding: 0 7px !important;
+        }
+        .slick-arrow {
+            top: 1px;
+        }
+        .slick-prev {
+            left: -6px;
+            @include media-breakpoint-down(sm) {
+                left: -8px;
+            }
+
+        }
+        .slick-next {
+            right: -6px;
+            @include media-breakpoint-down(sm) {
+                right: -10px;
+            }
+        }
+    }
 }
