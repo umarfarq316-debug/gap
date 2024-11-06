@@ -274,7 +274,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .site-search {
             background-color: $header-search-bg;
         }
-        .search-link  {
+        .search-link-modal  {
             .modal.show{
                 background-color: rgba(0,0,0,0.5);
             }

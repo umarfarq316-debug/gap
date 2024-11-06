@@ -42,7 +42,7 @@
 }
 
 .navbar-header {
-    .search-link {
+    .search-link-modal {
         @include media-breakpoint-down(lg) {
             .close-btn-wrap {
                 text-align: center;
@@ -51,6 +51,7 @@
                 .close-text {
                     font-size: 9px;
                     color: $black;
+                    display: block;
                 }
             }
         }
@@ -315,7 +316,7 @@
         align-items: center;
     }
     
-    .search-link {
+    .search-link-modal {
         .modal-dialog {
             .modal-body-search {
                 padding: rem-calc(10);

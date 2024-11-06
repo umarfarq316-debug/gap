@@ -195,6 +195,10 @@ function getSuggestions(scope) {
             $(".suggestions-wrapper-static").removeClass("d-none");
         }
     } 
+    setTimeout(function () {
+        swatchesSlider();
+        checkArrowsVisibility();
+    }, 1500);
 
 }
 
@@ -484,3 +488,155 @@ module.exports = function () {
     }
 };
 
+function swatchesSlider() {
+    var breakpointSize = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    var swatchesLimit = 0;
+    if(IsMobile){
+        swatchesLimit = 3;
+    } else {
+        swatchesLimit = 4;
+    }
+    $(".suggestions-wrapper .swatches-slider").each(function(){
+        if ($(this).parents("li.suggestion-prod").hasClass("enable-slider-true")) {
+            if ($(this).children().length > swatchesLimit) {
+
+                    $(this).slick({
+                    dots: false,
+                    infinite: false,
+                    speed: 300,
+                    slidesToShow: 4,
+                    slidesToScroll: 4,
+                    adaptiveHeight: true,
+                    variableWidth: false, 
+                    responsive: [
+                        {
+                            breakpoint: 768,
+                            settings: {
+                                slidesToShow: 3,
+                                slidesToScroll: 3,
+                                infinite: false,
+                                dots: false,
+                            },
+                        },
+                    ],
+                    });
+
+              }
+        }
+    });
+}
+
+function checkArrowsVisibility() {
+    $(".suggestions-wrapper .swatches-slider").each(function () {
+        var slider = $(this);
+        var arrowsVisible = slider.find(".slick-prev").is(":visible") || slider.find(".slick-next").is(":visible");
+        if (arrowsVisible) {
+            slider.addClass("arrows-visible");
+        } else {
+            slider.removeClass("arrows-visible");
+        }
+    });
+}
+
+$("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    var newImage = $(this).data("prodimgsrc");
+    var newpdpurl = $(this).attr("href");
+    var pdplink = $(this).attr("href");
+    var quickViewUrl = $(this).data("quickviewurl");
+    var tileShowUrl = $(this).data("tileshowurl");
+    $(this).parents(".swatches").find("a").removeClass("selected-color");
+    $(this).closest(".product-tile").find(".image-container a .tile-image").attr("src", newImage);
+    // $(this).closest(".product-tile").find(".image-container img").attr("data-srcset", newImage);
+    $(this).closest(".product-tile").find(".image-container a").attr("href", newpdpurl);
+    $(this).closest(".product-tile").find(".pdp-link a").attr("href", pdplink);
+    $(this).closest(".product-tile").find(".image-container .quickview").attr("data-src", quickViewUrl);
+    $(this).addClass("selected-color");
+    if ($(this).data("enabledynamicmarketingflag")) {
+        var self = this;
+        $.ajax({
+            url: tileShowUrl,
+            dataType: "json",
+            method: "GET",
+            success: function (response) {
+                updateTileData(response, self);
+            },
+            error: function () {
+            }
+        });
+    }
+});
+
+// update tile pricing and marketing flag according to changes in color variation 
+function updateTileData(response, self) {
+    if (response.product && response.product.price) {
+        var salesPrice = response.product.price.sales;
+        var listPrice = response.product.price.list;
+        var $productTile = $(self).closest(".product-tile");
+        var $priceBlock = $productTile.find(".price-block");
+        var $priceValue = $priceBlock.find("span.price-value");
+        var $listValue = $priceBlock.find("span.value");
+        var $nowLabel = $priceBlock.find(".now-label");
+        var $saleText = $priceBlock.find(".sale-text");
+
+        if (response.product.price.promotionPriceAvailable) {
+            if ($nowLabel.length) {
+                $nowLabel.text("今なら");
+            } else {
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">今なら</span>");
+            }
+        } else {
+            $nowLabel.text("");
+        }
+
+        if (!listPrice) {
+            $listValue.addClass("d-none");
+            if (salesPrice) {
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red").parent().removeClass("text-color-red");
+            }
+            $saleText.text("");
+        } else {
+            if (salesPrice) {
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).addClass("text-color-red");
+            }
+            if (response.EnableWasPriceMarkdown) {
+                if ($listValue.length) {
+                    $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
+                } else {
+                    var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
+                    $priceBlock.append($listPriceDiv);
+                }
+            }    
+            if (response.product.price.markdownPriceAvailable) {
+                if ($saleText.length) {
+                    $saleText.text("セール");
+                } else {
+                    $priceBlock.append("<span class=\"sale-text\">セール</span>");
+                }
+            } else {
+                $saleText.text("");
+            }
+        
+        }
+    }
+    var marketingFlags = "";
+    if (Array.isArray(response.product.marketingFlags)) {
+        $.each(response.product.marketingFlags.slice(0, 3), function (index, flag) {
+            var flagHTML = "<span class='marketing-flag";
+            if (!response.isGAPBrand) {
+                flagHTML += " flag-no-borders";
+            }
+            flagHTML += "' style='color: " + flag.color + ";";
+            if (response.isGAPBrand && flag.borderColor != "transparent" && flag.borderColor != "none") {
+                flagHTML += " border: 1px solid " + flag.borderColor + ";";
+            }
+            flagHTML += "'>" + flag.value + "</span><br>";
+            marketingFlags=marketingFlags+flagHTML;
+        });
+    }
+    $(self).closest(".product-tile").find(".marketing-flags").html(marketingFlags);
+}
