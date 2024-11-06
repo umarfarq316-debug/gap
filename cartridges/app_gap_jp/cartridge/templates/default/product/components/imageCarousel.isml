@@ -67,7 +67,7 @@
         </div>
 
         <isif condition="${brandHelper.isGAPBrand()}">
-            <div class="row d-none d-lg-block">
+            <div class="row d-none d-lg-block first-size-link">
                 <div class="col-12 col-xl-12 pdp-attributes-section">
                     <isinclude template="product/components/descriptionAndDetails" />
                 </div>

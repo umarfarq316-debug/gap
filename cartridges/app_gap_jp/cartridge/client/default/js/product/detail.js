@@ -417,3 +417,10 @@ $("#addToCartSuccess").on("shown.bs.modal", function () {
         $(".add-to-cart-modal-carousel .glide-slides").find(".slick-dots > li button").trigger("click");
     }
 });
+
+var breakpointSize  = breakpointUtil.breakpoints.lg;
+    var windowWidth = $(window).width();
+    var IsMobile = windowWidth < breakpointSize;
+    if (IsMobile) { 
+        $(".first-size-link #productDetailSizeModal").remove();
+    }
