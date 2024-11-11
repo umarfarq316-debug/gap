@@ -151,9 +151,22 @@
         .swatch-circle {
             border: 0;
             border-radius: 0;
-            height: 3.8rem;
-            width: 3.8rem;
+            height: 34px;
+            width: 34px;
+
+            @include media-breakpoint-down(sm) {
+                height: 32px;
+                width: 32px;
+            }
         }
+    }
+
+    .color-value.swatch-circle.swatch-value.unselectable .swatch-circle.swatch-value {
+        opacity: 0.3;
+    }
+
+    .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
+        opacity: 1;
     }
 
     .pdp-attributes-section {
@@ -403,6 +416,68 @@
             margin: 0 48px;
         }
     }
+    .breadcrumbs .separator {
+        margin: 0 8px;
+    }
+    .product-name {
+        @include media-breakpoint-up(md) {
+            font-size: 23px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 32px;
+            padding-bottom: 9px;
+        }
+    }
+    .attribute .swatches-group .swatches-pricing {
+        margin-bottom: 12px;
+
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 8px;
+        }
+    }
+    .social-container {
+        padding-top: 16px;
+        padding-bottom: 40px;
+    }
+    .product-carousel.recommendations.recently-viewed {
+        h4.title {
+            @include media-breakpoint-up(md) {
+                font-size: 23px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 32px;
+            }
+
+            @include media-breakpoint-down(sm) {
+                font-size: 19px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 24px; /* 126.316% */
+            }
+        }
+
+        .slick-prev.slick-arrow {
+            @include media-breakpoint-down(sm) {
+                display: none !important;
+            }
+        }
+    }
+    .product-carousel.recommendations.recently-viewed {
+        .slick-next.slick-arrow {
+            @include media-breakpoint-down(sm) {
+                display: none !important;
+            }
+        }
+    }
+    .social-container .share-on-title {
+        margin-bottom: 0;
+    }
+    .social-container .social-icons {
+        margin-bottom: 0;
+    }
+    .js-attribute-selector.attribute-selector-button.selectable:hover {
+        border: 1px solid black;
+    }
     .attributes {
         margin-top: 27px;
     }
@@ -417,8 +492,8 @@
         float: left;
         width: 40px;
         height: 40px;
-        margin-right: 16px;
-        margin-bottom: 16px;
+        margin-right: 12px;
+        margin-bottom: 12px;
     }
     .attribute .swatches-group {
         margin-bottom: 16px;
@@ -459,6 +534,9 @@
         background-size: 10px;
         width: 57px !important;
     }
+}
+.variation-attribute-label::after {
+    content: "";
 }
 .product-details-block {
     .availability-message-container {
@@ -541,13 +619,18 @@
         border-radius: 0 !important;
         height: 40px !important;
     }
+    .pr-star-v4 {
+        width: 14px !important;
+        height: 13px !important;
+    }
     .js-attribute-selector.attribute-selector-button.unselectable.not-available {
         background: transparent !important;
         border: 2px solid #E6E9EF !important;
-        width: 50px;
         padding: 0;
         margin-right: 4px;
         overflow: hidden;
+        color: #C5C7D0 !important;
+        padding: 0 16px;
     }
     .size-block .attribute-selector-button.not-available::after {
         content: "";
@@ -561,7 +644,19 @@
         bottom: -5%;
     }
     .js-attribute-selector.attribute-selector-button.selectable.selected.client-selectable {
-        width: 50px;
         margin-right: 4px;
+    }
+}
+
+.product-detail {
+    .product-name {
+        @include media-breakpoint-down(md) {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+            letter-spacing: 0.32px;
+            padding-bottom: 14px;
+        }
     }
 }
