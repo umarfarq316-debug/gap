@@ -50,6 +50,7 @@
             <preference preference-id="TaxKey1">Country</preference>
             <preference preference-id="TaxKey2"/>
             <preference preference-id="TaxRoundingMode">HALF_UP</preference>
+            <preference preference-id="packageTrackingURL">https://member.kms.kuronekoyamato.co.jp/parcel/detail?pno=</preference>
         </all-instances>
         <development>
             <preference preference-id="ABTestEnabled">Enabled</preference>
