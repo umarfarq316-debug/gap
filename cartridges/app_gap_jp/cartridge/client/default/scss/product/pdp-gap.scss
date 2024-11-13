@@ -439,6 +439,10 @@
     }
     .social-container {
         padding-top: 16px;
+
+        @include media-breakpoint-down(md) {
+            padding-top: 16px !important;
+        }
     }
     .form-group .custom-select.svg-bg-icon-arrow-down {
         background-position: 77%;
