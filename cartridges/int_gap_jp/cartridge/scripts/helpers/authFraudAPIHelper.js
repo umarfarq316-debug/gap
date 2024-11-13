@@ -215,7 +215,7 @@ module.exports = {
         var sessionProfile = session.customer.profile;
         customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
-        customerObj.email_address = order.getCustomerEmail();
+        customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() : sessionProfile.email;
         customerObj.phone_number = order.billingAddress.phone;
         customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
