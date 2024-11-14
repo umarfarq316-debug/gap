@@ -212,6 +212,22 @@
         } 
     }
 
+    .arrc-pdp {
+        @include media-breakpoint-down(sm) { 
+            
+            .tablinks.mobile-collapsible[aria-expanded=true] {
+                background-image: url("../../images/minus.svg");
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .tablinks.mobile-collapsible[aria-expanded=false] { 
+                background-image: url("../../images/plus.svg");
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    }
+
     .recommendations {
         .slick-slide {
             @include media-breakpoint-up(lg) {
@@ -428,10 +444,11 @@
             font-weight: 400;
             line-height: 32px;
             padding-bottom: 9px;
+            margin-top: 16px;
         }
     }
     .attribute .swatches-group .swatches-pricing {
-        margin-bottom: 12px;
+        margin-bottom: 8px;
 
         @include media-breakpoint-down(sm) {
             margin-bottom: 8px;
@@ -498,7 +515,7 @@
         margin-right: 13px;
     }
     .attributes {
-        margin-top: 27px;
+        margin-top: 32px;
     }
     .swatches__scroll.pdp-color-swatches {
         width: 100%;
@@ -628,7 +645,7 @@
     position: relative;
 
     .variation-attribute-label.size {
-        margin-bottom: 20px;
+        margin-bottom: 8px;
     }
 
     .size-chart {
@@ -636,6 +653,10 @@
         right: 0;
         top: -15px;
     }
+}
+
+.product-detail .variation-attribute-label.size2 {
+    margin-bottom: 8px;
 }
 
 .product-details-block {
@@ -752,4 +773,57 @@
             padding-bottom: 14px;
         }
     }
+
+    .product-carousel.recommendations.recently-viewed {
+        @include media-breakpoint-down(sm) {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+    }
+
+    .recommendations {
+        @include media-breakpoint-down(sm) {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+    }
+    .attribute .selected-color-name {
+        @include media-breakpoint-up(md) {
+            font-size: 16px;
+        }
+    }
+    .variation-attribute-label {
+        @include media-breakpoint-up(md) {
+            font-size: 16px !important;
+        }
+    }
+
+    .outofstockinsidetotal a {
+        @include media-breakpoint-up(md) {
+            font-size: 16px !important;
+        }
+    }
+    .pdp-wishlist-section .add-to-cart.sticky-add-to-cart {
+        font-size: 16px !important;
+    }
+    .p-w-r .pr-review-display.pr-rd-display-desktop footer.pr-rd-main-footer {
+        border: none !important;
+    }
+    .pr-rd-pagination {
+        border: none !important;
+    }
+    .pr-review-snapshot-header-intro {
+        display: none !important;
+    }
+}
+
+.pdp-attributes-section .collapse.show {
+    @include media-breakpoint-down(md) {
+        box-shadow: none !important;
+        border: none !important;
+    }
+}
+
+.pr-snippet-write-review-link.pr-underline {
+    text-decoration: none;
 }
