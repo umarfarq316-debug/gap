@@ -457,6 +457,10 @@
     .social-container {
         padding-top: 16px;
 
+        @include media-breakpoint-up(md) {
+            padding-bottom: 24px;
+        }
+
         @include media-breakpoint-down(md) {
             padding-top: 16px !important;
         }
@@ -826,4 +830,15 @@
 
 .pr-snippet-write-review-link.pr-underline {
     text-decoration: none;
+}
+
+.product-details-block {
+    .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-read-and-write .pr-snippet-write-review-link.pr-underline {
+        text-decoration: none !important;
+        font-size: 16px !important;
+
+        @include media-breakpoint-down(md) {
+            font-size: 14px !important;
+        }
+    }
 }
