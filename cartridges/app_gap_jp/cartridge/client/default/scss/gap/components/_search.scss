@@ -423,3 +423,23 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         }
     }
 }
+
+.color-attribute .swatch-circle , #quickViewModal .js-attribute-selector {
+    border-radius: 0;
+}
+.quick-view-dialog .swatch-circle, .choose-bonus-product-dialog .swatch-circle {
+    margin-right: 16px;
+}
+
+.quick-view-dialog .pdp-color-swatches .color-attribute {
+    margin-right: 8px;
+}
+#quickViewModal .js-attribute-selector, #shopLookModal .js-attribute-selector {
+    margin-right: 4px;
+}
+@include media-breakpoint-down(sm) {
+    .cart-and-ipay {
+        padding-bottom: 10px;
+        padding-top: 8px;
+    }
+}
