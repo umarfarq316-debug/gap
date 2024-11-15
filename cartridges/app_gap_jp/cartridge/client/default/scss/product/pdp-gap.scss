@@ -875,4 +875,8 @@
     .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.unselectable.not-available {
         padding: 0;
     }
+    .js-attribute-selector.attribute-selector-button.Regular, .js-attribute-selector.attribute-selector-button.Short, .js-attribute-selector.attribute-selector-button.Long {
+        width: auto !important;
+        padding: 0 12px !important;
+    }
 }
