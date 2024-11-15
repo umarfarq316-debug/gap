@@ -722,9 +722,10 @@
         width: 8.365rem;
         height: 3px;
         left: -10px;
-        top: 16px;
+        top: 12px;
         border: 0.1rem solid #EDEDED;
-        transform: rotate(-32deg);
+        -webkit-transform: rotate(-32deg);
+        transform: rotate(-39deg);
         bottom: -5%;
         overflow: hidden;
     }
@@ -751,6 +752,9 @@
         border: 0.1rem solid #EDEDED;
         transform: rotate(-40deg);
         bottom: 0%;
+    }
+    .js-attribute-selector.attribute-selector-button.selectable.selected {
+        width: 50px;
     }
 }
 
@@ -841,5 +845,36 @@
         @include media-breakpoint-down(md) {
             font-size: 14px !important;
         }
+    }
+}
+
+.product-details-block {
+    .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.selected {
+        width: 53px;
+        padding: 0;
+    }
+
+    .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
+        width: 53px;
+        padding: 0;
+    }
+    .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.selected.client-selectable {
+        padding: 0;
+        width: 53px;
+    }
+    .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
+        width: 53px;
+        padding: 0;
+    }
+    .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable {
+        width: 53px;
+        padding: 0;
+    }
+    .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable {
+        width: 53px;
+        padding: 0;
+    }
+    .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.unselectable.not-available {
+        padding: 0;
     }
 }
