@@ -516,7 +516,6 @@
     }
     .js-attribute-selector.attribute-selector-button.selectable:hover {
         border: 2px solid black;
-        margin-right: 13px;
     }
     .attributes {
         margin-top: 32px;
@@ -666,7 +665,7 @@
 .product-details-block {
     .js-attribute-selector {
         border-radius: 0 !important;
-        height: 40px !important;
+        height: 42px !important;
     }
     .swatch-circle {
         margin-right: 4px !important;
@@ -690,8 +689,9 @@
         overflow: hidden;
         color: #C5C7D0 !important;
         padding: 8px 16px;
-        margin-right: 15px;
+        margin-right: 16px;
         margin-bottom: 16px;
+        width: 53px;
     }
     .size-block .attribute-selector-button.not-available {
         margin-right: 15px;
@@ -719,11 +719,11 @@
         content: "";
         background: #E6E9EF !important;
         width: 8.365rem;
-        height: 3px;
+        height: 1px;
         left: -10px;
-        top: 16px;
+        top: 13px;
         border: 0.1rem solid #EDEDED;
-        transform: rotate(-32deg);
+        transform: rotate(-39deg);
         bottom: -5%;
         overflow: hidden;
     }
@@ -744,12 +744,15 @@
     .js-attribute-selector.attribute-selector-button.unselectable.not-available::after {
         content: "";
         width: 112px;
-        height: 3px;
-        left: -15px;
-        top: 14px;
+        height: 1px;
+        left: -26px;
+        top: 13px;
         border: 0.1rem solid #EDEDED;
-        transform: rotate(-26deg);
+        transform: rotate(-39deg);
         bottom: 0%;
+    }
+    .js-attribute-selector.attribute-selector-button.selectable.selected {
+        width: 50px;
     }
 }
 
@@ -840,5 +843,36 @@
         @include media-breakpoint-down(md) {
             font-size: 14px !important;
         }
+    }
+}
+
+.product-details-block {
+    .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.selected {
+        width: 53px;
+        padding: 0;
+    }
+
+    .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
+        width: 53px;
+        padding: 0;
+    }
+    .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.selected.client-selectable {
+        padding: 0;
+        width: 53px;
+    }
+    .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
+        width: 53px;
+        padding: 0;
+    }
+    .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable {
+        width: 53px;
+        padding: 0;
+    }
+    .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable {
+        width: 53px;
+        padding: 0;
+    }
+    .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.unselectable.not-available {
+        padding: 0;
     }
 }
