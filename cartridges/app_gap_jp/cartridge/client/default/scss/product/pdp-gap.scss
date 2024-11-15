@@ -413,6 +413,9 @@
 }
 
 .product-detail {
+    .prices-add-to-cart-actions .cart-and-ipay {
+        padding: 0;
+    }
     .attributes, .size-chart {
         box-shadow: none !important;
     }
@@ -761,6 +764,16 @@
         box-shadow: none;
         padding: 0;
     }
+    .product-detail .prices {
+        @include media-breakpoint-down(md) {
+            padding-top: 8px;
+        }
+    }
+    .gaiax-container.container-fluid {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 40px;
+        }
+    }
     .product-carousel.recommendations.recently-viewed .slick-dots {
         @include media-breakpoint-down(md) {
             display: none !important;
@@ -785,6 +798,8 @@
         @include media-breakpoint-down(sm) {
             margin-top: 0 !important;
             padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            margin-bottom: 40px !important;
         }
     }
 
