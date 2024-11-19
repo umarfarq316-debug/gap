@@ -7567,6 +7567,13 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="packageTrackingURL">
+                <display-name xml:lang="x-default">Package Tracking URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -7619,6 +7626,7 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
+                <attribute attribute-id="packageTrackingURL"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
