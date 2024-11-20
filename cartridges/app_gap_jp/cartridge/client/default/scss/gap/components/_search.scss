@@ -449,3 +449,15 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         padding-top: 24px !important;
     }
 }
+
+.refinements {
+    .collapsible-sm .values input[type=checkbox] ~ label {
+        border-radius: 0 !important;
+        padding: 4px 8px;
+        height: auto;
+    }
+    .size-category .size-refinement-category-name {
+        padding-bottom: 8px;
+    }
+    
+}
