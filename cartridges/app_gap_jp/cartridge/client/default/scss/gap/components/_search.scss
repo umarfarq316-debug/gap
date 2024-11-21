@@ -461,3 +461,20 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     
 }
+.product-tile {
+    .swatches a {
+        border-radius: 0;
+        height: 24px;
+        width: 24px !important;
+        .swatch-circle {
+            border-radius: 0;
+        }
+    }
+    .swatches-slider .selected-color {
+        border-width: 2px !important;
+        border-color: #000 !important;
+    }
+    .swatches-slider .swatch-item {
+        width: auto !important; 
+    }
+}
