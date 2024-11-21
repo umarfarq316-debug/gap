@@ -73,10 +73,10 @@ function prepareOrderModel(orderResponse) {
 
                 if (trackingNumber) {
                     var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
-                    prefTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
+                    var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
                     order.trackingNumberMap.push({
                         trackingNumber: trackingNumber,
-                        link: prefTrackingURL ? prefTrackingURL : trackingURL
+                        link: fullTrackingURL ? fullTrackingURL : trackingURL
                     });
                 }
             }
@@ -297,10 +297,10 @@ function preparePackages(orderDetails) {
 
                 if (trackingNumber) {
                     var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
-                    prefTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
+                    var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
                     packageObj.trackingNumberMap = {
                         trackingNumber: trackingNumber,
-                        link: prefTrackingURL ? prefTrackingURL : trackingURL
+                        link: fullTrackingURL ? fullTrackingURL : trackingURL
                     };
                 }
 

@@ -149,6 +149,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+    var Logger = require("dw/system/Logger");
 
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
@@ -272,6 +273,16 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
         });
         return next();
+    }
+
+    if (!order.getCustomerEmail() || order.getCustomerEmail() === "undefined") {
+        Logger.error("Email is undefined for this order : " + order.orderNo);
+        var customer = session.getCustomer();
+        var custEmail = customer && customer.profile ? customer.profile.email : "";
+        var currentCustomerEmail = currentBasket.getCustomerEmail() ? currentBasket.getCustomerEmail() : custEmail;
+        Transaction.wrap(function () {
+            order.setCustomerEmail(currentCustomerEmail);
+        });
     }
 
     // Handles payment authorization
