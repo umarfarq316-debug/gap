@@ -1,6 +1,9 @@
 "use strict";
 
 var StringUtils = require("dw/util/StringUtils");
+var Site = require("dw/system/Site");
+var regexString = Site.getCurrent().getCustomPreferenceValue("allowListRegex");
+var isAlreadyEncodedRegExp = Site.getCurrent().getCustomPreferenceValue("isAlreadyEncoded");
 
 /**
  * Encodes disallowed characters in a string using dw.crypto.Encoding.
@@ -8,7 +11,7 @@ var StringUtils = require("dw/util/StringUtils");
  * @returns {string} - Encoded string with special characters converted.
  */
 function encodeSpecialCharacters(value) {
-    var allowListRegex = /^[A-Za-z0-9\u3040-\u30FF\u4E00-\u9FFF\uFF66-\uFF9F\s]+$/;
+    var allowListRegex =  new RegExp(regexString);  
 
     return value.split("").map(function (char) {
         if (allowListRegex.test(char)) {
@@ -27,7 +30,8 @@ function encodeSpecialCharacters(value) {
  * @returns {boolean} - True if the value contains encoded characters, false otherwise.
  */
 function isAlreadyEncoded(value) {
-    return /&#[A-Za-z0-9+/=]+;/.test(value);
+    var isEncodedRegExp = new RegExp(isAlreadyEncodedRegExp);
+    return isEncodedRegExp.test(value);
 }
 
 /**
