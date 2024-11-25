@@ -25,7 +25,7 @@
                     </isif>
                 </li>
                 <div class="separator">
-                    <img src="${URLUtils.staticURL('/images/breadcrumbsicon.png')}" alt=""/>
+                    <img src="${URLUtils.staticURL('/images/slash-new.svg')}" alt=""/>
                 </div>
             </isloop>
         </ol>
