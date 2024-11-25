@@ -204,6 +204,34 @@ module.exports = function () {
         $(".search-mobile .header-search-input").select();
     });
 
+    $('.header-search-input').on('keydown', function (e) {
+        if (e.key === 'Enter' || e.keyCode === 13) {
+            // Prevent form submission if input is empty
+            if ($(this).val().trim() === '') {
+                e.preventDefault();
+                //alert('true');
+                return false;
+            }
+        }
+    });
+
+    // Prevent form submission directly on submit
+    $('.header-desktop-search').on('submit', function (e) {
+        if($(window).width() > 767) {
+            if ($('.header-search-input').val().trim() === '') {
+                e.preventDefault(); // Stop form submission
+                return false; // Ensure no navigation
+            }
+        }
+    });
+
+    $('.search-mobile').on('submit', function (e) {
+        if ($('.modal-search').val().trim() === '') {
+            e.preventDefault(); // Stop form submission
+            return false; // Ensure no navigation
+        }
+    });
+
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
