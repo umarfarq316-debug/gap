@@ -7627,6 +7627,7 @@
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
                 <attribute attribute-id="packageTrackingURL"/>
+                <attribute attribute-id="mLinkTracking"/>
             </attribute-group>
 
             <attribute-group group-id="Optimizely">
@@ -7836,6 +7837,18 @@
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
                 <attribute attribute-id="logFileNames"/>
             </attribute-group>
+            <attribute-definition attribute-id="mLinkTracking">
+                <display-name xml:lang="x-default">MLink Tracking</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": "?mlink=GAP_MNAV_",
+                        "br": "?mlink=BR_MNAV_"
+                    }
+                </default-value>
+            </attribute-definition>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>
                 <attribute attribute-id="newRelicEnabled"/>
