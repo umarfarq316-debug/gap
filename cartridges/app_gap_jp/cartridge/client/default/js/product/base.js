@@ -1085,6 +1085,13 @@ module.exports = {
             }
         });
 
+        $('.attributeslengthJS button').each(function() {
+            var buttonContent = $(this).html().trim().replace(/\s+/g, '');  // Get and clean up button content
+            if (buttonContent.length > 4) {  // If content length is more than 5
+              $(this).addClass('longTextJS');  // Add class
+            }
+        });
+
         $(document).on("click", ".js-attribute-selector ", function () { 
             if ($(".js-attribute-selector").hasClass("selected")) {
                 $(".brPDP .quantity-select").show();

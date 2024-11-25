@@ -109,6 +109,8 @@
             </isloop>
         </isif>
     <iselse>
+
+    <div class="attributeslengthJS">
         <!-- Select <Attribute> Label -->
         <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
             <isprint value="${attr.displayName}" encoding="off" />
@@ -124,6 +126,7 @@
                 <isprint value="${attrValue.displayValue}" encoding="off" />
             </button>
         </isloop>
+    </div>
     </isif>
     <div class="attr-error-message ${attr.id} ${attr.hideAttribute ? 'd-none default-attr': ''} " style="display:none">
         <isif condition=" ${attr.displayName == 'ウエスト'}"> 
