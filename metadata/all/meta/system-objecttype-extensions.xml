@@ -6545,6 +6545,22 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="allowListRegex">
+                <display-name xml:lang="x-default">Allow List Regex</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>^[A-Za-z0-9\u3040-\u30FF\u4E00-\u9FFF\uFF66-\uFF9F\s]+$</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="isAlreadyEncoded">
+                <display-name xml:lang="x-default">isAlready Encoded RegExp</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>&#[A-Za-z0-9+/=]+;</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="appDownloadDetails">
                 <display-name xml:lang="x-default">App Download Details</display-name>
                 <description xml:lang="x-default">Brand specific config, controls the visibility of App Download Message</description>
@@ -7744,6 +7760,11 @@
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="RegExp Group">
+                <display-name xml:lang="x-default">Regular Expression Group</display-name>
+                <attribute attribute-id="allowListRegex"/>
+                <attribute attribute-id="isAlreadyEncoded"/>
             </attribute-group>
             <attribute-group group-id="Store Inventory">
                 <display-name xml:lang="x-default">Store Inventory</display-name>
