@@ -6559,7 +6559,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
-                <default-value>&#[A-Za-z0-9+/=]+;</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="appDownloadDetails">
                 <display-name xml:lang="x-default">App Download Details</display-name>
