@@ -7641,14 +7641,12 @@
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
             </attribute-group>
-
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
                 <attribute attribute-id="enableOptimizely"/>
                 <attribute attribute-id="optimizelyScripts"/>
                 <attribute attribute-id="notApplicablePageTypesForOptimizely"/>
             </attribute-group>
-
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
