@@ -6745,6 +6745,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="mLinkTracking">
+                <display-name xml:lang="x-default">MLink Tracking</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": "?mlink=GAP_MNAV_",
+                        "br": "?mlink=BR_MNAV_"
+                    }
+                </default-value>
+            </attribute-definition>            
             <attribute-definition attribute-id="mapAPI">
                 <display-name xml:lang="x-default">google map api key</display-name>
                 <type>string</type>
@@ -7645,14 +7657,12 @@
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
             </attribute-group>
-
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
                 <attribute attribute-id="enableOptimizely"/>
                 <attribute attribute-id="optimizelyScripts"/>
                 <attribute attribute-id="notApplicablePageTypesForOptimizely"/>
             </attribute-group>
-
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
@@ -7858,18 +7868,6 @@
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
                 <attribute attribute-id="logFileNames"/>
             </attribute-group>
-            <attribute-definition attribute-id="mLinkTracking">
-                <display-name xml:lang="x-default">MLink Tracking</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>
-                    {
-                        "gap": "?mlink=GAP_MNAV_",
-                        "br": "?mlink=BR_MNAV_"
-                    }
-                </default-value>
-            </attribute-definition>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>
                 <attribute attribute-id="newRelicEnabled"/>
