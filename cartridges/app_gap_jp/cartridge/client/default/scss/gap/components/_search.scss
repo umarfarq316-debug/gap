@@ -452,7 +452,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 
 .refinements {
-    .collapsible-sm .values input[type=checkbox] ~ label {
+    .size-list input[type=checkbox] ~ label {
         border-radius: 0 !important;
         padding: 8px;
         height: auto;
@@ -602,5 +602,78 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .grid-footer ~ .marketing-banner {
     @include media-breakpoint-down(sm) {
         margin-top: 8px;
+    }
+}
+
+.refinements .collapsible-sm .values {
+    input[type=checkbox] {
+        cursor: pointer;
+        -webkit-appearance: none;
+        background-image: none;
+        border: 1px solid #ccc;
+        padding: 0;
+        width: 16px;
+        height: 16px;
+        position: relative;
+        &:checked {
+            background-color: #002554;
+            border: 0;
+            &::before {
+                content: "";
+                position: absolute; 
+                left: 0;
+                top: 0;
+                background-image: url("../images/check.svg");
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+} 
+
+#quickViewModal .quick-view-dialog .modal-footer, #shopLookModal .quick-view-dialog .modal-footer {
+    box-shadow: 0px -4px 8px 0px rgba(0, 0, 0, 0.10);
+}
+ 
+#quickViewModal .color-attribute .swatch-circle.selected, #shopLookModal .color-attribute .swatch-circle.selected {
+    border-width: 2px ;
+}
+#quickViewModal .swatches__color, #shopLookModal .swatches__color {
+    margin-bottom: 12px;
+}
+
+#quickViewModal .swatch.row[data-attr="size"], #shopLookModal .swatch.row[data-attr="size"] {
+    margin-bottom: 40px;
+}
+
+@include media-breakpoint-down(sm) {
+    #quickViewModal .product-name, #shopLookModal .product-name {
+        line-height: 20px;
+        margin-top: 4px;
+    }
+    .product-detail .prices .price-value {
+        margin-top: 8px;
+        display: inline-block;
+    }
+    .product-detail .attributes {
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        margin-top: 0px;
+    }
+    #quickViewModal .swatches__color, #shopLookModal .swatches__color {
+        height: 40px;
+        margin-bottom: 16px;
+    }
+    #quickViewModal .swatch.row, #shopLookModal .swatch.row {
+        margin-bottom: 0;
+    }
+    #quickViewModal .product-detail .size-block .attribute,  #quickViewModal .product-detail .size2-block .attribute,  #quickViewModal .product-detail .waist-block .attribute, .product-detail .length-block .attribute,  #quickViewModal .product-detail .fit-block .attribute {
+        margin-top: 0;
+    }
+    #quickViewModal .swatch.row[data-attr=size], #shopLookModal .swatch.row[data-attr=size] {
+        margin-bottom: 16px;
+    }
+    #quickViewModal .swatch.row[data-attr=size2], #shopLookModal .swatch.row[data-attr=size2] {
+        margin-bottom: 12px;
     }
 }
