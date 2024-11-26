@@ -476,18 +476,24 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         border-radius: 0 !important;
     }
 }
+
 .product-tile {
     .swatches a {
         border-radius: 0;
-        height: 24px;
-        width: 24px !important;
+        height: 26px;
+        width: 26px !important;
         .swatch-circle {
             border-radius: 0;
+            width: 20px;
+            height: 20px;
         }
     }
     .swatches-slider .selected-color {
         border-width: 2px !important;
         border-color: #000 !important;
+        padding: 0.2rem;
+        width: 28px !important;
+        height: 28px;
     }
     .swatches-slider .swatch-item {
         width: auto !important; 
