@@ -514,7 +514,6 @@
     }
     .js-attribute-selector.attribute-selector-button.selectable:hover {
         border: 2px solid black !important;
-        margin-right: 16px !important;
     }
     .attributes {
         margin-top: 36px;
@@ -537,17 +536,17 @@
         margin-bottom: 16px;
     }
     .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
-        width: 6.365rem;
+        width: 6rem;
         height: 2px;
-        left: -13px;
-        top: 14px;
+        left: -12px;
+        top: 16px;
         background: #EDEDED;
         border: 0.1rem solid #EDEDED;
         transform: rotate(-46deg);
         bottom: -5%;
 
         @include media-breakpoint-down(sm) {
-            left: -15px;
+            left: -14px;
         }
     }
 }
@@ -693,7 +692,7 @@
         overflow: hidden;
         color: #C5C7D0 !important;
         padding: 8px 16px;
-        margin-right: 16px;
+        margin-right: 8px;
         margin-bottom: 16px;
         width: 53px;
     }
@@ -916,7 +915,7 @@
         width: auto;
         min-width: 53px;
         padding: 8px 16px;
-        margin-right: 16px;
+        margin-right: 8px;
         border: none !important;
     }
 
@@ -928,27 +927,29 @@
         width: auto;
         min-width: 53px;
         padding: 8px 16px;
-        margin-right: 16px;
+        margin-right: 8px;
         border: 0 !important;
     }
     .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
         width: 53px;
         padding: 0;
+        font-size: 16px;
     }
     .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable {
         width: auto;
         min-width: 53px;
         padding: 8px 16px;
-        margin-right: 16px;
+        margin-right: 8px;
     }
     .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable {
         width: auto;
         min-width: 53px;
         padding: 8px 16px;
-        margin-right: 16px;
+        margin-right: 8px;
     }
     .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.unselectable.not-available {
         padding: 0;
+        font-size: 16px;
     }
     .js-attribute-selector.attribute-selector-button.Regular, .js-attribute-selector.attribute-selector-button.Short, .js-attribute-selector.attribute-selector-button.Long {
         width: auto !important;
@@ -997,4 +998,42 @@
 
 .product-breadcrumb .breadcrumb-item:last-of-type a {
     color: #6B6B6B !important;
+}
+
+.social-container .copy-link-message {
+    z-index: 999;
+    position: relative;
+}
+
+.product-detail {
+    @include media-breakpoint-down(sm) {
+        .pdp-carousels {
+            .slick-list.draggable .slick-track {
+                display: flex
+            }
+            .slick-slide.slick-current:first-child {
+                margin-left: 0;
+            }
+            .slick-slide.slick-current:last-child {
+                margin-right: 0;
+            }
+            .thumbnails .slick-slide {
+                margin: 4px;
+            }
+        }
+    }
+
+    .view-size-chart-link {
+        line-height: 20px;
+    }
+
+    .size-block .size-chart {
+        line-height: 20px;
+    }
+}
+
+.storeinventorymain {
+    .form-group .custom-select.svg-bg-icon-arrow-down {
+        background-position: 95%;
+    }
 }
