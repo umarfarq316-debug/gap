@@ -101,11 +101,12 @@ function fillDomElement(einsteinResponse, $parentElement) {
             
                         // Initialize slick slider
                         $(this).slick({
-                            infinite: false,
+                            infinite: true,
                             mobileFirst: true,
                             dots: false,
                             arrows: false,
                             speed: 800,
+                            initialSlide: 0.5,
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
                             responsive: [
                                 {
@@ -114,7 +115,8 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                         infinite: true,
                                         slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
                                         dots: showIndicatorsmd == "indicators-md" ? true : false,
-                                        arrows: true
+                                        arrows: true,
+                                        initialSlide: 0
                                     }
                                 },
                                 {

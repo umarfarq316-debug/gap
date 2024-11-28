@@ -265,8 +265,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
     .carousel.einstein-carousel {
         @include media-breakpoint-down(sm) {
-            margin: 0 16px;
-            margin-left: -13px;
+            margin: 0;
+            margin-left: 0px;
         }
         
     }
