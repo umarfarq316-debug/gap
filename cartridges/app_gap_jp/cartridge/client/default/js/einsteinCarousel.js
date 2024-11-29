@@ -106,7 +106,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             dots: false,
                             arrows: false,
                             speed: 800,
-                            initialSlide: 0.5,
+                            initialSlide: (noOfTilesxs === 2.5) ? 0.5 : 0,
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
                             responsive: [
                                 {
