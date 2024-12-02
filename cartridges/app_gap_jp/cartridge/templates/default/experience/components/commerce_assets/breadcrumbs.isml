@@ -1,10 +1,14 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="Site" value="${require('dw/system/Site')}" scope="page" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="seoCategoryName" value="${category_name.custom.seoCategoryName}" scope="page" />
 
+<isif condition="${seoCategoryName}">
+    <span class="seoCategoryname d-none"></span>
+</isif>
 <isset name="customPreferenceId" value="${"enableBreadcrumbs" + pdict.brandId}" scope="page" />
 <isif condition="${Site.getCurrent().getCustomPreferenceValue(customPreferenceId)}">
-    <div id="${pdict.id}" class="breadcrumbs ${!brandHelper.isGAPBrand() ? ' ' : ''}">
+    <div id="${pdict.id}" class="breadcrumbs ${!brandHelper.isGAPBrand() ? ' ' : 'gapheadertop'}">
         <isset name="listLength" value="${pdict.breadcrumbList ? pdict.breadcrumbList.length : 0 }" scope="page" />
         <isloop items="${pdict.breadcrumbList}" var="breadcrumb" status="loopStatus" >
             <isset name="breadcrumbName" value="${breadcrumb.split("||")[0]}" scope="page" />

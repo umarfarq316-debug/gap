@@ -9,6 +9,7 @@
                 <isif condition="${pdict.productSearch.isCategorySearch}">
                     <div class="top-category-content d-flex flex-column">
                         <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
+                        <isset name="category_name" value="${pdict.apiProductSearch.category}" scope="page" />
                         <div class="order-1 breadcrumbs-container">
                             <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
                         </div>
