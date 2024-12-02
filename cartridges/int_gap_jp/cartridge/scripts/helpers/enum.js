@@ -8,8 +8,9 @@ module.exports = {
         LINE_OF_BUSINESS: "SPECIALTY",
         ORIGINATING_CLIENT_APP: "SFCCJP",
         ELIGIBLE_RETURN_LOCATION: "Online",
-        ORIGINATING_DEVICE_INTERACTION: "SelfServe",
-        ITEM_TYPE_MERCH: "Merch Products",
+        ORIGINATING_DEVICE_INTERACTION: "SELF_SERVE",
+        ITEM_TYPE_MERCH: "MERCH",
+        ORDER_TYPE_SELLERID: "GAP-JP",
         SHIPPING_METHOD_STANDARD: "standardShipping",
         SHIPPING_METHOD_ID_STANDARD: "STANDARD"
     },
@@ -70,6 +71,8 @@ module.exports = {
     },
     Customer: {
         ACCOUNT_TYPE_GUEST: "GUEST",
+        ACCOUNT_OMS_TYPE_GUEST: "GUEST",
+        ACCOUNT_OMS_TYPE_MEMBER: "MEMBER",
         ACCOUNT_TYPE_WEB: "WEB",
         PROFILE_TYPE_ECOM:"ECOM",
         ERROR_CODE_PROFILE_EXISTS: 7,

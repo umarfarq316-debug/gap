@@ -16,16 +16,26 @@ module.exports = {
         var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
         var APIConstants = require("*/cartridge/scripts/APIConstants");
         var preferences = require("*/cartridge/scripts/helpers/preference");
-        var apiKey = preferences.getValue("gapApigeeApiKey");
         var placeOrderResponse = {};
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+        var headers = {
+            "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+            "Accept": APIConstants.CONTENT_TYPE_JSON
+        };
+        try {
+            var accessToken = AuthHelper.getOAuthAccessToken();
+            if (!accessToken) {
+                Logger.error("Attempted to call {0} without access token", APIConstants.ORDER_DETAILS_SERVICE);
+            } else {
+                headers.Authorization = "Bearer " + accessToken;
+            }
+        } catch (error) {
+            Logger.error("Error occurred while building request header for order details service. Error {0}, Stack Trace:{1}", error.message, error.stack);
+        }
 
         try {
             placeOrderResponse = GapServicesManager.post(APIConstants.PLACE_ORDER_SERVICE)
-                .setHeaders({
-                    "Content-Type": APIConstants.CONTENT_TYPE_JSON,
-                    "Accept": APIConstants.CONTENT_TYPE_JSON,
-                    "ApiKey": apiKey
-                })
+                .setHeaders(headers)
                 .send({
                     body: orderData
                 });

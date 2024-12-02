@@ -107,9 +107,9 @@ OrderManager.prototype = {
     placeOrder: function () {
         try {
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
-            var orderData = this.createOrderData();
+            var orderData = this.createOrderDataNew();
 
-            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
+            return OMSService.postOrderToOMS(this.dwOrder.getOrderNo(), orderData);
         } catch (error) {
             this.logger.error(error);
 
@@ -147,6 +147,543 @@ OrderManager.prototype = {
 
     },
 
+    createOrderDataNew: function () {
+        var neworderData = {};
+        var orderDateCal = new Calendar(this.dwOrder.getCreationDate());
+        orderDateCal.setTimeZone(Site.timezone);
+        neworderData.order_number = this.dwOrder.getOrderNo();
+        neworderData.order_date = StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ");
+        neworderData.created_date = StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ");
+        neworderData.order_type = this.orderAttrs.ORDER_TYPE_SALES;
+        neworderData.order_subtype = this.orderAttrs.ORDER_PURPOSE;
+        neworderData.locale = this.dwOrder.getCustomerLocaleID();
+        neworderData.country = Site.getCustomPreferenceValue("countryCode").value;
+        neworderData.currency = this.apiAttributes.CURRENCY;
+        neworderData.fraud_verification_status = this.dwPaymentInstruments[0]
+        ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
+
+        neworderData.customer_details = {
+            loyalty_tier: null,
+            loyalty_member_id: null,
+            customer_id: paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder),
+            customer_type: this.dwOrder.customer.isRegistered() ? "MEMBER" : "GUEST",
+            first_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.firstName : "",
+            last_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.lastName : "",
+            business_name:this.orderAttrs.LINE_OF_BUSINESS,
+            email: this.dwOrder.customer.profile.email,
+           phone_number: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.phoneHome : ""
+        };
+
+        neworderData.point_of_sale = {
+            seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
+            channel: this.apiAttributes.CHANNEL,
+            created_by: null,
+            order_source: {
+                checkout_provider: "GAP",
+                location: null,
+                location_id: null
+            },
+            device:{
+                id: null,
+                type: null,
+                interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION,
+            },
+            ip_address:request.getHttpRemoteAddress(),
+            reference_id: null,
+            additional_attributes: [],
+            order_references: null,
+            tags: []
+        };
+        neworderData.line_items = this.newgetProductLines();
+        neworderData.fulfillment_preferences = this.newgetShipmentPreference();
+        neworderData.gift_preferences = [];
+        neworderData. additional_charges = [];
+        neworderData. donations = [];
+        neworderData.payment_transactions = this.getTransactions();
+        var paymentBillingInfo = neworderData.payment_transactions.address;
+        neworderData.tags=  ["ORDER_PURPOSE_REGULAR"];
+        return neworderData;
+    },
+    newgetProratedLineCharges: function (lineItem) {
+        var proratedLineCharges = [];
+
+        var currencyCode = this.dwOrder.getCurrencyCode();
+        var quantity = lineItem.quantityValue;
+
+        var proratedPriceAdjustmentPrices = lineItem.getProratedPriceAdjustmentPrices();
+        var discountPortionsMap = new HashMap();
+        var discountPortionsIncrMap = new HashMap();
+
+        if (proratedPriceAdjustmentPrices != null && proratedPriceAdjustmentPrices.length > 0) {
+
+            var adjustedDiscountAmount, adjustedDiscount, adjustedDiscountIncr, discountIncr;
+            var proratedPriceAdjustments = proratedPriceAdjustmentPrices.keySet().toArray();
+
+            for (var pa of proratedPriceAdjustments) {
+                //get the individual promotion's adjustment amount
+                adjustedDiscountAmount = proratedPriceAdjustmentPrices.get(pa);
+
+                //get the line level and the incremental amounts for this discount
+                adjustedDiscount = new Money(Math.floor(adjustedDiscountAmount * 100 / quantity) / 100, currencyCode);
+                adjustedDiscountIncr = new Money(adjustedDiscountAmount - adjustedDiscount * quantity, currencyCode);
+
+                //update the maps
+                discountPortionsMap.put(pa, adjustedDiscount);
+                discountPortionsIncrMap.put(pa, adjustedDiscountIncr);
+            }
+        }
+
+        var priceItem = Math.floor(lineItem.price.decimalValue.multiply(100) / quantity) / 100;
+        var tax = Math.floor(lineItem.getTax().decimalValue.multiply(100) / quantity) / 100;
+        var pricePortion = new Money(priceItem, currencyCode);
+        var taxPortion = new Money(tax, currencyCode);
+        var pricePortionIncr = lineItem.price.subtract(pricePortion.multiply(quantity));
+        var taxPortionIncr = lineItem.getTax().subtract(taxPortion.multiply(quantity));
+
+        // Determines unit price adjustment price
+        for (var j = 0; j < quantity; j++) {
+            var unitProratedPrice = {};
+            unitProratedPrice.currentPrice = pricePortion.value;
+            unitProratedPrice.tax = taxPortion.value;
+            unitProratedPrice.lineCharges = [];
+            var priceAdjustments = discountPortionsMap.keySet().toArray();
+
+            for (var priceAdjustment of priceAdjustments) {
+
+                var discount = discountPortionsMap.get(priceAdjustment);
+                var lineChargePerUnit = discount;
+
+                // if it's the last item, handle the extra rounding.
+                if (j == quantity - 1) {
+                    discountIncr = discountPortionsIncrMap.get(priceAdjustment);
+                    lineChargePerUnit = new Money(lineChargePerUnit.value + discountIncr.value, currencyCode);
+                    unitProratedPrice.currentPrice = pricePortion.value + pricePortionIncr.value;
+                    unitProratedPrice.tax = taxPortion.value + taxPortionIncr.value;
+                }
+
+                var lineCharge = {};
+                var chargeCategory = "";
+                var discountType = "";
+                var promotion = priceAdjustment.getPromotion();
+                var promotionID = priceAdjustment.getPromotionID() || "";
+                var promotionName = promotion && promotion.getName() || "";
+                var promotionDescription = promotion && promotion.getCalloutMsg() || "";
+
+                // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
+                if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
+                } else {
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
+                }
+
+                if (priceAdjustment.appliedDiscount) {
+                    //Determines the applied discount type
+                    switch (priceAdjustment.appliedDiscount.getType()) {
+                        case Discount.TYPE_PERCENTAGE:
+                        case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                        case Discount.TYPE_FREE:
+                        case Discount.TYPE_FREE_SHIPPING:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
+                            break;
+                        case Discount.TYPE_AMOUNT:
+                        case Discount.TYPE_TOTAL_FIXED_PRICE:
+                        case Discount.TYPE_FIXED_PRICE:
+                        case Discount.TYPE_PRICEBOOK_PRICE:
+                        case Discount.TYPE_FIXED_PRICE_SHIPPING:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
+                            break;
+                        case Discount.TYPE_BONUS:
+                        case Discount.TYPE_BONUS_CHOICE:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_MUPS;
+                            break;
+                    }
+                }
+
+                var awardId = !empty(promotion) && "awardID" in promotion.custom
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+
+                lineCharge.chargeCategory = chargeCategory;
+                lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
+                lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.chargeDesc = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
+                    ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
+                lineCharge.awardId = awardId;
+                lineCharge.amount_per_unit = Math.abs(lineChargePerUnit.value);
+                lineCharge.discountType = discountType;
+
+                unitProratedPrice.lineCharges.push(lineCharge);
+            }
+
+            proratedLineCharges.push(unitProratedPrice);
+        }
+        return proratedLineCharges;
+    },
+    getTransactions: function () {
+        var transactions = [];
+        try {
+            var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+    
+            for (var currentPaymentInstrument of ccPaymentInstruments) {
+                var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                var ccAuthResponse = paymentTransaction.custom.ccAuthResponse;
+    
+                // Parse the custom authorization response
+                var paymentGatewayResponse = !empty(ccAuthResponse) ? JSONHelper.parse(ccAuthResponse) : null;
+    
+                if (!empty(paymentGatewayResponse) && !empty(paymentGatewayResponse.auth_response.authorizations)) {
+                    var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+
+                    paymentAuthorization.status = (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
+
+                    var transactionGuid = paymentAuthorization.payment_transaction_guid;
+                    var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
+                    var mode= paymentAuthorization.payment_mode;
+                     
+                    var address = paymentRequestDataHelper.copyAddressToObjecOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+    
+                    if (!empty(transactionGuid)) {
+                        transactions.push({
+                            id: transactionGuid,
+                            status: paymentStatus,
+                            mode:mode,
+                            address:address
+                        });
+                    }
+                }
+            }
+        } catch (error) {
+            this.logger.error("Error fetching transactions: " + error.toString());
+        }
+        return transactions;
+    },
+    newgetPromotions() {
+        var headerPromotions = [];
+        try {
+            var orderPriceAdjustments = this.dwOrder.getPriceAdjustments().toArray();
+            var shippingPriceAdjustments = this.dwOrder.getAllShippingPriceAdjustments().toArray();
+    
+            // Order-level promotions
+            for (var orderPriceAdjust of orderPriceAdjustments) {
+                var promotionData = this.newgetPromotionData(orderPriceAdjust);
+                if (promotionData) {
+                    headerPromotions.push(promotionData);
+                }
+            }
+    
+            // Shipping-level promotions
+            for (var shippingPriceAdjust of shippingPriceAdjustments) {
+                var promotionData = this.newgetPromotionData(shippingPriceAdjust);
+                if (promotionData) {
+                    headerPromotions.push(promotionData);
+                }
+            }
+    
+            // Product-level promotions
+            for (var lineItem of this.dwAllProductLines) {
+                var lineItemPriceAdjustments = lineItem.getPriceAdjustments().toArray();
+    
+                for (var linePriceAdjust of lineItemPriceAdjustments) {
+                    var promotionData = this.newgetPromotionData(linePriceAdjust);
+                    if (promotionData) {
+                        headerPromotions.push(promotionData);
+                    }
+                }
+            }
+        } catch (error) {
+            this.logger.error(error);
+        }
+    
+        return headerPromotions;
+    },
+    newgetPromotionData(priceAdjustment) {
+        try {
+            var promo_id = priceAdjustment.promotionID;
+            var promotion = priceAdjustment.getPromotion();
+
+            var discount = priceAdjustment;
+            var lineChargePerUnit = discount;
+            for (var pli of this.dwAllProductLines) {
+                var proratedLineCharges = this.newgetProratedLineCharges(pli);
+            
+           var amount_perunit = proratedLineCharges[0].lineCharges[0].amount_per_unit;
+            var awardType = "";
+            if (priceAdjustment.appliedDiscount) {
+                switch (priceAdjustment.appliedDiscount.getType()) {
+                    case Discount.TYPE_PERCENTAGE:
+                    case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                        awardType = "PCTOFF";
+                        break;
+                    case Discount.TYPE_AMOUNT:
+                        awardType = "Dollar Off";
+                        break;
+                    case Discount.TYPE_FREE_SHIPPING:
+                        awardType = "FREE SHIPPING";
+                        break;
+                    default:
+                        awardType = "OTHER";
+                        break;
+                }
+            }
+    
+            var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
+            return {
+                award_id: promotion && promotion.custom && promotion.custom.awardID 
+                    ? promotion.custom.awardID.toString() 
+                    : promo_id,
+                promo_id: promo_id,
+                type: awardType,
+                description: callOutMessage ? callOutMessage.toString() : "",
+                amount : Math.abs(priceAdjustment.getPriceValue()),
+                amount_per_unit: amount_perunit
+            };
+        }
+        } catch (error) {
+            this.logger.error(error);
+            return null;
+        }
+    },
+    omsGetTaxesInfo: function () {
+        try {
+            var apiOrder = this.dwOrder;
+            var preferencesTaxes = [];
+
+            for (var shipment of this.dwShipments) {
+                var shippingLineItems = shipment.getShippingLineItems().toArray();
+                for (var shippingLineItem of shippingLineItems) {
+                    var taxBasisAmount = new Money(0, apiOrder.currencyCode);
+                    var taxAmount = new Money(0, apiOrder.currencyCode);
+                    var grossPrice = shippingLineItem.adjustedGrossPrice;
+                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
+                        taxBasisAmount = shippingLineItem.adjustedNetPrice;
+                        taxAmount = shippingLineItem.tax;
+                    }
+                    
+                    preferencesTaxes.push({
+                        name: "VAT",
+                        percentage: 0.00,
+                        amount: formatUtil.formatMoneyValue(taxAmount),
+                        taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                    });
+                }
+            }
+        } catch (error) {
+            this.logger.error(error);
+            return [];
+        }
+        return preferencesTaxes;
+    },
+    newgetShipmentPreference: function () {
+        var shipmentPreferencesData = [];
+        var shipmentPreferences = preferences.getValue("OmsShipmentPreferences");
+        var shipmentSettings = JSONHelper.parse(shipmentPreferences);
+        var defaultShipment = this.dwOrder.getDefaultShipment();
+        var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
+        var shippingMethodName = this.apiAttributes.omsShippingMethod;
+        
+        var currentDate = new Date(); 
+        var maxDeliverDate = new Date(currentDate); 
+        var minDeliverDate = new Date(currentDate);
+
+        var apiOrder = this.dwOrder;
+        var maxDeliverDateTimestamp = (maxDeliverDate.getTime() / 1000).toFixed(9);
+        var minDeliverDateTimestamp = (minDeliverDate.getTime() / 1000).toFixed(9); 
+     
+        var ship_info = {
+            carrier: null,
+            reason: null,
+            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
+            instructions: []
+        };
+        var pricebreakdownData = [];
+        var pricebreakdown = {
+            name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+            category: this.pricingAttr.CHARGE_CATEGORY_PRICE,
+            amount: formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalGrossPrice()),
+            reason: null,
+            description: null,
+            taxes: this.omsGetTaxesInfo(),
+            discounts: this.newgetPromotions()
+        };
+        pricebreakdownData.push(pricebreakdown);
+    
+        var shipData = Object.assign(shipmentSettings[shippingMethodID], {
+            id: defaultShipment.UUID, 
+            type: "SHIP",
+            method: "STANDARD",
+            max_deliver_date: maxDeliverDateTimestamp, 
+            min_deliver_date: minDeliverDateTimestamp,
+            instructions: [],
+            pickup_info: null,
+            ship_info: ship_info,
+            price_breakdown: pricebreakdownData,
+            instructions: null   
+        });
+    
+        shipmentPreferencesData.push(shipData);
+        return shipmentPreferencesData; 
+    },
+    newgetProductLines: function () {
+        var productLines = [];
+        var line_number = 1;
+        for (var pli of this.dwAllProductLines) {
+            var proratedLineCharges = this.getProratedLineCharges(pli);
+            var proratedTaxLines = [];
+            var quantity = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
+            for (var i = 0; i < quantity; i++) {
+                var productLine = {};
+                var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
+                productLine.line_number = line_number;
+                productLine.quantity = quantity;
+                productLine.reservation_id = "RES123";
+                productLine.fulfillment_preference_id = "8dfb6c6c-5147-45d0-9f03-0a783cfea120";             // add to code 
+                productLine.gift_preference_id = null;
+                productLine.product = this.newgetProductInfo(pli);
+                productLine.line_order_type =this.orderAttrs.ORDER_PURPOSE;
+                var pricingInfo = this.newgetLinePriceInfo(pli, proratedLineCharge, proratedTaxLines[i]);
+                var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
+                var currencyCode = this.dwOrder.getCurrencyCode();
+                var tax_Line = proratedTaxLines[i];
+                
+                if (tax_Line) {
+                    unitTax = tax_Line.unitTax;
+                    uniTaxBasis = tax_Line.unitTaxable;
+                    taxAmount = new Money(unitTax, currencyCode);
+                    taxBasisAmount = new Money(uniTaxBasis, currencyCode);
+                } else {
+                    unitTax = proratedLineCharge.tax;
+                    uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
+                    taxAmount = new Money(unitTax, currencyCode);
+                    taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
+                }
+                           
+                productLine.line_price_breakdown = {
+                    pricing: pricingInfo,
+                    category: null,
+                    name: null,
+                    reason: null,
+                    taxes: [{
+                        name: this.pricingAttr.TAX_TYPE_VAT,
+                        percentage: pli.getTaxRate(),
+                        unit_tax_amount: formatUtil.formatMoneyValue(taxAmount),  // Ensure it's a number
+                        unit_taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                    }]
+                };
+                
+                productLine.instructions = [];
+                productLine.tags = [];
+                        
+                productLines.push(productLine);
+                line_number++;
+            }
+        }
+        return productLines;
+    },
+    newgetLinePriceInfo: function (pli, proratedLineCharge, taxLine) {
+        try {
+            var currencyCode = this.dwOrder.getCurrencyCode();
+
+            var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(pli.product.brand);
+            var salePricebook = applicablePriceBooks.salePricebook || {};
+            var listPricebook = applicablePriceBooks.listPricebook || {};
+
+            var priceModel = pli.product.priceModel;
+
+            var fromPromotionPricebook = pricingHelper.fromPromotionPricebook(priceModel);
+            var fromMarkdownPricebook = pricingHelper.fromMarkdownPricebook(priceModel);
+
+            // Unit price of the product for the sale pricebook
+            var unitSalePrice = priceModel.getPriceBookPrice(salePricebook.ID);
+
+            // Unit price of the product for the list/markdown pricebook
+            var unitStandardPrice = priceModel.getPriceBookPrice(listPricebook.ID);
+
+            var priceType = "";
+            // Determines the price type based on the unit price of the product line item
+            switch (true) {
+                case fromPromotionPricebook:
+                    priceType = this.pricingAttr.PRICE_TYPE_PROMOTION;
+                    break;
+                case fromMarkdownPricebook:
+                    priceType = this.pricingAttr.PRICE_TYPE_MARKDOWN;
+                    break;
+                default:
+                    priceType = this.pricingAttr.PRICE_TYPE_REGULAR;
+                    break;
+            }
+            var currentPriceValue = proratedLineCharge ? proratedLineCharge.currentPrice : pli.basePrice.value;
+            var currentPrice = new Money(currentPriceValue, currencyCode);
+            var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
+
+            if (taxLine) {
+                unitTax = taxLine.unitTax;
+                uniTaxBasis = taxLine.unitTaxable;
+                taxAmount = new Money(unitTax, currencyCode);
+                taxBasisAmount = new Money(uniTaxBasis, currencyCode);
+            } else {
+                unitTax = proratedLineCharge.tax;
+                uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
+                taxAmount = new Money(unitTax, currencyCode);
+                taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
+            }
+
+            return {
+                current_price:  parseFloat(formatUtil.formatMoneyValue(currentPrice)),
+                list_price:  parseFloat(formatUtil.formatMoneyValue(unitStandardPrice)),
+                retail_price:unitSalePrice ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
+                type: priceType
+            };
+        } catch (error) {
+            this.logger.error(error);
+            return {};
+        }
+    },
+    newgetProductInfo: function (pli) {
+        try {
+            var lineProduct = pli.product;
+            var variationModel = lineProduct.getVariationModel();
+            var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
+            var lineStyleNumber = lineProduct.variant ? variationModel.master.ID : pli.productID;
+            var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
+    
+            return {
+                style: lineStyleNumber,
+                sku: pli.getProductID(),
+                sku_brand: brandCode,
+                type: this.orderAttrs.ITEM_TYPE_MERCH,
+                descriptions: [
+                    {
+                        locale: "ja_JP" || this.dwOrder.getCustomerLocaleID(),
+                        description: lineDesc
+                    }
+                ],
+                color_descriptions: [
+                    {
+                        locale: "ja_JP",
+                        description: lineDesc
+                    }
+                ],
+                size_descriptions: [
+                    {
+                        locale: "ja_JP",
+                        description: lineDesc
+                    }
+                ],
+                style_descriptions: [
+                    {
+                        locale: "ja_JP",
+                        description: lineDesc
+                    }
+                ],
+                vendor_details: null,
+                tax_code: pli.getTaxClassID(),
+                hs_code: null,
+                tags: []
+            };
+        } catch (error) {
+            this.logger.error(error);
+            return {};
+        }
+    },
     /**
      * @method getOrderHeader
      *
