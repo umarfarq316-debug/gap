@@ -512,6 +512,10 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .top-category-content .content-asset-slot {
         margin-top: 16px;
         margin-bottom: -30px;
+
+        @include media-breakpoint-down(sm) {
+            margin-bottom: -4px;
+        }
     }
     @include media-breakpoint-down(sm) {
         .tab-content {
