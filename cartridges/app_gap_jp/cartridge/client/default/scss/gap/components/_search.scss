@@ -525,16 +525,13 @@ input#newPasswordConfirm:not(:invalid) ~ label {
                 font-style: normal;
                 font-weight: 400;
                 line-height: 32px;
-            }
+            } 
             .matching-result-count {
-                padding-top: 8px;
-            }
-            .matching-result-count {
-                padding-top: 8px;
+                padding-top: 4px;
                 font-size: 14px;
                 font-style: normal;
                 font-weight: 400;
-                line-height: 20px;
+                line-height: normal;
             }
         }
 
@@ -676,4 +673,78 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     #quickViewModal .swatch.row[data-attr=size2], #shopLookModal .swatch.row[data-attr=size2] {
         margin-bottom: 12px;
     }
+    .search-refinements-with-results {
+        .header-bar {
+            padding: 16px 0;
+        }
+        .filter-header {
+            box-shadow: none;
+        }
+    }
+    .mobile-applied-filter-chips .selected-refinement {
+        margin: 4px 1rem 2px 0;
+    }
+    .clear-filters {
+       .secondary-bar {
+        padding-bottom: 16px !important;
+        padding-top: 12px;
+       } 
+    }
+    .refinements .title {
+        padding: 16px 0;
+    }
+    .department-filter {
+        padding: 0 0.8rem 1.6rem 0rem;
+        height: auto;
+    }
+}
+
+.refinements .color-attribute .color-selected {
+    border-width: 2px;
+    width: 5rem;
+}
+
+.applied-filters-container .selected-refinement, .refinement-bar .selected-refinement {
+    color: #2b2b2b;
+    background: #E6E9EF;
+}
+
+#quickViewModal .js-attribute-selector.unselectable:disabled, #quickViewModal .js-attribute-selector.not-available:disabled, #shopLookModal .js-attribute-selector.unselectable:disabled, #shopLookModal .js-attribute-selector.not-available:disabled {
+    background: transparent !important;
+    border: 2px solid #E6E9EF !important;
+    padding: 0;
+    margin-right: 4px;
+    overflow: hidden;
+    color: #C5C7D0 !important;
+    padding: 8px 16px;
+    margin-right: 8px;
+    margin-bottom: 16px;
+}
+#quickViewModal .js-attribute-selector.unselectable:disabled::after, #quickViewModal .js-attribute-selector.not-available:disabled::after, #shopLookModal .js-attribute-selector.unselectable:disabled::after, #shopLookModal .js-attribute-selector.not-available:disabled::after {
+    background: #E6E9EF !important;
+    width: 100px;
+    height: 1px;
+    left: -14px;
+    top: 4px;
+    border: 0.1rem solid #EDEDED;
+    transform: rotate(-45deg);
+    bottom: -5%;
+    overflow: hidden;
+}
+.product-detail .attributes .swatch-circle {
+    overflow: hidden;
+}
+
+#quickViewModal  .color-value.swatch-circle.swatch-value.unselectable .swatch-circle.swatch-value {
+    opacity: 0.3;
+    
+}
+
+#quickViewModal  .pdp-color-swatches .color-attribute .swatch-circle .slash-line { 
+    background: #EDEDED;
+    border: 0.1rem solid #EDEDED;
+    transform: rotate(-46deg); 
+}
+#quickViewModal .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
+    opacity: 1; 
 }
