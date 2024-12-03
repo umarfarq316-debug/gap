@@ -101,11 +101,10 @@
 }
 
 .scrolled-sticky {
-    .applied-filters {
+    .applied-filters-container .selected-refinement {
         @include media-breakpoint-down(sm) {
-            padding: 8px 20px;
+            margin-top: 8px;
         }
-        
     }
 }
 
