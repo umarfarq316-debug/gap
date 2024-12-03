@@ -572,7 +572,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         @include media-breakpoint-down(sm) {
             position: relative;
             top: 8px;
-            margin-left: 0;
         }
     }
 
@@ -784,4 +783,44 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 #quickViewModal .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
     opacity: 1; 
+}
+
+#quickViewModal .js-attribute-selector.longTextJS.unselectable:disabled::after {
+    background: #E6E9EF !important;
+    width: 17.365rem;
+    height: 1px;
+    left: -9px;
+    top: 2px;
+    border: 0.1rem solid #EDEDED;
+    -webkit-transform: rotate(-25deg);
+    transform: rotate(-25deg);
+    bottom: -5%;
+    overflow: hidden;
+}
+
+#quickViewModal .js-attribute-selector.unselectable:disabled, #quickViewModal .js-attribute-selector.not-available:disabled {
+    width: auto;
+    min-width: 53px;
+    padding: 8px 16px;
+    margin-right: 8px;
+}
+
+#quickViewModal .attribute-selector-button.selectable.selected {
+    width: auto;
+    min-width: 53px;
+    padding: 8px 16px;
+    margin-right: 8px;
+    border: 2px solid #002554;
+}
+#quickViewModal .js-attribute-selector.unselectable:disabled::after, #quickViewModal .js-attribute-selector.not-available:disabled::after {
+    background: #E6E9EF !important;
+    width: 108px;
+    height: 1px;
+    left: -15px;
+    top: 7px;
+    border: 0.1rem solid #EDEDED;
+    -webkit-transform: rotate(-45deg);
+    transform: rotate(-40deg);
+    bottom: -5%;
+    overflow: hidden;
 }
