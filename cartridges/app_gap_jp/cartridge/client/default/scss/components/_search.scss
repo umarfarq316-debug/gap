@@ -702,8 +702,9 @@
         padding: 0;
         margin: 0;
         .slick-slide {
-            padding: 0 4px;
+            padding: 0 0 0 8px;
             cursor: pointer;
+            margin: 0;
         }
         .slick-current {
             li {
@@ -723,6 +724,9 @@
     .thumbnails {
         .slick-slider .slick-list {
             @include media-breakpoint-down(sm) {
+                height: 370px !important;
+            }
+            @media screen and (max-width:400px) {
                 height: 315px !important;
             }
         }
