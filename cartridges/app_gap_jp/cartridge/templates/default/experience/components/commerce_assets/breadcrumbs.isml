@@ -21,7 +21,7 @@
             <isif condition="${breadcrumbLink && loopStatus.index != listLength - 1 }">
                 <div class="separator d-inline-block">
                     <isif condition="${brandHelper.isGAPBrand()}">
-                        <img src="${URLUtils.staticURL('/images/breadcrumbsicon.png')}" alt=""/>
+                        <img src="${URLUtils.staticURL('/images/slash-new.svg')}" alt=""/>
                     <iselse>
                         <isinlinesvg svg_src="icon-right-simple" svg_width="5">
                     </isif>

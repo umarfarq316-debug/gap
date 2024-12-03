@@ -556,9 +556,42 @@ input#newPasswordConfirm:not(:invalid) ~ label {
             padding: 0;
         }
     }
-    .applied-filters .selected-refinement {
+    .search-applied-container .applied-filters-chips {
+        @include media-breakpoint-down(sm) {
+            margin-right: 0;
+        }
+    }
+
+    .applied-filters-container .selected-refinement {
         @include media-breakpoint-down(sm) {
             margin: 16px;
+            margin-bottom: 0;
+        }
+    }
+
+    .applied-filters .clear-filters {
+        @include media-breakpoint-down(sm) {
+            position: relative;
+            top: 8px;
+            margin-left: 0;
+        }
+    }
+
+    .applied-filters-container .selected-refinement:nth-child(odd) {
+        @include media-breakpoint-down(sm) {
+            margin-right: 0;
+        }
+    }
+
+    .applied-filters-container .selected-refinement:nth-child(even) {
+        @include media-breakpoint-down(sm) {
+            margin-left: 0;
+        }
+    }
+
+    .search-applied-container {
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 16px;
         }
     }
 
@@ -597,6 +630,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
     @include media-breakpoint-down(sm) {
         padding-bottom: 16px;
+        padding-top: 0;
     }
 }
 
