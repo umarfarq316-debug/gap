@@ -149,6 +149,9 @@ OrderManager.prototype = {
 
     createOrderDataNew: function () {
         var neworderData = {};
+        var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+        var activeBrandID = isGAPBrand? "GAP": "BR";
         var orderDateCal = new Calendar(this.dwOrder.getCreationDate());
         orderDateCal.setTimeZone(Site.timezone);
         neworderData.order_number = this.dwOrder.getOrderNo();
@@ -179,7 +182,7 @@ OrderManager.prototype = {
             channel: this.apiAttributes.CHANNEL,
             created_by: null,
             order_source: {
-                checkout_provider: "GAP",
+                checkout_provider: activeBrandID,
                 location: null,
                 location_id: null
             },
