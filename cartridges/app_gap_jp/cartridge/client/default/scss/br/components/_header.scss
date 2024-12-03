@@ -143,6 +143,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 color: $black;
             }
         }
+        .header-br-search::placeholder {
+            @include media-breakpoint-up(lg) {
+                color: $black;
+            }
+        }
         .nav-link{
             &.selected {
                 color: #929292;

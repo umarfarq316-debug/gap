@@ -33,6 +33,17 @@
     }
 }
 
+.search {
+    .site-search {
+        .header-br-search {
+            &:focus {
+                background-image: none;
+                border-color: $lavender-gray;
+            }
+        }
+    }
+}
+
 @include media-breakpoint-down(xs) {
     .header-search {
         .site-search {
