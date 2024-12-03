@@ -243,14 +243,14 @@
                                     <span class="svg-icon icon svg-wrapper svg-icon-search br-plp-search-icon">
                                         <isinlinesvg svg_src="icon-search" svg_width="24" />
                                     </span>
-                                    <div class="search-show-long">
+                                    <div class="search-show-long header-desktop-search-br">
                                         <form role="search"
                                             action="${URLUtils.url('Search-Show')}"
                                             method="get"
                                             name="simpleSearch"
                                         >
                                             <isinlinesvg svg_src="icon-search" svg_width="24" />
-                                            <input class="form-control search-field header-search-input"
+                                            <input class="form-control search-field header-br-search"
                                                 type="search"
                                                 name="q"
                                                 value="${"productSearch" in pdict ? pdict.productSearch.headerSearchValue : ""}"
