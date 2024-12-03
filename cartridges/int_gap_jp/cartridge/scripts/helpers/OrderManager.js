@@ -109,7 +109,7 @@ OrderManager.prototype = {
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderDataNew();
 
-            return OMSService.postOrderToOMS(this.dwOrder.getOrderNo(), orderData);
+            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
         } catch (error) {
             this.logger.error(error);
 
@@ -166,7 +166,7 @@ OrderManager.prototype = {
             loyalty_tier: null,
             loyalty_member_id: null,
             customer_id: paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder),
-            customer_type: this.dwOrder.customer.isRegistered() ? "MEMBER" : "GUEST",
+            customer_type: this.dwOrder.customer.isRegistered() ?  Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
             first_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.firstName : "",
             last_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.lastName : "",
             business_name:this.orderAttrs.LINE_OF_BUSINESS,
@@ -194,8 +194,8 @@ OrderManager.prototype = {
             order_references: null,
             tags: []
         };
-        neworderData.line_items = this.newgetProductLines();
-        neworderData.fulfillment_preferences = this.newgetShipmentPreference();
+        neworderData.line_items = this.omsGetProductLines();
+        neworderData.fulfillment_preferences = this.omsGetShipmentPreference();
         neworderData.gift_preferences = [];
         neworderData. additional_charges = [];
         neworderData. donations = [];
@@ -204,7 +204,7 @@ OrderManager.prototype = {
         neworderData.tags=  ["ORDER_PURPOSE_REGULAR"];
         return neworderData;
     },
-    newgetProratedLineCharges: function (lineItem) {
+    omsGetProratedLineCharges: function (lineItem) {
         var proratedLineCharges = [];
 
         var currencyCode = this.dwOrder.getCurrencyCode();
@@ -356,7 +356,7 @@ OrderManager.prototype = {
         }
         return transactions;
     },
-    newgetPromotions() {
+    omsGetPromotions() {
         var headerPromotions = [];
         try {
             var orderPriceAdjustments = this.dwOrder.getPriceAdjustments().toArray();
@@ -364,7 +364,7 @@ OrderManager.prototype = {
     
             // Order-level promotions
             for (var orderPriceAdjust of orderPriceAdjustments) {
-                var promotionData = this.newgetPromotionData(orderPriceAdjust);
+                var promotionData = this.omsGetPromotionData(orderPriceAdjust);
                 if (promotionData) {
                     headerPromotions.push(promotionData);
                 }
@@ -372,7 +372,7 @@ OrderManager.prototype = {
     
             // Shipping-level promotions
             for (var shippingPriceAdjust of shippingPriceAdjustments) {
-                var promotionData = this.newgetPromotionData(shippingPriceAdjust);
+                var promotionData = this.omsGetPromotionData(shippingPriceAdjust);
                 if (promotionData) {
                     headerPromotions.push(promotionData);
                 }
@@ -383,7 +383,7 @@ OrderManager.prototype = {
                 var lineItemPriceAdjustments = lineItem.getPriceAdjustments().toArray();
     
                 for (var linePriceAdjust of lineItemPriceAdjustments) {
-                    var promotionData = this.newgetPromotionData(linePriceAdjust);
+                    var promotionData = this.omsGetPromotionData(linePriceAdjust);
                     if (promotionData) {
                         headerPromotions.push(promotionData);
                     }
@@ -395,7 +395,7 @@ OrderManager.prototype = {
     
         return headerPromotions;
     },
-    newgetPromotionData(priceAdjustment) {
+    omsGetPromotionData(priceAdjustment) {
         try {
             var promo_id = priceAdjustment.promotionID;
             var promotion = priceAdjustment.getPromotion();
@@ -403,7 +403,7 @@ OrderManager.prototype = {
             var discount = priceAdjustment;
             var lineChargePerUnit = discount;
             for (var pli of this.dwAllProductLines) {
-                var proratedLineCharges = this.newgetProratedLineCharges(pli);
+                var proratedLineCharges = this.omsGetProratedLineCharges(pli);
             
            var amount_perunit = proratedLineCharges[0].lineCharges[0].amount_per_unit;
             var awardType = "";
@@ -459,7 +459,7 @@ OrderManager.prototype = {
                     }
                     
                     preferencesTaxes.push({
-                        name: "VAT",
+                        name: this.pricingAttr.TAX_TYPE_VAT,
                         percentage: 0.00,
                         amount: formatUtil.formatMoneyValue(taxAmount),
                         taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
@@ -472,7 +472,7 @@ OrderManager.prototype = {
         }
         return preferencesTaxes;
     },
-    newgetShipmentPreference: function () {
+    omsGetShipmentPreference: function () {
         var shipmentPreferencesData = [];
         var shipmentPreferences = preferences.getValue("OmsShipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences);
@@ -502,14 +502,13 @@ OrderManager.prototype = {
             reason: null,
             description: null,
             taxes: this.omsGetTaxesInfo(),
-            discounts: this.newgetPromotions()
+            discounts: this.omsGetPromotions()
         };
         pricebreakdownData.push(pricebreakdown);
     
         var shipData = Object.assign(shipmentSettings[shippingMethodID], {
             id: defaultShipment.UUID, 
             type: "SHIP",
-            method: "STANDARD",
             max_deliver_date: maxDeliverDateTimestamp, 
             min_deliver_date: minDeliverDateTimestamp,
             instructions: [],
@@ -522,7 +521,7 @@ OrderManager.prototype = {
         shipmentPreferencesData.push(shipData);
         return shipmentPreferencesData; 
     },
-    newgetProductLines: function () {
+    omsGetProductLines: function () {
         var productLines = [];
         var line_number = 1;
         for (var pli of this.dwAllProductLines) {
@@ -537,9 +536,9 @@ OrderManager.prototype = {
                 productLine.reservation_id = "RES123";
                 productLine.fulfillment_preference_id = "8dfb6c6c-5147-45d0-9f03-0a783cfea120";             // add to code 
                 productLine.gift_preference_id = null;
-                productLine.product = this.newgetProductInfo(pli);
+                productLine.product = this.omsGetProductInfo(pli);
                 productLine.line_order_type =this.orderAttrs.ORDER_PURPOSE;
-                var pricingInfo = this.newgetLinePriceInfo(pli, proratedLineCharge, proratedTaxLines[i]);
+                var pricingInfo = this.omsGetLinePriceInfo(pli, proratedLineCharge, proratedTaxLines[i]);
                 var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
                 var currencyCode = this.dwOrder.getCurrencyCode();
                 var tax_Line = proratedTaxLines[i];
@@ -578,7 +577,7 @@ OrderManager.prototype = {
         }
         return productLines;
     },
-    newgetLinePriceInfo: function (pli, proratedLineCharge, taxLine) {
+    omsGetLinePriceInfo: function (pli, proratedLineCharge, taxLine) {
         try {
             var currencyCode = this.dwOrder.getCurrencyCode();
 
@@ -637,7 +636,7 @@ OrderManager.prototype = {
             return {};
         }
     },
-    newgetProductInfo: function (pli) {
+    omsGetProductInfo: function (pli) {
         try {
             var lineProduct = pli.product;
             var variationModel = lineProduct.getVariationModel();
