@@ -251,6 +251,12 @@ module.exports = {
             if (oneSize.find(".attribute button.selectable").length == 1) {
                 oneSize.find(".attribute button.selectable").trigger("click");
             }
+            $('.attributeslengthJS button').each(function() {
+                var buttonContent = $(this).html().trim().replace(/\s+/g, '');  // Get and clean up button content
+                if (buttonContent.length > 4) {  // If content length is more than 5
+                  $(this).addClass('longTextJS');  // Add class
+                }
+            });
         });
 
     },
