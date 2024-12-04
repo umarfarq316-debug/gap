@@ -173,7 +173,7 @@ OrderManager.prototype = {
             first_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.firstName : "",
             last_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.lastName : "",
             business_name:this.orderAttrs.LINE_OF_BUSINESS,
-            email: this.dwOrder.customer.profile.email,
+            email: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.email : "",
            phone_number: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.phoneHome : ""
         };
 
