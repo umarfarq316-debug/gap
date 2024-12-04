@@ -1011,12 +1011,6 @@
             .slick-list.draggable .slick-track {
                 display: flex
             }
-            .slick-slide.slick-current:first-child {
-                margin-left: 0;
-            }
-            .slick-slide.slick-current:last-child {
-                margin-right: 0;
-            }
             .thumbnails .slick-slide {
                 margin: 4px;
             }
@@ -1042,7 +1036,7 @@
     .product-detail {
         .pdp-main-carousel .slick-slide div:first-child {
             @include media-breakpoint-down(sm) {
-                display: flex;
+                display: flex !important;
             }
         }
         .product-details-section .product-image-container .carousel-indicators .slick-slide {
