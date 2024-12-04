@@ -481,6 +481,7 @@ module.exports = function () {
     $("body").on("click",".br-plp-search-icon", function () {
         $(this).hide(); $(".search-show-long").show();
         $(".search-show-long .header-search-input").focus();
+        $(".search-show-long .header-br-search").focus();
     });
 
     if ($(".br-section .search-box-section").length > 0) {
