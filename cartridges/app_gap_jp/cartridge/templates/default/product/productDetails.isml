@@ -34,7 +34,7 @@
     <isset name="storeProductId" value="${pdict.storeProdId ? pdict.storeProdId : product.id}" scope="page" />
     <isset name="storeInventoryPageUrl" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_GAP_STORESTOCK',pdict.params,)}" scope="page" />
     <isset name="storeInventoryPageUrlBR" value="${(pdict.cid) ? URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK', pdict.params, '&', 'cid', pdict.cid) : URLUtils.url("StoreInventorySearch-Show", 'pid', storeProductId,'mlink','JP_BR_STORESTOCK',pdict.params)}" scope="page" />
-    
+
     <isif condition="${virtusizeEnable}">
         <input type="hidden" class="virtu-size-data" value="${pdict.virtuSizeObj}">
         <input type="hidden" class="virtu-size-prodId" value="${pdict.product.id}">
