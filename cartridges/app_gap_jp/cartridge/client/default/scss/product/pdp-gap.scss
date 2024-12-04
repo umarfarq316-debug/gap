@@ -657,7 +657,7 @@
     .size-chart {
         position: absolute;
         right: 0;
-        top: -15px;
+        top: -11px;
     }
 }
 
@@ -1035,5 +1035,34 @@
 .storeinventorymain {
     .form-group .custom-select.svg-bg-icon-arrow-down {
         background-position: 95%;
+    }
+}
+
+.PDP-page {
+    .product-detail {
+        .pdp-main-carousel .slick-slide div:first-child {
+            @include media-breakpoint-down(sm) {
+                display: flex;
+            }
+        }
+        .product-details-section .product-image-container .carousel-indicators .slick-slide {
+            @include media-breakpoint-down(sm) {
+                height: auto;
+                margin-bottom: 0;
+                margin-top: 0;
+            }
+        }
+    }
+}
+
+.PDP-page {
+    .product-detail {
+        @include media-breakpoint-down(sm) {
+            overflow: hidden;
+            touch-action: manipulation; /* Prevent pinch zoom */
+            user-select: none; /* Prevent text selection, which can lead to zoom */
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
     }
 }
