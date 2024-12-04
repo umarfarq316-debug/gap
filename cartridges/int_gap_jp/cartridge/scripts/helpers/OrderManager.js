@@ -342,7 +342,7 @@ OrderManager.prototype = {
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
                      
-                    var address = paymentRequestDataHelper.copyAddressToObjecOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
     
                     if (!empty(transactionGuid)) {
                         transactions.push({
