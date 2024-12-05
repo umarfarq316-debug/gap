@@ -18,7 +18,8 @@
             ns: "product"
         };
         var colorDetails = require("dw/catalog/ProductMgr").getProduct(pdict.product.id);
-        var styleId = colorDetails.masterProduct.ID;
+        // eslint-disable-next-line no-unused-vars
+        var styleId = colorDetails && colorDetails.masterProduct && colorDetails.masterProduct.ID ? colorDetails.masterProduct.ID : null;
     </isscript>
 
     <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page" />
