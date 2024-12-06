@@ -816,13 +816,47 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 #quickViewModal .js-attribute-selector.unselectable:disabled::after, #quickViewModal .js-attribute-selector.not-available:disabled::after {
     background: #E6E9EF !important;
-    width: 108px;
+    width: 112px;
     height: 1px;
-    left: -15px;
-    top: 7px;
+    left: -14px;
+    top: 5px;
     border: 0.1rem solid #EDEDED;
-    -webkit-transform: rotate(-45deg);
-    transform: rotate(-40deg);
+    transform: rotate(-38deg);
     bottom: -5%;
     overflow: hidden;
+}
+
+#quickViewModal .js-attribute-selector.unselectable:disabled, #quickViewModal .js-attribute-selector.not-available:disabled {
+    width: 53px;
+    padding: 0 !important;
+    margin-right: 8px;
+    height: 42px !important;
+}
+
+button.js-attribute-selector.longTextJS {
+    width: 90px !important;
+    padding: 0 !important;
+    height: 42px !important;
+}
+
+#quickViewModal {
+    .js-attribute-selector.attribute-selector-button.selectable {
+        width: auto;
+        min-width: 53px;
+        padding: 8px 16px;
+        margin-right: 8px;
+    }
+
+    .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
+        position: absolute;
+        width: 7.365rem;
+        height: 1px;
+        left: -19px;
+        top: 1.8rem;
+        background: #fff;
+        border-radius: 0.2rem;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+        z-index: 1;
+    }
 }
