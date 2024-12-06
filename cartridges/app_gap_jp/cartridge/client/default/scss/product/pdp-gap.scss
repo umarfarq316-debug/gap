@@ -425,6 +425,13 @@
     .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border: 2px solid #404040;
         padding: 2px;
+        height: 34px;
+        width: 34px;
+
+        @include media-breakpoint-down(sm) {
+            height: 32px;
+            width: 32px;
+        }
     }
     .product-details-block {
         @include media-breakpoint-up(md) {
@@ -579,6 +586,7 @@
     .form-group .custom-select.svg-bg-icon-arrow-down {
         background-size: 10px;
         width: 57px !important;
+        height: 48px;
     }
 }
 .variation-attribute-label::after {
@@ -693,7 +701,7 @@
         color: #C5C7D0 !important;
         padding: 8px 16px;
         margin-right: 8px;
-        margin-bottom: 16px;
+        margin-bottom: 8px;
         width: 53px;
     }
     .size-block .attribute-selector-button.not-available {
@@ -745,7 +753,7 @@
     }
     .js-attribute-selector.attribute-selector-button.selectable {
         margin-right: 8px;
-        margin-bottom: 16px;
+        margin-bottom: 8px;
         font-size: 16px;
         font-style: normal;
         line-height: 22px; /* 137.5% */
@@ -813,7 +821,7 @@
     }
     .product-detail .prices {
         @include media-breakpoint-down(md) {
-            padding-top: 8px;
+            padding-top: 4px;
         }
     }
     .gaiax-container.container-fluid {
@@ -870,12 +878,14 @@
 
     .outofstockinsidetotal a {
         padding: 0 16px;
+        padding-left: 8px;
         @include media-breakpoint-up(md) {
             font-size: 16px !important;
         }
     }
     .pdp-wishlist-section .add-to-cart.sticky-add-to-cart {
         font-size: 16px !important;
+        height: 48px;
     }
     .p-w-r .pr-review-display.pr-rd-display-desktop footer.pr-rd-main-footer {
         border: none !important;
@@ -902,10 +912,10 @@
 .product-details-block {
     .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-read-and-write .pr-snippet-write-review-link.pr-underline {
         text-decoration: none !important;
-        font-size: 16px !important;
+        font-size: 14px !important;
 
-        @include media-breakpoint-down(md) {
-            font-size: 14px !important;
+        @include media-breakpoint-down(sm) {
+            font-size: 12px !important;
         }
     }
 }
@@ -1047,6 +1057,18 @@
             }
         }
     }
+
+    .product-attribute-tabs {
+        margin-top: 32px;
+    }
+
+    .pdp-carousels .pdp-main-carousel img {
+        margin-bottom: 0 !important;
+    }
+
+    .pdp-main-carousel .slick-slide div:first-child {
+        display: flex;
+    }
 }
 
 .PDP-page {
@@ -1058,5 +1080,11 @@
             -webkit-user-select: none;
             -webkit-touch-callout: none;
         }
+    }
+}
+
+.product-breadcrumb .breadcrumbs {
+    @include media-breakpoint-down(sm) {
+        border: 1px solid #E6E9EF !important;
     }
 }
