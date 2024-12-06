@@ -425,12 +425,13 @@
     .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border: 2px solid #404040;
         padding: 2px;
-        height: 34px;
-        width: 34px;
+        height: 38px;
+        width: 38px;
+        margin-top: -2px;
 
         @include media-breakpoint-down(sm) {
-            height: 32px;
-            width: 32px;
+            height: 36px;
+            width: 36px;
         }
     }
     .product-details-block {
