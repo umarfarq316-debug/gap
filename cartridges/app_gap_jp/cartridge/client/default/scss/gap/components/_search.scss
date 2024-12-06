@@ -758,7 +758,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     margin-right: 8px;
     margin-bottom: 16px;
 }
-#quickViewModal .js-attribute-selector.unselectable:disabled::after, #quickViewModal .js-attribute-selector.not-available:disabled::after, #shopLookModal .js-attribute-selector.unselectable:disabled::after, #shopLookModal .js-attribute-selector.not-available:disabled::after {
+#quickViewModal .js-attribute-selector.unselectable:disabled::after, #shopLookModal .js-attribute-selector.unselectable:disabled::after, #shopLookModal .js-attribute-selector.not-available:disabled::after {
     background: #E6E9EF !important;
     width: 100px;
     height: 1px;
@@ -859,4 +859,16 @@ button.js-attribute-selector.longTextJS {
         transform: rotate(-45deg);
         z-index: 1;
     }
+}
+
+#quickViewModal .js-attribute-selector.longTextJS.not-available:disabled::after {
+    background: #E6E9EF !important;
+    width: 220px;
+    height: 1px;
+    left: -20px;
+    top: -3px;
+    border: 0.1rem solid #EDEDED;
+    transform: rotate(-24deg);
+    bottom: -5%;
+    overflow: hidden;
 }
