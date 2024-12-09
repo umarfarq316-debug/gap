@@ -11,7 +11,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    postOrder: function (orderNumber, orderData) {
+    postOrder: function (orderNumber, orderData, isOrderPlaceRetry) {
         // script modules
         var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
         var APIConstants = require("*/cartridge/scripts/APIConstants");
@@ -24,6 +24,11 @@ module.exports = {
         };
         try {
             var accessToken = AuthHelper.getOAuthAccessToken();
+
+            if (isOrderPlaceRetry) {
+                accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+            }
+
             if (!accessToken) {
                 Logger.error("Attempted to call {0} without access token", APIConstants.ORDER_DETAILS_SERVICE);
             } else {

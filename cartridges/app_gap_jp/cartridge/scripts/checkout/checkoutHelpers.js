@@ -250,7 +250,7 @@ function createOrder(currentBasket) {
  * Attempts to submit the order to OMS
  * @param {dw.order.Order} order
  */
-function submitOrder(order) {
+function submitOrder(order, isOrderPlaceRetry) {
     var OMSPlaceOrderResult = {};
 
     // OMS API Call begins
@@ -261,7 +261,7 @@ function submitOrder(order) {
         if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
             var OMSOrder = new OrderManager(order);
             // creates new order in OMS
-            OMSPlaceOrderResult = OMSOrder.placeOrder();
+            OMSPlaceOrderResult = OMSOrder.placeOrder(isOrderPlaceRetry);
         }
 
     } catch (error) {
@@ -348,7 +348,7 @@ function placeOrder(order, fraudDetectionStatus) {
         }
 
         // submit order to Order Management System
-        var result = submitOrder(order);
+        var result = submitOrder(order, false);
     }
 
     return result;

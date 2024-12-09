@@ -104,12 +104,12 @@ OrderManager.prototype = {
      * This method creates the new order data in OMS by calling the OMS service
      * @returns {Object}
      */
-    placeOrder: function () {
+    placeOrder: function (isOrderPlaceRetry) {
         try {
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderDataNew();
 
-            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
+            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);
         } catch (error) {
             this.logger.error(error);
 
@@ -408,38 +408,38 @@ OrderManager.prototype = {
             for (var pli of this.dwAllProductLines) {
                 var proratedLineCharges = this.omsGetProratedLineCharges(pli);
             
-           var amount_perunit = proratedLineCharges[0].lineCharges[0].amount_per_unit;
-            var awardType = "";
-            if (priceAdjustment.appliedDiscount) {
-                switch (priceAdjustment.appliedDiscount.getType()) {
-                    case Discount.TYPE_PERCENTAGE:
-                    case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
-                        awardType = "PCTOFF";
-                        break;
-                    case Discount.TYPE_AMOUNT:
-                        awardType = "Dollar Off";
-                        break;
-                    case Discount.TYPE_FREE_SHIPPING:
-                        awardType = "FREE SHIPPING";
-                        break;
-                    default:
-                        awardType = "OTHER";
-                        break;
+                var amount_perunit = proratedLineCharges[0].lineCharges[0].amount_per_unit;
+                var awardType = "";
+                if (priceAdjustment.appliedDiscount) {
+                    switch (priceAdjustment.appliedDiscount.getType()) {
+                        case Discount.TYPE_PERCENTAGE:
+                        case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
+                            awardType = "PCTOFF";
+                            break;
+                        case Discount.TYPE_AMOUNT:
+                            awardType = "Dollar Off";
+                            break;
+                        case Discount.TYPE_FREE_SHIPPING:
+                            awardType = "FREE SHIPPING";
+                            break;
+                        default:
+                            awardType = "OTHER";
+                            break;
+                    }
                 }
+        
+                var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
+                return {
+                    award_id: promotion && promotion.custom && promotion.custom.awardID 
+                        ? promotion.custom.awardID.toString() 
+                        : promo_id,
+                    promo_id: promo_id,
+                    type: awardType,
+                    description: callOutMessage ? callOutMessage.toString() : "",
+                    amount : Math.abs(priceAdjustment.getPriceValue()),
+                    amount_per_unit: amount_perunit
+                };
             }
-    
-            var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
-            return {
-                award_id: promotion && promotion.custom && promotion.custom.awardID 
-                    ? promotion.custom.awardID.toString() 
-                    : promo_id,
-                promo_id: promo_id,
-                type: awardType,
-                description: callOutMessage ? callOutMessage.toString() : "",
-                amount : Math.abs(priceAdjustment.getPriceValue()),
-                amount_per_unit: amount_perunit
-            };
-        }
         } catch (error) {
             this.logger.error(error);
             return null;
