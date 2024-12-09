@@ -280,8 +280,8 @@ function copyAddressToObjectNew(apiAddress, email, emailKey) {
         state_province_name: apiAddress.stateCode,
         postal_code: apiAddress.postalCode,
         country_code: apiAddress.countryCode.value,
-        country_name: "JP",
-        verification_status: true ? "VALIDATED" : Enums.AVS_STATUS.NotVerified,
+        country_name: getCountryName(apiAddress.countryCode.value),
+        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.NotVerified,
         residential_address_flag: true,
     };
 
