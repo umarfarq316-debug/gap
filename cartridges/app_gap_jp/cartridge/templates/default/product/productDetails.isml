@@ -126,7 +126,12 @@
                                 </isloop>
 
                                 <isif condition="${virtusizeEnable}">
-                                    <div class="vs-placeholder-inpage"></div>
+                                    <div class="vs-placeholder-inpage">
+                                        <div class="collapse-expand-vs-kids-container" style="display:none">
+                                            <div class="collapse-vs-kids-btn collapsibleButton"> サイズをチェック  <span> <i class="svg-icon svg-icon-chevron-right vs-kid-arrow"></i>  </span> </div>
+                                            <div id="collapsibleDiv" class="collapsible-content " style="display:none"></div>
+                                        </div>
+                                    </div>
                                     <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
                                 </isif>
 
@@ -297,11 +302,6 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
-
-                                <isif condition="${virtusizeEnable}">
-                                    <div class="vs-placeholder-inpage"></div>
-                                    <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
-                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
