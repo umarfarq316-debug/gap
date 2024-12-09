@@ -430,11 +430,11 @@ var breakpointSize  = breakpointUtil.breakpoints.lg;
     window.addEventListener("load", function () {
         setTimeout( function(){
             if ($('#vs-kid').is(':visible')) {
-                // Append the content of #vs-kid to the collapsible div
-                $(".collapse-expand-vs-kids-container").show();
+                // Append the content of #vs-kid to the collapsible div    
                 $('#collapsibleDiv').append($("#vs-kid"));
+                $(".collapse-expand-vs-kids-container").show();
             }
-        },2000);
+        },3000);
 
         $(document).on('click', '.collapsibleButton', function() {
             $('#collapsibleDiv').slideToggle();
