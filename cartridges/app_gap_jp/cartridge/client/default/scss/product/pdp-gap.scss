@@ -887,6 +887,10 @@
     .pdp-wishlist-section .add-to-cart.sticky-add-to-cart {
         font-size: 16px !important;
         height: 48px;
+
+        @include media-breakpoint-down(sm) {
+            height: auto;
+        }
     }
     .p-w-r .pr-review-display.pr-rd-display-desktop footer.pr-rd-main-footer {
         border: none !important;
