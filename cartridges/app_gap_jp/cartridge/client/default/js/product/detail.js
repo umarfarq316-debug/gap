@@ -424,3 +424,22 @@ var breakpointSize  = breakpointUtil.breakpoints.lg;
     if (IsMobile) { 
         $(".first-size-link #productDetailSizeModal").remove();
     }
+
+
+    // virtusize js for kids 
+    window.addEventListener("load", function () {
+        setTimeout( function(){
+            if ($('#vs-kid').is(':visible')) {
+                // Append the content of #vs-kid to the collapsible div
+                $(".collapse-expand-vs-kids-container").show();
+                $('#collapsibleDiv').append($("#vs-kid"));
+            }
+        },2000);
+
+        $(document).on('click', '.collapsibleButton', function() {
+            $('#collapsibleDiv').slideToggle();
+            $(this).toggleClass('expand');
+        });
+
+    });
+    

@@ -1093,3 +1093,29 @@
         border: 1px solid #E6E9EF !important;
     }
 }
+.collapse-vs-kids-btn {
+    cursor: pointer;
+    margin-bottom: 8px;
+    .vs-kid-arrow {
+        background-size: 98%;
+        transform: rotate(90deg); 
+        margin-left: 6px;
+    }
+    span {
+        vertical-align: middle;
+    }
+    &.expand {
+        .vs-kid-arrow { 
+            transform: rotate(270deg);
+        }
+    }
+}
+
+#vs-kid {
+    .header  {
+        h1 {
+            color: #404040 !important;
+        }
+    }
+}
+
