@@ -225,6 +225,15 @@ module.exports = function () {
         }
     });
 
+    $('.header-desktop-search-br').on('submit', function (e) {
+        if($(window).width() > 767) {
+            if ($('.header-br-search').val().trim() === '') {
+                e.preventDefault(); // Stop form submission
+                return false; // Ensure no navigation
+            }
+        }
+    });
+
     $('.search-mobile').on('submit', function (e) {
         if ($('.modal-search').val().trim() === '') {
             e.preventDefault(); // Stop form submission

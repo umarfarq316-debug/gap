@@ -65,6 +65,24 @@
                     -webkit-appearance: none;
                 }
             }
+            .header-br-search {
+                padding: 8px 10px 5px 22px;
+                background: transparent;
+                border: 0;
+                color: white;
+                border-bottom: 1px solid #fff;
+                margin-bottom: 6px;
+                margin-right: 10px;
+                border-radius: 0;
+                margin-left: 15px;
+                &.is-invalid , &:not(:invalid):focus {
+                    background-image: none;
+                    border-color: $white;
+                }
+                &::-webkit-search-cancel-button {
+                    -webkit-appearance: none;
+                }
+            }
             .suggestions-wrapper-static {
                 display: none !important;
             }

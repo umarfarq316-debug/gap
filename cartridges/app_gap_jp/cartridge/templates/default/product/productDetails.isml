@@ -67,11 +67,21 @@
                 </div>
                 <div class="row product-details-section">
                     <!-- Product Images Carousel -->
+                    <div class="product-name-container d-md-none ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
+                        <h1 class="product-name">
+                            <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                            <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                                <isprint value="${pdict.tzaAttributes.h1}"/>
+                            <iselse>
+                                <isprint value="${product.productName}"/>
+                            </isif>
+                        </h1>
+                    </div>
                     <isinclude template="product/components/imageCarousel" />
 
                     <div class="col-12 col-lg product-details-block">
                         <div class="is-sticky">
-                            <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
+                            <div class="product-name-container d-none d-md-block ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
                                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
                                     <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
@@ -105,41 +115,46 @@
                                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                                 <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
                                     <div class="${attr.id}-block" data-attr="${attr.id}">
+                                        <isif condition="${product.variationAttributes && product.sizeChartId && attr.id == "size"}">
+                                            <div class="size-chart">
+                                                <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
+                                                <isinclude template="product/components/sizeChart" />
+                                            </div>
+                                        </isif>
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
 
-                                <!-- Size Chart -->
-                                <isif condition="${product.variationAttributes && product.sizeChartId}">
-                                    <div class="size-chart">
-                                        <isset name="modalTarget" value="${"productSizeModal"}" scope="page" />
-                                        <isinclude template="product/components/sizeChart" />
-                                    </div>
-                                </isif>
-
                                 <isif condition="${virtusizeEnable}">
-                                    <div class="vs-placeholder-inpage"></div>
+                                    <div class="vs-placeholder-inpage">
+                                        <div class="collapse-expand-vs-kids-container" style="display:none">
+                                            <div class="collapse-vs-kids-btn collapsibleButton"> サイズをチェック  <span> <i class="svg-icon svg-icon-chevron-right vs-kid-arrow"></i>  </span> </div>
+                                            <div id="collapsibleDiv" class="collapsible-content " style="display:none"></div>
+                                        </div>
+                                    </div>
                                     <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
                                 </isif>
 
-                                <div class="availability-qty">
-                                    <div class="qty-message-container">
-                                        <div class="simple-quantity form-group">
-                                            <isinclude template="product/components/quantity" />
+                                <div class="qty_error_msg"></div>
+                                <!-- Product Availability -->
+                                <div class="availability-message-container">
+                                    <isinclude template="product/components/productAvailability" />
+                                </div>
+                                <div class="d-flex pdp-wishlist-section">
+                                    <div class="availability-qty">
+                                        <div class="qty-message-container">
+                                            <div class="simple-quantity form-group">
+                                                <isinclude template="product/components/quantity" />
+                                            </div>
                                         </div>
                                     </div>
-
-                                    <!-- Product Availability -->
-                                    <div class="availability-message-container">
-                                        <isinclude template="product/components/productAvailability" />
+                                    <div class="prices-add-to-cart-actions">
+                                        <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
+                                        <isinclude template="product/components/addToCartProduct" />
+                                        <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}" />
                                     </div>
                                 </div>
-                                <div class="qty_error_msg"></div>
-                                <div class="prices-add-to-cart-actions">
-                                    <isset name="isQV" value="${!empty(isQuickView) && isQuickView}" scope="page" />
-                                    <isinclude url="${URLUtils.url('Wishlist-AddToWislistIcon', 'pid', product.id, 'isPDP', true, "isQuickView", isQV)}">
-                                    <isinclude template="product/components/addToCartProduct" />
-                                </div>
+
                                 <isif condition="${pdict.storeSearchEnable}">
                                     <div class="outofstockinside my-2 px-0">
                                         <div class="outofstockinsidetotal text-center">
@@ -171,7 +186,7 @@
                 <isset name="loopState" value="${{count: 1}}" scope="page" />
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <div class="row d-lg-none">
-                        <div class="col-12 col-xl-7 pdp-attributes-section">
+                        <div class="col-12 col-xl-7 pdp-attributes-section arrc-pdp">
                             <isinclude template="product/components/descriptionAndDetails" />
                         </div>
                     </div>
@@ -239,11 +254,21 @@
                 </div>
                 <div class="row product-details-section">
                     <!-- Product Images Carousel -->
+                    <div class="product-name-container d-md-none ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
+                        <h1 class="product-name">
+                            <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
+                            <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
+                                <isprint value="${pdict.tzaAttributes.h1}"/>
+                            <iselse>
+                                <isprint value="${product.productName}"/>
+                            </isif>
+                        </h1>
+                    </div>
                     <isinclude template="product/components/imageCarousel" />
 
                     <div class="col-12 col-lg-6 product-details-block brPDP">
                         <div class="is-sticky">
-                            <div class="product-name-container ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
+                            <div class="product-name-container d-none d-md-block ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
                                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
                                     <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
@@ -277,11 +302,6 @@
                                         <isinclude template="product/components/variationAttribute" />
                                     </div>
                                 </isloop>
-
-                                <isif condition="${virtusizeEnable}">
-                                    <div class="vs-placeholder-inpage"></div>
-                                    <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
-                                </isif>
 
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
