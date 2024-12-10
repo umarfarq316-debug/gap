@@ -576,6 +576,7 @@ OrderManager.prototype = {
         return shipmentPreferencesData; 
     },
     omsGetProductLines: function () {
+        var Enums = require("*/cartridge/scripts/helpers/enum");
         var productLines = [];
         var line_number = 1;
         for (var pli of this.dwAllProductLines) {
@@ -587,7 +588,7 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = quantity;
-                productLine.fulfillment_preference_id = "8dfb6c6c-5147-45d0-9f03-0a783cfea120";             // add to code 
+                productLine.fulfillment_preference_id = Enums.Order.SHIPPING_METHOD_ID_STANDARD; 
                 productLine.gift_preference_id = null;
                 productLine.product = this.omsGetProductInfo(pli);
                 productLine.line_order_type =this.orderAttrs.ORDER_PURPOSE;
