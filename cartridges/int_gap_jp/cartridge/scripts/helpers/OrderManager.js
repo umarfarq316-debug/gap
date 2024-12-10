@@ -204,8 +204,59 @@ OrderManager.prototype = {
         neworderData. donations = [];
         neworderData.payment_transactions = this.getTransactions();
         var paymentBillingInfo = neworderData.payment_transactions.address;
+        neworderData.payments = this.OmsGetPaymentInfo();
         neworderData.tags=  ["ORDER_PURPOSE_REGULAR"];
         return neworderData;
+    },
+    OmsGetPaymentInfo: function () {
+        var paymentInfo = []; 
+        var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+    
+        try {
+            var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+            for (var currentPaymentInstrument of ccPaymentInstruments) {
+                var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
+                var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+    
+                paymentAuthorization.status = (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
+    
+                var payment_status = paymentAuthorization.status || this.paymentStatus.ERROR;
+                var mode = paymentAuthorization.payment_mode;
+                var expiryDate = 
+                    StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") + 
+                    "/" + 
+                    currentPaymentInstrument.creditCardExpirationYear;
+    
+                if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
+                    paymentInfo.push({
+                        identifier: currentPaymentInstrument.creditCardToken,
+                        identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                        expiry: expiryDate,
+                        identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                        display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                        mode: mode,
+                        address: address,
+                    });
+                } else {
+                    paymentInfo.push({
+                        status: payment_status,
+                        mode: mode,
+                        identifier: paymentAuthorization.payment_identifier,
+                        identifier_format: paymentAuthorization.payment_identifier_format,
+                        identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                        amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                        identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
+                        expiry: expiryDate,
+                        display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                        address: address,
+                    });
+                }
+            }
+        } catch (error) {
+            this.logger.error(error);
+        }
+        return paymentInfo;
     },
     omsGetProratedLineCharges: function (lineItem) {
         var proratedLineCharges = [];
@@ -536,7 +587,6 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = quantity;
-                productLine.reservation_id = "RES123";
                 productLine.fulfillment_preference_id = "8dfb6c6c-5147-45d0-9f03-0a783cfea120";             // add to code 
                 productLine.gift_preference_id = null;
                 productLine.product = this.omsGetProductInfo(pli);
@@ -568,7 +618,8 @@ OrderManager.prototype = {
                         percentage: pli.getTaxRate(),
                         unit_tax_amount: formatUtil.formatMoneyValue(taxAmount),  // Ensure it's a number
                         unit_taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
-                    }]
+                    }],
+                    discounts: this.omsGetPromotions()
                 };
                 
                 productLine.instructions = [];

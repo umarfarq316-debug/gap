@@ -281,7 +281,7 @@ function copyAddressToObjectNew(apiAddress, email, emailKey) {
         postal_code: apiAddress.postalCode,
         country_code: apiAddress.countryCode.value,
         country_name: getCountryName(apiAddress.countryCode.value),
-        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.NotVerified,
+        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
         residential_address_flag: true,
     };
 
@@ -310,7 +310,7 @@ function copyAddressToObjectOMSAPI(apiAddress, email, emailKey) {
         postal_code: apiAddress.postalCode,
         country_code: apiAddress.countryCode.value,
         country_name: "JP",
-        verification_status: true ? "VALIDATED" : Enums.AVS_STATUS.NotVerified,
+        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
         residential_address_flag: true,
     };
 
