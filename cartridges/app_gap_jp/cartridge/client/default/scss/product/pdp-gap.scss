@@ -1104,6 +1104,12 @@
     .pdp-main-carousel:not(.slick-initialized) {
         margin: 0;
     }
+
+    .product-detail .prices .price-value {
+        @include media-breakpoint-down(sm) {
+            margin-top: 4px;
+        }
+    }
 }
 
 .collapse-vs-kids-btn {
