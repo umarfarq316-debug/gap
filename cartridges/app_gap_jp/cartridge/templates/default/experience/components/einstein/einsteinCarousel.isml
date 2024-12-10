@@ -87,7 +87,7 @@
             data-category-id="${pdict.categoryId}"
             data-brand="${pdict.brand}">
 
-            <div class="carousel-inner sliderpd"></div>
+            <div class="carousel-inner sliderpd w-100 mx-auto"></div>
 
         </div>
     </div>
