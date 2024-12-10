@@ -7176,6 +7176,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="virtusize_kids_accordion">
+                <display-name xml:lang="x-default">virtusize_kids_accordion</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="tealium_account">
                 <display-name xml:lang="x-default">Tealium Account</display-name>
                 <description xml:lang="x-default">Your Tealium account identifier</description>
@@ -7706,6 +7712,7 @@
                 <attribute attribute-id="product_version"/>
                 <attribute attribute-id="store_name"/>
                 <attribute attribute-id="virtusize_enable"/>
+                <attribute attribute-id="virtusize_kids_accordion"/>
             </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>
