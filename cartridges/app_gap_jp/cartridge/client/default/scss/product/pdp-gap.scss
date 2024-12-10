@@ -1093,6 +1093,19 @@
         border: 1px solid #E6E9EF !important;
     }
 }
+
+.PDP-page {
+    .product-breadcrumb .breadcrumbs {
+        @include media-breakpoint-down(sm) {
+            border: none !important;
+        }
+    }
+
+    .pdp-main-carousel:not(.slick-initialized) {
+        margin: 0;
+    }
+}
+
 .collapse-vs-kids-btn {
     cursor: pointer;
     margin-bottom: 8px;
