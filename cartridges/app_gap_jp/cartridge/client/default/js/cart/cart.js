@@ -630,16 +630,16 @@ module.exports = function () {
         var $eventTarget = $data ? $data.$target : $(this);
         $eventTarget.parents(".coupon-info-card").find(".coupon-error").empty();
 
-        if (!$(".coupon-code-field").val()) {
-            $(".promo-code-form .form-control").addClass("is-invalid");
-            $(".promo-code-form .form-control").attr("aria-describedby", "missingCouponCode");
-            $(".coupon-missing-error").show();
+        if (!$(this).find(".coupon-code-field").val()) {
+            $(this).find(".form-control").addClass("is-invalid");
+            $(this).find(".form-control").attr("aria-describedby", "missingCouponCode");
+            $(this).find(".coupon-missing-error").show();
             $.spinner().stop();
         }
         else {
-            var $form = $(".promo-code-form");
-            $(".promo-code-form .form-control").removeClass("is-invalid");
-            $(".coupon-error-message").empty();
+            var $form = $(this);
+            $(this).find(".form-control").removeClass("is-invalid");
+            $(this).find(".coupon-error-message").empty();
             $("body").trigger("promotion:beforeUpdate");
             var freeShippingVal1;
             $.ajax({
@@ -649,8 +649,8 @@ module.exports = function () {
                 data: $form.serialize(),
                 success: function (data) {
                     if (data.error) {
-                        $(".promo-code-form .form-control").addClass("is-invalid");
-                        $(".promo-code-form .form-control").attr("aria-describedby", "invalidCouponCode");
+                        $(this).find(".form-control").addClass("is-invalid");
+                        $(this).find(".form-control").attr("aria-describedby", "invalidCouponCode");
                         $(".coupon-error-message").empty().append(data.errorMessage);
                         if ($eventTarget.parents(".coupon-info-card").length) {
                             $eventTarget.parents(".coupon-info-card")
@@ -1464,8 +1464,8 @@ module.exports = function () {
     
     //  code for freeshipping thershold slider bar -PTJE-843
     var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {
-        $(".slider-bar").css("width", '0');
-        $(".slider-bar").css("transition", 'none');
+        $(".free-shippping").find(".slider-bar").css("width", "0");
+        $(".free-shippping").find(".slider-bar").css("transition", "none");
         // Calculate the remaining amount and percentage for free shipping
         const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
         const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
@@ -1474,16 +1474,16 @@ module.exports = function () {
         var sliderBarWidth = parseInt(100 - remainingPercentage);
         if (sliderBarWidth > 100 || adjustedPrice >= freeShippingThreshold) {
             setTimeout( function () {
-                $(".slider-bar").css("width", "100%");
-                $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+                $(".free-shippping").find(".slider-bar").css("width", "100%");
+                $(".free-shippping").find(".slider-bar").css("transition", "width 1.5s ease-in-out");
             },500);
             $(".qualified-text").hide();
             $(".after-qualified-text-color-text").removeClass('d-none');
             $(".after-qualified-text-color-shipping").addClass('d-none');
         } else {
             setTimeout( function () {
-                $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
-                $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+                $(".free-shippping").find(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+                $(".free-shippping").find(".slider-bar").css("transition", "width 1.5s ease-in-out");
             },500);
             $(".qualified-text").show();
             $(".after-qualified-text-color-text").addClass('d-none');
