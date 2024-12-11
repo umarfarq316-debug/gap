@@ -278,7 +278,7 @@ $('.close').click(function() {
 });
 
 // Close the pop-up when clicking outside the pop-up content
-$(window).hover(function(event) {
+$(window).click(function(event) {
     if ($(event.target).is('#popup')) {
         $('#popup').fadeOut();
     }
