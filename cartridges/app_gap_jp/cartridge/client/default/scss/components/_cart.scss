@@ -482,7 +482,7 @@
             color: $tundora;
             font-size: rem-calc(19);
             line-height: rem-calc(24);
-            font-weight: 600;
+            font-weight: 500;
         }
     }
 
@@ -797,6 +797,7 @@
                 display: flex;
                 justify-content: center;
                 border-color: $prussian-blue;
+                height: 44px;
 
                 .svg-bg-icon-right {
                     position: relative;
@@ -871,6 +872,7 @@
             line-height: rem-calc(22);
             font-weight: 700;
             margin-bottom: 0;
+            margin-left: 4px;
         }
     }
 
@@ -1350,7 +1352,7 @@
     .slider {
         width: 100%;
         height: 10px;
-        background-color: #ccc;
+        background-color: #C5C7D0;
         position: relative;
         margin-top: 10px;
         .slider-bar {
@@ -1418,4 +1420,33 @@
 
 .cart-page .totals .card .shipping-indicator .qualified-text .icon-hover-info::after {
     content: "" !important;
+}
+
+.sticky-footer .proceed-checkout a {
+    @include media-breakpoint-down(sm) {
+        height: 44px;
+    }
+}
+
+.sticky-footer .total-main {
+    @include media-breakpoint-down(sm) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        p {
+            margin: 0;
+            padding: 0;
+        }
+
+        .sticky-promo-code {
+            margin-left: auto;
+        }
+
+        .sticky-total {
+            display: flex;
+            width: 100%;
+            align-items: center;
+        }
+    }
 }
