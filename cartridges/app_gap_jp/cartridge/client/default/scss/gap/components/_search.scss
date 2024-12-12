@@ -394,6 +394,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
             font-style: normal;
             font-weight: 400;
             line-height: 32px;
+            margin-right: 16px;
         }
     }
 
@@ -896,4 +897,73 @@ button.js-attribute-selector.longTextJS {
     transform: rotate(-24deg);
     bottom: -5%;
     overflow: hidden;
+}
+
+.scrollable-menu.list-unstyled {
+    @include media-breakpoint-down(sm) {
+        border-bottom: 1px solid #E6E9EF;
+    }
+}
+
+.scrolled-sticky .applied-filters-container .selected-refinement {
+    @include media-breakpoint-down(sm) {
+        margin-top: 8px !important;
+    }
+}
+.product-tile .image-container .quickview {
+    padding: 4px;
+}
+.product-tile .tile-body .pdp-link {
+    padding-top: 8px;
+}
+.search-results {
+    .breadcrumbs .breadcrumbs-title {
+        @include media-breakpoint-up(lg) {
+            margin-top: 24px;
+            line-height: 40px;
+        }
+    }
+
+    .tab-content {
+        @include media-breakpoint-up(lg) {
+            margin-top: 8px;
+        }
+    }
+}
+
+
+.show-more .btn.btn-outline-primary.more {
+    margin-bottom: 24px;
+    height: 48px;
+    padding: 8px !important;
+
+    @include media-breakpoint-down(sm) {
+        margin-bottom: 40px;
+    }
+}
+
+.search-results {
+    @include media-breakpoint-down(sm) {
+        .product-tile .image-container .quickview {
+            padding: 4px;
+        }
+
+        .product-tile .tile-body .pdp-link {
+            padding-top: 8px;
+        }
+
+        .container .product-grid .grid-footer {
+            padding-top: 24px;
+        }
+
+        .product-grid .marketing-heading {
+            font-size: 19px !important;
+        }
+        .form-control.search-field.is-custom-feedback.inline-search-field.searchbarpdp {
+            font-weight: bold;
+        }
+        .col-6.col-sm-3 .marketing-tile > img {
+            padding: 8px 4px;
+        }
+    }
 }
