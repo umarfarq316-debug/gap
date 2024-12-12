@@ -597,8 +597,25 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         padding-right: 12px;
 
         @include media-breakpoint-down(sm) {
-            padding-right: 8px;
+            padding-right: 0px;
             padding-left: 0;
+        }
+    }
+
+    .plp-category {
+        @include media-breakpoint-down(sm) {
+            padding: 8px !important;
+        }
+    }
+    .product-grid {
+        @include media-breakpoint-down(sm) {
+            padding: 0 8px;
+        }
+
+        .marketing-banner .content-asset-slot {
+            @include media-breakpoint-down(sm) {
+                margin: 0 4px;
+            }
         }
     }
     .show-more .loaded-results-message {
@@ -615,7 +632,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         padding-left: 12px;
 
         @include media-breakpoint-down(sm) {
-            padding-left: 8px;
+            padding-left: 0px;
             padding-right: 0;
         }
     }
