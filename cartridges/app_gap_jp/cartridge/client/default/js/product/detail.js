@@ -429,10 +429,12 @@ var breakpointSize  = breakpointUtil.breakpoints.lg;
     // virtusize js for kids 
     window.addEventListener("load", function () {
         setTimeout( function(){
-            if ($('#vs-kid').is(':visible') && $(".collapse-expand-vs-kids-container").hasClass('.kids-accordion-true')) {
-                // Append the content of #vs-kid to the collapsible div    
-                $('#collapsibleDiv').append($("#vs-kid"));
-                $(".collapse-expand-vs-kids-container").show();
+            if ($('#vs-kid').is(':visible')) {
+                if($(".collapse-expand-vs-kids-container").hasClass('kids-accordion-true')) {
+                    // Append the content of #vs-kid to the collapsible div    
+                    $('#collapsibleDiv').append($("#vs-kid"));
+                    $(".collapse-expand-vs-kids-container").show();
+                }
             }
         },3000);
 
