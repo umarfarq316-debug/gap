@@ -38,7 +38,6 @@ server.append("SubmitShipping", function (req, res, next) {
     var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var Enums = require("*/cartridge/scripts/helpers/enum");
-    var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
     
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -93,7 +92,6 @@ server.append("SubmitShipping", function (req, res, next) {
     if (address) {
         address.verified = addressFields.verified && addressFields.verified.checked;
         viewData.address = address;
-        filterAddressFields.sanitizeAddressFields(address);	
     }
 
     res.setViewData(viewData);
