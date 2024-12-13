@@ -931,8 +931,7 @@ button.js-attribute-selector.longTextJS {
     }
 }
 
-
-.show-more .btn.btn-outline-primary.more {
+.search-results .show-more .btn.btn-outline-primary.more {
     margin-bottom: 24px;
     height: 48px;
     padding: 8px !important;
@@ -943,9 +942,17 @@ button.js-attribute-selector.longTextJS {
 }
 
 .search-results {
+    .product-tile .image-container .quickview {
+        padding: 4px;
+        bottom: 0;
+        right: 0;
+    }
+
     @include media-breakpoint-down(sm) {
         .product-tile .image-container .quickview {
             padding: 4px;
+            bottom: 0;
+            right: 0;
         }
 
         .product-tile .tile-body .pdp-link {
