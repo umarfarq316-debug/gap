@@ -434,6 +434,10 @@ var breakpointSize  = breakpointUtil.breakpoints.lg;
                     // Append the content of #vs-kid to the collapsible div    
                     $('#collapsibleDiv').append($("#vs-kid"));
                     $(".collapse-expand-vs-kids-container").show();
+                } else {
+                    $(".collapse-expand-vs-kids-container").hide();
+                    $('#vs-kid').hide();
+                    $("#vs-inpage").show()
                 }
             }
         },3000);
