@@ -753,4 +753,20 @@
     }
 }
 
+.storeinventorymain.product-details-block {
+    .is-sticky {
+        @include media-breakpoint-up(md) {
+            position: static;
+        }
 
+        .product-name {
+            @include media-breakpoint-up(md) {
+                color: #404040;
+                font-size: 1.9rem;
+                font-weight: 700;
+                line-height: 3.2rem;
+                margin-top: 0;
+            }
+        }
+    }
+}
