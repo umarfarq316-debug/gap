@@ -516,6 +516,11 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .breadcrumbs .separator {
         margin: 0 8px;
     }
+    .no-results-found {
+        @include media-breakpoint-down(sm) {
+            padding: 0 16px;
+        }
+    }
     .top-category-content .content-asset-slot {
         margin-top: 16px;
         margin-bottom: -30px;
@@ -990,6 +995,9 @@ button.js-attribute-selector.longTextJS {
         }
         .product-carousel.recommendations.recently-viewed .title span {
             font-size: 19px;
+        }
+        .product-carousel.recommendations.recently-viewed .slick-dots, .product-carousel.recommendations.recently-viewed .slick-arrow {
+            display: none;
         }
         .recommendations .carousel-inner .glide-slides .glide-slide {
             padding: 0 16px 0 0;
