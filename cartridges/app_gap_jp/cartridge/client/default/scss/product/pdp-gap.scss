@@ -661,6 +661,10 @@
     .variation-attribute-label.size {
         margin-bottom: 8px;
         padding-top: 4px !important;
+
+        @include media-breakpoint-down(sm) {
+            padding-top: 8px !important;
+        }
     }
 
     .size-chart {
