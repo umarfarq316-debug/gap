@@ -1122,6 +1122,9 @@
     }
     span {
         vertical-align: middle;
+        margin-top: 3px;
+        display: inline-block;
+        margin-left: 6px;               
     }
     &.expand {
         .vs-kid-arrow { 
