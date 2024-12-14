@@ -459,7 +459,7 @@ OrderManager.prototype = {
             for (var pli of this.dwAllProductLines) {
                 var proratedLineCharges = this.omsGetProratedLineCharges(pli);
             
-                var amount_perunit = proratedLineCharges[0].lineCharges[0].amount_per_unit;
+                var amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;
                 var awardType = "";
                 if (priceAdjustment.appliedDiscount) {
                     switch (priceAdjustment.appliedDiscount.getType()) {
@@ -577,6 +577,10 @@ OrderManager.prototype = {
     },
     omsGetProductLines: function () {
         var Enums = require("*/cartridge/scripts/helpers/enum");
+        var shipment = this.dwOrder.getDefaultShipment();
+        var shippingMethod = shipment.getShippingMethod();
+        var shippingMethodID = shippingMethod && "shippingID" in shippingMethod.custom
+            && !empty(shippingMethod.custom.shippingID) ? shippingMethod.custom.shippingID : Enums.Order.SHIPPING_METHOD_ID_STANDARD;
         var productLines = [];
         var line_number = 1;
         for (var pli of this.dwAllProductLines) {
@@ -588,7 +592,7 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = quantity;
-                productLine.fulfillment_preference_id = Enums.Order.SHIPPING_METHOD_ID_STANDARD; 
+                productLine.fulfillment_preference_id = shippingMethodID; 
                 productLine.gift_preference_id = null;
                 productLine.product = this.omsGetProductInfo(pli);
                 productLine.line_order_type =this.orderAttrs.ORDER_PURPOSE;
