@@ -173,8 +173,8 @@ OrderManager.prototype = {
             first_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.firstName : "",
             last_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.lastName : "",
             business_name:this.orderAttrs.LINE_OF_BUSINESS,
-            email: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.email : "",
-           phone_number: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.phoneHome : ""
+            email: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.email : this.customerEmail,
+            phone_number: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.phoneHome : ""
         };
 
         neworderData.point_of_sale = {
@@ -589,9 +589,12 @@ OrderManager.prototype = {
             var quantity = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
             for (var i = 0; i < quantity; i++) {
                 var productLine = {};
+                if ("proratedTaxLines" in pli.custom && !empty(pli.custom.proratedTaxLines)) {
+                    proratedTaxLines = JSONHelper.parse(pli.custom.proratedTaxLines);
+                }
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
-                productLine.quantity = quantity;
+                productLine.quantity = 1;
                 productLine.fulfillment_preference_id = shippingMethodID; 
                 productLine.gift_preference_id = null;
                 productLine.product = this.omsGetProductInfo(pli);
