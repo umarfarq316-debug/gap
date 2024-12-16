@@ -1184,3 +1184,9 @@
         }
     }
 }
+
+.PDP-page {
+    .product-carousel.recommendations.recently-viewed .color-swatches.plp-swatches-slider .swatch-item {
+        display: none;
+    }
+}
