@@ -1071,6 +1071,12 @@
         }
     }
 
+    .product-detail .pdp-wishlist-section .cart-and-ipay.sticky-bottom .add-to-cart.sticky-add-to-cart {
+        @include media-breakpoint-down(sm) {
+            height: auto !important;
+        }
+    }
+
     .product-attribute-tabs {
         margin-top: 32px;
     }
