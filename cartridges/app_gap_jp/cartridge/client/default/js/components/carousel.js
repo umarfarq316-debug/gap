@@ -131,19 +131,19 @@ function addImageSliderEvents($slider) {
         $(".thumbnails .slick-slide").removeClass("slick-highlight");
         var index = $(this).data("slick-index");
         $(this).addClass("slick-highlight");
-        $(".pdp-main-carousel").slick("slickGoTo", index);
+        $(".product-wrapper .pdp-main-carousel").slick("slickGoTo", index);
     });
 
-    $(".pdp-main-carousel").on("afterChange", function (event, slick, currentSlide) {
-        $(".carousel-indicators .slick-slide[data-slick-index='" + currentSlide +"']").trigger("click");
+    $(".product-wrapper .pdp-main-carousel").on("afterChange", function (event, slick, currentSlide) {
+        $(".product-wrapper  .carousel-indicators .slick-slide[data-slick-index='" + currentSlide +"']").trigger("click");
     });
 }
 
 // Unslick the initialized PDP image slick sliders
 function destroySliders() {
-    var $slider = $(".product-details-section .pdp-carousels .carousel-indicators");
+    var $slider = $(".product-wrapper .product-details-section .pdp-carousels .carousel-indicators");
     var $sliderModal = $("#pdp-carousel-modal .carousel-indicators");
-    var $mainSlider = $(".product-details-section .pdp-main-carousel");
+    var $mainSlider = $(".product-wrapper .product-details-section .pdp-main-carousel");
     var $mainSliderModal = $("#pdp-carousel-modal .pdp-main-carousel");
     var $brSlider = $(".product-details-section .pdp-images");
     var $brSliderModal = $("#pdp-carousel-modal .pdp-images");
@@ -208,7 +208,7 @@ function initProductImageSliders(isModal) {
     } else {
         $brSlider = $(".product-details-section .pdp-images");
         $slider = $(".product-details-section .pdp-carousels .carousel-indicators");
-        $mainSlider = $(".product-details-section .pdp-main-carousel");
+        $mainSlider = $(".product-wrapper .product-details-section .pdp-main-carousel");
     }
 
     // slider events

@@ -126,7 +126,7 @@ $(document).ready(function () {
 });
 
 function quickViewMainSlider() {
-    var $mainSlider = $(".pdp-main-carousel");
+    var $mainSlider = $(".js-quickview-popup .pdp-main-carousel");
     if (($mainSlider).find(".carousel-item").length > 2) {
         $mainSlider.not('.slick-initialized').slick({
             dots: false,
@@ -134,7 +134,7 @@ function quickViewMainSlider() {
             speed: 300,
             slidesToShow: 1,
             slidesToScroll: 1,
-            asNavFor: ".carousel-indicators",
+            asNavFor: ".js-quickview-popup .carousel-indicators",
             responsive: [
                 {
                     breakpoint: 768,
@@ -150,14 +150,14 @@ function quickViewMainSlider() {
 }
 
 function thumbnailsSlider() {
-    var $thumbnailsSlider = $(".thumbnails .carousel-indicators");
+    var $thumbnailsSlider = $(".js-quickview-popup .thumbnails .carousel-indicators");
     $thumbnailsSlider.not('.slick-initialized').slick({
         dots: false,
         infinite: false,
         speed: 300,
         slidesToShow: 5,
         slidesToScroll: 1,
-        asNavFor: ".pdp-main-carousel",
+        asNavFor: ".js-quickview-popup .pdp-main-carousel",
         focusOnSelect: true,
         verticalSwiping: true,
         responsive: [
