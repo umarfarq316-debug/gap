@@ -14,8 +14,14 @@
                     "required": false
                 },
                 {
-                    "id": "textFontSize",
-                    "name": "Text Font Size (Ex: 12px)",
+                    "id": "textFontSizeDesktop",
+                    "name": "Text Font Size Desktop (Ex: 12px)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "textFontSizeMobile",
+                    "name": "Text Font Size Mobile (Ex: 12px)",
                     "type": "string",
                     "required": false
                 },
