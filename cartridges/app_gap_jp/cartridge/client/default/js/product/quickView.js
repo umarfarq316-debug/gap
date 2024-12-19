@@ -217,6 +217,7 @@ function wishlistItemsInQuickView(url, pid) {
 
 module.exports = {
     showQuickview: function () {
+        const elementPrice = $(".prices-add-to-cart-actions");
         $("body").on('click', '.quickview', function (e) {
             e.stopImmediatePropagation();
             e.preventDefault();
@@ -225,7 +226,30 @@ module.exports = {
             getModalHtmlElement();
             var masterID = $(this).closest('div.product').data('pid');
             fillModalElement(selectedValueUrl, masterID);
+            if ($("body").find(".PDP-page").length) {
+                if (elementPrice.length) {
+                    elementPrice.remove(); // Remove the element from the DOM
+                }
+            }
         });
+        $('body').on("click", "button.add-to-cart", function () {
+            // Check if the element is removed, and re-add it
+            if (!$(".prices-add-to-cart-actions").length) {
+                $('.d-flex.pdp-wishlist-section').append(elementPrice);
+            }
+        });
+        $('body').on("click", '#quickViewModal .btn-closed-modal', function () {
+            // When the modal with id 'quickViewModal' is closed (Bootstrap's hidden.bs.modal event)
+            if (!$(".prices-add-to-cart-actions").length && $("body").find(".PDP-page").length) {
+                $('.d-flex.pdp-wishlist-section').append(elementPrice);
+            }
+        });
+        $('body').on("click", '#quickViewModal', function () {
+            if (!$(".prices-add-to-cart-actions").length && $("body").find(".PDP-page").length) {
+                $('.d-flex.pdp-wishlist-section').append(elementPrice);
+            }
+        });
+        
         $('body').on('click', '.add-to-cart', function () {
              // $('body').addClass('removeFstModal');
             // $('#quickViewModal').removeClass('modal fade');
