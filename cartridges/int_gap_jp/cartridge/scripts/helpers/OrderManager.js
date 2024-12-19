@@ -182,7 +182,7 @@ OrderManager.prototype = {
             channel: this.apiAttributes.CHANNEL,
             created_by: null,
             order_source: {
-                checkout_provider: activeBrandID,
+                checkout_provider: "GAP",
                 location: null,
                 location_id: null
             },
