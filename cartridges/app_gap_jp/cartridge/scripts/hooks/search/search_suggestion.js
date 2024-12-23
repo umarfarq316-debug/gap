@@ -31,36 +31,37 @@ function modifyGETResponse(doc) {
         if (doc && doc.categorySuggestions && doc.categorySuggestions.categories) {
             // Convert categories ArrayList to a native array
             var categoriesArray = toArray(doc.categorySuggestions.categories);
-
+        
             // Create a new array with enriched category objects
             var enrichedCategories = categoriesArray.map(function (category) {
                 var mainCategory = CategoryMgr.getCategory(category.id);
-
-                // Initialize parent and grandparent fields
                 var parentCategory = null;
                 var grandParentCategory = null;
-
+        
                 if (mainCategory) {
                     parentCategory = mainCategory.parent; // Get parent category
                     grandParentCategory = parentCategory ? parentCategory.parent : null; // Get grandparent category
-
-                    // Skip the root category (e.g., "gap" or "br")
-                    if ((grandParentCategory && grandParentCategory.ID === "gap") || (grandParentCategory && grandParentCategory.ID ==="br")) {
-                        grandParentCategory = null;
+        
+                    // Exclude if grandparent is "br"
+                    if (!(grandParentCategory && grandParentCategory.ID === "br") &&
+                        !(grandParentCategory && grandParentCategory.parent && grandParentCategory.parent.ID === "br")) {
+                        return {
+                            id: category.id,
+                            name: category.name,
+                            link: category.link,
+                            parent_category_name: category.parent_category_name, // Existing parent category name
+                            c_parent_category_Id: parentCategory ? parentCategory.ID : null, // Parent category ID
+                            c_grand_parent_category_name: (grandParentCategory && grandParentCategory.ID === "gap") ? null : grandParentCategory.displayName, // Grandparent category name
+                            c_grand_parent_category_Id: (grandParentCategory && grandParentCategory.ID === "gap") ? null : grandParentCategory.ID // Grandparent category ID
+                        };
                     }
                 }
+        
+                return null;
 
-                return {
-                    id: category.id,
-                    name: category.name,
-                    link: category.link,
-                    parent_category_name: category.parent_category_name, // Existing parent category name
-                    c_parent_category_Id: parentCategory ? parentCategory.ID : null, // Parent category ID
-                    c_grand_parent_category_name: grandParentCategory ? grandParentCategory.displayName : null, // Grandparent category name
-                    c_grand_parent_category_Id: grandParentCategory ? grandParentCategory.ID : null, // Grandparent category ID
-                };
-            });
-
+            }).filter(function (category) {
+                return category !== null;
+            });        
             // Replace the original categories with the enriched version
             doc.categorySuggestions.categories = enrichedCategories;
         }
@@ -69,18 +70,21 @@ function modifyGETResponse(doc) {
             var productsArray = toArray(doc.productSuggestions.products);
             var products = productsArray.map(function (product) {
                 var prod = ProductFactory.get({pid:product.productId});
-
-                return {
-                    currency: product.currency,
-                    link: product.link,
-                    price: product.price,
-                    product_id: product.productId,
-                    product_name: product.productName,
-                    c_web_link_url: URLUtils.https("Product-Show", "pid", product.productId).toString(),
-                    c_product_image: prod.images["hi-res"][0].url
-                };
+                if (prod && prod.brand !== "br") { 
+                    return {
+                        currency: product.currency,
+                        link: product.link,
+                        price: product.price,
+                        product_id: product.productId,
+                        product_name: product.productName,
+                        c_web_link_url: URLUtils.https("Product-Show", "pid", product.productId).toString(),
+                        c_product_image: prod.images["hi-res"][0].url
+                    };
+                } 
+                return null; 
+            }).filter(function (product) {
+                return product !== null;
             });
-
             doc.productSuggestions.products = products;
         }
 
