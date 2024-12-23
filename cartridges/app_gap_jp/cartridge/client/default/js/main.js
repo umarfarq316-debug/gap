@@ -33,6 +33,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./product/quickView"));
     processInclude(require("./product/shopLook"));
     processInclude(require("./store/storeSearch"));
+    processInclude(require("./recentlyViewedRec"));
 });
 
 require("./util/global");
