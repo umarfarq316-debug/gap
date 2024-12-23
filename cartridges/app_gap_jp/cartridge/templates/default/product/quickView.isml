@@ -7,7 +7,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
-<div class="product-quickview js-quickview-popup product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}">
+<div class="product-quickview js-quickview-popup product-${product.productType} col product-detail" data-pid="${product.id}">
     <div class="row">
         <!-- Product Images Carousel -->
         <isinclude template="product/components/quickViewImageCarousel" />
