@@ -33,6 +33,7 @@ server.append("Find", function (req, res, next) {
  * @param {serverfunction} - replace
  */
 server.replace('Find', server.middleware.https, cache.applyDefaultCache, consentTracking.consent, function (req, res, next) {
+    var URLUtils = require('dw/web/URLUtils');
     var radius = req.querystring.radius;
     var postalCode = req.querystring.postalCode;
     var lat = req.querystring.lat;
@@ -43,14 +44,18 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
 
     var storeID = req.querystring.storeID || null;
     var stores = storeHelpers.getStores(radius, postalCode, lat, long, req.geolocation, showMap, null, storeID);
-    var viewData = {
-        stores: stores,
-        horizontalView: horizontalView,
-        isForm: isForm,
-        showMap: showMap
-    };
+    if (empty(stores)) {
+        res.redirect(URLUtils.url("Stores-Find"));
+    } else {
+        var viewData = {
+            stores: stores,
+            horizontalView: horizontalView,
+            isForm: isForm,
+            showMap: showMap
+        };
 
-    res.render('storeLocator/storeLocator', viewData);
+        res.render('storeLocator/storeLocator', viewData);
+    }
     next();
 });
 
