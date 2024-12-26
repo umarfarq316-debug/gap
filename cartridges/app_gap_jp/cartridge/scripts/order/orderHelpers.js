@@ -254,6 +254,8 @@ function getProductImage(productInfo) {
  */
 function preparePackages(orderDetails) {
     var packages = [];
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var prefTrackingURL = preferenceHelper.getValue("packageTrackingURL");
     if (orderDetails.lineItems) {
         orderDetails.lineItems.forEach(function(lineItem, i) {
             var itemDetail = lineItem;
