@@ -45,6 +45,8 @@ function getFormattedPrice(priceValue) {
 function prepareOrderModel(orderResponse) {
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var prefTrackingURL = preferenceHelper.getValue("packageTrackingURL");
     var order = {};
 
     try {
@@ -69,9 +71,11 @@ function prepareOrderModel(orderResponse) {
                     order.itemQty = order.itemQty + (unitStatus.quantity || 0);
 
                     if (trackingNumber) {
+                        var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
+                        var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
                         order.trackingNumberMap.push({
                             trackingNumber: trackingNumber,
-                            link: Resource.msgf("package.tracking.url", "account", null, trackingNumber)
+                            link: fullTrackingURL ? fullTrackingURL : trackingURL
                         });
                     }
                 }
@@ -297,9 +301,11 @@ function preparePackages(orderDetails) {
                 var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
 
                 if (trackingNumber) {
+                    var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
+                    var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
                     packageObj.trackingNumberMap = {
                         trackingNumber: trackingNumber,
-                        link: Resource.msgf("package.tracking.url", "account", null, trackingNumber)
+                        link: fullTrackingURL ? fullTrackingURL : trackingURL
                     };
                 }
 
