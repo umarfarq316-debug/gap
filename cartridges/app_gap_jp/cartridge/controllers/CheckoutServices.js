@@ -156,6 +156,74 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var Logger = require("dw/system/Logger");
 
     var currentBasket = BasketMgr.getCurrentBasket();
+    var paymentRequest = {
+        countryCode: 'JP',
+        currencyCode: 'JPY',
+        total: {
+            label: 'GAP Inc',
+            amount: '100.00' // Replace with dynamic total amount
+        },
+        supportedNetworks: ['visa', 'masterCard', 'amex'], // Add other supported networks as needed
+        merchantCapabilities: ['supports3DS']
+    };
+    // var HookMgr = require('dw/system/HookMgr');
+    // if (HookMgr.hasHook('dw.extensions.applepay.getRequest')) {
+    //     var result = HookMgr.callHook('dw.extensions.applepay.getRequest',
+    //         'getRequest',
+    //         currentBasket,
+    //         paymentRequest,
+    //     );
+    // }
+    //if (session.custom.applePaySession == "yes") {
+    var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+    const applePayServices = require("*/cartridge/scripts/services/applePayServices");
+    var Session = require('dw/system/Session');
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var headers = applePayHelper.getRequestHeaders(req);
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var applePayGuestInfo = {
+        "emailAddress": "haris@jptest.com", //payment.shippingContact.emailAddress
+        "firstName": "string", //payment.shippingContact.firstName
+        "lastName": "string", //payment.shippingContact.familyName
+        "nickname": "", 
+        "registrationBrand": "GP",
+        "marketCode": "JP",
+        "accountType": "GUEST"
+    };
+    var httpResponse = AuthHelper.createGuestAccount(currentBasket, applePayGuestInfo);
+    var tokenData = {
+        "token": {
+            "payment_data": {
+                "data": "7CPVNhdP3z66KEZhmKBaozgdwIcwpx1vJ1dVy9rv5CakVy5fiBzer6IFeldoKz6AAO5aNYDLAztiXuYE7CKdQYL3dUyT93P76fHff+j35YPHQPMjiXL2AD/scwnq0HzCPTvMUQ83ZZURE9dTNIeVqo2Eeevs3hJrZXitdxFV899LuBTyk2uGLrqtdgi/gGH7YdrkE+jfSDT+JeyA4EuepfFASuZ4Skjevz2qDItrtgVliSk/V6S6qd02b/zuENo94JURkfDL8WZqfhENdxj2qjuotLFkdg0iQSjXKuKbYnSh+PY+uSnQ86McT2eo9aiPSeUtSaAOCfcQWa0QWtnsBYpEBkXEo5pMbewGF5aCFMZmrGVc5cQimg/EVX5ToIUVrjMAp/8/QxMCaQAA",
+                "header": {
+                    "application_data": "97F8F322D7F2323B5D9600AD858719B8",
+                    "ephemeral_public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsnivY4FBTwwIUFH4gwFA1ot/+hZumnzx71n/OKFNk0LBqwVlgBFcMVl7acC+gw0ctFMEa11EHNc9VWQW+jjq6Q==",
+                    "public_key_hash": "hAnDiQcAhlmDEEeEkshZh1U64wSSbb8PykEvi45Ky4E=",
+                    "transaction_id": "3bba1f95081ffed556a60459e07f458d388c5406a24d2a68e13127492ede92a3",
+                    "wrapped_key": "2976781dca2b35aaf051444110c1a1e10b607702a4515618384069174f5ea321"
+                },
+                "signature": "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",
+                "version": "EC_v1"
+            }
+        }
+    };
+    var decryptedPaymentInfo = applePayServices.getDecryptedPaymentInfo(tokenData, headers);
+
+    if (decryptedPaymentInfo.error) {
+
+        // Check if there is any invalid field error in the save address response
+        if (decryptedPaymentInfo.error.message) {
+            var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
+            var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
+        }
+
+        return {
+            valid : false,
+        };
+    }
+        
+    //}
+
     cartHelper.setShippingMethod();
     if (!currentBasket) {
         res.json({

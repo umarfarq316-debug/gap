@@ -71,8 +71,29 @@ function getProfileDeleteServiceHeaders(serviceName) {
     return headers;
 }
 
+/**
+ * Gets the headers object for profile services
+ *
+ * @param {String} serviceName - service name
+ * @returns {Object}
+ */
+function getapplePayDecryptServiceHeaders(privKey) {
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+
+    //var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
+    //var headers = getServiceHeaders(serviceName);
+    var headers = {};
+    if (privKey) {
+        headers["X-Secure"] = privKey;
+    }
+
+    return headers;
+}
+
 module.exports = {
     getServiceHeaders: getServiceHeaders,
     getProfileServiceHeaders: getProfileServiceHeaders,
-    getProfileDeleteServiceHeaders: getProfileDeleteServiceHeaders
+    getProfileDeleteServiceHeaders: getProfileDeleteServiceHeaders,
+    getapplePayDecryptServiceHeaders: getapplePayDecryptServiceHeaders
 };
