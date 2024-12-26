@@ -105,18 +105,9 @@ function createCRMProfileData(form, edit) {
             "receiveRewardBrands": receiveRewardBrands,
             "isSubscribeGapMailNews": emailSubscription.indexOf("gapnews") != -1,
             "isSubscribeBrMailNews": emailSubscription.indexOf("brnews") != -1,
-            "isSubscribeBrfsMailNews": emailSubscription.indexOf("brfnews") != -1
+            "isSubscribeBrfsMailNews": emailSubscription.indexOf("brfnews") != -1,
+            "emailAddress": formObject.customer.email || ""
         };
-
-        if (empty(customer.profile) && edit == false) {
-            payload.emailAddress = formObject.customer.email
-        }
-
-        if (customer && !empty(customer.profile)) {
-            if (formObject.customer.email !== customer.profile.email) {
-                payload.emailAddress = formObject.customer.email;
-            }
-        }
 
         return payload;
     } catch (err) {
