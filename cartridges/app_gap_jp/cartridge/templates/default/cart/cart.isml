@@ -100,7 +100,7 @@
                             <strong class="total-text">
                                 <isprint value="${Resource.msg("cart.total.text.new", "cart", null)}"/>
                             </strong>
-                            <span class="tax-text">
+                            <span class="tax-text" style="padding-left: 3px;">
                                 <isprint value="${Resource.msg("cart.total.tax", "cart", null)}"/>
                             </span>
                             <span class="text-right grand-total">
