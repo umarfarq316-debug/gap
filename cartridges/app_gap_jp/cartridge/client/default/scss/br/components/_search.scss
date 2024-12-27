@@ -1066,3 +1066,35 @@ header {
     }
 }
 // Sticky Search BR Icon Ends
+
+.product-quickview.js-quickview-popup {
+    .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
+        position: absolute;
+        width: 6.365rem;
+        height: 0.271rem;
+        left: -9px;
+        top: 14px;
+        background: #BCBCBC;
+        border: 0.889px solid white;
+        border-radius: 0.2rem;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+        z-index: 1;
+    }
+}
+
+.product-detail .brPDP {
+    .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
+        position: absolute;
+        width: 6.365rem;
+        height: 0.271rem;
+        left: -9px;
+        top: 14px;
+        background: #BCBCBC;
+        border: 0.889px solid white;
+        border-radius: 0.2rem;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+        z-index: 1;
+    }
+}
