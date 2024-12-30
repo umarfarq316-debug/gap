@@ -108,12 +108,14 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             speed: 800,
                             initialSlide: (noOfTilesxs === 2.5) ? 0.5 : 0,
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
+                            slidesToScroll: noOfTilesxs ? noOfTilesxs : 2.5,
                             responsive: [
                                 {
                                     breakpoint: breakpointUtil.breakpoints.lg,
                                     settings: {
                                         infinite: true,
                                         slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
+                                        slidesToScroll: noOfTilesmd ? noOfTilesmd : 5.1,
                                         dots: showIndicatorsmd == "indicators-md" ? true : false,
                                         arrows: true,
                                         initialSlide: 0
@@ -124,6 +126,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                     settings: {
                                         infinite: true,
                                         slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
+                                        slidesToScroll: noOfTilessm ? noOfTilessm : 3.1,
                                         dots: showIndicatorssm == "indicators-sm" ? true : false,
                                         arrows: showArrowssm == "controls-sm" ? true : false
                                     }
