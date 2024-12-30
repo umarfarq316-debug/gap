@@ -175,7 +175,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -192,19 +192,23 @@ module.exports = {
         var payments = fvReqBody.payments = {};
 
         var payment = {};
-        var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
-        var server = require("server");
-        var paymentForm = server.forms.getForm("billing");
-
-        if (paymentInstrument && paymentForm) {
-            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
-            payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
-            payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
-            payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
-            payment.identifier = paymentInstrument.getCreditCardToken();
-            payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+        if (session.custom.applePaySession == "yes" && authApplePayInfo) {
+            payments.apple_pay = [authApplePayInfo];
+        } else {
+            var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+            var server = require("server");
+            var paymentForm = server.forms.getForm("billing");
+    
+            if (paymentInstrument && paymentForm) {
+                payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+                payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
+                payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
+                payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
+                payment.identifier = paymentInstrument.getCreditCardToken();
+                payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+            }
+            payments.credit_cards = [payment];
         }
-        payments.credit_cards = [payment];
 
         //orderDetail
         var customerObj = {};

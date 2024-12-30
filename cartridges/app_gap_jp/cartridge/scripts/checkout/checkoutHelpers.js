@@ -23,7 +23,7 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber) {
+function handlePayments(req, order, orderNumber, authApplePayInfo) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");

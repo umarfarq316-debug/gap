@@ -196,16 +196,6 @@ module.exports = {
         authObj.refreshToken = response.refresh_token;
         authObj.expiryTime = Math.floor((new Date().getTime()) / 1000) + response.expires_in;
 
-        if (response.id_token) {
-            // sets external customer ID.
-            var tokenObj = this.parseAnonymousTokenID(response);
-            authObj.externalCustomerID = tokenObj.customerID;
-
-            if (!empty(tokenObj.customerEmail)) {
-                authObj.customerEmail = tokenObj.customerEmail;
-            }
-        }
-
         // sets the auth object to the session so that it can be used by other scripts.
         session.privacy.anonymous_auth = JSONHelper.stringify(authObj);
     },
@@ -421,48 +411,6 @@ module.exports = {
                     if (obj.auth_mode == "Anonymous") {
                         customerEmail = obj.sub;
                         customerID = obj.ssub;
-                        break;
-                    }
-
-                    customerID = obj.sub;
-                    break;
-                }
-            }
-
-            return {
-                customerEmail: customerEmail,
-                customerID: customerID
-            };
-        } catch (error) {
-            Logger.error(error);
-
-            return "";
-        }
-    },
-    /**
-     * Decodes the OAuth token response and retrieves the external customer ID and email (incase of guest user)
-     *
-     * @param {Object} response
-     * @returns {Object} external customer ID
-     */
-    parseAnonymousTokenID: function (response) {
-        try {
-            // Token ID is a base64 encoded string.
-            var tokenID = Encoding.fromBase64(response.id_token).toString();
-            var jsonChunks = tokenID.split("}");
-            var customerID = "";
-            var customerEmail = "";
-
-            // The decoded string is split into chunks, each chunk is a JSON object.
-            for (var chunk of jsonChunks) {
-                var obj = JSONHelper.parse(chunk + "}");
-
-                // Gets the external customer ID from the "sub/ssub" property.
-                if (obj && obj.sub) {
-                    // if customer is anonymous or guest
-                    if (obj.auth_mode == "Anonymous") {
-                        customerEmail = obj.sub;
-                        customerID = obj.unknownshopperid;
                         break;
                     }
 

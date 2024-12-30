@@ -16,11 +16,11 @@ exports.authorizeOrderPayment = function (order, event) {
         Logger.error('Unable to find Apple Pay payment instrument for order.');
         return null;
     }
+
     var paymentInstrument = paymentInstruments[0];
     var paymentTransaction = paymentInstrument.getPaymentTransaction();
-    var paymnetIdentatifier = event.payment && event.payment.token && event.payment.token.transactionIdentifier? event.payment.token.transactionIdentifier : "DUMMY-APPLEPAY-PSP-TRANSACTION-ID";
-    paymentTransaction.setTransactionID(paymnetIdentatifier);
-    
+    var paymentIdentifier = event.payment && event.payment.token && event.payment.token.transactionIdentifier ? event.payment.token.transactionIdentifier : "DUMMY-APPLEPAY-PSP-TRANSACTION-ID";
+    paymentTransaction.setTransactionID(paymentIdentifier);
 
     return new Status(Status.OK);
 };
@@ -35,7 +35,7 @@ exports.createOrder = function (currentBasket, event) {
     const applePayServices = require("*/cartridge/scripts/services/applePayServices");
     var Status = require('dw/system/Status');
     var error="";
-    
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
     //DETOKENIZE THE APPLE
     if (session.custom.applePaySession == "yes") {
         var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
@@ -43,34 +43,76 @@ exports.createOrder = function (currentBasket, event) {
         
         //creates Guest account return external Ids
         var applePayGuestInfo = {
-            "emailAddress": "haris@jptest.com", //payment.shippingContact.emailAddress
-            "firstName": "string", //payment.shippingContact.firstName
-            "lastName": "string", //payment.shippingContact.familyName
+            "emailAddress": event.payment.shippingContact.emailAddress,
+            "firstName": event.payment.shippingContact.givenName,
+            "lastName": event.payment.shippingContact.familyName,
             "nickname": "", 
             "registrationBrand": "GP",
             "marketCode": "JP",
             "accountType": "GUEST"
         };
+
+        //create customer to get externalCustomer ID
         var AuthHelper = require("*/cartridge/scripts/login/auth");
         var httpResponse = AuthHelper.createGuestAccount(currentBasket, applePayGuestInfo);
+        //var customer = order.customer;
+        if (httpResponse.error) {
+            var Enums = require("*/cartridge/scripts/helpers/enum");
+            var errorJSON = JSONHelper.parse(httpResponse.error.message);
+
+            // checks if profile already exists based on error code and continue checkout, else return error
+            if (!empty(errorJSON) && errorJSON.errorCode != Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+
+                var contentHelper = require("*/cartridge/scripts/helpers/content");
+                res.json({
+                    error: true,
+                    cartError: false,
+                    fieldErrors: [],
+                    serverErrors: [contentHelper.getUnavailableServiceErrorMessage()]
+                });
+
+                return;
+            }
+        }
         var tokenData = {
             "token": {
                 "payment_data": {
-                    "data": "97F8F322D7FeeeeB5D9600AD858719B8",
+                    "data": event.payment.token.paymentData.data,
                     "header": {
-                        "application_data": "97F8F322D7F2323B5D9600AD858719B8",
-                        "ephemeral_public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBNbu8n4QfkhmdMJdmHAWRUqGs3jlq0qOgqRCZdpsJbSaxguy7I07966P3EN5T",
-                        "public_key_hash": "68aO68nrjPWVFD3xzptYvFkziFeTLjl9y8tG0LXKe23",
-                        "transaction_id": "2976781dca2b35aaf051444110c1a1e10b607702a4515618384069174f5eacfe",
-                        "wrapped_key": "2976781dca2b35aaf051444110c1a1e10b607702a4515618384069174f5ea321"
+                        "ephemeral_public_key": event.payment.token.paymentData.header.ephemeralPublicKey,
+                        "public_key_hash": event.payment.token.paymentData.header.publicKeyHash,
+                        "transaction_id": event.payment.token.paymentData.header.transactionId
                     },
-                    "signature": "MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCAMIID5DCCA4ugAwIBAgIIWdihvKr0480wCgYIKoZIzj0EAwIwejEuMCwGA1UEAwwlQXBwbGUgQXBwbGljYXRpb24gSW50ZWdyYXRpb24gQ0EgLSBHMzEmMCQGA1UECwwdQXBwbGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMB4XDTIxMDQyMDE5MzcwMFoXDTI2MDQxOTE5MzY1OVowYjEoMCYGA1UE",
-                    "version": "EC_v1"
+                    "signature": event.payment.token.paymentData.signature,
+                    "version": event.payment.token.paymentData.version
                 }
             }
         };
         var decryptedPaymentInfo = applePayServices.getDecryptedPaymentInfo(tokenData, headers);
+        
+        // Creates a new order.
+        var order = COHelpers.createOrder(currentBasket);
 
+        if (!order) {
+            error = new Status(Status.ERROR);
+            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "Unable to create order in CreateOrder applePay Hook");
+        }
+
+        //var customer = order.customer;
+
+        var authApplePayInfo = {
+            "apple_pay": {
+                "amount": decryptedPaymentInfo.transaction_amount,
+                "expiry_month": decryptedPaymentInfo.expiry_date.substring(2, 4), // Extract month from expiry date
+                "expiry_year": "20" + decryptedPaymentInfo.expiry_date.substring(0, 2), // Extract year from expiry date
+                "payer_auth_data": {
+                    "auth_data": decryptedPaymentInfo.auth_data.online_payment_cryptogram,
+                    "electronic_commerce_indicator": decryptedPaymentInfo.auth_data.eci_indicator ? decryptedPaymentInfo.auth_data.eci_indicator : ""; // Replace "defaultECIValue" with a fallback if null
+                },
+                "identifier": decryptedPaymentInfo.identifier,
+                "identifier_format": decryptedPaymentInfo.identifier_format
+            }
+        };
         // if (decryptedPaymentInfo.error) {
 
         //     // Check if there is any invalid field error in the save address response
@@ -85,17 +127,9 @@ exports.createOrder = function (currentBasket, event) {
         // }
     }
 
-    // Creates a new order.
-    var order = COHelpers.createOrder(currentBasket);
-
-    if (!order) {
-        error = new Status(Status.ERROR);
-        error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "Unable to create order in CreateOrder applePay Hook");
-        return;
-    }
     // Handles payment authorization
     var req ="";
-    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo);
+    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo);
 
     // Handle custom processing post authorization
     var options = {
@@ -142,9 +176,9 @@ exports.placeOrder = function (order) {
     var OrderMgr = require("dw/order/OrderMgr");
     var Order = require("dw/order/Order");
 
-    var currentBasket = order.currentBasket;
+    var currentBasket = order.basket;
     var Session = require('dw/system/Session');
-
+    //var customer = order.customer;
     var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", currentBasket, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
     if (fraudDetectionStatus.status === "fail") {
         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
@@ -152,21 +186,21 @@ exports.placeOrder = function (order) {
         // fraud detection failed
         // req.session.privacyCache.set("fraudDetectionStatus", true);
 
-        return ({
-            error: true,
-            cartError: true,
-            redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
-        });
+        // return ({
+        //     error: true,
+        //     cartError: true,
+        //     redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+        //     errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+        // });
     }
 
 
     var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
     if (placeOrderResult.error) {
-        return ({
-            error: true,
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
-        });
+        // return ({
+        //     error: true,
+        //     errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+        // });
     }
 
     // Checks the below conditions and triggers order confirmation Email if all conditions are met

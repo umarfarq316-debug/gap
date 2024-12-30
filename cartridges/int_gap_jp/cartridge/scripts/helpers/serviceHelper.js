@@ -77,15 +77,11 @@ function getProfileDeleteServiceHeaders(serviceName) {
  * @param {String} serviceName - service name
  * @returns {Object}
  */
-function getapplePayDecryptServiceHeaders(privKey) {
-    var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-
-    //var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
-    //var headers = getServiceHeaders(serviceName);
-    var headers = {};
-    if (privKey) {
-        headers["X-Secure"] = privKey;
+function getapplePayDecryptServiceHeaders(transactionIdentifier, serviceName) {
+    
+    var headers = getServiceHeaders(serviceName);
+    if (transactionIdentifier) {
+        headers["X-Secure"] = transactionIdentifier;
     }
 
     return headers;

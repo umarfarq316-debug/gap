@@ -26,11 +26,9 @@ function getDecryptedPaymentInfo(tokenData, headers) {
     }
 
     try {
-        var SEPARATOR = "/";
-        // var externalCustomerID = session.privacy.anonymous_auth.externalCustomerID;
         var externalCustomerID = AuthHelper.getExternalCustomerID();
-        var privKey = "123456X";
-        headers = serviceHelper.getapplePayDecryptServiceHeaders(externalCustomerID);
+        var transactionIdentifier = tokenData.token.payment_data.header.transaction_id;
+        headers = serviceHelper.getapplePayDecryptServiceHeaders(transactionIdentifier, APIConstants.APPLEPAY_DECRYPT_TOKEN_SERVICE);
 
         if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
