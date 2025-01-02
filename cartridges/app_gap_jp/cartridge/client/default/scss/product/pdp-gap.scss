@@ -1054,6 +1054,23 @@
         background-position: 95%;
     }
 }
+.PDP-page {
+    #quickViewModal .attributes {
+        padding: 0;
+    }
+    #quickViewModal .slick-list.draggable {
+        margin-top: 8px;
+    }
+
+    @include media-breakpoint-down(sm) {
+        .quickview.hidden-sm-down {
+            padding: 4px;
+            bottom: 0;
+            right: 0;
+            display: block !important;
+        }
+    }
+}
 
 .PDP-page {
     .product-detail {
