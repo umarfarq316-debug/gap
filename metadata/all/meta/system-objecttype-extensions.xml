@@ -773,6 +773,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enableEBBDynamicCategoryName">
+                <display-name xml:lang="x-default">Enable EBB Dynamic Category Name</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="showInMenu">
                 <display-name xml:lang="x-default">Show in Menu Navigation</display-name>
                 <description xml:lang="x-default">Used to indicate that a category (such as Mens -&gt; Footwear -&gt; Boots) will display in the roll-over navigation. A sub-category only shows if also the parent category is marked as showInMenu. Up to three category levels are shown in roll-over navigation.</description>
@@ -971,6 +977,7 @@
                 <attribute attribute-id="comingSoonStartDate"/>
                 <attribute attribute-id="comingSoonDetail"/>
                 <attribute attribute-id="showCategorySuggestion"/>
+                <attribute attribute-id="enableEBBDynamicCategoryName"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
@@ -6306,14 +6313,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="cookieDomain">
-                <display-name xml:lang="x-default">cookie Domain</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>.gap.co.jp</default-value>
-            </attribute-definition>
             <attribute-definition attribute-id="countryCode">
                 <display-name xml:lang="x-default">Default Country Code</display-name>
                 <description xml:lang="x-default">Default country code for store searches</description>
@@ -6516,11 +6515,15 @@
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false,
+                            "showOnSearchPopup": true,
+                            "enableSwatchSliderOnSearchPopup":true
                         },
                         "br": {
                             "enableSwatch": true,
                             "showOnPLPPage": true,
                             "showOnSearchResultPage": true,
+                            "showOnRecommendation": false
                         }
                     }
                 </default-value>
@@ -6733,6 +6736,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="mLinkTracking">
+                <display-name xml:lang="x-default">MLink Tracking</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": "?mlink=GAP_MNAV_",
+                        "br": "?mlink=BR_MNAV_"
+                    }
+                </default-value>
+            </attribute-definition>            
             <attribute-definition attribute-id="mapAPI">
                 <display-name xml:lang="x-default">google map api key</display-name>
                 <type>string</type>
@@ -7117,6 +7132,38 @@
             <attribute-definition attribute-id="storeType">
                 <display-name xml:lang="x-default">Store Type</display-name>
                 <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="store_name">
+                <display-name xml:lang="x-default">Store_name</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="product_version">
+                <display-name xml:lang="x-default">Product_version</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="page">
+                <display-name xml:lang="x-default">Page</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="virtusize_enable">
+                <display-name xml:lang="x-default">virtusize_enable</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="virtusize_kids_accordion">
+                <display-name xml:lang="x-default">virtusize_kids_accordion</display-name>
+                <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
@@ -7545,6 +7592,28 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="packageTrackingURL">
+                <display-name xml:lang="x-default">Package Tracking URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="allowListRegex">
+                <display-name xml:lang="x-default">Allow List Regex</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>^[A-Za-z0-9\u3040-\u30FF\u4E00-\u9FFF\uFF66-\uFF9F\s\-]+$</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="isAlreadyEncoded">
+                <display-name xml:lang="x-default">isAlready Encoded RegExp</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Storefront Configs">
@@ -7597,16 +7666,15 @@
                 <attribute attribute-id="displayFreeShippingInfoForPopup"/>
                 <attribute attribute-id="enableDynamicMarketingFlag"/>
                 <attribute attribute-id="enableSliderForColorSwatches"/>
-                <attribute attribute-id="cookieDomain"/>
+                <attribute attribute-id="packageTrackingURL"/>
+                <attribute attribute-id="mLinkTracking"/>
             </attribute-group>
-
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
                 <attribute attribute-id="enableOptimizely"/>
                 <attribute attribute-id="optimizelyScripts"/>
                 <attribute attribute-id="notApplicablePageTypesForOptimizely"/>
             </attribute-group>
-
             <attribute-group group-id="Multi Brand Support Configs">
                 <display-name xml:lang="x-default">Multi Brand Support Configurations</display-name>
                 <attribute attribute-id="enableBrandSwitchByHostname"/>
@@ -7637,6 +7705,14 @@
                 <attribute attribute-id="user_agent_name"/>
                 <attribute attribute-id="isExportSyntheticOrder"/>
                 <attribute attribute-id="addSyntheticheader"/>
+            </attribute-group>
+            <attribute-group group-id="Virtusize Configs">
+                <display-name xml:lang="x-default">Virtusize Configs</display-name>
+                <attribute attribute-id="page"/>
+                <attribute attribute-id="product_version"/>
+                <attribute attribute-id="store_name"/>
+                <attribute attribute-id="virtusize_enable"/>
+                <attribute attribute-id="virtusize_kids_accordion"/>
             </attribute-group>
             <attribute-group group-id="Apigee Service">
                 <display-name xml:lang="x-default">Apigee Service</display-name>
@@ -7708,6 +7784,11 @@
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="RegExp Group">
+                <display-name xml:lang="x-default">Regular Expression Group</display-name>
+                <attribute attribute-id="allowListRegex"/>
+                <attribute attribute-id="isAlreadyEncoded"/>
             </attribute-group>
             <attribute-group group-id="Store Inventory">
                 <display-name xml:lang="x-default">Store Inventory</display-name>
