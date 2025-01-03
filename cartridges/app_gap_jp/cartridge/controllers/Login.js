@@ -494,7 +494,7 @@ server.replace("Logout", function (req, res, next) {
     var Site = require("dw/system/Site");
 
     var pi_Sri = JSONHelper.parse(session.privacy.auth); 
-    if (!empty(pi_Sri.piSriValue)) {
+    if (!empty(pi_Sri)) {
         var piSriValue = pi_Sri.piSriValue;
         var revokeResponse = auth.revokeLLSISession(piSriValue);
         if (revokeResponse.error) {
