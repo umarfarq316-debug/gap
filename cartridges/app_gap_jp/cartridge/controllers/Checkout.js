@@ -77,6 +77,10 @@ server.replace(
         if (session.custom.couponLineItemValid === false) {
             session.custom.couponLineItemValid = true;
         }
+        var viewData = res.getViewData();
+        if (currentBasket && currentBasket.couponLineItems.length) {
+            cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
+        }
         var currentCustomer = req.currentCustomer.raw;
         var currentLocale = Locale.getLocale(req.locale.id);
         var preferredAddress;
