@@ -554,13 +554,13 @@ input::placeholder {
 #trackorder-form-email ~ .form-control-label, input#trackorder-form-number ~ .form-control-label {
     color: $gray80 !important;
 }
-.homepage-br .br .search .form-control.search-field.header-search-input::placeholder {
+.homepage-br .br .search .form-control.search-field.header-search-input::placeholder, .homepage-br .br .search .form-control.search-field.header-br-search::placeholder {
     color: white !important;
 }
-.homepage-br .br .navbar-header:hover .form-control.search-field.header-search-input::placeholder  {
+.homepage-br .br .navbar-header:hover .form-control.search-field.header-search-input::placeholder, .homepage-br .br .navbar-header:hover .form-control.search-field.header-br-search::placeholder  {
     color: black !important;
 }
-.br .search .form-control.search-field.header-search-input::placeholder {
+.br .search .form-control.search-field.header-search-input::placeholder, .br .search .form-control.search-field.header-br-search::placeholder {
     color: black !important;
 }
 #couponCode ~ label.coupon-code-label {
@@ -668,7 +668,7 @@ input#newPassword:not(:invalid) ~ label {
 .email-card input[type=tel] ~ label {
     color: $gray80 !important;
 }
-.form-control.search-field.header-search-input::placeholder {
+.form-control.search-field.header-search-input::placeholder, .form-control.search-field.header-br-search::placeholder {
     color: #ccc !important;
 }
 .email-card input[type=number] ~ label {
@@ -1066,3 +1066,79 @@ header {
     }
 }
 // Sticky Search BR Icon Ends
+
+.product-quickview.js-quickview-popup {
+    .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
+        position: absolute;
+        left: -9px;
+        top: 14px;
+        background: #BCBCBC;
+        border: 0.889px solid white;
+        border-radius: 0.2rem;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+        z-index: 1;
+        width: 6.365rem;
+        height: 0.271rem;
+    }
+}
+
+.product-detail .brPDP {
+    .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
+        position: absolute;
+        width: 6.365rem;
+        height: 0.271rem;
+        left: -9px;
+        top: 14px;
+        border-radius: 0.2rem;
+        background: #BCBCBC;
+        border: 0.889px solid white;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+        z-index: 1;
+    }
+}
+
+.product-detail.product-wrapper ~ #quickViewModal {
+
+    .attribute .selected-color-name {
+        text-align: left !important;
+    }
+
+    @include media-breakpoint-up(lg) {
+        .swatch-circle.swatch-value {
+            border-radius: 0;
+        }
+        .product-name {
+            padding-left: 25px;
+        }
+        .prices {
+            padding-left: 25px !important;
+        }
+        .marketing-flags.pdp-flag {
+            padding-left: 17px;
+        }
+        .marketing-flag {
+            padding-left: 0;
+        }
+    }
+}
+
+.product-detail.product-wrapper {
+    .product-carousel.recommendations.recently-viewed {
+        .quickview.hidden-sm-down {
+            @include media-breakpoint-down(sm) {
+                top: 0 !important;
+                right: 0 !important;
+                padding: 0.8rem;
+                text-align: right;
+                display: block !important;
+
+                .br-plus-icon {
+                    width: 2rem;
+                    height: 2rem;
+                }
+            }
+        }
+    }
+}

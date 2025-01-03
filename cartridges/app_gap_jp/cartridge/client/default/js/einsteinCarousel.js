@@ -79,11 +79,12 @@ function fillDomElement(einsteinResponse, $parentElement) {
             type: 'get',
             dataType: 'html',
             success: function (html) {
+                // Inject the HTML content into the carousel
                 $parentElement.find('.carousel-inner').html(html);
-                $('body').on('carousel:setup', function () {
-                    var $carouselInner = $(".experience-einstein-carousel .carousel-inner.sliderpd");
-        
+                setTimeout(function() {
+                    var $carouselInner = $parentElement.find(".carousel-inner.sliderpd");
                     var slideContainer = $carouselInner.find(".einstein-carousel");
+        
                     $carouselInner.each(function () {
                         var showArrowssm = $(this).parent().data('displaycontrolssm');
                         var showIndicatorssm = $(this).parent().data('displayindicatorssm');
@@ -92,46 +93,58 @@ function fillDomElement(einsteinResponse, $parentElement) {
                         var noOfTilesxs = $(this).parent().data('xs');
                         var noOfTilesmd = $(this).parent().data('md'); 
                         $(this).find("script").remove();
+            
+                        // Destroy existing slick instance if already initialized
                         if ($(this).hasClass('slick-initialized')) {
-                            $(this).slick('unslick'); 
+                            $(this).slick('unslick');
                         }
-                        $(this).not(".slick-initialized").slick({
+            
+                        // Initialize slick slider
+                        $(this).slick({
                             infinite: true,
                             mobileFirst: true,
                             dots: false,
                             arrows: false,
+                            speed: 800,
+                            initialSlide: (noOfTilesxs === 2.5) ? 0.5 : 0,
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
+                            slidesToScroll: noOfTilesxs ? noOfTilesxs : 2.5,
                             responsive: [
                                 {
                                     breakpoint: breakpointUtil.breakpoints.lg,
                                     settings: {
-                                        infinite: false,
+                                        infinite: true,
                                         slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
+                                        slidesToScroll: noOfTilesmd ? noOfTilesmd : 5.1,
                                         dots: showIndicatorsmd == "indicators-md" ? true : false,
-                                        arrows: true
+                                        arrows: true,
+                                        initialSlide: 0
                                     }
                                 },
                                 {
                                     breakpoint: breakpointUtil.breakpoints.sm,
                                     settings: {
-                                        infinite: false,
+                                        infinite: true,
                                         slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
-                                        dots: showIndicatorssm =="indicators-sm" ? true : false,
-                                        arrows: showArrowssm =="controls-sm" ? true : false
+                                        slidesToScroll: noOfTilessm ? noOfTilessm : 3.1,
+                                        dots: showIndicatorssm == "indicators-sm" ? true : false,
+                                        arrows: showArrowssm == "controls-sm" ? true : false
                                     }
                                 }
                             ]
                         });
                     });
-
+        
                     slideContainer.removeClass("d-none");
+        
                     $("[class^=carousel-control-]").remove();
-                });
+                }, 2000);
             },
             error: function () {
                 $parentElement.spinner().stop();
             }
         });
+        
     } else {
         $('.pd-einsteincarousel').addClass('d-none');
     }

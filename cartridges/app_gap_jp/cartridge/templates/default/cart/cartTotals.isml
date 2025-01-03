@@ -76,9 +76,7 @@
     <div class="col-12 checkout-submit">
         <a href="${URLUtils.https('Checkout-Begin')}" class="btn btn-primary btn-block continue-checkout-btn">
             ${Resource.msg('button.checkout.submit','cart',null)}
-            <span class="svg-icon icon svg-wrapper svg-bg-icon-right">
-                <isinlinesvg svg_src="icon-arrow-white" svg_width="24" />
-            </span>
+            <img src="${URLUtils.staticURL('/images/chevron-right.svg')}" style="width: 12px; height: 12px; margin-left: 10px; margin-top: 7px;"/>
         </a>
     </div>
 </div>

@@ -88,20 +88,4 @@ $(document).ready(function() {
         }
     });
 
-    
-    $('#openPopup').click(function() {
-        $('#popup').fadeIn();
-    });
-
-    // Close the pop-up when the 'X' is clicked
-    $('.close').click(function() {
-        $('#popup').fadeOut();
-    });
-
-    // Close the pop-up when clicking outside the pop-up content
-    $(window).click(function(event) {
-        if ($(event.target).is('#popup')) {
-            $('#popup').fadeOut();
-        }
-    });
 });

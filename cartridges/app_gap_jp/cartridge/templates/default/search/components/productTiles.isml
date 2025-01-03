@@ -5,7 +5,9 @@
 <isset name="comingSoonDetail" value="${pdict.comingSoonDetail ? pdict.comingSoonDetail : ""}" scope="page" />
 <isset name="catComingSoonStartDate" value="${pdict.catComingSoonStartDate ? pdict.catComingSoonStartDate : ""}" scope="page" />
 <isset name="today" value="${require('dw/system/Site').getCalendar().time}" scope="page" />
-
+<isif condition="${IsGAPBrand}">
+    <div class="marketing-banner"></div>
+</isif>
 <isloop items="${pdict.productSearch.productIds}" var="product">
     <isset name="catCustomAttr" value="${pdict.catCustomAttr}" scope="page" />
     <isset name="catAllCustomAttr" value="${pdict.catAllCustomAttr}" scope="page" />

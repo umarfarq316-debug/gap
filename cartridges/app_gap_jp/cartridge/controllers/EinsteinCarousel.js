@@ -47,7 +47,8 @@ server.replace('Load', function (req) {
             model.apiProduct = product;
             model.product = newFactory.get({ pid: component.model.id, pview: 'tile' });
             model.urls = {
-                product: URLUtils.url('Product-Show', 'pid', component.model.id, "mlink", component.mlink).relative().toString()
+                product: URLUtils.url('Product-Show', 'pid', component.model.id, "mlink", component.mlink).relative().toString(),
+                quickView: URLUtils.url('Product-ShowQuickView', 'pid', component.model.id, "mlink", component.mlink).relative().toString()
             };
             model.display = {
                 swatches: component.swatches,
@@ -58,7 +59,7 @@ server.replace('Load', function (req) {
                 productName: component.productname ? component.productname : false,
                 price : component.price ? component.price : false,
                 marketingFlags : component.marketingflag ? component.marketingflag : false,
-                showQuickView : false
+                showQuickView : true
             };
 
             if (successfulrenderings === 0) {

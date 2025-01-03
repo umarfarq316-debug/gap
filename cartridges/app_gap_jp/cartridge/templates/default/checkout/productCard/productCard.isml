@@ -99,6 +99,7 @@
             
             <div class="line-item-total-price">
                 <isif condition="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== null}">
+                    <isset name="isSummaryProductCard" value="true" scope="page" />
                     <div class="total-promotion-price-item total-promotion-price-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
                         <div class="line-item-price-info attribute-name discount-text label-saving-cart-${lineItem.UUID}">
                             <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" /> :

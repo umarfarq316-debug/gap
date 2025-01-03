@@ -2,6 +2,8 @@
 
 var collections = require("*/cartridge/scripts/util/collections");
 var URLUtils = require("dw/web/URLUtils");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+var mLink = preferenceHelper.getBrandValueFromJson("mLinkTracking");
 
 /**
  * Get category url
@@ -26,7 +28,7 @@ function categoryToObject(category, categoryLevel) {
     }
     var result = {
         name: category.getDisplayName(),
-        url: getCategoryUrl(category),
+        url: (categoryLevel === 1) ? getCategoryUrl(category) + mLink + (category.custom ? category.custom.gapIncCategoryName : "") : getCategoryUrl(category),
         id: category.ID
     };
 

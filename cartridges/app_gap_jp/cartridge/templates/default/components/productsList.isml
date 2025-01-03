@@ -6,7 +6,7 @@
     <isif condition="${!isDuplicateProduct}">
         <div class="glide-slide">
             <isobject object="${product}" view="recommendation">
-                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', true, 'ratings', true, 'showQuickView', false,'swatchShowOnRecommendation', showOnRecommendation)}" />
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', false, 'ratings', true, 'showQuickView', true,'swatchShowOnRecommendation', showOnRecommendation)}" />
             </isobject>
         </div>
     </isif>

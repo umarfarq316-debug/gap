@@ -12,7 +12,8 @@
     <div class="ctitle d-flex">
         <isif condition="${pdict.textHeadline}">
             <h3 class="carousel-title carouselHeader" style="background-color: ${pdict.textBackGroundColor};width: 100%;">
-                <span style="color:${pdict.textFontColor};font-size:${pdict.textFontSize};line-height:${pdict.textFontSize};font-weight:${pdict.textFontWeight};text-align:${pdict.textAlign};display:block;position:relative;">${pdict.textHeadline}</span>
+                <span class="d-none d-md-block" style="color:${pdict.textFontColor};font-size:${pdict.textFontSizeDesktop};line-height:${pdict.textFontSizeDesktop};font-weight:${pdict.textFontWeight};text-align:${pdict.textAlign};display:block;position:relative;">${pdict.textHeadline}</span>
+                <span class="d-md-none" style="color:${pdict.textFontColor};font-size:${pdict.textFontSizeMobile} !important;line-height:${pdict.textFontSizeMobile};font-weight:${pdict.textFontWeight};text-align:${pdict.textAlign};display:block;position:relative;">${pdict.textHeadline}</span>
             </h3>
         </isif>
         <isif condition="${pdict.ctaControl === true}">
@@ -86,7 +87,7 @@
             data-category-id="${pdict.categoryId}"
             data-brand="${pdict.brand}">
 
-            <div class="carousel-inner sliderpd"></div>
+            <div class="carousel-inner sliderpd w-100 mx-auto"></div>
 
         </div>
     </div>

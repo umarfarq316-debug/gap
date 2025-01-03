@@ -7,6 +7,44 @@ var pageLanguage = $('html').attr('lang');
 var variantPid;
 var variantResponsePid;
 
+function checkSelectedQuickView() {
+    if($("#quickViewModal").is(":visible")) {
+        var visibleElements = $('#quickViewModal').find('button.js-attribute-selector.attribute-selector-button.selected:visible');
+        if(visibleElements.length > 0) {
+            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                $("#quickViewModal button.add-to-cart").text("Add to cart");
+            } else {
+                $("#quickViewModal button.add-to-cart").text("カートに追加");
+            }
+        } else {
+            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                $("#quickViewModal button.add-to-cart").text("Select size");
+            } else {
+                $("#quickViewModal button.add-to-cart").text("サイズを選択");
+            }
+        }
+    }
+}
+
+function checkSelectedPDP() {
+    if(!$("#quickViewModal").is(":visible")) {
+        var visibleElements = $('.is-sticky').find('button.js-attribute-selector.attribute-selector-button.selected:visible');
+        if(visibleElements.length > 0) {
+            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                $(".is-sticky button.add-to-cart").text("Add to cart");
+            } else {
+                $(".is-sticky button.add-to-cart").text("カートに追加");
+            }
+        } else {
+            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                $(".is-sticky button.add-to-cart").text("Select size");
+            } else {
+                $(".is-sticky button.add-to-cart").text("サイズを選択");
+            }
+        }
+    }
+}
+
 /**
  * Retrieves the relevant pid value
  * @param {jquery} $el - DOM container for a given add to cart button
@@ -169,7 +207,8 @@ function processSwatchValues(attr, $productContainer, msgs, shopTheLook) {
         }
     });
 }
-
+checkSelectedQuickView();
+checkSelectedPDP();
 /**
  * Process attribute values associated with an attribute that does not have image swatches
  *
@@ -474,7 +513,7 @@ function handleVariantResponse(response, $productContainer) {
 
     // Update marketing flags
     if ($(".PDP-page").length > 0 || $(".product-quickview").find(".pdp-flag").length > 0) {
-        if (response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) {
+        if ((response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) && !response.isComingSoon) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
         }
     }
@@ -632,8 +671,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     }
                 });
 
-                var selectedSize = $("#maincontent .size-block").find("button.selected").length;
-                var selectedLength = $("#maincontent .size2-block").find("button.selected").length;
+                var selectedSize = $productContainer.find(".size-block").find("button.selected").length;
+                var selectedLength = $productContainer.find(".size2-block").find("button.selected").length;
                 var errorMessages = false;
                 if (selectedSize == 1) {  
                     errorMessages = true;
@@ -680,12 +719,16 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                     $("button.add-to-cart").text("カートに追加");
                                 }
                                 $.spinner().stop();
+                                checkSelectedQuickView();
+                                checkSelectedPDP();
                             } else {
                                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                     $("button.add-to-cart").text("Select size");
                                 } else {
                                     $("button.add-to-cart").text("サイズを選択");
                                 }
+                                checkSelectedQuickView();
+                                checkSelectedPDP();
                             }
                         } ,1500);
                     }
@@ -706,6 +749,9 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     }
                     $("#shopLookModal .view-fullDetails-link").attr('href', originalUrl);
                 }
+
+                checkSelectedQuickView();
+                checkSelectedPDP();
             },
             error: function () {
                 $.spinner().stop();
@@ -821,8 +867,6 @@ function chooseBonusProducts(data) {
     });
 }
 
-
-
 /**
  * Updates the Mini-Cart quantity value after the customer has pressed the "Add to Cart" button
  * @param {string} response - ajax response from clicking the add to cart button
@@ -912,7 +956,7 @@ function miniCartReportingUrl(url) {
 
 //  code for freeshipping thershold slider bar -PTJE-1057
 var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShippingCost) {
-    $(".slider-bar").css("width", '0');
+    $(".free-shippping").find(".slider-bar").css("width", '0');
     // Calculate the remaining amount and percentage for free shipping
     const remainingAmount = freeShippingThreshold - (totalPrice - totalShippingCost);
     const remainingPercentage = (remainingAmount / freeShippingThreshold) * 100;
@@ -921,17 +965,17 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     var sliderBarWidth = parseInt(100 - remainingPercentage);
     if (sliderBarWidth > 100 || adjustedPrice >= freeShippingThreshold) {
         setTimeout( function () {
-            $(".slider-bar").css("width", "100%");
-            $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+            $(".free-shippping").find(".slider-bar").css("width", "100%");
+            $(".free-shippping").find(".slider-bar").css("transition", "width 1.5s ease-in-out");
         },500);
         $(".qualified-text").hide();
         $(".after-qualified-text").removeClass("d-none");
         $(".shipping-text").hide();
     } else {
-        $(".slider-bar").css("width", '0');
+        $(".free-shippping").find(".slider-bar").css("width", '0');
         setTimeout( function () {
-            $(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
-            $(".slider-bar").css("transition", "width 1.5s ease-in-out");
+            $(".free-shippping").find(".slider-bar").css("width", sliderBarWidth.toFixed(0) + "%");
+            $(".free-shippping").find(".slider-bar").css("transition", "width 1.5s ease-in-out");
         },500);
         $(".qualified-text").show();
         $(".remaining_value").text(remainingAmount.toLocaleString());
@@ -993,6 +1037,14 @@ module.exports = {
                 $('#district').val("");
                 $('#regionSelect , #district').parent().removeClass("moveup-label");
                 $(".store-time , .no-store-msg").hide();
+            }
+        });
+
+        $(document).on('click', function(event) {
+            if ($(event.target).closest('#quickViewModal').length) {
+                setTimeout(function () {
+                    checkSelectedPDP();
+                },1000);
             }
         });
     },
@@ -1085,6 +1137,13 @@ module.exports = {
             }
         });
 
+        $('.attributeslengthJS button').each(function() {
+            var buttonContent = $(this).html().trim().replace(/\s+/g, '');  // Get and clean up button content
+            if (buttonContent.length > 4) {  // If content length is more than 5
+              $(this).addClass('longTextJS');  // Add class
+            }
+        });
+
         $(document).on("click", ".js-attribute-selector ", function () { 
             if ($(".js-attribute-selector").hasClass("selected")) {
                 $(".brPDP .quantity-select").show();
@@ -1145,22 +1204,26 @@ module.exports = {
 
             $(this).trigger("updateAddToCartFormData", form);
 
-            var selectedSize = $(".size-block").find("button.selected").length;
-            var selectedLength = $(".size2-block").find("button.selected").length;
+            var selectedSize = $productContainer.find(".size-block").find("button.selected").length;
+            var selectedLength = $productContainer.find(".size2-block").find("button.selected").length;
             var errorMessages = [];
 
-            if ($(".size-block").length) {
+            if ($productContainer.find(".size-block").length) {
                 if (!selectedSize == 1) {
-                    $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
-                    $(".size-block .attr-error-message").show();
+                    if(!$("#quickViewModal").is(":visible")) {
+                        $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
+                    }
+                    $productContainer.find(".size-block .attr-error-message").show();
                     errorMessages.push('0');
                 }
             }
             
-            if ($(".size2-block").length) {
+            if ($productContainer.find(".size2-block").length) {
                 if (!selectedLength == 1) {
-                    $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
-                    $(".size2-block .attr-error-message").show();
+                    if(!$("#quickViewModal").is(":visible")) {
+                        $('html,body').animate({scrollTop: $(".attributes").offset().top}, 'slow');
+                    }
+                    $productContainer.find(".size2-block .attr-error-message").show();
                     errorMessages.push('1');
                 }
             }
@@ -1243,7 +1306,7 @@ module.exports = {
                                     $(".product-details-block button.add-to-cart").text("カートに追加しました").addClass("added-to-cart");
                                 } else {
                                     $(".add-to-cart-modal").trigger("click");
-                                $(".add-to-cart-modal-container").appendTo("body");
+                                    $(".add-to-cart-modal-container").appendTo("body");
                                 }
                                 
                             }

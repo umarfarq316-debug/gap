@@ -5,7 +5,7 @@
             <isif condition="${attr.id === 'color'}">
                 <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
                     <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
-                        <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                        <isprint value="${Resource.msg("label.color", "common", null)}" />
                         <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
                             <span class="selected-color">
                                 <isprint value="${pdict.colorSwatches.selectedColor.displayValue + ' (' + pdict.colorSwatches.selectedColor.displayColorCode + ')'}" />
@@ -109,6 +109,8 @@
             </isloop>
         </isif>
     <iselse>
+
+    <div class="attributeslengthJS">
         <!-- Select <Attribute> Label -->
         <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
             <isprint value="${attr.displayName}" encoding="off" />
@@ -118,12 +120,13 @@
         <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedSwatches(attr.values)}" var="attrValue">
             <button type="button" value="${attrValue.url}" data-attr-value="${attrValue.value}"
                 ${!attrValue.selectable ? "disabled" : ""}
-                class="js-attribute-selector attribute-selector-button ${attrValue.selectable ? "selectable" : "unselectable"}
+                class="js-attribute-selector attribute-selector-button ${attrValue.displayValue} ${attrValue.selectable ? "selectable" : "unselectable"}
                     ${attr.hideAttribute ? "d-none default-attr": ""} ${attrValue.selected ? "selected" : ""} ${attrValue.clientSelectable ? "client-selectable" : ""}"
             >
                 <isprint value="${attrValue.displayValue}" encoding="off" />
             </button>
         </isloop>
+    </div>
     </isif>
     <div class="attr-error-message ${attr.id} ${attr.hideAttribute ? 'd-none default-attr': ''} " style="display:none">
         <isif condition=" ${attr.displayName == 'ウエスト'}"> 

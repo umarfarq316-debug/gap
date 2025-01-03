@@ -170,6 +170,93 @@ server.append("Show", function (req, res, next) {
 
 /**
  * Cart-AddCoupon : The Cart-AddCoupon endpoint is responsible for adding a coupon to a basket
+ * @name Replace/Cart-AddCoupon
+ * @function
+ * @memberof Cart
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.validateAjaxRequest
+ * @param {querystringparameter} - couponCode - the coupon code to be applied
+ * @param {querystringparameter} - csrf_token - hidden input field csrf token
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.replace(
+    "AddCoupon",
+    server.middleware.https,
+    csrfProtection.validateAjaxRequest,
+    function (req, res, next) {
+        var BasketMgr = require("dw/order/BasketMgr");
+        var Resource = require("dw/web/Resource");
+        var Transaction = require("dw/system/Transaction");
+        var URLUtils = require("dw/web/URLUtils");
+        var CartModel = require("*/cartridge/models/cart");
+        var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+
+        var currentBasket = BasketMgr.getCurrentBasket();
+
+        if (!currentBasket) {
+            res.setStatusCode(500);
+            res.json({
+                error: true,
+                redirectUrl: URLUtils.url("Cart-Show").toString()
+            });
+
+            return next();
+        }
+
+        if (!currentBasket) {
+            res.setStatusCode(500);
+            res.json({ errorMessage: Resource.msg("error.add.coupon", "cart", null) });
+            return next();
+        }
+
+        var error = false;
+        var errorMessage;
+
+        try {
+            Transaction.wrap(function () {
+                return currentBasket.createCouponLineItem(req.querystring.couponCode, true);
+            });
+        } catch (e) {
+            error = true;
+            var errorCodes = {
+                COUPON_CODE_ALREADY_IN_BASKET: "error.coupon.already.in.cart",
+                COUPON_ALREADY_IN_BASKET: "error.coupon.cannot.be.combined",
+                COUPON_CODE_ALREADY_REDEEMED: "error.coupon.already.redeemed",
+                COUPON_CODE_UNKNOWN: "error.unable.to.add.coupon",
+                COUPON_DISABLED: "error.unable.to.add.coupon",
+                REDEMPTION_LIMIT_EXCEEDED: "error.redemption.limit.exceeded",
+                TIMEFRAME_REDEMPTION_LIMIT_EXCEEDED: "error.unable.to.add.coupon",
+                NO_ACTIVE_PROMOTION: "error.unable.to.add.coupon",
+                CUSTOMER_REDEMPTION_LIMIT_EXCEEDED: "error.redemption.limit.exceeded",
+                default: "error.unable.to.add.coupon"
+            };
+            var errorMessageKey = errorCodes[e.errorCode] || errorCodes.default;
+            errorMessage = Resource.msg(errorMessageKey, "cart", null);
+        }
+
+        if (error) {
+            res.json({
+                error: error,
+                errorMessage: errorMessage
+            });
+            return next();
+        }
+
+        Transaction.wrap(function () {
+            basketCalculationHelpers.calculateTotals(currentBasket);
+        });
+
+        var basketModel = new CartModel(currentBasket);
+
+        res.json(basketModel);
+        return next();
+    }
+);
+
+/**
+ * Cart-AddCoupon : The Cart-AddCoupon endpoint is responsible for adding a coupon to a basket
  * @name Base/Cart-AddCoupon
  * @function
  * @memberof Cart
