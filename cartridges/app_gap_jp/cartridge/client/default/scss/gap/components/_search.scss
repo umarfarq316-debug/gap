@@ -1005,6 +1005,8 @@ button.js-attribute-selector.longTextJS {
     }
 }
 
-.product-carousel.recommendations.recently-viewed .quickview.hidden-sm-down {
-    display: none;
+#addToCartSuccess {
+    .product-carousel.recommendations.recently-viewed .quickview.hidden-sm-down {
+        display: none;
+    }
 }
