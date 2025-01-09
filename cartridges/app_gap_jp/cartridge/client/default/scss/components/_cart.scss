@@ -1362,7 +1362,7 @@
 }
 
 .sticky-total .tax-text {
-    color: #2B2B2B;
+    color: #2B2B2B !important;
 }
 
 .sticky-footer .total-main {
@@ -1477,5 +1477,32 @@
             width: 100%;
             align-items: center;
         }
+    }
+}
+
+.text-dot {
+    font-size: 1.6rem !important;
+    line-height: 2.2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0 !important;
+    margin-left: 4px !important;
+    color: #231F20 !important;
+}
+
+.sticky-footer .proceed-checkout .btn {
+    @include media-breakpoint-down(sm) {
+        line-height: 28px;
+    }
+}
+
+.cart-page .totals .order-total-summary .continue-checkout-btn img {
+    @include media-breakpoint-up(lg) {
+        margin-top: 4px !important;
+    }
+}
+
+.cart-page .totals .order-total-summary .continue-checkout-btn {
+    @include media-breakpoint-up(lg) {
+        line-height: 21px;
     }
 }
